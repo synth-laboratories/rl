@@ -1,0 +1,56 @@
+{
+  "edition": "2026.1",
+  "question": {
+    "boundary": "Ending an episode does not give a way to visit arbitrary state-action pairs. Identification from actual trajectories and identification using a generative model have different costs.",
+    "id": "FRL-007",
+    "lead": "An agent can end a costly trip instantly by paying a fixed price. How much does that option affect the cost of learning a good route?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><mi>g</mi><mo>∣</mo><mi>s</mi><mo separator=\"true\">,</mo><msup><mi>a</mi><mo>†</mo></msup><mo stretchy=\"false\">)</mo><mo>=</mo><mn>1</mn><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi>c</mi><mo stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><msup><mi>a</mi><mo>†</mo></msup><mo stretchy=\"false\">)</mo><mo>=</mo><mi>J</mi><mspace width=\"1em\"/><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">∀</mi><mi>s</mi><mo mathvariant=\"normal\">≠</mo><mi>g</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">P(g\\mid s,a^\\dagger)=1,\\quad c(s,a^\\dagger)=J\\quad(\\forall s\\ne g)</annotation></semantics></math>",
+    "meaning": "Determine the minimax transition budget. With probability at least 1 − δ, the learner must stop within budget and return a policy within ε of the optimal proper-policy cost from the specified start. What dependence on J is unavoidable in lower-order terms?",
+    "page": 13,
+    "paper": "escape",
+    "progress": [
+      {
+        "id": "FRL-007-E1",
+        "note": "The lower bound includes an additive J/ε term over its stated parameter regime.",
+        "page": 11,
+        "paper": "escape",
+        "where": "Assumption 1 and Theorem 10"
+      },
+      {
+        "id": "FRL-007-E2",
+        "note": "The positive-cost algorithm matches the leading rate in its regime. Its second term depends on the fourth power of J.",
+        "page": 13,
+        "paper": "escape",
+        "where": "Theorem 11"
+      }
+    ],
+    "related": [
+      "FRL-003",
+      "FRL-012"
+    ],
+    "revision": 1,
+    "setup": "In stochastic shortest-path learning, episodes begin at a specified state. Ordinary costs have a positive lower bound. Every non-goal state has the same escape action that goes straight to the goal for a known cost J. The learner collects its own transitions with no generative model or supplied upper bound on optimal hitting time.",
+    "status": "Open question",
+    "tex": "P(g\\mid s,a^\\dagger)=1,\\quad c(s,a^\\dagger)=J\\quad(\\forall s\\ne g)",
+    "title": "What is the price of an escape action?",
+    "topic": "Planning",
+    "where": "§§6–7 · Theorem 11 discussion",
+    "year": 2023
+  },
+  "sources": {
+    "escape": {
+      "authors": [
+        "Liyu Chen",
+        "Andrea Tirinzoni",
+        "Matteo Pirotta",
+        "Alessandro Lazaric"
+      ],
+      "edition": "ALT · PMLR 201",
+      "pages": 48,
+      "sha256": "3f97a421fa3619f678ee7ec949b79f16b2ca1e6ee3c11a10906ac12a51d95da5",
+      "title": "Reaching Goals is Hard: Settling the Sample Complexity of the Stochastic Shortest Path",
+      "url": "https://proceedings.mlr.press/v201/chen23a/chen23a.pdf",
+      "year": 2023
+    }
+  }
+}

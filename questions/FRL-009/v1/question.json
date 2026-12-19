@@ -1,0 +1,54 @@
+{
+  "edition": "2026.1",
+  "question": {
+    "boundary": "A constant-factor estimate controls a different accuracy regime. Results for additive errors can deteriorate near slowly mixing chains.",
+    "id": "FRL-009",
+    "lead": "How does the length of a trajectory needed for relative precision depend on accuracy and on the least likely state?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>γ</mi><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">s</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>P</mi><mo stretchy=\"false\">)</mo><mo>=</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>j</mi><mo>∈</mo><msub><mi mathvariant=\"double-struck\">N</mi><mrow><mo>&gt;</mo><mn>0</mn></mrow></msub></mrow></munder><mfrac><mrow><mi>γ</mi><mo stretchy=\"false\">(</mo><mo stretchy=\"false\">(</mo><msup><mi>P</mi><mi>j</mi></msup><msup><mo stretchy=\"false\">)</mo><mo>∗</mo></msup><msup><mi>P</mi><mi>j</mi></msup><mo stretchy=\"false\">)</mo></mrow><mi>j</mi></mfrac></mrow><annotation encoding=\"application/x-tex\">\\gamma_{\\rm ps}(P)=\\max_{j\\in\\mathbb N_{&gt;0}}\\frac{\\gamma((P^j)^*P^j)}{j}</annotation></semantics></math>",
+    "meaning": "Match upper and lower bounds for an estimate within relative error ε with probability at least 1 − δ, tracking the joint dependence on ε and π⋆. State how the number of states and the pseudo-spectral gap enter.",
+    "page": 13,
+    "paper": "gap",
+    "progress": [
+      {
+        "id": "FRL-009-E1",
+        "note": "The paper distinguishes constant-factor estimation, arbitrary relative precision and additive error.",
+        "page": 3,
+        "paper": "gap",
+        "where": "§1.2 · main contributions"
+      },
+      {
+        "id": "FRL-009-E2",
+        "note": "For arbitrary relative accuracy its sufficient trajectory length scales, up to logs, as the inverse of π⋆ times the inverse cube of the gap and ε⁻².",
+        "page": 12,
+        "paper": "gap",
+        "where": "Theorem 2.3"
+      }
+    ],
+    "related": [
+      "FRL-004",
+      "FRL-011"
+    ],
+    "revision": 1,
+    "setup": "Observe one trajectory of an unknown finite ergodic chain from an arbitrary initial law. Write π⋆ for its smallest stationary mass. The pseudo-spectral gap uses time reversal under the stationary law, denoted by a star. Here γ is the absolute spectral gap of the reversible product and j ranges over positive integers.",
+    "status": "Open question",
+    "tex": "\\gamma_{\\rm ps}(P)=\\max_{j\\in\\mathbb N_{>0}}\\frac{\\gamma((P^j)^*P^j)}{j}",
+    "title": "Can one trajectory reveal the mixing rate?",
+    "topic": "Markov chains",
+    "where": "Open problem 2.1",
+    "year": 2022
+  },
+  "sources": {
+    "gap": {
+      "authors": [
+        "Geoffrey Wolfer",
+        "Aryeh Kontorovich"
+      ],
+      "edition": "arXiv 2209.00175v3",
+      "pages": 26,
+      "sha256": "207124b0b05516cb3367037ac9cc55b8ff50e12ef855c6806e3477478b3c5159",
+      "title": "Improved Estimation of Relaxation Time in Non-reversible Markov Chains",
+      "url": "https://arxiv.org/pdf/2209.00175v3",
+      "year": 2022
+    }
+  }
+}

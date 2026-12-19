@@ -1,0 +1,101 @@
+{
+  "edition": "2026.1",
+  "question": {
+    "boundary": "An episode still costs H interactions. The statement leaves room for long horizons to have serious computational and practical consequences.",
+    "id": "FRL-003",
+    "lead": "Jiang and Agarwal asked whether a longer planning horizon inevitably raises the number of episodes required for a near-optimal policy.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>h</mi><mo>=</mo><mn>1</mn></mrow><mi>H</mi></munderover><msub><mi>r</mi><mi>h</mi></msub><mo>≤</mo><mn>1</mn><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>r</mi><mi>h</mi></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">\\sum_{h=1}^{H} r_h\\leq 1,\\qquad r_h\\geq 0</annotation></semantics></math>",
+    "meaning": "The proposed lower bound would force the episode count to grow as a positive power of H. With the remaining parameters fixed, a uniform bound independent of H rules this out.",
+    "page": 2,
+    "paper": "horizon",
+    "progress": [
+      {
+        "id": "FRL-003-E1",
+        "note": "Wang, Du, Yang and Kakade reduced the horizon dependence to logarithmic factors, ruling out every fixed positive power.",
+        "page": 2,
+        "paper": "polylog",
+        "where": "Theorem 1.1"
+      },
+      {
+        "id": "FRL-003-E2",
+        "note": "Li, Wang and Yang removed the remaining horizon dependence. Their bound can grow exponentially with the number of states.",
+        "page": 44,
+        "paper": "independent",
+        "where": "Corollary 5.11"
+      },
+      {
+        "id": "FRL-003-E3",
+        "note": "Zhang, Ji and Du obtained a horizon-independent episode guarantee with polynomial dependence on state and action counts.",
+        "page": 2,
+        "paper": "polynomial",
+        "where": "Theorem 1 and PAC conversion"
+      }
+    ],
+    "related": [
+      "FRL-007",
+      "FRL-012"
+    ],
+    "revision": 1,
+    "setup": "Take a time-homogeneous Markov decision process with unknown transitions and rewards, a fixed initial distribution and fixed numbers of states and actions. Rewards are nonnegative. Every policy has total reward at most one almost surely per H-step episode. Compare with the best time-dependent policy at fixed accuracy ε and failure probability δ.",
+    "status": "Answered",
+    "tex": "\\sum_{h=1}^{H} r_h\\leq 1,\\qquad r_h\\geq 0",
+    "title": "Must longer horizons cost more episodes?",
+    "topic": "Planning",
+    "where": "§2 · problem statement",
+    "year": 2018
+  },
+  "sources": {
+    "horizon": {
+      "authors": [
+        "Nan Jiang",
+        "Alekh Agarwal"
+      ],
+      "edition": "COLT · PMLR 75",
+      "pages": 4,
+      "sha256": "72fdc8529d2fb084901b4f090152189aa2d9f2f94fc89867d1146a04b701abd2",
+      "title": "Open Problem: The Dependence of Sample Complexity Lower Bounds on Planning Horizon",
+      "url": "https://proceedings.mlr.press/v75/jiang18a/jiang18a.pdf",
+      "year": 2018
+    },
+    "independent": {
+      "authors": [
+        "Yuanzhi Li",
+        "Ruosong Wang",
+        "Lin F. Yang"
+      ],
+      "edition": "arXiv 2111.00633v1",
+      "pages": 56,
+      "sha256": "52974efe6ed8a0bcba7e72749e037cb7eb19df64bc67738b1f32e98bfc55d939",
+      "title": "Settling the Horizon-Dependence of Sample Complexity in Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2111.00633v1",
+      "year": 2021
+    },
+    "polylog": {
+      "authors": [
+        "Ruosong Wang",
+        "Simon S. Du",
+        "Lin F. Yang",
+        "Sham M. Kakade"
+      ],
+      "edition": "arXiv 2005.00527v2",
+      "pages": 19,
+      "sha256": "f1cf4050d933b9172334d8268b1a79743919cd3ff481fd4db3001bbde859de77",
+      "title": "Is Long Horizon Reinforcement Learning More Difficult Than Short Horizon Reinforcement Learning?",
+      "url": "https://arxiv.org/pdf/2005.00527v2",
+      "year": 2020
+    },
+    "polynomial": {
+      "authors": [
+        "Zihan Zhang",
+        "Xiangyang Ji",
+        "Simon S. Du"
+      ],
+      "edition": "COLT · PMLR 178",
+      "pages": 47,
+      "sha256": "b460730692b3728b0b70cfc2deb0268069462c1714560800360d3fdbd904f456",
+      "title": "Horizon-Free Reinforcement Learning in Polynomial Time: the Power of Stationary Policies",
+      "url": "https://proceedings.mlr.press/v178/zhang22a/zhang22a.pdf",
+      "year": 2022
+    }
+  }
+}

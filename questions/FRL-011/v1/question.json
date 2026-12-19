@@ -1,0 +1,54 @@
+{
+  "edition": "2026.1",
+  "question": {
+    "boundary": "Time until coverage with a fixed team is random. Here path duration is fixed in advance and the number of independent paths is random.",
+    "id": "FRL-011",
+    "lead": "Suppose k independent chains cover a state space in a known mean time. How many independent paths of that fixed length are needed to cover it?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><msub><mi>τ</mi><mrow><mo stretchy=\"false\">⌈</mo><msub><mi>a</mi><mi>k</mi></msub><mo stretchy=\"false\">⌉</mo></mrow></msub><mo stretchy=\"false\">]</mo><mo>≤</mo><mi>C</mi><mi>k</mi></mrow><annotation encoding=\"application/x-tex\">\\mathbb E[\\tau_{\\lceil a_k\\rceil}]\\le Ck</annotation></semantics></math>",
+    "meaning": "Prove the bound uniformly over finite chains and positive integers k with an absolute constant C, or find a violating family. The expectation inside the ceiling belongs to the simultaneous-walker experiment.",
+    "page": 4,
+    "paper": "walks",
+    "progress": [
+      {
+        "id": "FRL-011-E1",
+        "note": "The simultaneous-walker theorem bounds mean elapsed time using worst-start cover time.",
+        "page": 2,
+        "paper": "walks",
+        "where": "Theorem 1.2"
+      },
+      {
+        "id": "FRL-011-E2",
+        "note": "The source separates three comparisons involving short paths. This question concerns its last display.",
+        "page": 4,
+        "paper": "walks",
+        "where": "Conjecture 1.10"
+      }
+    ],
+    "related": [
+      "FRL-004",
+      "FRL-009"
+    ],
+    "revision": 1,
+    "setup": "Use a finite irreducible reversible Markov chain in discrete time. All starts are independent draws from stationarity. Let aₖ be the expected cover time of k simultaneous walks. For a nonnegative integer m, let τₘ count successive independent paths needed to cover all states, each observed from time zero through m.",
+    "status": "Conjecture",
+    "tex": "\\mathbb E[\\tau_{\\lceil a_k\\rceil}]\\le Ck",
+    "title": "Can a fixed rollout length replace a fixed team size?",
+    "topic": "Markov chains",
+    "where": "Conjecture 1.10 · equation 1.6",
+    "year": 2025
+  },
+  "sources": {
+    "walks": {
+      "authors": [
+        "Jonathan Hermon",
+        "Perla Sousi"
+      ],
+      "edition": "arXiv 2104.00665v3 · 2025 revision",
+      "pages": 25,
+      "sha256": "8be7b54a9fefeb2a57e056eb356f8ac3f090d4c81b58c07c94370896dd24d959",
+      "title": "Covering a graph with independent walks",
+      "url": "https://arxiv.org/pdf/2104.00665v3",
+      "year": 2021
+    }
+  }
+}

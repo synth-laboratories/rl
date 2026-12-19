@@ -1,0 +1,54 @@
+{
+  "edition": "2026.1",
+  "question": {
+    "boundary": "The question compares arbitrary stationary teams. Replacing the smaller team by a worst-start walk can discard the gain from multiple starting locations.",
+    "id": "FRL-004",
+    "lead": "If more independent walkers start in stationarity, does cover time fall at least in inverse proportion, up to rounding and a universal factor?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>a</mi><mi>k</mi></msub><mo>≤</mo><mi>C</mi><mrow><mo fence=\"true\">⌈</mo><mfrac><mrow><msup><mi>k</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mtext> </mtext><msub><mi>a</mi><msup><mi>k</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup></msub></mrow><mi>k</mi></mfrac><mo fence=\"true\">⌉</mo></mrow><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mn>1</mn><mo>≤</mo><msup><mi>k</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mo>&lt;</mo><mi>k</mi></mrow><annotation encoding=\"application/x-tex\">a_k\\le C\\left\\lceil\\frac{k&#x27;\\,a_{k&#x27;}}{k}\\right\\rceil,\\qquad 1\\le k&#x27;&lt;k</annotation></semantics></math>",
+    "meaning": "Prove the inequality with one constant C for every such chain and every pair of positive integer walker counts, or exhibit a family that disproves it. The ceiling encloses the scaled expected time.",
+    "page": 4,
+    "paper": "walks",
+    "progress": [
+      {
+        "id": "FRL-004-E1",
+        "note": "A bound using one walker’s worst-start cover time holds uniformly.",
+        "page": 2,
+        "paper": "walks",
+        "where": "Theorem 1.2"
+      },
+      {
+        "id": "FRL-004-E2",
+        "note": "The matching scale is established in a regime controlled by the ratio of cover time to relaxation time.",
+        "page": 3,
+        "paper": "walks",
+        "where": "Theorem 1.6"
+      }
+    ],
+    "related": [
+      "FRL-011",
+      "FRL-009"
+    ],
+    "revision": 1,
+    "setup": "Let P be a finite irreducible reversible transition matrix in discrete time. Start k independent chains with its stationary law. Write aₖ for the expected first time their combined visited set contains every state. Starting locations count at time zero.",
+    "status": "Conjecture",
+    "tex": "a_k\\le C\\left\\lceil\\frac{k'\\,a_{k'}}{k}\\right\\rceil,\\qquad 1\\le k'<k",
+    "title": "How much faster can parallel walks cover a graph?",
+    "topic": "Markov chains",
+    "where": "Conjecture 1.9 · equation 1.2",
+    "year": 2025
+  },
+  "sources": {
+    "walks": {
+      "authors": [
+        "Jonathan Hermon",
+        "Perla Sousi"
+      ],
+      "edition": "arXiv 2104.00665v3 · 2025 revision",
+      "pages": 25,
+      "sha256": "8be7b54a9fefeb2a57e056eb356f8ac3f090d4c81b58c07c94370896dd24d959",
+      "title": "Covering a graph with independent walks",
+      "url": "https://arxiv.org/pdf/2104.00665v3",
+      "year": 2021
+    }
+  }
+}

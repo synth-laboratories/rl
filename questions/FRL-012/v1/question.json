@@ -1,0 +1,56 @@
+{
+  "edition": "2026.1",
+  "question": {
+    "boundary": "The hitting-time constraint governs the comparator. Requiring the returned policy to meet the same time cap would strengthen the target.",
+    "id": "FRL-012",
+    "lead": "What sample lower bound applies when the policy used as a benchmark has a cap on its expected time to reach the goal?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mi>V</mi><mover accent=\"true\"><mi>π</mi><mo stretchy=\"true\">^</mo></mover></msup><mo stretchy=\"false\">(</mo><mi>s</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><msup><mi>V</mi><mrow><mo>⋆</mo><mo separator=\"true\">,</mo><mi>T</mi></mrow></msup><mo stretchy=\"false\">(</mo><mi>s</mi><mo stretchy=\"false\">)</mo><mo>+</mo><mi>ε</mi><mspace width=\"2em\"/><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">∀</mi><mi>s</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">V^{\\widehat\\pi}(s)\\le V^{\\star,T}(s)+\\varepsilon\\qquad(\\forall s)</annotation></semantics></math>",
+    "meaning": "Find the minimax lower bound on samples for joint budget and accuracy guarantees. Let T̄ bound the optimal hitting time, or equal infinity if unknown. Require 1 ≤ T ≤ T̄ and min{B⋆/cₘᵢₙ, T̄} finite. B⋆ is the worst-state optimal cost. The ratio is infinite for zero minimum step cost.",
+    "page": 8,
+    "paper": "escape",
+    "progress": [
+      {
+        "id": "FRL-012-E1",
+        "note": "The lower bound there treats zero minimum cost with no finite prior bound on optimal hitting time.",
+        "page": 8,
+        "paper": "escape",
+        "where": "Definitions 4–5 and Theorem 6"
+      },
+      {
+        "id": "FRL-012-E2",
+        "note": "An upper bound involves the smaller of T and the cost-based hitting-time bound.",
+        "page": 10,
+        "paper": "escape",
+        "where": "Theorem 8"
+      }
+    ],
+    "related": [
+      "FRL-003",
+      "FRL-007"
+    ],
+    "revision": 1,
+    "setup": "A generative model supplies transitions in a stochastic shortest-path problem. For a supplied threshold T, use stationary comparators whose maximum expected hitting time across states is at most T. Compare costs state by state. The best feasible comparator may depend on the starting state. If no comparator is feasible the benchmark is infinite.",
+    "status": "Open question",
+    "tex": "V^{\\widehat\\pi}(s)\\le V^{\\star,T}(s)+\\varepsilon\\qquad(\\forall s)",
+    "title": "How hard is it to compete with fast goal-reaching policies?",
+    "topic": "Planning",
+    "where": "§3.3 · following Theorem 6",
+    "year": 2023
+  },
+  "sources": {
+    "escape": {
+      "authors": [
+        "Liyu Chen",
+        "Andrea Tirinzoni",
+        "Matteo Pirotta",
+        "Alessandro Lazaric"
+      ],
+      "edition": "ALT · PMLR 201",
+      "pages": 48,
+      "sha256": "3f97a421fa3619f678ee7ec949b79f16b2ca1e6ee3c11a10906ac12a51d95da5",
+      "title": "Reaching Goals is Hard: Settling the Sample Complexity of the Stochastic Shortest Path",
+      "url": "https://proceedings.mlr.press/v201/chen23a/chen23a.pdf",
+      "year": 2023
+    }
+  }
+}

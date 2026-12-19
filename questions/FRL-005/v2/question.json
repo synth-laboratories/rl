@@ -1,0 +1,77 @@
+{
+  "edition": "2026.1",
+  "question": {
+    "boundary": "A fixed-instance limit allows the time to approach it to depend on the rewards. A uniform guarantee also covers bandits whose gaps vary with the evaluation budget. Keep the exact gradient and step size fixed.",
+    "id": "FRL-005",
+    "lead": "The late error coefficient is known for each fixed bandit. How sharp a guarantee holds from the first iteration?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>θ</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>θ</mi><mi>t</mi></msub><mo>+</mo><mstyle displaystyle=\"false\" scriptlevel=\"0\"><mfrac><mn>2</mn><mn>5</mn></mfrac></mstyle><msub><mrow><msub><mi mathvariant=\"normal\">∇</mi><mi>θ</mi></msub><mo stretchy=\"false\">(</mo><msubsup><mi>π</mi><mi>θ</mi><mi mathvariant=\"sans-serif\">T</mi></msubsup><mi>r</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\">∣</mo></mrow><mrow><mi>θ</mi><mo>=</mo><msub><mi>θ</mi><mi>t</mi></msub></mrow></msub></mrow><annotation encoding=\"application/x-tex\">\\theta_{t+1}=\\theta_t+\\tfrac25\\left.\\nabla_\\theta(\\pi_\\theta^{\\mathsf T}r)\\right|_{\\theta=\\theta_t}</annotation></semantics></math>",
+    "meaning": "Close the gap between the upper and lower factors for expected reward shortfall at iteration t. Determine the dependence on the number of actions and reward gaps when the guarantee must hold for all t ≥ 1.",
+    "page": 9,
+    "paper": "gradient",
+    "progress": [
+      {
+        "id": "FRL-005-E1",
+        "note": "The uniform-start upper bound on shortfall is 5K²/t for every t ≥ 1.",
+        "page": 4,
+        "paper": "gradient",
+        "where": "Theorem 3"
+      },
+      {
+        "id": "FRL-005-E2",
+        "note": "Mei et al. obtained a lower bound of Δ²/(6t) for sufficiently large t.",
+        "page": 9,
+        "paper": "gradient",
+        "where": "Theorem 9 and Remark 5"
+      },
+      {
+        "id": "FRL-005-E3",
+        "note": "The normalized exact update on a single continuing state with discount zero gives the bandit update. By Theorem 2, t times the shortfall tends to 5(K − 1)/(2K) for each fixed instance. Appendix B.2 gives the suboptimal-action limits.",
+        "page": 5,
+        "paper": "mismatch",
+        "where": "Theorem 2, (10) · see also (B.13), p. 14"
+      }
+    ],
+    "related": [
+      "FRL-001",
+      "FRL-013"
+    ],
+    "revision": 2,
+    "setup": "Use a bandit with K ≥ 2 actions, rewards in [0, 1], a unique best action and softmax logits. Start at uniform probabilities and apply the exact gradient of expected reward with step size 2/5. Let Δ denote the gap between the best and second-best actions.",
+    "status": "Open question",
+    "tex": "\\theta_{t+1}=\\theta_t+\\tfrac25\\left.\\nabla_\\theta(\\pi_\\theta^{\\mathsf T}r)\\right|_{\\theta=\\theta_t}",
+    "title": "What sets the speed of softmax policy gradient?",
+    "topic": "Optimization",
+    "where": "Remark 5 · bandit example",
+    "year": 2020
+  },
+  "sources": {
+    "gradient": {
+      "authors": [
+        "Jincheng Mei",
+        "Chenjun Xiao",
+        "Csaba Szepesvári",
+        "Dale Schuurmans"
+      ],
+      "edition": "arXiv 2005.06392v3",
+      "pages": 65,
+      "sha256": "5afa9725299089f7aa087d0c7448d67249ae55a4195154c9d0211a128fcd6f54",
+      "title": "On the Global Convergence Rates of Softmax Policy Gradient Methods",
+      "url": "https://arxiv.org/pdf/2005.06392v3",
+      "year": 2020
+    },
+    "mismatch": {
+      "authors": [
+        "Weizhen Wang",
+        "Xinzhe Zhou",
+        "Jianping He",
+        "Xiaoming Duan"
+      ],
+      "edition": "arXiv 2503.22244v3",
+      "pages": 20,
+      "sha256": "d2bd7d8a1dd31f75d0df5ebce52b1a58ab86cdf361079831c73888ea91b66ceb",
+      "title": "Analysis of On-Policy Policy Gradient Methods Under Distribution Mismatch",
+      "url": "https://arxiv.org/pdf/2503.22244v3",
+      "year": 2026
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "edition": "2026.1",
+  "question": {
+    "boundary": "Small input domain, small hypothesis class and fast computation are distinct constraints. A solution must control domain size.",
+    "id": "FRL-008",
+    "lead": "A learner sees every input before predicting the first label. How small can the input domain be while retaining the best separation from ordinary online learning?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∣</mi><msub><mi>X</mi><mi>d</mi></msub><mi mathvariant=\"normal\">∣</mi><mo>≤</mo><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>d</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>M</mi><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">r</mi></mrow></msub><mo stretchy=\"false\">(</mo><msub><mi mathvariant=\"script\">H</mi><mi>d</mi></msub><mo stretchy=\"false\">)</mo><mo>=</mo><mi>O</mi><mo stretchy=\"false\">(</mo><msqrt><mi>d</mi></msqrt><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">|X_d|\\leq\\operatorname{poly}(d),\\qquad M_{\\rm tr}(\\mathcal H_d)=O(\\sqrt d)</annotation></semantics></math>",
+    "meaning": "Construct such a family or rule out any single polynomial domain-size bound for a family attaining O(√d) mistakes. The question concerns existence, without a computational-efficiency requirement.",
+    "page": 15,
+    "paper": "transductive",
+    "progress": [
+      {
+        "id": "FRL-008-E1",
+        "note": "Every class of sufficiently large dimension d incurs at least a constant times √d mistakes in the worst case.",
+        "page": 19,
+        "paper": "transductive",
+        "where": "Theorem 6.1"
+      },
+      {
+        "id": "FRL-008-E2",
+        "note": "A family attains the same order on a domain of size 2ᵈ − 1.",
+        "page": 30,
+        "paper": "transductive",
+        "where": "Theorem 8.1"
+      }
+    ],
+    "related": [
+      "FRL-013",
+      "FRL-005"
+    ],
+    "revision": 1,
+    "setup": "For each positive integer d, seek a binary hypothesis class of Littlestone dimension d. The learner knows the unlabeled sequence in advance. An adversary assigns labels after each prediction, always preserving realizability by one hypothesis. Consider the deterministic worst-case mistake bound over all sequence lengths.",
+    "status": "Open question",
+    "tex": "|X_d|\\leq\\operatorname{poly}(d),\\qquad M_{\\rm tr}(\\mathcal H_d)=O(\\sqrt d)",
+    "title": "Can a small domain preserve the transductive advantage?",
+    "topic": "Learning theory",
+    "where": "§3 · question 2",
+    "year": 2025
+  },
+  "sources": {
+    "transductive": {
+      "authors": [
+        "Zachary Chase",
+        "Steve Hanneke",
+        "Shay Moran",
+        "Jonathan Shafer"
+      ],
+      "edition": "arXiv 2512.12567v1",
+      "pages": 51,
+      "sha256": "6f6a1067e1e38fc4b2d21996e60b119b27b3113ba7cda47fb0258a44e1293d15",
+      "title": "Optimal Mistake Bounds for Transductive Online Learning",
+      "url": "https://arxiv.org/pdf/2512.12567v1",
+      "year": 2025
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "edition": "2026.1",
+  "question": {
+    "boundary": "Recovering transition parameters or bounding online regret answers a different statistical question. The target here is policy quality after a fixed number of episodes.",
+    "id": "FRL-002",
+    "lead": "In a partially observed environment, what is the sharp dependence of learning cost on the numbers of latent states and observations?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msubsup><mi>M</mi><mrow><mi>h</mi><mo separator=\"true\">,</mo><mi>m</mi></mrow><mo lspace=\"0em\" rspace=\"0em\">+</mo></msubsup><msub><mi>M</mi><mrow><mi>h</mi><mo separator=\"true\">,</mo><mi>m</mi></mrow></msub><msub><mi>T</mi><mrow><mi>h</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>T</mi><mrow><mi>h</mi><mo>−</mo><mn>1</mn></mrow></msub><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi mathvariant=\"normal\">∥</mi><msubsup><mi>M</mi><mrow><mi>h</mi><mo separator=\"true\">,</mo><mi>m</mi></mrow><mo lspace=\"0em\" rspace=\"0em\">+</mo></msubsup><msub><mi mathvariant=\"normal\">∥</mi><mrow><mo>∗</mo><mo>→</mo><mn>1</mn></mrow></msub><mo>≤</mo><msup><mi>α</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding=\"application/x-tex\">M_{h,m}^{+}M_{h,m}T_{h-1}=T_{h-1},\\qquad\\|M_{h,m}^{+}\\|_{\\ast\\to 1}\\leq\\alpha^{-1}</annotation></semantics></math>",
+    "meaning": "Match upper and lower episode counts for returning an ε-optimal policy with high probability. Keep the action count, horizon, revealing length and conditioning visible when comparing powers of S and O.",
+    "page": 9,
+    "paper": "pomdp",
+    "progress": [
+      {
+        "id": "FRL-002-E1",
+        "note": "The upper bound has a leading S²O factor and a further multiplier depending on the action count and the ratio S/O.",
+        "page": 4,
+        "paper": "pomdp",
+        "where": "Definition 1 and Theorem 3"
+      },
+      {
+        "id": "FRL-002-E2",
+        "note": "One branch of the lower bound scales as S to the three-halves times the square root of O. Its parameter restrictions and competing terms matter.",
+        "page": 5,
+        "paper": "pomdp",
+        "where": "Theorem 5"
+      }
+    ],
+    "related": [
+      "FRL-001",
+      "FRL-009"
+    ],
+    "revision": 1,
+    "setup": "Consider the paper’s m-step α-revealing processes for m ≥ 2. Each test matrix collects the laws of m observations under fixed strings of m − 1 actions. For each stage h ≤ H − m + 1, some generalized left inverse recovers the preceding transition image and satisfies the operator-norm bound below. The input norm takes the ℓ₁ norm over observation strings and then the ℓ₂ norm over action strings. S counts hidden states and O counts observations.",
+    "status": "Open question",
+    "tex": "M_{h,m}^{+}M_{h,m}T_{h-1}=T_{h-1},\\qquad\\|M_{h,m}^{+}\\|_{\\ast\\to 1}\\leq\\alpha^{-1}",
+    "title": "What does partial observability cost in episodes?",
+    "topic": "Partial observability",
+    "where": "§6.3 · closing the gaps",
+    "year": 2023
+  },
+  "sources": {
+    "pomdp": {
+      "authors": [
+        "Fan Chen",
+        "Huan Wang",
+        "Caiming Xiong",
+        "Song Mei",
+        "Yu Bai"
+      ],
+      "edition": "ICML · PMLR 202",
+      "pages": 58,
+      "sha256": "1750afaf20b09fee9e9d3715103eaf72ce4cba30869c027c57c4f5ca1cfe2ac1",
+      "title": "Lower Bounds for Learning in Revealing POMDPs",
+      "url": "https://proceedings.mlr.press/v202/chen23ae/chen23ae.pdf",
+      "year": 2023
+    }
+  }
+}
