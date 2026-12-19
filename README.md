@@ -6,6 +6,12 @@ Edition 2026.1 · Reviewed 19 Dec 2026
 
 Research questions in reinforcement learning, with published results, source locations and the assumptions behind each claim. The papers are the authors’ work. This archive records what those papers establish.
 
+## Published solution
+
+[**FRL-003 · Must longer horizons cost more episodes?**](solutions/FRL-003/v1/) · Wang, Du, Yang and Kakade · NeurIPS 2020
+
+With total reward capped at one, the episode bound can be independent of the horizon H. Each episode still takes H steps.
+
 ## Questions
 
 | ID | Question | Topic | Status |
