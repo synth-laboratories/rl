@@ -1,6 +1,6 @@
 # What is the price of an escape action?
 
-FRL-007 · Revision 1 · Open question · [FrontierRL](https://frontierrl.vercel.app/questions/frl-007.html)
+FRL-007 · Revision 1 · Open question · [FrontierRL](https://frontierrltheory.com/questions/frl-007.html)
 
 Planning › Stochastic shortest paths · Escape action · Transitions
 
@@ -27,4 +27,4 @@ Ending an episode does not give a way to visit arbitrary state-action pairs. Ide
 
 Liyu Chen, Andrea Tirinzoni, Matteo Pirotta, Alessandro Lazaric · [Reaching Goals is Hard: Settling the Sample Complexity of the Stochastic Shortest Path](<https://proceedings.mlr.press/v201/chen23a/chen23a.pdf#page=13>) · ALT · PMLR 201 · §§6–7 · Theorem 11 discussion, p. 13.
 
-[Question and source metadata](question.json) · [Evidence on FrontierRL](https://frontierrl.vercel.app/results#frl-007) · [All questions](../../../README.md)
+[Question and source metadata](question.json) · [Evidence on FrontierRL](https://frontierrltheory.com/results#frl-007) · [All questions](../../../README.md)

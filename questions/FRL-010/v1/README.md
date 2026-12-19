@@ -1,6 +1,6 @@
 # How much coverage do hybrid resets need?
 
-FRL-010 · Revision 1 · Open question · [FrontierRL](https://frontierrl.vercel.app/questions/frl-010.html)
+FRL-010 · Revision 1 · Open question · [FrontierRL](https://frontierrltheory.com/questions/frl-010.html)
 
 Exploration › Hybrid resets · Block MDPs · Episodes
 
@@ -27,4 +27,4 @@ Replacing class-relative coverage by coverage of every policy can substantially 
 
 Akshay Krishnamurthy, Gene Li, Ayush Sekhari · [The Role of Environment Access in Agnostic Reinforcement Learning](<https://arxiv.org/pdf/2504.05405v1#page=22>) · arXiv 2504.05405v1 · §7 · extending the positive result, p. 22.
 
-[Question and source metadata](question.json) · [Evidence on FrontierRL](https://frontierrl.vercel.app/results#frl-010) · [All questions](../../../README.md)
+[Question and source metadata](question.json) · [Evidence on FrontierRL](https://frontierrltheory.com/results#frl-010) · [All questions](../../../README.md)

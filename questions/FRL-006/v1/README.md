@@ -1,6 +1,6 @@
 # Do individual policy ratios suffice for quadratic accuracy scaling?
 
-FRL-006 · Revision 1 · Open question · [FrontierRL](https://frontierrl.vercel.app/questions/frl-006.html)
+FRL-006 · Revision 1 · Open question · [FrontierRL](https://frontierrltheory.com/questions/frl-006.html)
 
 Exploration › Density ratios · Online RL · Episodes
 
@@ -27,4 +27,4 @@ A construction that expands the weight class must count its new complexity. The 
 
 Philip Amortila, Dylan J. Foster, Nan Jiang, Ayush Sekhari, Tengyang Xie · [Harnessing Density Ratios for Online Reinforcement Learning](<https://arxiv.org/pdf/2401.09681v2#page=8>) · arXiv 2401.09681v2 · After Theorem 3.2 · pp. 7–8, p. 8.
 
-[Question and source metadata](question.json) · [Evidence on FrontierRL](https://frontierrl.vercel.app/results#frl-006) · [All questions](../../../README.md)
+[Question and source metadata](question.json) · [Evidence on FrontierRL](https://frontierrltheory.com/results#frl-006) · [All questions](../../../README.md)

@@ -27,4 +27,4 @@ For fixed state and action counts, accuracy and confidence, the resulting upper 
 
 The bound counts whole episodes. Multiplying by the number of steps per episode reintroduces the horizon. The guarantee does not predict the training time of a specific neural policy.
 
-[Question](../../../questions/FRL-003/v1/) · [Source record](provenance.json) · [Review method](../../../VERIFICATION.md) · [FrontierRL](https://frontierrl.vercel.app/results#frl-003)
+[Question](../../../questions/FRL-003/v1/) · [Source record](provenance.json) · [Review method](../../../VERIFICATION.md) · [FrontierRL](https://frontierrltheory.com/results#frl-003)

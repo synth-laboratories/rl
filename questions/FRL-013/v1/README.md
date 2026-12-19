@@ -1,6 +1,6 @@
 # Is there a sharp constant for transductive mistakes?
 
-FRL-013 · Revision 1 · Open question · [FrontierRL](https://frontierrl.vercel.app/questions/frl-013.html)
+FRL-013 · Revision 1 · Open question · [FrontierRL](https://frontierrltheory.com/questions/frl-013.html)
 
 Learning theory › Transductive prediction · Littlestone dimension · Mistakes
 
@@ -27,4 +27,4 @@ Bounding the ratio between two positive constants does not imply it converges. T
 
 Zachary Chase, Steve Hanneke, Shay Moran, Jonathan Shafer · [Optimal Mistake Bounds for Transductive Online Learning](<https://arxiv.org/pdf/2512.12567v1#page=15>) · arXiv 2512.12567v1 · §3 · question 3, p. 15.
 
-[Question and source metadata](question.json) · [Evidence on FrontierRL](https://frontierrl.vercel.app/results#frl-013) · [All questions](../../../README.md)
+[Question and source metadata](question.json) · [Evidence on FrontierRL](https://frontierrltheory.com/results#frl-013) · [All questions](../../../README.md)

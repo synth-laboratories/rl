@@ -1,6 +1,6 @@
 # How hard is it to compete with fast goal-reaching policies?
 
-FRL-012 · Revision 1 · Open question · [FrontierRL](https://frontierrl.vercel.app/questions/frl-012.html)
+FRL-012 · Revision 1 · Open question · [FrontierRL](https://frontierrltheory.com/questions/frl-012.html)
 
 Planning › Stochastic shortest paths · Expected hitting-time cap · Samples
 
@@ -27,4 +27,4 @@ The hitting-time constraint governs the comparator. Requiring the returned polic
 
 Liyu Chen, Andrea Tirinzoni, Matteo Pirotta, Alessandro Lazaric · [Reaching Goals is Hard: Settling the Sample Complexity of the Stochastic Shortest Path](<https://proceedings.mlr.press/v201/chen23a/chen23a.pdf#page=8>) · ALT · PMLR 201 · §3.3 · following Theorem 6, p. 8.
 
-[Question and source metadata](question.json) · [Evidence on FrontierRL](https://frontierrl.vercel.app/results#frl-012) · [All questions](../../../README.md)
+[Question and source metadata](question.json) · [Evidence on FrontierRL](https://frontierrltheory.com/results#frl-012) · [All questions](../../../README.md)

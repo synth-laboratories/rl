@@ -1,6 +1,6 @@
 # Must longer horizons cost more episodes?
 
-FRL-003 · Revision 1 · Answered · [FrontierRL](https://frontierrl.vercel.app/questions/frl-003.html)
+FRL-003 · Revision 1 · Answered · [FrontierRL](https://frontierrltheory.com/questions/frl-003.html)
 
 Planning › Sample complexity · Tabular MDP · Episodes
 
@@ -28,4 +28,4 @@ An episode still costs H interactions. The statement leaves room for long horizo
 
 Nan Jiang, Alekh Agarwal · [Open Problem: The Dependence of Sample Complexity Lower Bounds on Planning Horizon](<https://proceedings.mlr.press/v75/jiang18a/jiang18a.pdf#page=2>) · COLT · PMLR 75 · §2 · problem statement, p. 2.
 
-[Question and source metadata](question.json) · [Evidence on FrontierRL](https://frontierrl.vercel.app/results#frl-003) · [All questions](../../../README.md)
+[Question and source metadata](question.json) · [Evidence on FrontierRL](https://frontierrltheory.com/results#frl-003) · [All questions](../../../README.md)

@@ -1,6 +1,6 @@
 # FrontierRL
 
-[Research library](https://frontierrl.vercel.app/) · [Open questions](https://frontierrl.vercel.app/?scope=open#questions) · [Results](https://frontierrl.vercel.app/results) · [Data](https://frontierrl.vercel.app/data)
+[Research library](https://frontierrltheory.com/) · [Open questions](https://frontierrltheory.com/?scope=open#questions) · [Results](https://frontierrltheory.com/results) · [Data](https://frontierrltheory.com/data)
 
 Edition 2026.1 · Reviewed 19 Dec 2026
 

@@ -1,6 +1,6 @@
 # How much faster can parallel walks cover a graph?
 
-FRL-004 · Revision 1 · Conjecture · [FrontierRL](https://frontierrl.vercel.app/questions/frl-004.html)
+FRL-004 · Revision 1 · Conjecture · [FrontierRL](https://frontierrltheory.com/questions/frl-004.html)
 
 Markov chains › Parallel cover time · Independent walks · Elapsed time
 
@@ -27,4 +27,4 @@ The question compares arbitrary stationary teams. Replacing the smaller team by 
 
 Jonathan Hermon, Perla Sousi · [Covering a graph with independent walks](<https://arxiv.org/pdf/2104.00665v3#page=4>) · arXiv 2104.00665v3 · 2025 revision · Conjecture 1.9 · equation 1.2, p. 4.
 
-[Question and source metadata](question.json) · [Evidence on FrontierRL](https://frontierrl.vercel.app/results#frl-004) · [All questions](../../../README.md)
+[Question and source metadata](question.json) · [Evidence on FrontierRL](https://frontierrltheory.com/results#frl-004) · [All questions](../../../README.md)

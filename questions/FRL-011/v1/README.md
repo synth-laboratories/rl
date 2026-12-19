@@ -1,6 +1,6 @@
 # Can a fixed rollout length replace a fixed team size?
 
-FRL-011 · Revision 1 · Conjecture · [FrontierRL](https://frontierrl.vercel.app/questions/frl-011.html)
+FRL-011 · Revision 1 · Conjecture · [FrontierRL](https://frontierrltheory.com/questions/frl-011.html)
 
 Markov chains › Cover time · Fixed-length walks · Number of paths
 
@@ -27,4 +27,4 @@ Time until coverage with a fixed team is random. Here path duration is fixed in 
 
 Jonathan Hermon, Perla Sousi · [Covering a graph with independent walks](<https://arxiv.org/pdf/2104.00665v3#page=4>) · arXiv 2104.00665v3 · 2025 revision · Conjecture 1.10 · equation 1.6, p. 4.
 
-[Question and source metadata](question.json) · [Evidence on FrontierRL](https://frontierrl.vercel.app/results#frl-011) · [All questions](../../../README.md)
+[Question and source metadata](question.json) · [Evidence on FrontierRL](https://frontierrltheory.com/results#frl-011) · [All questions](../../../README.md)

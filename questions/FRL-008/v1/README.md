@@ -1,6 +1,6 @@
 # Can a small domain preserve the transductive advantage?
 
-FRL-008 · Revision 1 · Open question · [FrontierRL](https://frontierrl.vercel.app/questions/frl-008.html)
+FRL-008 · Revision 1 · Open question · [FrontierRL](https://frontierrltheory.com/questions/frl-008.html)
 
 Learning theory › Transductive prediction · Finite domains · Mistakes
 
@@ -27,4 +27,4 @@ Small input domain, small hypothesis class and fast computation are distinct con
 
 Zachary Chase, Steve Hanneke, Shay Moran, Jonathan Shafer · [Optimal Mistake Bounds for Transductive Online Learning](<https://arxiv.org/pdf/2512.12567v1#page=15>) · arXiv 2512.12567v1 · §3 · question 2, p. 15.
 
-[Question and source metadata](question.json) · [Evidence on FrontierRL](https://frontierrl.vercel.app/results#frl-008) · [All questions](../../../README.md)
+[Question and source metadata](question.json) · [Evidence on FrontierRL](https://frontierrltheory.com/results#frl-008) · [All questions](../../../README.md)

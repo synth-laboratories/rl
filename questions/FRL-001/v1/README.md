@@ -1,6 +1,6 @@
 # Do realizability and coverage suffice for online exploration?
 
-FRL-001 · Revision 1 · Conjecture · [FrontierRL](https://frontierrl.vercel.app/questions/frl-001.html)
+FRL-001 · Revision 1 · Conjecture · [FrontierRL](https://frontierrltheory.com/questions/frl-001.html)
 
 Exploration › Function approximation · Online RL · Episodes
 
@@ -27,4 +27,4 @@ A reset changes the data the learner can collect. A supplied ratio class changes
 
 Zakaria Mhammedi, Dylan J. Foster, Alexander Rakhlin · [The Power of Resets in Online Reinforcement Learning](<https://arxiv.org/pdf/2404.15417v2#page=14>) · arXiv 2404.15417v2 · §5 · first question, p. 14.
 
-[Question and source metadata](question.json) · [Evidence on FrontierRL](https://frontierrl.vercel.app/results#frl-001) · [All questions](../../../README.md)
+[Question and source metadata](question.json) · [Evidence on FrontierRL](https://frontierrltheory.com/results#frl-001) · [All questions](../../../README.md)

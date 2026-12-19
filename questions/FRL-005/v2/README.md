@@ -1,6 +1,6 @@
 # What sets the speed of softmax policy gradient?
 
-FRL-005 · Revision 2 · Open question · [FrontierRL](https://frontierrl.vercel.app/questions/frl-005.html)
+FRL-005 · Revision 2 · Open question · [FrontierRL](https://frontierrltheory.com/questions/frl-005.html)
 
 Optimization › Softmax policy gradient · Bandits · Reward shortfall
 
@@ -28,4 +28,4 @@ A fixed-instance limit allows the time to approach it to depend on the rewards. 
 
 Jincheng Mei, Chenjun Xiao, Csaba Szepesvári, Dale Schuurmans · [On the Global Convergence Rates of Softmax Policy Gradient Methods](<https://arxiv.org/pdf/2005.06392v3#page=9>) · arXiv 2005.06392v3 · Remark 5 · bandit example, p. 9.
 
-[Question and source metadata](question.json) · [Evidence on FrontierRL](https://frontierrl.vercel.app/results#frl-005) · [All questions](../../../README.md)
+[Question and source metadata](question.json) · [Evidence on FrontierRL](https://frontierrltheory.com/results#frl-005) · [All questions](../../../README.md)

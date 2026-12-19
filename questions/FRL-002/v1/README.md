@@ -1,6 +1,6 @@
 # What does partial observability cost in episodes?
 
-FRL-002 · Revision 1 · Open question · [FrontierRL](https://frontierrl.vercel.app/questions/frl-002.html)
+FRL-002 · Revision 1 · Open question · [FrontierRL](https://frontierrltheory.com/questions/frl-002.html)
 
 Partial observability › Revealing POMDPs · Hidden states · Episodes
 
@@ -27,4 +27,4 @@ Recovering transition parameters or bounding online regret answers a different s
 
 Fan Chen, Huan Wang, Caiming Xiong, Song Mei, Yu Bai · [Lower Bounds for Learning in Revealing POMDPs](<https://proceedings.mlr.press/v202/chen23ae/chen23ae.pdf#page=9>) · ICML · PMLR 202 · §6.3 · closing the gaps, p. 9.
 
-[Question and source metadata](question.json) · [Evidence on FrontierRL](https://frontierrl.vercel.app/results#frl-002) · [All questions](../../../README.md)
+[Question and source metadata](question.json) · [Evidence on FrontierRL](https://frontierrltheory.com/results#frl-002) · [All questions](../../../README.md)

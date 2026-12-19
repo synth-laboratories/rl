@@ -1,6 +1,6 @@
 # Can one trajectory reveal the mixing rate?
 
-FRL-009 · Revision 1 · Open question · [FrontierRL](https://frontierrl.vercel.app/questions/frl-009.html)
+FRL-009 · Revision 1 · Open question · [FrontierRL](https://frontierrltheory.com/questions/frl-009.html)
 
 Markov chains › Mixing rates · One trajectory · Relative error
 
@@ -27,4 +27,4 @@ A constant-factor estimate controls a different accuracy regime. Results for add
 
 Geoffrey Wolfer, Aryeh Kontorovich · [Improved Estimation of Relaxation Time in Non-reversible Markov Chains](<https://arxiv.org/pdf/2209.00175v3#page=13>) · arXiv 2209.00175v3 · Open problem 2.1, p. 13.
 
-[Question and source metadata](question.json) · [Evidence on FrontierRL](https://frontierrl.vercel.app/results#frl-009) · [All questions](../../../README.md)
+[Question and source metadata](question.json) · [Evidence on FrontierRL](https://frontierrltheory.com/results#frl-009) · [All questions](../../../README.md)
