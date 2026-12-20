@@ -1,0 +1,127 @@
+{
+  "archived_at": "2026-12-19T23:30:26Z",
+  "authors": [
+    "Ruosong Wang",
+    "Simon S. Du",
+    "Lin F. Yang",
+    "Sham M. Kakade"
+  ],
+  "edition": "2026.2",
+  "evidence": [
+    {
+      "id": "FRL-003-E1",
+      "note": "Wang, Du, Yang and Kakade reduced the horizon dependence to logarithmic factors, ruling out every fixed positive power.",
+      "page": 2,
+      "paper": "polylog",
+      "where": "Theorem 1.1"
+    },
+    {
+      "id": "FRL-003-E2",
+      "note": "Li, Wang and Yang removed the remaining horizon dependence. Their bound can grow exponentially with the number of states.",
+      "page": 44,
+      "paper": "independent",
+      "where": "Corollary 5.11"
+    },
+    {
+      "id": "FRL-003-E3",
+      "note": "Zhang, Ji and Du obtained a horizon-independent episode guarantee polynomial in the state and action counts for known deterministic rewards.",
+      "page": 2,
+      "paper": "polynomial",
+      "where": "Theorem 1 and PAC conversion"
+    },
+    {
+      "id": "FRL-003-E4",
+      "note": "Li and Yang obtained Õ(S²A/ε² + S⁹A³/ε) episodes for stochastic rewards with a fixed start state. Assumption 3.3 bounds the expected sum of absolute rewards from each reachable state.",
+      "page": 7,
+      "paper": "stochastic",
+      "where": "Theorem 6.1 and Remark 6.2"
+    }
+  ],
+  "first_version": {
+    "date": "2020-05-01",
+    "pdf": "https://arxiv.org/pdf/2005.00527v1",
+    "sha256": "9e8f1ee41132defa784f7a5b65d6e3d6443a0cd925f2d7eeda9f4d5505b7b3c8"
+  },
+  "id": "FRL-003",
+  "kind": "Published solution",
+  "original_archive_commit": "b7c16d4c889a59579c78777c3b50b404f442d8f1",
+  "papers": {
+    "independent": {
+      "authors": [
+        "Yuanzhi Li",
+        "Ruosong Wang",
+        "Lin F. Yang"
+      ],
+      "edition": "arXiv 2111.00633v1",
+      "pages": 56,
+      "sha256": "52974efe6ed8a0bcba7e72749e037cb7eb19df64bc67738b1f32e98bfc55d939",
+      "title": "Settling the Horizon-Dependence of Sample Complexity in Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2111.00633v1",
+      "year": 2021
+    },
+    "polylog": {
+      "authors": [
+        "Ruosong Wang",
+        "Simon S. Du",
+        "Lin F. Yang",
+        "Sham M. Kakade"
+      ],
+      "edition": "arXiv 2005.00527v2",
+      "pages": 19,
+      "sha256": "f1cf4050d933b9172334d8268b1a79743919cd3ff481fd4db3001bbde859de77",
+      "title": "Is Long Horizon Reinforcement Learning More Difficult Than Short Horizon Reinforcement Learning?",
+      "url": "https://arxiv.org/pdf/2005.00527v2",
+      "year": 2020
+    },
+    "polynomial": {
+      "authors": [
+        "Zihan Zhang",
+        "Xiangyang Ji",
+        "Simon S. Du"
+      ],
+      "edition": "COLT · PMLR 178",
+      "pages": 47,
+      "sha256": "b460730692b3728b0b70cfc2deb0268069462c1714560800360d3fdbd904f456",
+      "title": "Horizon-Free Reinforcement Learning in Polynomial Time: the Power of Stationary Policies",
+      "url": "https://proceedings.mlr.press/v178/zhang22a/zhang22a.pdf",
+      "year": 2022
+    },
+    "stochastic": {
+      "authors": [
+        "Shengshi Li",
+        "Lin F. Yang"
+      ],
+      "edition": "ICML · PMLR 202",
+      "pages": 32,
+      "sha256": "ec7a9326c30117b196ab90fc06902ca565bf9b2c314ca46efca5e8b441760fca",
+      "title": "Horizon-Free Learning for Markov Decision Processes and Games: Stochastically Bounded Rewards and Improved Bounds",
+      "url": "https://proceedings.mlr.press/v202/li23ak/li23ak.pdf",
+      "year": 2023
+    }
+  },
+  "publication": {
+    "locators": [
+      "Theorem 1.1, p. 2",
+      "Theorem 4.1, p. 5"
+    ],
+    "pdf": "https://proceedings.neurips.cc/paper/2020/file/6734fa703f6633ab896eecbdfad8953a-Paper.pdf",
+    "sha256": "f2db253c11248e73cbf0224bfc58b9c1e32c907e11e18eaa52738b6702e81263",
+    "title": "Is Long Horizon RL More Difficult Than Short Horizon RL?"
+  },
+  "question": {
+    "authors": [
+      "Nan Jiang",
+      "Alekh Agarwal"
+    ],
+    "edition": "COLT · PMLR 75",
+    "pages": 4,
+    "sha256": "72fdc8529d2fb084901b4f090152189aa2d9f2f94fc89867d1146a04b701abd2",
+    "title": "Open Problem: The Dependence of Sample Complexity Lower Bounds on Planning Horizon",
+    "url": "https://proceedings.mlr.press/v75/jiang18a/jiang18a.pdf",
+    "year": 2018
+  },
+  "review": "Literature and source check",
+  "reviewed": "2026-12-20",
+  "revision": 2,
+  "venue": "NeurIPS 2020"
+}

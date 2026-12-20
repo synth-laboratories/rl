@@ -1,0 +1,87 @@
+{
+  "edition": "2026.2",
+  "posed": "2025-04-07",
+  "question": {
+    "boundary": "Replacing class-relative coverage by coverage of every policy can substantially enlarge the coefficient. Removing either reset capability also changes the problem.",
+    "id": "FRL-010",
+    "lead": "Can an agent compete with the best policy in a supplied class using coverage of that class alone?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>C</mi><mrow><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">c</mi></mrow></msub><mo>=</mo><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>π</mi><mo>∈</mo><mi mathvariant=\"normal\">Π</mi><mo separator=\"true\">,</mo><mi>h</mi></mrow></munder><msub><mrow><mo fence=\"true\">∥</mo><msubsup><mi>d</mi><mi>h</mi><mi>π</mi></msubsup><mi mathvariant=\"normal\">/</mi><msub><mi>μ</mi><mi>h</mi></msub><mo fence=\"true\">∥</mo></mrow><mi mathvariant=\"normal\">∞</mi></msub></mrow><annotation encoding=\"application/x-tex\">C_{\\rm conc}=\\sup_{\\pi\\in\\Pi,h}\\left\\|d_h^\\pi/\\mu_h\\right\\|_\\infty</annotation></semantics></math>",
+    "meaning": "Here dₕ is the occupancy law on observations from an ordinary start. Can the learner, with probability at least 1 − δ, match the best value in Π to within ε using polynomially many partial trajectories in C_conc, S, A, H, 1/ε, log |Π| and log(1/δ)? The output policy may lie outside Π.",
+    "page": 22,
+    "paper": "concentration",
+    "progress": [
+      {
+        "id": "FRL-010-E1",
+        "note": "The known guarantee requires μ to dominate one-step successor laws uniformly over every predecessor observation and action, even those rarely visited by Π.",
+        "page": 9,
+        "paper": "concentration",
+        "where": "Definition 5 and Theorem 4"
+      },
+      {
+        "id": "FRL-010-E2",
+        "note": "PSDP achieves a bound under ordinary concentrability and distributional resets when Π satisfies policy completeness.",
+        "page": 7,
+        "paper": "concentration",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-010-E3",
+        "note": "Li reports an exponential lower bound with distributional resets alone for proper deterministic learners. The preprint sketches the information argument. Hybrid learners can also revisit observations.",
+        "page": 2,
+        "paper": "muvone",
+        "where": "Theorem 1 and proof sketch on p. 3"
+      },
+      {
+        "id": "FRL-010-E4",
+        "note": "With distributional resets alone, an agnostic family with C_conc = 6 requires exponentially many samples in H for a proper deterministic learner at error 1/16. Hybrid access includes a local simulator.",
+        "page": 8,
+        "paper": "concentration",
+        "where": "Theorem 3"
+      }
+    ],
+    "related": [
+      "FRL-001",
+      "FRL-006",
+      "FRL-019",
+      "FRL-020"
+    ],
+    "revision": 2,
+    "setup": "Use a layered Block MDP with S latent states, disjoint observation supports, a known fixed initial latent state and total reward in [0,1]. The learner receives a finite policy class Π. It can collect ordinary trajectories, start at stage h from a fresh observation drawn from μₕ, or reset to an observation it has seen. Each μₕ comes from a distribution over that layer’s latent states followed by emission. No decoder class or policy completeness is assumed.",
+    "status": "Open question",
+    "tex": "C_{\\rm conc}=\\sup_{\\pi\\in\\Pi,h}\\left\\|d_h^\\pi/\\mu_h\\right\\|_\\infty",
+    "title": "How much coverage do hybrid resets need?",
+    "topic": "Exploration",
+    "where": "§7 · extending the positive result",
+    "year": 2025
+  },
+  "source_versions": {
+    "concentration": "2025-04-07",
+    "muvone": "2026-08-07"
+  },
+  "sources": {
+    "concentration": {
+      "authors": [
+        "Akshay Krishnamurthy",
+        "Gene Li",
+        "Ayush Sekhari"
+      ],
+      "edition": "arXiv 2504.05405v1",
+      "pages": 81,
+      "sha256": "3714e77c10a5cd11b13fc424593d50faa386359ccc81827dd5c2dae2e6fb8b10",
+      "title": "The Role of Environment Access in Agnostic Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2504.05405v1",
+      "year": 2025
+    },
+    "muvone": {
+      "authors": [
+        "Gene Li"
+      ],
+      "edition": "arXiv 2608.07772v1",
+      "pages": 9,
+      "sha256": "a176b2ad2626df9ebf41dee2087292f444dc992e6c8a80c75daa18896f084616",
+      "title": "The Sample Complexity of Policy Learning with µ-Resets",
+      "url": "https://arxiv.org/pdf/2608.07772v1",
+      "year": 2026
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "edition": "2026.2",
+  "posed": "2024-10-23",
+  "question": {
+    "boundary": "This question keeps the stronger one-step condition fixed. Weakening that condition to occupancy coverage poses a separate question.",
+    "id": "FRL-020",
+    "lead": "Even when all successor distributions are covered, the known episode bound still depends weakly on the size of the hidden world.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>C</mi><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">u</mi><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">h</mi></mrow></msub><mo>=</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>h</mi></munder><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><msub><mi>μ</mi><mi>h</mi></msub></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi><mo separator=\"true\">,</mo><msup><mi>s</mi><mo mathvariant=\"normal\">′</mo></msup></mrow></munder><mfrac><mrow><msub><mi>P</mi><mrow><mi>h</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy=\"false\">(</mo><msup><mi>s</mi><mo mathvariant=\"normal\">′</mo></msup><mo>∣</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi><mo stretchy=\"false\">)</mo></mrow><mrow><msub><mi>μ</mi><mi>h</mi></msub><mo stretchy=\"false\">(</mo><msup><mi>s</mi><mo mathvariant=\"normal\">′</mo></msup><mo stretchy=\"false\">)</mo></mrow></mfrac></mrow><annotation encoding=\"application/x-tex\">C_{\\rm push}=\\max_h\\inf_{\\mu_h}\\sup_{s,a,s^\\prime}\\frac{P_{h-1}(s^\\prime\\mid s,a)}{\\mu_h(s^\\prime)}</annotation></semantics></math>",
+    "meaning": "Can the episode count be polynomial in C_push, the action count, H, the logarithms of the model and decoder counts, 1/ε and log(1/δ), with no further dependence on |S|? The target is ε-optimality with probability at least 1 − δ.",
+    "page": 7,
+    "paper": "latent",
+    "progress": [
+      {
+        "id": "FRL-020-E1",
+        "note": "For the base models, direct latent-state observations give a sample bound without an extra state count.",
+        "page": 7,
+        "paper": "latent",
+        "where": "Theorem 3.2 · part 1"
+      },
+      {
+        "id": "FRL-020-E2",
+        "note": "With an unknown decoder the proved polynomial bound also takes log log |S| as an argument. Appendix E.1 gives the proof.",
+        "page": 7,
+        "paper": "latent",
+        "where": "Theorem 3.2 · part 2"
+      }
+    ],
+    "related": [
+      "FRL-019",
+      "FRL-010",
+      "FRL-006"
+    ],
+    "revision": 1,
+    "setup": "Start with a finite class of H-step MDPs on latent states S. Rewards are nonnegative and total reward is at most one per episode. Each hidden state emits a rich observation, with disjoint supports for distinct states. A known finite decoder class Φ contains the true map back to latent states. The learner sees only observations, actions and rewards in ordinary episodes. It receives no state labels or intermediate resets. In every base model the one-step transition to each layer is dominated by a distribution over that layer, uniformly over predecessor states and actions. Use the initial law at the first layer.",
+    "status": "Open question",
+    "tex": "C_{\\rm push}=\\max_h\\inf_{\\mu_h}\\sup_{s,a,s^\\prime}\\frac{P_{h-1}(s^\\prime\\mid s,a)}{\\mu_h(s^\\prime)}",
+    "title": "Can the latent state count disappear from the episode bound?",
+    "topic": "Exploration",
+    "where": "Discussion after Theorem 3.2",
+    "year": 2024
+  },
+  "source_versions": {
+    "latent": "2024-10-23"
+  },
+  "sources": {
+    "latent": {
+      "authors": [
+        "Philip Amortila",
+        "Dylan J. Foster",
+        "Nan Jiang",
+        "Akshay Krishnamurthy",
+        "Zakaria Mhammedi"
+      ],
+      "edition": "arXiv 2410.17904v1",
+      "pages": 80,
+      "sha256": "bf0f38df5800b87d25325e13b5b7c33b0fc58c9ecc194923bde203cf56acb8bb",
+      "title": "Reinforcement Learning under Latent Dynamics: Toward Statistical and Algorithmic Modularity",
+      "url": "https://arxiv.org/pdf/2410.17904v1",
+      "year": 2024
+    }
+  }
+}

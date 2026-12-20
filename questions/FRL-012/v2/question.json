@@ -1,0 +1,83 @@
+{
+  "edition": "2026.2",
+  "posed": "2022-10-10",
+  "question": {
+    "boundary": "The returned policy can exceed the time cap. If there is no comparator, its cost is infinite. The ordinary optimality case leaves open what happens when the time cap binds.",
+    "id": "FRL-012",
+    "lead": "What sample lower bound applies when the policy used as a benchmark has a cap on its expected time to reach the goal?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mi>V</mi><mover accent=\"true\"><mi>π</mi><mo stretchy=\"true\">^</mo></mover></msup><mo stretchy=\"false\">(</mo><mi>s</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><msup><mi>V</mi><mrow><mo>⋆</mo><mo separator=\"true\">,</mo><mi>T</mi></mrow></msup><mo stretchy=\"false\">(</mo><mi>s</mi><mo stretchy=\"false\">)</mo><mo>+</mo><mi>ε</mi><mspace width=\"2em\"/><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">∀</mi><mi>s</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">V^{\\widehat\\pi}(s)\\le V^{\\star,T}(s)+\\varepsilon\\qquad(\\forall s)</annotation></semantics></math>",
+    "meaning": "Compare against stationary policies whose expected hitting time from every state is at most T. Write V⋆,ᵀ for their pointwise infimum cost and B⋆,ᵀ for its maximum over states. When min(T‡, T̄) is finite, what sample lower bound applies? With probability at least 1 − δ the learner must stop within budget and meet the displayed guarantee in every state.",
+    "page": 8,
+    "paper": "escape",
+    "progress": [
+      {
+        "id": "FRL-012-E1",
+        "note": "With c_min = 0 and T̄ infinite, the lower bound scales as T (B⋆,ᵀ)² SA log(1/δ)/ε² on the parameter range of Theorem 6. This regime leaves both time bounds infinite.",
+        "page": 8,
+        "paper": "escape",
+        "where": "Definitions 4–5 on pp. 7–8 and Theorem 6"
+      },
+      {
+        "id": "FRL-012-E2",
+        "note": "The leading sufficient budget is Õ(min(T‡, T) (B⋆,ᵀ)² SA/ε²). When T lies below the smallest attainable worst-state hitting time the theorem also treats infeasibility, with Õ(S²AT) samples.",
+        "page": 10,
+        "paper": "escape",
+        "where": "Theorem 8"
+      },
+      {
+        "id": "FRL-012-E3",
+        "note": "The first version already singles out the missing lower bound when at least one of T‡ and T̄ is finite.",
+        "page": 8,
+        "paper": "ssp",
+        "where": "Discussion after Theorem 6"
+      }
+    ],
+    "related": [
+      "FRL-007",
+      "FRL-003",
+      "FRL-017"
+    ],
+    "revision": 2,
+    "setup": "Consider a finite stochastic shortest-path problem with an absorbing zero-cost goal, known costs between c_min and one elsewhere, and unknown transitions. A simulator gives independent samples at any state and action. Assume a proper stationary optimum with worst expected cost B⋆ ≥ 1 and worst expected hitting time T⋆. Let T̄ ≥ T⋆ be a supplied bound or infinity. Write T‡ = B⋆/c_min, infinite when c_min is zero. Fix 1 ≤ T ≤ T̄.",
+    "status": "Open question",
+    "tex": "V^{\\widehat\\pi}(s)\\le V^{\\star,T}(s)+\\varepsilon\\qquad(\\forall s)",
+    "title": "How hard is it to compete with fast goal-reaching policies?",
+    "topic": "Planning",
+    "where": "§3.3 · following Theorem 6",
+    "year": 2022
+  },
+  "source_versions": {
+    "escape": "2023-02",
+    "ssp": "2022-10-10"
+  },
+  "sources": {
+    "escape": {
+      "authors": [
+        "Liyu Chen",
+        "Andrea Tirinzoni",
+        "Matteo Pirotta",
+        "Alessandro Lazaric"
+      ],
+      "edition": "ALT · PMLR 201",
+      "pages": 48,
+      "sha256": "3f97a421fa3619f678ee7ec949b79f16b2ca1e6ee3c11a10906ac12a51d95da5",
+      "title": "Reaching Goals is Hard: Settling the Sample Complexity of the Stochastic Shortest Path",
+      "url": "https://proceedings.mlr.press/v201/chen23a/chen23a.pdf",
+      "year": 2023
+    },
+    "ssp": {
+      "authors": [
+        "Liyu Chen",
+        "Andrea Tirinzoni",
+        "Matteo Pirotta",
+        "Alessandro Lazaric"
+      ],
+      "edition": "arXiv 2210.04946v1",
+      "pages": 46,
+      "sha256": "de055c2352b46083832ba21e5de3c1d436118dae8efc5aa14ef997ff8e83ee3e",
+      "title": "Reaching Goals is Hard: Settling the Sample Complexity of the Stochastic Shortest Path",
+      "url": "https://arxiv.org/pdf/2210.04946v1",
+      "year": 2022
+    }
+  }
+}

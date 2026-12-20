@@ -1,0 +1,82 @@
+{
+  "edition": "2026.2",
+  "posed": "2025-12-03",
+  "question": {
+    "boundary": "The learner has no computational restriction. A small domain, an efficient algorithm and a sharp leading constant are three separate requirements.",
+    "id": "FRL-008",
+    "lead": "A learner sees every input before predicting the first label. How small can the input domain be while retaining the best separation from ordinary online learning?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∣</mi><msub><mi>X</mi><mi>d</mi></msub><mi mathvariant=\"normal\">∣</mi><mo>≤</mo><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>d</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>M</mi><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">r</mi></mrow></msub><mo stretchy=\"false\">(</mo><msub><mi mathvariant=\"script\">H</mi><mi>d</mi></msub><mo stretchy=\"false\">)</mo><mo>=</mo><mi>O</mi><mo stretchy=\"false\">(</mo><msqrt><mi>d</mi></msqrt><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">|X_d|\\leq\\operatorname{poly}(d),\\qquad M_{\\rm tr}(\\mathcal H_d)=O(\\sqrt d)</annotation></semantics></math>",
+    "meaning": "For every sufficiently large Littlestone dimension d, is there a class of dimension d on a domain polynomial in d that achieves at most a universal constant times √d mistakes? The guarantee must hold uniformly over the sequence length.",
+    "page": 15,
+    "paper": "transductive",
+    "progress": [
+      {
+        "id": "FRL-008-E1",
+        "note": "Every class of sufficiently large Littlestone dimension d forces at least √d/10 mistakes in this game.",
+        "page": 19,
+        "paper": "transductive",
+        "where": "Theorem 6.1"
+      },
+      {
+        "id": "FRL-008-E2",
+        "note": "For each d ≥ 43 the authors construct a class on 2ᵈ − 1 inputs with at most 48√d mistakes, uniformly in n.",
+        "page": 30,
+        "paper": "transductive",
+        "where": "Theorem 8.1"
+      },
+      {
+        "id": "FRL-008-E3",
+        "note": "The conference version asks whether a polynomial-size domain can attain the same order of mistakes.",
+        "page": 10,
+        "paper": "crossdomain",
+        "where": "Open questions · item 2"
+      }
+    ],
+    "related": [
+      "FRL-013",
+      "FRL-005"
+    ],
+    "revision": 2,
+    "setup": "For a class of total binary functions on X, the learner sees the ordered sequence of n inputs before play. It predicts each label deterministically. Labels can be chosen adaptively, provided a single function in the class fits them all. For each n minimize worst-case mistakes over learners, then take the supremum over all finite n. Call this number M_tr.",
+    "status": "Open question",
+    "tex": "|X_d|\\leq\\operatorname{poly}(d),\\qquad M_{\\rm tr}(\\mathcal H_d)=O(\\sqrt d)",
+    "title": "Can a small domain preserve the transductive advantage?",
+    "topic": "Learning theory",
+    "where": "§3 · question 2",
+    "year": 2025
+  },
+  "source_versions": {
+    "crossdomain": "2025-12-03",
+    "transductive": "2025-12-14"
+  },
+  "sources": {
+    "crossdomain": {
+      "authors": [
+        "Zachary Chase",
+        "Steve Hanneke",
+        "Shay Moran",
+        "Jonathan Shafer"
+      ],
+      "edition": "NeurIPS 2025",
+      "pages": 45,
+      "sha256": "c07a7c2982fb20e1c732bf424d4bb0f802721c715b6329363b595a839b51c9f5",
+      "title": "Optimal Mistake Bounds for Transductive Online Learning",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/df59090e951681e0f98d40f131c4b628-Paper-Conference.pdf",
+      "year": 2025
+    },
+    "transductive": {
+      "authors": [
+        "Zachary Chase",
+        "Steve Hanneke",
+        "Shay Moran",
+        "Jonathan Shafer"
+      ],
+      "edition": "arXiv 2512.12567v1",
+      "pages": 51,
+      "sha256": "6f6a1067e1e38fc4b2d21996e60b119b27b3113ba7cda47fb0258a44e1293d15",
+      "title": "Optimal Mistake Bounds for Transductive Online Learning",
+      "url": "https://arxiv.org/pdf/2512.12567v1",
+      "year": 2025
+    }
+  }
+}

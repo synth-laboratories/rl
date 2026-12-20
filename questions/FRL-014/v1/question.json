@@ -1,0 +1,60 @@
+{
+  "edition": "2026.2",
+  "posed": "2026-11-06",
+  "question": {
+    "boundary": "The memory limit applies to information carried between decisions. A read-only copy of the full history would remove that restriction. Computational hardness for finding a policy alone gives no lower bound on its memory.",
+    "id": "FRL-014",
+    "lead": "A planner knows the model and has unlimited time. How much information about the past must its policy retain while acting?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>B</mi><mo>=</mo><mrow><mo fence=\"true\">⌈</mo><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mi mathvariant=\"normal\">∣</mi><mi>M</mi><mi mathvariant=\"normal\">∣</mi><mo fence=\"true\">⌉</mo></mrow><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msup><mi>V</mi><mo>⋆</mo></msup><mo>−</mo><msup><mi>V</mi><mi>π</mi></msup><mo>≤</mo><mi>ε</mi></mrow><annotation encoding=\"application/x-tex\">B=\\left\\lceil\\log_2 |M|\\right\\rceil,\\qquad V^\\star-V^\\pi\\le\\varepsilon</annotation></semantics></math>",
+    "meaning": "For each sensor condition, what is the worst-case minimum B? A finite controller has an internal message in M between decisions. It can use the stage, current observation and randomization. The benchmark may use the whole history. Is the known upper bound of order (log K)² tight?",
+    "page": 13,
+    "paper": "decodable",
+    "progress": [
+      {
+        "id": "FRL-014-E1",
+        "note": "The number of states of the constructed controller implies an O((log K)²) bound on the number of bits at fixed error and decoding parameter. Appendix A.10 on p. 20 derandomizes the controller.",
+        "page": 12,
+        "paper": "decodable",
+        "where": "§4.3 and equation (9)"
+      },
+      {
+        "id": "FRL-014-E2",
+        "note": "The preprint relates observability to decoding and states the memory question separately from the time needed to plan.",
+        "page": 13,
+        "paper": "decodable",
+        "where": "Theorem 5 and §6"
+      }
+    ],
+    "related": [
+      "FRL-015",
+      "FRL-002",
+      "FRL-017"
+    ],
+    "revision": 1,
+    "setup": "Bound the horizon H and the numbers of hidden states S, actions A and observations O by K. Kernels may depend on the stage. Rewards in [0,1] depend on observations and are summed from stage 2 through H. Fix a positive additive tolerance ε. The first decision has no observation. At each later stage a possibly randomized decoder identifies every state from its observation with conditional probability at least a fixed ρ above zero. Consider also the separate ℓ₁ and ℓ₂ observability variants.",
+    "status": "Open question",
+    "tex": "B=\\left\\lceil\\log_2 |M|\\right\\rceil,\\qquad V^\\star-V^\\pi\\le\\varepsilon",
+    "title": "How many bits must a controller remember?",
+    "topic": "Partial observability",
+    "where": "§6 · memory requirements",
+    "year": 2026
+  },
+  "source_versions": {
+    "decodable": "2026-11-06"
+  },
+  "sources": {
+    "decodable": {
+      "authors": [
+        "Oliver Dobson",
+        "Varun Jog",
+        "Chun Hei Michael Shiu"
+      ],
+      "edition": "arXiv 2611.09778v1",
+      "pages": 32,
+      "sha256": "35a1e9f569693186f85a187322e3d5f3290b6406be39e4674a57e3e050a10739",
+      "title": "Quasipolynomial-Time Planning for Decodable POMDPs",
+      "url": "https://arxiv.org/pdf/2611.09778v1",
+      "year": 2026
+    }
+  }
+}

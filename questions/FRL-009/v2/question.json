@@ -1,0 +1,78 @@
+{
+  "edition": "2026.2",
+  "posed": "2022-09-01",
+  "question": {
+    "boundary": "The target is the pseudo-spectral gap itself. Estimating total variation mixing time or estimating a gap to additive accuracy can require different information.",
+    "id": "FRL-009",
+    "lead": "How does the length of a trajectory needed for relative precision depend on accuracy and on the least likely state?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>γ</mi><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">s</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>P</mi><mo stretchy=\"false\">)</mo><mo>=</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>j</mi><mo>∈</mo><msub><mi mathvariant=\"double-struck\">N</mi><mrow><mo>&gt;</mo><mn>0</mn></mrow></msub></mrow></munder><mfrac><mrow><mi>γ</mi><mo stretchy=\"false\">(</mo><mo stretchy=\"false\">(</mo><msup><mi>P</mi><mi>j</mi></msup><msup><mo stretchy=\"false\">)</mo><mo>∗</mo></msup><msup><mi>P</mi><mi>j</mi></msup><mo stretchy=\"false\">)</mo></mrow><mi>j</mi></mfrac></mrow><annotation encoding=\"application/x-tex\">\\gamma_{\\rm ps}(P)=\\max_{j\\in\\mathbb N_{&gt;0}}\\frac{\\gamma((P^j)^*P^j)}{j}</annotation></semantics></math>",
+    "meaning": "How many observations suffice in the worst case to estimate γ_ps to within ε times its true value, with probability at least 1 − δ? Determine the joint dependence on d, π⋆, γ_ps and ε, distinguishing logarithmic factors.",
+    "page": 13,
+    "paper": "gap",
+    "progress": [
+      {
+        "id": "FRL-009-E1",
+        "note": "A constant-factor estimate takes order 1/(π⋆ γ_ps) observations up to logarithmic factors. The proof controls the larger of the estimate-to-truth ratio and its reciprocal by six.",
+        "page": 11,
+        "paper": "gap",
+        "where": "Theorem 2.2 and equation (13)"
+      },
+      {
+        "id": "FRL-009-E2",
+        "note": "For general relative accuracy, a sufficient length is of order 1/(π⋆ γ_ps³ ε²) up to logarithmic factors, including the confidence dependence.",
+        "page": 12,
+        "paper": "gap",
+        "where": "Theorem 2.3"
+      },
+      {
+        "id": "FRL-009-E3",
+        "note": "A symmetric hard family gives a lower bound of order d log(1/(dδ))/(γ_ps ε²) for d ≥ 4, ε below 1/4, δ below 1/(8d) and γ_ps below 1/8. This leaves the effect of very small π⋆ at fixed d unresolved.",
+        "page": 7,
+        "paper": "relative",
+        "where": "Theorem 4"
+      }
+    ],
+    "related": [
+      "FRL-004",
+      "FRL-011"
+    ],
+    "revision": 2,
+    "setup": "Observe one trajectory of an unknown irreducible, aperiodic Markov chain on d states, from an arbitrary initial law. Write π⋆ for the minimum stationary mass and use a star for time reversal under the stationary law. The reversible product is positive semidefinite. Its gap γ is one minus the second largest eigenvalue, counting multiplicity.",
+    "status": "Open question",
+    "tex": "\\gamma_{\\rm ps}(P)=\\max_{j\\in\\mathbb N_{>0}}\\frac{\\gamma((P^j)^*P^j)}{j}",
+    "title": "How many observations suffice to estimate the pseudo-spectral gap?",
+    "topic": "Markov chains",
+    "where": "Open problem 2.1",
+    "year": 2022
+  },
+  "source_versions": {
+    "gap": "2023-08-04",
+    "relative": "2019-06"
+  },
+  "sources": {
+    "gap": {
+      "authors": [
+        "Geoffrey Wolfer",
+        "Aryeh Kontorovich"
+      ],
+      "edition": "arXiv 2209.00175v3",
+      "pages": 26,
+      "sha256": "207124b0b05516cb3367037ac9cc55b8ff50e12ef855c6806e3477478b3c5159",
+      "title": "Improved Estimation of Relaxation Time in Non-reversible Markov Chains",
+      "url": "https://arxiv.org/pdf/2209.00175v3",
+      "year": 2022
+    },
+    "relative": {
+      "authors": [
+        "Geoffrey Wolfer",
+        "Aryeh Kontorovich"
+      ],
+      "edition": "COLT · PMLR 99",
+      "pages": 40,
+      "sha256": "00142fd285f4b332bc4e8baf5d408299f9ef920572a0f306eac06a592f1f6b03",
+      "title": "Estimating the Mixing Time of Ergodic Markov Chains",
+      "url": "https://proceedings.mlr.press/v99/wolfer19a/wolfer19a.pdf",
+      "year": 2019
+    }
+  }
+}

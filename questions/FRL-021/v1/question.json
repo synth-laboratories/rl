@@ -1,0 +1,94 @@
+{
+  "edition": "2026.2",
+  "posed": "2026-07-31",
+  "question": {
+    "boundary": "Convexity, realizability of the expert policy or freely enumerating a large cover would change the question. The operational meaning of efficiency must include the chosen oracle model.",
+    "id": "FRL-021",
+    "lead": "The learner can ask an expert what to do in the states it visits. Can it save both expert time and interaction with the environment?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>J</mi><mo stretchy=\"false\">(</mo><msub><mi>π</mi><mi>E</mi></msub><mo stretchy=\"false\">)</mo><mo>−</mo><mi>J</mi><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>π</mi><mo stretchy=\"true\">^</mo></mover><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>ε</mi><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>N</mi><mi>E</mi></msub><mo separator=\"true\">,</mo><msub><mi>N</mi><mi>L</mi></msub><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><msup><mi>ε</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">J(\\pi_E)-J(\\widehat\\pi)\\le\\varepsilon,\\qquad N_E,N_L=\\widetilde O(\\varepsilon^{-2})</annotation></semantics></math>",
+    "meaning": "Can a computationally efficient algorithm attain the value guarantee with probability at least 1 − δ while using inverse-square dependence on ε for both expert queries and learner episodes? Specify the optimization oracle and polynomial call budget. Include structural costs and logarithmic dependence on class size, or on sup-norm covering numbers for infinite classes.",
+    "page": 12,
+    "paper": "imitate",
+    "progress": [
+      {
+        "id": "FRL-021-E1",
+        "note": "OVI gives an efficient bound with inverse fourth powers. Appendix F.1 obtains inverse-square rates under convexity.",
+        "page": 5,
+        "paper": "imitate",
+        "where": "Theorem 3.1 and oracle discussion on p. 6"
+      },
+      {
+        "id": "FRL-021-E2",
+        "note": "OVI+ attains an inverse-square expert query bound. The learner rollout bound still has an inverse fourth power.",
+        "page": 60,
+        "paper": "imitate",
+        "where": "Theorem H.1"
+      },
+      {
+        "id": "FRL-021-E3",
+        "note": "Q-OVI attains both statistical targets by working with a cover of the function class. Its computation can scale with the size of that cover.",
+        "page": 64,
+        "paper": "imitate",
+        "where": "Theorem I.1"
+      },
+      {
+        "id": "FRL-021-E4",
+        "note": "The first version raised efficient inverse-square learning for nonconvex classes. The November revision explicitly specifies both resources.",
+        "page": 12,
+        "paper": "ilfirst",
+        "where": "§6 · first future direction"
+      }
+    ],
+    "related": [
+      "FRL-018",
+      "FRL-006",
+      "FRL-001"
+    ],
+    "revision": 1,
+    "setup": "The learner runs its own policies in an unknown finite-horizon MDP. Rewards are hidden. At visited states it may request actions from the expert, who can be stochastic and suboptimal. A bounded, possibly nonconvex class Q contains the expert’s action values. The benchmark allows pointwise evaluation and linear maximization of empirical objectives over each stage’s class. It receives neither value labels nor a model.",
+    "status": "Open question",
+    "tex": "J(\\pi_E)-J(\\widehat\\pi)\\le\\varepsilon,\\qquad N_E,N_L=\\widetilde O(\\varepsilon^{-2})",
+    "title": "Can efficient imitation use fewer queries and rollouts together?",
+    "topic": "Learning theory",
+    "where": "§6 · first future direction",
+    "year": 2026
+  },
+  "source_versions": {
+    "ilfirst": "2026-07-31",
+    "imitate": "2026-11-13"
+  },
+  "sources": {
+    "ilfirst": {
+      "authors": [
+        "Luca Viano",
+        "Antoine Moulin",
+        "Audrey Huang",
+        "Volkan Cevher",
+        "Philip Amortila",
+        "Dylan J. Foster"
+      ],
+      "edition": "arXiv 2607.29617v1",
+      "pages": 73,
+      "sha256": "a772b912c3041dc95d1acb850cb813f2122089b980017444d039bfe66e63969e",
+      "title": "When Does On-Policy Interaction Help? Representational Tradeoffs in Value-Based Imitation Learning",
+      "url": "https://arxiv.org/pdf/2607.29617v1",
+      "year": 2026
+    },
+    "imitate": {
+      "authors": [
+        "Luca Viano",
+        "Antoine Moulin",
+        "Audrey Huang",
+        "Volkan Cevher",
+        "Philip Amortila",
+        "Dylan J. Foster"
+      ],
+      "edition": "arXiv 2607.29617v2",
+      "pages": 78,
+      "sha256": "1d863dca0adea5e1c176fa65d079e9754079743bed0fccc136121703847165c2",
+      "title": "When Does On-Policy Interaction Help? Representational Tradeoffs in Value-Based Imitation Learning",
+      "url": "https://arxiv.org/pdf/2607.29617v2",
+      "year": 2026
+    }
+  }
+}

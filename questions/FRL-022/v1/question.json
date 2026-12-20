@@ -1,0 +1,94 @@
+{
+  "edition": "2026.2",
+  "posed": "2025-08",
+  "question": {
+    "boundary": "The 2025 paper explicitly asks about control. The later theorem assumes agreement in the limit. Its fourth condition uses the action selected by the exploration policy, which can differ from the greedy maximizer.",
+    "id": "FRL-022",
+    "lead": "An agent learns a value for each state and each action from the same observation. When the policy also changes, do the two estimates reach optimality?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>Y</mi><mi>t</mi></msub><mo>=</mo><msub><mi>R</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><mi>γ</mi><msub><mi>V</mi><mi>t</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>S</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">Y_t=R_{t+1}+\\gamma V_t(S_{t+1})</annotation></semantics></math>",
+    "meaning": "Which conditions on exploration and step sizes ensure almost sure convergence to optimal control? In particular, do divergent sums and summable squared steps at each updated entry suffice with greedy-in-the-limit exploration? Specify when the step size is chosen, and distinguish convergence of the greedy policy from convergence of both tables.",
+    "page": 7,
+    "paper": "qv",
+    "progress": [
+      {
+        "id": "FRL-022-E1",
+        "note": "For a fixed behavior policy, the joint expected update operator contracts toward that policy’s action and state values.",
+        "page": 7,
+        "paper": "qv",
+        "where": "Theorem 3.1"
+      },
+      {
+        "id": "FRL-022-E2",
+        "note": "Wiering discussed greedy-in-the-limit exploration and step-size conditions in 2005. The workshop paper omits the convergence proof.",
+        "page": 1,
+        "paper": "qvprior",
+        "where": "§2 · QV learning"
+      },
+      {
+        "id": "FRL-022-E3",
+        "note": "Xue and coauthors assume that V and Q for the action chosen by the exploration policy have equal limits. Appendix A.1 uses this condition in its analysis of a finite ergodic MDP.",
+        "page": 5,
+        "paper": "qvcond",
+        "where": "Theorem 1, condition 4 · Appendix A.1"
+      }
+    ],
+    "related": [
+      "FRL-023",
+      "FRL-024",
+      "FRL-005"
+    ],
+    "revision": 1,
+    "setup": "In a finite discounted MDP with bounded rewards, form the target below before changing either table. Move the visited Q entry and the current V entry toward it with the same learning rate. Leave the rest fixed. Under greedy-in-the-limit exploration every pair is visited infinitely often and the probability of a nongreedy action tends to zero.",
+    "status": "Open question",
+    "tex": "Y_t=R_{t+1}+\\gamma V_t(S_{t+1})",
+    "title": "Does QV-learning converge as the policy turns greedy?",
+    "topic": "Optimization",
+    "where": "§3.1 after Theorem 3.1",
+    "year": 2025
+  },
+  "source_versions": {
+    "qv": "2025-08",
+    "qvcond": "2025-09-18",
+    "qvprior": "2005-10"
+  },
+  "sources": {
+    "qv": {
+      "authors": [
+        "Brett Daley",
+        "Prabhat Nagarajan",
+        "Martha White",
+        "Marlos C. Machado"
+      ],
+      "edition": "Reinforcement Learning Journal 6",
+      "pages": 18,
+      "sha256": "6796edfeb41a75898bc2e30a1d30634c0fc9c23236e9a1bf0e4ad03a4f983fae",
+      "title": "An Analysis of Action-Value Temporal-Difference Methods That Learn State Values",
+      "url": "https://rlj.cs.umass.edu/2025/papers/RLJ_RLC_2025_309.pdf",
+      "year": 2025
+    },
+    "qvcond": {
+      "authors": [
+        "Yuan Xue",
+        "Daniel Kudenko",
+        "Megha Khosla"
+      ],
+      "edition": "Neurocomputing 683 · online 2025",
+      "pages": 20,
+      "sha256": "685028ceb579acf2e511ad86c98a7002735853cfdf51e63b219fb9db6f5f708e",
+      "title": "Towards unbiased action value estimation in reinforcement learning",
+      "url": "https://repository.tudelft.nl/file/File_5159ae89-2511-43b0-b92e-86ebb12cb55c",
+      "year": 2026
+    },
+    "qvprior": {
+      "authors": [
+        "Marco A. Wiering"
+      ],
+      "edition": "EWRL 2005",
+      "pages": 2,
+      "sha256": "8645d83fc7ee90387d1ef01e308639fe4bdc58b913133c394a86a2cb5629886d",
+      "title": "QV(λ)-learning: A New On-policy Reinforcement Learning Algorithm",
+      "url": "https://www.ai.rug.nl/~mwiering/GROUP/ARTICLES/QV_learning_ewrl.pdf",
+      "year": 2005
+    }
+  }
+}

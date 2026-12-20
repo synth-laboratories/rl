@@ -1,0 +1,85 @@
+{
+  "edition": "2026.2",
+  "posed": "2023-02-02",
+  "question": {
+    "boundary": "The lower bound below requires O ≥ S ≥ 10, A ≥ 3, H ≥ 8 log₂ S + 2m, α ≤ 0.1 and ε ≤ 0.01. Increasing O need not make its first term decisive. The second term can cap the dependence on O.",
+    "id": "FRL-002",
+    "lead": "In a partially observed environment, what is the sharp dependence of learning cost on the numbers of latent states and observations?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msubsup><mi>M</mi><mrow><mi>h</mi><mo separator=\"true\">,</mo><mi>m</mi></mrow><mo lspace=\"0em\" rspace=\"0em\">+</mo></msubsup><msub><mi>M</mi><mrow><mi>h</mi><mo separator=\"true\">,</mo><mi>m</mi></mrow></msub><msub><mi>T</mi><mrow><mi>h</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>T</mi><mrow><mi>h</mi><mo>−</mo><mn>1</mn></mrow></msub><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi mathvariant=\"normal\">∥</mi><msubsup><mi>M</mi><mrow><mi>h</mi><mo separator=\"true\">,</mo><mi>m</mi></mrow><mo lspace=\"0em\" rspace=\"0em\">+</mo></msubsup><msub><mi mathvariant=\"normal\">∥</mi><mrow><mo>∗</mo><mo>→</mo><mn>1</mn></mrow></msub><mo>≤</mo><msup><mi>α</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding=\"application/x-tex\">M_{h,m}^{+}M_{h,m}T_{h-1}=T_{h-1},\\qquad\\|M_{h,m}^{+}\\|_{\\ast\\to 1}\\leq\\alpha^{-1}</annotation></semantics></math>",
+    "meaning": "How many episodes suffice in the worst case to learn an ε-optimal policy with probability at least 3/4? Match the joint dependence on hidden states S and observations O, keeping actions A, test length m, horizon H, revealing parameter α and accuracy ε explicit.",
+    "page": 9,
+    "paper": "pomdp",
+    "progress": [
+      {
+        "id": "FRL-002-E1",
+        "note": "The upper bound is Õ(S² O Aᵐ (1 + SA/O) H³ / (α² ε²)) trajectories, with logarithmic factors suppressed.",
+        "page": 4,
+        "paper": "pomdp",
+        "where": "Definition 1 and Theorem 3"
+      },
+      {
+        "id": "FRL-002-E2",
+        "note": "The lower bound is a constant times the smaller of max(S³ᐟ², SA) √O Aᵐ⁻¹ H / (α² ε²) and S A^(H/2) H / ε², divided by m. Both terms matter when comparing rates. The hard families use at most S states and O observations.",
+        "page": 5,
+        "paper": "pomdp",
+        "where": "Theorem 5"
+      },
+      {
+        "id": "FRL-002-E3",
+        "note": "The first preprint already identifies the gap in the joint state and observation dependence for multi-step revealing processes.",
+        "page": 11,
+        "paper": "revealing",
+        "where": "§6.3"
+      }
+    ],
+    "related": [
+      "FRL-014",
+      "FRL-015",
+      "FRL-016"
+    ],
+    "revision": 2,
+    "setup": "Consider the paper’s m-step α-revealing processes for m ≥ 2. Each test matrix collects the laws of m observations under fixed strings of m − 1 actions. For each stage h ≤ H − m + 1, some generalized left inverse recovers the preceding transition image and satisfies the operator-norm bound below. The input norm takes the ℓ₁ norm over observation strings and then the ℓ₂ norm over action strings. S counts hidden states and O counts observations. Here 2 ≤ m ≤ H, α is positive and T₀ is the initial law. Rewards depend on observations and actions and sum to at most one. The learner observes the full episode including rewards. Policies can use the history of observations and actions. The model is unknown.",
+    "status": "Open question",
+    "tex": "M_{h,m}^{+}M_{h,m}T_{h-1}=T_{h-1},\\qquad\\|M_{h,m}^{+}\\|_{\\ast\\to 1}\\leq\\alpha^{-1}",
+    "title": "What does partial observability cost in episodes?",
+    "topic": "Partial observability",
+    "where": "§6.3 · closing the gaps",
+    "year": 2023
+  },
+  "source_versions": {
+    "pomdp": "2023-07",
+    "revealing": "2023-02-02"
+  },
+  "sources": {
+    "pomdp": {
+      "authors": [
+        "Fan Chen",
+        "Huan Wang",
+        "Caiming Xiong",
+        "Song Mei",
+        "Yu Bai"
+      ],
+      "edition": "ICML · PMLR 202",
+      "pages": 58,
+      "sha256": "1750afaf20b09fee9e9d3715103eaf72ce4cba30869c027c57c4f5ca1cfe2ac1",
+      "title": "Lower Bounds for Learning in Revealing POMDPs",
+      "url": "https://proceedings.mlr.press/v202/chen23ae/chen23ae.pdf",
+      "year": 2023
+    },
+    "revealing": {
+      "authors": [
+        "Fan Chen",
+        "Huan Wang",
+        "Caiming Xiong",
+        "Song Mei",
+        "Yu Bai"
+      ],
+      "edition": "arXiv 2302.01333v1",
+      "pages": 61,
+      "sha256": "0ca1a6ac8ebe3a27379691cc7de3032c04fda2959138a3b407a8fe25d676a48c",
+      "title": "Lower Bounds for Learning in Revealing POMDPs",
+      "url": "https://arxiv.org/pdf/2302.01333v1",
+      "year": 2023
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "edition": "2026.2",
+  "posed": "2022-02-15",
+  "question": {
+    "boundary": "Convergence of the action values and convergence of the entire policy vector are different claims. The ordinary cross-entropy update in equation (11) also follows a different rule.",
+    "id": "FRL-024",
+    "lead": "A policy update favors a current best action. Does the action-value function still converge to the optimum when several actions are equally good?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>u</mi><mi>t</mi></msub><mo stretchy=\"false\">(</mo><mi>s</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msub><mi>η</mi><mi>t</mi></msub><msub><mi>d</mi><mi>t</mi></msub><mo stretchy=\"false\">(</mo><mi>s</mi><mo stretchy=\"false\">)</mo><mrow><mo fence=\"true\">(</mo><mn>1</mn><mo>−</mo><msub><mi>π</mi><mi>t</mi></msub><mo stretchy=\"false\">(</mo><mi>g</mi><mo>∣</mo><mi>s</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">u_t(s)=\\eta_t d_t(s)\\left(1-\\pi_t(g\\mid s)\\right)</annotation></semantics></math>",
+    "meaning": "Does the sufficient condition in Theorem 3 still guarantee convergence of the current action values to Q⋆ when optimal policies need not be unique? Specify how to handle ties among greedy actions. This is the sufficiency part of the authors’ conjecture.",
+    "page": 4,
+    "paper": "actor",
+    "progress": [
+      {
+        "id": "FRL-024-E1",
+        "note": "The modified update improves values monotonically under exact evaluation. Theorem 3 uses a unique optimal policy for the optimality conclusion.",
+        "page": 3,
+        "paper": "actor",
+        "where": "Equations (12)–(13) and Proposition 2"
+      },
+      {
+        "id": "FRL-024-E2",
+        "note": "The proof identifies the difficulty when the selected action can change among tied maximizers. The duplicated-action experiment in §4.2 is empirical evidence.",
+        "page": 15,
+        "paper": "actor",
+        "where": "Appendix A.2 · after equation (56)"
+      },
+      {
+        "id": "FRL-024-E3",
+        "note": "The first preprint already conjectures that the uniqueness assumption can be removed.",
+        "page": 4,
+        "paper": "actorfirst",
+        "where": "§3.1 after Theorem 3"
+      }
+    ],
+    "related": [
+      "FRL-005",
+      "FRL-022",
+      "FRL-023"
+    ],
+    "revision": 1,
+    "setup": "Use a finite discounted MDP with m ≥ 2 actions, finite initial logits and a tabular softmax policy. Evaluate its action values exactly. At each state choose one maximizing action g. Add u to its logit and subtract u/(m − 1) from every other logit. Use nonnegative weights ηₜdₜ(s) whose sum over time diverges at each state.",
+    "status": "Conjecture",
+    "tex": "u_t(s)=\\eta_t d_t(s)\\left(1-\\pi_t(g\\mid s)\\right)",
+    "title": "Do tied optimal actions prevent convergence of the modified actor?",
+    "topic": "Optimization",
+    "where": "§3.1 · conjecture after Theorem 3",
+    "year": 2022
+  },
+  "source_versions": {
+    "actor": "2022-03",
+    "actorfirst": "2022-02-15"
+  },
+  "sources": {
+    "actor": {
+      "authors": [
+        "Romain Laroche",
+        "Rémi Tachet des Combes"
+      ],
+      "edition": "AISTATS · PMLR 151",
+      "pages": 31,
+      "sha256": "99929717761cab707e23ba6c629a965fe713e32056e9c4dda77fd6ada2f1af71",
+      "title": "Beyond the Policy Gradient Theorem for Efficient Policy Updates in Actor-Critic Algorithms",
+      "url": "https://proceedings.mlr.press/v151/laroche22a/laroche22a.pdf",
+      "year": 2022
+    },
+    "actorfirst": {
+      "authors": [
+        "Romain Laroche",
+        "Rémi Tachet des Combes"
+      ],
+      "edition": "arXiv 2202.07496v1",
+      "pages": 31,
+      "sha256": "1f36906d3925bad9f3f53ad4dfbee76fcad2a51c369b590ce1db8df8ee23d397",
+      "title": "Beyond the Policy Gradient Theorem for Efficient Policy Updates in Actor-Critic Algorithms",
+      "url": "https://arxiv.org/pdf/2202.07496v1",
+      "year": 2022
+    }
+  }
+}

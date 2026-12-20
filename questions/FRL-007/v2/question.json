@@ -1,0 +1,83 @@
+{
+  "edition": "2026.2",
+  "posed": "2022-10-10",
+  "question": {
+    "boundary": "The guarantee counts transitions from actual trajectories. A learner may follow a finite-horizon rule and then escape. Allowing arbitrary queries or giving a time bound changes the comparison.",
+    "id": "FRL-007",
+    "lead": "An agent can end a costly trip instantly by paying a fixed price. How much does that option affect the cost of learning a good route?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><mi>g</mi><mo>∣</mo><mi>s</mi><mo separator=\"true\">,</mo><msup><mi>a</mi><mo>†</mo></msup><mo stretchy=\"false\">)</mo><mo>=</mo><mn>1</mn><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi>c</mi><mo stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><msup><mi>a</mi><mo>†</mo></msup><mo stretchy=\"false\">)</mo><mo>=</mo><mi>J</mi><mspace width=\"1em\"/><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">∀</mi><mi>s</mi><mo mathvariant=\"normal\">≠</mo><mi>g</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">P(g\\mid s,a^\\dagger)=1,\\quad c(s,a^\\dagger)=J\\quad(\\forall s\\ne g)</annotation></semantics></math>",
+    "meaning": "With probability at least 1 − δ the learner must stop within its transition budget and return behavior within ε of the optimal proper stationary policy’s expected cost from the start. How does the budget scale with J beyond its leading term? Write B⋆ for the largest optimal cost across states and assume B⋆ ≥ 1.",
+    "page": 13,
+    "paper": "escape",
+    "progress": [
+      {
+        "id": "FRL-007-E1",
+        "note": "Without a supplied time bound the lower bound has a leading B⋆³SA log(1/δ)/(c_min ε²) term and an additional J/ε term. The hard family requires, among other conditions, 3B ≤ J ≤ (A − 1)^N/2 with N = min(⌊B⌋, S − 3) and B⋆ of order B. Theorem 10 also requires S ≥ 8, A ≥ 5, B ≥ max(2, (1 + log S / log(A − 1)) c_min), ε below 1/32 and δ below 1/(2e⁴).",
+        "page": 11,
+        "paper": "escape",
+        "where": "Assumption 1 and Theorem 10"
+      },
+      {
+        "id": "FRL-007-E2",
+        "note": "For positive c_min, the upper bound matches the leading term up to logs. Its additional term is of order B⋆ J⁴ S² A²/(c_min³ ε), up to logs.",
+        "page": 13,
+        "paper": "escape",
+        "where": "Theorem 11"
+      },
+      {
+        "id": "FRL-007-E3",
+        "note": "The preprint already asks about the extra cost of escaping. Allowing zero ordinary costs is a separate extension.",
+        "page": 13,
+        "paper": "ssp",
+        "where": "Theorem 11 and §7"
+      }
+    ],
+    "related": [
+      "FRL-012",
+      "FRL-003",
+      "FRL-017"
+    ],
+    "revision": 2,
+    "setup": "A stochastic shortest-path problem has S non-goal states, A actions and unknown transitions. Ordinary costs are known and deterministic, between a positive c_min and one. The absorbing goal costs zero. One of the A actions in each non-goal state reaches the goal at known cost J, possibly above one. Episodes start at a specified state and end at the goal. There is no simulator or supplied upper bound on optimal hitting time.",
+    "status": "Open question",
+    "tex": "P(g\\mid s,a^\\dagger)=1,\\quad c(s,a^\\dagger)=J\\quad(\\forall s\\ne g)",
+    "title": "What is the price of an escape action?",
+    "topic": "Planning",
+    "where": "§§6–7 · Theorem 11 discussion",
+    "year": 2022
+  },
+  "source_versions": {
+    "escape": "2023-02",
+    "ssp": "2022-10-10"
+  },
+  "sources": {
+    "escape": {
+      "authors": [
+        "Liyu Chen",
+        "Andrea Tirinzoni",
+        "Matteo Pirotta",
+        "Alessandro Lazaric"
+      ],
+      "edition": "ALT · PMLR 201",
+      "pages": 48,
+      "sha256": "3f97a421fa3619f678ee7ec949b79f16b2ca1e6ee3c11a10906ac12a51d95da5",
+      "title": "Reaching Goals is Hard: Settling the Sample Complexity of the Stochastic Shortest Path",
+      "url": "https://proceedings.mlr.press/v201/chen23a/chen23a.pdf",
+      "year": 2023
+    },
+    "ssp": {
+      "authors": [
+        "Liyu Chen",
+        "Andrea Tirinzoni",
+        "Matteo Pirotta",
+        "Alessandro Lazaric"
+      ],
+      "edition": "arXiv 2210.04946v1",
+      "pages": 46,
+      "sha256": "de055c2352b46083832ba21e5de3c1d436118dae8efc5aa14ef997ff8e83ee3e",
+      "title": "Reaching Goals is Hard: Settling the Sample Complexity of the Stochastic Shortest Path",
+      "url": "https://arxiv.org/pdf/2210.04946v1",
+      "year": 2022
+    }
+  }
+}

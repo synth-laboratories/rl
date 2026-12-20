@@ -1,0 +1,98 @@
+{
+  "edition": "2026.2",
+  "posed": "2024-06-03",
+  "question": {
+    "boundary": "Regret charges the learner for the performance of its exploration policies. Even the best comparator must infer the episode’s type from observations.",
+    "id": "FRL-016",
+    "lead": "Each episode has a hidden type that changes the environment. Learning a good final policy may require costly exploration along the way.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>T</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><mrow><mo fence=\"true\">(</mo><msup><mi>V</mi><mo>⋆</mo></msup><mo>−</mo><msup><mi>V</mi><msub><mi>π</mi><mi>t</mi></msub></msup><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">R_T=\\sum_{t=1}^T\\left(V^\\star-V^{\\pi_t}\\right)</annotation></semantics></math>",
+    "meaning": "Can an online learner guarantee order √T cumulative regret up to logs, with a factor polynomial in S and A raised to order M? State the dependence on horizon H, reward support and confidence. The general model gives no context labels, separation or hints.",
+    "page": 10,
+    "paper": "hidden",
+    "progress": [
+      {
+        "id": "FRL-016-E1",
+        "note": "For H above 2M, LMDP-OMLE learns a near-optimal policy with polynomial sample dependence on the dimensions at fixed M. The collection policies force particular actions at designated times within ordinary episodes.",
+        "page": 9,
+        "paper": "hidden",
+        "where": "Theorem 4.5"
+      },
+      {
+        "id": "FRL-016-E2",
+        "note": "Square-root regret is possible with a context label after each episode, or with assumptions including separation, sufficient horizon and good initialization.",
+        "page": 6,
+        "paper": "separate",
+        "where": "Theorems 3.3–3.4, pp. 6–7"
+      },
+      {
+        "id": "FRL-016-E3",
+        "note": "The first public version distinguishes square-root regret from the cost of learning a single good policy.",
+        "page": 13,
+        "paper": "latentearly",
+        "where": "§7 · regret guarantees"
+      }
+    ],
+    "related": [
+      "FRL-015",
+      "FRL-017",
+      "FRL-003"
+    ],
+    "revision": 1,
+    "setup": "Each episode independently selects one of M tabular MDPs from an unknown mixture. Each type has time-homogeneous transition and reward laws and stays fixed within the episode. The paper considers a constant number of types and H above 2M. The learner sees states, actions and rewards with finite support in [−1,1]. Initial laws, transitions and rewards may depend on the hidden type. The comparator is the best policy using the same observable history, averaged over the mixture.",
+    "status": "Open question",
+    "tex": "R_T=\\sum_{t=1}^T\\left(V^\\star-V^{\\pi_t}\\right)",
+    "title": "Can regret grow as the square root of episodes in latent MDPs?",
+    "topic": "Partial observability",
+    "where": "§5 · regret guarantees",
+    "year": 2024
+  },
+  "source_versions": {
+    "hidden": "2024-12",
+    "latentearly": "2024-06-03",
+    "separate": "2021-12"
+  },
+  "sources": {
+    "hidden": {
+      "authors": [
+        "Jeongyeol Kwon",
+        "Shie Mannor",
+        "Constantine Caramanis",
+        "Yonathan Efroni"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 31,
+      "sha256": "9ec389849942fcc7683001dbe1a1d14a41b2673bbafc47ddf459d5b30c42c8ee",
+      "title": "RL in Latent MDPs is Tractable: Online Guarantees via Off-Policy Evaluation",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/96bbdd0ed2a9e7cd2fb7caf2fae15f3d-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "latentearly": {
+      "authors": [
+        "Jeongyeol Kwon",
+        "Shie Mannor",
+        "Constantine Caramanis",
+        "Yonathan Efroni"
+      ],
+      "edition": "arXiv 2406.01389v1",
+      "pages": 31,
+      "sha256": "a700d958b6ba4929d53a7bc5b1de3d39f9e8d8fda01626c0f2cc133f1f7d53a5",
+      "title": "RL in Latent MDPs is Tractable: Online Guarantees via Off-Policy Evaluation",
+      "url": "https://arxiv.org/pdf/2406.01389v1",
+      "year": 2024
+    },
+    "separate": {
+      "authors": [
+        "Jeongyeol Kwon",
+        "Yonathan Efroni",
+        "Constantine Caramanis",
+        "Shie Mannor"
+      ],
+      "edition": "NeurIPS 2021",
+      "pages": 12,
+      "sha256": "68b9a557741977f242995c69e24c1514d2e3a02c1588d48f850b5c8462b8fa33",
+      "title": "RL for Latent MDPs: Regret Guarantees and a Lower Bound",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2021/file/cd755a6c6b699f3262bcc2aa46ab507e-Paper.pdf",
+      "year": 2021
+    }
+  }
+}

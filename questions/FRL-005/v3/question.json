@@ -1,0 +1,103 @@
+{
+  "edition": "2026.2",
+  "posed": "2020-05-13",
+  "question": {
+    "boundary": "This finite-time interpretation isolates the part left by the fixed-instance limit. The number of steps before that limit is accurate can depend on the reward vector. A uniform bound must cover the early steps too.",
+    "id": "FRL-005",
+    "lead": "The late error coefficient is known for each fixed bandit. How sharp a guarantee holds from the first iteration?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>θ</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>θ</mi><mi>t</mi></msub><mo>+</mo><mstyle displaystyle=\"false\" scriptlevel=\"0\"><mfrac><mn>2</mn><mn>5</mn></mfrac></mstyle><msub><mrow><msub><mi mathvariant=\"normal\">∇</mi><mi>θ</mi></msub><mo stretchy=\"false\">(</mo><msubsup><mi>π</mi><mi>θ</mi><mi mathvariant=\"sans-serif\">T</mi></msubsup><mi>r</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\">∣</mo></mrow><mrow><mi>θ</mi><mo>=</mo><msub><mi>θ</mi><mi>t</mi></msub></mrow></msub></mrow><annotation encoding=\"application/x-tex\">\\theta_{t+1}=\\theta_t+\\tfrac25\\left.\\nabla_\\theta(\\pi_\\theta^{\\mathsf T}r)\\right|_{\\theta=\\theta_t}</annotation></semantics></math>",
+    "meaning": "Mei and coauthors asked how far one can narrow the gap between upper and lower error bounds. One finite-time reading asks for the sharp dependence on K and Δ of the supremum of t times the expected reward shortfall, over all t ≥ 1 and all reward vectors with that gap.",
+    "page": 9,
+    "paper": "gradient",
+    "progress": [
+      {
+        "id": "FRL-005-E1",
+        "note": "The uniform-start upper bound on shortfall is 5K²/t for every t ≥ 1.",
+        "page": 4,
+        "paper": "gradient",
+        "where": "Theorem 3"
+      },
+      {
+        "id": "FRL-005-E2",
+        "note": "Mei et al. obtained a lower bound of Δ²/(6t) for sufficiently large t.",
+        "page": 9,
+        "paper": "gradient",
+        "where": "Theorem 9 and Remark 5"
+      },
+      {
+        "id": "FRL-005-E3",
+        "note": "The normalized exact update on a single continuing state with discount zero gives the bandit update. By Theorem 2, t times the shortfall tends to 5(K − 1)/(2K) for each fixed instance. Appendix B.2 gives the suboptimal-action limits.",
+        "page": 5,
+        "paper": "mismatch",
+        "where": "Theorem 2, (10) · see also (B.13), p. 14"
+      },
+      {
+        "id": "FRL-005-E4",
+        "note": "For a constant step the eventual lower-bound coefficient can be independent of Δ. The time at which the bound starts may depend on the instance.",
+        "page": 30,
+        "paper": "elementary",
+        "where": "Theorem 12 and Remark 11 on p. 31"
+      }
+    ],
+    "related": [
+      "FRL-006",
+      "FRL-023"
+    ],
+    "revision": 3,
+    "setup": "A K-action bandit has rewards r in [0,1]ᴷ, a unique best action and a gap Δ to the second best. Let K ≥ 2 and Δ positive and at most one. Initialize all logits to zero at t = 1. The policy π is their softmax. The update uses the exact expected-reward gradient with step 2/5.",
+    "status": "Open question",
+    "tex": "\\theta_{t+1}=\\theta_t+\\tfrac25\\left.\\nabla_\\theta(\\pi_\\theta^{\\mathsf T}r)\\right|_{\\theta=\\theta_t}",
+    "title": "What sets the speed of softmax policy gradient?",
+    "topic": "Optimization",
+    "where": "Remark 5 · bandit example",
+    "year": 2020
+  },
+  "source_versions": {
+    "elementary": "2026-11",
+    "gradient": "2022-06-02",
+    "mismatch": "2026-10-22"
+  },
+  "sources": {
+    "elementary": {
+      "authors": [
+        "Jiacai Liu",
+        "Wenye Li",
+        "Ke Wei"
+      ],
+      "edition": "JMLR 27(272)",
+      "pages": 78,
+      "sha256": "7d58aa59d0c3f6b4275190de1a50bc8df5b1985e3090452dc73b285dcdb7c585",
+      "title": "Elementary Analysis of Policy Gradient Methods",
+      "url": "https://www.jmlr.org/papers/volume27/25-1626/25-1626.pdf",
+      "year": 2026
+    },
+    "gradient": {
+      "authors": [
+        "Jincheng Mei",
+        "Chenjun Xiao",
+        "Csaba Szepesvári",
+        "Dale Schuurmans"
+      ],
+      "edition": "arXiv 2005.06392v3",
+      "pages": 65,
+      "sha256": "5afa9725299089f7aa087d0c7448d67249ae55a4195154c9d0211a128fcd6f54",
+      "title": "On the Global Convergence Rates of Softmax Policy Gradient Methods",
+      "url": "https://arxiv.org/pdf/2005.06392v3",
+      "year": 2020
+    },
+    "mismatch": {
+      "authors": [
+        "Weizhen Wang",
+        "Xinzhe Zhou",
+        "Jianping He",
+        "Xiaoming Duan"
+      ],
+      "edition": "arXiv 2503.22244v3",
+      "pages": 20,
+      "sha256": "d2bd7d8a1dd31f75d0df5ebce52b1a58ab86cdf361079831c73888ea91b66ceb",
+      "title": "Analysis of On-Policy Policy Gradient Methods Under Distribution Mismatch",
+      "url": "https://arxiv.org/pdf/2503.22244v3",
+      "year": 2026
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "edition": "2026.2",
+  "posed": "2022-06-07",
+  "question": {
+    "boundary": "The separation inequality is a property of the unknown model. Observing the latent state during training changes the data available to the algorithm.",
+    "id": "FRL-015",
+    "lead": "One method uses few samples. Another keeps planning time under control. Can the same learner do both?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∥</mi><msub><mi>E</mi><mi>h</mi></msub><mi>p</mi><mo>−</mo><msub><mi>E</mi><mi>h</mi></msub><mi>q</mi><msub><mi mathvariant=\"normal\">∥</mi><mn>1</mn></msub><mo>≥</mo><mi>γ</mi><mi mathvariant=\"normal\">∥</mi><mi>p</mi><mo>−</mo><mi>q</mi><msub><mi mathvariant=\"normal\">∥</mi><mn>1</mn></msub></mrow><annotation encoding=\"application/x-tex\">\\|E_h p-E_h q\\|_1\\ge\\gamma\\|p-q\\|_1</annotation></semantics></math>",
+    "meaning": "Can one learner use polynomially many episodes and quasipolynomial total time in the tabular sizes, H and 1/ε, with logarithmic confidence costs? With probability at least 1 − δ its policy must be within ε of the best policy using observation histories. Include the cost of implementing any statistical or planning oracle.",
+    "page": 7,
+    "paper": "observable",
+    "progress": [
+      {
+        "id": "FRL-015-E1",
+        "note": "For fixed γ the algorithm uses quasipolynomial time and quasipolynomially many trajectories. The target improves the second cost while keeping the first under control.",
+        "page": 7,
+        "paper": "observable",
+        "where": "Theorem 3.1"
+      },
+      {
+        "id": "FRL-015-E2",
+        "note": "The conference version retains the joint resource question. An algorithm can achieve polynomial sample complexity with much more computation.",
+        "page": 10,
+        "paper": "observed",
+        "where": "§6 · first question"
+      },
+      {
+        "id": "FRL-015-E3",
+        "note": "Both resource targets are attained with privileged training information. In that protocol the learner can observe hidden states during training.",
+        "page": 9,
+        "paper": "privileged",
+        "where": "Theorem 5.3"
+      },
+      {
+        "id": "FRL-015-E4",
+        "note": "Song and coauthors revisit the distinction between ordinary and privileged training information and retain this question for ordinary access.",
+        "page": 20,
+        "paper": "joint",
+        "where": "Appendix A · theoretical literature"
+      }
+    ],
+    "related": [
+      "FRL-014",
+      "FRL-002",
+      "FRL-016"
+    ],
+    "revision": 1,
+    "setup": "A finite H-step process has S latent states, A actions, O observations and unknown time-dependent kernels. Rewards are unknown deterministic functions of observations. The first action precedes the first observation and reward. The learner sees only the usual action, observation and reward histories. For each step h the emission matrix Eₕ separates every pair of state distributions p and q at a fixed positive level γ.",
+    "status": "Open question",
+    "tex": "\\|E_h p-E_h q\\|_1\\ge\\gamma\\|p-q\\|_1",
+    "title": "Can an observable POMDP be learned with fewer episodes?",
+    "topic": "Partial observability",
+    "where": "After Theorem 3.1",
+    "year": 2022
+  },
+  "source_versions": {
+    "joint": "2026-10-22",
+    "observable": "2022-06-07",
+    "observed": "2022-11",
+    "privileged": "2024-12"
+  },
+  "sources": {
+    "joint": {
+      "authors": [
+        "Yuda Song",
+        "Dhruv Rohatgi",
+        "Aarti Singh",
+        "J. Andrew Bagnell"
+      ],
+      "edition": "arXiv 2510.03207v2",
+      "pages": 48,
+      "sha256": "c367da7f7edc13a1d1fc70ea700b672a96d7c067056e1af2154169951008ec51",
+      "title": "To Distill or Decide? Understanding the Algorithmic Trade-off in Partially Observable Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2510.03207v2",
+      "year": 2025
+    },
+    "observable": {
+      "authors": [
+        "Noah Golowich",
+        "Ankur Moitra",
+        "Dhruv Rohatgi"
+      ],
+      "edition": "arXiv 2206.03446v1",
+      "pages": 49,
+      "sha256": "a6fef23aaef5a89dbe95c6aab995bd8fa189683e18de3920534600304b916387",
+      "title": "Learning in Observable POMDPs, without Computationally Intractable Oracles",
+      "url": "https://arxiv.org/pdf/2206.03446v1",
+      "year": 2022
+    },
+    "observed": {
+      "authors": [
+        "Noah Golowich",
+        "Ankur Moitra",
+        "Dhruv Rohatgi"
+      ],
+      "edition": "NeurIPS 2022",
+      "pages": 16,
+      "sha256": "6638b0762c4b386546db223e9c394c8e9e45a99d876f72012e41f3481c5eae82",
+      "title": "Learning in Observable POMDPs, without Computationally Intractable Oracles",
+      "url": "https://papers.nips.cc/paper_files/paper/2022/file/099607cd970f4e1ac2fdd30624dffff8-Paper-Conference.pdf",
+      "year": 2022
+    },
+    "privileged": {
+      "authors": [
+        "Yang Cai",
+        "Xiangyu Liu",
+        "Argyris Oikonomou",
+        "Kaiqing Zhang"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 68,
+      "sha256": "2a2e721fd6869b64e01d4f2a8d65a7f264a974d00380bcae35be0974768f96f1",
+      "title": "Provable Partially Observable Reinforcement Learning with Privileged Information",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/74d188c51d97fcfbc0269f584d6a53b7-Paper-Conference.pdf",
+      "year": 2024
+    }
+  }
+}

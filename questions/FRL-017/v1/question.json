@@ -1,0 +1,71 @@
+{
+  "edition": "2026.2",
+  "posed": "2026-08-24",
+  "question": {
+    "boundary": "The average uses a fixed known prior. Requiring success in every environment gives another criterion. An arbitrarily accurate numerical approximation can still leave equality undecided.",
+    "id": "FRL-017",
+    "lead": "The planner knows several possible environments and a prior over them. Can it decide whether the best reachability value meets a threshold, even at equality?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>v</mi><mi>μ</mi></msub><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo>=</mo><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mi>σ</mi></munder><munder><mo>∑</mo><mi>i</mi></munder><mi>μ</mi><mo stretchy=\"false\">(</mo><mi>i</mi><mo stretchy=\"false\">)</mo><munderover><mrow><mi>Pr</mi><mo>⁡</mo></mrow><mi>i</mi><mi>σ</mi></munderover><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">∃</mi><mi>t</mi><mo separator=\"true\">,</mo><mtext> </mtext><msub><mi>S</mi><mi>t</mi></msub><mo>∈</mo><mi>T</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">v_\\mu(T)=\\sup_\\sigma\\sum_i\\mu(i)\\Pr_i^\\sigma(\\exists t,\\ S_t\\in T)</annotation></semantics></math>",
+    "meaning": "Is there an algorithm that always halts and decides whether this supremum is at least a given rational v in [0,1]? The equality case is part of the question, even if no single strategy attains the supremum.",
+    "page": 7,
+    "paper": "memdp",
+    "progress": [
+      {
+        "id": "FRL-017-E1",
+        "note": "Bordais and Raskin give a decision procedure with a promised gap for parity objectives, which include reachability via absorbing targets. The procedure allows an uncertainty interval around the threshold.",
+        "page": 10,
+        "paper": "priors",
+        "where": "Theorem 10"
+      },
+      {
+        "id": "FRL-017-E2",
+        "note": "The survey singles out exact value comparison for reachability under both prior and universal criteria. This entry treats the prior criterion.",
+        "page": 7,
+        "paper": "memdp",
+        "where": "End of §2"
+      }
+    ],
+    "related": [
+      "FRL-016",
+      "FRL-007",
+      "FRL-012"
+    ],
+    "revision": 1,
+    "setup": "Consider a finite list of MDPs with common observed states, actions and initial state, and rational transition probabilities. A hidden index i is drawn once from a known rational prior μ. The selected dynamics then persist forever. One randomized strategy σ can use the observed history. T is a set of target states.",
+    "status": "Open question",
+    "tex": "v_\\mu(T)=\\sup_\\sigma\\sum_i\\mu(i)\\Pr_i^\\sigma(\\exists t,\\ S_t\\in T)",
+    "title": "Can we decide the exact chance of reaching a goal?",
+    "topic": "Planning",
+    "where": "End of §2 · exact value problem",
+    "year": 2026
+  },
+  "source_versions": {
+    "memdp": "2026-08-24",
+    "priors": "2026-07"
+  },
+  "sources": {
+    "memdp": {
+      "authors": [
+        "Jean-François Raskin"
+      ],
+      "edition": "CONCUR · LIPIcs 391",
+      "pages": 17,
+      "sha256": "0e251ecbf29a34927bed1e7c066d412ce7b4c24a9799fabe0a5f73dfa74475ef",
+      "title": "An Introduction to Multi-Environment Markov Decision Processes",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol391-concur2026/LIPIcs.CONCUR.2026.4/LIPIcs.CONCUR.2026.4.pdf",
+      "year": 2026
+    },
+    "priors": {
+      "authors": [
+        "Benjamin Bordais",
+        "Jean-François Raskin"
+      ],
+      "edition": "ICALP · LIPIcs 374",
+      "pages": 15,
+      "sha256": "97a06e5825bc02b3f392d3b2e52fbfdf18ae64c9ad801b95d6e85bfdc76cf72d",
+      "title": "Multi-Environment MDPs with Prior and Universal Semantics",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/LIPIcs.ICALP.2026.171/LIPIcs.ICALP.2026.171.pdf",
+      "year": 2026
+    }
+  }
+}

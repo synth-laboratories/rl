@@ -1,0 +1,79 @@
+{
+  "edition": "2026.2",
+  "posed": "2023-03-17",
+  "question": {
+    "boundary": "The risk is the largest statewise mean squared value error after T synchronous rounds. Average iterates, adaptive rates chosen from observations and error in the extracted policy require separate statements.",
+    "id": "FRL-023",
+    "lead": "Two common learning-rate schedules have the same worst-case limitation. Does it persist for arbitrary schedules?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>s</mi></munder><mi mathvariant=\"double-struck\">E</mi><mrow><mo fence=\"true\">[</mo><mo stretchy=\"false\">(</mo><msub><mi>V</mi><mi>T</mi></msub><mo stretchy=\"false\">(</mo><mi>s</mi><mo stretchy=\"false\">)</mo><mo>−</mo><msup><mi>V</mi><mo>⋆</mo></msup><mo stretchy=\"false\">(</mo><mi>s</mi><mo stretchy=\"false\">)</mo><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo fence=\"true\">]</mo></mrow><mo>≥</mo><mfrac><mi>c</mi><mrow><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>γ</mi><msup><mo stretchy=\"false\">)</mo><mn>4</mn></msup><mi>T</mi><msup><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msup><mi>T</mi></mrow></mfrac></mrow><annotation encoding=\"application/x-tex\">\\max_s\\mathbb E\\left[(V_T(s)-V^\\star(s))^2\\right]\\ge\\frac{c}{(1-\\gamma)^4T\\log^2 T}</annotation></semantics></math>",
+    "meaning": "Does the lower bound extend to arbitrary learning rates for T at least a sufficiently large constant times (1 − γ)⁻²? A precise first case allows any predetermined scalar in (0,1] at each round, common to all entries. Identify whether one bounded-size hard instance works across schedules or the instance depends on the schedule.",
+    "page": 10,
+    "paper": "qfinal",
+    "progress": [
+      {
+        "id": "FRL-023-E1",
+        "note": "The stated lower bound uses four states and two actions, with either a constant step or a step of the form 1/(1 + cη(1 − γ)t) for a positive tuning constant cη.",
+        "page": 10,
+        "paper": "qfinal",
+        "where": "Theorem 3, equation (22)"
+      },
+      {
+        "id": "FRL-023-E2",
+        "note": "The monograph retains the two schedule families. Its proof treats log T ≤ 1/(1 − γ) directly and invokes the minimax bound beyond that range in §4.8.",
+        "page": 79,
+        "paper": "monograph",
+        "where": "Theorem 4.7, equation (4.47)"
+      }
+    ],
+    "related": [
+      "FRL-022",
+      "FRL-005",
+      "FRL-003"
+    ],
+    "revision": 1,
+    "setup": "Consider a finite discounted MDP with known deterministic rewards in [0,1] and discount γ at least 3/4 and below one. Start Q at zero. At each round draw a fresh independent successor for every state and action, then simultaneously update each entry toward its reward plus γ times the previous maximum at that successor. Define V_T as the maximum over actions in the final table.",
+    "status": "Open question",
+    "tex": "\\max_s\\mathbb E\\left[(V_T(s)-V^\\star(s))^2\\right]\\ge\\frac{c}{(1-\\gamma)^4T\\log^2 T}",
+    "title": "Can a different learning-rate schedule beat the Q-learning lower bound?",
+    "topic": "Optimization",
+    "where": "Remark 8",
+    "year": 2023
+  },
+  "source_versions": {
+    "monograph": "2026-10-30",
+    "qfinal": "2023-03-17"
+  },
+  "sources": {
+    "monograph": {
+      "authors": [
+        "Yuxin Chen",
+        "Yuejie Chi",
+        "Jianqing Fan",
+        "Gen Li",
+        "Yuting Wei",
+        "Yuling Yan"
+      ],
+      "edition": "arXiv 2610.41903v1",
+      "pages": 326,
+      "sha256": "053f01ec12d03483612f204acf1bc6375f74f4141b59bff35babf3f90b7fd71a",
+      "title": "Statistical Foundations of Reinforcement Learning: A Non-Asymptotic Perspective",
+      "url": "https://arxiv.org/pdf/2610.41903v1",
+      "year": 2026
+    },
+    "qfinal": {
+      "authors": [
+        "Gen Li",
+        "Changxiao Cai",
+        "Yuxin Chen",
+        "Yuting Wei",
+        "Yuejie Chi"
+      ],
+      "edition": "arXiv 2102.06548v4",
+      "pages": 72,
+      "sha256": "b56adf779ee7cb60c766906cb4e861ffcae8a3ed5415dc64088704e41153cf70",
+      "title": "Is Q-Learning Minimax Optimal? A Tight Sample Complexity Analysis",
+      "url": "https://arxiv.org/pdf/2102.06548v4",
+      "year": 2021
+    }
+  }
+}

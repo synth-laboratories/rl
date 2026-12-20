@@ -1,0 +1,62 @@
+{
+  "edition": "2026.2",
+  "posed": "2024-01-18",
+  "question": {
+    "boundary": "A denominator formed by first sampling a policy for the episode gives a mixture occupancy. A proof that builds such ratios from pairs must account for how the size of the new class grows with the required accuracy.",
+    "id": "FRL-006",
+    "lead": "Can a learner reach the inverse-square accuracy rate when it only knows how to represent ratios between individual policies?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msubsup><mi>w</mi><mi>h</mi><mrow><mi>π</mi><mo separator=\"true\">,</mo><msup><mi>π</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup></mrow></msubsup><mo stretchy=\"false\">(</mo><mi>x</mi><mo separator=\"true\">,</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mfrac><mrow><msubsup><mi>d</mi><mi>h</mi><mi>π</mi></msubsup><mo stretchy=\"false\">(</mo><mi>x</mi><mo separator=\"true\">,</mo><mi>a</mi><mo stretchy=\"false\">)</mo></mrow><mrow><msubsup><mi>d</mi><mi>h</mi><msup><mi>π</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup></msubsup><mo stretchy=\"false\">(</mo><mi>x</mi><mo separator=\"true\">,</mo><mi>a</mi><mo stretchy=\"false\">)</mo></mrow></mfrac></mrow><annotation encoding=\"application/x-tex\">w_h^{\\pi,\\pi&#x27;}(x,a)=\\frac{d_h^\\pi(x,a)}{d_h^{\\pi&#x27;}(x,a)}</annotation></semantics></math>",
+    "meaning": "Can a learner return an ε-optimal policy or episode-level mixture in expected value with probability at least 1 − δ using Õ(poly(H, C_cov) ε⁻² log(|F||W|/δ)) episodes? This version uses exact pairwise ratios. Requiring only clipped ratios changes the assumption.",
+    "page": 8,
+    "paper": "ratios",
+    "progress": [
+      {
+        "id": "FRL-006-E1",
+        "note": "For ratios whose denominator may average several policies, the bound is Õ(H² C_cov ε⁻² log(|F||W|/δ)).",
+        "page": 7,
+        "paper": "ratios",
+        "where": "Theorem 3.1"
+      },
+      {
+        "id": "FRL-006-E2",
+        "note": "With only pairwise realizability the construction gives Õ(H⁴ C_cov² ε⁻⁴ log(|F||W|/δ)). It pays for a larger class of weights.",
+        "page": 7,
+        "paper": "ratios",
+        "where": "Theorem 3.2"
+      }
+    ],
+    "related": [
+      "FRL-001",
+      "FRL-010",
+      "FRL-021"
+    ],
+    "revision": 2,
+    "setup": "Use ordinary H-step episodes with countable states and actions, stage-dependent dynamics and total reward in [0,1]. A finite class F contains the optimal Q-function. Let Π denote its greedy policies under fixed tie breaking. Here dₕ is the stagewise state-action law. C_cov is the smallest uniform upper bound on ratios of these laws over Π to a common reference law at each stage. A bound on C_cov is given, with no access to the reference laws. The supplied finite W represents the ratios below for every pair in Π. Set 0/0 to one and a positive numerator over zero to infinity.",
+    "status": "Open question",
+    "tex": "w_h^{\\pi,\\pi'}(x,a)=\\frac{d_h^\\pi(x,a)}{d_h^{\\pi'}(x,a)}",
+    "title": "Do individual policy ratios suffice for quadratic accuracy scaling?",
+    "topic": "Exploration",
+    "where": "After Theorem 3.2 · pp. 7–8",
+    "year": 2024
+  },
+  "source_versions": {
+    "ratios": "2024-06-04"
+  },
+  "sources": {
+    "ratios": {
+      "authors": [
+        "Philip Amortila",
+        "Dylan J. Foster",
+        "Nan Jiang",
+        "Ayush Sekhari",
+        "Tengyang Xie"
+      ],
+      "edition": "arXiv 2401.09681v2",
+      "pages": 51,
+      "sha256": "2679792a5f7219739f953fdda3e5730df4f41e3807cf6be99ca0b2bdb16eebae",
+      "title": "Harnessing Density Ratios for Online Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2401.09681v2",
+      "year": 2024
+    }
+  }
+}

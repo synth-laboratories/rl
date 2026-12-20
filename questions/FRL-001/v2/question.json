@@ -1,0 +1,99 @@
+{
+  "edition": "2026.2",
+  "posed": "2024-04-23",
+  "question": {
+    "boundary": "A reset changes the data the learner can collect. A supplied ratio class changes what it knows. The conjecture concerns learners given neither resource.",
+    "id": "FRL-001",
+    "lead": "Suppose a learner can represent the optimal action values and every policy’s visits are well covered. Can it learn from ordinary episodes alone?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>C</mi><mrow><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">v</mi></mrow></msub><mo>=</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>h</mi></munder><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><msub><mi>μ</mi><mi>h</mi></msub></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mi>π</mi></munder><msub><mrow><mo fence=\"true\">∥</mo><msubsup><mi>d</mi><mi>h</mi><mi>π</mi></msubsup><mi mathvariant=\"normal\">/</mi><msub><mi>μ</mi><mi>h</mi></msub><mo fence=\"true\">∥</mo></mrow><mi mathvariant=\"normal\">∞</mi></msub></mrow><annotation encoding=\"application/x-tex\">C_{\\rm cov}=\\max_h\\inf_{\\mu_h}\\sup_\\pi \\left\\|d_h^\\pi/\\mu_h\\right\\|_\\infty</annotation></semantics></math>",
+    "meaning": "Can an algorithm return a policy within ε of optimal expected return, with probability at least 1 − δ over training, using polynomially many episodes in H, |A|, C_cov, 1/ε and log(|Q|/δ)? Computation is unrestricted. Mhammedi, Foster and Rakhlin conjecture that this guarantee fails in general.",
+    "page": 6,
+    "paper": "online",
+    "progress": [
+      {
+        "id": "FRL-001-E1",
+        "note": "SimGolf gives a polynomial bound using both full episodes and resets to previously visited states. It counts both kinds of queries.",
+        "page": 5,
+        "paper": "online",
+        "where": "Theorem 3.1"
+      },
+      {
+        "id": "FRL-001-E2",
+        "note": "A supplied class of occupancy ratios suffices for an online guarantee. The discussion after Theorem 3.2 also asks about dropping this extra requirement for the greedy policy class.",
+        "page": 7,
+        "paper": "ratios",
+        "where": "Theorem 3.2"
+      },
+      {
+        "id": "FRL-001-E3",
+        "note": "Xie and coauthors asked in 2022 whether Bellman completeness could be dropped. Their coverage coefficient ranges over greedy policies induced by a function class. The later negative conjecture concerns coverage of every stochastic Markov policy.",
+        "page": 6,
+        "paper": "coverage",
+        "where": "§3.1 after Theorem 1"
+      }
+    ],
+    "related": [
+      "FRL-006",
+      "FRL-010",
+      "FRL-019"
+    ],
+    "revision": 2,
+    "setup": "In an H-step MDP, rewards lie in [0,1] at each step, the action set A is finite and episodes start from a fixed distribution. Transitions and rewards may vary by stage. A known finite class Q contains the optimal action values at each stage. Here dₕ is the state-action distribution at stage h, and π ranges over all stochastic Markov policies. The learner receives a bound on the coefficient but cannot sample the reference distributions or reset to intermediate states.",
+    "status": "Conjecture",
+    "tex": "C_{\\rm cov}=\\max_h\\inf_{\\mu_h}\\sup_\\pi \\left\\|d_h^\\pi/\\mu_h\\right\\|_\\infty",
+    "title": "Do realizability and coverage suffice for online exploration?",
+    "topic": "Exploration",
+    "where": "§3.2 · conjecture and §5 on p. 14",
+    "year": 2024
+  },
+  "source_versions": {
+    "coverage": "2022-10-09",
+    "online": "2024-04-26",
+    "ratios": "2024-06-04"
+  },
+  "sources": {
+    "coverage": {
+      "authors": [
+        "Tengyang Xie",
+        "Dylan J. Foster",
+        "Yu Bai",
+        "Nan Jiang",
+        "Sham M. Kakade"
+      ],
+      "edition": "arXiv 2210.04157v1",
+      "pages": 44,
+      "sha256": "c0c2963d61cff608d5564a1587fefe7bfa46c0e45746113f70d453318d9056d2",
+      "title": "The Role of Coverage in Online Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2210.04157v1",
+      "year": 2022
+    },
+    "online": {
+      "authors": [
+        "Zakaria Mhammedi",
+        "Dylan J. Foster",
+        "Alexander Rakhlin"
+      ],
+      "edition": "arXiv 2404.15417v2",
+      "pages": 69,
+      "sha256": "7d6f2ad7e9728acc6dbef6fd10c2935e07be83688b99d1c33c6038f5a7312f70",
+      "title": "The Power of Resets in Online Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2404.15417v2",
+      "year": 2024
+    },
+    "ratios": {
+      "authors": [
+        "Philip Amortila",
+        "Dylan J. Foster",
+        "Nan Jiang",
+        "Ayush Sekhari",
+        "Tengyang Xie"
+      ],
+      "edition": "arXiv 2401.09681v2",
+      "pages": 51,
+      "sha256": "2679792a5f7219739f953fdda3e5730df4f41e3807cf6be99ca0b2bdb16eebae",
+      "title": "Harnessing Density Ratios for Online Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2401.09681v2",
+      "year": 2024
+    }
+  }
+}

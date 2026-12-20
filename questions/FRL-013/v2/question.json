@@ -1,0 +1,82 @@
+{
+  "edition": "2026.2",
+  "posed": "2025-12-03",
+  "question": {
+    "boundary": "The domain size is unrestricted here. Upper and lower bounds of the same order allow a range of constants and even a ratio that oscillates.",
+    "id": "FRL-013",
+    "lead": "How precisely can we describe the smallest worst-case number of mistakes for a given Littlestone dimension?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>F</mi><mo stretchy=\"false\">(</mo><mi>d</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mo stretchy=\"false\">(</mo><mi>α</mi><mo>+</mo><mi>o</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><msqrt><mi>d</mi></msqrt><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi>α</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">F(d)=(\\alpha+o(1))\\sqrt d,\\qquad \\alpha&gt;0</annotation></semantics></math>",
+    "meaning": "Does F(d)/√d converge to a positive constant as d grows? If it does, what is its value?",
+    "page": 15,
+    "paper": "transductive",
+    "progress": [
+      {
+        "id": "FRL-013-E1",
+        "note": "Every class of sufficiently large Littlestone dimension d forces at least √d/10 mistakes in this game.",
+        "page": 19,
+        "paper": "transductive",
+        "where": "Theorem 6.1"
+      },
+      {
+        "id": "FRL-013-E2",
+        "note": "For each d ≥ 43 the authors construct a class on 2ᵈ − 1 inputs with at most 48√d mistakes, uniformly in n.",
+        "page": 30,
+        "paper": "transductive",
+        "where": "Theorem 8.1"
+      },
+      {
+        "id": "FRL-013-E3",
+        "note": "The conference version asks for the precise asymptotic constant.",
+        "page": 10,
+        "paper": "crossdomain",
+        "where": "Open questions · item 3"
+      }
+    ],
+    "related": [
+      "FRL-008",
+      "FRL-005"
+    ],
+    "revision": 2,
+    "setup": "For a class of total binary functions on X, the learner sees the ordered sequence of n inputs before play. It predicts each label deterministically. Labels can be chosen adaptively, provided a single function in the class fits them all. For each n minimize worst-case mistakes over learners, then take the supremum over all finite n. Call this number M_tr. Define F(d) as the infimum of M_tr over all domains and all such classes of Littlestone dimension d.",
+    "status": "Open question",
+    "tex": "F(d)=(\\alpha+o(1))\\sqrt d,\\qquad \\alpha>0",
+    "title": "Is there a sharp constant for transductive mistakes?",
+    "topic": "Learning theory",
+    "where": "§3 · question 3",
+    "year": 2025
+  },
+  "source_versions": {
+    "crossdomain": "2025-12-03",
+    "transductive": "2025-12-14"
+  },
+  "sources": {
+    "crossdomain": {
+      "authors": [
+        "Zachary Chase",
+        "Steve Hanneke",
+        "Shay Moran",
+        "Jonathan Shafer"
+      ],
+      "edition": "NeurIPS 2025",
+      "pages": 45,
+      "sha256": "c07a7c2982fb20e1c732bf424d4bb0f802721c715b6329363b595a839b51c9f5",
+      "title": "Optimal Mistake Bounds for Transductive Online Learning",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/df59090e951681e0f98d40f131c4b628-Paper-Conference.pdf",
+      "year": 2025
+    },
+    "transductive": {
+      "authors": [
+        "Zachary Chase",
+        "Steve Hanneke",
+        "Shay Moran",
+        "Jonathan Shafer"
+      ],
+      "edition": "arXiv 2512.12567v1",
+      "pages": 51,
+      "sha256": "6f6a1067e1e38fc4b2d21996e60b119b27b3113ba7cda47fb0258a44e1293d15",
+      "title": "Optimal Mistake Bounds for Transductive Online Learning",
+      "url": "https://arxiv.org/pdf/2512.12567v1",
+      "year": 2025
+    }
+  }
+}

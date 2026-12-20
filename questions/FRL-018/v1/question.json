@@ -1,0 +1,59 @@
+{
+  "edition": "2026.2",
+  "posed": "2024-06-17",
+  "question": {
+    "boundary": "The norm applies to an expected feature vector. Taking the expectation of the norm strengthens the requirement. The displayed covariance comes from Definition 2.2. The algorithm on p. 9 separately adds ridge regularization.",
+    "id": "FRL-018",
+    "lead": "A small error in representing a Bellman backup can cause a much larger loss offline. Does the same penalty persist when the data cover an optimal policy?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>C</mi><mrow><mi>D</mi><mo separator=\"true\">,</mo><msup><mi>π</mi><mo>⋆</mo></msup></mrow></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>h</mi><mo>=</mo><mn>1</mn></mrow><mi>H</mi></munderover><msub><mrow><mo fence=\"true\">∥</mo><msup><mi mathvariant=\"double-struck\">E</mi><msup><mi>π</mi><mo>⋆</mo></msup></msup><msub><mi>ϕ</mi><mi>h</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>X</mi><mi>h</mi></msub><mo separator=\"true\">,</mo><msub><mi>A</mi><mi>h</mi></msub><mo stretchy=\"false\">)</mo><mo fence=\"true\">∥</mo></mrow><mrow><mi>n</mi><msubsup><mi mathvariant=\"normal\">Σ</mi><mi>h</mi><mrow><mo>−</mo><mn>1</mn></mrow></msubsup></mrow></msub></mrow><annotation encoding=\"application/x-tex\">C_{D,\\pi^\\star}=\\sum_{h=1}^H\\left\\|\\mathbb E^{\\pi^\\star}\\phi_h(X_h,A_h)\\right\\|_{n\\Sigma_h^{-1}}</annotation></semantics></math>",
+    "meaning": "For a singular Σₕ, this entry interprets the inverse norm using the pseudoinverse on its range and infinity outside it. Can a polynomial-time learner achieve loss linear in ε_BE in addition to the sampling error? Or is a square-root loss unavoidable even with this optimal comparator? Track the feature dimension, horizon, coverage and confidence as well as n.",
+    "page": 4,
+    "paper": "inherent",
+    "progress": [
+      {
+        "id": "FRL-018-E1",
+        "note": "When ε_BE ≤ c₀(BH)⁻² d⁻³, the efficient upper bound includes a term of order √ε_BE up to logarithmic and structural factors, a sampling term of order 1/√n and numerical error.",
+        "page": 7,
+        "paper": "inherent",
+        "where": "Definition 2.2 and Theorem 3.1"
+      },
+      {
+        "id": "FRL-018-E2",
+        "note": "The expected lower bound matches the square-root dependence with dimension and horizon two and four actions. Its covered comparator can be suboptimal.",
+        "page": 10,
+        "paper": "inherent",
+        "where": "Theorem 4.1"
+      }
+    ],
+    "related": [
+      "FRL-001",
+      "FRL-006",
+      "FRL-021"
+    ],
+    "revision": 1,
+    "setup": "In a finite-horizon MDP with a fixed start, the learner knows bounded linear features and receives n logged transitions under Assumptions 2.1–2.3. Rewards are exactly linear. Each greedy Bellman backup of an admissible linear function can be uniformly approximated within ε_BE/2 in the next required class. Write d for the feature dimension and B for the parameter bound in Assumption 2.2. Let Σₕ be the sum of feature outer products logged at stage h. Suppose the following parameter is bounded for a true optimal policy.",
+    "status": "Open question",
+    "tex": "C_{D,\\pi^\\star}=\\sum_{h=1}^H\\left\\|\\mathbb E^{\\pi^\\star}\\phi_h(X_h,A_h)\\right\\|_{n\\Sigma_h^{-1}}",
+    "title": "Does covering an optimal policy reduce the price of Bellman error?",
+    "topic": "Learning theory",
+    "where": "After Remark 1.1",
+    "year": 2024
+  },
+  "source_versions": {
+    "inherent": "2024-08"
+  },
+  "sources": {
+    "inherent": {
+      "authors": [
+        "Noah Golowich",
+        "Ankur Moitra"
+      ],
+      "edition": "Reinforcement Learning Journal 1",
+      "pages": 40,
+      "sha256": "fdb7b8656fee1000879a7f8f804bfe01f0fced59015674e83809033388478834",
+      "title": "The Role of Inherent Bellman Error in Offline Reinforcement Learning with Linear Function Approximation",
+      "url": "https://rlj.cs.umass.edu/2024/papers/RLJ_RLC_2024_38.pdf",
+      "year": 2024
+    }
+  }
+}
