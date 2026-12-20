@@ -1,0 +1,94 @@
+{
+  "edition": "2026.3",
+  "posed": "2024-07-20",
+  "question": {
+    "boundary": "The question allows rare actions that improve on the expert by a large amount. An upper bound for another learner would leave this test open. A lower bound covering all learners under the same assumptions would settle it.",
+    "id": "FRL-032",
+    "lead": "Suppose a single deviation from an expert can cost little but occasionally help a lot. Does the number of demonstrations needed for imitation still grow only linearly with the horizon?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>n</mi><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mrow><mo fence=\"true\">(</mo><mi>H</mi><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"normal\">Π</mi><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><msup><mi>ϵ</mi><mn>2</mn></msup><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">n=\\widetilde O\\left(H\\log(|\\Pi|/\\delta)/\\epsilon^2\\right)</annotation></semantics></math>",
+    "meaning": "Do this many demonstrations suffice for expected total reward within ε of the expert or better, with probability at least 1 − δ? This reading of the footnote keeps the log-loss learner and confidence guarantee, takes ε in (0, 1] and δ in (0, 1), and permits logarithmic factors in H, class size and inverse accuracy and confidence parameters.",
+    "page": 12,
+    "paper": "recoverfirst",
+    "progress": [
+      {
+        "id": "FRL-032-E1",
+        "note": "The published result ties the sample requirement to the sum of expected squared action advantages. The footnote asks about a one-sided bound.",
+        "page": 9,
+        "paper": "recoverneur",
+        "where": "Corollary 3.1 and footnote 9"
+      },
+      {
+        "id": "FRL-032-E2",
+        "note": "The linear dependence follows when the absolute value of every deviation is bounded. This stronger condition also controls large gains.",
+        "page": 12,
+        "paper": "recover",
+        "where": "Section 3.1, Equation 13 and footnote 13"
+      },
+      {
+        "id": "FRL-032-E3",
+        "note": "For a variance budget v between H and H² the lower bound certifies absolute deviations at most v/H. This does not give a uniform constant bound on one-sided losses throughout that range.",
+        "page": 11,
+        "paper": "recover",
+        "where": "Theorem 3.2 and proof on pp. 52–54"
+      }
+    ],
+    "related": [
+      "FRL-031",
+      "FRL-021"
+    ],
+    "revision": 1,
+    "setup": "Consider a horizon H with hidden rewards in [0, 1] per step, countable states and actions, and a finite Markov policy class Π containing a possibly stochastic expert. Fit any maximum likelihood policy to n independent expert trajectories of states and actions. Let Dₕ(x,a) be the expert value at x minus its value after taking a once and then following the expert. Assume the positive part of Dₕ is bounded by an absolute constant everywhere.",
+    "status": "Open question",
+    "tex": "n=\\widetilde O\\left(H\\log(|\\Pi|/\\delta)/\\epsilon^2\\right)",
+    "title": "Can behavior cloning learn efficiently when every mistake is cheap?",
+    "topic": "Imitation learning",
+    "where": "Section 3.1, footnote 14",
+    "year": 2024
+  },
+  "source_versions": {
+    "recover": "2024-11-30",
+    "recoverfirst": "2024-07-20",
+    "recoverneur": "2024-12"
+  },
+  "sources": {
+    "recover": {
+      "authors": [
+        "Dylan J. Foster",
+        "Adam Block",
+        "Dipendra Misra"
+      ],
+      "edition": "arXiv 2407.15007v2",
+      "pages": 64,
+      "sha256": "ec9523a26118468fbd31b74ae0f8c6ca5670c454d7e97d8595b65ca1aee20089",
+      "title": "Is Behavior Cloning All You Need? Understanding Horizon in Imitation Learning",
+      "url": "https://arxiv.org/pdf/2407.15007v2",
+      "year": 2024
+    },
+    "recoverfirst": {
+      "authors": [
+        "Dylan J. Foster",
+        "Adam Block",
+        "Dipendra Misra"
+      ],
+      "edition": "arXiv 2407.15007v1",
+      "pages": 64,
+      "sha256": "3427aba04021459467f2614ab5f80f4e3e7f962fcfb2e537462d6ebd51cff55b",
+      "title": "Is Behavior Cloning All You Need? Understanding Horizon in Imitation Learning",
+      "url": "https://arxiv.org/pdf/2407.15007v1",
+      "year": 2024
+    },
+    "recoverneur": {
+      "authors": [
+        "Dylan J. Foster",
+        "Adam Block",
+        "Dipendra Misra"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 65,
+      "sha256": "3a31ef9c37a23b9901a8bad20ee8156014ca5409fd2f4d849b6b4e225d23c905",
+      "title": "Is Behavior Cloning All You Need? Understanding Horizon in Imitation Learning",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/da84e39ae51fd26bb5110d9659c06e13-Paper-Conference.pdf",
+      "year": 2024
+    }
+  }
+}

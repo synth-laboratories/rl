@@ -1,0 +1,140 @@
+{
+  "context": {
+    "label": "BAIR article · Conclusion",
+    "url": "https://bair.berkeley.edu/blog/2021/11/19/mi-sufficiency-analysis/#conclusion"
+  },
+  "edition": "2026.3",
+  "posed": "2020-12-18",
+  "question": {
+    "boundary": "The thesis asks the broader question. Rakelly’s BAIR article of 19 November 2021 asks for a characterization. This version fixes the finite alphabet and lag, extends the full support conditions from the forward objective and uses an infinite discounted return. Only the timing of the first reward follows Equation 21 of the supplement. Section 3.1 of the paper also gives a current-state convention. A single bad maximizer invalidates the guarantee even when a good one exists. The test concerns whole code distributions. A single draw may still be ambiguous.",
+    "id": "FRL-033",
+    "lead": "A learner infers which action preceded a change in what it sees. Under what conditions must a representation that maximizes this information preserve every distinction needed to evaluate optimal actions?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>J</mi><mo>=</mo><mi>I</mi><mo stretchy=\"false\">(</mo><msub><mi>A</mi><mi>t</mi></msub><mo separator=\"true\">;</mo><msub><mi>Z</mi><mrow><mi>t</mi><mo>+</mo><mi>k</mi></mrow></msub><mo>∣</mo><msub><mi>Z</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">J=I(A_t;Z_{t+k}\\mid Z_t)</annotation></semantics></math>",
+    "meaning": "Give necessary and sufficient conditions on the controlled transitions and data law for every maximizer of J to merge only states with identical optimal action values for every action and every real state reward r. Count the reward at the next state with weight one. Multiply the weight by γ at each subsequent step forever. Fix the initial action and optimize the expected sum over future actions in the original process.",
+    "page": 25,
+    "paper": "rakthesis",
+    "progress": [
+      {
+        "id": "FRL-033-E1",
+        "note": "A counterexample shows that this objective can merge states with different optimal values. Section 7 asks what restrictions would make it sufficient.",
+        "page": 6,
+        "paper": "infocontrol",
+        "where": "Proposition 3"
+      },
+      {
+        "id": "FRL-033-E2",
+        "note": "The proof of the forward result uses a behavior law with full support and a return beginning at the next state.",
+        "page": 3,
+        "paper": "raksup",
+        "where": "Appendix A.1, Equation 21, printed page 16"
+      },
+      {
+        "id": "FRL-033-E3",
+        "note": "The authors claim that inverse prediction up to the diameter recovers a latent partition under coverage assumptions. Later work challenges the diameter argument.",
+        "page": 12,
+        "paper": "acstate",
+        "where": "Theorem 5.1"
+      },
+      {
+        "id": "FRL-033-E4",
+        "note": "A counterexample shows why testing lags up to the diameter can fail to recover the latent dynamics. Here the test concerns optimal action values at one fixed prediction lag.",
+        "page": 6,
+        "paper": "multistate",
+        "where": "Figure 3 and Section 3.1"
+      }
+    ],
+    "related": [
+      "FRL-034",
+      "FRL-026"
+    ],
+    "revision": 1,
+    "setup": "Take a finite Markov decision process and a fixed lag k ≥ 1. Fix a stationary Markov behavior policy and an invariant state law for its dynamics, both with full support. Fix a discount γ strictly between zero and one and an alphabet with at least as many symbols as states. At the two times, the same encoder draws a code Z from the current state using independent randomness. Two states merge when their entire code distributions agree.",
+    "status": "Open question",
+    "tex": "J=I(A_t;Z_{t+k}\\mid Z_t)",
+    "title": "When does information about past actions preserve optimal action values?",
+    "topic": "Representation learning",
+    "where": "Section 2.6, printed page 16",
+    "year": 2020
+  },
+  "source_versions": {
+    "acstate": "2022-12-27",
+    "infocontrol": "2021-12",
+    "multistate": "2024-09-06",
+    "raksup": "2021-12",
+    "rakthesis": "2020-12-18"
+  },
+  "sources": {
+    "acstate": {
+      "authors": [
+        "Alex Lamb",
+        "Riashat Islam",
+        "Yonathan Efroni",
+        "Aniket Didolkar",
+        "Dipendra Misra",
+        "Dylan Foster",
+        "Lekan Molu",
+        "Rajan Chari",
+        "Akshay Krishnamurthy",
+        "John Langford"
+      ],
+      "edition": "arXiv 2207.08229v2",
+      "pages": 30,
+      "sha256": "07bed452a1489d57898369221ddecc610cd2a7e7daf9678ad36f4192de3933d2",
+      "title": "Guaranteed Discovery of Control-Endogenous Latent States with Multi-Step Inverse Models",
+      "url": "https://arxiv.org/pdf/2207.08229v2",
+      "year": 2022
+    },
+    "infocontrol": {
+      "authors": [
+        "Kate Rakelly",
+        "Abhishek Gupta",
+        "Carlos Florensa",
+        "Sergey Levine"
+      ],
+      "edition": "NeurIPS 2021",
+      "pages": 13,
+      "sha256": "894851d57b0a2b3116ecc9034c2dc82b1aad92aae311e460648a2fd373159db4",
+      "title": "Which Mutual-Information Representation Learning Objectives are Sufficient for Control?",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2021/file/dd45045f8c68db9f54e70c67048d32e8-Paper.pdf",
+      "year": 2021
+    },
+    "multistate": {
+      "authors": [
+        "Alexander Levine",
+        "Peter Stone",
+        "Amy Zhang"
+      ],
+      "edition": "arXiv 2403.11940v2",
+      "pages": 42,
+      "sha256": "0665037db4ce9228bb663041b08097d6ed20af588acc42953cd48f794ba105e4",
+      "title": "Multistep Inverse Is Not All You Need",
+      "url": "https://arxiv.org/pdf/2403.11940v2",
+      "year": 2024
+    },
+    "raksup": {
+      "authors": [
+        "Kate Rakelly",
+        "Abhishek Gupta",
+        "Carlos Florensa",
+        "Sergey Levine"
+      ],
+      "edition": "NeurIPS 2021 supplement",
+      "pages": 6,
+      "sha256": "955629b49b5698a59280799a4459ab53ad5580ef180f60c4e87724bca1b431c3",
+      "title": "Which Mutual-Information Representation Learning Objectives are Sufficient for Control?",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2021/file/dd45045f8c68db9f54e70c67048d32e8-Supplemental.pdf",
+      "year": 2021
+    },
+    "rakthesis": {
+      "authors": [
+        "Kate Rakelly"
+      ],
+      "edition": "UC Berkeley dissertation, 2020",
+      "pages": 114,
+      "sha256": "cb263084fcfd1341c334a217f2d82b64e38717352d96dc6df53cdce8c1e64fcf",
+      "title": "Learning and Analyzing Representations for Meta-Learning and Control",
+      "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2020/Archive/EECS-2020-224.pdf",
+      "year": 2020
+    }
+  }
+}

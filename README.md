@@ -2,7 +2,7 @@
 
 [Research library](https://frontierrltheory.com/) · [Open questions](https://frontierrltheory.com/?scope=open#questions) · [Results](https://frontierrltheory.com/results) · [Data](https://frontierrltheory.com/data)
 
-Edition 2026.2 · Reviewed 20 Dec 2026
+Edition 2026.3 · Reviewed 20 Dec 2026
 
 Research questions in reinforcement learning, with published results, source locations and the assumptions behind each claim. The papers are the authors’ work. This archive records what those papers establish.
 
@@ -40,6 +40,18 @@ With total reward capped at one, the 2020 result rules out a necessary polynomia
 | [FRL-022](questions/FRL-022/v1/) | [Does QV-learning converge as the policy turns greedy?](questions/FRL-022/v1/) | Optimization | Open question |
 | [FRL-023](questions/FRL-023/v1/) | [Can a different learning-rate schedule beat the Q-learning lower bound?](questions/FRL-023/v1/) | Optimization | Open question |
 | [FRL-024](questions/FRL-024/v1/) | [Do tied optimal actions prevent convergence of the modified actor?](questions/FRL-024/v1/) | Optimization | Conjecture |
+| [FRL-025](questions/FRL-025/v1/) | [Does a mixing bound control spectral concentration after twice as many steps?](questions/FRL-025/v1/) | Successor representations | Open question |
+| [FRL-026](questions/FRL-026/v1/) | [When can a sphere represent future states exactly?](questions/FRL-026/v1/) | Successor representations | Open question |
+| [FRL-027](questions/FRL-027/v1/) | [Can a learner reconsider its task after every step and keep the regret bound?](questions/FRL-027/v1/) | Successor representations | Open question |
+| [FRL-028](questions/FRL-028/v1/) | [Can a learner do without the identity of the updated spin?](questions/FRL-028/v1/) | Partial observability | Open question |
+| [FRL-029](questions/FRL-029/v1/) | [Can a controller learn without seeing the strength of a disturbance?](questions/FRL-029/v1/) | Partial observability | Open question |
+| [FRL-030](questions/FRL-030/v1/) | [Can a greedy update after repeated excursions ever hurt the baseline?](questions/FRL-030/v1/) | Optimization | Open question |
+| [FRL-031](questions/FRL-031/v1/) | [Can one policy match an expert’s visitation probabilities at every step?](questions/FRL-031/v1/) | Imitation learning | Open question |
+| [FRL-032](questions/FRL-032/v1/) | [Can behavior cloning learn efficiently when every mistake is cheap?](questions/FRL-032/v1/) | Imitation learning | Open question |
+| [FRL-033](questions/FRL-033/v1/) | [When does information about past actions preserve optimal action values?](questions/FRL-033/v1/) | Representation learning | Open question |
+| [FRL-034](questions/FRL-034/v1/) | [When can prediction without action labels preserve optimal action values?](questions/FRL-034/v1/) | Representation learning | Open question |
+| [FRL-035](questions/FRL-035/v1/) | [Can fine-tuning avoid the extra cost of learning where to explore?](questions/FRL-035/v1/) | Exploration | Open question |
+| [FRL-036](questions/FRL-036/v1/) | [Does checking a few possible goals require quadratic exploration?](questions/FRL-036/v1/) | Imitation learning | Conjecture |
 
 Open questions and conjectures reflect a dated literature search. A conjecture includes a proposed answer by the original authors. Further evidence may change either label.
 

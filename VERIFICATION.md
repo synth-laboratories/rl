@@ -1,6 +1,6 @@
 # Reading and checking a record
 
-The library is a selective, AI-assisted literature review. Identifiers denote questions. A revision records a change to the question or its evidence. An open label means the review located no matching resolution as of the edition date. A conjecture also has an answer proposed by the authors.
+The library is a selective, AI-assisted literature review. Identifiers denote questions. A revision records a change to the question or its evidence. When a record is unchanged, its JSON retains the edition in which that revision appeared. Current downloads label that same record with the current edition. An open label means the review located no matching resolution as of the edition date. A conjecture also has an answer proposed by the authors.
 
 A published solution links to the authors’ paper and specifies the unit of cost and the assumptions that matter. This archive summarizes the argument and cites the theorem. It makes no claim to a new proof, independent formal verification or a model score. Git timestamps record archive changes. The research dates in the records refer to the cited work.
 

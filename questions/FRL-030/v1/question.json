@@ -1,0 +1,85 @@
+{
+  "edition": "2026.3",
+  "posed": "2026-11-09",
+  "question": {
+    "boundary": "The authors ask about extending Theorems 3.6 and 3.7. We isolate the weak guarantee for a single greedy update with exact values. Strict improvement, convergence under iteration and value estimation from data are separate claims.",
+    "id": "FRL-030",
+    "lead": "A learner switches between a baseline and a locally better policy. The switches preserve the baseline value guarantee. Does acting greedily on that prediction preserve it too?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>T</mi><mi>g</mi></msub><mi>u</mi><mo>=</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>a</mi></munder><msub><mi>T</mi><mi>a</mi></msub><mi>u</mi><mspace width=\"1em\"/><mo>⟹</mo><mspace width=\"1em\"/><msub><mi>v</mi><mi>g</mi></msub><mo>≥</mo><msub><mi>v</mi><mi>μ</mi></msub></mrow><annotation encoding=\"application/x-tex\">T_g u=\\max_a T_a u\\quad\\Longrightarrow\\quad v_g\\ge v_\\mu</annotation></semantics></math>",
+    "meaning": "Must every deterministic stationary policy g greedy for u have at least the baseline value at every state? Tₐ uses action a for one step, and the maximum is pointwise. This is the weak improvement part of Theorem 3.6 for repeated excursions.",
+    "page": 5,
+    "paper": "excursions",
+    "progress": [
+      {
+        "id": "FRL-030-E1",
+        "note": "The proof that the switching policy itself dominates μ allows general λ. The next step, passing to an ordinary greedy policy, specializes to a single excursion.",
+        "page": 18,
+        "paper": "excursions",
+        "where": "Appendix C, proof of Theorem 3.6"
+      },
+      {
+        "id": "FRL-030-E2",
+        "note": "A three-state example invalidates a sufficient condition for the proof. In that example the greedy policy still improves on μ.",
+        "page": 19,
+        "paper": "excursions",
+        "where": "Proposition C.2"
+      },
+      {
+        "id": "FRL-030-E3",
+        "note": "Geometric policy composition gives a guarantee when acting greedily with respect to a pointwise maximum of action values over a family closed under taking suffixes. That construction uses different input values.",
+        "page": 4,
+        "paper": "geompolicy",
+        "where": "Theorem 4.2"
+      }
+    ],
+    "related": [
+      "FRL-024",
+      "FRL-022"
+    ],
+    "revision": 1,
+    "setup": "Take a finite discounted MDP with real rewards, discount γ in [0, 1) and stationary, possibly randomized policies μ and π. Assume Tπ vμ ≥ vμ in every state, where Tπ is one step of Bellman evaluation. Fix β in [0,1] and λ strictly between zero and one. Start with mode one just before time zero. Before each action, enter mode one with probability β after one and (1 − λ)β after zero. Use π in mode one and μ in mode zero. Write u for the exact discounted value from each state with that initialization.",
+    "status": "Open question",
+    "tex": "T_g u=\\max_a T_a u\\quad\\Longrightarrow\\quad v_g\\ge v_\\mu",
+    "title": "Can a greedy update after repeated excursions ever hurt the baseline?",
+    "topic": "Optimization",
+    "where": "§3.3, after Theorems 3.6 and 3.7",
+    "year": 2026
+  },
+  "source_versions": {
+    "excursions": "2026-11-09",
+    "geompolicy": "2022-06-17"
+  },
+  "sources": {
+    "excursions": {
+      "authors": [
+        "Jiamin He",
+        "Mark Rowland",
+        "Zhaohan Daniel Guo",
+        "Hado van Hasselt",
+        "Diana Borsa"
+      ],
+      "edition": "arXiv 2611.13275v1",
+      "pages": 35,
+      "sha256": "1c1514e7bb86891712a1be61fc4448bcc4339edbe60e8c39110a42bdde1a97e0",
+      "title": "Off-policy Learning with Excursion Policies",
+      "url": "https://arxiv.org/pdf/2611.13275v1",
+      "year": 2026
+    },
+    "geompolicy": {
+      "authors": [
+        "Shantanu Thakoor",
+        "Mark Rowland",
+        "Diana Borsa",
+        "Will Dabney",
+        "Rémi Munos",
+        "André Barreto"
+      ],
+      "edition": "arXiv 2206.08736v1",
+      "pages": 36,
+      "sha256": "ea7753e47208bbd4c85045f0d1bf0f04fc8321c5d60189eff429dcfb8a712369",
+      "title": "Generalised Policy Improvement with Geometric Policy Composition",
+      "url": "https://arxiv.org/pdf/2206.08736v1",
+      "year": 2022
+    }
+  }
+}

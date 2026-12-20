@@ -1,0 +1,94 @@
+{
+  "edition": "2026.3",
+  "posed": "2021-02-25",
+  "question": {
+    "boundary": "The time-indexed interpretation follows the layers used in Theorem 5. S₀ may be empty. Requiring agreement on every observed action would impose an additional constraint. Expected absolute error is a stronger target than bias.",
+    "id": "FRL-031",
+    "lead": "An imitation learner can target the chance of being in one state at one time. Can a single learned policy achieve the same small bias for every state and time?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>t</mi><mo separator=\"true\">,</mo><mi>s</mi></mrow></munder><mrow><mo fence=\"true\">∣</mo><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><msubsup><mi>d</mi><mi>t</mi><mover accent=\"true\"><mi>π</mi><mo>^</mo></mover></msubsup><mo stretchy=\"false\">(</mo><mi>s</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo><mo>−</mo><msubsup><mi>d</mi><mi>t</mi><msup><mi>π</mi><mo>⋆</mo></msup></msubsup><mo stretchy=\"false\">(</mo><mi>s</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\">∣</mo></mrow><mo>≤</mo><mi>C</mi><mi mathvariant=\"normal\">/</mi><mi>N</mi></mrow><annotation encoding=\"application/x-tex\">\\max_{t,s}\\left|\\mathbb E[d_t^{\\hat\\pi}(s)]-d_t^{\\pi^\\star}(s)\\right|\\le C/N</annotation></semantics></math>",
+    "meaning": "Is there one learning rule with this guarantee for every instance, expert, subset and N ≥ 1, for a universal constant C? Its output may randomize. Average over the demonstrations and learner randomness before taking the absolute value. The policy cannot depend on a target state or time.",
+    "page": 13,
+    "paper": "imitates",
+    "progress": [
+      {
+        "id": "FRL-031-E1",
+        "note": "For one state at one time, a policy with bias of order 1/N exists. The construction depends on the chosen coordinate.",
+        "page": 10,
+        "paper": "imitates",
+        "where": "Section 5.1, Theorem 5"
+      },
+      {
+        "id": "FRL-031-E2",
+        "note": "The later dissertation still fixes one state and time before choosing the policy. It studies the separate optimal-expert problem in Section 4.3.",
+        "page": 52,
+        "paper": "expertthesis",
+        "where": "Chapter 4, Theorem 4.2.1, printed page 35"
+      },
+      {
+        "id": "FRL-031-E3",
+        "note": "For a deterministic expert, the performance bound uses a distance between trajectory distributions and depends on the total reward scale. The finite-class guarantee pays for the logarithm of the class size.",
+        "page": 7,
+        "paper": "recover",
+        "where": "Proposition 2.1 and Theorem 2.1, pp. 7–8"
+      }
+    ],
+    "related": [
+      "FRL-021",
+      "FRL-003"
+    ],
+    "revision": 1,
+    "setup": "In a finite tabular MDP of horizon H the initial law and possibly time-dependent transition kernels are known. Rewards are hidden. The learner observes N independent state and action trajectories from a deterministic Markov expert π⋆. On a subset S₀ of time-indexed states fixed before sampling, the learner also knows the expert actions and must match them. Write dₜ for the state distribution at step t and use a superscript to identify the policy.",
+    "status": "Open question",
+    "tex": "\\max_{t,s}\\left|\\mathbb E[d_t^{\\hat\\pi}(s)]-d_t^{\\pi^\\star}(s)\\right|\\le C/N",
+    "title": "Can one policy match an expert’s visitation probabilities at every step?",
+    "topic": "Imitation learning",
+    "where": "Section 6, future work",
+    "year": 2021
+  },
+  "source_versions": {
+    "expertthesis": "2025-07-17",
+    "imitates": "2021-02-25",
+    "recover": "2024-11-30"
+  },
+  "sources": {
+    "expertthesis": {
+      "authors": [
+        "Nived Rajaraman"
+      ],
+      "edition": "UC Berkeley dissertation, 2025",
+      "pages": 185,
+      "sha256": "bca5c6139e97e7aa79aeaadc03abed00591c7da5090153164cdb9c1f88c0310e",
+      "title": "Bridging Demonstrations and Decisions: Theory and Algorithms for Provable Imitation Learning",
+      "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2025/Archive/EECS-2025-142.pdf",
+      "year": 2025
+    },
+    "imitates": {
+      "authors": [
+        "Nived Rajaraman",
+        "Yanjun Han",
+        "Lin F. Yang",
+        "Kannan Ramchandran",
+        "Jiantao Jiao"
+      ],
+      "edition": "arXiv 2102.12948v1",
+      "pages": 30,
+      "sha256": "c4e2dcb56d59bbe50b58798ec263e178eb00d5e95e8902f93a21291dea114674",
+      "title": "Provably Breaking the Quadratic Error Compounding Barrier in Imitation Learning, Optimally",
+      "url": "https://arxiv.org/pdf/2102.12948v1",
+      "year": 2021
+    },
+    "recover": {
+      "authors": [
+        "Dylan J. Foster",
+        "Adam Block",
+        "Dipendra Misra"
+      ],
+      "edition": "arXiv 2407.15007v2",
+      "pages": 64,
+      "sha256": "ec9523a26118468fbd31b74ae0f8c6ca5670c454d7e97d8595b65ca1aee20089",
+      "title": "Is Behavior Cloning All You Need? Understanding Horizon in Imitation Learning",
+      "url": "https://arxiv.org/pdf/2407.15007v2",
+      "year": 2024
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "edition": "2026.3",
+  "posed": "2024-06-06",
+  "question": {
+    "boundary": "This fixed-budget reading isolates the conjectured dimension dependence. Count only the learner’s exploration episodes. The estimate guarantee in Definition 4.3 implies correct threshold decisions whenever the gap lies farther than ε from the threshold.",
+    "id": "FRL-036",
+    "lead": "A learner watches an expert and can try other actions. It wants to estimate how much better the expert could have done under each of a handful of proposed rewards.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>r</mi><mo>∈</mo><mi mathvariant=\"script\">R</mi></mrow></munder><mi mathvariant=\"normal\">∣</mi><mover accent=\"true\"><mi>C</mi><mo stretchy=\"true\">^</mo></mover><mo stretchy=\"false\">(</mo><mi>r</mi><mo stretchy=\"false\">)</mo><mo>−</mo><mi>C</mi><mo stretchy=\"false\">(</mo><mi>r</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">∣</mi><mo>≤</mo><mi>ϵ</mi><mo fence=\"true\">)</mo></mrow><mo>≥</mo><mn>1</mn><mo>−</mo><mi>δ</mi></mrow><annotation encoding=\"application/x-tex\">\\Pr\\!\\left(\\max_{r\\in\\mathcal R}|\\widehat C(r)-C(r)|\\le\\epsilon\\right)\\ge 1-\\delta</annotation></semantics></math>",
+    "meaning": "Are there fixed H ≥ 2, ε and δ in (0, 1/2) and a constant B ≥ 1 such that every uniformly correct learner needs a worst-case exploration budget at least quadratic in d up to logarithmic factors over sets of size one through B? Probability includes the demonstrations, exploration and learner randomness. The learner outputs all estimates after exploration.",
+    "page": 8,
+    "paper": "inversepre",
+    "progress": [
+      {
+        "id": "FRL-036-E1",
+        "note": "CATY-IRL uses an exploration budget quadratic in d up to logarithms at fixed horizon, accuracy and confidence. The expert trajectories have a separate budget.",
+        "page": 8,
+        "paper": "inverse",
+        "where": "Theorem 5.1 and following conjecture"
+      },
+      {
+        "id": "FRL-036-E2",
+        "note": "The journal account raises the dimension question again. Its framework also allows experts who fall short of optimality.",
+        "page": 23,
+        "paper": "inversefinal",
+        "where": "Section 5.4"
+      },
+      {
+        "id": "FRL-036-E3",
+        "note": "A lower bound for identifying a near-optimal policy requires the learner to output a policy. Here it only reports numerical gaps.",
+        "page": 6,
+        "paper": "inverselinear",
+        "where": "Theorem 2 and Corollary 1, pp. 5–6"
+      },
+      {
+        "id": "FRL-036-E4",
+        "note": "A preprint reports a near-quadratic lower bound for estimating the best value on a cube with unbounded Gaussian observations and no demonstrations. Transferring this to bounded dynamics with demonstrations requires a separate argument.",
+        "page": 5,
+        "paper": "inversebandit",
+        "where": "Theorem 1"
+      }
+    ],
+    "related": [
+      "FRL-031",
+      "FRL-027"
+    ],
+    "revision": 1,
+    "setup": "Take a fixed start, H stages, measurable state and action spaces, and known unit-bounded d-dimensional features. Unknown stage transitions are linear combinations of signed measures whose vector of total variations has norm at most √d. Deterministic linear rewards lie in [−1, 1] with coefficient norms at most √d. An unknown Markov expert is optimal for a true reward that may lie outside the known set R of candidate rewards. Give the learner R and any finite number of independent expert demonstrations chosen in advance at no cost. Each records states and actions through the final action and resulting state. Allow adaptive exploration in episodes without rewards. For each r in R let C(r) be the optimal expected total reward less the expert’s expected total reward under r.",
+    "status": "Conjecture",
+    "tex": "\\Pr\\!\\left(\\max_{r\\in\\mathcal R}|\\widehat C(r)-C(r)|\\le\\epsilon\\right)\\ge 1-\\delta",
+    "title": "Does checking a few possible goals require quadratic exploration?",
+    "topic": "Imitation learning",
+    "where": "Discussion after Theorem 5.1",
+    "year": 2024
+  },
+  "source_versions": {
+    "inverse": "2024-12",
+    "inversebandit": "2026-12-07",
+    "inversefinal": "2026-11",
+    "inverselinear": "2022-07",
+    "inversepre": "2024-06-06"
+  },
+  "sources": {
+    "inverse": {
+      "authors": [
+        "Filippo Lazzati",
+        "Mirco Mutti",
+        "Alberto Maria Metelli"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 52,
+      "sha256": "0cc442ea5c3f183a623db9d53c716f34910e2425122cb1eac7f9c7de8bf24425",
+      "title": "How does Inverse RL Scale to Large State Spaces? A Provably Efficient Approach",
+      "url": "https://papers.nips.cc/paper_files/paper/2024/file/62a9c80248963f348778a9c0bec060dd-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "inversebandit": {
+      "authors": [
+        "Amirhossein Meisami"
+      ],
+      "edition": "arXiv 2612.11476v1",
+      "pages": 21,
+      "sha256": "6ab716b6335ef22801ea0f123c2dd7cfc830ff62101628a34e41ee2fadcb61fe",
+      "title": "Optimal-Value Estimation in Linear Bandits: Geometry, Randomization, and Adaptivity",
+      "url": "https://arxiv.org/pdf/2612.11476v1",
+      "year": 2026
+    },
+    "inversefinal": {
+      "authors": [
+        "Filippo Lazzati",
+        "Mirco Mutti",
+        "Alberto Maria Metelli"
+      ],
+      "edition": "JMLR 27, 2026",
+      "pages": 50,
+      "sha256": "0ae6e334a517a28d1b9ab97838cc34da8fe9947dede5c91be5c5d981762dabcb",
+      "title": "Reward Compatibility: A Framework for Inverse RL",
+      "url": "https://www.jmlr.org/papers/volume27/25-0105/25-0105.pdf",
+      "year": 2026
+    },
+    "inverselinear": {
+      "authors": [
+        "Andrew Wagenmaker",
+        "Yifang Chen",
+        "Max Simchowitz",
+        "Simon S. Du",
+        "Kevin Jamieson"
+      ],
+      "edition": "ICML 2022",
+      "pages": 27,
+      "sha256": "d1b8e1338e860e82a0c37642fdd6504d6af64336e3c23d139b66cf6730cb9d65",
+      "title": "Reward-Free RL is No Harder Than Reward-Aware RL in Linear Markov Decision Processes",
+      "url": "https://proceedings.mlr.press/v162/wagenmaker22b/wagenmaker22b.pdf",
+      "year": 2022
+    },
+    "inversepre": {
+      "authors": [
+        "Filippo Lazzati",
+        "Mirco Mutti",
+        "Alberto Maria Metelli"
+      ],
+      "edition": "arXiv 2406.03812v1",
+      "pages": 44,
+      "sha256": "2d1f0a8133ad32f30e1e6e197b6f81cad135d94376a79a4b3d8879ae777ad93e",
+      "title": "How to Scale Inverse RL to Large State Spaces? A Provably Efficient Approach",
+      "url": "https://arxiv.org/pdf/2406.03812v1",
+      "year": 2024
+    }
+  }
+}

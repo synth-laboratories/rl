@@ -1,0 +1,75 @@
+{
+  "edition": "2026.3",
+  "posed": "2026-06-11",
+  "question": {
+    "boundary": "Every configuration and every repeat is observed. The hidden datum is the selected index. The authors ask for a similar guarantee. Here the benchmark is the same order as Theorem 5.6. The learner has no simulator for the true parameters.",
+    "id": "FRL-028",
+    "lead": "A configuration can repeat because the chosen spin kept its value. Can an efficient predictor learn from the sequence alone when those updates leave no visible trace?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><msub><mi>R</mi><mi>T</mi></msub><mo>≲</mo><msqrt><mrow><mi>d</mi><mi>T</mi></mrow></msqrt><mrow><mo fence=\"true\">(</mo><mn>1</mn><mo>+</mo><mi>n</mi><msqrt><mrow><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>B</mi><mi>T</mi><mi>n</mi><mo stretchy=\"false\">)</mo></mrow></msqrt><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\mathbb E R_T\\lesssim \\sqrt{dT}\\left(1+n\\sqrt{\\log(BTn)}\\right)</annotation></semantics></math>",
+    "meaning": "Can a learner with an agnostic empirical risk minimization oracle meet this bound up to a universal factor in time polynomial in n, T and B without seeing the chosen index? Require the bound uniformly in the start, model, label rule and class, averaging over the trajectory and learner. Regret counts excess mistakes over the best fixed classifier in hindsight.",
+    "page": 18,
+    "paper": "sitesim",
+    "progress": [
+      {
+        "id": "FRL-028-E1",
+        "note": "The benchmark holds uniformly over initial configurations and parameters when the selected index is supplied on every round, including repeats.",
+        "page": 18,
+        "paper": "sitesim",
+        "where": "Theorem 5.6"
+      },
+      {
+        "id": "FRL-028-E2",
+        "note": "These results infer the interaction graph or its parameters from dynamics without observing attempted updates. Their continuous-time model reveals flips. Their bounds depend on the interaction width, and the parameter estimation result assumes a known graph.",
+        "page": 5,
+        "paper": "sitemodel",
+        "where": "Theorems 1.1 and 1.2"
+      }
+    ],
+    "related": [
+      "FRL-015",
+      "FRL-008",
+      "FRL-009"
+    ],
+    "revision": 1,
+    "setup": "Start at a known binary vector X₀ of length n. Each round independently selects a uniform index i and resets its bit to one with probability σ(hᵢ + ∑ⱼ Aᵢⱼ Xₜ₋₁,ⱼ), and to zero otherwise. Here σ is logistic, A is symmetric with zero diagonal, and all entries of A and h are unknown and bounded in magnitude by B ≥ 1. The learner observes the new vector, predicts a binary label and sees the true label. The learner knows B. The label function is fixed before sampling and may lie outside the comparator class of VC dimension d. Both the function and the comparators take only the current configuration as input.",
+    "status": "Open question",
+    "tex": "\\mathbb E R_T\\lesssim \\sqrt{dT}\\left(1+n\\sqrt{\\log(BTn)}\\right)",
+    "title": "Can a learner do without the identity of the updated spin?",
+    "topic": "Partial observability",
+    "where": "§5.2.2, after Theorem 5.6",
+    "year": 2026
+  },
+  "source_versions": {
+    "sitemodel": "2025-07-21",
+    "sitesim": "2026-06-11"
+  },
+  "sources": {
+    "sitemodel": {
+      "authors": [
+        "Jason Gaitonde",
+        "Ankur Moitra",
+        "Elchanan Mossel"
+      ],
+      "edition": "arXiv 2507.15173v1",
+      "pages": 51,
+      "sha256": "4ae201f6cea275ef6054c0fe1550ff9c647b9789948d14acb645f56555b559be",
+      "title": "Better Models and Algorithms for Learning Ising Models from Dynamics",
+      "url": "https://arxiv.org/pdf/2507.15173v1",
+      "year": 2025
+    },
+    "sitesim": {
+      "authors": [
+        "Sasha Voitovych",
+        "Abhishek Shetty",
+        "Noah Golowich",
+        "Alexander Rakhlin"
+      ],
+      "edition": "arXiv 2606.13576v1",
+      "pages": 59,
+      "sha256": "5735d7403708d019fc49ddd62d534374b394ba98050fd276bbb72e12bdb55bab",
+      "title": "Learning with Simulators: No Regret in a Computationally Bounded World",
+      "url": "https://arxiv.org/pdf/2606.13576v1",
+      "year": 2026
+    }
+  }
+}

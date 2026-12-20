@@ -1,0 +1,100 @@
+{
+  "context": {
+    "label": "ICLR author response",
+    "url": "https://openreview.net/forum?id=m5byThUSNE&noteId=7rwhwOf2HO"
+  },
+  "edition": "2026.3",
+  "posed": "2025-11-20",
+  "question": {
+    "boundary": "We read Algorithm 1 literally with a fresh full horizon at each decision. A prediction for just the steps remaining would give a different rule. Use no prior data, fixed positive regularization, Equation 41 with confidence parameter 1/n at every step, all earlier observations and any fixed measurable rule to break ties. The benchmark always follows the true task policy.",
+    "id": "FRL-027",
+    "lead": "An agent infers which pretrained policy to use from the rewards it observes. Its guarantee assumes it commits to one policy per episode. The experiments favor more frequent updates.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>n</mi></msub><mo>=</mo><mi mathvariant=\"double-struck\">E</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">[</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mo stretchy=\"false\">(</mo><msubsup><mi>G</mi><mi>k</mi><msub><mi>π</mi><msub><mi>z</mi><mi>r</mi></msub></msub></msubsup><mo>−</mo><msub><mi>G</mi><mi>k</mi></msub><mo stretchy=\"false\">)</mo><mo fence=\"true\">]</mo></mrow><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><mi>d</mi><msqrt><mi>n</mi></msqrt><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">R_n=\\mathbb E\\!\\left[\\sum_{k=1}^n(G_k^{\\pi_{z_r}}-G_k)\\right]\\le\\widetilde O(d\\sqrt n)</annotation></semantics></math>",
+    "meaning": "Does this uniform upper bound hold for n ≥ 2 episodes? Compare the discounted H-step returns of π indexed by the true task with the returns the learner actually earns, starting from the same distribution. Fix the horizon, discount, norm and noise bounds and regularization.",
+    "page": 10,
+    "paper": "tasksecond",
+    "progress": [
+      {
+        "id": "FRL-027-E1",
+        "note": "The proposition states the displayed expected regret rate for n episodes when the task is selected once at the start of each episode.",
+        "page": 16,
+        "paper": "taskfb",
+        "where": "Proposition 5 and Appendix A"
+      },
+      {
+        "id": "FRL-027-E2",
+        "note": "The algorithm updates after each reward. The assumptions include exact maximization over both the task family and the reward confidence set.",
+        "page": 5,
+        "paper": "taskfb",
+        "where": "Algorithm 1 and §3.3"
+      },
+      {
+        "id": "FRL-027-E3",
+        "note": "On its confidence event a related rule bounds a sum of policy-value gaps at visited states by successor-feature confidence widths. It evaluates each candidate as if followed onward with next-state rewards and infinite horizon.",
+        "page": 5,
+        "paper": "usfsecond",
+        "where": "Lemma 3.1, Equations 1–6 on pp. 4–5"
+      }
+    ],
+    "related": [
+      "FRL-026",
+      "FRL-012"
+    ],
+    "revision": 1,
+    "setup": "Use assumptions A1–A4 of Rupf and coauthors. Each H-step episode starts independently from μ₀. The current state reward is a bounded d-dimensional feature dotted with a fixed bounded vector zᵣ in the task set Z, plus independent, identically distributed mean-zero noise. Assume the σ-sub-Gaussian bound holds conditionally on the pre-reward history including the current feature. Each stationary policy π_z is greedy for z using exact successor features. At every decision use a full H-step prediction under the candidate policy starting at the current state, including that state and excluding resets. Maximize Equation 10 exactly over tasks z in Z and weights w in the confidence ellipsoid separately. Sample an action from π_z, observe the reward and update Equation 8. Keep the estimate across resets.",
+    "status": "Open question",
+    "tex": "R_n=\\mathbb E\\!\\left[\\sum_{k=1}^n(G_k^{\\pi_{z_r}}-G_k)\\right]\\le\\widetilde O(d\\sqrt n)",
+    "title": "Can a learner reconsider its task after every step and keep the regret bound?",
+    "topic": "Successor representations",
+    "where": "Section 7, following the authors’ November 2025 ICLR response",
+    "year": 2025
+  },
+  "source_versions": {
+    "taskfb": "2026-04",
+    "tasksecond": "2026-03-02",
+    "usfsecond": "2026-06-30"
+  },
+  "sources": {
+    "taskfb": {
+      "authors": [
+        "Thomas Rupf",
+        "Marco Bagatella",
+        "Marin Vlastelica",
+        "Andreas Krause"
+      ],
+      "edition": "ICLR 2026",
+      "pages": 34,
+      "sha256": "a79112fe84b40dc7dfa322dc047c2e93d7125d7b9307f30e064a6da3209bac9e",
+      "title": "Optimistic Task Inference for Behavior Foundation Models",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/6a616eeef41984f3bb23f81c3b9cb689-Paper-Conference.pdf",
+      "year": 2026
+    },
+    "tasksecond": {
+      "authors": [
+        "Thomas Rupf",
+        "Marco Bagatella",
+        "Marin Vlastelica",
+        "Andreas Krause"
+      ],
+      "edition": "arXiv 2510.20264v2",
+      "pages": 34,
+      "sha256": "db0a75d81c6776801abd4204d3d2331061d0d8064ce5ecd7e94f07f71d9d6ced",
+      "title": "Optimistic Task Inference for Behavior Foundation Models",
+      "url": "https://arxiv.org/pdf/2510.20264v2",
+      "year": 2026
+    },
+    "usfsecond": {
+      "authors": [
+        "Louis Bagot",
+        "Mathieu Lefort",
+        "Laëtitia Matignon"
+      ],
+      "edition": "arXiv 2606.29980v2",
+      "pages": 16,
+      "sha256": "e9165357d031aa59e72fc413fac1c817723b155c677191ead99c405b447ab0f2",
+      "title": "Exploration and Online Transfer with Behavioral Foundation Models",
+      "url": "https://arxiv.org/pdf/2606.29980v2",
+      "year": 2026
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "edition": "2026.3",
+  "posed": "2025-01-04",
+  "question": {
+    "boundary": "Only the successor marginal must be uniform. The two encoders can differ. A temperature that changes with the current state, approximation in average loss or a Gaussian embedding law changes the problem.",
+    "id": "FRL-026",
+    "lead": "A contrastive learner tries to distinguish likely successors from unrelated states. When can it attain the ideal score and also spread successor vectors uniformly over a sphere?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mfrac><mrow><mi>d</mi><msub><mi>P</mi><mrow><mi>X</mi><mo separator=\"true\">,</mo><mi>Y</mi></mrow></msub></mrow><mrow><mi>d</mi><mo stretchy=\"false\">(</mo><msub><mi>P</mi><mi>X</mi></msub><mo>⊗</mo><msub><mi>P</mi><mi>Y</mi></msub><mo stretchy=\"false\">)</mo></mrow></mfrac><mo stretchy=\"false\">(</mo><mi>x</mi><mo separator=\"true\">,</mo><mi>y</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>C</mi><mi>exp</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi>τ</mi><mi>ϕ</mi><mo stretchy=\"false\">(</mo><mi>x</mi><msup><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">⊤</mi></msup><mi>ψ</mi><mo stretchy=\"false\">(</mo><mi>y</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\frac{dP_{X,Y}}{d(P_X\\otimes P_Y)}(x,y)=C\\exp\\!\\left(\\tau\\phi(x)^\\top\\psi(y)\\right)</annotation></semantics></math>",
+    "meaning": "Which joint laws admit this identity almost everywhere under the product of the marginals, with global constants C and τ strictly positive? The display requires the joint law to have a density with respect to that product. Myers’s question points to the squared-distance identity in Equation 9.2. Here we specialize it to his spherical model in Equations 9.13–9.15.",
+    "page": 191,
+    "paper": "myersrev",
+    "progress": [
+      {
+        "id": "FRL-026-E1",
+        "note": "The spherical model yields a formula for the divergence between the conditional successor law and its marginal, assuming the prescribed geometry and optimal score can coexist.",
+        "page": 183,
+        "paper": "myersrev",
+        "where": "Equations (9.13)–(9.15) and Theorem 9.2"
+      },
+      {
+        "id": "FRL-026-E2",
+        "note": "The planning analysis assumes a Bayes-optimal score and a uniform spherical marginal. It supplies a use for the two conditions together.",
+        "page": 5,
+        "paper": "parkway",
+        "where": "Assumptions 1 and 2"
+      },
+      {
+        "id": "FRL-026-E3",
+        "note": "A Gaussian-mixture example has a log density ratio of infinite rank. The example exhibits an obstruction to finite-dimensional scores while leaving the full classification open.",
+        "page": 45,
+        "paper": "contrank",
+        "where": "Appendix I.1"
+      }
+    ],
+    "related": [
+      "FRL-025",
+      "FRL-019"
+    ],
+    "revision": 1,
+    "setup": "Let X be the present observation and Y a successor. Fix a dimension d ≥ 2. Seek measurable maps φ and ψ into the unit sphere in d dimensions, with ψ(Y) uniformly distributed on the sphere under the marginal law of Y. For symmetric InfoNCE, which compares both directions of a pair, the target score is the log density ratio up to one additive constant.",
+    "status": "Open question",
+    "tex": "\\frac{dP_{X,Y}}{d(P_X\\otimes P_Y)}(x,y)=C\\exp\\!\\left(\\tau\\phi(x)^\\top\\psi(y)\\right)",
+    "title": "When can a sphere represent future states exactly?",
+    "topic": "Successor representations",
+    "where": "Chapter 9, p. 173, limitations and future work",
+    "year": 2025
+  },
+  "source_versions": {
+    "contrank": "2026-10-11",
+    "myersrev": "2025-01-04",
+    "parkway": "2026-10-14"
+  },
+  "sources": {
+    "contrank": {
+      "authors": [
+        "Yuanfan Li",
+        "Zihan Zhang",
+        "Yiming Ying",
+        "Ding-Xuan Zhou"
+      ],
+      "edition": "arXiv 2610.15388v1",
+      "pages": 54,
+      "sha256": "ef63c7a09e18fa66bb0554a62aaf7fde012b0210e7aef779270ab181e79fa697",
+      "title": "Approximation in Contrastive Representation Learning",
+      "url": "https://arxiv.org/pdf/2610.15388v1",
+      "year": 2026
+    },
+    "myersrev": {
+      "authors": [
+        "Vivek Myers"
+      ],
+      "edition": "UC Berkeley EECS · Revised report, January 2025",
+      "pages": 237,
+      "sha256": "f17ab1d3eba8f483f817459f0e1be048f2f6b0f93084520f24bfe1b8e5631511",
+      "title": "Structured Representations for Goal-Directed Decision Making",
+      "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2025/Archive/EECS-2025-2.pdf",
+      "year": 2025
+    },
+    "parkway": {
+      "authors": [
+        "Jonghae Park",
+        "Sungil Son",
+        "Jonghun Shin",
+        "Junseo Lee",
+        "H. Jin Kim",
+        "Benjamin Eysenbach"
+      ],
+      "edition": "arXiv 2610.20409v1",
+      "pages": 38,
+      "sha256": "e1063f5a3c39921edc4e3e834a3d120a7559fa463fa08e35de0dcf543018c294",
+      "title": "Hyperspherical Contrastive Representations Unlock Planning and Exploration",
+      "url": "https://arxiv.org/pdf/2610.20409v1",
+      "year": 2026
+    }
+  }
+}
