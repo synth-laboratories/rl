@@ -1,0 +1,126 @@
+{
+  "catalogue_sources_sha256": {
+    "ddcfinite": "396812cdf3fd2afe34beec50e03cd0dc7b4f6f66aa11345d6c941692e1ab2e1f",
+    "efficientirl": "67c90a4194be7a1fd23b0ece8e9d331ce8d008f99ec6d38c812173d958a107e3",
+    "fastinverse": "11ff9bcef3c0815154f97e837fbb5c042554010102fcd7a9347dab3091cb14c1",
+    "fastlater": "04d6ef3af0b0ee28203c625f2fdbfe6330a0cac416981ac3eddf01c1b064da8e"
+  },
+  "coverage": "The same project curated and attempted the question. This is direct research with no timed benchmark run. Only recorded milestones and completed assessments are dated. Private drafts, transcripts, local identifiers and individual editing steps are omitted.",
+  "design": "Unblinded. We considered a pilot estimate for correcting the effects of stochastic transitions during question selection.",
+  "editorial_response": "An AI reader checked the finite-sample proof and its real-arithmetic assumptions. A separate search found substantial precedent for using a preliminary estimate and subtracting chance. The literature review identifies the proposed contribution as the quantitative guarantee. Human review is pending.",
+  "formalization": [
+    {
+      "file": "weights/FitTarget.lean",
+      "recorded_utc": "2026-12-21T11:58:12.000Z",
+      "source_sha256": "ec334deb3e2959609954977d8db007b94d17856b638e179bac8cf08d723339cf"
+    },
+    {
+      "file": "weights/Target.lean",
+      "recorded_utc": "2026-12-21T11:58:12.000Z",
+      "source_sha256": "79d8570064d95ac22b4d323f05288ce0fee9d19a264499fd8e941ced90164d70"
+    },
+    {
+      "file": "weights/Center.lean",
+      "recorded_utc": "2026-12-21T12:01:17.000Z",
+      "source_sha256": "50efa507e6faf887c3a8407619bb994a1be18b96985d3c49d20f319bf3c3b089"
+    },
+    {
+      "file": "weights/Fit.lean",
+      "recorded_utc": "2026-12-21T12:01:17.000Z",
+      "source_sha256": "3610c8c9c0543b4536e402d70def5a5e0587a2aaccbd58fe13bfdd79c7a260ed"
+    },
+    {
+      "file": "weights/Moments.lean",
+      "recorded_utc": "2026-12-21T12:01:17.000Z",
+      "source_sha256": "63795ff19291b630131e5c3fc6cca735b3ee7d71e64af545f962af38019059e1"
+    },
+    {
+      "file": "weights/Paths.lean",
+      "recorded_utc": "2026-12-21T12:01:17.000Z",
+      "source_sha256": "5a03e353cfd6fca752c75fcce02470548a965e3c81539d9f3f4ed3a9b0330e8c"
+    },
+    {
+      "file": "weights/ExampleTarget.lean",
+      "recorded_utc": "2026-12-21T12:02:07.000Z",
+      "source_sha256": "ef864d57256817d4c54cdba154e11a42a12d648b36ff9fb6ccf4153045c0da6b"
+    },
+    {
+      "file": "weights/Example.lean",
+      "recorded_utc": "2026-12-21T12:03:53.000Z",
+      "source_sha256": "2c6baa6ad56fb97bf6138e5192b2df4772263d8f8f386bb6c8c62e3de710d105"
+    }
+  ],
+  "formalization_effort": "persistent",
+  "formalization_model": "gpt-6.3-astra",
+  "literature_search_topics": [
+    "source versions, thesis and the stochastic case of entropy-regularized inverse learning",
+    "pilot methods and efficient estimation for dynamic discrete choice",
+    "variance reduction for performance evaluation in stochastic games",
+    "finite-sample guarantees for inferring reward parameters",
+    "publicly indexed AI answers and formal proofs"
+  ],
+  "problem": "FRL-051",
+  "question_source_pdf_sha256": "11ff9bcef3c0815154f97e837fbb5c042554010102fcd7a9347dab3091cb14c1",
+  "research": [
+    {
+      "file_sha256": "b1a6368f613be26b98d9808bdc429d46fecbb2566a02e1627e7e9360e9d0c5f1",
+      "recorded_utc": "2026-12-21T10:27:29.000Z",
+      "stage": "quantitative question recorded"
+    },
+    {
+      "file_sha256": "55e7ab3eaa13ceb0ed4fae901d0e4c9caa1eaf50262cba22671326206ef24924",
+      "recorded_utc": "2026-12-21T10:46:54.000Z",
+      "stage": "archived revision 1"
+    }
+  ],
+  "review": [
+    {
+      "disposition": "retain with explicit sample and model assumptions",
+      "effort": "high",
+      "final_response_sha256": "d5b010cfc9b41153bb3a94977378bd1884981bbe409b9b9f7927f564eb340d77",
+      "finish_utc": "2026-12-21T10:22:05.000Z",
+      "model": "gpt-6.2-sol",
+      "stage": "literature review",
+      "start_utc": "2026-12-21T10:19:01.000Z"
+    },
+    {
+      "disposition": "attribute the preliminary estimation principle and distinguish the finite-sample bound",
+      "effort": "high",
+      "final_response_sha256": "9983820336c8e29f445edefc7035d3b1b5ac647cb2ff3c821b15d48bfd8da879",
+      "finish_utc": "2026-12-21T11:57:22.000Z",
+      "model": "gpt-6.2-sol",
+      "stage": "literature review",
+      "start_utc": "2026-12-21T11:53:04.000Z"
+    },
+    {
+      "disposition": "accept",
+      "effort": "high",
+      "final_response_sha256": "97a06189b95c75497f080b025fa744f3a50dcf354be1f12ef78f888f9c55b70b",
+      "finish_utc": "2026-12-21T11:56:03.000Z",
+      "model": "gpt-6.2-sol",
+      "reviewed_sha256": {
+        "manuscript.md": "81da51bacae70127b129e2f442048ca4377eb379c019c2de78d8510a812ce33c"
+      },
+      "stage": "mathematical review",
+      "start_utc": "2026-12-21T11:55:26.000Z"
+    },
+    {
+      "disposition": "accept",
+      "effort": "high",
+      "final_response_sha256": "1bc91a311c88d7f64642a2b617de1f269c1e7e8b668cd2b83221ed113240565d",
+      "finish_utc": "2026-12-21T12:06:53.000Z",
+      "model": "gpt-6.2-sol",
+      "reviewed_sha256": {
+        "exercise.md": "9196f459414f0273f4e2ba84026a4e8e5544ddef9829911ec555cf021466abc4",
+        "lean/Solution.lean": "a4baee1f50bf8049dfe3213e17930af41d3869ffb46987ac20a7d60ff7658754",
+        "manuscript.md": "e45fb27f1c19fe72da4b60faf56a4ee5b434708fec6b27a994553ca2f2f6aaa8",
+        "review/literature.md": "ae653bae51e9fa723b6bd70393912b2512961732996647c4a92ff213b190b654",
+        "review/scope.md": "1bedfc42867e589ca50bf1472c5b4a412eb7407ef9d3452ae9c58ef952c7d8d2",
+        "summary.md": "bd448f8e0995a34bef2da5ef7b1e111fdb7ae7f5136d16abb3e7028b479aa85e"
+      },
+      "stage": "final manuscript and formal correspondence",
+      "start_utc": "2026-12-21T12:06:04.000Z"
+    }
+  ],
+  "version": 1
+}
