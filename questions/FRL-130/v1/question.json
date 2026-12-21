@@ -1,0 +1,136 @@
+{
+  "context": {
+    "label": "Original formulation · September 2022 preprint, p. 24",
+    "url": "https://arxiv.org/pdf/2209.05423v1#page=24"
+  },
+  "edition": "2026.9",
+  "posed": "2022-09-12",
+  "question": {
+    "boundary": "Knowing the support or imposing a fixed uniform bound on the mixing rate changes the problem.",
+    "id": "FRL-130",
+    "lead": "A system with few couplings has few parameters to learn, but an estimator that searches every possible pattern can be too slow. Can an efficient estimator exploit sparsity when the observed trajectory mixes slowly?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∥</mi><mover accent=\"true\"><mi>A</mi><mo stretchy=\"true\">^</mo></mover><mo>−</mo><msub><mi>A</mi><mo>⋆</mo></msub><msub><mi mathvariant=\"normal\">∥</mi><mi>F</mi></msub><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><msup><mi>r</mi><mo>⋆</mo></msup><mo stretchy=\"false\">(</mo><mi>T</mi><mo separator=\"true\">,</mo><mi>δ</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mspace width=\"1em\"/><mtext>with probability at least </mtext><mn>1</mn><mo>−</mo><mi>δ</mi></mrow><annotation encoding=\"application/x-tex\">\\|\\widehat A-A_\\star\\|_F\\le\\widetilde O(r^\\star(T,\\delta))\\quad\\text{with probability at least }1-\\delta</annotation></semantics></math>",
+    "meaning": "For every such class and record length, can one polynomial-time procedure attain the confidence radius within polylogarithmic factors in d, T, M and 1/δ? The norm bound and confidence radius specify a comparison under the same model and loss. The guarantee allows any dependence on stability already present in the unrestricted statistical benchmark.",
+    "page": 27,
+    "paper": "finitecontrolsurvey",
+    "progress": [
+      {
+        "id": "FRL-130-E1",
+        "note": "With stability and incoherence, an ℓ₁ method identifies the unknown support of a sparse state-and-input model and bounds entrywise error. Its rate and sample threshold carry stability factors.",
+        "page": 7,
+        "paper": "sparseidentified",
+        "where": "Theorem 1, Equations 6–8"
+      },
+      {
+        "id": "FRL-130-E2",
+        "note": "For a stationary stable Gaussian vector autoregression, Lasso attains a sparsity-dependent Frobenius rate with constants controlled by the dynamics’ spectral density.",
+        "page": 25,
+        "paper": "sparsevarlasso",
+        "where": "Proposition 4.1, with Propositions 4.2–4.3 on p. 26"
+      },
+      {
+        "id": "FRL-130-E3",
+        "note": "Least squares over sparse supports attains a sparsity-dependent rate in a scalar autoregression under a covariance norm. The optimization ranges over all candidate supports.",
+        "page": 31,
+        "paper": "systemidtutorial",
+        "where": "Proposition 6.1, Equations 6.10–6.11"
+      },
+      {
+        "id": "FRL-130-E4",
+        "note": "Efficient iterative sparse methods achieve a finite-sample rate for stable Gaussian autoregressions. The bound retains explicit mixing and covariance-conditioning terms.",
+        "page": 5,
+        "paper": "sparsepursuit",
+        "where": "Theorem 3.3, with the VAR specialization in Section 3.3 on p. 6"
+      }
+    ],
+    "related": [
+      "FRL-046",
+      "FRL-077",
+      "FRL-129"
+    ],
+    "revision": 1,
+    "setup": "Observe one exact state trajectory x_0,…,x_T from x_0=0 and x_{t+1}=A_*x_t+w_t. The w_t are independent standard Gaussian vectors. The unknown d-by-d A_* is Schur stable and has at most s nonzero entries at unknown locations. Use a supplied upper bound M≥1 on its operator norm. There is no fixed distance between its spectral radius and one. Define r*(T,δ) as the infimum over all estimators of the uniform 1−δ confidence radius in Frobenius norm over this same d,s,M class. An efficient estimator uses a number of arithmetic operations polynomial in d, T and log(1/δ), including the cost of fitting the sparse coefficients.",
+    "status": "Open question",
+    "tex": "\\|\\widehat A-A_\\star\\|_F\\le\\widetilde O(r^\\star(T,\\delta))\\quad\\text{with probability at least }1-\\delta",
+    "title": "Can a fast estimator attain the best error rate for sparse dynamics?",
+    "topic": "Learning theory",
+    "where": "Open Problem 5, Learning With Structure and Regularization, printed p. 93",
+    "year": 2022
+  },
+  "source_versions": {
+    "finitecontrolsurvey": "2023-12",
+    "sparseidentified": "2019-04-20",
+    "sparsepursuit": "2026-09-29",
+    "sparsevarlasso": "2015-07-30",
+    "systemidtutorial": "2024-06-16"
+  },
+  "sources": {
+    "finitecontrolsurvey": {
+      "authors": [
+        "Anastasios Tsiamis",
+        "Ingvar Ziemann",
+        "Nikolai Matni",
+        "George J. Pappas"
+      ],
+      "edition": "IEEE Control Systems 43(6), 2023",
+      "pages": 31,
+      "sha256": "88f0ee5bd0cc4b757f28274e6e70c29f68d57757e0d14d9b0be75e5da2582d5f",
+      "title": "Statistical Learning Theory for Control: A Finite-Sample Perspective",
+      "url": "https://georgejpappas.org/papers/J149.pdf",
+      "year": 2023
+    },
+    "sparseidentified": {
+      "authors": [
+        "Salar Fattahi",
+        "Nikolai Matni",
+        "Somayeh Sojoudi"
+      ],
+      "edition": "arXiv 1904.09396v1",
+      "pages": 28,
+      "sha256": "aff0d841d725a2fac88aa3aa948e43e0a0f7bdcadf5a62086ee621402402657d",
+      "title": "Learning Sparse Dynamical Systems from a Single Sample Trajectory",
+      "url": "https://arxiv.org/pdf/1904.09396v1",
+      "year": 2019
+    },
+    "sparsepursuit": {
+      "authors": [
+        "Ruoxin Yuan",
+        "Lijun Ding"
+      ],
+      "edition": "ICML 2026, PMLR 306",
+      "pages": 31,
+      "sha256": "35ae3a05df287795a291f14b7f2c30eebd4e7a1c3242de3ee11e48e58a93a023",
+      "title": "Sparse Regression with ℓ₀ Constraints for α-Mixing Time Series: Algorithms and Guarantees",
+      "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/yuan26a/yuan26a.pdf",
+      "year": 2026
+    },
+    "sparsevarlasso": {
+      "authors": [
+        "Sumanta Basu",
+        "George Michailidis"
+      ],
+      "edition": "arXiv 1311.4175v3",
+      "pages": 35,
+      "sha256": "1c72273b642978c414e21c761ae79eb7b9471e459a6e3168413f8e16bf03859c",
+      "title": "Regularized estimation in sparse high-dimensional time series models",
+      "url": "https://arxiv.org/pdf/1311.4175v3",
+      "year": 2015
+    },
+    "systemidtutorial": {
+      "authors": [
+        "Ingvar Ziemann",
+        "Anastasios Tsiamis",
+        "Bruce Lee",
+        "Yassir Jedra",
+        "Nikolai Matni",
+        "George J. Pappas"
+      ],
+      "edition": "arXiv 2309.03873v2",
+      "pages": 66,
+      "sha256": "6c56297ca57d6bdb8e3cf076c4d3ea8a46849939863e69adf17e6f2acea478ef",
+      "title": "A Tutorial on the Non-Asymptotic Theory of System Identification",
+      "url": "https://arxiv.org/pdf/2309.03873v2",
+      "year": 2024
+    }
+  }
+}

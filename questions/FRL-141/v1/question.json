@@ -1,0 +1,115 @@
+{
+  "edition": "2026.9",
+  "posed": "2026-07-22",
+  "question": {
+    "boundary": "Bounding each step's reward separately or allowing stage-dependent transitions gives a different horizon-scaling problem.",
+    "id": "FRL-141",
+    "lead": "When every episode pays at most one, the strongest horizon-free bounds have a leading term much like a contextual bandit's. Can the learner keep that scaling from the first episode?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>K</mi></msub><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msqrt><mrow><mi>S</mi><mi>A</mi><mi>K</mi></mrow></msqrt><mo fence=\"true\">)</mo></mrow><mspace width=\"1em\"/><mtext>with probability at least </mtext><mn>1</mn><mo>−</mo><mi>δ</mi></mrow><annotation encoding=\"application/x-tex\">R_K\\le \\widetilde O\\!\\left(\\sqrt{SAK}\\right)\\quad\\text{with probability at least }1-\\delta</annotation></semantics></math>",
+    "meaning": "Can one algorithm guarantee this uniformly for all positive integer S, A, H and K and all δ in (0,1)? The sizes and confidence can be supplied to the learner. The bound may hide a universal constant and logarithms of S, A, K and 1/δ. It charges regret from the first episode and allows no dependence on H.",
+    "page": 11,
+    "paper": "horizonoptimal",
+    "progress": [
+      {
+        "id": "FRL-141-E1",
+        "note": "The bound has a leading term √(SAK) times a logarithm and an additive S⁸A³ term times a squared logarithm. The proof assumes H≥K, S≥200, A≥8 and the algorithm’s phase count m an integer dividing H with (H/m)/(20S log S)≥22. It uses the trivial regret bound for sufficiently small K.",
+        "page": 15,
+        "paper": "horizonoptimal",
+        "where": "Theorem 3 and Appendix D, p. 31"
+      },
+      {
+        "id": "FRL-141-E2",
+        "note": "Stationary exploration policies support a polynomial-time learner with horizon-free regret of order √(S⁹A³K) up to logarithms.",
+        "page": 2,
+        "paper": "polynomial",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-141-E3",
+        "note": "For a sequence of state counts and horizons, every A≥2 and all sufficiently large K, hard instances with fixed starts and a known deterministic reward rule incur at least a universal constant times √(SAK log m) for every learner, in expectation and with probability at least 0.9. The construction has H⁸≤S and log m grows on the order of a triple logarithm of S. The lower bound leaves the logarithmic rate in this question possible.",
+        "page": 2,
+        "paper": "contextualseparation",
+        "where": "Theorem 1.2, with the remaining question in Section 8, p. 20"
+      },
+      {
+        "id": "FRL-141-E4",
+        "note": "Monotonic Value Propagation has leading term √(SAK) and additive term S²A, both multiplied by logarithmic factors that can depend on H.",
+        "page": 1,
+        "paper": "nearlyhorizonregret",
+        "where": "Abstract and overview of Monotonic Value Propagation"
+      }
+    ],
+    "related": [
+      "FRL-003",
+      "FRL-016",
+      "FRL-084"
+    ],
+    "revision": 1,
+    "setup": "Consider a finite tabular MDP with S states, A actions, a known horizon H, unknown time-homogeneous transitions and a known time-homogeneous deterministic nonnegative reward table. The sum of rewards on every realizable H-step trajectory is at most one. The learner interacts online for K episodes, each starting with a fresh draw from a fixed initial law. It observes its initial state, then states and rewards during play, and may choose a new deterministic Markov policy each episode. R_K sums the differences between the optimal value and the learner's episode-policy value at each observed initial state. The benchmark policy can depend on the remaining time.",
+    "status": "Open question",
+    "tex": "R_K\\le \\widetilde O\\!\\left(\\sqrt{SAK}\\right)\\quad\\text{with probability at least }1-\\delta",
+    "title": "Can horizon-free regret avoid a polynomial cost in the early episodes?",
+    "topic": "Learning theory",
+    "where": "Section 5, Discussion",
+    "year": 2026
+  },
+  "source_versions": {
+    "contextualseparation": "2026-12-15",
+    "horizonoptimal": "2026-07-22",
+    "nearlyhorizonregret": "2021-08",
+    "polynomial": "2022-06"
+  },
+  "sources": {
+    "contextualseparation": {
+      "authors": [
+        "Yuanlong Chen"
+      ],
+      "edition": "arXiv 2612.21737v2",
+      "pages": 23,
+      "sha256": "4ef6950a0d3481988064ba484ea921f51a4e6f7bec3183cfcffa3412c7b8afc4",
+      "title": "Horizon-free tabular reinforcement learning is harder than contextual bandits",
+      "url": "https://arxiv.org/pdf/2612.21737v2",
+      "year": 2026
+    },
+    "horizonoptimal": {
+      "authors": [
+        "Runlong Zhou",
+        "Zihan Zhang",
+        "Maryam Fazel",
+        "Simon S. Du"
+      ],
+      "edition": "arXiv 2607.19854v1",
+      "pages": 78,
+      "sha256": "431004510744ff746049608f0f9ce53a4942aeabfd9ab205a32c854e9b03500f",
+      "title": "Asymptotically Optimal Regret for Reinforcement Learning without Horizon Dependence",
+      "url": "https://arxiv.org/pdf/2607.19854v1",
+      "year": 2026
+    },
+    "nearlyhorizonregret": {
+      "authors": [
+        "Zihan Zhang",
+        "Xiangyang Ji",
+        "Simon S. Du"
+      ],
+      "edition": "COLT · PMLR 134",
+      "pages": 4,
+      "sha256": "57e9ab73f06087de00f9442b6a60fba0503cc68f16b123a4381b8dad787aeeb7",
+      "title": "Is Reinforcement Learning More Difficult Than Bandits? A Near-optimal Algorithm Escaping the Curse of Horizon",
+      "url": "https://proceedings.mlr.press/v134/zhang21b/zhang21b.pdf",
+      "year": 2021
+    },
+    "polynomial": {
+      "authors": [
+        "Zihan Zhang",
+        "Xiangyang Ji",
+        "Simon S. Du"
+      ],
+      "edition": "COLT · PMLR 178",
+      "pages": 47,
+      "sha256": "b460730692b3728b0b70cfc2deb0268069462c1714560800360d3fdbd904f456",
+      "title": "Horizon-Free Reinforcement Learning in Polynomial Time: the Power of Stationary Policies",
+      "url": "https://proceedings.mlr.press/v178/zhang22a/zhang22a.pdf",
+      "year": 2022
+    }
+  }
+}

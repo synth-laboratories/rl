@@ -1,0 +1,107 @@
+{
+  "edition": "2026.9",
+  "posed": "2026-11-10",
+  "question": {
+    "boundary": "A KL penalty, an explicit trust region, or a separate base-policy sample stream changes the allowed update or its data.",
+    "id": "FRL-145",
+    "lead": "A base policy may already produce good responses. Can a fine-tuning rule that clips the importance ratios keep the cost of improving the policy tied to how often the base policy finds those responses?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>N</mi><mrow><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">s</mi></mrow></msub><mo separator=\"true\">,</mo><msub><mi>N</mi><mrow><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">s</mi></mrow></msub><mo>≤</mo><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><msub><mi>C</mi><mn>0</mn></msub><mo separator=\"true\">,</mo><mi>d</mi><mo separator=\"true\">,</mo><msub><mi>B</mi><mi>ϕ</mi></msub><mo separator=\"true\">,</mo><msub><mi>B</mi><mo>∗</mo></msub><mo separator=\"true\">,</mo><msup><mi>ε</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">N_{\\rm samples},N_{\\rm steps}\\le \\operatorname{poly}(C_0,d,B_\\phi,B_*,\\varepsilon^{-1},\\log(1/\\delta))</annotation></semantics></math>",
+    "meaning": "Can one algorithm choose widths, batches and steps from the supplied inputs and sampled data so that, for every instance with finite C₀ and every ε,δ in (0,1), its returned policy is within ε of the mean per-prompt maximum reward with probability at least 1−δ? The feature dimension is d. The norms of the features and reward coefficient are bounded by Bφ and B*. The softmax model and raw-reward scalar-step rule specify one version of the authors’ broader clipping-only question.",
+    "page": 31,
+    "paper": "coverageresets",
+    "progress": [
+      {
+        "id": "FRL-145-E1",
+        "note": "With an explicit KL penalty to the current policy, PPO-Lite bounds samples for approximate clipped updates in a finite class with realizable update targets. Its softmax-linear result also bounds gradient steps when clipping stays inactive.",
+        "page": 12,
+        "paper": "coverageresets",
+        "where": "Corollary 3.2 and Corollary H.2 on p. 98"
+      },
+      {
+        "id": "FRL-145-E2",
+        "note": "The neural variant bounds best-iterate error using entropic mirror descent, action-uniform actor data and assumptions on how the iterate distributions cover comparison policies.",
+        "page": 6,
+        "paper": "neuralppoclip",
+        "where": "Theorem 2 and Corollary 1, with Assumption 5 on p. 5"
+      },
+      {
+        "id": "FRL-145-E3",
+        "note": "Finite-batch PPO with a learned critic controls stationarity and critic tracking under an assumed population KL budget. The bounds do not convert base response coverage into a global value guarantee.",
+        "page": 8,
+        "paper": "closedloopclip",
+        "where": "Corollary 3.3, with Theorem 3.1 on p. 7 and Assumption 6 on p. 6"
+      },
+      {
+        "id": "FRL-145-E4",
+        "note": "Exact-gradient REINFORCE at a fixed step can take exponentially many updates to reach and stay near optimal even when the base policy has constant response coverage.",
+        "page": 5,
+        "paper": "coverageresets",
+        "where": "Theorem 2.1"
+      }
+    ],
+    "related": [
+      "FRL-035",
+      "FRL-106",
+      "FRL-116"
+    ],
+    "revision": 1,
+    "setup": "Use a contextual bandit with unknown prompt law and finitely many responses. A known feature map φ defines softmax logits φ(x,y)ᵀθ and a deterministic reward r(x,y)=φ(x,y)ᵀθ* in [0,1] with unknown θ*. Start from a supplied π₀ in the class. Let C₀ be the mean reciprocal probability π₀ assigns to a prompt’s set of optimal responses. In round t, sample a fresh batch under πₜ. Starting at its parameters, take scalar-step subgradient ascent on the batch average of min{wr, clip(w)r}, where w=πθ(y|x)/πₜ(y|x) and clip bounds w between 1−τ₋ and 1+τ₊ for τ₋ in (0,1) and positive τ₊. The final inner iterate becomes the next policy. Use raw rewards and this objective alone.",
+    "status": "Open question",
+    "tex": "N_{\\rm samples},N_{\\rm steps}\\le \\operatorname{poly}(C_0,d,B_\\phi,B_*,\\varepsilon^{-1},\\log(1/\\delta))",
+    "title": "Does good coverage make clipped fine-tuning efficient?",
+    "topic": "Optimization",
+    "where": "Training without KL regularization, with Definition 1.1 on p. 4 and Eqs. (4), (16) and (176) on pp. 6, 11 and 98",
+    "year": 2026
+  },
+  "source_versions": {
+    "closedloopclip": "2026-10-07",
+    "coverageresets": "2026-11-10",
+    "neuralppoclip": "2024-03-25"
+  },
+  "sources": {
+    "closedloopclip": {
+      "authors": [
+        "Junwei Su",
+        "Mengfan Liu",
+        "Yanyong Zhang",
+        "Chuan Wu"
+      ],
+      "edition": "arXiv 2610.10273v1",
+      "pages": 87,
+      "sha256": "724bf511b00a1bf481f7caac28c80efa4554e1a7e0a336b47efbcdd91781c8a3",
+      "title": "A Closed-Loop Non-Asymptotic Convergence Analysis of PPO with Learned Critics and Clipping",
+      "url": "https://arxiv.org/pdf/2610.10273v1",
+      "year": 2026
+    },
+    "coverageresets": {
+      "authors": [
+        "Audrey Huang",
+        "Nan Jiang",
+        "Sham M. Kakade",
+        "Sadhika Malladi",
+        "Akshay Krishnamurthy",
+        "Dylan J. Foster"
+      ],
+      "edition": "arXiv 2611.14467v1",
+      "pages": 141,
+      "sha256": "4d6deb8c21663685e4987d12820b36acf7244756fcc4611a6d608577cd4d067d",
+      "title": "A Theory of Policy Optimization in Post-Training: Coverage Collapse and Reference Resets",
+      "url": "https://arxiv.org/pdf/2611.14467v1",
+      "year": 2026
+    },
+    "neuralppoclip": {
+      "authors": [
+        "Nai-Chieh Huang",
+        "Ping-Chun Hsieh",
+        "Kuo-Hao Ho",
+        "I-Chen Wu"
+      ],
+      "edition": "AAAI 2024 · arXiv 2312.12065v2",
+      "pages": 28,
+      "sha256": "e22ba15db27994afba139bdfd69d11b1fd3d771ddf5b07b4c2549b6241ca90be",
+      "title": "PPO-Clip Attains Global Optimality: Towards Deeper Understandings of Clipping",
+      "url": "https://arxiv.org/pdf/2312.12065v2",
+      "year": 2024
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "context": {
+    "label": "Original two-point assertion · arXiv 2505.16626v1, supplement p. 15",
+    "url": "https://arxiv.org/pdf/2505.16626v1#page=15"
+  },
+  "edition": "2026.9",
+  "posed": "2025-05-22",
+  "question": {
+    "boundary": "Allowing the reset rule to depend on the explored range changes the available controls, as does drawing a fresh target after each reset.",
+    "id": "FRL-138",
+    "lead": "A searcher looking for a hidden target on a line can return to its starting point at a rate that depends on its position. For one family of target distributions, the authors propose concentrating all optional resets at two symmetric positions.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><mi>q</mi><mo>&gt;</mo><mn>0</mn><mo separator=\"true\">,</mo><mtext> </mtext><mi>b</mi><mo>∈</mo><mo stretchy=\"false\">(</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo>:</mo><mspace width=\"1em\"/><msub><mi>τ</mi><mi>a</mi></msub><mo stretchy=\"false\">[</mo><mi>q</mi><mo stretchy=\"false\">(</mo><msub><mi>δ</mi><mrow><mo>−</mo><mi>b</mi></mrow></msub><mo>+</mo><msub><mi>δ</mi><mi>b</mi></msub><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo><mo>=</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mi>r</mi></munder><msub><mi>τ</mi><mi>a</mi></msub><mo stretchy=\"false\">[</mo><mi>r</mi><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">\\exists q&gt;0,\\ b\\in(0,1):\\quad \\tau_a[q(\\delta_{-b}+\\delta_b)]=\\inf_r\\tau_a[r]</annotation></semantics></math>",
+    "meaning": "For each admissible a above the threshold, do two equal reset masses attain the global minimum over the stated profiles, allowing asymmetric profiles? The competitor class and local-time normalization specify an editorial interpretation of the authors' narrow-window limit.",
+    "page": 8,
+    "paper": "targetreset",
+    "progress": [
+      {
+        "id": "FRL-138-E1",
+        "note": "Above the threshold the first variation at zero interior resetting is negative somewhere. Some interior resetting improves on a searcher that only resets at the endpoints.",
+        "page": 7,
+        "paper": "targetreset",
+        "where": "Section V, Equation 19 and first variation"
+      },
+      {
+        "id": "FRL-138-E2",
+        "note": "For the symmetric two-atom family the mean search time is an explicit function of the atom position and intensity. The authors report a nonnegative first variation at the fitted profile and agreement with numerical searches on several grids.",
+        "page": 8,
+        "paper": "targetreset",
+        "where": "Section V, Equation 20 and Figure 7"
+      },
+      {
+        "id": "FRL-138-E3",
+        "note": "An earlier formula evaluates mean hitting time for Brownian search with mandatory resets at the walls and a continuous nonnegative interior reset rate. It evaluates fixed profiles and leaves their optimization over position open.",
+        "page": 24,
+        "paper": "pinskyreset",
+        "where": "Section 7, Proposition 4"
+      },
+      {
+        "id": "FRL-138-E4",
+        "note": "On the full line with a known target, a window around the starting position where resetting is switched off can improve on constant-rate resetting.",
+        "page": 10,
+        "paper": "diffusionreset",
+        "where": "Sections 3.1–3.2, discussion around Equation 37"
+      }
+    ],
+    "related": [
+      "FRL-012",
+      "FRL-063",
+      "FRL-137"
+    ],
+    "revision": 1,
+    "setup": "A Brownian searcher with generator ∂²/∂x² starts at zero in [−1,1] and instantaneously returns to zero on hitting either endpoint or on an optional reset. A hidden target is drawn once and stays fixed, with density p_a(y) = ay² + (4−3a)y⁴ + (7/30)(8a−9)y⁶ on [−1,1]. Take a strictly between a_c and (117+√8169)/23, where a_c is the onset of a negative first variation at zero optional resetting. A reset profile r consists of a bounded nonnegative Borel rate and finitely many nonnegative interior point masses. An atom supplies its hazard per unit of Brownian local time at that point, with local time normalized as the density of elapsed occupation time. Let τ_a[r] be the expected time to first reach the target.",
+    "status": "Conjecture",
+    "tex": "\\exists q>0,\\ b\\in(0,1):\\quad \\tau_a[q(\\delta_{-b}+\\delta_b)]=\\inf_r\\tau_a[r]",
+    "title": "Do two reset points minimize mean Brownian search time?",
+    "topic": "Planning",
+    "where": "Section V, Equation 20 and Figure 7, following Equation 19 on p. 7",
+    "year": 2025
+  },
+  "source_versions": {
+    "diffusionreset": "2011-07-24",
+    "pinskyreset": "2018-12-03",
+    "targetreset": "2026-02-05"
+  },
+  "sources": {
+    "diffusionreset": {
+      "authors": [
+        "Martin R. Evans",
+        "Satya N. Majumdar"
+      ],
+      "edition": "arXiv 1107.4225v2",
+      "pages": 17,
+      "sha256": "445301708dcfc7597b1e97a0ed3e3c4d7c64e15ad65d501406e27a9ae1e89cd9",
+      "title": "Diffusion with Optimal Resetting",
+      "url": "https://arxiv.org/pdf/1107.4225v2",
+      "year": 2011
+    },
+    "pinskyreset": {
+      "authors": [
+        "Ross G. Pinsky"
+      ],
+      "edition": "arXiv 1805.00320v4",
+      "pages": 27,
+      "sha256": "b83dcd71cf2b8e44445c6f2d4614a6656c43cc31e121ea44c9a8cf364c52e6bf",
+      "title": "Diffusive Search with spatially dependent Resetting",
+      "url": "https://arxiv.org/pdf/1805.00320v4",
+      "year": 2018
+    },
+    "targetreset": {
+      "authors": [
+        "Gregorio García-Valladares",
+        "Antonio Prados",
+        "Alessandro Manacorda",
+        "Carlos A. Plata"
+      ],
+      "edition": "arXiv 2505.16626v2",
+      "pages": 15,
+      "sha256": "71b2437a2b5ffcf1bf1277fa94945489b4960d1bbf914b83df0c3d7a3bb88bc5",
+      "title": "How target distributions shape optimal stochastic resetting",
+      "url": "https://arxiv.org/pdf/2505.16626v2",
+      "year": 2026
+    }
+  }
+}

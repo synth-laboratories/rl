@@ -1,0 +1,105 @@
+{
+  "context": {
+    "label": "Original formulation · 6 February 2022 preprint, p. 3",
+    "url": "https://arxiv.org/pdf/2202.02881v1#page=3"
+  },
+  "edition": "2026.9",
+  "posed": "2022-02-06",
+  "question": {
+    "boundary": "The groups come from the current policy’s distances at each round. A method that evaluates and improves exclusively on a fixed aggregate MDP has a different update rule.",
+    "id": "FRL-150",
+    "lead": "Policy iteration can save work by evaluating a group of similar states together. If it rebuilds those groups after each policy change, can it keep revisiting the same policies?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><msub><mi>k</mi><mn>0</mn></msub><mo>≥</mo><mn>0</mn><mo separator=\"true\">,</mo><mtext> </mtext><mi mathvariant=\"normal\">ℓ</mi><mo>≥</mo><mn>2</mn><mo>:</mo><mspace width=\"1em\"/><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">∀</mi><mi>k</mi><mo>≥</mo><msub><mi>k</mi><mn>0</mn></msub><mo stretchy=\"false\">)</mo><mtext> </mtext><msub><mi>π</mi><mrow><mi>k</mi><mo>+</mo><mi mathvariant=\"normal\">ℓ</mi></mrow></msub><mo>=</mo><msub><mi>π</mi><mi>k</mi></msub><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>π</mi><mrow><msub><mi>k</mi><mn>0</mn></msub><mo>+</mo><mn>1</mn></mrow></msub><mo mathvariant=\"normal\">≠</mo><msub><mi>π</mi><msub><mi>k</mi><mn>0</mn></msub></msub><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\exists k_0\\ge 0,\\ \\ell\\ge 2:\\quad (\\forall k\\ge k_0)\\ \\pi_{k+\\ell}=\\pi_k,\\qquad \\pi_{k_0+1}\\ne\\pi_{k_0}.</annotation></semantics></math>",
+    "meaning": "Do some model, initial policy, radius and iteration count give a nonconstant policy cycle? Exact greedification, the unregularized 1-Wasserstein case, uniform within-group weights and fixed tie orders specify one reading of the authors’ oscillation question.",
+    "page": 4,
+    "paper": "bisimulationapi",
+    "progress": [
+      {
+        "id": "FRL-150-E1",
+        "note": "The authors bound long-run value loss for their regrouping procedure and give a sharper bound conditional on policy convergence.",
+        "page": 6,
+        "paper": "bisimulationapi",
+        "where": "Theorem 3.5"
+      },
+      {
+        "id": "FRL-150-E2",
+        "note": "A model-based greedy procedure cycles with a fixed partition when its value fit weights states by the current policy’s visitation frequencies.",
+        "page": 3,
+        "paper": "youngsuttoncycles",
+        "where": "Section 4, Figure 1(a) on p. 4"
+      },
+      {
+        "id": "FRL-150-E3",
+        "note": "A conservative update bounds the change between consecutive policies and controls the asymptotic value-loss bound. The theorem permits policy oscillation.",
+        "page": 7,
+        "paper": "bisimulationapi",
+        "where": "Theorem 3.8"
+      },
+      {
+        "id": "FRL-150-E4",
+        "note": "Progressive disaggregation policy iteration converges by splitting groups and retaining the value estimate across policy evaluations. It uses value-based splitting of the current partition.",
+        "page": 7,
+        "paper": "progressivedisagg",
+        "where": "Progressive Disaggregation Policy Iteration convergence following Proposition 7"
+      }
+    ],
+    "related": [
+      "FRL-047",
+      "FRL-086",
+      "FRL-151"
+    ],
+    "revision": 1,
+    "setup": "Use a known finite MDP with rewards in [0,1], discount γ ∈ (0,1) and a deterministic initial policy. At each round recompute the current policy’s bisimulation pseudometric from zero for n steps, adding the absolute policy reward difference to γ times the 1-Wasserstein distance between the next-state laws. To partition the states, repeatedly choose the unassigned center with the most radius-ε neighbors in the full state set and group it with its unassigned neighbors. Average the policy’s rewards and its transition masses into each group uniformly over each source group. Solve this reduced Markov reward process exactly and greedify at each original state using the lifted values. Hold n ≥ 1 and positive ε fixed and break center and action ties by fixed orders.",
+    "status": "Open question",
+    "tex": "\\exists k_0\\ge 0,\\ \\ell\\ge 2:\\quad (\\forall k\\ge k_0)\\ \\pi_{k+\\ell}=\\pi_k,\\qquad \\pi_{k_0+1}\\ne\\pi_{k_0}.",
+    "title": "Can policy iteration cycle when it regroups similar states?",
+    "topic": "Representation learning",
+    "where": "Section 3, policy oscillation, with Theorem 3.5 on p. 6 and Algorithm 1 on p. 30",
+    "year": 2022
+  },
+  "source_versions": {
+    "bisimulationapi": "2022-11-14",
+    "progressivedisagg": "2024-05",
+    "youngsuttoncycles": "2020-10-28"
+  },
+  "sources": {
+    "bisimulationapi": {
+      "authors": [
+        "Mete Kemertas",
+        "Allan Jepson"
+      ],
+      "edition": "TMLR 2022, arXiv 2202.02881v3",
+      "pages": 32,
+      "sha256": "3da673cda2177ed447c708ba1770813a78eb07f7dd209a9676cd7927f9865996",
+      "title": "Approximate Policy Iteration with Bisimulation Metrics",
+      "url": "https://arxiv.org/pdf/2202.02881v3",
+      "year": 2022
+    },
+    "progressivedisagg": {
+      "authors": [
+        "Orso Forghieri",
+        "Hind Castel",
+        "Emmanuel Hyon",
+        "Erwan Le Pennec"
+      ],
+      "edition": "ICAPS 2024, author-hosted proceedings PDF",
+      "pages": 9,
+      "sha256": "ddac2fd61a1e4db6b78d749b604e8e922af9574c437f72d3238f7f68ed893e65",
+      "title": "Progressive State Space Disaggregation for Infinite Horizon Dynamic Programming",
+      "url": "https://lepennec.perso.math.cnrs.fr/Preprint/RL/2024-ICAPS-FCHLP.pdf",
+      "year": 2024
+    },
+    "youngsuttoncycles": {
+      "authors": [
+        "Kenny Young",
+        "Richard S. Sutton"
+      ],
+      "edition": "arXiv 2010.15268v1",
+      "pages": 9,
+      "sha256": "f4f748505f4b66c6ca905dd7a3ea8bd10cb03533aa29342fdf8b6133d37e8e6e",
+      "title": "Understanding the Pathologies of Approximate Policy Evaluation when Combined with Greedification in Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2010.15268v1",
+      "year": 2020
+    }
+  }
+}

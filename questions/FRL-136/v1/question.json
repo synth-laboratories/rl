@@ -1,0 +1,99 @@
+{
+  "context": {
+    "label": "Original formulation · April 2018 preprint, p. 8",
+    "url": "https://arxiv.org/pdf/1804.10193v1#page=8"
+  },
+  "edition": "2026.9",
+  "posed": "2018-04-26",
+  "question": {
+    "boundary": "Broken edges, required edges, and repeated visits each change the path problem.",
+    "id": "FRL-136",
+    "lead": "A puzzle in The Witness asks for a simple path through marked grid vertices. Can a planner decide efficiently whether all of the marks can be visited in a single route?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mo stretchy=\"false\">{</mo><mo stretchy=\"false\">(</mo><mi>G</mi><mo separator=\"true\">,</mo><mi>S</mi><mo separator=\"true\">,</mo><mi>T</mi><mo separator=\"true\">,</mo><mi>R</mi><mo stretchy=\"false\">)</mo><mo>:</mo><mi mathvariant=\"normal\">∃</mi><mtext> simple </mtext><mi>S</mi><mtext>-to-</mtext><mi>T</mi><mtext> path </mtext><mi>P</mi><mtext> with </mtext><mi>R</mi><mo>⊆</mo><mi>V</mi><mo stretchy=\"false\">(</mo><mi>P</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">}</mo><mo>∈</mo><mi mathvariant=\"normal\">P</mi></mrow><annotation encoding=\"application/x-tex\">\\{(G,S,T,R):\\exists\\text{ simple }S\\text{-to-}T\\text{ path }P\\text{ with }R\\subseteq V(P)\\}\\in\\mathrm P</annotation></semantics></math>",
+    "meaning": "Here G is the full rectangular grid, S and T are the allowed start and exit sets, and R is the set of required vertices. Does a deterministic polynomial-time decision algorithm exist for all such inputs?",
+    "page": 6,
+    "paper": "witnesspaths",
+    "progress": [
+      {
+        "id": "FRL-136-E1",
+        "note": "Marking required vertices gives an NP-complete puzzle if edges may also be blocked.",
+        "page": 7,
+        "paper": "witnesspaths",
+        "where": "Observation 3.2"
+      },
+      {
+        "id": "FRL-136-E2",
+        "note": "Even on a full rectangle, requiring specific edges instead of vertices makes the puzzle NP-complete.",
+        "page": 8,
+        "paper": "witnesspaths",
+        "where": "Theorem 3.4"
+      },
+      {
+        "id": "FRL-136-E3",
+        "note": "A polynomial-time algorithm handles marks on the board boundary with boundary endpoints. This special case allows broken edges.",
+        "page": 14,
+        "paper": "witnesspaths",
+        "where": "Section 3.4, Theorem 3.6"
+      },
+      {
+        "id": "FRL-136-E4",
+        "note": "For a full rectangular grid with fixed endpoints, there is an efficient characterization for the case requiring every vertex.",
+        "page": 11,
+        "paper": "recthamilton",
+        "where": "Theorem 3.2"
+      }
+    ],
+    "related": [
+      "FRL-075",
+      "FRL-096",
+      "FRL-135"
+    ],
+    "revision": 1,
+    "setup": "The board is an explicit full rectangular grid graph with horizontal and vertical edges between adjacent vertices. The input gives one or more allowable start vertices, one or more allowable exit vertices on the boundary, and a set R of marked vertices anywhere on the board. The start may be in the interior. The exit vertices are where the game's exit caps attach to the grid. The required vertices are the puzzle's vertex hexagons and its only clues. Every grid edge is available. Decide whether there is a simple path P from an allowable start to an allowable exit with every marked vertex on P. The visiting order is unrestricted.",
+    "status": "Open question",
+    "tex": "\\{(G,S,T,R):\\exists\\text{ simple }S\\text{-to-}T\\text{ path }P\\text{ with }R\\subseteq V(P)\\}\\in\\mathrm P",
+    "title": "Can a planner efficiently find a simple grid path through required vertices?",
+    "topic": "Planning",
+    "where": "Section 3, Open Problem 1",
+    "year": 2018
+  },
+  "source_versions": {
+    "recthamilton": "1982-11",
+    "witnesspaths": "2020-11"
+  },
+  "sources": {
+    "recthamilton": {
+      "authors": [
+        "Alon Itai",
+        "Christos H. Papadimitriou",
+        "Jayme Luiz Szwarcfiter"
+      ],
+      "edition": "SIAM Journal on Computing 11(4)",
+      "pages": 11,
+      "sha256": "bb3bc0e0910c0687f0002e14dcfda35254df65fff4a03c2023aad478019195ae",
+      "title": "Hamilton Paths in Grid Graphs",
+      "url": "https://www.ibr.cs.tu-bs.de/courses/ws2526/ag/material/papers/Ch8/1982-Itai_GridGraphs.pdf?lang=en&theme=2019%2Findex.html",
+      "year": 1982
+    },
+    "witnesspaths": {
+      "authors": [
+        "Zachary Abel",
+        "Jeffrey Bosboom",
+        "Michael Coulombe",
+        "Erik D. Demaine",
+        "Linus Hamilton",
+        "Adam Hesterberg",
+        "Justin Kopinsky",
+        "Jayson Lynch",
+        "Mikhail Rudoy",
+        "Clemens Thielen"
+      ],
+      "edition": "Theoretical Computer Science 839, author manuscript",
+      "pages": 73,
+      "sha256": "2698d1b609a449a9edf0d42a4f2e3e663deabf37252aaa915d32879c07ec69c2",
+      "title": "Who witnesses The Witness? Finding witnesses in The Witness is hard and sometimes impossible",
+      "url": "https://erikdemaine.org/papers/Witness_TCS/paper.pdf",
+      "year": 2020
+    }
+  }
+}

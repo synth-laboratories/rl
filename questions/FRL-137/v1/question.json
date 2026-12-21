@@ -1,0 +1,117 @@
+{
+  "edition": "2026.9",
+  "posed": "2025-10-08",
+  "question": {
+    "boundary": "A directed-edge target defines a different first hitting time.",
+    "id": "FRL-137",
+    "lead": "A random explorer can remember its last vertex and avoid returning there on the next step. Does that memory always shorten the expected walk to a random goal?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mi>π</mi><mi mathvariant=\"normal\">⊤</mi></msup><msub><mi>M</mi><mrow><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">b</mi></mrow></msub><mi>π</mi><mo>&lt;</mo><msup><mi>π</mi><mi mathvariant=\"normal\">⊤</mi></msup><mi>M</mi><mi>π</mi></mrow><annotation encoding=\"application/x-tex\">\\pi^\\top M_{\\mathrm{nb}}\\pi &lt; \\pi^\\top M\\pi</annotation></semantics></math>",
+    "meaning": "Does this strict inequality hold on every graph in the stated class? This formulation specifies the irreducible directed-edge case of the authors' question. The two walks use the same distribution for the start and target.",
+    "page": 25,
+    "paper": "vertexkemeny",
+    "progress": [
+      {
+        "id": "FRL-137-E1",
+        "note": "For complete graphs with at least four vertices, the authors calculate both means and obtain a strict advantage for the non-backtracking walk.",
+        "page": 18,
+        "paper": "vertexkemeny",
+        "where": "Section 4.1, Lemma 4.2 and discussion"
+      },
+      {
+        "id": "FRL-137-E2",
+        "note": "Mean vertex hitting times of a second-order walk can be recovered from hitting times on its directed-edge chain. The formula evaluates a given rule on a known graph.",
+        "page": 14,
+        "paper": "secondorderhits",
+        "where": "Section 5.1, Theorem 5.4"
+      },
+      {
+        "id": "FRL-137-E3",
+        "note": "For the same two walks on undirected graphs, avoiding backtracks gives a weak inequality for the asymptotic variance of empirical vertex averages. The variance comparison concerns samples collected over a fixed length of time.",
+        "page": 13,
+        "paper": "variancebacktrack",
+        "where": "Section 4.2, Equations 18–19 and variance comparison"
+      },
+      {
+        "id": "FRL-137-E4",
+        "note": "On some graphs made of two cliques joined by a chain of squares, the non-backtracking mean under the same start and target law grows cubically in graph order. The question here compares the two means on each individual graph.",
+        "page": 10,
+        "paper": "extremalwalks",
+        "where": "Section 3, Theorem 3.7"
+      }
+    ],
+    "related": [
+      "FRL-004",
+      "FRL-063",
+      "FRL-067"
+    ],
+    "revision": 1,
+    "setup": "Take any finite connected simple undirected graph with at least two neighbors per vertex and an irreducible non-backtracking chain on directed edges. Draw the start and target vertices independently from the distribution π(v) = deg(v)/(2|E|). The simple walk chooses uniformly among the current vertex's neighbors. The non-backtracking walk chooses uniformly on its first step and then chooses uniformly among the neighbors other than the immediately previous vertex. Let M and M_nb be the matrices of expected vertex hitting times under the two rules, with rows indexed by start and columns by target. A walk starting at its target takes zero steps.",
+    "status": "Conjecture",
+    "tex": "\\pi^\\top M_{\\mathrm{nb}}\\pi < \\pi^\\top M\\pi",
+    "title": "Does avoiding immediate reversals make random goals quicker to reach?",
+    "topic": "Markov chains",
+    "where": "Section 5, Question 4",
+    "year": 2025
+  },
+  "source_versions": {
+    "extremalwalks": "2026-12-08",
+    "secondorderhits": "2021-12-23",
+    "variancebacktrack": "2012-04-18",
+    "vertexkemeny": "2025-10-08"
+  },
+  "sources": {
+    "extremalwalks": {
+      "authors": [
+        "Wei Li",
+        "Wensheng Sun",
+        "Yujun Yang"
+      ],
+      "edition": "arXiv 2612.12817v1",
+      "pages": 23,
+      "sha256": "b852eeb01e50c9290c510e147c551fe1149e8be35ab88e94e594108d9c11d051",
+      "title": "Extremal problems for nonbacktracking Kemeny's constant",
+      "url": "https://arxiv.org/pdf/2612.12817v1",
+      "year": 2026
+    },
+    "secondorderhits": {
+      "authors": [
+        "Dario Fasino",
+        "Arianna Tonetto",
+        "Francesco Tudisco"
+      ],
+      "edition": "arXiv 2105.14438v2",
+      "pages": 20,
+      "sha256": "0c5579103ad591249ffdff47ce935c9aaa20ad824aaa52978afe022d3c7d45ae",
+      "title": "Hitting times for second-order random walks",
+      "url": "https://arxiv.org/pdf/2105.14438v2",
+      "year": 2021
+    },
+    "variancebacktrack": {
+      "authors": [
+        "Chul-Ho Lee",
+        "Xin Xu",
+        "Do Young Eun"
+      ],
+      "edition": "arXiv 1204.4140v1",
+      "pages": 36,
+      "sha256": "93cf34cfc0166fd1db7fbeb6067f6fc46d21e8d87d20aea1362a9eaf3c920fa9",
+      "title": "Beyond Random Walk and Metropolis-Hastings Samplers: Why You Should Not Backtrack for Unbiased Graph Sampling",
+      "url": "https://arxiv.org/pdf/1204.4140v1",
+      "year": 2012
+    },
+    "vertexkemeny": {
+      "authors": [
+        "Jane Breen",
+        "Mark Kempton",
+        "Adam Knudson",
+        "Matthew Shumway"
+      ],
+      "edition": "arXiv 2510.06650v1",
+      "pages": 34,
+      "sha256": "4a35a113911c092576236c07b0b7d9945bd594236e7f69cfd89e3f16b0cfcbd2",
+      "title": "On defining Kemeny's constant for non-backtracking random walks",
+      "url": "https://arxiv.org/pdf/2510.06650v1",
+      "year": 2025
+    }
+  }
+}

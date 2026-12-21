@@ -1,0 +1,119 @@
+{
+  "context": {
+    "label": "Original formulation · June 2026 preprint, p. 8",
+    "url": "https://arxiv.org/pdf/2606.28616v1#page=8"
+  },
+  "edition": "2026.9",
+  "posed": "2026-06-26",
+  "question": {
+    "boundary": "Using an ensemble of persistent models or changing the maximum-of-absolute-projections score changes the algorithm being evaluated.",
+    "id": "FRL-153",
+    "lead": "A linear bandit can replace a confidence bonus by the largest of several random projections. How many projections per round preserve the advantage of a full confidence bonus?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mtext> ⁣</mtext><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msub><mi>R</mi><mi>T</mi></msub><mo stretchy=\"false\">(</mo><msub><mrow><mi mathvariant=\"normal\">E</mi><mi mathvariant=\"normal\">A</mi><mi mathvariant=\"normal\">T</mi><mi mathvariant=\"normal\">S</mi></mrow><mi>N</mi></msub><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>C</mi><mi>d</mi><msqrt><mi>T</mi></msqrt><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>T</mi><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo>≥</mo><mn>1</mn><mo>−</mo><mi>δ</mi></mrow><annotation encoding=\"application/x-tex\">\\Pr\\!\\bigl(R_T(\\mathrm{EATS}_N)\\le C d\\sqrt T\\log(T/\\delta)\\bigr)\\ge 1-\\delta</annotation></semantics></math>",
+    "meaning": "For all positive integers d,T and δ in (0,1/2), how small can N be while guaranteeing this bound with one universal constant C across all admitted arm sets and environments? R_T sums gaps in mean reward from the best fixed action. The unit norm and noise bounds, unit ridge parameter and fixed tie rule specify a normalized version of the authors’ question.",
+    "page": 9,
+    "paper": "absolutelinearbandit",
+    "progress": [
+      {
+        "id": "FRL-153-E1",
+        "note": "The optimized ensemble score converges in probability to the optimized UCB score as the ensemble grows. The separately calibrated single-perturbation rule has leading dimension dependence d to the three-halves power.",
+        "page": 9,
+        "paper": "absolutelinearbandit",
+        "where": "Proposition 5.4 and Theorem 4.4 on p. 6"
+      },
+      {
+        "id": "FRL-153-E2",
+        "note": "Optimizing over an ellipsoidal confidence region gives regret linear in dimension and square-root in horizon, up to a logarithm.",
+        "page": 5,
+        "paper": "linearoptimism",
+        "where": "Theorem 3"
+      },
+      {
+        "id": "FRL-153-E3",
+        "note": "A persistent ensemble attains the d-to-the-three-halves regret rate using a randomly drawn model. The paper also discusses maximizing over the same persistent models.",
+        "page": 7,
+        "paper": "sharplinearensemble",
+        "where": "Theorem 4.1 and discussion on p. 8"
+      },
+      {
+        "id": "FRL-153-E4",
+        "note": "Refreshing models by epochs reduces the ensemble size while retaining the d-to-the-three-halves regret rate on arbitrary compact arm sets. Its sharper finite-set rate depends on the number of arms.",
+        "page": 5,
+        "paper": "smallerlinearensemble",
+        "where": "Theorem 1 and Theorem 2 on p. 9"
+      }
+    ],
+    "related": [
+      "FRL-050",
+      "FRL-056",
+      "FRL-057"
+    ],
+    "revision": 1,
+    "setup": "Choose actions x from a fixed nonempty compact subset of the unit ball in d dimensions. Pulling x pays xᵀθ plus centered 1-sub-Gaussian noise conditional on the past and chosen action, with unknown θ of norm at most one. Before round t, let Vₜ be the identity plus the sum of earlier action outer products and θ̂ₜ the ridge estimate. Set βₜ=1+√(d log((1+t)/δ)). Ensemble Absolute Thompson Sampling draws N independent standard Gaussian vectors gᵢ afresh each round and maximizes xᵀθ̂ₜ+βₜ maxᵢ |xᵀVₜ⁻¹ᐟ²gᵢ|/√(2 log N). Fix a measurable tie rule. Choose the integer N≥2 before play using only d, the horizon T and confidence δ.",
+    "status": "Open question",
+    "tex": "\\Pr\\!\\bigl(R_T(\\mathrm{EATS}_N)\\le C d\\sqrt T\\log(T/\\delta)\\bigr)\\ge 1-\\delta",
+    "title": "How many Gaussian perturbations let an ensemble match linear UCB?",
+    "topic": "Exploration",
+    "where": "Remark 5.3, after Proposition 5.4, and Algorithm 2",
+    "year": 2026
+  },
+  "source_versions": {
+    "absolutelinearbandit": "2026-08",
+    "linearoptimism": "2011-12",
+    "sharplinearensemble": "2026-06-29",
+    "smallerlinearensemble": "2026-09-12"
+  },
+  "sources": {
+    "absolutelinearbandit": {
+      "authors": [
+        "Toshinori Kitamura",
+        "Shuai Liu",
+        "Csaba Szepesvári"
+      ],
+      "edition": "Reinforcement Learning Journal 7, 2026",
+      "pages": 18,
+      "sha256": "7a1cc901e937280bf981a09e51ec9bc46e5586c367179371d264da7b89a33633",
+      "title": "Randomized Exploration for Linear Bandits via Absolute Perturbations",
+      "url": "https://rlj.cs.umass.edu/2026/papers/Paper44.pdf",
+      "year": 2026
+    },
+    "linearoptimism": {
+      "authors": [
+        "Yasin Abbasi-Yadkori",
+        "Dávid Pál",
+        "Csaba Szepesvári"
+      ],
+      "edition": "NeurIPS 2011",
+      "pages": 9,
+      "sha256": "1bd9e0d3abae783751bdf87c183b66e4a8e4f5a08952c7e14a28b88597bf8f7a",
+      "title": "Improved Algorithms for Linear Stochastic Bandits",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2011/file/e1d5be1c7f2f456670de3d53c7b54f4a-Paper.pdf",
+      "year": 2011
+    },
+    "sharplinearensemble": {
+      "authors": [
+        "David Janz",
+        "Arya Akhavan",
+        "Csaba Szepesvári"
+      ],
+      "edition": "COLT 2026 · PMLR 336",
+      "pages": 35,
+      "sha256": "320b955160fd19ee4d72573338a83b656ba74540ef71f0e69ea179b71b687c43",
+      "title": "Sharp analysis of linear ensemble sampling",
+      "url": "https://raw.githubusercontent.com/mlresearch/v336/main/assets/janz26a/janz26a.pdf",
+      "year": 2026
+    },
+    "smallerlinearensemble": {
+      "authors": [
+        "Taehyun Hwang",
+        "Min-hwan Oh"
+      ],
+      "edition": "arXiv 2609.13954v1",
+      "pages": 44,
+      "sha256": "d38af36fd5798f69e73dbf6fee4a2fe057ad4b25258911a756049076857da030",
+      "title": "Linear Ensemble Sampling with Smaller Ensembles",
+      "url": "https://arxiv.org/pdf/2609.13954v1",
+      "year": 2026
+    }
+  }
+}

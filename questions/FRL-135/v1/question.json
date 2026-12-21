@@ -1,0 +1,87 @@
+{
+  "context": {
+    "label": "Original question · WALCOM 2022, p. 4",
+    "url": "https://erikdemaine.org/papers/GadgetsVictory_WALCOM2022/paper.pdf#page=4"
+  },
+  "edition": "2026.9",
+  "posed": "2022-03-16",
+  "question": {
+    "boundary": "Adding a required final port, allowing a cycle in the local rule, or using multiple tunnels per copy changes the decision problem.",
+    "id": "FRL-135",
+    "lead": "A player explores a network of passages that change their permitted crossings after use. Can an algorithm decide efficiently whether the player can cross every passage at least once?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∀</mi><mi>G</mi><mtext> one-tunnel DAG</mtext><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mtext>Universal Traversal</mtext><mo stretchy=\"false\">(</mo><mi>G</mi><mo stretchy=\"false\">)</mo><mo>∈</mo><mi mathvariant=\"normal\">P</mi></mrow><annotation encoding=\"application/x-tex\">\\forall G\\text{ one-tunnel DAG},\\quad\\text{Universal Traversal}(G)\\in\\mathrm{P}</annotation></semantics></math>",
+    "meaning": "For every fixed one-passage rule G, is this decision problem solvable in time polynomial in the network size? The authors also ask whether there is a fixed rule for which the problem is NP-complete.",
+    "page": 8,
+    "paper": "tunnelcoverage",
+    "progress": [
+      {
+        "id": "FRL-135-E1",
+        "note": "The problem is polynomial-time for single-use passages, with one-way and two-way passages allowed together. Their routing problem is an Euler path problem in a mixed graph.",
+        "page": 8,
+        "paper": "tunnelcoverage",
+        "where": "Lemma 3.2"
+      },
+      {
+        "id": "FRL-135-E2",
+        "note": "The problem is NP-complete for an acyclic rule with a state from which at least two distinct tunnels can each be made traversable.",
+        "page": 9,
+        "paper": "tunnelcoverage",
+        "where": "Theorem 3.6"
+      },
+      {
+        "id": "FRL-135-E3",
+        "note": "Plain start-to-target reachability is in nondeterministic logarithmic space for every one-tunnel acyclic gadget, since each hardness condition requires two different tunnels.",
+        "page": 29,
+        "paper": "gadgetreach",
+        "where": "Theorem 22"
+      }
+    ],
+    "related": [
+      "FRL-043",
+      "FRL-076",
+      "FRL-134"
+    ],
+    "revision": 1,
+    "setup": "Fix a rule G with one passage, two ports, and finitely many local states. Each listed transition crosses to the opposite port, takes the passage to a specified new local state, and leaves the states of the other passages unchanged. The directed graph of local state transitions is acyclic. An input specifies copies of G with initial states, an undirected connection graph on their ports, and a starting port. One player can move freely along connection edges or choose an enabled passage transition. The goal is to cross every copy at least once and stop at any port.",
+    "status": "Open question",
+    "tex": "\\forall G\\text{ one-tunnel DAG},\\quad\\text{Universal Traversal}(G)\\in\\mathrm{P}",
+    "title": "Can a planner efficiently decide whether every passage can be crossed on one trip?",
+    "topic": "Planning",
+    "where": "Section 3.1, Problem 3.3",
+    "year": 2022
+  },
+  "source_versions": {
+    "gadgetreach": "2020-01",
+    "tunnelcoverage": "2023-07-05"
+  },
+  "sources": {
+    "gadgetreach": {
+      "authors": [
+        "Erik D. Demaine",
+        "Dylan H. Hendrickson",
+        "Jayson Lynch"
+      ],
+      "edition": "ITCS 2020",
+      "pages": 42,
+      "sha256": "bfd5bb8c784f78e033f6e22d72bf3f58704e907ff5fac3cd5f814a4ffab26ad8",
+      "title": "Toward a General Complexity Theory of Motion Planning: Characterizing Which Gadgets Make Games Hard",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol151-itcs2020/LIPIcs.ITCS.2020.62/LIPIcs.ITCS.2020.62.pdf",
+      "year": 2020
+    },
+    "tunnelcoverage": {
+      "authors": [
+        "Joshua Ani",
+        "Erik D. Demaine",
+        "Yevhenii Diomidov",
+        "Dylan Hendrickson",
+        "Jayson Lynch"
+      ],
+      "edition": "Algorithmica 85",
+      "pages": 34,
+      "sha256": "697ca7d66d94d98cbb8ab461ce3eb218a230abd34c11b5ab5d5284a607f6d8a0",
+      "title": "Traversability, Reconfiguration, and Reachability in the Gadget Framework",
+      "url": "https://link.springer.com/content/pdf/10.1007/s00453-023-01140-0.pdf",
+      "year": 2023
+    }
+  }
+}

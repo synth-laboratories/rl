@@ -1,0 +1,113 @@
+{
+  "edition": "2026.9",
+  "posed": "2025-09-22",
+  "question": {
+    "boundary": "The conjecture uses a fixed state-reset distribution and count-based exploration throughout the rollout. Classical exploring starts choose the initial action separately and then follow a greedy policy.",
+    "id": "FRL-123",
+    "lead": "A learner improves its policy by averaging the full returns it has observed. A convergence theorem covers discounts below one half. Does the same method still reach optimal expected return as distant rewards gain weight?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence=\"true\">[</mo><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>k</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mi mathvariant=\"normal\">∥</mi><msup><mi>V</mi><msub><mi>π</mi><mi>k</mi></msub></msup><mo>−</mo><msup><mi>V</mi><mo>∗</mo></msup><msub><mi mathvariant=\"normal\">∥</mi><mi mathvariant=\"normal\">∞</mi></msub><mo>=</mo><mn>0</mn><mo fence=\"true\">]</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">\\Pr\\!\\left[\\lim_{k\\to\\infty}\\|V^{\\pi_k}-V^*\\|_\\infty=0\\right]=1</annotation></semantics></math>",
+    "meaning": "For every such process, reset law, discount and exploration exponent, does the value function of the successive rollout policies converge almost surely to the optimal value function at every state? The policy may keep switching among equally good choices.",
+    "page": 7,
+    "paper": "firstvisitcontrol",
+    "progress": [
+      {
+        "id": "FRL-123-E1",
+        "note": "The same algorithm attains almost-sure convergence of the policy values for discounts below one half under the same starting law and exploration schedule.",
+        "page": 7,
+        "paper": "firstvisitcontrol",
+        "where": "Theorem 5, with Algorithm 2 on pp. 6–7"
+      },
+      {
+        "id": "FRL-123-E2",
+        "note": "With exploring state–action starts and greedy continuation, first-visit sample averaging converges almost surely for episodic MDPs whose optimal-action transition graph is acyclic before termination.",
+        "page": 7,
+        "paper": "feedforwardcontrol",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-123-E3",
+        "note": "With estimate-dependent state–action starts and greedy continuation, first-visit sample averaging can have a suboptimal attractor in its mean dynamics. Sampled runs give evidence of long-lived trapping.",
+        "page": 9,
+        "paper": "mcescounterexamples",
+        "where": "Section 4 and Figure 5"
+      },
+      {
+        "id": "FRL-123-E4",
+        "note": "A state-value method with nonuniform state starts, initial-state-only updates and a shared step size can fail to converge with positive probability.",
+        "page": 6,
+        "paper": "scaledmontecarlo",
+        "where": "Theorem 1"
+      }
+    ],
+    "related": [
+      "FRL-022",
+      "FRL-047",
+      "FRL-124"
+    ],
+    "revision": 1,
+    "setup": "Take a finite MDP with finite actions per state, transition-dependent rewards of finite second moment, and discount γ in [1/2,1). Start each rollout with a fresh draw from a fixed full-support state law and start the value table at zero. Hold policy πₖ fixed throughout rollout k+1. At state s it chooses uniformly among all actions with probability εₖ(s)=(1+Nₖ(s))^(−θ) for fixed θ in (0,1], and uniformly among current maximizing actions otherwise. Nₖ(s) sums, over actions a, the number of past rollouts that visited (s,a). After each rollout, average the full discounted returns from the first visit to each pair in all rollouts that visited it. The model supplies complete discounted returns even on infinite rollouts.",
+    "status": "Conjecture",
+    "tex": "\\Pr\\!\\left[\\lim_{k\\to\\infty}\\|V^{\\pi_k}-V^*\\|_\\infty=0\\right]=1",
+    "title": "Does first-visit Monte Carlo control converge at high discounts?",
+    "topic": "Learning theory",
+    "where": "Section 2.4, immediately after Theorem 5",
+    "year": 2025
+  },
+  "source_versions": {
+    "feedforwardcontrol": "2022-08-05",
+    "firstvisitcontrol": "2025-09-22",
+    "mcescounterexamples": "2026-06-13",
+    "scaledmontecarlo": "2026-06-14"
+  },
+  "sources": {
+    "feedforwardcontrol": {
+      "authors": [
+        "Che Wang",
+        "Shuhan Yuan",
+        "Kai Shao",
+        "Keith Ross"
+      ],
+      "edition": "ICLR 2022, arXiv 2002.03585v2",
+      "pages": 33,
+      "sha256": "c1d58dc2a5749fa349d7729f792a985e5db5accb585c4a3156ee63370e6cc954",
+      "title": "On the Convergence of the Monte Carlo Exploring Starts Algorithm for Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2002.03585v2",
+      "year": 2022
+    },
+    "firstvisitcontrol": {
+      "authors": [
+        "Sylvain Delattre",
+        "Nicolas Fournier"
+      ],
+      "edition": "arXiv 2501.08800v2",
+      "pages": 25,
+      "sha256": "71220bfdfba6a402f296ad3c5eb9ddd2742b7238b5d6ce7c0434ae4206fe1c09",
+      "title": "Markov decision processes: on the convergence of the Monte-Carlo first visit algorithm",
+      "url": "https://arxiv.org/pdf/2501.08800v2",
+      "year": 2025
+    },
+    "mcescounterexamples": {
+      "authors": [
+        "Octave Oliviers",
+        "Glenn Vinnicombe"
+      ],
+      "edition": "NeurIPS 2026, arXiv 2606.15247v1",
+      "pages": 17,
+      "sha256": "878307d1d6a0c94bccb5ef18a66290d7c5e08a145f0ec667c5eece9c3d7cf5c2",
+      "title": "Exploring Starts Are Not Enough: Counterexamples and a Fix for Monte Carlo Exploring Starts",
+      "url": "https://arxiv.org/pdf/2606.15247v1",
+      "year": 2026
+    },
+    "scaledmontecarlo": {
+      "authors": [
+        "Yuanlong Chen"
+      ],
+      "edition": "arXiv 2606.15978v1",
+      "pages": 21,
+      "sha256": "45da40233d7ecce53fb5fece70b44a8f8bda1164e8d314730f9634f59984a4a6",
+      "title": "Scalar-Stepsize Nonuniform Monte Carlo Optimistic Policy Iteration: A Certified Counterexample",
+      "url": "https://arxiv.org/pdf/2606.15978v1",
+      "year": 2026
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "edition": "2026.9",
+  "posed": "2026-10-19",
+  "question": {
+    "boundary": "Learning the exploration policy itself would introduce a second inference problem beyond analyzing the fixed-policy rule.",
+    "id": "FRL-143",
+    "lead": "A learner can compare its empirical model with one posterior draw and explore only when the draw suggests a better policy. Can that test provide enough coverage without scheduled exploration?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi mathvariant=\"normal\">lim sup</mi><mo>⁡</mo></mrow><mrow><mi>K</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mfrac><mrow><msub><mi mathvariant=\"double-struck\">E</mi><mi>M</mi></msub><mo stretchy=\"false\">[</mo><msub><mi>R</mi><mi>K</mi></msub><mo stretchy=\"false\">]</mo></mrow><mrow><mi>log</mi><mo>⁡</mo><mi>K</mi></mrow></mfrac><mo>≤</mo><mi>C</mi><mo stretchy=\"false\">(</mo><mi>M</mi><mo separator=\"true\">,</mo><msub><mi>π</mi><mn>0</mn></msub><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\limsup_{K\\to\\infty}\\frac{\\mathbb E_M[R_K]}{\\log K}\\le C(M,\\pi_0)</annotation></semantics></math>",
+    "meaning": "For each such M with a confusing alternative in Definition 2 and each such π₀, does the rule preserve the instance-dependent coefficient of Theorem 2? This coefficient is the supremum, over those alternatives, of the value gap of π₀ divided by the total expected trajectory KL information gathered by π₀. R_K sums episode policy-value gaps. The restriction to a nonempty alternative set avoids an empty-supremum convention. Use a uniform transition law and reward mean one half in the empirical model at each unvisited pair, and a fixed ordering for ties. These are editorial conventions.",
+    "page": 4,
+    "paper": "posteriortrigger",
+    "progress": [
+      {
+        "id": "FRL-143-E1",
+        "note": "Theorem 2 establishes the coefficient with both count-based tests and f_exp(k) of order (log k)^α for α in (0,1). The analysis uses the resulting minimum visit counts in controlling exploratory and suboptimal exploitation episodes.",
+        "page": 5,
+        "paper": "posteriortrigger",
+        "where": "Algorithm 1 and Theorem 2"
+      },
+      {
+        "id": "FRL-143-E2",
+        "note": "On RiverSwim and FrozenLake the authors report similar behavior with a fixed threshold of one and with a growing threshold. A fixed threshold can still trigger early forced visits, and the comparison uses a reference policy chosen with model knowledge.",
+        "page": 53,
+        "paper": "posteriortrigger",
+        "where": "Appendix E, discussion after Figure 3"
+      },
+      {
+        "id": "FRL-143-E3",
+        "note": "An optimistic posterior method attains a worst-case regret bound in tabular episodic MDPs by planning across multiple posterior samples at each pair. Its guarantee and sampling rule differ from the single-draw test.",
+        "page": 5,
+        "paper": "optimisticposterior",
+        "where": "Theorem 3.1"
+      },
+      {
+        "id": "FRL-143-E4",
+        "note": "PIPS uses posterior contraction to identify the best policy at a data-dependent stopping time. Its sample bound concerns fixed-confidence identification with Gaussian rewards, while the question concerns regret under a fixed posterior trigger.",
+        "page": 7,
+        "paper": "posterioridentification",
+        "where": "Theorems 3 and 4"
+      }
+    ],
+    "related": [
+      "FRL-073",
+      "FRL-109",
+      "FRL-144"
+    ],
+    "revision": 1,
+    "setup": "Use a finite tabular MDP with unknown time-homogeneous transitions and Bernoulli rewards, conditionally independent given the state and action. Episodes start at the same known state s₀ and have known length H. Every state is reachable from s₀ in fewer than H steps under some policy. There is a unique deterministic time-dependent Markov policy optimal from every initial state. Fix a randomized policy π₀ that visits every state–action pair with positive probability in an episode from s₀. Delete both count-based tests from Algorithm 1. Start with independent Beta(1,1) and Dirichlet(1,…,1) priors at each pair. Draw one model per episode and evaluate its optimal policy at s₀ in the empirical model. Play π₀ if that value is strictly below the empirical optimum, and play the empirical optimizer otherwise.",
+    "status": "Conjecture",
+    "tex": "\\limsup_{K\\to\\infty}\\frac{\\mathbb E_M[R_K]}{\\log K}\\le C(M,\\pi_0)",
+    "title": "Can a posterior test replace scheduled exploration?",
+    "topic": "Exploration",
+    "where": "Section 3, final paragraph before Algorithm 1",
+    "year": 2026
+  },
+  "source_versions": {
+    "optimisticposterior": "2022-12",
+    "posterioridentification": "2026-05-05",
+    "posteriortrigger": "2026-10-19"
+  },
+  "sources": {
+    "optimisticposterior": {
+      "authors": [
+        "Daniil Tiapkin",
+        "Denis Belomestny",
+        "Daniele Calandriello",
+        "Éric Moulines",
+        "Rémi Munos",
+        "Alexey Naumov",
+        "Mark Rowland",
+        "Michal Valko",
+        "Pierre Ménard"
+      ],
+      "edition": "NeurIPS 2022",
+      "pages": 15,
+      "sha256": "873bfae09b2657eb09ab88c045ec5131b21a59fd3351b9e927541ced78f99eeb",
+      "title": "Optimistic Posterior Sampling for Reinforcement Learning with Few Samples and Tight Guarantees",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/45e15bae91a6f213d45e203b8a29be48-Paper-Conference.pdf",
+      "year": 2022
+    },
+    "posterioridentification": {
+      "authors": [
+        "Cyrille Kone",
+        "Kevin Jamieson"
+      ],
+      "edition": "arXiv 2605.03921v1",
+      "pages": 70,
+      "sha256": "507be443b5e6da2c4f9926b838f99335feec415de52488307d4148ee4773035b",
+      "title": "Optimal Posterior Sampling for Policy Identification in Tabular Markov Decision Processes",
+      "url": "https://arxiv.org/pdf/2605.03921v1",
+      "year": 2026
+    },
+    "posteriortrigger": {
+      "authors": [
+        "Victor Boone",
+        "Cyrille Kone",
+        "Waris Radji",
+        "Odalric-Ambrym Maillard",
+        "Dorian Baudry"
+      ],
+      "edition": "arXiv 2610.26029v1",
+      "pages": 53,
+      "sha256": "bde50093aadab7b71cdb11a0908d45d494db64ac48bd18d5501dc94cd7d339e0",
+      "title": "Towards instance-dependent regret optimality in Episodic MDPs with Posterior Sampling",
+      "url": "https://arxiv.org/pdf/2610.26029v1",
+      "year": 2026
+    }
+  }
+}

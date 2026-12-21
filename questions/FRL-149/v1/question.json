@@ -1,0 +1,100 @@
+{
+  "context": {
+    "label": "Original shift formulation · December 2024 preprint, p. 17",
+    "url": "https://arxiv.org/pdf/2412.11155v1#page=17"
+  },
+  "edition": "2026.9",
+  "posed": "2024-12-15",
+  "question": {
+    "boundary": "The equation uses the full score map. Restricting observation to state-time pairs reached from a fixed reset law changes the ambiguity that can be measured.",
+    "id": "FRL-149",
+    "lead": "With general discounting, the model’s action scores depend on when the agent reaches a state. Two stationary rewards can yield the same choice probabilities. The question asks which score changes a stationary reward can produce while preserving those probabilities.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><msup><mi>R</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mspace width=\"1em\"/><msubsup><mi>Q</mi><msup><mi>R</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mrow><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">s</mi></mrow></msubsup><mo stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>t</mi><mo separator=\"true\">,</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msubsup><mi>Q</mi><mi>R</mi><mrow><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">s</mi></mrow></msubsup><mo stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>t</mi><mo separator=\"true\">,</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mo>+</mo><mi mathvariant=\"normal\">Φ</mi><mo stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mspace width=\"1em\"/><mtext>for all </mtext><mi>s</mi><mo separator=\"true\">,</mo><mi>t</mi><mo separator=\"true\">,</mo><mi>a</mi><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\exists R&#x27;\\quad Q^{\\rm res}_{R&#x27;}(s,t,a)=Q^{\\rm res}_{R}(s,t,a)+\\Phi(s,t)\\quad\\text{for all }s,t,a.</annotation></semantics></math>",
+    "meaning": "At a fixed state and time, two score vectors yield the same action probabilities exactly when they differ by a common shift. Give conditions on the given reward, potential, dynamics and discount for which the displayed equality can be attained by one reward table across the whole score map. The immediate reward has coefficient one in the printed definition.",
+    "page": 7,
+    "paper": "skalsenonexp",
+    "progress": [
+      {
+        "id": "FRL-149-E1",
+        "note": "State-only shifts characterize the ambiguity of the Boltzmann-naïve and Boltzmann-sophisticated policies. In a bounded episodic model, every state-only potential can be realized for each of those two choice rules.",
+        "page": 6,
+        "paper": "skalsenonexp",
+        "where": "Theorems 5–7"
+      },
+      {
+        "id": "FRL-149-E2",
+        "note": "For exponential discounting with fixed dynamics, an exact Boltzmann policy determines rewards up to potential shaping and redistribution across successors that leaves expected immediate rewards unchanged.",
+        "page": 6,
+        "paper": "preferenceinvariance",
+        "where": "Theorem 3.3"
+      },
+      {
+        "id": "FRL-149-E3",
+        "note": "In a finite-horizon exponentially discounted MDP, full access and full action rank identify a stationary running reward up to a constant from a time-varying entropy-regularized expert policy and known terminal reward.",
+        "page": 7,
+        "paper": "caoinverse",
+        "where": "Theorem 4"
+      }
+    ],
+    "related": [
+      "FRL-051",
+      "FRL-116",
+      "FRL-148"
+    ],
+    "revision": 1,
+    "setup": "Fix a finite MDP with known dynamics and a terminal state that every policy reaches from any state within a common bound almost surely. Fix d on the nonnegative integers with d(0)=1 and values in [0,1], and inverse temperature positive β. Rewards R(s,a,s′) are time independent. In Definition 7, Qᴿ(s,t,a) averages the unweighted immediate reward and the optimal continuation value from the successor, whose successive reward weights start at d(t+1). The Boltzmann-resolute choice probabilities are proportional to exp(βQᴿ) over actions. For any given R and shift Φ on nonterminal states and nonnegative time offsets, use the full score map and ask when a single time-independent R′ realizes Φ.",
+    "status": "Open question",
+    "tex": "\\exists R'\\quad Q^{\\rm res}_{R'}(s,t,a)=Q^{\\rm res}_{R}(s,t,a)+\\Phi(s,t)\\quad\\text{for all }s,t,a.",
+    "title": "Which shifts of time-dependent choice scores can a stationary reward realize?",
+    "topic": "Imitation learning",
+    "where": "Discussion and Further Work, Boltzmann-resolute model",
+    "year": 2024
+  },
+  "source_versions": {
+    "caoinverse": "2021-12",
+    "preferenceinvariance": "2023-07",
+    "skalsenonexp": "2025-04-11"
+  },
+  "sources": {
+    "caoinverse": {
+      "authors": [
+        "Haoyang Cao",
+        "Samuel N. Cohen",
+        "Łukasz Szpruch"
+      ],
+      "edition": "NeurIPS 2021",
+      "pages": 12,
+      "sha256": "22911d0fa13d41bd8510f9d7c5a308baea5ba937a9ed4eea1372fdd1e2ea4806",
+      "title": "Identifiability in inverse reinforcement learning",
+      "url": "https://proceedings.neurips.cc/paper/2021/file/671f0311e2754fcdd37f70a8550379bc-Paper.pdf",
+      "year": 2021
+    },
+    "preferenceinvariance": {
+      "authors": [
+        "Joar Skalse",
+        "Matthew Farrugia-Roberts",
+        "Stuart Russell",
+        "Alessandro Abate",
+        "Adam Gleave"
+      ],
+      "edition": "ICML 2023 · PMLR 202",
+      "pages": 26,
+      "sha256": "31c03876c36ffd7f22e3e68e6d48beaeec96f228511e7d8edd80054dd7303a7b",
+      "title": "Invariance in Policy Optimisation and Partial Identifiability in Reward Learning",
+      "url": "https://proceedings.mlr.press/v202/skalse23a/skalse23a.pdf",
+      "year": 2023
+    },
+    "skalsenonexp": {
+      "authors": [
+        "Joar Max Viktor Skalse",
+        "Alessandro Abate"
+      ],
+      "edition": "AAAI 2025",
+      "pages": 8,
+      "sha256": "de909e1ca1a0e7c52a1cc3a4cad94f605e0f609d59bcc8924eabcedd446fb669",
+      "title": "Partial Identifiability in Inverse Reinforcement Learning for Agents with Non-Exponential Discounting",
+      "url": "https://ojs.aaai.org/index.php/AAAI/article/download/34977/37132",
+      "year": 2025
+    }
+  }
+}

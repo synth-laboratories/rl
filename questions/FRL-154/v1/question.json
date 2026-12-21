@@ -1,0 +1,119 @@
+{
+  "edition": "2026.9",
+  "posed": "2025-08",
+  "question": {
+    "boundary": "Bounding realized cost on every sampled trajectory would change the safety criterion from the policy’s expected episode cost.",
+    "id": "FRL-154",
+    "lead": "A learner can keep every deployed policy within an expected cost budget by exploring conservatively. Can it still learn with the same dependence on the number of states as an unconstrained learner?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>K</mi></msub><mo>≤</mo><msub><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mi>c</mi></msub><mo stretchy=\"false\">(</mo><msup><mi>H</mi><mrow><mn>3</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><msqrt><mrow><mi>S</mi><mi>A</mi><mi>K</mi></mrow></msqrt><mo>+</mo><mi>P</mi><mo stretchy=\"false\">(</mo><mi>S</mi><mo separator=\"true\">,</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>H</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>k</mi><mo>≤</mo><mi>K</mi></mrow></munder><msubsup><mi>V</mi><mi>g</mi><msub><mi>π</mi><mi>k</mi></msub></msubsup><mo>≤</mo><mi>C</mi></mrow><annotation encoding=\"application/x-tex\">R_K\\le\\widetilde O_c(H^{3/2}\\sqrt{SAK}+P(S,A,H)),\\qquad \\max_{k\\le K} V_g^{\\pi_k}\\le C</annotation></semantics></math>",
+    "meaning": "For each fixed c, can one learning rule achieve both bounds on the same event of probability at least 1−δ for all admissible MDPs, K≥1 and δ in (0,1)? The cost V_g is the true expected episode cost from the known start law. R_K sums expected reward gaps, including baseline episodes. As a convention for comparing leading terms, P is a fixed polynomial and the omitted factors are logarithmic in the problem size, K and 1/δ.",
+    "page": 13,
+    "paper": "safecostpessimism",
+    "progress": [
+      {
+        "id": "FRL-154-E1",
+        "note": "DOPE+ achieves zero violation with high probability. With baseline slack proportional to H, its leading regret has the target horizon and episode dependence and is linear in the state count.",
+        "page": 11,
+        "paper": "safecostpessimism",
+        "where": "Theorems 2–3 and Remark 4"
+      },
+      {
+        "id": "FRL-154-E2",
+        "note": "DOPE gives zero violation and square-root growth in episodes with a larger leading power of the horizon.",
+        "page": 6,
+        "paper": "doubleoptimistic",
+        "where": "Theorem 3"
+      },
+      {
+        "id": "FRL-154-E3",
+        "note": "In the unconstrained problem with stage-dependent transitions, the minimax lower bound has the displayed leading scaling in its stated parameter regime. Constant costs embed that lower bound in the constrained problem.",
+        "page": 12,
+        "paper": "episodicminimax",
+        "where": "Theorem 9"
+      },
+      {
+        "id": "FRL-154-E4",
+        "note": "MA-OPS maintains episode-wise feasibility and improves the dependence on the safety margin for adversarial rewards. Its leading regret still scales linearly in its state count.",
+        "page": 8,
+        "paper": "hardadvcmdp",
+        "where": "Theorem 2 and Remark 2"
+      }
+    ],
+    "related": [
+      "FRL-062",
+      "FRL-102",
+      "FRL-103"
+    ],
+    "revision": 1,
+    "setup": "In a tabular MDP with S states, A actions and H steps per episode, the start law is known. Transitions and mean rewards and costs are unknown, vary by stage and stay fixed across episodes. Means lie in [0,1]. Observe each transition and both outcomes. The observation noises are independent and centered, with moment-generating functions bounded by exp(u²/4). A supplied baseline Markov policy has known expected total cost C_b below a known budget C in (0,H). Fix c in (0,1) and assume C−C_b≥cH. In each of K online episodes the learner chooses a randomized Markov policy before play. The comparator maximizes expected total reward subject to expected episode cost at most C.",
+    "status": "Open question",
+    "tex": "R_K\\le\\widetilde O_c(H^{3/2}\\sqrt{SAK}+P(S,A,H)),\\qquad \\max_{k\\le K} V_g^{\\pi_k}\\le C",
+    "title": "Can a safe learner match the square-root dependence on the state count?",
+    "topic": "Exploration",
+    "where": "Section 7, Conclusion, and Section 18 on p. 53",
+    "year": 2025
+  },
+  "source_versions": {
+    "doubleoptimistic": "2022-11",
+    "episodicminimax": "2021-03",
+    "hardadvcmdp": "2026-10-08",
+    "safecostpessimism": "2025-08"
+  },
+  "sources": {
+    "doubleoptimistic": {
+      "authors": [
+        "Archana Bura",
+        "Aria HasanzadeZonuzy",
+        "Dileep Kalathil",
+        "Srinivas Shakkottai",
+        "Jean-Francois Chamberland"
+      ],
+      "edition": "NeurIPS 2022",
+      "pages": 13,
+      "sha256": "e0081cf82d26862c9b50759d28c530d69540d76f67ec0a8a0b40c67993bbc9ad",
+      "title": "DOPE: Doubly Optimistic and Pessimistic Exploration for Safe Reinforcement Learning",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/076a93fd42aa85f5ccee921a01d77dd5-Paper-Conference.pdf",
+      "year": 2022
+    },
+    "episodicminimax": {
+      "authors": [
+        "Omar Darwiche Domingues",
+        "Pierre Ménard",
+        "Emilie Kaufmann",
+        "Michal Valko"
+      ],
+      "edition": "ALT 2021 · PMLR 132",
+      "pages": 21,
+      "sha256": "4726b26823cc1b858a15cc6d3d9833b9b51d3984d8dac2b5a15f79c5905a3026",
+      "title": "Episodic Reinforcement Learning in Finite MDPs: Minimax Lower Bounds Revisited",
+      "url": "https://proceedings.mlr.press/v132/domingues21a/domingues21a.pdf",
+      "year": 2021
+    },
+    "hardadvcmdp": {
+      "authors": [
+        "Qian Zuo",
+        "Francesco Emanuele Stradi"
+      ],
+      "edition": "arXiv 2610.12153v1",
+      "pages": 39,
+      "sha256": "9efa3fb592598154c0ffa40e86a7b34f0b4a2e7f0d8fc77abe13c1a83b248ef7",
+      "title": "Toward Optimal Regret in Adversarial MDPs with Stochastic Hard Constraints",
+      "url": "https://arxiv.org/pdf/2610.12153v1",
+      "year": 2026
+    },
+    "safecostpessimism": {
+      "authors": [
+        "Kihyun Yu",
+        "Duksang Lee",
+        "William Overman",
+        "Dabeen Lee"
+      ],
+      "edition": "Reinforcement Learning Journal 6, 2025",
+      "pages": 54,
+      "sha256": "aabe61dd3accea3b4cfa4bd979df7f75fc5ef5e86a0e8c9ae7e56c8c1362e4eb",
+      "title": "Improved Regret Bound for Safe Reinforcement Learning via Tighter Cost Pessimism and Reward Optimism",
+      "url": "https://rlj.cs.umass.edu/2025/papers/RLJ_RLC_2025_41.pdf",
+      "year": 2025
+    }
+  }
+}

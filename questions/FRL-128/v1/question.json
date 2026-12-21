@@ -1,0 +1,100 @@
+{
+  "edition": "2026.9",
+  "posed": "2025-10-22",
+  "question": {
+    "boundary": "The gain may use each past input and output without a row-space restriction. The current output and any added exploration noise are absent from the policy being evaluated.",
+    "id": "FRL-128",
+    "lead": "A controller can combine recent inputs and outputs to act without seeing the underlying state. Does the gradient with respect to those weights tell us how far the controller is from optimal?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>J</mi><mo stretchy=\"false\">(</mo><mi>K</mi><mo stretchy=\"false\">)</mo><mo>−</mo><msup><mi>J</mi><mo>⋆</mo></msup><mo>≤</mo><mi>c</mi><mtext> </mtext><mi mathvariant=\"normal\">∥</mi><msub><mi mathvariant=\"normal\">∇</mi><mi>K</mi></msub><mi>J</mi><mo stretchy=\"false\">(</mo><mi>K</mi><mo stretchy=\"false\">)</mo><msubsup><mi mathvariant=\"normal\">∥</mi><mi>F</mi><mn>2</mn></msubsup><mspace width=\"2em\"/><mtext>for every stabilizing </mtext><mi>K</mi></mrow><annotation encoding=\"application/x-tex\">J(K)-J^\\star\\le c\\,\\|\\nabla_K J(K)\\|_F^2\\qquad\\text{for every stabilizing }K</annotation></semantics></math>",
+    "meaning": "For each plant, noise law, weights and admissible L, can one finite constant bound the cost gap by the squared gradient norm for every stabilizing gain? This global inequality specifies a reading of the authors’ question. The derivative uses every entry in the original history gain.",
+    "page": 4,
+    "paper": "historycontrol",
+    "progress": [
+      {
+        "id": "FRL-128-E1",
+        "note": "When the length suffices for observability, the gain class attains the optimal cost of the dynamic controller.",
+        "page": 4,
+        "paper": "historycontrol",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-128-E2",
+        "note": "Adding isotropic noise to the lifted dynamics gives convergence to approximate stationarity for the original objective under an assumption on the eigenvalues at the stability boundary.",
+        "page": 6,
+        "paper": "historycontrol",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-128-E3",
+        "note": "The infinite-history cost satisfies a gradient bound on a reachable sublevel under a Kalman row-space restriction. Its finite-history approximation uses the current output and has a truncation error.",
+        "page": 6,
+        "paper": "liftedcontrol",
+        "where": "Lemma 5, with Assumption 2 on p. 3 and Lemma 3 on p. 4"
+      },
+      {
+        "id": "FRL-128-E4",
+        "note": "Randomizing the control input yields a gradient bound for the perturbed input–output-history objective.",
+        "page": 4,
+        "paper": "priorhistorycontrol",
+        "where": "Lemma 8, with Theorem 2 on p. 5"
+      }
+    ],
+    "related": [
+      "FRL-014",
+      "FRL-049",
+      "FRL-086"
+    ],
+    "revision": 1,
+    "setup": "Take a known discrete linear plant x_{t+1}=Ax_t+Bu_t+w_t, y_t=Cx_t+v_t, from x_0=0. The centered Gaussian noises are independent and white. The process covariance is positive semidefinite and the measurement covariance is positive definite. The plant is stabilizable and observable. The cost uses positive definite weights Q and R on y_t and u_t. For fixed L, let z_t concatenate the preceding L inputs and outputs and set u_t=Kz_t. Assume the plant and a minimal realization of the optimal strictly causal controller are L-step observable. Let the nonempty gain set consist of all K with the Schur-stable lifted closed loop of Equation (18). Let J(K) be the exact infinite-run average expected quadratic cost and J* its minimum over that set.",
+    "status": "Open question",
+    "tex": "J(K)-J^\\star\\le c\\,\\|\\nabla_K J(K)\\|_F^2\\qquad\\text{for every stabilizing }K",
+    "title": "Can the gradient certify optimal control from a finite input and output history?",
+    "topic": "Optimization",
+    "where": "Section 3.3, after Theorem 1, with Equations (16) and (18)",
+    "year": 2025
+  },
+  "source_versions": {
+    "historycontrol": "2025-10-22",
+    "liftedcontrol": "2026-10-21",
+    "priorhistorycontrol": "2023-12-19"
+  },
+  "sources": {
+    "historycontrol": {
+      "authors": [
+        "Tomonori Sadamoto",
+        "Takashi Tanaka"
+      ],
+      "edition": "arXiv 2510.19141v1",
+      "pages": 14,
+      "sha256": "a35cc94a002aeb584f3bd2871f61d8f245f2a5a392c864ab72d903a51c5207d8",
+      "title": "Policy Gradient Method for LQG Control via Input-Output-History Representation: Convergence to O(ε)-Stationary Points",
+      "url": "https://arxiv.org/pdf/2510.19141v1",
+      "year": 2025
+    },
+    "liftedcontrol": {
+      "authors": [
+        "Kasra Fallah",
+        "Leonardo F. Toso",
+        "James Anderson"
+      ],
+      "edition": "arXiv 2507.09026v2",
+      "pages": 12,
+      "sha256": "f0d3640d1b5a9a326b7048fe7e142fec4ecdfb7c5e1a0870d503133314b05bc5",
+      "title": "On the Gradient Domination of the LQG Problem",
+      "url": "https://arxiv.org/pdf/2507.09026v2",
+      "year": 2026
+    },
+    "priorhistorycontrol": {
+      "authors": [
+        "Tomonori Sadamoto",
+        "Fumiya Nakamata"
+      ],
+      "edition": "arXiv 2312.12173v1",
+      "pages": 7,
+      "sha256": "0680afdddef4331a449d07b31164df868ea4456657e7f5cf98c528e246649dfa",
+      "title": "A Globally Convergent Policy Gradient Method for Linear Quadratic Gaussian (LQG) Control",
+      "url": "https://arxiv.org/pdf/2312.12173v1",
+      "year": 2023
+    }
+  }
+}

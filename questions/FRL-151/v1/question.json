@@ -1,0 +1,125 @@
+{
+  "context": {
+    "label": "Original formulation · Nanah Ji’s thesis, July 2025 repository release, PDF p. 127",
+    "url": "https://yorkspace.library.yorku.ca/server/api/core/bitstreams/ba23317b-1dbe-49cd-ad3d-11add2fa6c27/content#page=127"
+  },
+  "edition": "2026.9",
+  "posed": "2025-07-23",
+  "question": {
+    "boundary": "The conjecture concerns the pair-update count of Algorithm 2. The complexity of computing the distance or finding a witness by another method is a separate question.",
+    "id": "FRL-151",
+    "lead": "A policy for matching two states’ random transitions can explain how alike they are. How many updates can it take to refine one of these policies to reach behaviorally equivalent pairs quickly?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><mi>c</mi><mo>&gt;</mo><mn>0</mn><mo separator=\"true\">,</mo><mtext> </mtext><mo stretchy=\"false\">(</mo><msub><mi>M</mi><mi>n</mi></msub><mo separator=\"true\">,</mo><msub><mi>P</mi><mi>n</mi></msub><msub><mo stretchy=\"false\">)</mo><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></msub><mo>:</mo><mspace width=\"1em\"/><mi mathvariant=\"normal\">∣</mi><msub><mi>M</mi><mi>n</mi></msub><mi mathvariant=\"normal\">∣</mi><mo>=</mo><mi>O</mi><mo stretchy=\"false\">(</mo><mi>n</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>N</mi><mn>2</mn></msub><mo stretchy=\"false\">(</mo><msub><mi>M</mi><mi>n</mi></msub><mo separator=\"true\">,</mo><msub><mi>P</mi><mi>n</mi></msub><mo stretchy=\"false\">)</mo><mo>=</mo><mi mathvariant=\"normal\">Ω</mi><mo stretchy=\"false\">(</mo><msup><mn>2</mn><mrow><mi>c</mi><mi>n</mi></mrow></msup><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\exists c&gt;0,\\ (M_n,P_n)_{n\\ge1}:\\quad |M_n|=O(n),\\qquad N_2(M_n,P_n)=\\Omega(2^{cn}).</annotation></semantics></math>",
+    "meaning": "Does Algorithm 2 admit this worst-case lower bound on pair updates? Size counts states and nonzero transitions, as in the lower bound for Algorithm 1. N₂ is the maximum over permitted choices of the pair to update and of the locally minimizing coupling, with an eligible initial vertex policy Pₙ supplied along with each chain Mₙ.",
+    "page": 16,
+    "paper": "bisimilaritygame",
+    "progress": [
+      {
+        "id": "FRL-151-E1",
+        "note": "The preceding stage of policy iteration can take exponentially many updates to obtain a 1-maximal policy. The lower bound uses an allowed order of single-pair updates.",
+        "page": 13,
+        "paper": "bisimilaritygame",
+        "where": "Theorem 5.7"
+      },
+      {
+        "id": "FRL-151-E2",
+        "note": "Simple policy iteration can take exponentially many iterations to compute the distance itself. That algorithm addresses the first objective, minimizing the probability of reaching a label mismatch.",
+        "page": 13,
+        "paper": "bisimdistpi",
+        "where": "Theorem 18"
+      },
+      {
+        "id": "FRL-151-E3",
+        "note": "A polynomial-time method with an explicit finite MDP and a single target maximizes the chance of reaching the target and then minimizes the expected length of a successful path.",
+        "page": 11,
+        "paper": "lexicographichitting",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-151-E4",
+        "note": "A derivation system can certify lower bounds arbitrarily close to the behavioral distance. Its output is a proof tree for a distance bound.",
+        "page": 10,
+        "paper": "behaviordistanceproof",
+        "where": "Theorem 14"
+      }
+    ],
+    "related": [
+      "FRL-004",
+      "FRL-047",
+      "FRL-150"
+    ],
+    "revision": 1,
+    "setup": "Use a finite labelled Markov chain. In the pair-state control problem, stop at probabilistically bisimilar pairs and at pairs with different labels. At each other pair a vertex policy chooses an extreme coupling of the two successor laws. An optimal policy minimizes the probability of reaching a label mismatch from every pair. A 1-maximal optimal policy also maximizes the conditional time to reach a mismatch at every pair where that event has positive probability. Starting from such a vertex policy, Algorithm 2 updates one strictly improvable pair per round. It uses a vertex coupling that gives the best local improvement in the conditional time to a bisimilar pair while preserving the first two objectives. Then it recomputes the hitting-time values.",
+    "status": "Conjecture",
+    "tex": "\\exists c>0,\\ (M_n,P_n)_{n\\ge1}:\\quad |M_n|=O(n),\\qquad N_2(M_n,P_n)=\\Omega(2^{cn}).",
+    "title": "Can refining a bisimilarity explanation take exponentially many updates?",
+    "topic": "Planning",
+    "where": "§9 Conclusion, with Algorithm 2 on p. 14",
+    "year": 2025
+  },
+  "source_versions": {
+    "behaviordistanceproof": "2026-02-18",
+    "bisimdistpi": "2016-08",
+    "bisimilaritygame": "2025-08-18",
+    "lexicographichitting": "2023-10-22"
+  },
+  "sources": {
+    "behaviordistanceproof": {
+      "authors": [
+        "Ruben Turkenburg",
+        "Harsh Beohar",
+        "Franck van Breugel",
+        "Clemens Kupke",
+        "Jurriaan Rot"
+      ],
+      "edition": "CSL 2026",
+      "pages": 22,
+      "sha256": "18d6b345ea70125045eaf51ebbac7169f6c183d0eb00d374e7277195cbc0ca6b",
+      "title": "Constructing Witnesses for Lower Bounds on Behavioural Distances",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol363-csl2026/LIPIcs.CSL.2026.25/LIPIcs.CSL.2026.25.pdf",
+      "year": 2026
+    },
+    "bisimdistpi": {
+      "authors": [
+        "Qiyi Tang",
+        "Franck van Breugel"
+      ],
+      "edition": "CONCUR 2016",
+      "pages": 15,
+      "sha256": "d3ae90afcef8be5897adee16f2350d30d28ca7e37c883061261e37a03cbe1f9b",
+      "title": "Computing Probabilistic Bisimilarity Distances via Policy Iteration",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol059-concur2016/LIPIcs.CONCUR.2016.22/LIPIcs.CONCUR.2016.22.pdf",
+      "year": 2016
+    },
+    "bisimilaritygame": {
+      "authors": [
+        "Emily Vlasman",
+        "Anto Nanah Ji",
+        "James Worrell",
+        "Franck van Breugel"
+      ],
+      "edition": "CONCUR 2025",
+      "pages": 20,
+      "sha256": "a5bde68e3759e424f8de0cfbd9eff1223817b41ed7c1074896889c75196064d1",
+      "title": "Explainability is a Game for Probabilistic Bisimilarity Distances",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol348-concur2025/LIPIcs.CONCUR.2025.36/LIPIcs.CONCUR.2025.36.pdf",
+      "year": 2025
+    },
+    "lexicographichitting": {
+      "authors": [
+        "Damien Busatto-Gaston",
+        "Debraj Chakraborty",
+        "Anirban Majumdar",
+        "Sayan Mukherjee",
+        "Guillermo A. Pérez",
+        "Jean-François Raskin"
+      ],
+      "edition": "ATVA 2023, author-hosted proceedings PDF",
+      "pages": 21,
+      "sha256": "fd6ccf48aea1006e0c36ae64706d8fec4b8b866eff9b2040327c403db82132a7",
+      "title": "Bi-objective Lexicographic Optimization in Markov Decision Processes with Related Objectives",
+      "url": "https://debrajrc.github.io/files/papers/Bi-objective-optimization.pdf",
+      "year": 2023
+    }
+  }
+}

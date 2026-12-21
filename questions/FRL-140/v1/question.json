@@ -1,0 +1,106 @@
+{
+  "edition": "2026.9",
+  "posed": "2026-06-26",
+  "question": {
+    "boundary": "The oracle reveals one correct state per request. A verifier that only judges a guess supplies weaker feedback.",
+    "id": "FRL-140",
+    "lead": "A teacher can reveal individual states during a computation. How many such labels does a learner need to predict the final state on new inputs when the same unknown rule is applied at each step?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>n</mi><mi>s</mi></msub><mo separator=\"true\">,</mo><mtext> </mtext><msub><mi>n</mi><mi>q</mi></msub><mo>≤</mo><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mtext> ⁣</mtext><mo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>2</mn><mi mathvariant=\"normal\">∣</mi><mi>S</mi><mi mathvariant=\"normal\">∣</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><msup><mi>ε</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>2</mn><mi>T</mi><mo stretchy=\"false\">)</mo><mo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo></mrow><annotation encoding=\"application/x-tex\">n_s,\\ n_q\\le \\operatorname{poly}\\!\\big(d,\\log(2|S|),\\varepsilon^{-1},\\log(1/\\delta),\\log(2T)\\big)</annotation></semantics></math>",
+    "meaning": "Can one uniform polynomial bound both costs for every T and ε and δ in (0,1), with dependence on the alphabet only through d? The authors ask whether i.i.d. learnability of the one-step class suffices for polylogarithmic dependence on T. The displayed bound makes that question quantitative and allows arbitrary computation.",
+    "page": 29,
+    "paper": "sequencecurriculum",
+    "progress": [
+      {
+        "id": "FRL-140-E1",
+        "note": "AutoLearn adaptively divides instances into shorter ones. Its label and sample costs are subpolynomial in T at fixed accuracy, with a factor exponential in roughly the square root of log T.",
+        "page": 13,
+        "paper": "sequencecurriculum",
+        "where": "Theorem 3.4, continued on p. 14"
+      },
+      {
+        "id": "FRL-140-E2",
+        "note": "With a finite one-step online mistake bound, the expected-error guarantee uses logarithmically many labels per sampled input. For finite alphabets, the counting bound controls the mistake parameter with a factor that grows with the log of the alphabet size.",
+        "page": 30,
+        "paper": "sequencecurriculum",
+        "where": "Theorem 6.4 and Appendix Lemma F.11 on p. 81"
+      },
+      {
+        "id": "FRL-140-E3",
+        "note": "For binary autoregressive generators of finite VC dimension, complete reasoning traces suffice for a prompt sample count independent of T. Each such trace supplies all of its state labels.",
+        "page": 5,
+        "paper": "chaincomplexity",
+        "where": "Theorem 2.1"
+      },
+      {
+        "id": "FRL-140-E4",
+        "note": "Long-word terminal-state prediction has a lower bound for statistical queries on uniformly drawn inputs. Access in that result is through approximate expectations over the input distribution. The present oracle answers individually chosen inputs exactly.",
+        "page": 12,
+        "paper": "semiautomataqueries",
+        "where": "Theorem 16"
+      }
+    ],
+    "related": [
+      "FRL-083",
+      "FRL-121",
+      "FRL-139"
+    ],
+    "revision": 1,
+    "setup": "Fix a finite state set S, an arbitrary alphabet Σ and a supplied class Π of transition rules S×Σ→S of finite Natarajan dimension d. An unknown deterministic rule π* in Π maps the current state and next input symbol to the next state. The learner can draw independent length-T inputs from an arbitrary unknown distribution ρ on starting states and words. A query may specify any starting state and any finite word and returns its true terminal state at unit label cost. The learner returns a predictor whose error on a new length-T input from ρ is at most ε, with probability at least 1−δ over training. Let nₛ count draws from ρ and n_q count oracle calls.",
+    "status": "Open question",
+    "tex": "n_s,\\ n_q\\le \\operatorname{poly}\\!\\big(d,\\log(2|S|),\\varepsilon^{-1},\\log(1/\\delta),\\log(2T)\\big)",
+    "title": "Can a learner predict a long computation from polylogarithmically many state labels?",
+    "topic": "Learning theory",
+    "where": "Section 6.2.1, first paragraph continuing onto p. 30, and Problem 2.6 on p. 6",
+    "year": 2026
+  },
+  "source_versions": {
+    "chaincomplexity": "2026-04-18",
+    "semiautomataqueries": "2026-06",
+    "sequencecurriculum": "2026-06-26"
+  },
+  "sources": {
+    "chaincomplexity": {
+      "authors": [
+        "Steve Hanneke",
+        "Idan Mehalel",
+        "Shay Moran"
+      ],
+      "edition": "arXiv 2604.12013v2",
+      "pages": 42,
+      "sha256": "d6ebe7acee8bc58db88fee2ce1f5f4647e65fcadbaabb7d7b536f410e411a2a9",
+      "title": "Sample Complexity of Autoregressive Reasoning: Chain-of-Thought vs. End-to-End",
+      "url": "https://arxiv.org/pdf/2604.12013v2",
+      "year": 2026
+    },
+    "semiautomataqueries": {
+      "authors": [
+        "George Giapitzakis",
+        "Kimon Fountoulakis",
+        "Eshaan Nichani",
+        "Jason D. Lee"
+      ],
+      "edition": "COLT 2026 · PMLR 336",
+      "pages": 40,
+      "sha256": "4f971f7565eb175b34fde245fb0da4c4bbbd77d8950937878ae84c0fa86c5769",
+      "title": "On the Statistical Query Complexity of Learning Semiautomata: a Random Walk Approach",
+      "url": "https://raw.githubusercontent.com/mlresearch/v336/main/assets/giapitzakis26a/giapitzakis26a.pdf",
+      "year": 2026
+    },
+    "sequencecurriculum": {
+      "authors": [
+        "Nived Rajaraman",
+        "Audrey Huang",
+        "Miroslav Dudík",
+        "Robert Schapire",
+        "Dylan Foster",
+        "Akshay Krishnamurthy"
+      ],
+      "edition": "arXiv 2606.27721v1",
+      "pages": 82,
+      "sha256": "2ccb427b8243b113af5fde3f7299958cad7606e6aa7240f0ddf013d26074369f",
+      "title": "Learning to Reason with Curriculum II: Compositional Generalization",
+      "url": "https://arxiv.org/pdf/2606.27721v1",
+      "year": 2026
+    }
+  }
+}

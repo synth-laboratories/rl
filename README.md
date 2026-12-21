@@ -2,9 +2,9 @@
 
 [Research library](https://frontierrltheory.com/) · [Open questions](https://frontierrltheory.com/?scope=open#questions) · [Results](https://frontierrltheory.com/results) · [Data](https://frontierrltheory.com/data)
 
-Edition 2026.8 · Reviewed 21 Dec 2026
+Edition 2026.9 · Reviewed 21 Dec 2026
 
-The 122 questions come from the reinforcement learning literature. **106** have no listed answer, **13** have a FrontierRL Lean submission and **3** have an answer published elsewhere. The original question files preserve the literature review at the time of each revision.
+The 154 questions come from the reinforcement learning literature. **138** have no listed answer, **13** have a FrontierRL Lean submission and **3** have an answer published elsewhere. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -236,10 +236,42 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-120](questions/FRL-120/v1/) | [Which rewards rank every feasible trajectory the same way?](questions/FRL-120/v1/) | Learning theory | Open question |
 | [FRL-121](questions/FRL-121/v1/) | [Does choosing clips after an episode improve reward learning?](questions/FRL-121/v1/) | Learning theory | Open question |
 | [FRL-122](questions/FRL-122/v1/) | [Can a learner train both levels of an option hierarchy without a coverage penalty?](questions/FRL-122/v1/) | Learning theory | Open question |
+| [FRL-123](questions/FRL-123/v1/) | [Does first-visit Monte Carlo control converge at high discounts?](questions/FRL-123/v1/) | Learning theory | Conjecture |
+| [FRL-124](questions/FRL-124/v1/) | [How fast can linear SARSA approach a bounded region without projection?](questions/FRL-124/v1/) | Optimization | Open question |
+| [FRL-125](questions/FRL-125/v1/) | [How fast does emphatic TD learn with its full trace?](questions/FRL-125/v1/) | Learning theory | Open question |
+| [FRL-126](questions/FRL-126/v1/) | [Can an algorithm recognize a high limit-superior average reward?](questions/FRL-126/v1/) | Partial observability | Open question |
+| [FRL-127](questions/FRL-127/v1/) | [Can occasional glimpses of the state make an exact reward threshold decidable?](questions/FRL-127/v1/) | Partial observability | Open question |
+| [FRL-128](questions/FRL-128/v1/) | [Can the gradient certify optimal control from a finite input and output history?](questions/FRL-128/v1/) | Optimization | Open question |
+| [FRL-129](questions/FRL-129/v1/) | [Can one noisy record identify an explosive system’s input response?](questions/FRL-129/v1/) | Partial observability | Open question |
+| [FRL-130](questions/FRL-130/v1/) | [Can a fast estimator attain the best error rate for sparse dynamics?](questions/FRL-130/v1/) | Learning theory | Open question |
+| [FRL-131](questions/FRL-131/v1/) | [When does one way of intervening always earn at least as much as another?](questions/FRL-131/v1/) | Planning | Open question |
+| [FRL-132](questions/FRL-132/v1/) | [Does convergence of game values let players earn their payoff steadily?](questions/FRL-132/v1/) | Planning | Conjecture |
+| [FRL-133](questions/FRL-133/v1/) | [Can a player in the Big Match beat the log-log memory bound?](questions/FRL-133/v1/) | Planning | Open question |
+| [FRL-134](questions/FRL-134/v1/) | [How hard is reaching a goal by pulling blocks that can fall?](questions/FRL-134/v1/) | Planning | Open question |
+| [FRL-135](questions/FRL-135/v1/) | [Can a planner efficiently decide whether every passage can be crossed on one trip?](questions/FRL-135/v1/) | Planning | Open question |
+| [FRL-136](questions/FRL-136/v1/) | [Can a planner efficiently find a simple grid path through required vertices?](questions/FRL-136/v1/) | Planning | Open question |
+| [FRL-137](questions/FRL-137/v1/) | [Does avoiding immediate reversals make random goals quicker to reach?](questions/FRL-137/v1/) | Markov chains | Conjecture |
+| [FRL-138](questions/FRL-138/v1/) | [Do two reset points minimize mean Brownian search time?](questions/FRL-138/v1/) | Planning | Conjecture |
+| [FRL-139](questions/FRL-139/v1/) | [What does a learner lose when it sees only the exact episode total?](questions/FRL-139/v1/) | Learning theory | Open question |
+| [FRL-140](questions/FRL-140/v1/) | [Can a learner predict a long computation from polylogarithmically many state labels?](questions/FRL-140/v1/) | Learning theory | Open question |
+| [FRL-141](questions/FRL-141/v1/) | [Can horizon-free regret avoid a polynomial cost in the early episodes?](questions/FRL-141/v1/) | Learning theory | Open question |
+| [FRL-142](questions/FRL-142/v1/) | [Can an efficient learner save samples by comparing policies?](questions/FRL-142/v1/) | Exploration | Open question |
+| [FRL-143](questions/FRL-143/v1/) | [Can a posterior test replace scheduled exploration?](questions/FRL-143/v1/) | Exploration | Conjecture |
+| [FRL-144](questions/FRL-144/v1/) | [Does satisficing Thompson sampling attain square-root regret?](questions/FRL-144/v1/) | Exploration | Conjecture |
+| [FRL-145](questions/FRL-145/v1/) | [Does good coverage make clipped fine-tuning efficient?](questions/FRL-145/v1/) | Optimization | Open question |
+| [FRL-146](questions/FRL-146/v1/) | [Can a learner estimate one return without paying for the full function class?](questions/FRL-146/v1/) | Learning theory | Open question |
+| [FRL-147](questions/FRL-147/v1/) | [Can offline policy learning adapt when every model class is incomplete?](questions/FRL-147/v1/) | Learning theory | Open question |
+| [FRL-148](questions/FRL-148/v1/) | [Can a small change in dynamics and constraints expose a hidden reward difference?](questions/FRL-148/v1/) | Imitation learning | Conjecture |
+| [FRL-149](questions/FRL-149/v1/) | [Which shifts of time-dependent choice scores can a stationary reward realize?](questions/FRL-149/v1/) | Imitation learning | Open question |
+| [FRL-150](questions/FRL-150/v1/) | [Can policy iteration cycle when it regroups similar states?](questions/FRL-150/v1/) | Representation learning | Open question |
+| [FRL-151](questions/FRL-151/v1/) | [Can refining a bisimilarity explanation take exponentially many updates?](questions/FRL-151/v1/) | Planning | Conjecture |
+| [FRL-152](questions/FRL-152/v1/) | [Can short observation tests make hidden-state learning quasipolynomial?](questions/FRL-152/v1/) | Partial observability | Open question |
+| [FRL-153](questions/FRL-153/v1/) | [How many Gaussian perturbations let an ensemble match linear UCB?](questions/FRL-153/v1/) | Exploration | Open question |
+| [FRL-154](questions/FRL-154/v1/) | [Can a safe learner match the square-root dependence on the state count?](questions/FRL-154/v1/) | Exploration | Open question |
 
 Open questions and conjectures reflect a dated literature search. A conjecture includes a proposed answer by the original authors. Further evidence may change either label.
 
-[Full edition ZIP](https://frontierrltheory.com/downloads/frontierrl-2026.8.zip) · [Latest complete JSON](https://frontierrltheory.com/downloads/catalogue.json) · [Question index](data/catalogue.json) · [BibTeX](data/sources.bib) · [Verification](VERIFICATION.md) · [Contributing](CONTRIBUTING.md)
+[Full edition ZIP](https://frontierrltheory.com/downloads/frontierrl-2026.9.zip) · [Latest complete JSON](https://frontierrltheory.com/downloads/catalogue.json) · [Question index](data/catalogue.json) · [BibTeX](data/sources.bib) · [Verification](VERIFICATION.md) · [Contributing](CONTRIBUTING.md)
 
 The ZIP includes the complete schema 1 catalogue. From edition 2026.7, the GitHub index uses schema 2. It lists each question’s path and SHA-256 digest alongside the digest of the complete catalogue. Every revision and its sources remain available in this repository.
 

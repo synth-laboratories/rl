@@ -1,0 +1,122 @@
+{
+  "context": {
+    "label": "Original formulation · April 2022 preprint, p. 3",
+    "url": "https://arxiv.org/pdf/2204.08967v1#page=3"
+  },
+  "edition": "2026.9",
+  "posed": "2022-04-19",
+  "question": {
+    "boundary": "Giving the learner the model, latent-state feedback or a planning oracle changes the access model.",
+    "id": "FRL-152",
+    "lead": "A short sequence of actions and observations can distinguish hidden states that a single observation cannot. These tests give a polynomial episode bound, with a separate question about the computation needed to learn a policy.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mi>V</mi><mo>∗</mo></msup><mo>−</mo><msup><mi>V</mi><mover accent=\"true\"><mi>π</mi><mo>^</mo></mover></msup><mo>≤</mo><mi>ϵ</mi><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi>T</mi><mo>≤</mo><mi>exp</mi><mo>⁡</mo><mtext> ⁣</mtext><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mo stretchy=\"false\">(</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>2</mn><mo>+</mo><mi>S</mi><mi>A</mi><mi>O</mi><mi>H</mi><mi mathvariant=\"normal\">/</mi><mi>ϵ</mi><mo stretchy=\"false\">)</mo><msup><mo stretchy=\"false\">)</mo><mrow><mi>O</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo stretchy=\"false\">)</mo></mrow></msup><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>2</mn><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">V^*-V^{\\hat\\pi}\\le\\epsilon,\\qquad T\\le\\exp\\!\\bigl((\\log(2+SAOH/\\epsilon))^{O(1)}\\bigr)\\operatorname{poly}(\\log(2/\\delta))</annotation></semantics></math>",
+    "meaning": "For each fixed m and α, can one algorithm meet the total time bound on every such model and return a policy with the stated value guarantee with probability at least 1−δ, for all ε and δ in (0,1)? Values are expected sums of rewards. The time T includes exploration, estimation, planning and running the returned policy for one episode. The fixed constants, quasipolynomial threshold, confidence dependence and execution charge specify an editorial benchmark for the authors’ computational question.",
+    "page": 3,
+    "paper": "multistepomle",
+    "progress": [
+      {
+        "id": "FRL-152-E1",
+        "note": "Optimistic maximum likelihood uses polynomially many episodes when test length and conditioning are fixed. Finding its optimistic model and policy requires a separate optimization step. The episode lower bound is exponential in the test length.",
+        "page": 11,
+        "paper": "multistepomle",
+        "where": "Theorem 7 on p. 10, Corollary 8 and Theorem 9"
+      },
+      {
+        "id": "FRL-152-E2",
+        "note": "BaSeCAMP learns in quasipolynomial time and episodes when the next observation alone separates any two beliefs with a fixed factor in the ℓ₁ norm. This one-step condition requires at least as many observations as latent states.",
+        "page": 5,
+        "paper": "observed",
+        "where": "Assumption 1.1 on p. 2 and Theorem 3.1"
+      },
+      {
+        "id": "FRL-152-E3",
+        "note": "PSR-UCB returns a single near-optimal policy with a polynomial episode bound under a well-conditioned predictive-state representation. The computational guarantee relies on maximum-likelihood and POMDP planning oracles.",
+        "page": 7,
+        "paper": "psrucb",
+        "where": "Remark 1 and Theorem 1"
+      },
+      {
+        "id": "FRL-152-E4",
+        "note": "In a stationary overcomplete model, a small likelihood gap implies parameter recovery under informative blockwise behavior and additional mixing and identifiability assumptions. The theorem starts from a suitable behavior policy and a sufficiently good likelihood fit.",
+        "page": 9,
+        "paper": "overcompletelimits",
+        "where": "Assumptions 3.17–3.26 and Theorem 3.29"
+      }
+    ],
+    "related": [
+      "FRL-002",
+      "FRL-015",
+      "FRL-088"
+    ],
+    "revision": 1,
+    "setup": "Consider an episodic POMDP with S latent states, O observations, A actions and horizon H. The initial law and stage-dependent transition and emission tables are unknown. Each episode resets independently. Rewards are given functions of the current observation in [0,1]. The learner observes before acting and has no access to the latent state. Fix constants m ≥ 2 and positive α with H ≥ m. At each stage with at least m observations left, form a matrix with one column per current state and one row per pair of an action string of length m−1 and an observation string of length m. Its entries are observation-string probabilities under the prescribed open-loop actions. Require the smallest column singular value of the full stack to be at least α. Compare with the best policy using the full observed history.",
+    "status": "Open question",
+    "tex": "V^*-V^{\\hat\\pi}\\le\\epsilon,\\qquad T\\le\\exp\\!\\bigl((\\log(2+SAOH/\\epsilon))^{O(1)}\\bigr)\\operatorname{poly}(\\log(2/\\delta))",
+    "title": "Can short observation tests make hidden-state learning quasipolynomial?",
+    "topic": "Partial observability",
+    "where": "Introduction, computational efficiency paragraph. Assumption 2 on p. 7 and conclusion on p. 14.",
+    "year": 2022
+  },
+  "source_versions": {
+    "multistepomle": "2022-06-28",
+    "observed": "2022-11",
+    "overcompletelimits": "2026-11-09",
+    "psrucb": "2024-05"
+  },
+  "sources": {
+    "multistepomle": {
+      "authors": [
+        "Qinghua Liu",
+        "Alan Chung",
+        "Csaba Szepesvári",
+        "Chi Jin"
+      ],
+      "edition": "COLT 2022",
+      "pages": 46,
+      "sha256": "4036a4775ba3af86a778c4496ee84b11dbbd3f7f2380101297f0e4a00de2f788",
+      "title": "When Is Partially Observable Reinforcement Learning Not Scary?",
+      "url": "https://proceedings.mlr.press/v178/liu22f/liu22f.pdf",
+      "year": 2022
+    },
+    "observed": {
+      "authors": [
+        "Noah Golowich",
+        "Ankur Moitra",
+        "Dhruv Rohatgi"
+      ],
+      "edition": "NeurIPS 2022",
+      "pages": 16,
+      "sha256": "6638b0762c4b386546db223e9c394c8e9e45a99d876f72012e41f3481c5eae82",
+      "title": "Learning in Observable POMDPs, without Computationally Intractable Oracles",
+      "url": "https://papers.nips.cc/paper_files/paper/2022/file/099607cd970f4e1ac2fdd30624dffff8-Paper-Conference.pdf",
+      "year": 2022
+    },
+    "overcompletelimits": {
+      "authors": [
+        "Jack Zhang",
+        "Saurabh Amin",
+        "Jiawei Zhang",
+        "Patrick Jaillet"
+      ],
+      "edition": "arXiv 2611.12575v1",
+      "pages": 81,
+      "sha256": "2c45bbc465f95e16f79dd8dae64c97199c3e48ee2554e13053894f10634265c4",
+      "title": "From Likelihood Convergence to Parameter Convergence in POMDPs",
+      "url": "https://arxiv.org/pdf/2611.12575v1",
+      "year": 2026
+    },
+    "psrucb": {
+      "authors": [
+        "Ruiquan Huang",
+        "Yingbin Liang",
+        "Jing Yang"
+      ],
+      "edition": "ICLR 2024",
+      "pages": 43,
+      "sha256": "f0273feea54c928e27674bda39b4e8100191e5dd57d540249464762804edd4aa",
+      "title": "Provably Efficient UCB-type Algorithms For Learning Predictive State Representations",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/cbfa01fae7875353d954429795d954f5-Paper-Conference.pdf",
+      "year": 2024
+    }
+  }
+}

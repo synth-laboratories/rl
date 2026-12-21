@@ -1,0 +1,134 @@
+{
+  "context": {
+    "label": "Original formulation · September 2022 preprint, p. 14",
+    "url": "https://arxiv.org/pdf/2209.05423v1#page=14"
+  },
+  "edition": "2026.9",
+  "posed": "2022-09-12",
+  "question": {
+    "boundary": "The only observations are noisy outputs and independently generated inputs. The target is the forward response to inputs.",
+    "id": "FRL-129",
+    "lead": "A hidden system can amplify its motion and its noise at the same time. What must be true of that system to learn its response to inputs from a single record?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence=\"true\">[</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mn>0</mn><mo>≤</mo><mi>j</mi><mo>&lt;</mo><mi>m</mi></mrow></munder><mi mathvariant=\"normal\">∥</mi><msub><mover accent=\"true\"><mi>G</mi><mo stretchy=\"true\">^</mo></mover><mi>j</mi></msub><mo>−</mo><mi>C</mi><msup><mi>A</mi><mi>j</mi></msup><mi>B</mi><msub><mi mathvariant=\"normal\">∥</mi><mrow><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">p</mi></mrow></msub><mo>≤</mo><mi>ε</mi><mo fence=\"true\">]</mo></mrow><mo>≥</mo><mn>1</mn><mo>−</mo><mi>δ</mi></mrow><annotation encoding=\"application/x-tex\">\\Pr\\!\\left[\\max_{0\\le j&lt;m}\\|\\widehat G_j-CA^jB\\|_{\\rm op}\\le\\varepsilon\\right]\\ge 1-\\delta</annotation></semantics></math>",
+    "meaning": "Which conditions on this class allow one estimator to satisfy the bound for every system, every positive ε and every δ in (0,1) at all sufficiently large record lengths? The threshold may depend on the true system, ε and δ. The finite-prefix error and Gaussian experiment specify a reading of the authors’ identification question.",
+    "page": 17,
+    "paper": "finitecontrolsurvey",
+    "progress": [
+      {
+        "id": "FRL-129-E1",
+        "note": "For a stable plant, a single noisy trajectory suffices to estimate finite Hankel blocks even when the hidden dimension is unknown.",
+        "page": 11,
+        "paper": "finitehiddenid",
+        "where": "Theorem 5.1"
+      },
+      {
+        "id": "FRL-129-E2",
+        "note": "With independent restarted trajectories, least squares estimates forward input responses even for an explosive plant. The bound captures the amplification of process noise.",
+        "page": 6,
+        "paper": "resetlinearsystems",
+        "where": "Theorem 3.1"
+      },
+      {
+        "id": "FRL-129-E3",
+        "note": "A controller can stabilize some partially observed systems after estimating just the unstable component from multiple independent rollouts. The theorem assumes a robustness condition on the unlearned stable part.",
+        "page": 8,
+        "paper": "unstablepart",
+        "where": "Theorem 5.3 and Assumptions 5.1–5.2"
+      },
+      {
+        "id": "FRL-129-E4",
+        "note": "With one trajectory collected under unknown stabilizing feedback and known injected excitation, a finite-sample bound controls two-sided Laurent coefficients under instrument and concentration conditions.",
+        "page": 8,
+        "paper": "noncausalidentification",
+        "where": "Theorem 3.2, with Assumption 2.1 on p. 3"
+      }
+    ],
+    "related": [
+      "FRL-077",
+      "FRL-128",
+      "FRL-130"
+    ],
+    "revision": 1,
+    "setup": "An unknown linear plant has known finite state dimension d, x_{t+1}=Ax_t+Bu_t+w_t and y_t=Cx_t+v_t, starting from zero. At least one pole of the input-to-output transfer has modulus greater than one. The learner observes one sequence of inputs and outputs with no resets or output feedback. The inputs are i.i.d. standard Gaussian. The process and measurement noises are independent centered Gaussian white noises with positive definite covariances, independent of the inputs. For a supplied fixed m≥2d, the target is the first m deterministic response coefficients G_j=CA^jB.",
+    "status": "Open question",
+    "tex": "\\Pr\\!\\left[\\max_{0\\le j<m}\\|\\widehat G_j-CA^jB\\|_{\\rm op}\\le\\varepsilon\\right]\\ge 1-\\delta",
+    "title": "Can one noisy record identify an explosive system’s input response?",
+    "topic": "Partial observability",
+    "where": "Open Problem 3, Partially Observed Systems, printed p. 82",
+    "year": 2022
+  },
+  "source_versions": {
+    "finitecontrolsurvey": "2023-12",
+    "finitehiddenid": "2021-01",
+    "noncausalidentification": "2026-05-23",
+    "resetlinearsystems": "2020-11-08",
+    "unstablepart": "2025-12"
+  },
+  "sources": {
+    "finitecontrolsurvey": {
+      "authors": [
+        "Anastasios Tsiamis",
+        "Ingvar Ziemann",
+        "Nikolai Matni",
+        "George J. Pappas"
+      ],
+      "edition": "IEEE Control Systems 43(6), 2023",
+      "pages": 31,
+      "sha256": "88f0ee5bd0cc4b757f28274e6e70c29f68d57757e0d14d9b0be75e5da2582d5f",
+      "title": "Statistical Learning Theory for Control: A Finite-Sample Perspective",
+      "url": "https://georgejpappas.org/papers/J149.pdf",
+      "year": 2023
+    },
+    "finitehiddenid": {
+      "authors": [
+        "Tuhin Sarkar",
+        "Alexander Rakhlin",
+        "Munther A. Dahleh"
+      ],
+      "edition": "JMLR 22(26), 2021",
+      "pages": 61,
+      "sha256": "ad3b82e9454c35ab64efacbac3f59a3ec0037c134f2a03e6cc3ed8f2f1ce6741",
+      "title": "Finite Time LTI System Identification",
+      "url": "https://www.jmlr.org/papers/volume22/19-725/19-725.pdf",
+      "year": 2021
+    },
+    "noncausalidentification": {
+      "authors": [
+        "Ahmad Al-Tawaha",
+        "Ming Jin",
+        "Khaled F. Aljanaideh"
+      ],
+      "edition": "arXiv 2605.24393v1",
+      "pages": 17,
+      "sha256": "ce4812da29cfeb452ae8a8b3054450f5d9d5bf48fc9ea08d68e4b485be59bfc3",
+      "title": "Finite-Time Markov-Parameter Identification of LTI Systems Using Non-Causal FIR Models: A Unified Framework for Stable and Unstable Systems",
+      "url": "https://arxiv.org/pdf/2605.24393v1",
+      "year": 2026
+    },
+    "resetlinearsystems": {
+      "authors": [
+        "Yang Zheng",
+        "Na Li"
+      ],
+      "edition": "arXiv 2009.00739v3",
+      "pages": 22,
+      "sha256": "af34a0a6978532caed3d4f26bd3812b35f15c4483f507c8efa5ec7d5ef92e9ec",
+      "title": "Non-asymptotic Identification of Linear Dynamical Systems Using Multiple Trajectories",
+      "url": "https://arxiv.org/pdf/2009.00739v3",
+      "year": 2020
+    },
+    "unstablepart": {
+      "authors": [
+        "Ziyi Zhang",
+        "Yorie Nakahira",
+        "Guannan Qu"
+      ],
+      "edition": "NeurIPS 2025",
+      "pages": 40,
+      "sha256": "340adc3b4d74214b67dd19df964af8ab61c656ba8346aff5f9680640b4234693",
+      "title": "Stabilizing LTI Systems under Partial Observability: Sample Complexity and Fundamental Limits",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/d242dafdb2c5407ae420bc54c9325fdf-Paper-Conference.pdf",
+      "year": 2025
+    }
+  }
+}

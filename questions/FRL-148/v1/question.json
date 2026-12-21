@@ -1,0 +1,103 @@
+{
+  "context": {
+    "label": "Original formulation · June 2023 preprint, p. 6",
+    "url": "https://arxiv.org/pdf/2306.00629v1#page=6"
+  },
+  "edition": "2026.9",
+  "posed": "2023-06-01",
+  "question": {
+    "boundary": "The claim keeps the cost functions fixed and permits both the dynamics and thresholds to vary within each neighborhood.",
+    "id": "FRL-148",
+    "lead": "Several rewards can explain the same expert in a constrained task. The conjecture asks whether some of those rewards prescribe different behavior after an arbitrarily small change to the transition law and the constraint limits.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∀</mi><mi>ϵ</mi><mo>&gt;</mo><mn>0</mn><mtext> </mtext><mi mathvariant=\"normal\">∃</mi><mi>r</mi><mo separator=\"true\">,</mo><msup><mi>r</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mo>∈</mo><mi>C</mi><mo separator=\"true\">,</mo><mtext> </mtext><mi>P</mi><mo separator=\"true\">,</mo><mi>b</mi><mo>:</mo><mspace width=\"1em\"/><mi>max</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">∥</mi><mi>P</mi><mo>−</mo><msub><mi>P</mi><mn>0</mn></msub><mi mathvariant=\"normal\">∥</mi><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">∥</mi><mi>b</mi><mo>−</mo><msub><mi>b</mi><mn>0</mn></msub><mi mathvariant=\"normal\">∥</mi><mo stretchy=\"false\">)</mo><mo>&lt;</mo><mi>ϵ</mi><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi>O</mi><mo stretchy=\"false\">(</mo><mi>P</mi><mo separator=\"true\">,</mo><mi>b</mi><mo separator=\"true\">;</mo><mi>r</mi><mo stretchy=\"false\">)</mo><mo mathvariant=\"normal\">≠</mo><mi>O</mi><mo stretchy=\"false\">(</mo><mi>P</mi><mo separator=\"true\">,</mo><mi>b</mi><mo separator=\"true\">;</mo><msup><mi>r</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\forall\\epsilon&gt;0\\ \\exists r,r&#x27;\\in C,\\ P,b:\\quad \\max(\\|P-P_0\\|,\\|b-b_0\\|)&lt;\\epsilon,\\quad O(P,b;r)\\ne O(P,b;r&#x27;).</annotation></semantics></math>",
+    "meaning": "Does the displayed statement hold for every source instance satisfying these assumptions? Both rewards explain the source expert and are compared in the same feasible target. The joint radius encodes the authors’ product of neighborhoods. The regularizer assumptions are those of the preceding transfer theorem.",
+    "page": 6,
+    "paper": "schlaglocal",
+    "progress": [
+      {
+        "id": "FRL-148-E1",
+        "note": "With arbitrary target thresholds and dynamics in any neighborhood, exact transfer is equivalent to identifying the reward up to a constant. The unrestricted reward class fails this test.",
+        "page": 6,
+        "paper": "schlaglocal",
+        "where": "Theorem 4.12 and Corollary 4.13"
+      },
+      {
+        "id": "FRL-148-E2",
+        "note": "The source reward set is characterized by the regularizer’s subgradients, potential shaping, and the normal directions from active safety and nonnegativity constraints.",
+        "page": 5,
+        "paper": "schlaglocal",
+        "where": "Theorem 4.5"
+      },
+      {
+        "id": "FRL-148-E3",
+        "note": "With one expert and a bounded reward class, the cost of transferring to nearby dynamics in an unconstrained MDP is small in objective value. This guarantee allows positive transfer error.",
+        "page": 8,
+        "paper": "schlagapproxtransfer",
+        "where": "Theorem 3.11"
+      },
+      {
+        "id": "FRL-148-E4",
+        "note": "With a bounded set of data-consistent rewards, planning with its centroid optimizes an average objective in a target environment that may impose new constraints.",
+        "page": 6,
+        "paper": "lazzaticentroid",
+        "where": "Proposition 4.5 and Theorems 4.6–4.8"
+      }
+    ],
+    "related": [
+      "FRL-051",
+      "FRL-120",
+      "FRL-149"
+    ],
+    "revision": 1,
+    "setup": "Consider a finite discounted CMDP with at least two states and two actions. Fix a start law, γ in (0,1), and a cost matrix Ψ. F(P,b) contains the (1−γ)-normalized discounted occupancies μ under kernel P with Ψᵀμ≤b. Some source occupancy in F(P₀,b₀) is positive and satisfies all costs strictly. Let f be continuous and strictly convex on a closed convex domain containing the occupancy simplex, differentiable in its interior, with gradient norm diverging on approach from the interior to the relative boundary of the source unconstrained occupancy polytope. The expert occupancy μᴱ is given exactly. For nonempty F(P,b), let O(P,b;r) maximize rᵀμ−f(μ). The set C of real state-action reward tables r with O(P₀,b₀;r)=μᴱ is nonempty.",
+    "status": "Conjecture",
+    "tex": "\\forall\\epsilon>0\\ \\exists r,r'\\in C,\\ P,b:\\quad \\max(\\|P-P_0\\|,\\|b-b_0\\|)<\\epsilon,\\quad O(P,b;r)\\ne O(P,b;r').",
+    "title": "Can a small change in dynamics and constraints expose a hidden reward difference?",
+    "topic": "Imitation learning",
+    "where": "Footnote 5 after Corollary 4.13",
+    "year": 2023
+  },
+  "source_versions": {
+    "lazzaticentroid": "2026-05",
+    "schlagapproxtransfer": "2024-12",
+    "schlaglocal": "2023-07"
+  },
+  "sources": {
+    "lazzaticentroid": {
+      "authors": [
+        "Filippo Lazzati",
+        "Alberto Maria Metelli"
+      ],
+      "edition": "AISTATS 2026",
+      "pages": 44,
+      "sha256": "f60823521b844e5446a92003f8e586665a9e1ed9250b1a5edb2119796094f89c",
+      "title": "Generalizing Behavior via Inverse Reinforcement Learning with Closed-Form Reward Centroids",
+      "url": "https://raw.githubusercontent.com/mlresearch/v300/main/assets/lazzati26a/lazzati26a.pdf",
+      "year": 2026
+    },
+    "schlagapproxtransfer": {
+      "authors": [
+        "Andreas Schlaginhaufen",
+        "Maryam Kamgarpour"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 41,
+      "sha256": "4a7750da04f3044b18f8efe8c04ac8071b007de6d984577f4c3a6c84d1d1c92c",
+      "title": "Towards the Transferability of Rewards Recovered via Regularized Inverse Reinforcement Learning",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/2628d4d3b054c2d7ad33ab03435204f4-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "schlaglocal": {
+      "authors": [
+        "Andreas Schlaginhaufen",
+        "Maryam Kamgarpour"
+      ],
+      "edition": "ICML 2023",
+      "pages": 28,
+      "sha256": "76881ac1f1ec48ec8fc7ee2cd45a1d3cbb220d9cfbfb912246400df19496779e",
+      "title": "Identifiability and Generalizability in Constrained Inverse Reinforcement Learning",
+      "url": "https://proceedings.mlr.press/v202/schlaginhaufen23a/schlaginhaufen23a.pdf",
+      "year": 2023
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "context": {
+    "label": "Original written question · June 2020 preprint, p. 16",
+    "url": "https://arxiv.org/pdf/2006.04337v1#page=16"
+  },
+  "edition": "2026.9",
+  "posed": "2020-06-08",
+  "question": {
+    "boundary": "Adding thin walls, making every possible pull compulsory, or requiring the blocks to finish at specified locations defines a different problem.",
+    "id": "FRL-134",
+    "lead": "A player moving through a grid of falling blocks may pull one block or move without pulling. How does that choice affect the complexity of deciding whether the player can reach a target?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>G</mi><mo>∈</mo><mrow><mi mathvariant=\"normal\">N</mi><mi mathvariant=\"normal\">P</mi></mrow><mspace width=\"2em\"/><mi mathvariant=\"normal\">∀</mi><mi>L</mi><mo>∈</mo><mrow><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">A</mi><mi mathvariant=\"normal\">C</mi><mi mathvariant=\"normal\">E</mi></mrow><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi>L</mi><msub><mo>≤</mo><mi>p</mi></msub><mi>G</mi></mrow><annotation encoding=\"application/x-tex\">G\\in\\mathrm{NP}\\qquad \\forall L\\in\\mathrm{PSPACE},\\quad L\\le_p G</annotation></semantics></math>",
+    "meaning": "Let G consist of boards on which the player can reach the target. Does either displayed statement hold? NP membership would give NP-completeness. PSPACE-hardness would give PSPACE-completeness.",
+    "page": 9,
+    "paper": "gravitypull",
+    "progress": [
+      {
+        "id": "FRL-134-E1",
+        "note": "Reachability for this family is in PSPACE. A planner can store a current arrangement and a counter using polynomial space.",
+        "page": 5,
+        "paper": "gravitypull",
+        "where": "Lemma 2.3"
+      },
+      {
+        "id": "FRL-134-E2",
+        "note": "Reachability with optional one-block pulls, fixed blocks and gravity is NP-hard.",
+        "page": 9,
+        "paper": "gravitypull",
+        "where": "Theorem 4.1"
+      },
+      {
+        "id": "FRL-134-E3",
+        "note": "Optional pulling with gravity is PSPACE-complete when the player can pull up to two blocks in a line or when thin walls are allowed and the player can pull up to one block.",
+        "page": 8,
+        "paper": "gravitypull",
+        "where": "Theorem 3.3 and Corollary 3.4"
+      },
+      {
+        "id": "FRL-134-E4",
+        "note": "BoxDude is PSPACE-complete under a different set of gravity rules in which the player pushes boxes horizontally.",
+        "page": 21,
+        "paper": "checkableboxes",
+        "where": "Section 5"
+      }
+    ],
+    "related": [
+      "FRL-075",
+      "FRL-135",
+      "FRL-136"
+    ],
+    "revision": 1,
+    "setup": "An explicitly given rectangular grid contains fixed and movable unit blocks, one player, and a target cell. A move steps one cell horizontally or vertically into an empty cell. If a movable block is immediately behind the player relative to the step, the player may pull it into the vacated cell. After each move, movable blocks fall downward under gravity. The player’s movement is unaffected by gravity. Fixed blocks occupy entire cells and the player can only pull movable blocks. Decide whether some finite legal sequence reaches the designated target cell. The number of moves and the final positions of the blocks are unrestricted.",
+    "status": "Open question",
+    "tex": "G\\in\\mathrm{NP}\\qquad \\forall L\\in\\mathrm{PSPACE},\\quad L\\le_p G",
+    "title": "How hard is reaching a goal by pulling blocks that can fall?",
+    "topic": "Planning",
+    "where": "Section 5, Question 1",
+    "year": 2020
+  },
+  "source_versions": {
+    "checkableboxes": "2022-05",
+    "gravitypull": "2020-12"
+  },
+  "sources": {
+    "checkableboxes": {
+      "authors": [
+        "Joshua Ani",
+        "Lily Chung",
+        "Erik D. Demaine",
+        "Yevhenii Diomidov",
+        "Dylan Hendrickson",
+        "Jayson Lynch"
+      ],
+      "edition": "FUN 2022",
+      "pages": 30,
+      "sha256": "d5b91987650524357a47ae3724999aef6f221db74a70b1f290f6609c635308dc",
+      "title": "Pushing Blocks via Checkable Gadgets: PSPACE-Completeness of Push-1F and Block/Box Dude",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol226-fun2022/LIPIcs.FUN.2022.3/LIPIcs.FUN.2022.3.pdf",
+      "year": 2022
+    },
+    "gravitypull": {
+      "authors": [
+        "Joshua Ani",
+        "Sualeh Asif",
+        "Erik D. Demaine",
+        "Yevhenii Diomidov",
+        "Dylan Hendrickson",
+        "Jayson Lynch",
+        "Sarah Scheffler",
+        "Adam Suhl"
+      ],
+      "edition": "Journal of Information Processing 28",
+      "pages": 13,
+      "sha256": "565eb6cc81bb9d7b579eb76307ff62868eabc35ca454699d3818e583c8d5f5f3",
+      "title": "PSPACE-completeness of Pulling Blocks to Reach a Goal",
+      "url": "https://www.jstage.jst.go.jp/article/ipsjjip/28/0/28_929/_pdf",
+      "year": 2020
+    }
+  }
+}

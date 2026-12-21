@@ -1,0 +1,127 @@
+{
+  "context": {
+    "label": "Original formulation · 2022 preprint v1, §6, p. 11",
+    "url": "https://arxiv.org/pdf/2211.02016v1#page=11"
+  },
+  "edition": "2026.9",
+  "posed": "2022-11-03",
+  "question": {
+    "boundary": "Each stage has its own independent transition sample. Correlation between stages of the same logged trajectory changes the data model.",
+    "id": "FRL-147",
+    "lead": "A small value-function class can be easier to fit from a fixed log even when it cannot represent every Bellman backup. Can a learner match the best trade-off between approximation and estimation without knowing which class offers it?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mi>V</mi><mo>∗</mo></msup><mo>−</mo><msup><mi>V</mi><mover accent=\"true\"><mi>π</mi><mo stretchy=\"true\">^</mo></mover></msup><mo>≲</mo><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mi>k</mi></munder><mrow><mo fence=\"true\">{</mo><msqrt><mrow><mi>C</mi><mi>H</mi><msub><mi>A</mi><mi>k</mi></msub></mrow></msqrt><mo>+</mo><msqrt><mrow><mi>C</mi><msup><mi>H</mi><mn>3</mn></msup><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><msup><mi>M</mi><mn>2</mn></msup><mi>H</mi><mi mathvariant=\"normal\">∣</mi><msub><mi mathvariant=\"script\">F</mi><mi>k</mi></msub><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mi>n</mi></mrow></msqrt><mo fence=\"true\">}</mo></mrow></mrow><annotation encoding=\"application/x-tex\">V^*-V^{\\widehat\\pi}\\lesssim \\min_k\\left\\{\\sqrt{CH A_k}+\\sqrt{CH^3\\log(M^2H|\\mathcal F_k|/\\delta)/n}\\right\\}</annotation></semantics></math>",
+    "meaning": "Can one offline learner achieve this inequality on every admissible instance with probability at least 1−δ for each positive δ at most 1/e? Values are expected total rewards from ρ. The authors ask for the class’s own approximation error in the oracle bound. The displayed horizon, coverage and confidence factors use Corollary 2 as the benchmark.",
+    "page": 10,
+    "paper": "nestedbellmanselection",
+    "progress": [
+      {
+        "id": "FRL-147-E1",
+        "note": "ModBE adapts to the smallest complete class when there is one. When every class is incomplete, its guarantee measures how well each candidate class approximates backups of functions from the largest class.",
+        "page": 9,
+        "paper": "nestedbellmanselection",
+        "where": "Corollaries 1 and 2"
+      },
+      {
+        "id": "FRL-147-E2",
+        "note": "For linear contextual bandits, a lower bound rules out simultaneous adaptation to approximation, statistical complexity and class-specific coverage. With worst-action coverage in the bound, Theorem 4 obtains a near-oracle approximation and complexity trade-off.",
+        "page": 6,
+        "paper": "batchmodelselect",
+        "where": "Theorem 2 and Theorem 4 on p. 8"
+      },
+      {
+        "id": "FRL-147-E3",
+        "note": "LSTD-Tournament selects among supplied functions at the square-root statistical rate for evaluation of a fixed policy. Its guarantee assumes one supplied function equals the true target action-value function and uses a pairwise feature coverage condition.",
+        "page": 5,
+        "paper": "opeselector",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-147-E4",
+        "note": "Under a pairwise Bellman stability condition, the unweighted tournament competes with the best supplied approximate value function for a fixed policy. Its bound charges the number of candidates.",
+        "page": 9,
+        "paper": "bellmantournaments",
+        "where": "Theorem 5.1"
+      }
+    ],
+    "related": [
+      "FRL-052",
+      "FRL-082",
+      "FRL-146"
+    ],
+    "revision": 1,
+    "setup": "Consider an unknown H-step MDP with initial law ρ, a common transition kernel and deterministic rewards in [0,1]. For every stage h the log contains n independent one-step transitions with rewards from state-action law μₕ, independently across stages. Let C bound the ratio of each policy’s stage-h occupancy to μₕ, uniformly over all Markov policies and stages. The learner gets M nested finite classes F₁ ⊆ ⋯ ⊆ Fₘ of functions into [0,H], each containing zero. For class k let Aₖ be the largest over stages and functions g∈Fₖ of the smallest squared L²(μₕ) error when fitting the optimal Bellman backup of g with a member of Fₖ. Use zero continuation at the final stage. Assume every Aₖ is positive and unknown.",
+    "status": "Open question",
+    "tex": "V^*-V^{\\widehat\\pi}\\lesssim \\min_k\\left\\{\\sqrt{CH A_k}+\\sqrt{CH^3\\log(M^2H|\\mathcal F_k|/\\delta)/n}\\right\\}",
+    "title": "Can offline policy learning adapt when every model class is incomplete?",
+    "topic": "Learning theory",
+    "where": "Section 6, question (3), with Definition 1 and Eq. (2) on p. 5",
+    "year": 2022
+  },
+  "source_versions": {
+    "batchmodelselect": "2022-07",
+    "bellmantournaments": "2026-11-12",
+    "nestedbellmanselection": "2022-12",
+    "opeselector": "2025-12"
+  },
+  "sources": {
+    "batchmodelselect": {
+      "authors": [
+        "Jonathan N. Lee",
+        "George Tucker",
+        "Ofir Nachum",
+        "Bo Dai"
+      ],
+      "edition": "ICML 2022 · PMLR 162",
+      "pages": 28,
+      "sha256": "a3ac0609f65dd76ae6470f647e90411f0270ca1e8d69c299d5839eb515c15373",
+      "title": "Model Selection in Batch Policy Optimization",
+      "url": "https://proceedings.mlr.press/v162/lee22k/lee22k.pdf",
+      "year": 2022
+    },
+    "bellmantournaments": {
+      "authors": [
+        "Lars van der Laan",
+        "Vasilis Syrgkanis",
+        "Nathan Kallus"
+      ],
+      "edition": "arXiv 2610.35748v2",
+      "pages": 88,
+      "sha256": "3e0b7dc949001105349ec0580a70908582bd503a0c17dd0b691ece58da0a4a17",
+      "title": "Model Selection for Off-Policy Evaluation via Bellman Tournaments",
+      "url": "https://arxiv.org/pdf/2610.35748v2",
+      "year": 2026
+    },
+    "nestedbellmanselection": {
+      "authors": [
+        "Jonathan N. Lee",
+        "George Tucker",
+        "Ofir Nachum",
+        "Bo Dai",
+        "Emma Brunskill"
+      ],
+      "edition": "NeurIPS 2022",
+      "pages": 14,
+      "sha256": "ddab5e8fbe0400945f30326082848a29d00f4f6a53c274b661764e28a62af7fd",
+      "title": "Oracle Inequalities for Model Selection in Offline Reinforcement Learning",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/b51693c2ba5b5ddf67429966576fb962-Paper-Conference.pdf",
+      "year": 2022
+    },
+    "opeselector": {
+      "authors": [
+        "Pai Liu",
+        "Lingfeng Zhao",
+        "Shivangi Agarwal",
+        "Jinghan Liu",
+        "Audrey Huang",
+        "Philip Amortila",
+        "Nan Jiang"
+      ],
+      "edition": "NeurIPS 2025",
+      "pages": 35,
+      "sha256": "787f4be5f463fa66c920e0755999d06707173939572b35441370054dd4e06478",
+      "title": "Model Selection for Off-policy Evaluation: New Algorithms and Experimental Protocol",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/3d4dc72d715bd6415d356293079adf3d-Paper-Conference.pdf",
+      "year": 2025
+    }
+  }
+}

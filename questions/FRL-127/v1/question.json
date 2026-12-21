@@ -1,0 +1,131 @@
+{
+  "edition": "2026.9",
+  "posed": "2025-07-21",
+  "question": {
+    "boundary": "Positive-error approximation determines the answer when the supremum lies away from the threshold. At equality, the question asks whether a policy actually attains that value.",
+    "id": "FRL-127",
+    "lead": "A controller sometimes sees the true state and otherwise gets only a signal. Can an algorithm decide whether some policy reaches a specified long-run reward, including when its reward equals the threshold?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><mi>π</mi><mspace width=\"1em\"/><msubsup><mi mathvariant=\"double-struck\">E</mi><mi>b</mi><mi>π</mi></msubsup><mtext> ⁣</mtext><mrow><mo fence=\"true\">[</mo><munder><mrow><mi mathvariant=\"normal\">lim inf</mi><mo>⁡</mo></mrow><mrow><mi>n</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo>∑</mo><mrow><mi>m</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>r</mi><mo stretchy=\"false\">(</mo><msub><mi>S</mi><mi>m</mi></msub><mo separator=\"true\">,</mo><msub><mi>A</mi><mi>m</mi></msub><mo stretchy=\"false\">)</mo><mo fence=\"true\">]</mo></mrow><mo>≥</mo><mi>t</mi><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\exists\\pi\\quad\\mathbb E_b^\\pi\\!\\left[\\liminf_{n\\to\\infty}\\frac{1}{n}\\sum_{m=1}^n r(S_m,A_m)\\right]\\ge t.</annotation></semantics></math>",
+    "meaning": "Can an algorithm decide whether any policy achieves this threshold, including equality? The slide poses the question for revealing POMDPs. This formulation takes the strongly revealing class and uses the expected pathwise limit inferior for long-run average reward.",
+    "page": 25,
+    "paper": "revealingthreshold",
+    "progress": [
+      {
+        "id": "FRL-127-E1",
+        "note": "Approximating the supremum to positive additive accuracy is EXPTIME-complete. The equality in Remark 2.2 identifies supremum values for two long-run formulations.",
+        "page": 8,
+        "paper": "revealingmean",
+        "where": "Theorem 3.3, with Definition 3.1 and Remark 2.2 on p. 7"
+      },
+      {
+        "id": "FRL-127-E2",
+        "note": "The strict policy-existence threshold for infinite-horizon average reward is undecidable in general, already when observations convey no state information.",
+        "page": 6,
+        "paper": "madaniplanning",
+        "where": "Theorem 4.2"
+      },
+      {
+        "id": "FRL-127-E3",
+        "note": "Finite-memory policies can approach the optimal expected limit-inferior average reward in every finite POMDP to arbitrary positive accuracy.",
+        "page": 4,
+        "paper": "limsupmemory",
+        "where": "Theorem 2.9, printed p. 102"
+      },
+      {
+        "id": "FRL-127-E4",
+        "note": "For strongly revealing POMDPs, deciding whether a policy satisfies a parity objective with probability one is EXPTIME-complete.",
+        "page": 7,
+        "paper": "revealingparity",
+        "where": "Theorem 4"
+      }
+    ],
+    "related": [
+      "FRL-024",
+      "FRL-088",
+      "FRL-126"
+    ],
+    "revision": 1,
+    "setup": "The input is a finite POMDP with a rational initial belief b, a rational joint transition and signal kernel P(s′,o | s,a), a rational reward r(s,a) in [0,1], and a rational threshold t. For every feasible transition from s to s′ under action a, some signal o occurs with positive probability on that transition. Under the same action, that signal can occur only when the destination is s′, from any starting state. A randomized policy uses the full action and signal history with no memory bound and receives no separate state or reward observation. Its payoff is the expected limit inferior of its running average of actual rewards.",
+    "status": "Open question",
+    "tex": "\\exists\\pi\\quad\\mathbb E_b^\\pi\\!\\left[\\liminf_{n\\to\\infty}\\frac{1}{n}\\sum_{m=1}^n r(S_m,A_m)\\right]\\ge t.",
+    "title": "Can occasional glimpses of the state make an exact reward threshold decidable?",
+    "topic": "Partial observability",
+    "where": "Open problems, expected limit average, printed slide 11",
+    "year": 2025
+  },
+  "source_versions": {
+    "limsupmemory": "2021-04-06",
+    "madaniplanning": "1999-07",
+    "revealingmean": "2026-09-07",
+    "revealingparity": "2024-12-16",
+    "revealingthreshold": "2025-07-21"
+  },
+  "sources": {
+    "limsupmemory": {
+      "authors": [
+        "Krishnendu Chatterjee",
+        "Raimundo Saona",
+        "Bruno Ziliotto"
+      ],
+      "edition": "Mathematics of Operations Research 47(1), online 2021",
+      "pages": 21,
+      "sha256": "658fc61ed3abbf591b023553e3c60a85dc05408e3904df1e6349f4ddff2d87b4",
+      "title": "Finite-Memory Strategies in POMDPs with Long-Run Average Objectives",
+      "url": "https://raw.githubusercontent.com/saona-raimundo/saona-raimundo.github.io/7310ef5cabdf7324d9d3d6c418916c77d6562763/publications/chatterjee2021FiniteMemoryStrategiesPOMDPs.pdf",
+      "year": 2021
+    },
+    "madaniplanning": {
+      "authors": [
+        "Omid Madani",
+        "Steve Hanks",
+        "Anne Condon"
+      ],
+      "edition": "AAAI 1999",
+      "pages": 8,
+      "sha256": "e59dc62fe4962cdd1f7f66c3418e20dc8f8a313bd866ffdf9e946047278834aa",
+      "title": "On the Undecidability of Probabilistic Planning and Infinite-Horizon Partially Observable Markov Decision Problems",
+      "url": "https://cdn.aaai.org/AAAI/1999/AAAI99-077.pdf",
+      "year": 1999
+    },
+    "revealingmean": {
+      "authors": [
+        "Ali Asadi",
+        "Krishnendu Chatterjee",
+        "David Lurie"
+      ],
+      "edition": "arXiv 2609.01099v2",
+      "pages": 50,
+      "sha256": "ca2d0ac1fb6f49e7fa5ee02592e1cad21d1e2ffc781cfef5d62816d3ba9f541c",
+      "title": "The Complexity of Approximating the Value in Revealing POMDPs with Long-Run Average Objectives",
+      "url": "https://arxiv.org/pdf/2609.01099v2",
+      "year": 2026
+    },
+    "revealingparity": {
+      "authors": [
+        "Marius Belly",
+        "Nathanaël Fijalkow",
+        "Hugo Gimbert",
+        "Florian Horn",
+        "Guillermo A. Pérez",
+        "Pierre Vandenhove"
+      ],
+      "edition": "arXiv 2412.12063v1",
+      "pages": 26,
+      "sha256": "638315a8526e22cee60f8dea7333120dbb8eaaeb95c6b499eb31c885dd32c2ac",
+      "title": "Revelations: A Decidable Class of POMDPs with Omega-Regular Objectives",
+      "url": "https://arxiv.org/pdf/2412.12063v1",
+      "year": 2024
+    },
+    "revealingthreshold": {
+      "authors": [
+        "Guillermo A. Pérez"
+      ],
+      "edition": "SAIV 2025 invited talk slides",
+      "pages": 31,
+      "sha256": "2a2aba62ba2f6d5fc1d3855d2fb04da916cd37721f45f756cdcb03529d114c2b",
+      "title": "Partially Observable MDPs: Revealing ones, and other decidable classes thereof",
+      "url": "https://aiverification.org/2025/documents/slides/slidesGuillermoPerez.pdf",
+      "year": 2025
+    }
+  }
+}

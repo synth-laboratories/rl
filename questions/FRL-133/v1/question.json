@@ -1,0 +1,88 @@
+{
+  "edition": "2026.9",
+  "posed": "2016-04-26",
+  "question": {
+    "boundary": "Actions are public and memory states are private. The stage number is absent from the transducer’s inputs.",
+    "id": "FRL-133",
+    "lead": "The Big Match asks a player when to stop and lock in a payoff. How little private memory is enough to keep the expected long-run lower average near the game value?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mi>τ</mi></munder><msub><mi mathvariant=\"double-struck\">E</mi><mrow><mi>σ</mi><mo separator=\"true\">,</mo><mi>τ</mi></mrow></msub><mtext> ⁣</mtext><mrow><mo fence=\"true\">[</mo><munder><mrow><mi mathvariant=\"normal\">lim inf</mi><mo>⁡</mo></mrow><mrow><mi>T</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mfrac><mn>1</mn><mi>T</mi></mfrac><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><msub><mi>r</mi><mi>t</mi></msub><mo fence=\"true\">]</mo></mrow><mo>≥</mo><mstyle displaystyle=\"false\" scriptlevel=\"0\"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>−</mo><mi>ε</mi></mrow><annotation encoding=\"application/x-tex\">\\inf_{\\tau}\\mathbb E_{\\sigma,\\tau}\\!\\left[\\liminf_{T\\to\\infty}\\frac1T\\sum_{t=1}^T r_t\\right]\\ge\\tfrac12-\\varepsilon</annotation></semantics></math>",
+    "meaning": "Little-o of log log T specifies the authors’ smaller-space question as an editorial benchmark. The expected lower limiting average evaluates each play before averaging. The joint memory guarantee follows the authors’ convention in the remark after Theorem 1, with the same cutoff and budget for every opponent.",
+    "page": 7,
+    "paper": "bigmatchspace",
+    "progress": [
+      {
+        "id": "FRL-133-E1",
+        "note": "A private randomized strategy uses O(log log T) bits with high probability and guarantees a near-optimal expected lower limiting average.",
+        "page": 21,
+        "paper": "bigmatchspace",
+        "where": "Theorem 18 and Corollary 19"
+      },
+      {
+        "id": "FRL-133-E2",
+        "note": "An arbitrary unbounded nondecreasing bit budget suffices up to a constant factor with high probability for the expected upper limiting average.",
+        "page": 6,
+        "paper": "bigmatchspace",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-133-E3",
+        "note": "For space log f(T) with failure probability δ, the expected upper limiting average is at most δ+2η against some opponent if f(T) ≤ ¼ log base 1/η of T and the first f(T) states have patience at most T raised to 1/(2 f(T)), eventually.",
+        "page": 23,
+        "paper": "bigmatchspace",
+        "where": "Theorem 20"
+      },
+      {
+        "id": "FRL-133-E4",
+        "note": "One bit of private memory suffices for the expected lower limiting average if the player can read the exact stage number.",
+        "page": 5,
+        "paper": "bigmatchclock",
+        "where": "Theorem 1"
+      }
+    ],
+    "related": [
+      "FRL-055",
+      "FRL-091",
+      "FRL-132"
+    ],
+    "revision": 1,
+    "setup": "Both players choose L or R simultaneously at each live stage. The maximizer earns 1 when they match and 0 otherwise. The maximizer’s L continues play and its R repeats that round’s payoff forever. Its strategy uses a private randomized transducer with numbered memory states and time-independent action and update maps. It reads both realized actions after each live round. Space through T is the base-two log of the greatest memory index visited by then, stopping at absorption. For every positive ε, seek a single strategy σ securing the displayed payoff against every opponent τ. For each positive δ, seek a bound bδ(T)=o(log log T) and a cutoff such that, against every τ, space stays within bδ(T) at every T beyond the cutoff on one event of probability at least 1−δ.",
+    "status": "Open question",
+    "tex": "\\inf_{\\tau}\\mathbb E_{\\sigma,\\tau}\\!\\left[\\liminf_{T\\to\\infty}\\frac1T\\sum_{t=1}^T r_t\\right]\\ge\\tfrac12-\\varepsilon",
+    "title": "Can a player in the Big Match beat the log-log memory bound?",
+    "topic": "Planning",
+    "where": "Section 1.2, The bottle-neck in the lim inf case",
+    "year": 2016
+  },
+  "source_versions": {
+    "bigmatchclock": "2023-02",
+    "bigmatchspace": "2016-04-26"
+  },
+  "sources": {
+    "bigmatchclock": {
+      "authors": [
+        "Kristoffer Arnsfelt Hansen",
+        "Rasmus Ibsen-Jensen",
+        "Abraham Neyman"
+      ],
+      "edition": "Mathematics of Operations Research 48(1), author accepted manuscript",
+      "pages": 15,
+      "sha256": "3822dd9d877fd20e35a7914580b83448ecd4bb76670947b3d57161df1e5ee648",
+      "title": "The Big Match with a Clock and a Bit of Memory",
+      "url": "https://pure.au.dk/ws/portalfiles/portal/421718402/The_Big_Match_with_a_Clock_and_a_Bit_of_Memory.pdf",
+      "year": 2023
+    },
+    "bigmatchspace": {
+      "authors": [
+        "Kristoffer Arnsfelt Hansen",
+        "Rasmus Ibsen-Jensen",
+        "Michal Koucký"
+      ],
+      "edition": "arXiv 1604.07634v1",
+      "pages": 51,
+      "sha256": "4f3c44163e27916d3a4bf75ff7475ecbc0a3e1725fd694585a3a562f46e20b50",
+      "title": "The Big Match in Small Space",
+      "url": "https://arxiv.org/pdf/1604.07634v1",
+      "year": 2016
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "context": {
+    "label": "Original formulation · arXiv 2202.06828v1, PDF p. 16",
+    "url": "https://arxiv.org/pdf/2202.06828v1#page=16"
+  },
+  "edition": "2026.9",
+  "posed": "2022-02-14",
+  "question": {
+    "boundary": "The behavior policy changes after each transition. Freezing the policy through an episode or evaluating a fixed policy changes the data law.",
+    "id": "FRL-124",
+    "lead": "A SARSA agent learns from the actions it actually takes, while its changing value estimates also change which actions it takes. How quickly can its weights settle into a bounded region without a rule that forcibly keeps them there?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mi mathvariant=\"normal\">∥</mi><msub><mi>w</mi><mi>t</mi></msub><mo>−</mo><msup><mi>w</mi><mo>∗</mo></msup><msub><mi mathvariant=\"normal\">∥</mi><mn>2</mn></msub><mo>≤</mo><msub><mi>R</mi><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">j</mi></mrow></msub><mo>+</mo><mi>O</mi><mo stretchy=\"false\">(</mo><msup><mi>t</mi><mrow><mo>−</mo><mi>p</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mi>log</mi><mo>⁡</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\mathbb E\\|w_t-w^*\\|_2\\le R_{\\rm proj}+O(t^{-p/2}\\log t)</annotation></semantics></math>",
+    "meaning": "Does the unprojected last iterate attain this bound for every such instance? For the editorial benchmark, take any fixed admissible projection radius containing w₀ and the paper’s bound on frozen-policy solutions. Let R_proj be the region radius that Theorem 4.4 guarantees with that projection radius. The update itself uses no projection. The expectation is over the single trajectory.",
+    "page": 9,
+    "paper": "unprojectedsarsa",
+    "progress": [
+      {
+        "id": "FRL-124-E1",
+        "note": "Under the stated smallness and regularity conditions, projected SARSA has the displayed rate to a region in expected Euclidean error.",
+        "page": 7,
+        "paper": "unprojectedsarsa",
+        "where": "Theorem 4.4"
+      },
+      {
+        "id": "FRL-124-E2",
+        "note": "Without projection, a version that keeps the behavior policy fixed throughout each sampled trajectory eventually approaches a bounded region almost surely.",
+        "page": 4,
+        "paper": "sarsaregion",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-124-E3",
+        "note": "Stepwise SARSA without projection converges almost surely under a sufficiently small Lipschitz constant for the policy itself. The guarantee is asymptotic.",
+        "page": 6,
+        "paper": "sarsasmooth",
+        "where": "Section 3.2, Theorem 2"
+      },
+      {
+        "id": "FRL-124-E4",
+        "note": "A projected stepwise method attains a finite-sample rate to a point under a stronger small-Lipschitz condition that also depends on the projection radius.",
+        "page": 5,
+        "paper": "sarsafinitetime",
+        "where": "Theorem 1"
+      }
+    ],
+    "related": [
+      "FRL-042",
+      "FRL-049",
+      "FRL-123"
+    ],
+    "revision": 1,
+    "setup": "Take a finite MDP with discount γ in (0,1), bounded deterministic rewards r(s,a), and full-column-rank feature matrix X of norm one. A globally Lipschitz rule maps score tables to policies. Every policy in the closure of its outputs has full action support and an ergodic chain. Write π_w for the policy from Xw and xₜ for the features of (Sₜ,Aₜ). From fixed w₀ and any initial state law, sample A₀ using π_w₀. After each reward and next state, sample Aₜ₊₁ from π_wₜ and add αₜxₜ(Rₜ₊₁+γxₜ₊₁ᵀwₜ−xₜᵀwₜ) to wₜ without projection. Use αₜ=c/(t+t₀)^p with positive c, p in (1/2,1), and sufficiently large t₀. Assume the frozen-policy TD solution map satisfies the bound L_w below one in Equation 23. Its self-consistent fixed point is w*.",
+    "status": "Open question",
+    "tex": "\\mathbb E\\|w_t-w^*\\|_2\\le R_{\\rm proj}+O(t^{-p/2}\\log t)",
+    "title": "How fast can linear SARSA approach a bounded region without projection?",
+    "topic": "Optimization",
+    "where": "Section 7, final convergence question",
+    "year": 2022
+  },
+  "source_versions": {
+    "sarsafinitetime": "2019-12",
+    "sarsaregion": "2000-11",
+    "sarsasmooth": "2026-11-07",
+    "unprojectedsarsa": "2023-07-03"
+  },
+  "sources": {
+    "sarsafinitetime": {
+      "authors": [
+        "Shaofeng Zou",
+        "Tengyu Xu",
+        "Yingbin Liang"
+      ],
+      "edition": "NeurIPS 2019, Advances in Neural Information Processing Systems 32",
+      "pages": 11,
+      "sha256": "5225100db3f64922227b7fd73c3d404f4354be4099d5f08a9ade681596396ff5",
+      "title": "Finite-Sample Analysis for SARSA with Linear Function Approximation",
+      "url": "https://proceedings.nips.cc/paper_files/paper/2019/file/9f9e8cba3700df6a947a8cf91035ab84-Paper.pdf",
+      "year": 2019
+    },
+    "sarsaregion": {
+      "authors": [
+        "Geoffrey J. Gordon"
+      ],
+      "edition": "NeurIPS 2000, Advances in Neural Information Processing Systems 13",
+      "pages": 7,
+      "sha256": "8f1172d4173ab15b818cec84b4106068ded4ccabc273cc9b04f8296a6ce15444",
+      "title": "Reinforcement Learning with Function Approximation Converges to a Region",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2000/file/04df4d434d481c5bb723be1b6df1ee65-Paper.pdf",
+      "year": 2000
+    },
+    "sarsasmooth": {
+      "authors": [
+        "Francisco S. Melo",
+        "Sean P. Meyn",
+        "M. Isabel Ribeiro"
+      ],
+      "edition": "ICML 2008, corrected arXiv 2611.10981v1",
+      "pages": 10,
+      "sha256": "8b4a30ba2bdcf4d82acb4c0252200fd144ec8ce8be8e9343d316085f867f522b",
+      "title": "An Analysis of Reinforcement Learning with Function Approximation",
+      "url": "https://arxiv.org/pdf/2611.10981v1",
+      "year": 2026
+    },
+    "unprojectedsarsa": {
+      "authors": [
+        "Shangtong Zhang",
+        "Remi Tachet Des Combes",
+        "Romain Laroche"
+      ],
+      "edition": "ICML 2023, PMLR 202",
+      "pages": 34,
+      "sha256": "b989c09119d88829e66ed1f0e9aa7530dfba66b748d8b4380149a228257126db",
+      "title": "On the Convergence of SARSA with Linear Function Approximation",
+      "url": "https://proceedings.mlr.press/v202/zhang23al/zhang23al.pdf",
+      "year": 2023
+    }
+  }
+}

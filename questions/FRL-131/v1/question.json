@@ -1,0 +1,133 @@
+{
+  "context": {
+    "label": "Original formulation · December 2024 report, p. 114",
+    "url": "https://ics.uci.edu/~dechter/courses/ics-295cr/2024-25_Q2_Winter/papers/r65.pdf#page=114"
+  },
+  "edition": "2026.9",
+  "posed": "2024-12",
+  "question": {
+    "boundary": "The comparison uses the graph before outcomes are observed. A context may be generated during the same trial as long as it can inform its intervention in the resulting acyclic graph.",
+    "id": "FRL-131",
+    "lead": "A planner can choose which variables to set and which observations to use in each decision. The question is when the causal graph alone can guarantee that one such choice gives at least as much expected reward as another.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mi>S</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><msub><mo>⪰</mo><mi>G</mi></msub><mi>S</mi><mtext> </mtext><mo>⟺</mo><mtext> </mtext><mi mathvariant=\"normal\">∀</mi><mi>M</mi><mo>∼</mo><mi>G</mi><mo separator=\"true\">,</mo><mspace width=\"1em\"/><msubsup><mi>V</mi><mi>M</mi><mo>⋆</mo></msubsup><mo stretchy=\"false\">(</mo><msup><mi>S</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mo stretchy=\"false\">)</mo><mo>≥</mo><msubsup><mi>V</mi><mi>M</mi><mo>⋆</mo></msubsup><mo stretchy=\"false\">(</mo><mi>S</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">S^{\\prime}\\succeq_G S\\ \\Longleftrightarrow\\ \\forall M\\sim G,\\quad V_M^\\star(S^{\\prime})\\ge V_M^\\star(S)</annotation></semantics></math>",
+    "meaning": "Find a sound and complete graphical rule for this comparison between two admissible scopes. Each scope may use its own maximizing rule in each model, with the same graph and variable domains. The question singles out the pairwise order in the authors’ broader request about minimality and possible optimality. Equality in every model makes two scopes equivalent in this order.",
+    "page": 114,
+    "paper": "causalrltutorial",
+    "progress": [
+      {
+        "id": "FRL-131-E1",
+        "note": "The graph tests certify some comparisons by adding observations, or by adding interventions and checking whether the resulting context can represent the information needed for optimal reward.",
+        "page": 9,
+        "paper": "mixedscopeslee",
+        "where": "Theorem 3, with Proposition 4 on p. 8"
+      },
+      {
+        "id": "FRL-131-E2",
+        "note": "One result identifies graph patterns where some model rewards contextual rules over every constant intervention. The other establishes a graph pattern where a constant intervention suffices.",
+        "page": 3,
+        "paper": "functionalcbo",
+        "where": "Propositions 3.2–3.3"
+      },
+      {
+        "id": "FRL-131-E3",
+        "note": "For a soluble influence diagram with a fixed set of decisions, iterative removal of nonrequisite information links completely detects whether observing one chance variable can improve the optimal value.",
+        "page": 3,
+        "paper": "solublevoi",
+        "where": "Theorem 7"
+      },
+      {
+        "id": "FRL-131-E4",
+        "note": "For constant-valued interventions represented by a maximal ancestral graph, a target set is minimal exactly when all its targets are ancestors of the reward after deleting incoming edges at those targets.",
+        "page": 31,
+        "paper": "structuralbanditpark",
+        "where": "Theorem 4"
+      }
+    ],
+    "related": [
+      "FRL-027",
+      "FRL-090",
+      "FRL-120"
+    ],
+    "revision": 1,
+    "setup": "Take a known causal graph G on finitely many finite-valued variables with a numeric reward node Y, acyclic directed edges, and possible bidirected edges for hidden confounding. Fix the eligible intervention targets and observable contexts, excluding Y. A scope S chooses targets and assigns a set of contexts Cₓ, excluding X itself, to each target X. Replacing incoming edges at each target with arrows from its contexts must leave the directed graph acyclic. Each intervention replaces the target’s mechanism with a decision rule on its contexts. Other mechanisms operate as usual. For each structural causal model M compatible with G, define V*_M(S) as the maximum expected Y over all such rules.",
+    "status": "Open question",
+    "tex": "S^{\\prime}\\succeq_G S\\ \\Longleftrightarrow\\ \\forall M\\sim G,\\quad V_M^\\star(S^{\\prime})\\ge V_M^\\star(S)",
+    "title": "When does one way of intervening always earn at least as much as another?",
+    "topic": "Planning",
+    "where": "Section 6.2, Discussion on contextual mixed policies",
+    "year": 2024
+  },
+  "source_versions": {
+    "causalrltutorial": "2026-06-23",
+    "functionalcbo": "2023-07",
+    "mixedscopeslee": "2020-12",
+    "solublevoi": "2022-06",
+    "structuralbanditpark": "2026-11-10"
+  },
+  "sources": {
+    "causalrltutorial": {
+      "authors": [
+        "Elias Bareinboim",
+        "Junzhe Zhang",
+        "Sanghack Lee"
+      ],
+      "edition": "arXiv 2606.24160v1",
+      "pages": 205,
+      "sha256": "5d45418e21adedd7b090819c2cc76f6d6b4ef0d87dc31a8c21798d70875e70f2",
+      "title": "An Introduction to Causal Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2606.24160v1",
+      "year": 2026
+    },
+    "functionalcbo": {
+      "authors": [
+        "Limor Gultchin",
+        "Virginia Aglietti",
+        "Alexis Bellot",
+        "Silvia Chiappa"
+      ],
+      "edition": "UAI 2023 · PMLR 216",
+      "pages": 10,
+      "sha256": "b3879248ca15fa5bad56afaa8b17e1b9375b4c8cf92b08e787dc4af52c132b61",
+      "title": "Functional Causal Bayesian Optimization",
+      "url": "https://proceedings.mlr.press/v216/gultchin23a/gultchin23a.pdf",
+      "year": 2023
+    },
+    "mixedscopeslee": {
+      "authors": [
+        "Sanghack Lee",
+        "Elias Bareinboim"
+      ],
+      "edition": "NeurIPS 2020",
+      "pages": 12,
+      "sha256": "763c88add571aef310c59fa122019d0ed23ff9114189269a629de467d77b1e91",
+      "title": "Characterizing Optimal Mixed Policies: Where to Intervene and What to Observe",
+      "url": "https://proceedings.neurips.cc/paper/2020/file/61a10e6abb1149ad9d08f303267f9bc4-Paper.pdf",
+      "year": 2020
+    },
+    "solublevoi": {
+      "authors": [
+        "Chris van Merwijk",
+        "Ryan Carey",
+        "Tom Everitt"
+      ],
+      "edition": "AAAI 2022",
+      "pages": 8,
+      "sha256": "f4e3b735f83587dbf007915e8581acc22e3cedb4abb9c3e703f4dd7814825114",
+      "title": "A Complete Criterion for Value of Information in Soluble Influence Diagrams",
+      "url": "https://cdn.aaai.org/ojs/21242/21242-13-25255-1-2-20220628.pdf",
+      "year": 2022
+    },
+    "structuralbanditpark": {
+      "authors": [
+        "Min Woo Park",
+        "Sanghack Lee"
+      ],
+      "edition": "arXiv 2611.14066v1",
+      "pages": 152,
+      "sha256": "e7440d3d678483e0c5e6f26d2249ca54d586006ed58fad23f58e0f06fe17834b",
+      "title": "Generalizing Causal Decision-Making: Markov Equivalence, Transportability and Counterfactuals",
+      "url": "https://arxiv.org/pdf/2611.14066v1",
+      "year": 2026
+    }
+  }
+}

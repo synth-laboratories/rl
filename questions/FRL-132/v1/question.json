@@ -1,0 +1,105 @@
+{
+  "context": {
+    "label": "October 2009 author manuscript, p. 5",
+    "url": "https://perso.imj-prg.fr/sylvain-sorin/wp-content/uploads/sorin-pub/svv1.pdf#page=5"
+  },
+  "edition": "2026.9",
+  "posed": "2009-10",
+  "question": {
+    "boundary": "The conjecture uses equal stage weights and asks for one good strategy pair covering all prefixes of a given finite horizon.",
+    "id": "FRL-132",
+    "lead": "Two near-optimal players can earn very different amounts early and late in a game. The conjecture asks when they can choose near-optimal strategies that make expected rewards accumulate steadily.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>1</mn></mrow></munder><mrow><mo fence=\"true\">∣</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><msubsup><mi mathvariant=\"double-struck\">E</mi><mrow><msub><mi>σ</mi><mi>n</mi></msub><mo separator=\"true\">,</mo><msub><mi>τ</mi><mi>n</mi></msub></mrow><mi>s</mi></msubsup><munderover><mo>∑</mo><mrow><mi>m</mi><mo>=</mo><mn>1</mn></mrow><mrow><mo stretchy=\"false\">⌊</mo><mi>t</mi><mi>n</mi><mo stretchy=\"false\">⌋</mo></mrow></munderover><msub><mi>f</mi><mi>m</mi></msub><mo>−</mo><mi>t</mi><mi>v</mi><mo stretchy=\"false\">(</mo><mi>s</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\">∣</mo></mrow><mo>≤</mo><mn>3</mn><mi>ε</mi></mrow><annotation encoding=\"application/x-tex\">\\sup_{0\\le t\\le1}\\left|\\frac1n\\mathbb E^s_{\\sigma_n,\\tau_n}\\sum_{m=1}^{\\lfloor tn\\rfloor} f_m-t v(s)\\right|\\le 3\\varepsilon</annotation></semantics></math>",
+    "meaning": "The displayed error is for the expected prefix payoff divided by the full horizon, compared with the share t of the limiting value. The pair may depend on the horizon and the initial state. The error tolerance and horizon threshold must work for every initial state.",
+    "page": 8,
+    "paper": "sorinregularpayoff",
+    "progress": [
+      {
+        "id": "FRL-132-E1",
+        "note": "For finite state and action sets, a pair of stage- and state-dependent Markov strategies can attain asymptotic optimality and the constant-payoff property. In games with a uniform strategic value, one pair of history-dependent strategies works across long horizons.",
+        "page": 5,
+        "paper": "ragelpayoff",
+        "where": "Theorem 1.8 and Section 1.3"
+      },
+      {
+        "id": "FRL-132-E2",
+        "note": "With only one decision-maker, uniform convergence of the values implies the corresponding prefix bound for every sufficiently long near-optimal trajectory.",
+        "page": 3,
+        "paper": "sorinregularpayoff",
+        "where": "Theorem 1.1 and its proof in Section 3"
+      },
+      {
+        "id": "FRL-132-E3",
+        "note": "For finite games evaluated by geometric discounting, every pair of exact discounted optima has an approximately linear expected cumulative payoff in the clock defined by the discount weights.",
+        "page": 5,
+        "paper": "catonipayoff",
+        "where": "Theorem 2.3"
+      },
+      {
+        "id": "FRL-132-E4",
+        "note": "A regular two-player example admits optimal plays with large prefix deviations. Uniform convergence alone cannot control every optimal pair.",
+        "page": 6,
+        "paper": "sorinregularpayoff",
+        "where": "Section 5.3, counterexample continued on p. 7"
+      }
+    ],
+    "related": [
+      "FRL-003",
+      "FRL-072",
+      "FRL-133"
+    ],
+    "revision": 1,
+    "setup": "Consider a two-player zero-sum repeated game with bounded stage payoff f_m and initial state s in its recursive representation. The n-stage game uses the average of the first n payoffs and has value v_n(s). Assume v_n converges uniformly over the initial states to v. Given positive ε, ask for a horizon threshold that works for every s. For each n beyond the threshold and each s, the players may choose a pair (σ_n, τ_n) of ε-optimal strategies for the n-stage game from s. Each strategy must secure its side of v_n(s) to within ε against arbitrary opposing play. The same pair must satisfy the displayed bound at every t in [0,1].",
+    "status": "Conjecture",
+    "tex": "\\sup_{0\\le t\\le1}\\left|\\frac1n\\mathbb E^s_{\\sigma_n,\\tau_n}\\sum_{m=1}^{\\lfloor tn\\rfloor} f_m-t v(s)\\right|\\le 3\\varepsilon",
+    "title": "Does convergence of game values let players earn their payoff steadily?",
+    "topic": "Planning",
+    "where": "Section 5.4, first conjecture, beginning on p. 7",
+    "year": 2009
+  },
+  "source_versions": {
+    "catonipayoff": "2020-12-01",
+    "ragelpayoff": "2024-11-28",
+    "sorinregularpayoff": "2010-06-17"
+  },
+  "sources": {
+    "catonipayoff": {
+      "authors": [
+        "Olivier Catoni",
+        "Miquel Oliu-Barton",
+        "Bruno Ziliotto"
+      ],
+      "edition": "Author manuscript for Annales de l’Institut Henri Poincaré, Probabilités et Statistiques 57(4)",
+      "pages": 13,
+      "sha256": "0ee9f271ab33ee1afb3597599a541eba9f418f84ebd5e408e9e33fe4dd8674cf",
+      "title": "Constant payoff in zero-sum stochastic games",
+      "url": "https://ocatoni.perso.math.cnrs.fr/AIHP1911-019R2A0-1.pdf",
+      "year": 2020
+    },
+    "ragelpayoff": {
+      "authors": [
+        "Thomas Ragel",
+        "Bruno Ziliotto"
+      ],
+      "edition": "arXiv 2409.05683v2",
+      "pages": 16,
+      "sha256": "11e318697006f6adaeaf66a93f7bdd7e05b96525d20be836f07848bbc6043272",
+      "title": "Constant Payoff Property in Zero-Sum Stochastic Games with a Finite Horizon",
+      "url": "https://arxiv.org/pdf/2409.05683v2",
+      "year": 2024
+    },
+    "sorinregularpayoff": {
+      "authors": [
+        "Sylvain Sorin",
+        "Xavier Venel",
+        "Guillaume Vigeral"
+      ],
+      "edition": "Sankhya A 72, author-hosted journal PDF",
+      "pages": 9,
+      "sha256": "a80b0d121cac43fc89111d7b908e30c0a33639c6a6753f5005d53eb47ebb2331",
+      "title": "Asymptotic Properties of Optimal Trajectories in Dynamic Programming",
+      "url": "https://perso.imj-prg.fr/sylvain-sorin/wp-content/uploads/sorin-pub/Asymptotic%20properties%20of%20optimal%20trajectories%20in%20dynamic%20programming.pdf",
+      "year": 2010
+    }
+  }
+}
