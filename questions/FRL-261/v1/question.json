@@ -1,0 +1,101 @@
+{
+  "context": {
+    "label": "First conjecture in the arXiv erratum · May 2026, p. 10",
+    "url": "https://arxiv.org/pdf/2511.22581v3#page=10"
+  },
+  "edition": "2026.13",
+  "posed": "2026-05-01",
+  "question": {
+    "boundary": "Differentiating the history-visitation distribution or using a neural PPO actor changes the update.",
+    "id": "FRL-261",
+    "lead": "Strong entropy regularization makes the exact self-play flow pick the same policy from every initialization. Does the discrete update trained on sampled episodes settle on that policy too?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∀</mi><msub><mi>θ</mi><mn>0</mn></msub><mo>∈</mo><mi mathvariant=\"normal\">Θ</mi><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi>Pr</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>k</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><msub><mi>θ</mi><mi>k</mi></msub><mo>=</mo><msub><mi>θ</mi><mi>α</mi></msub><mo fence=\"true\">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">\\forall\\theta_0\\in\\Theta,\\qquad \\Pr\\!\\left(\\lim_{k\\to\\infty}\\theta_k=\\theta_\\alpha\\right)=1</annotation></semantics></math>",
+    "meaning": "For every finite centered initialization and every such step sequence, do the logits converge almost surely to θ_α? The one-episode update is the canonical REINFORCE-type instance of the authors’ conjecture for unbiased finite-variance estimates. Its limit would be symmetry-equivariant and identical across independent training runs on the same game.",
+    "page": 10,
+    "paper": "forkelentropy",
+    "progress": [
+      {
+        "id": "FRL-261-E1",
+        "note": "The exact continuous-time field has a unique zero above a finite entropy threshold. Every trajectory converges there and the resulting joint policy is symmetry-equivariant.",
+        "page": 5,
+        "paper": "forkelentropy",
+        "where": "Theorem 3.1"
+      },
+      {
+        "id": "FRL-261-E2",
+        "note": "The general ODE method gives almost-sure convergence when the target flow is globally asymptotically stable and a separate scaled-drift condition ensures almost-sure boundedness.",
+        "page": 4,
+        "paper": "borkarmeynode",
+        "where": "Theorems 2.1–2.2"
+      },
+      {
+        "id": "FRL-261-E3",
+        "note": "Other-Play explicitly uses known game symmetries. Its objective equals the return of independently sampling each player’s policy from the uniform mixture of its symmetry transforms.",
+        "page": 5,
+        "paper": "huotherplay",
+        "where": "Proposition 1"
+      }
+    ],
+    "related": [
+      "FRL-190",
+      "FRL-242",
+      "FRL-260"
+    ],
+    "revision": 1,
+    "setup": "Take a finite cooperative Dec-POMDP with a finite horizon and discount γ in (0,1]. Each player uses a softmax over feasible actions at every reachable local action–observation history, with centered logits. After one fresh joint on-policy episode from the initial law, update all blocks by adding η_k times the Eq. (4) sample integrand. At time t this uses γ^t times the score times the common discounted reward-to-go plus γ^tα times the derivative of action entropy at the realized local history, holding that history fixed. Use positive deterministic steps η_k with a divergent sum of steps and a finite sum of their squares. For any α above the game’s flow threshold α′, let θ_α be the unique zero of the exact field.",
+    "status": "Conjecture",
+    "tex": "\\forall\\theta_0\\in\\Theta,\\qquad \\Pr\\!\\left(\\lim_{k\\to\\infty}\\theta_k=\\theta_\\alpha\\right)=1",
+    "title": "Does sampled self-play reach one policy at high entropy?",
+    "topic": "Partial observability",
+    "where": "Errata, stochastic extension of Theorem 3.1",
+    "year": 2026
+  },
+  "source_versions": {
+    "borkarmeynode": "2000-01-11",
+    "forkelentropy": "2026-06-04",
+    "huotherplay": "2020-07"
+  },
+  "sources": {
+    "borkarmeynode": {
+      "authors": [
+        "Vivek S. Borkar",
+        "Sean P. Meyn"
+      ],
+      "edition": "SIAM Journal on Control and Optimization",
+      "pages": 23,
+      "sha256": "21d68fbe4c502ce789f88df9409c0b3f1c79e163f5b0d680b57fbc030b752a83",
+      "title": "The O.D.E. Method for Convergence of Stochastic Approximation and Reinforcement Learning",
+      "url": "https://faculty.eng.ufl.edu/meyn/wp-content/uploads/sites/671/archive/spm_files/Papers_pdf/ode.pdf",
+      "year": 2000
+    },
+    "forkelentropy": {
+      "authors": [
+        "Johannes Forkel",
+        "Constantin Ruhdorfer",
+        "Michael Beukman",
+        "Andreas Bulling",
+        "Jakob Foerster"
+      ],
+      "edition": "arXiv 2511.22581v5",
+      "pages": 27,
+      "sha256": "989b903488be39546d1235cf138efa7ce2bf7e572a452dcb41d827d6b61ded5a",
+      "title": "High Entropy Regularization Leads to Symmetry-Equivariant Policies in Dec-POMDPs",
+      "url": "https://arxiv.org/pdf/2511.22581v5",
+      "year": 2026
+    },
+    "huotherplay": {
+      "authors": [
+        "Hengyuan Hu",
+        "Adam Lerer",
+        "Alex Peysakhovich",
+        "Jakob Foerster"
+      ],
+      "edition": "ICML 2020",
+      "pages": 12,
+      "sha256": "05d5553b110eecbac72f2c4c28270c662c157222b6ff7afa34a23f73f130e6dd",
+      "title": "“Other-Play” for Zero-Shot Coordination",
+      "url": "https://proceedings.mlr.press/v119/hu20a/hu20a.pdf",
+      "year": 2020
+    }
+  }
+}

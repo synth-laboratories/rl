@@ -1,0 +1,95 @@
+{
+  "context": {
+    "label": "Original formulation · October 2026 preprint v2, p. 8",
+    "url": "https://arxiv.org/pdf/2606.25170v2#page=8"
+  },
+  "edition": "2026.13",
+  "posed": "2026-10-08",
+  "question": {
+    "boundary": "The context can change the conditional transition law for every action. The guarantee estimates a scalar best return at a fixed state and context. Learning a policy and guaranteeing accuracy simultaneously for all query pairs are separate objectives.",
+    "id": "FRL-246",
+    "lead": "A planner can run simulations before learning which initial state and context it will be asked about. The best known preparation cost grows as the fourth power of the effective horizon, while a supplied policy can already be evaluated with cubic preparation.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mo stretchy=\"false\">(</mo><mi>n</mi><mo separator=\"true\">,</mo><mi>m</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><msup><mi>β</mi><mn>3</mn></msup><mi mathvariant=\"normal\">/</mi><msup><mi>ε</mi><mn>2</mn></msup><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mtext> </mtext><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><msup><mi>β</mi><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><msup><mi>ε</mi><mn>2</mn></msup><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo></mrow><annotation encoding=\"application/x-tex\">(n,m)=\\bigl(\\widetilde O(\\beta^3/\\varepsilon^2),\\ \\widetilde O(\\beta^2/\\varepsilon^2)\\bigr)</annotation></semantics></math>",
+    "meaning": "Are these call budgets achievable for each fixed finite number of states and actions, uniformly over the model and every accuracy ε in (0,1]? Even the logarithmic factors must be independent of the number of contexts. Fixing the state and action counts and confidence isolates the horizon dependence of the authors’ preparation question.",
+    "page": 8,
+    "paper": "pladualbudget",
+    "progress": [
+      {
+        "id": "FRL-246-E1",
+        "note": "The known optimal-value estimator uses offline cost proportional to S²Aβ⁴/ε² and query cost proportional to Aβ²/ε², up to logarithms. For a supplied policy, cubic offline and quadratic query costs already suffice at fixed S and A.",
+        "page": 7,
+        "paper": "pladualbudget",
+        "where": "Theorem 2, BVE"
+      },
+      {
+        "id": "FRL-246-E2",
+        "note": "For S ≥ 4 and ε below β/24, one-action examples force m ≥ c₁β²/ε² and n + Sm ≥ c₂Sβ³/ε² at the stated confidence, for universal positive constants c₁ and c₂. At fixed accuracy and near-quadratic query cost this requires cubic preparation as β grows.",
+        "page": 28,
+        "paper": "pladualbudget",
+        "where": "Appendix C.1.3, Corollary 4"
+      },
+      {
+        "id": "FRL-246-E3",
+        "note": "Knowing the conditional transition law allows cubic preparation with zero new oracle calls at query time.",
+        "page": 5,
+        "paper": "pladualbudget",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-246-E4",
+        "note": "A cubic rate for one-step prediction samples estimates a Bayesian value averaged over prediction tables. Those tables reveal covered transition rows, and all other rows share an ordinary context-independent transition model.",
+        "page": 15,
+        "paper": "lustep",
+        "where": "Theorem 5.2"
+      }
+    ],
+    "related": [
+      "FRL-081",
+      "FRL-219",
+      "FRL-268"
+    ],
+    "revision": 1,
+    "setup": "In a discounted MDP with a finite state set and finite action set, a context is drawn independently from an unknown distribution at each step and revealed before the action. The finite context set can be arbitrarily large. Rewards at each state, action and context are known and lie in [0,1]. Either oracle operation costs one call. It can draw a context or draw an independent successor from the unknown transition law at a chosen state, action and context. The learner makes at most n calls before seeing the query pair (x,z) and at most m fresh calls after seeing it, with both oracle operations allowed in either phase. Let β be 1/(1−γ) for discount γ in [1/2,1). For every fixed (x,z), estimate the optimal discounted return over deterministic stationary policies that see both state and context. The additive error must be at most ε with probability at least 11/12 over both phases.",
+    "status": "Open question",
+    "tex": "(n,m)=\\bigl(\\widetilde O(\\beta^3/\\varepsilon^2),\\ \\widetilde O(\\beta^2/\\varepsilon^2)\\bigr)",
+    "title": "Can cubic preparation suffice to estimate the best return in a new context?",
+    "topic": "Learning theory",
+    "where": "Section 4.3, final paragraph",
+    "year": 2026
+  },
+  "source_versions": {
+    "lustep": "2026-12-03",
+    "pladualbudget": "2026-10-25"
+  },
+  "sources": {
+    "lustep": {
+      "authors": [
+        "Chenbei Lu",
+        "Zaiwei Chen",
+        "Tongxin Li",
+        "Chenye Wu",
+        "Adam Wierman"
+      ],
+      "edition": "arXiv 2610.32887v2",
+      "pages": 54,
+      "sha256": "ca9d5c1c56ea55767071ebec62dfe37178469c2dc1404d05436faa6f1f99ce13",
+      "title": "Reinforcement Learning with Multi-Step Transition Predictions: A Bellman Theory",
+      "url": "https://arxiv.org/pdf/2610.32887v2",
+      "year": 2026
+    },
+    "pladualbudget": {
+      "authors": [
+        "Corentin Pla",
+        "Hugo Richard",
+        "Marc Abeille",
+        "Vianney Perchet"
+      ],
+      "edition": "arXiv 2606.25170v3",
+      "pages": 38,
+      "sha256": "c55ddc2df682cdbbd6f49df0805c5aacb7a6fe3f527504e86c6bf8d57d0e0aaa",
+      "title": "Minimax PAC Bounds for Learning in Exogenous Contextual MDPs",
+      "url": "https://arxiv.org/pdf/2606.25170v3",
+      "year": 2026
+    }
+  }
+}

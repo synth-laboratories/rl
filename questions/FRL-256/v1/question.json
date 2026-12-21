@@ -1,0 +1,103 @@
+{
+  "context": {
+    "label": "Original formulation · June 2024 preprint, p. 8",
+    "url": "https://arxiv.org/pdf/2406.16745v1#page=8"
+  },
+  "edition": "2026.13",
+  "posed": "2024-06-24",
+  "question": {
+    "boundary": "The conjecture concerns the specific full-domain rule applied adaptively, with exact inner and outer optimizations.",
+    "id": "FRL-256",
+    "lead": "A kernel dueling bandit chooses two actions and hears which was preferred. The authors proved a regret bound for a game between a leader and a challenger after screening the available actions. They conjecture that the full-domain game keeps the same rate.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence=\"true\">{</mo><mi mathvariant=\"normal\">∀</mi><mi>T</mi><mo>≥</mo><mn>1</mn><mo>:</mo><mtext> </mtext><msup><mi>R</mi><mi mathvariant=\"normal\">D</mi></msup><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>C</mi><msubsup><mi>β</mi><mi>T</mi><mi mathvariant=\"normal\">D</mi></msubsup><mo stretchy=\"false\">(</mo><mi>δ</mi><mo stretchy=\"false\">)</mo><msqrt><mrow><mi>T</mi><msubsup><mi>γ</mi><mi>T</mi><mi mathvariant=\"normal\">D</mi></msubsup></mrow></msqrt><mo fence=\"true\">}</mo></mrow><mo>≥</mo><mn>1</mn><mo>−</mo><mi>δ</mi></mrow><annotation encoding=\"application/x-tex\">\\Pr\\!\\left\\{\\forall T\\ge1:\\ R^{\\rm D}(T)\\le C\\beta_T^{\\rm D}(\\delta)\\sqrt{T\\gamma_T^{\\rm D}}\\right\\}\\ge1-\\delta</annotation></semantics></math>",
+    "meaning": "Here βᴰ is the paper's exploration coefficient and γᴰ is maximum information gain for the difference kernel on pairs. The displayed target interprets the authors' request for a similar guarantee using the order and anytime quantifiers of Theorem 6. The constant may depend on the fixed model and regularization parameters.",
+    "page": 8,
+    "paper": "stackduels",
+    "progress": [
+      {
+        "id": "FRL-256-E1",
+        "note": "With both players restricted to plausible maximizers, the rule attains the displayed anytime order. Section 6.2 evaluates the full-domain rule on a finite grid.",
+        "page": 8,
+        "paper": "stackduels",
+        "where": "Theorem 6"
+      },
+      {
+        "id": "FRL-256-E2",
+        "note": "For a finite action set, a different batch-elimination rule gives a regret bound of order the square root of the product of query budget and kernel information gain, up to logarithms. The guarantee is for a prescribed budget above a threshold.",
+        "page": 6,
+        "paper": "mrlpf",
+        "where": "Theorem 4.1 and Remark 4.3 on the following page"
+      },
+      {
+        "id": "FRL-256-E3",
+        "note": "An optimistic likelihood-based rule has a continuous-domain bound on cumulative regret in raw utility units. It reuses the previous round's leading action as the next comparison action.",
+        "page": 7,
+        "paper": "popbo",
+        "where": "Theorem 5.2"
+      }
+    ],
+    "related": [
+      "FRL-070",
+      "FRL-118",
+      "FRL-229"
+    ],
+    "revision": 1,
+    "setup": "Let X be a compact Euclidean action set with a known bounded kernel k whose Mercer eigenfunctions have zero mean under the measure in Proposition 4. The utility f has RKHS norm at most B. Each round reveals a preference bit with conditional mean σ(f(xₜ) − f(yₜ)) for the queried pair, with σ logistic. Use the MaxMinLCB estimate and confidence widths of Corollary 5. In Equation (7), allow both players to optimize over all of X. The leader maximizes the worst-case lower confidence bound on winning, and the follower minimizes that bound against the leader. Cumulative regret Rᴰ(T) sums the average probability that an optimal action beats each queried action, minus 1/2 per round.",
+    "status": "Conjecture",
+    "tex": "\\Pr\\!\\left\\{\\forall T\\ge1:\\ R^{\\rm D}(T)\\le C\\beta_T^{\\rm D}(\\delta)\\sqrt{T\\gamma_T^{\\rm D}}\\right\\}\\ge1-\\delta",
+    "title": "Does full-domain MaxMinLCB keep its anytime dueling-regret bound?",
+    "topic": "Exploration",
+    "where": "Section 5.2, paragraph following Theorem 6",
+    "year": 2024
+  },
+  "source_versions": {
+    "mrlpf": "2025-07",
+    "popbo": "2024-07",
+    "stackduels": "2024-12"
+  },
+  "sources": {
+    "mrlpf": {
+      "authors": [
+        "Aya Kayal",
+        "Sattar Vakili",
+        "Laura Toni",
+        "Da-shan Shiu",
+        "Alberto Bernacchia"
+      ],
+      "edition": "ICML 2025",
+      "pages": 20,
+      "sha256": "73bb67cfeb4b8e1663a616ea96458a6a7501ed5aad2e45ef6acc66359a879aa3",
+      "title": "Bayesian Optimization from Human Feedback: Near-Optimal Regret Bounds",
+      "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/kayal25a/kayal25a.pdf",
+      "year": 2025
+    },
+    "popbo": {
+      "authors": [
+        "Wenjie Xu",
+        "Wenbin Wang",
+        "Yuning Jiang",
+        "Bratislav Svetozarevic",
+        "Colin N. Jones"
+      ],
+      "edition": "ICML 2024",
+      "pages": 32,
+      "sha256": "38275357ef22ceb417fffe933d534c7eb237076e286aa463cfd5ac0d752c7b6e",
+      "title": "Principled Preferential Bayesian Optimization",
+      "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/xu24y/xu24y.pdf",
+      "year": 2024
+    },
+    "stackduels": {
+      "authors": [
+        "Barna Pásztor",
+        "Parnian Kassraie",
+        "Andreas Krause"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 38,
+      "sha256": "626a722ee440c9683e968a90a0df30f9bd63b8f98d4a88016250949a0fd524f7",
+      "title": "Bandits with Preference Feedback: A Stackelberg Game Perspective",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/1646e34971facbcda3727d1dc28ab635-Paper-Conference.pdf",
+      "year": 2024
+    }
+  }
+}

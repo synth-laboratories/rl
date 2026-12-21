@@ -1,0 +1,107 @@
+{
+  "context": {
+    "label": "Original formulation · January 2021 preprint, p. 13",
+    "url": "https://arxiv.org/pdf/2101.00300v1#page=13"
+  },
+  "edition": "2026.13",
+  "posed": "2021-01-01",
+  "question": {
+    "boundary": "All policies use the current state at deployment. The learner must commit to one policy before seeing the deployment task and cannot make additional simulator queries there. The query budget can depend on feature dimension, while the number of states can be much larger.",
+    "id": "FRL-268",
+    "lead": "One policy can come within α of the best return in every task and from every state. The known learning guarantee charges that tolerance at each step.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mi>π</mi></munder><mi>F</mi><mo stretchy=\"false\">(</mo><mi>π</mi><mo stretchy=\"false\">)</mo><mo>−</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>π</mi><mo>^</mo></mover><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>ε</mi><mo>+</mo><mi>C</mi><mi>β</mi><mi>H</mi><mo>+</mo><mi>g</mi><mo stretchy=\"false\">(</mo><mi>H</mi><mo stretchy=\"false\">)</mo><mi>α</mi><mi>H</mi><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi>g</mi><mo stretchy=\"false\">(</mo><mi>H</mi><mo stretchy=\"false\">)</mo><mo>→</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">\\sup_\\pi F(\\pi)-F(\\hat\\pi)\\le\\varepsilon+C\\beta H+g(H)\\alpha H,\\qquad g(H)\\to0</annotation></semantics></math>",
+    "meaning": "Do a universal constant C, a nonnegative function g and one learner give this bound at probability 3/4 or higher for every allowed task family, oracle and positive ε, with total training query cost polynomial in d, the action count, H, q_D and 1/ε? The authors expect a linear cost in H for α. The fixed confidence and vanishing-coefficient test make one way to improve that dependence explicit.",
+    "page": 25,
+    "paper": "malikproximity",
+    "progress": [
+      {
+        "id": "FRL-268-E1",
+        "note": "A polynomial-query learner achieves error at most ε plus 3(α+β)H by using the individual-task value estimates in greedy planning.",
+        "page": 9,
+        "paper": "malikproximity",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-268-E2",
+        "note": "With α set to zero, Appendix C gives a βH/log(50n) lower bound at total budget n in the normalized small-error regime. The construction isolates the cost of oracle error.",
+        "page": 25,
+        "paper": "malikproximity",
+        "where": "Proposition 1"
+      },
+      {
+        "id": "FRL-268-E3",
+        "note": "Optimistic planning over sampled task models can approach the best shared-policy return. Its training task count depends on a policy-class covering number and its per-task episode count depends polynomially on state cardinality.",
+        "page": 8,
+        "paper": "yepretraining",
+        "where": "Theorem 5.1"
+      },
+      {
+        "id": "FRL-268-E4",
+        "note": "A first-order approximation from one training context gives quadratic error in context distance for a fixed policy under smoothness and discount assumptions. It uses local derivatives of dynamics and rewards.",
+        "page": 5,
+        "paper": "chapmancontext",
+        "where": "Theorem 2"
+      }
+    ],
+    "related": [
+      "FRL-155",
+      "FRL-219",
+      "FRL-246"
+    ],
+    "revision": 1,
+    "setup": "Training tasks are independent draws from an unknown distribution over undiscounted H-step MDPs with a common start, a common layered state space, a common finite action set and the same unknown deterministic transitions. State-action pairs have unit-norm features in d dimensions. Rewards are nonnegative and every trajectory from any state has total reward at most one. One unknown deterministic Markov policy is within α of optimal from every state in every supported task. Drawing a training task costs q_D ≥ 1 and each action in an episode from the common start costs one query. In a sampled task an oracle can be asked for the optimal remaining value from any state. Its answer underestimates that value by at most β, with β in [0,1/4), and its query cost is polynomial in d, H and the number of actions. Let F(π) be the expected start-state return of a single Markov policy on an independent task from the same distribution.",
+    "status": "Conjecture",
+    "tex": "\\sup_\\pi F(\\pi)-F(\\hat\\pi)\\le\\varepsilon+C\\beta H+g(H)\\alpha H,\\qquad g(H)\\to0",
+    "title": "Must the cost of sharing a policy grow linearly with the horizon?",
+    "topic": "Learning theory",
+    "where": "Appendix C, after Proposition 1",
+    "year": 2021
+  },
+  "source_versions": {
+    "chapmancontext": "2025-12",
+    "malikproximity": "2021-12",
+    "yepretraining": "2023-07"
+  },
+  "sources": {
+    "chapmancontext": {
+      "authors": [
+        "James Chapman",
+        "Kedar Karhadkar",
+        "Guido Montúfar"
+      ],
+      "edition": "NeurIPS 2025",
+      "pages": 44,
+      "sha256": "e4a8dd3a1afd92f9023531a96fb5c771d0b29164d3dd26c19c0e8324060d6f35",
+      "title": "Zero-Shot Context Generalization in Reinforcement Learning from Few Training Contexts",
+      "url": "https://papers.neurips.cc/paper_files/paper/2025/file/6f157df51ed25aa9c529288b0e8291cc-Paper-Conference.pdf",
+      "year": 2025
+    },
+    "malikproximity": {
+      "authors": [
+        "Dhruv Malik",
+        "Yuanzhi Li",
+        "Pradeep Ravikumar"
+      ],
+      "edition": "NeurIPS 2021 (paper with supplement)",
+      "pages": 27,
+      "sha256": "b78e70b40d7d0566e5ff1b1aa50a6b41c7f0b63309d20314e03bcaa29f1483d2",
+      "title": "When Is Generalizable Reinforcement Learning Tractable?",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2021/file/437d46a857214c997956eaf0e3b21a55-Supplemental.pdf",
+      "year": 2021
+    },
+    "yepretraining": {
+      "authors": [
+        "Haotian Ye",
+        "Xiaoyu Chen",
+        "Liwei Wang",
+        "Simon S. Du"
+      ],
+      "edition": "ICML 2023",
+      "pages": 31,
+      "sha256": "b6726cad1378d9b7082467ecc19181bc58641b959cc08c7127558901df17000e",
+      "title": "On the Power of Pre-training for Generalization in RL: Provable Benefits and Hardness",
+      "url": "https://proceedings.mlr.press/v202/ye23a/ye23a.pdf",
+      "year": 2023
+    }
+  }
+}

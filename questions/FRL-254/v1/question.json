@@ -1,0 +1,89 @@
+{
+  "edition": "2026.13",
+  "posed": "2008-07-23",
+  "question": {
+    "boundary": "The comparison is with the cheapest certificate for each fixed assignment. Average-case cost under a known distribution is a different criterion.",
+    "id": "FRL-254",
+    "lead": "A searcher knows the price of checking each leaf in a game tree. Can it learn the root value at a worst-case cost close to the cheapest set of checks that certifies that value?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>δ</mi><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mi>max</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><mi>k</mi><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mi>l</mi><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">}</mo></mrow><mn>2</mn></mfrac><mspace width=\"1em\"/><mtext>for every alternating AND/OR tree </mtext><mi>T</mi></mrow><annotation encoding=\"application/x-tex\">\\delta(T)=\\frac{1+\\max\\{k(T),l(T)\\}}{2}\\quad\\text{for every alternating AND/OR tree }T</annotation></semantics></math>",
+    "meaning": "Is the lower bound exact for every tree? The same search rule must meet the guarantee for every assignment at a given price vector. The cost inequality handles zero-price certificates without division by zero.",
+    "page": 3,
+    "paper": "pricedleaves",
+    "progress": [
+      {
+        "id": "FRL-254-E1",
+        "note": "Building on Charikar et al.’s largest-gate lower-bound method, Laber gives the displayed lower bound by reducing to a hidden decisive bit in one gate.",
+        "page": 2,
+        "paper": "pricedleaves",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-254-E2",
+        "note": "For trees of depth at most two, a randomized evaluator matches the lower bound.",
+        "page": 3,
+        "paper": "pricedleaves",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-254-E3",
+        "note": "The paper proves an upper bound of five sixths of the larger certificate size for every nontrivial tree. The conference abstract reports a smaller coefficient without settling equality.",
+        "page": 10,
+        "paper": "pricedleaves",
+        "where": "Theorem 8"
+      },
+      {
+        "id": "FRL-254-E4",
+        "note": "The optimal deterministic worst-price ratio is exactly the larger certificate size.",
+        "page": 10,
+        "paper": "pricedqueries",
+        "where": "Theorem 2.4"
+      }
+    ],
+    "related": [
+      "FRL-095",
+      "FRL-183",
+      "FRL-253"
+    ],
+    "revision": 1,
+    "setup": "The searcher knows a finite alternating AND/OR tree T and the nonnegative price of each leaf. Each leaf is a distinct bit. Every internal node has at least two children. An adversary fixes all leaf bits before play. A probe reveals one bit and charges its price, and the searcher must return the correct root bit with probability one. For an assignment σ let b_c(σ) be the cheapest cost of a set of queried bits that forces the root value on that assignment. Let δ(T) be the least r such that for every price vector some randomized searcher pays at most r b_c(σ) in expectation on every σ. Let k(T) and l(T) be the largest cardinalities of inclusion-minimal certificates forcing one and zero, respectively.",
+    "status": "Open question",
+    "tex": "\\delta(T)=\\frac{1+\\max\\{k(T),l(T)\\}}{2}\\quad\\text{for every alternating AND/OR tree }T",
+    "title": "Can randomized search attain the priced-leaf certificate bound at every depth?",
+    "topic": "Planning",
+    "where": "End of Section 1.1, immediately before Related work",
+    "year": 2008
+  },
+  "source_versions": {
+    "pricedleaves": "2008-07-23",
+    "pricedqueries": "2002-06"
+  },
+  "sources": {
+    "pricedleaves": {
+      "authors": [
+        "Eduardo Sany Laber"
+      ],
+      "edition": "Theoretical Computer Science 401, article in press PDF",
+      "pages": 11,
+      "sha256": "f1788705ce0cb361a9e830bbbbc73e4ba5498cbe633ac18f36985b2450a43d1b",
+      "title": "A randomized competitive algorithm for evaluating priced AND/OR trees",
+      "url": "https://www-di.inf.puc-rio.br/~laber/public/tcs-andor.pdf",
+      "year": 2008
+    },
+    "pricedqueries": {
+      "authors": [
+        "Moses Charikar",
+        "Ronald Fagin",
+        "Venkatesan Guruswami",
+        "Jon Kleinberg",
+        "Prabhakar Raghavan",
+        "Amit Sahai"
+      ],
+      "edition": "Journal of Computer and System Sciences 64(4)",
+      "pages": 35,
+      "sha256": "2733545102d55aed87e149b2236e03fb8a74f952fdbc3dfba5d809178e4a5bf1",
+      "title": "Query Strategies for Priced Information",
+      "url": "https://web.cs.ucla.edu/~sahai/work/web/2002%20Publications/J.CompSysSci2002.pdf",
+      "year": 2002
+    }
+  }
+}

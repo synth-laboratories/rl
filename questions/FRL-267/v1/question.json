@@ -1,0 +1,103 @@
+{
+  "edition": "2026.13",
+  "posed": "2026-12-01",
+  "question": {
+    "boundary": "All tasks are played in sequence with a shared action set, so the learner cannot gather data from tasks that have yet to arrive.",
+    "id": "FRL-267",
+    "lead": "If early bandit tasks all reward the same direction, they reveal little about the other directions later tasks may need. Duong, Wang and Zhang ask whether a learner can still attain the regret scale suggested by the lower bound.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>τ</mi></msub><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi>N</mi><mi>m</mi><msqrt><mi>τ</mi></msqrt><mo>+</mo><mi>d</mi><msqrt><mrow><mi>m</mi><mi>τ</mi><mi>N</mi></mrow></msqrt><mo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo></mrow><annotation encoding=\"application/x-tex\">R_\\tau\\le\\widetilde O\\big(Nm\\sqrt{\\tau}+d\\sqrt{m\\tau N}\\big)</annotation></semantics></math>",
+    "meaning": "Can an algorithm attain this expected cumulative regret for every fixed task sequence, against the best action separately in each task? This takes up the authors’ requested upper rate in their ellipsoid model. Their lower-bound construction allows task norms that shrink with the horizon, so the target is an upper-bound benchmark for the positive-norm-floor class.",
+    "page": 9,
+    "paper": "bresslifelong",
+    "progress": [
+      {
+        "id": "FRL-267-E1",
+        "note": "BRESS uses online principal component analysis without assuming diverse tasks. Its regret bound is the known-subspace term plus an exploration term of order d(Nτ)^(2/3), an Nd² term and a τm term, up to logarithms.",
+        "page": 7,
+        "paper": "bresslifelong",
+        "where": "Corollary 4.2"
+      },
+      {
+        "id": "FRL-267-E2",
+        "note": "The construction gives the target regret scale for a related class with unrestricted task norms. It leaves the positive norm floor in the upper-bound model unaccounted for.",
+        "page": 15,
+        "paper": "bresslifelong",
+        "where": "Theorem C.1"
+      },
+      {
+        "id": "FRL-267-E3",
+        "note": "The paper claims the target sequential rate for the unit ball when every task norm is known to equal one. The algorithm’s test for missing directions uses that common known norm.",
+        "page": 8,
+        "paper": "taskball",
+        "where": "Section 5, Theorem 5.2, and Section 3.2 on p. 4"
+      },
+      {
+        "id": "FRL-267-E4",
+        "note": "The authors identify a projection-error inequality in the proof of the earlier unit-norm result that does not hold in general. Their objection concerns the proof of that special-case guarantee.",
+        "page": 3,
+        "paper": "duongbosspaper",
+        "where": "Section 2, footnote 3"
+      }
+    ],
+    "related": [
+      "FRL-057",
+      "FRL-179",
+      "FRL-266"
+    ],
+    "revision": 1,
+    "setup": "A learner plays N tasks sequentially for τ rounds each and knows N, m and τ, with τ at least max(d,m²) and 1 ≤ m ≤ d/2. An unknown sequence of task vectors in ℝᵈ is fixed in advance. The vectors lie in a common unknown subspace of dimension at most m, with norms between fixed positive constants and at most one. The norms of individual tasks are unknown. Actions come from one known centered ellipsoid defined by a fixed positive definite matrix. The only feedback is the chosen action’s inner product with the current task vector plus independent centered 1-sub-Gaussian noise. Early tasks need not span the subspace.",
+    "status": "Open question",
+    "tex": "R_\\tau\\le\\widetilde O\\big(Nm\\sqrt{\\tau}+d\\sqrt{m\\tau N}\\big)",
+    "title": "Can sequential bandits learn a shared subspace at the square-root transfer rate?",
+    "topic": "Representation learning",
+    "where": "Section 6, closing paragraph",
+    "year": 2026
+  },
+  "source_versions": {
+    "bresslifelong": "2026-12-01",
+    "duongbosspaper": "2024-12",
+    "taskball": "2022-03-29"
+  },
+  "sources": {
+    "bresslifelong": {
+      "authors": [
+        "Thang Duong",
+        "Zhi Wang",
+        "Chicheng Zhang"
+      ],
+      "edition": "arXiv 2612.02637v1",
+      "pages": 21,
+      "sha256": "2ee6b6f72427b020d5d211be412496ece9ab3df8392672042b1adbdca319904d",
+      "title": "Efficient Algorithms for Lifelong Representation Learning in Linear Bandits Beyond Task Diversity",
+      "url": "https://arxiv.org/pdf/2612.02637v1",
+      "year": 2026
+    },
+    "duongbosspaper": {
+      "authors": [
+        "Thang Duong",
+        "Zhi Wang",
+        "Chicheng Zhang"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 32,
+      "sha256": "4d5627817a526b9d365523b8933a697cb03d30a861ffe7251d2f65e7181e2838",
+      "title": "Beyond Task Diversity: Provable Representation Transfer for Sequential Multi-Task Linear Bandits",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/42a24a7a3e7cf7dd127a76daf487cffd-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "taskball": {
+      "authors": [
+        "Jiaqi Yang",
+        "Jason D. Lee",
+        "Qi Lei",
+        "Simon S. Du"
+      ],
+      "edition": "arXiv 2203.15664v1",
+      "pages": 19,
+      "sha256": "3769d6b9922b7e99a49e3cc9cd143de1b4df492eb7348bfb9780b2f2ea6d884f",
+      "title": "Nearly Minimax Algorithms for Linear Bandits with Shared Representation",
+      "url": "https://arxiv.org/pdf/2203.15664v1",
+      "year": 2022
+    }
+  }
+}

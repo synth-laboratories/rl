@@ -1,0 +1,120 @@
+{
+  "context": {
+    "label": "Original formulation · MSWiM 2006, p. 9",
+    "url": "https://anrg.usc.edu/www/papers/AvinKrishnamachari_Elsevier.pdf#page=9"
+  },
+  "edition": "2026.13",
+  "posed": "2006-10",
+  "question": {
+    "boundary": "A map-based route or a rule that compares every neighboring site changes the information available when choosing a move.",
+    "id": "FRL-264",
+    "lead": "A walker on a wraparound grid can sample two moves and prefer the destination it has visited fewer times. Avin and Krishnamachari conjectured that this simple rule would make full coverage progressively faster relative to ordinary random walking as the grid grows.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><msub><mi>τ</mi><mrow><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">u</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">t</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>L</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo><mo>=</mo><mi>o</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msup><mi>L</mi><mn>2</mn></msup><mo stretchy=\"false\">(</mo><mi>log</mi><mo>⁡</mo><mi>L</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\mathbb E[\\tau_{\\mathrm{count}}(L)] = o\\!\\left(L^2(\\log L)^2\\right)</annotation></semantics></math>",
+    "meaning": "The question is whether the ratio of the two expected cover times tends to zero as L grows. The conference paper gives the order in terms of n = L² sites. Its general definition leaves tie-breaking arbitrary, and the displayed variant follows the uniform tie convention.",
+    "page": 16,
+    "paper": "toruschoicejournal",
+    "progress": [
+      {
+        "id": "FRL-264-E1",
+        "note": "For the ordinary walk on the same torus, the cover time divided by L squared times log squared L converges in probability to four over pi. Combined with Aldous’s concentration around the mean, this gives the asymptotic expected cover time.",
+        "page": 2,
+        "paper": "planartoruscover",
+        "where": "Section 1.1, Theorem 1.1 and preceding paragraph"
+      },
+      {
+        "id": "FRL-264-E2",
+        "note": "On a complete graph with self-loops, the same two-choice rule asymptotically halves the expected cover time. This is a constant-factor gain under a geometry where any site can be proposed at each step.",
+        "page": 5,
+        "paper": "toruschoicejournal",
+        "where": "Section 3, Lemma 1"
+      },
+      {
+        "id": "FRL-264-E3",
+        "note": "A controller with the same two-neighbor proposals can cover the torus in expected time linear in the number of sites. Its strategy uses a route chosen from the full graph. The paper records the count-based conjecture separately.",
+        "page": 3,
+        "paper": "globaltwocover",
+        "where": "Section 1.2, Theorem 1.3 and following paragraph"
+      },
+      {
+        "id": "FRL-264-E4",
+        "note": "A controller that can sometimes choose any neighbor achieves linear expected cover time on grids. The authors also identify the two-proposal visit-count rate as an open problem.",
+        "page": 3,
+        "paper": "infrequent",
+        "where": "Discussion of Proposition 4 and Proposition 5"
+      }
+    ],
+    "related": [
+      "FRL-044",
+      "FRL-235",
+      "FRL-265"
+    ],
+    "revision": 1,
+    "setup": "Take the L-by-L square torus with four nearest neighbors at each site. Start a single walker at the origin and count that visit. At each step sample two neighbors of the current site independently and uniformly with replacement. Move to the proposed site with fewer total visits and increment its count. Break ties uniformly among the proposals, following the later restatement of the rule. The cover time is the number of moves until every site has been visited. The comparison walk starts at the same site and chooses one uniformly sampled neighbor at every step. Expectations are over the walk randomness.",
+    "status": "Conjecture",
+    "tex": "\\mathbb E[\\tau_{\\mathrm{count}}(L)] = o\\!\\left(L^2(\\log L)^2\\right)",
+    "title": "Can choosing the less visited of two neighbors speed up grid coverage by an unbounded factor?",
+    "topic": "Exploration",
+    "where": "Section 8, Conjecture 1",
+    "year": 2006
+  },
+  "source_versions": {
+    "globaltwocover": "2021-05-28",
+    "infrequent": "2026-05-18",
+    "planartoruscover": "2004-09",
+    "toruschoicejournal": "2007-09-29"
+  },
+  "sources": {
+    "globaltwocover": {
+      "authors": [
+        "Agelos Georgakopoulos",
+        "John Haslegrave",
+        "Thomas Sauerwald",
+        "John Sylvester"
+      ],
+      "edition": "Combinatorics, Probability and Computing 31(1)",
+      "pages": 28,
+      "sha256": "07128b76cdcccc5bf8e068f204d613e6be5107b8bf890ee7d0ea7ae7a7067724",
+      "title": "The power of two choices for random walks",
+      "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/6792931BB35F640A3DF2844D33BC8AF2/S0963548321000183a.pdf/the-power-of-two-choices-for-random-walks.pdf",
+      "year": 2021
+    },
+    "infrequent": {
+      "authors": [
+        "Boris Bukh",
+        "Quentin Dubroff"
+      ],
+      "edition": "arXiv 2605.18712v1",
+      "pages": 15,
+      "sha256": "e36221193e5fd70f1eec6e3cb24ad232c440110f4ee5c6fd78d20dbd0a79dfc8",
+      "title": "Faster random walks via infrequent steering",
+      "url": "https://arxiv.org/pdf/2605.18712v1",
+      "year": 2026
+    },
+    "planartoruscover": {
+      "authors": [
+        "Amir Dembo",
+        "Yuval Peres",
+        "Jay Rosen",
+        "Ofer Zeitouni"
+      ],
+      "edition": "Annals of Mathematics 160(2)",
+      "pages": 32,
+      "sha256": "46a397f92475c5057edda929dbbd74d8ae5aa23e2e5fdf7a85650e46387be2ee",
+      "title": "Cover times for Brownian motion and random walks in two dimensions",
+      "url": "https://annals.math.princeton.edu/wp-content/uploads/annals-v160-n2-p02.pdf",
+      "year": 2004
+    },
+    "toruschoicejournal": {
+      "authors": [
+        "Chen Avin",
+        "Bhaskar Krishnamachari"
+      ],
+      "edition": "Computer Networks 52(1)",
+      "pages": 17,
+      "sha256": "608177465bc30d34f2e7bdee91856e4a32db2f5632d841938561b1261f9cae45",
+      "title": "The power of choice in random walks: An empirical study",
+      "url": "https://tzin.bgu.ac.il/~avin/papers/prw_cn.pdf",
+      "year": 2007
+    }
+  }
+}

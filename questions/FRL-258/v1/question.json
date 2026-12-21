@@ -1,0 +1,108 @@
+{
+  "context": {
+    "label": "Original conjecture · January 2022 revision, p. 21",
+    "url": "https://arxiv.org/pdf/2110.04638v2#page=21"
+  },
+  "edition": "2026.13",
+  "posed": "2022-01-21",
+  "question": {
+    "boundary": "Restricting changes to a fixed policy grid or requiring a decentralized learner to discover the path adds conditions absent from this existence question.",
+    "id": "FRL-258",
+    "lead": "A player whose policy is already close to a best response keeps it. Can a sequence of changes by the other players always reach a profile where every player is within the same tolerance?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><mi>K</mi><mo>&lt;</mo><mi mathvariant=\"normal\">∞</mi><mo>:</mo><mspace width=\"1em\"/><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>i</mi></munder><msub><mi>g</mi><mi>i</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>π</mi><mi>K</mi></msub><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>ϵ</mi><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>g</mi><mi>i</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>π</mi><mi>k</mi></msub><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>ϵ</mi><mtext>  </mtext><mo>⟹</mo><mtext>  </mtext><msubsup><mi>π</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow><mi>i</mi></msubsup><mo>=</mo><msubsup><mi>π</mi><mi>k</mi><mi>i</mi></msubsup><mspace width=\"1em\"/><mo stretchy=\"false\">(</mo><mi>k</mi><mo>&lt;</mo><mi>K</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\exists K&lt;\\infty:\\quad \\max_i g_i(\\pi_K)\\le\\epsilon,\\qquad g_i(\\pi_k)\\le\\epsilon\\implies\\pi_{k+1}^i=\\pi_k^i\\quad(k&lt;K)</annotation></semantics></math>",
+    "meaning": "Does a finite path of stationary profiles satisfying both conditions exist for every such game, every positive ε and every starting profile? The same ε sets the threshold for keeping a policy and the target at the endpoint. The 2022 revision conjectures the extension to general games.",
+    "page": 22,
+    "paper": "stochsatisficing",
+    "progress": [
+      {
+        "id": "FRL-258-E1",
+        "note": "Every finite symmetric stochastic game admits these paths for every ε≥0 from any initial stationary profile.",
+        "page": 11,
+        "paper": "stochsatisficing",
+        "where": "Theorem 3.6"
+      },
+      {
+        "id": "FRL-258-E2",
+        "note": "The theorem proves the positive-tolerance path property for any two-player finite stochastic game, including general-sum games without symmetry.",
+        "page": 13,
+        "paper": "stochsatisficing",
+        "where": "Theorem 3.8"
+      },
+      {
+        "id": "FRL-258-E3",
+        "note": "The preprint establishes paths from any stationary randomized profile in finite stochastic games when exact best responders keep their policies. Exact best responses are tested from every state.",
+        "page": 11,
+        "paper": "groupedsatisficing",
+        "where": "Corollary 3 and the open problems on p. 13"
+      },
+      {
+        "id": "FRL-258-E4",
+        "note": "For finite normal-form games, exact best-response freezing allows a path to Nash equilibrium from any mixed profile, with length bounded by the number of players.",
+        "page": 9,
+        "paper": "exactnormalpaths",
+        "where": "Theorem 1, bound discussed in Section 6"
+      }
+    ],
+    "related": [
+      "FRL-188",
+      "FRL-216",
+      "FRL-242"
+    ],
+    "revision": 1,
+    "setup": "Consider any finite discounted stochastic game with at least three players, a publicly observed state, finite action sets, and a transition kernel depending on the joint action. Each player has its own stage cost and discount factor in [0,1). Each stationary policy maps a state to an action distribution, and players draw their actions independently given the state. At a profile π, let gᵢ(π) be the maximum, over start states and unilateral stationary deviations, of the reduction in player i’s expected discounted cost. Fix any positive ε and initial profile π₀. A player with gᵢ(πₖ)≤ε keeps its policy. A player whose gap gᵢ(πₖ) exceeds ε may choose any stationary policy. Changes by several players may occur at once.",
+    "status": "Conjecture",
+    "tex": "\\exists K<\\infty:\\quad \\max_i g_i(\\pi_K)\\le\\epsilon,\\qquad g_i(\\pi_k)\\le\\epsilon\\implies\\pi_{k+1}^i=\\pi_k^i\\quad(k<K)",
+    "title": "Can players reach approximate equilibrium while near-best responders keep their policies?",
+    "topic": "Learning theory",
+    "where": "Section 7.1, first question. See Definitions 2.3 and 3.4–3.5.",
+    "year": 2022
+  },
+  "source_versions": {
+    "exactnormalpaths": "2024-12",
+    "groupedsatisficing": "2025-09-27",
+    "stochsatisficing": "2023-02-20"
+  },
+  "sources": {
+    "exactnormalpaths": {
+      "authors": [
+        "Bora Yongacoglu",
+        "Gürdal Arslan",
+        "Lacra Pavel",
+        "Serdar Yüksel"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 25,
+      "sha256": "834ece59f01122516e618d90d2f69f5168ead16b461fd387385bc696a1322ef5",
+      "title": "Paths to Equilibrium in Games",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/b6e271e596574f2b2dfadec6b3ba22a4-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "groupedsatisficing": {
+      "authors": [
+        "Yanqing Fu",
+        "Chao Huang",
+        "Chenrun Wang",
+        "Zhuping Wang"
+      ],
+      "edition": "arXiv 2509.23157v1",
+      "pages": 31,
+      "sha256": "9929dba0b74cd440747d8bbc4cc014a4738ea6377af20b5ed9a48aced6ddb1f1",
+      "title": "Grouped Satisficing Paths in Pure Strategy Games: a Topological Perspective",
+      "url": "https://arxiv.org/pdf/2509.23157v1",
+      "year": 2025
+    },
+    "stochsatisficing": {
+      "authors": [
+        "Bora Yongacoglu",
+        "Gürdal Arslan",
+        "Serdar Yüksel"
+      ],
+      "edition": "arXiv 2110.04638v4",
+      "pages": 32,
+      "sha256": "3b760ff4c2043fcbb7d31f61f8038f8fbe5ef6eb72af05a0cbee6930825a8f93",
+      "title": "Satisficing Paths and Independent Multi-Agent Reinforcement Learning in Stochastic Games",
+      "url": "https://arxiv.org/pdf/2110.04638v4",
+      "year": 2023
+    }
+  }
+}

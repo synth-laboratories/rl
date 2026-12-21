@@ -1,0 +1,107 @@
+{
+  "context": {
+    "label": "Original formulation · 2021 preprint, p. 9",
+    "url": "https://arxiv.org/pdf/2107.08622v1#page=9"
+  },
+  "edition": "2026.13",
+  "posed": "2021-07-19",
+  "question": {
+    "boundary": "The regret benchmark uses each agent's own optimal policy and the environments may have different transition kernels.",
+    "id": "FRL-266",
+    "lead": "Agents can share visits to state-action pairs when a large optimality gap makes the pooled information useful. Zhang and Wang conjecture that the required gap can be smaller by a factor of the episode horizon.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">g</mi></mrow><mo stretchy=\"false\">(</mo><mi>K</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi>M</mi><mi>H</mi><msqrt><mrow><mi mathvariant=\"normal\">∣</mi><msubsup><mi>I</mi><mrow><mi>c</mi><mi>ϵ</mi><mi mathvariant=\"normal\">/</mi><mi>H</mi></mrow><mi>c</mi></msubsup><mi mathvariant=\"normal\">∣</mi><mi>K</mi></mrow></msqrt><mo>+</mo><mi>H</mi><msqrt><mrow><mi>M</mi><mi mathvariant=\"normal\">∣</mi><msub><mi>I</mi><mrow><mi>c</mi><mi>ϵ</mi><mi mathvariant=\"normal\">/</mi><mi>H</mi></mrow></msub><mi mathvariant=\"normal\">∣</mi><mi>K</mi></mrow></msqrt><mo>+</mo><mi>M</mi><msup><mi>H</mi><mn>4</mn></msup><msup><mi>S</mi><mn>2</mn></msup><mi>A</mi><mo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\mathrm{Reg}(K)\\le\\widetilde O\\big(MH\\sqrt{|I_{c\\epsilon/H}^{c}|K}+H\\sqrt{M|I_{c\\epsilon/H}|K}+MH^4S^2A\\big)</annotation></semantics></math>",
+    "meaning": "For one universal constant c greater than zero, can an algorithm guarantee this bound with probability at least one minus δ for every allowed instance? This is the gap-independent part of the authors’ conjecture. It would reduce the pooling threshold from a gap of order Hε to a gap of order ε. The gap test uses the largest gap across tasks.",
+    "page": 9,
+    "paper": "multitaskeuler",
+    "progress": [
+      {
+        "id": "FRL-266-E1",
+        "note": "MULTI-TASK-EULER proves the stated regret expression with Iε. Pairs in that set benefit from observations gathered across agents.",
+        "page": 8,
+        "paper": "multitaskeuler",
+        "where": "Theorem 5"
+      },
+      {
+        "id": "FRL-266-E2",
+        "note": "For suitable ε and constructed instances, the expected-regret lower bound uses the smaller threshold ε/(192H) and the same leading dependence on agents and episodes. Its small-threshold set has at least the prescribed size.",
+        "page": 9,
+        "paper": "multitaskeuler",
+        "where": "Theorem 7"
+      },
+      {
+        "id": "FRL-266-E3",
+        "note": "PF-UCBVI obtains a pooled square-root dependence on the number of agents in total regret against personalized policies when all transition kernels agree and each agent knows its own reward function.",
+        "page": 5,
+        "paper": "woopersonalized",
+        "where": "Theorem 1 and Section 3 on p. 4"
+      },
+      {
+        "id": "FRL-266-E4",
+        "note": "Fed-UCBVI learns across heterogeneous dynamics with a network speedup and a term linear in time for heterogeneity. It benchmarks against the best shared policy.",
+        "page": 6,
+        "paper": "labbiheterogeneous",
+        "where": "Theorem 4.1"
+      }
+    ],
+    "related": [
+      "FRL-057",
+      "FRL-190",
+      "FRL-267"
+    ],
+    "revision": 1,
+    "setup": "There are M unknown H-step MDPs sharing S layered states, A actions and an initial-state law. From each state-action pair, tasks have reward means within a known ε and transition probabilities within ε/H in ℓ₁. Rewards lie in [0,1]. In each of K rounds the agents act independently in their own environments given the past, then can share observations. Let Iη contain each pair for which V*−Q* is at least 96Hη in at least one task. Collective pseudo-regret Reg(K) sums each episode policy’s expected return shortfall from the optimum for its own task.",
+    "status": "Conjecture",
+    "tex": "\\mathrm{Reg}(K)\\le\\widetilde O\\big(MH\\sqrt{|I_{c\\epsilon/H}^{c}|K}+H\\sqrt{M|I_{c\\epsilon/H}|K}+MH^4S^2A\\big)",
+    "title": "Can agents pool experience at the task-dissimilarity threshold?",
+    "topic": "Exploration",
+    "where": "Section 4.2, paragraph after Theorem 8",
+    "year": 2021
+  },
+  "source_versions": {
+    "labbiheterogeneous": "2025-05",
+    "multitaskeuler": "2021-12",
+    "woopersonalized": "2026-11-07"
+  },
+  "sources": {
+    "labbiheterogeneous": {
+      "authors": [
+        "Safwan Labbi",
+        "Daniil Tiapkin",
+        "Lorenzo Mancini",
+        "Paul Mangold",
+        "Eric Moulines"
+      ],
+      "edition": "AISTATS 2025",
+      "pages": 37,
+      "sha256": "bcd0769cbda769af9a6e9bc9045ee615666f661349806d9338bfe8f0c8df8bd1",
+      "title": "Federated UCBVI: Communication-Efficient Federated Regret Minimization with Heterogeneous Agents",
+      "url": "https://raw.githubusercontent.com/mlresearch/v258/main/assets/labbi25a/labbi25a.pdf",
+      "year": 2025
+    },
+    "multitaskeuler": {
+      "authors": [
+        "Chicheng Zhang",
+        "Zhi Wang"
+      ],
+      "edition": "NeurIPS 2021",
+      "pages": 13,
+      "sha256": "91253db04b7650cbc27d235f17b91f535c0fe48d2f66cb95dc88e418ded87d86",
+      "title": "Provably Efficient Multi-Task Reinforcement Learning with Model Transfer",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2021/file/a440a3d316c5614c7a9310e902f4a43e-Paper.pdf",
+      "year": 2021
+    },
+    "woopersonalized": {
+      "authors": [
+        "Jiin Woo",
+        "Gauri Joshi",
+        "Yuejie Chi"
+      ],
+      "edition": "arXiv 2611.12964v1",
+      "pages": 30,
+      "sha256": "262d202aa0c7f9a1f2a279622da8f2e3f5167c1e0ff8cc2847c6c8ed5eebaadf",
+      "title": "Exploration via Exploitation: The Blessing of Reward Diversity in Personalized Federated RL",
+      "url": "https://arxiv.org/pdf/2611.12964v1",
+      "year": 2026
+    }
+  }
+}

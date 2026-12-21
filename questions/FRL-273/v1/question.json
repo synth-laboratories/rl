@@ -1,0 +1,105 @@
+{
+  "edition": "2026.13",
+  "posed": "2025-12-03",
+  "question": {
+    "boundary": "Changing the score to a sum of stagewise marginal entropies, or supplying the exact transition-entropy table, changes the learning problem.",
+    "id": "FRL-273",
+    "lead": "The joint entropy of whole trajectories rewards randomness in both decisions and transitions. How much experience does an agent need to identify a policy that nearly maximizes it?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>N</mi><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mfrac><mrow><msup><mi>H</mi><mn>3</mn></msup><mi>S</mi><mi>A</mi></mrow><mi>ε</mi></mfrac><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">N=\\widetilde O\\!\\left(\\frac{H^3 S A}{\\varepsilon}\\right)</annotation></semantics></math>",
+    "meaning": "Can the learner stop within this many episodes and satisfy the accuracy guarantee, jointly with probability at least 1−δ? The trajectory ends before any stochastic terminal observation. The source uses a deterministic reset for the last transition in its Bellman formula.",
+    "page": 39,
+    "paper": "tiapkinthesis",
+    "progress": [
+      {
+        "id": "FRL-273-E1",
+        "note": "A two-phase learner achieves the desired inverse-linear accuracy dependence, with the larger horizon and state factors H⁸S⁴A.",
+        "page": 44,
+        "paper": "fastentropy",
+        "where": "Theorem E.7, also Theorem 4.2 on pp. 6–7"
+      },
+      {
+        "id": "FRL-273-E2",
+        "note": "The online UCBVI-Ent algorithm uses order H³SA/ε² plus H³S²A/ε episodes up to logarithms, attaining the proposed horizon factor with extra state or accuracy costs.",
+        "page": 30,
+        "paper": "fastentropy",
+        "where": "Theorem D.2, with the full bound in Theorem D.10 on p. 40"
+      },
+      {
+        "id": "FRL-273-E3",
+        "note": "Gives a faster bound for an entropy-regularized control objective with a supplied reward table. In the trajectory-entropy Bellman equations, the reward is the entropy of a transition law that the learner has to estimate.",
+        "page": 41,
+        "paper": "demoregularized",
+        "where": "Theorem 5, with the reward model and sampling rule on pp. 36–37"
+      }
+    ],
+    "related": [
+      "FRL-003",
+      "FRL-272",
+      "FRL-274"
+    ],
+    "revision": 1,
+    "setup": "Use a finite episodic Markov decision process with S states, A actions, H stages, a fixed start and unknown stage-dependent transitions. Each episode starts at the fixed state. The learner chooses a policy from past data and observes the resulting sequence of states and actions, without rewards. The score of a policy is the Shannon entropy of the joint law of the sequence ending with the Hth action. For positive accuracy ε and failure probability δ∈(0,1), the learner must return a policy whose score is at most ε below the maximum over policies. Count all completed training episodes.",
+    "status": "Conjecture",
+    "tex": "N=\\widetilde O\\!\\left(\\frac{H^3 S A}{\\varepsilon}\\right)",
+    "title": "Can maximum trajectory entropy be learned at a cubic horizon rate?",
+    "topic": "Exploration",
+    "where": "Section 1.2.4, Optimality of the Achieved Sample Complexity. Section 2.4 on pp. 62–63 defines the objective.",
+    "year": 2025
+  },
+  "source_versions": {
+    "demoregularized": "2024-05",
+    "fastentropy": "2023-07",
+    "tiapkinthesis": "2025-12-03"
+  },
+  "sources": {
+    "demoregularized": {
+      "authors": [
+        "Daniil Tiapkin",
+        "Denis Belomestny",
+        "Daniele Calandriello",
+        "Éric Moulines",
+        "Alexey Naumov",
+        "Pierre Perrault",
+        "Michal Valko",
+        "Pierre Ménard"
+      ],
+      "edition": "ICLR 2024",
+      "pages": 65,
+      "sha256": "b22a2922ba5125a845c4324c1711cf51d92c09081f1ddecd353a6f3212164ac5",
+      "title": "Demonstration-Regularized RL",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/7b5d3047939b63ed97fcbbee23f8eb77-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "fastentropy": {
+      "authors": [
+        "Daniil Tiapkin",
+        "Denis Belomestny",
+        "Daniele Calandriello",
+        "Éric Moulines",
+        "Rémi Munos",
+        "Alexey Naumov",
+        "Pierre Perrault",
+        "Yunhao Tang",
+        "Michal Valko",
+        "Pierre Ménard"
+      ],
+      "edition": "ICML 2023",
+      "pages": 61,
+      "sha256": "b8d9496f6ea096c026484051f07fb7b92d6ad146d85ea7ff9d48e3112a79d609",
+      "title": "Fast Rates for Maximum Entropy Exploration",
+      "url": "https://proceedings.mlr.press/v202/tiapkin23a/tiapkin23a.pdf",
+      "year": 2023
+    },
+    "tiapkinthesis": {
+      "authors": [
+        "Daniil Tiapkin"
+      ],
+      "edition": "PhD dissertation, Institut Polytechnique de Paris, HAL v1",
+      "pages": 229,
+      "sha256": "90b92db0223ec964263a70df24dc89adbe9c1d0d9a6b1a27f3e641c0e272f9fe",
+      "title": "Sample-Efficient Reinforcement Learning: Exploration, Imitation, and Online Learning",
+      "url": "https://theses.fr/2025IPPAX069/abes",
+      "year": 2025
+    }
+  }
+}

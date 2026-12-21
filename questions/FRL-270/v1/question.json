@@ -1,0 +1,94 @@
+{
+  "context": {
+    "label": "Original formulation · March 2026 preprint, p. 23",
+    "url": "https://arxiv.org/pdf/2603.06957v1#page=23"
+  },
+  "edition": "2026.13",
+  "posed": "2026-03-07",
+  "question": {
+    "boundary": "Replacing current-policy sampling with a fixed base logger, querying prefixes, or allowing partial credit for incorrect answers changes the learning dynamics.",
+    "id": "FRL-270",
+    "lead": "A policy learning from its own completions can only update when its verifier approves a sampled answer. For a linear autoregressive model, the authors bound how quickly this update raises the likelihood of correct answers and ask whether that rate can be improved.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>Pr</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo separator=\"true\">,</mo><mi>τ</mi><mo separator=\"true\">,</mo><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">n</mi></mrow></mrow></munder><mo stretchy=\"false\">{</mo><msub><mi>p</mi><msub><mi>w</mi><mi>τ</mi></msub></msub><mo stretchy=\"false\">(</mo><msup><mi>y</mi><mo>⋆</mo></msup><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>∣</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>≥</mo><mn>1</mn><mo>−</mo><mi>ε</mi><mo stretchy=\"false\">}</mo><mo>≥</mo><msub><mi>p</mi><mn>0</mn></msub><mo>−</mo><mi>δ</mi></mrow><annotation encoding=\"application/x-tex\">\\Pr_{x,\\tau,\\mathrm{train}}\\{p_{w_\\tau}(y^\\star(x)\\mid x)\\ge 1-\\varepsilon\\}\\ge p_0-\\delta</annotation></semantics></math>",
+    "meaning": "How small can the query budget T be for this fully on-policy update to meet the displayed guarantee? Here x is an independent test prompt and the probability also includes training and the randomly selected iterate. The authors ask whether the upper bound can be improved. The update uses one verifier query per round, including rounds when the parameters stay fixed.",
+    "page": 20,
+    "paper": "postgradbarrier",
+    "progress": [
+      {
+        "id": "FRL-270-E1",
+        "note": "A budget of order N/(γ⁴δ²ε) times max{1,(1−p₀)/δ} suffices up to logarithms. The proof uses a constant step size of order γ²δ/N up to logarithms.",
+        "page": 20,
+        "paper": "postgradbarrier",
+        "where": "Proposition A.8"
+      },
+      {
+        "id": "FRL-270-E2",
+        "note": "Trying multiple samples from the base model and training on the selected completion gives an expected test-error guarantee with near-optimal query dependence on a base-model likelihood quantile. The behavior policy need not be the learned policy.",
+        "page": 6,
+        "paper": "postgradbarrier",
+        "where": "Corollary 3.6"
+      },
+      {
+        "id": "FRL-270-E3",
+        "note": "With queries that verify intermediate prefixes, an update can use a tokenwise likelihood quantile. Its worst-case query bound is of order (Nk + 1/ε)/γ² up to logarithms.",
+        "page": 7,
+        "paper": "postgradbarrier",
+        "where": "Theorem 4.1"
+      },
+      {
+        "id": "FRL-270-E4",
+        "note": "A one-prompt construction has exponential convergence time under exact softmax policy gradients despite a well-covered best response. Its second-best response receives partial credit, as specified in Equation (35) on page 47.",
+        "page": 5,
+        "paper": "coverageresets",
+        "where": "Theorem 2.1"
+      }
+    ],
+    "related": [
+      "FRL-005",
+      "FRL-049",
+      "FRL-114"
+    ],
+    "revision": 1,
+    "setup": "Prompts are i.i.d. Each has one correct length-N response y★ over a k-token alphabet. Token probabilities are softmaxes of linear scores with one shared weight vector and fixed features of norm at most one. A single unit vector separates the correct token from every alternative by margin γ at every correct prefix for almost every prompt. In each round, draw one response from the current policy and apply its log-probability gradient multiplied by the step size and the verifier's exact-match bit. Let p₀ be the base policy's mean correct-response likelihood. Use the initialization condition of Proposition A.8, with squared weight norm at most a constant times log(Tkγ²)/γ. For ε in (0,1) and δ in (0,p₀), draw τ uniformly from 0 through T−1.",
+    "status": "Open question",
+    "tex": "\\Pr_{x,\\tau,\\mathrm{train}}\\{p_{w_\\tau}(y^\\star(x)\\mid x)\\ge 1-\\varepsilon\\}\\ge p_0-\\delta",
+    "title": "How many outcome queries does fully on-policy language-model fine-tuning need?",
+    "topic": "Optimization",
+    "where": "Appendix A.5, discussion following Proposition A.8",
+    "year": 2026
+  },
+  "source_versions": {
+    "coverageresets": "2026-11-10",
+    "postgradbarrier": "2026-07"
+  },
+  "sources": {
+    "coverageresets": {
+      "authors": [
+        "Audrey Huang",
+        "Nan Jiang",
+        "Sham M. Kakade",
+        "Sadhika Malladi",
+        "Akshay Krishnamurthy",
+        "Dylan J. Foster"
+      ],
+      "edition": "arXiv 2611.14467v1",
+      "pages": 141,
+      "sha256": "4d6deb8c21663685e4987d12820b36acf7244756fcc4611a6d608577cd4d067d",
+      "title": "A Theory of Policy Optimization in Post-Training: Coverage Collapse and Reference Resets",
+      "url": "https://arxiv.org/pdf/2611.14467v1",
+      "year": 2026
+    },
+    "postgradbarrier": {
+      "authors": [
+        "Alireza Mousavi-Hosseini",
+        "Murat A. Erdogdu"
+      ],
+      "edition": "ICML 2026",
+      "pages": 34,
+      "sha256": "4d6e5772f1424fe5a9034b08a0e8c3bc1d5aa24f2ebb5089f33c394ab4639f5d",
+      "title": "Post-Training with Policy Gradients: Optimality and the Base Model Barrier",
+      "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/mousavi-hosseini26a/mousavi-hosseini26a.pdf",
+      "year": 2026
+    }
+  }
+}

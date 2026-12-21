@@ -1,0 +1,120 @@
+{
+  "context": {
+    "label": "Original formulation · arXiv v1, p. 15",
+    "url": "https://arxiv.org/pdf/2210.00701v1#page=15"
+  },
+  "edition": "2026.13",
+  "posed": "2022-10-03",
+  "question": {
+    "boundary": "The budget counts predetermined feedback opportunities for full trajectories from a common starting state.",
+    "id": "FRL-247",
+    "lead": "An online learner may have to run an entire batch of episodes before using the feedback to choose its next policies. How few times can it update while keeping regret on the square-root scale?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>B</mi><mo>=</mo><mi>O</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mfrac><mi>H</mi><mrow><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>d</mi></msub><mi>T</mi></mrow></mfrac><mo>+</mo><mi>log</mi><mo>⁡</mo><mi>log</mi><mo>⁡</mo><mi>T</mi><mo fence=\"true\">)</mo></mrow><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi>R</mi><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>H</mi><mo stretchy=\"false\">)</mo><msqrt><mi>T</mi></msqrt><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">B=O\\!\\left(\\frac{H}{\\log_d T}+\\log\\log T\\right),\\qquad R(T)=\\widetilde O\\!\\left(\\operatorname{poly}(d,H)\\sqrt T\\right)</annotation></semantics></math>",
+    "meaning": "Can a fixed schedule with potentially unequal batches match the order of the lower bound while keeping regret on the square-root scale? Regret sums the expected return shortfall of the policy deployed in each episode. The target requires probability at least one minus δ for every confidence parameter δ, allowing logarithmic confidence factors. The fixed schedule and high-probability formulation specify a version of the authors’ matching-upper-bound question.",
+    "page": 15,
+    "paper": "qiaolinearbatches",
+    "progress": [
+      {
+        "id": "FRL-247-E1",
+        "note": "The authors state this batch lower bound for square-root-order regret. Their proof combines a bandit reduction and a deployment lower bound for identifying a near-optimal policy.",
+        "page": 15,
+        "paper": "qiaolinearbatches",
+        "where": "Theorem 7.3"
+      },
+      {
+        "id": "FRL-247-E2",
+        "note": "For equal-sized batches, the regret bound has a square-root term and a term proportional to dHT/B up to logarithms. On the order of √(T/(dH)) batches suffice to control the latter term.",
+        "page": 6,
+        "paper": "wangfixedbatch",
+        "where": "Theorem 4.1"
+      },
+      {
+        "id": "FRL-247-E3",
+        "note": "In tabular MDPs with known rewards, a leading square-root regret term is possible with order H plus log log K batches. The guarantee also has lower-order terms and depends on the numbers of states and actions.",
+        "page": 2,
+        "paper": "zhangfixedbatch",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-247-E4",
+        "note": "With a normalized finite model class, a fixed schedule of order log log T epochs split into H policy segments yields a regret bound with exponent three quarters in T, up to logarithms and model factors.",
+        "page": 19,
+        "paper": "hudoubleoracle",
+        "where": "Corollary 8.7"
+      }
+    ],
+    "related": [
+      "FRL-035",
+      "FRL-107",
+      "FRL-248"
+    ],
+    "revision": 1,
+    "setup": "Consider K episodes of length H≥2 from one fixed initial state, with known T=KH. The learner knows φ(s,a)∈ℝᵈ with norm at most one and d≥4. The stage-h transition law and mean reward are φ(s,a)ᵀμₕ and φ(s,a)ᵀθₕ, with unknown signed measures μₕ and vector θₕ. The Euclidean norms of μₕ(S) and θₕ are at most √d. Observed rewards lie in [0,1]. The learner fixes the lengths of B batches before play. Using completed batches, it chooses a policy or policy mixture for the next batch and receives full trajectories after that batch. Policies can use the current state and stage. The guarantee is uniform over these models, including poorly explored feature directions.",
+    "status": "Open question",
+    "tex": "B=O\\!\\left(\\frac{H}{\\log_d T}+\\log\\log T\\right),\\qquad R(T)=\\widetilde O\\!\\left(\\operatorname{poly}(d,H)\\sqrt T\\right)",
+    "title": "Can a linear MDP learner keep square-root regret with very few feedback batches?",
+    "topic": "Learning theory",
+    "where": "Section 7.3, Theorem 7.3 and Section 8",
+    "year": 2022
+  },
+  "source_versions": {
+    "hudoubleoracle": "2026-11-23",
+    "qiaolinearbatches": "2023-02-22",
+    "wangfixedbatch": "2021-12",
+    "zhangfixedbatch": "2022-11"
+  },
+  "sources": {
+    "hudoubleoracle": {
+      "authors": [
+        "Haichen Hu",
+        "Jian Qian",
+        "David Simchi-Levi"
+      ],
+      "edition": "arXiv 2605.00393v2",
+      "pages": 35,
+      "sha256": "09b74dafb0f2b628d341a38c94847c6dc020d2a15ad96486bc30af7e187958b6",
+      "title": "Model-Based Reinforcement Learning with Double Oracle Efficiency in Policy Optimization and Offline Estimation",
+      "url": "https://arxiv.org/pdf/2605.00393v2",
+      "year": 2026
+    },
+    "qiaolinearbatches": {
+      "authors": [
+        "Dan Qiao",
+        "Yu-Xiang Wang"
+      ],
+      "edition": "ICLR 2023 · arXiv 2210.00701v2",
+      "pages": 48,
+      "sha256": "d2d802b285ef7ef762fad34b3626ecb5d570cf772989e01665ec7aeef89e9e7d",
+      "title": "Near-Optimal Deployment Efficiency in Reward-Free Reinforcement Learning with Linear Function Approximation",
+      "url": "https://arxiv.org/pdf/2210.00701v2",
+      "year": 2023
+    },
+    "wangfixedbatch": {
+      "authors": [
+        "Tianhao Wang",
+        "Dongruo Zhou",
+        "Quanquan Gu"
+      ],
+      "edition": "NeurIPS 2021",
+      "pages": 13,
+      "sha256": "78ed6ef2fdf8cc2adf77bcc8b41e800a78067e7dd87c210dea045f1df853b68d",
+      "title": "Provably Efficient Reinforcement Learning with Linear Function Approximation under Adaptivity Constraints",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2021/file/70a32110fff0f26d301e58ebbca9cb9f-Paper.pdf",
+      "year": 2021
+    },
+    "zhangfixedbatch": {
+      "authors": [
+        "Zihan Zhang",
+        "Yuhang Jiang",
+        "Yuan Zhou",
+        "Xiangyang Ji"
+      ],
+      "edition": "NeurIPS 2022",
+      "pages": 11,
+      "sha256": "5648f0b2aefcdb99d4fdac9a9f0379e4e5f0a5d8c1bbecbbf804685ba8e0c89a",
+      "title": "Near-Optimal Regret Bounds for Multi-Batch Reinforcement Learning",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/9bcd1fa0c05e5f25ba7a1261f1852e82-Paper-Conference.pdf",
+      "year": 2022
+    }
+  }
+}

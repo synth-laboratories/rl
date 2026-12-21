@@ -1,0 +1,97 @@
+{
+  "context": {
+    "label": "Original formulation · 2020 preprint, p. 27",
+    "url": "https://arxiv.org/pdf/2012.10811v1#page=27"
+  },
+  "edition": "2026.13",
+  "posed": "2020-12-19",
+  "question": {
+    "boundary": "A rule that flips between whole directions rather than axes, or fixes the step sign at each vertex, changes the local transition mechanism.",
+    "id": "FRL-262",
+    "lead": "A grid walker remembers the axis of its last departure from each square. Chan conjectured that any positive probability of switching axes on a visit makes this walker return to every square infinitely often, regardless of its starting memory.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∀</mi><mi>q</mi><mo>∈</mo><mo stretchy=\"false\">(</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo stretchy=\"false\">]</mo><mo separator=\"true\">,</mo><mtext> </mtext><mi mathvariant=\"normal\">∀</mi><mi>ρ</mi><mo>:</mo><msup><mi mathvariant=\"double-struck\">Z</mi><mn>2</mn></msup><mo>→</mo><mo stretchy=\"false\">{</mo><mi>H</mi><mo separator=\"true\">,</mo><mi>V</mi><mo stretchy=\"false\">}</mo><mo separator=\"true\">,</mo><mspace width=\"1em\"/><msub><mi mathvariant=\"double-struck\">P</mi><mrow><mi>q</mi><mo separator=\"true\">,</mo><mi>ρ</mi></mrow></msub><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi mathvariant=\"normal\">∀</mi><mi>x</mi><mo>∈</mo><msup><mi mathvariant=\"double-struck\">Z</mi><mn>2</mn></msup><mo>:</mo><mtext> </mtext><msub><mi>X</mi><mi>t</mi></msub><mo>=</mo><mi>x</mi><mtext> infinitely often</mtext><mo fence=\"true\">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">\\forall q\\in(0,1],\\ \\forall\\rho:\\mathbb Z^2\\to\\{H,V\\},\\quad \\mathbb P_{q,\\rho}\\!\\left(\\forall x\\in\\mathbb Z^2:\\ X_t=x\\text{ infinitely often}\\right)=1</annotation></semantics></math>",
+    "meaning": "Does the walker visit every square infinitely often, for each positive switch probability and every initial labeling? At q equal to one the axis always flips and the sign of each step is still random.",
+    "page": 26,
+    "paper": "horizontalvertical",
+    "progress": [
+      {
+        "id": "FRL-262-E1",
+        "note": "For one walker and every fixed labeling, recurrence holds for q strictly between two fifths and two thirds. With independent uniform initial labels, recurrence holds for q strictly above one third up to and including one.",
+        "page": 2,
+        "paper": "horizontalvertical",
+        "where": "Section 1.1, Corollary 1.2 and Theorem 1.3"
+      },
+      {
+        "id": "FRL-262-E2",
+        "note": "For switch probabilities strictly between zero and one, a distribution constructed from a wired spanning forest gives stationary scenery and a Brownian scaling limit. The conjecture concerns repeated visits to each site for every fixed initial labeling.",
+        "page": 2,
+        "paper": "localmemoryrandomwalk",
+        "where": "Section 1.1, Theorems 1.2 and 1.3, with application on p. 3"
+      },
+      {
+        "id": "FRL-262-E3",
+        "note": "A clockwise rotor walk on the square lattice with independent uniform initial arrows almost surely visits every site infinitely often. Its clockwise departures update full directions deterministically.",
+        "page": 2,
+        "paper": "eulerianrange",
+        "where": "Theorem 1.1, continues on p. 3"
+      }
+    ],
+    "related": [
+      "FRL-044",
+      "FRL-180",
+      "FRL-263"
+    ],
+    "revision": 1,
+    "setup": "On the infinite square lattice, initialize a single walker at the origin and give every vertex an arbitrary fixed label H or V. Fix an axis-switch probability q above zero and at most one. On each step, flip the label at the current vertex with probability q using a fresh coin. Then make one unit move in an independently chosen uniform direction along the axis indicated by that vertex's updated label. Retain the updated label for later visits and leave all other labels as they are. The labels store the choice of axis for the last departure. The probability in the question is over the walk's switch and direction coins for each specified initial labeling.",
+    "status": "Conjecture",
+    "tex": "\\forall q\\in(0,1],\\ \\forall\\rho:\\mathbb Z^2\\to\\{H,V\\},\\quad \\mathbb P_{q,\\rho}\\!\\left(\\forall x\\in\\mathbb Z^2:\\ X_t=x\\text{ infinitely often}\\right)=1",
+    "title": "Does switching axes with positive probability make a walker revisit every site?",
+    "topic": "Exploration",
+    "where": "Section 8.1, Conjecture 8.1",
+    "year": 2020
+  },
+  "source_versions": {
+    "eulerianrange": "2026-08-24",
+    "horizontalvertical": "2022-05-06",
+    "localmemoryrandomwalk": "2021-06-14"
+  },
+  "sources": {
+    "eulerianrange": {
+      "authors": [
+        "Ahmed Bou-Rabee",
+        "Yuval Peres"
+      ],
+      "edition": "arXiv 2608.23545v1",
+      "pages": 29,
+      "sha256": "170558b219362a72ab49ce372ed1c1c4085ef6c6e83219415a25f0c4e858b385",
+      "title": "Eulerian walkers on ℤ² have range exponent 2/3",
+      "url": "https://arxiv.org/pdf/2608.23545v1",
+      "year": 2026
+    },
+    "horizontalvertical": {
+      "authors": [
+        "Swee Hong Chan"
+      ],
+      "edition": "arXiv 2012.10811v3",
+      "pages": 33,
+      "sha256": "b84508ca9f82b959b3e12704dafcff18316cef519d0de47a5379612e4657e635",
+      "title": "Recurrence of horizontal-vertical walks",
+      "url": "https://arxiv.org/pdf/2012.10811v3",
+      "year": 2022
+    },
+    "localmemoryrandomwalk": {
+      "authors": [
+        "Swee Hong Chan",
+        "Lila Greco",
+        "Lionel Levine",
+        "Peter Li"
+      ],
+      "edition": "arXiv 1809.04710v2",
+      "pages": 23,
+      "sha256": "88d037adffdcddc037f8d7ae1b7ba618f582546e9fda838fc261cfec3c5eb588",
+      "title": "Random walks with local memory",
+      "url": "https://arxiv.org/pdf/1809.04710v2",
+      "year": 2021
+    }
+  }
+}

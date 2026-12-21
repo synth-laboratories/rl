@@ -1,0 +1,114 @@
+{
+  "context": {
+    "label": "Original formulation · March 2023 arXiv v1, p. 8",
+    "url": "https://arxiv.org/pdf/2303.08059v1#page=8"
+  },
+  "edition": "2026.13",
+  "posed": "2023-03-14",
+  "question": {
+    "boundary": "Using entropy of pooled visits, joint trajectory entropy, or expected entropy of a single realized histogram changes the objective.",
+    "id": "FRL-274",
+    "lead": "A policy can encourage broad coverage by spreading visits across states and actions at each stage. Could the required exploration budget grow only inversely with the desired additive error?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>N</mi><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mfrac><mrow><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>H</mi><mo separator=\"true\">,</mo><mi>S</mi><mo separator=\"true\">,</mo><mi>A</mi><mo stretchy=\"false\">)</mo></mrow><mi>ε</mi></mfrac><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">N=\\widetilde O\\!\\left(\\frac{\\operatorname{poly}(H,S,A)}{\\varepsilon}\\right)</annotation></semantics></math>",
+    "meaning": "Can the learner stop within this many episodes and satisfy the accuracy guarantee, jointly with probability at least 1−δ? The conjecture asks for inverse-linear dependence on the additive error up to logarithms and polynomial dependence on the environment size.",
+    "page": 9,
+    "paper": "fastentropy",
+    "progress": [
+      {
+        "id": "FRL-274-E1",
+        "note": "Regularized EntGame gives a bound of order H²SA/ε² plus H⁸S⁴A/ε, up to logarithms, for the same objective.",
+        "page": 51,
+        "paper": "fastentropy",
+        "where": "Theorem F.2 and the sampling budget on pp. 51–52"
+      },
+      {
+        "id": "FRL-274-E2",
+        "note": "Gives inverse-linear accuracy for the Shannon entropy of the joint trajectory law, which includes both action randomness and transition randomness.",
+        "page": 6,
+        "paper": "fastentropy",
+        "where": "Theorem 4.2 and the resulting bound on p. 7"
+      },
+      {
+        "id": "FRL-274-E3",
+        "note": "Combines planning and distribution estimation for entropy and other concave objectives of pooled discounted state visits. The finite-sample bound concerns pooled state entropy and uses truncated discounted rollouts.",
+        "page": 6,
+        "paper": "hazancoverage",
+        "where": "Corollary 4.2 on p. 5 and Theorem 4.4 on p. 6"
+      },
+      {
+        "id": "FRL-274-E4",
+        "note": "Relates conditional future visitation entropy to pooled discounted visitation entropy. A contraction characterizes the conditional measure for a fixed policy.",
+        "page": 6,
+        "paper": "bollandvisitation",
+        "where": "Theorem 3.2 and Section 4.1 on pp. 6–7"
+      }
+    ],
+    "related": [
+      "FRL-107",
+      "FRL-222",
+      "FRL-273"
+    ],
+    "revision": 1,
+    "setup": "Use a finite episodic Markov decision process with S states, A actions, H stages, a fixed start and unknown stage-dependent transitions. At each episode the learner chooses a policy from past data and observes its states and actions without rewards. Let d_h^π be the probability law of the state and action at stage h under policy π. The score of π is the sum of the H Shannon entropies of these marginal laws. For positive accuracy ε and failure probability δ∈(0,1), return a policy whose score falls at most ε below the maximum over policies. Count all completed training episodes.",
+    "status": "Conjecture",
+    "tex": "N=\\widetilde O\\!\\left(\\frac{\\operatorname{poly}(H,S,A)}{\\varepsilon}\\right)",
+    "title": "Can visitation entropy be learned with an inverse-linear accuracy cost?",
+    "topic": "Exploration",
+    "where": "Section 7, Optimal rates for MVEE and MTEE. Section 3 and Definition 3.1 give the objective and PAC criterion.",
+    "year": 2023
+  },
+  "source_versions": {
+    "bollandvisitation": "2026-08",
+    "fastentropy": "2023-07",
+    "hazancoverage": "2019-06"
+  },
+  "sources": {
+    "bollandvisitation": {
+      "authors": [
+        "Adrien Bolland",
+        "Gaspard Lambrechts",
+        "Damien Ernst"
+      ],
+      "edition": "Reinforcement Learning Journal 7, 2026",
+      "pages": 24,
+      "sha256": "5d8da0fe1f2078a74934e7b12dfa4001c0f203cec42bcccb008c688965fe6bf8",
+      "title": "Maximum-Entropy Exploration with Future State-Action Visitation Measures",
+      "url": "https://rlj.cs.umass.edu/2026/papers/Paper59.pdf",
+      "year": 2026
+    },
+    "fastentropy": {
+      "authors": [
+        "Daniil Tiapkin",
+        "Denis Belomestny",
+        "Daniele Calandriello",
+        "Éric Moulines",
+        "Rémi Munos",
+        "Alexey Naumov",
+        "Pierre Perrault",
+        "Yunhao Tang",
+        "Michal Valko",
+        "Pierre Ménard"
+      ],
+      "edition": "ICML 2023",
+      "pages": 61,
+      "sha256": "b8d9496f6ea096c026484051f07fb7b92d6ad146d85ea7ff9d48e3112a79d609",
+      "title": "Fast Rates for Maximum Entropy Exploration",
+      "url": "https://proceedings.mlr.press/v202/tiapkin23a/tiapkin23a.pdf",
+      "year": 2023
+    },
+    "hazancoverage": {
+      "authors": [
+        "Elad Hazan",
+        "Sham Kakade",
+        "Karan Singh",
+        "Abby Van Soest"
+      ],
+      "edition": "ICML 2019",
+      "pages": 11,
+      "sha256": "04875e8342024a134b3d49edd5d2cab284720b4efc974b97671ab3e723184283",
+      "title": "Provably Efficient Maximum Entropy Exploration",
+      "url": "https://proceedings.mlr.press/v97/hazan19a/hazan19a.pdf",
+      "year": 2019
+    }
+  }
+}

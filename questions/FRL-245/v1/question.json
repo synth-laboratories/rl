@@ -1,0 +1,125 @@
+{
+  "edition": "2026.13",
+  "posed": "2025-12",
+  "question": {
+    "boundary": "The comparator is an optimal policy on beliefs in the same continuing process. The learner may use an optimal planning oracle on its candidate models.",
+    "id": "FRL-245",
+    "lead": "Noisy observations can suffice to estimate a hidden-state model even when some transitions have probability zero. Russo, Metelli and Restelli ask whether regret guarantees can extend to such models.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>T</mi><msup><mi>ρ</mi><mo>⋆</mo></msup><mo>−</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>T</mi><mo>−</mo><mn>1</mn></mrow></munderover><mi>r</mi><mo stretchy=\"false\">(</mo><msub><mi>o</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><msqrt><mi>T</mi></msqrt><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">T\\rho^\\star-\\sum_{t=0}^{T-1}r(o_t)\\le\\widetilde O(\\sqrt T)</annotation></semantics></math>",
+    "meaning": "Can one learner attain this rate on every such model, for each failure probability δ∈(0,1) and every sufficiently large fixed T, with probability at least one minus δ? Allow constants that depend on the model and logarithmic factors in T and 1/δ. Section 8 asks to relax one-step reachability. Keeping the square-root rate and substituting the source’s per-action ergodicity condition specify the version posed here.",
+    "page": 10,
+    "paper": "russospectral",
+    "progress": [
+      {
+        "id": "FRL-245-E1",
+        "note": "Mixed Spectral UCRL gives a high-probability square-root-in-time bound up to logarithms and a coverage factor when every entry of every action transition matrix is strictly positive.",
+        "page": 9,
+        "paper": "russospectral",
+        "where": "Theorem 6.2"
+      },
+      {
+        "id": "FRL-245-E2",
+        "note": "Mixed spectral estimation recovers the parameters under per-action ergodicity from data gathered under multiple belief policies, with sufficient samples for each action.",
+        "page": 8,
+        "paper": "russospectral",
+        "where": "Theorem 5.4"
+      },
+      {
+        "id": "FRL-245-E3",
+        "note": "SM-UCRL allows zero transition entries under different identification and ergodicity assumptions. Its square-root regret guarantee competes with exploratory stochastic memoryless policies.",
+        "page": 18,
+        "paper": "smucrl",
+        "where": "Theorem 4"
+      },
+      {
+        "id": "FRL-245-E4",
+        "note": "SEEU gives a two-thirds-power regret rate in an unknown average-reward POMDP. Like the square-root guarantee, its assumptions require strictly positive transition probabilities.",
+        "page": 25,
+        "paper": "xiongseuu",
+        "where": "Theorem 1, with Assumption 1 on p. 11"
+      },
+      {
+        "id": "FRL-245-E5",
+        "note": "Likelihood proximity gives parameter recovery up to relabeling under behavior-policy coverage and mixing. It bounds estimation error from the specified behavior data.",
+        "page": 6,
+        "paper": "overcompletelimits",
+        "where": "Theorem 3.14"
+      }
+    ],
+    "related": [
+      "FRL-002",
+      "FRL-231",
+      "FRL-232"
+    ],
+    "revision": 1,
+    "setup": "A learner controls a continuing finite POMDP from an arbitrary initial belief without resets. The invertible action transition matrices and the action-independent observation matrix O are unknown. The smallest column singular value of O is at least a positive α, and rewards r(o)∈[0,1] are known. For each deterministic stationary belief policy, the state-action law converges to a limit independent of the initial belief. In that limit, every action with positive probability has positive joint probability with every state. Allow the source’s optimal belief-policy planning oracle. Let ρ* be the optimal stationary belief-policy average reward.",
+    "status": "Open question",
+    "tex": "T\\rho^\\star-\\sum_{t=0}^{T-1}r(o_t)\\le\\widetilde O(\\sqrt T)",
+    "title": "Can square-root regret survive forbidden transitions under noisy sensing?",
+    "topic": "Partial observability",
+    "where": "Section 8, final paragraph",
+    "year": 2025
+  },
+  "source_versions": {
+    "overcompletelimits": "2026-11-09",
+    "russospectral": "2025-12",
+    "smucrl": "2016-06",
+    "xiongseuu": "2022-07-16"
+  },
+  "sources": {
+    "overcompletelimits": {
+      "authors": [
+        "Jack Zhang",
+        "Saurabh Amin",
+        "Jiawei Zhang",
+        "Patrick Jaillet"
+      ],
+      "edition": "arXiv 2611.12575v1",
+      "pages": 81,
+      "sha256": "2c45bbc465f95e16f79dd8dae64c97199c3e48ee2554e13053894f10634265c4",
+      "title": "From Likelihood Convergence to Parameter Convergence in POMDPs",
+      "url": "https://arxiv.org/pdf/2611.12575v1",
+      "year": 2026
+    },
+    "russospectral": {
+      "authors": [
+        "Alessio Russo",
+        "Alberto Maria Metelli",
+        "Marcello Restelli"
+      ],
+      "edition": "NeurIPS 2025",
+      "pages": 51,
+      "sha256": "acde2fa038ce9083c07985b5a46f9ea4ca48e71b6de5cae3bfa1b0896470c99c",
+      "title": "Spectral Learning for Infinite-Horizon Average-Reward POMDPs",
+      "url": "https://papers.neurips.cc/paper_files/paper/2025/file/4b5f30bbb4e7568f0326fba2da7516cc-Paper-Conference.pdf",
+      "year": 2025
+    },
+    "smucrl": {
+      "authors": [
+        "Kamyar Azizzadenesheli",
+        "Alessandro Lazaric",
+        "Animashree Anandkumar"
+      ],
+      "edition": "COLT 2016",
+      "pages": 64,
+      "sha256": "2774bc25c9e1f875e9167a91affdf05246b1c1cfcc532805376150e11e881df0",
+      "title": "Reinforcement Learning of POMDPs using Spectral Methods",
+      "url": "https://proceedings.mlr.press/v49/azizzadenesheli16a.pdf",
+      "year": 2016
+    },
+    "xiongseuu": {
+      "authors": [
+        "Yi Xiong",
+        "Ningyuan Chen",
+        "Xuefeng Gao",
+        "Xiang Zhou"
+      ],
+      "edition": "arXiv 2107.03635v4",
+      "pages": 62,
+      "sha256": "14b2c67778f9744e1fb29d24e14f75a26044e9f912b0a45fb2b0f621812fdef7",
+      "title": "Sublinear Regret for Learning POMDPs",
+      "url": "https://arxiv.org/pdf/2107.03635v4",
+      "year": 2022
+    }
+  }
+}

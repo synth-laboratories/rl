@@ -1,0 +1,102 @@
+{
+  "edition": "2026.13",
+  "posed": "2026-12-16",
+  "question": {
+    "boundary": "The frozen prefix fixes which nodes enter the total weight. Deploying a new rerooter can change that prefix, and the robust rerooting transform also changes the weights.",
+    "id": "FRL-255",
+    "lead": "Rerooted Levin search divides compute among searches that start at visited nodes. Can solved searches train that allocation by comparing every possible way to divide each solution path into subtasks?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>F</mi><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>β</mi><mo stretchy=\"true\">^</mo></mover><mo stretchy=\"false\">)</mo><mo>≤</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mi>β</mi></munder><mi>F</mi><mo stretchy=\"false\">(</mo><mi>β</mi><mo stretchy=\"false\">)</mo><mo>+</mo><mi>ε</mi><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi>F</mi><mo stretchy=\"false\">(</mo><mi>β</mi><mo stretchy=\"false\">)</mo><mo>=</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>a</mi><mi>j</mi></msub><mi>log</mi><mo>⁡</mo><msub><mi>C</mi><mi>j</mi></msub><mo stretchy=\"false\">(</mo><mi>β</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">F(\\widehat\\beta)\\le\\inf_\\beta F(\\beta)+\\varepsilon,\\qquad F(\\beta)=\\sum_j a_j\\log C_j(\\beta)</annotation></semantics></math>",
+    "meaning": "Can one fit the shared parameters efficiently to any additive tolerance ε using these fixed logs? Freezing the policy and visited prefixes, using raw weights and taking fixed positive log-loss weights aⱼ specify an empirical version of the authors’ question. The paper’s surrogate uses weights based on observed expansion counts.",
+    "page": 15,
+    "paper": "rootlearn",
+    "progress": [
+      {
+        "id": "FRL-255-E1",
+        "note": "On fixed search trees and paths, the published surrogate is convex. It first makes every ancestor a segment start, then uses log-sum-exp to upper-bound a maximum and replaces a sigmoid mass term by an exponential one.",
+        "page": 7,
+        "paper": "rootlearn",
+        "where": "Eq. (11) and Remark 8"
+      },
+      {
+        "id": "FRL-255-E2",
+        "note": "The visited-node bound for a given rerooter holds for every decomposition of the solution path and hence for the one giving the smallest bound on that run.",
+        "page": 4,
+        "paper": "rootlearn",
+        "where": "Theorem 4"
+      },
+      {
+        "id": "FRL-255-E3",
+        "note": "The earlier rerooting analysis bounds visits by the cost of the hardest subtask times its inverse time share, for given weights and any chosen decomposition.",
+        "page": 11,
+        "paper": "rootspeed",
+        "where": "Corollary 12"
+      },
+      {
+        "id": "FRL-255-E4",
+        "note": "With one fixed root, the original Levin loss is convex in the context-model policy parameters on solved examples.",
+        "page": 4,
+        "paper": "rootcontext",
+        "where": "Section 5.1, Theorem 9"
+      }
+    ],
+    "related": [
+      "FRL-092",
+      "FRL-095",
+      "FRL-184"
+    ],
+    "revision": 1,
+    "setup": "Fix a policy that gives each action on every logged solution path positive probability. Log j lists its visited nodes Uⱼ strictly before the selected solution, including all its ancestors. Give the root weight one. At each other node z let rᵦ(z) be the raw sigmoid weight in Eq. (8) from its active contexts, depth and fixed training budget. The shared context and depth coefficients lie in the paper’s bounded box. A decomposition D is an ordered subsequence of the solution path containing its root and solution. For each consecutive pair (u,v), let dᵖ(u,v) be the segment length divided by its path probability under the fixed policy. Set Cⱼ(β) to the sum of weights of visited nodes times the minimum, over D, of the largest dᵖ(u,v)/rᵦ(u).",
+    "status": "Open question",
+    "tex": "F(\\widehat\\beta)\\le\\inf_\\beta F(\\beta)+\\varepsilon,\\qquad F(\\beta)=\\sum_j a_j\\log C_j(\\beta)",
+    "title": "Can solved searches teach where to restart Levin tree search?",
+    "topic": "Planning",
+    "where": "Limitations, first paragraph, referring to Theorem 4 and Eq. (9)",
+    "year": 2026
+  },
+  "source_versions": {
+    "rootcontext": "2023-08-19",
+    "rootlearn": "2026-12-16",
+    "rootspeed": "2025-03-11"
+  },
+  "sources": {
+    "rootcontext": {
+      "authors": [
+        "Laurent Orseau",
+        "Marcus Hutter",
+        "Levi H. S. Lelis"
+      ],
+      "edition": "IJCAI 2023",
+      "pages": 9,
+      "sha256": "208e575c0d208347f787594cb6cf9ac4097e5b22bdca1061b656af206ddaa2d9",
+      "title": "Levin Tree Search with Context Models",
+      "url": "https://ijcai.org/proceedings/2023/0624.pdf",
+      "year": 2023
+    },
+    "rootlearn": {
+      "authors": [
+        "Laurent Orseau",
+        "Marcus Hutter",
+        "Levi H. S. Lelis"
+      ],
+      "edition": "arXiv 2612.27053v1",
+      "pages": 40,
+      "sha256": "aa3a617f1ac3cdf3b71cb8e59f66b2d189fd1aa54e501dc1dded89351a325c8a",
+      "title": "Search-and-Learn Faster by Rerooting Levin Tree Search",
+      "url": "https://arxiv.org/pdf/2612.27053v1",
+      "year": 2026
+    },
+    "rootspeed": {
+      "authors": [
+        "Laurent Orseau",
+        "Marcus Hutter",
+        "Levi H. S. Lelis"
+      ],
+      "edition": "arXiv 2412.05196v2",
+      "pages": 36,
+      "sha256": "ce03146b872476c600d009b9936eeafa14adca952fb1b73a3e9bd4a6fc66537b",
+      "title": "Exponential Speedups by Rerooting Levin Tree Search",
+      "url": "https://arxiv.org/pdf/2412.05196v2",
+      "year": 2025
+    }
+  }
+}

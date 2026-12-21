@@ -2,9 +2,9 @@
 
 [Research library](https://frontierrltheory.com/) · [Open questions](https://frontierrltheory.com/?scope=open#questions) · [Results](https://frontierrltheory.com/results) · [Data](https://frontierrltheory.com/data)
 
-Edition 2026.12 · Reviewed 21 Dec 2026
+Edition 2026.13 · Reviewed 21 Dec 2026
 
-The 242 questions come from the reinforcement learning literature. **225** have no listed answer, **14** have a FrontierRL Lean submission and **3** have an answer published elsewhere. The original question files preserve the literature review at the time of each revision.
+The 275 questions come from the reinforcement learning literature. **258** have no listed answer, **14** have a FrontierRL Lean submission and **3** have an answer published elsewhere. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -362,10 +362,43 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-240](questions/FRL-240/v1/) | [Does predictive regret matching converge when the players update in turn?](questions/FRL-240/v1/) | Optimization | Open question |
 | [FRL-241](questions/FRL-241/v1/) | [Does optimistic fictitious play keep total regret bounded in every finite zero-sum game?](questions/FRL-241/v1/) | Learning theory | Open question |
 | [FRL-242](questions/FRL-242/v1/) | [Can smooth fictitious play approach exact equilibrium as exploration fades?](questions/FRL-242/v1/) | Learning theory | Open question |
+| [FRL-243](questions/FRL-243/v1/) | [Can one test whether every intervention target can matter in the same causal model?](questions/FRL-243/v1/) | Exploration | Open question |
+| [FRL-244](questions/FRL-244/v1/) | [Can a memory threshold make robust POMDP planning NP-complete?](questions/FRL-244/v1/) | Partial observability | Open question |
+| [FRL-245](questions/FRL-245/v1/) | [Can square-root regret survive forbidden transitions under noisy sensing?](questions/FRL-245/v1/) | Partial observability | Open question |
+| [FRL-246](questions/FRL-246/v1/) | [Can cubic preparation suffice to estimate the best return in a new context?](questions/FRL-246/v1/) | Learning theory | Open question |
+| [FRL-247](questions/FRL-247/v1/) | [Can a linear MDP learner keep square-root regret with very few feedback batches?](questions/FRL-247/v1/) | Learning theory | Open question |
+| [FRL-248](questions/FRL-248/v1/) | [Can log-log query batches estimate a policy’s action values?](questions/FRL-248/v1/) | Learning theory | Open question |
+| [FRL-249](questions/FRL-249/v1/) | [Can full-data evaluation match the independent-data rate under adaptive logging?](questions/FRL-249/v1/) | Learning theory | Open question |
+| [FRL-250](questions/FRL-250/v1/) | [Can adaptive exploration lower the regret exponent for a controlled diffusion?](questions/FRL-250/v1/) | Exploration | Open question |
+| [FRL-251](questions/FRL-251/v1/) | [Can online prediction lose less as the angular gap narrows?](questions/FRL-251/v1/) | Representation learning | Open question |
+| [FRL-252](questions/FRL-252/v1/) | [Can past observations give a reliable hint for unknown oscillatory modes?](questions/FRL-252/v1/) | Partial observability | Open question |
+| [FRL-253](questions/FRL-253/v1/) | [Can deeper minimax lookahead preserve infinitely many win probabilities?](questions/FRL-253/v1/) | Planning | Open question |
+| [FRL-254](questions/FRL-254/v1/) | [Can randomized search attain the priced-leaf certificate bound at every depth?](questions/FRL-254/v1/) | Planning | Open question |
+| [FRL-255](questions/FRL-255/v1/) | [Can solved searches teach where to restart Levin tree search?](questions/FRL-255/v1/) | Planning | Open question |
+| [FRL-256](questions/FRL-256/v1/) | [Does full-domain MaxMinLCB keep its anytime dueling-regret bound?](questions/FRL-256/v1/) | Exploration | Conjecture |
+| [FRL-257](questions/FRL-257/v1/) | [How do more choices affect regret for a person and an assistant learning together?](questions/FRL-257/v1/) | Learning theory | Open question |
+| [FRL-258](questions/FRL-258/v1/) | [Can players reach approximate equilibrium while near-best responders keep their policies?](questions/FRL-258/v1/) | Learning theory | Conjecture |
+| [FRL-259](questions/FRL-259/v1/) | [How fast does optimistic multiplicative weights first reach low exploitability?](questions/FRL-259/v1/) | Optimization | Open question |
+| [FRL-260](questions/FRL-260/v1/) | [Does a one-sided regret prediction keep returning to pure play?](questions/FRL-260/v1/) | Optimization | Conjecture |
+| [FRL-261](questions/FRL-261/v1/) | [Does sampled self-play reach one policy at high entropy?](questions/FRL-261/v1/) | Partial observability | Conjecture |
+| [FRL-262](questions/FRL-262/v1/) | [Does switching axes with positive probability make a walker revisit every site?](questions/FRL-262/v1/) | Exploration | Conjecture |
+| [FRL-263](questions/FRL-263/v1/) | [How fast can a walker discover new sites when it favors familiar edges?](questions/FRL-263/v1/) | Exploration | Open question |
+| [FRL-264](questions/FRL-264/v1/) | [Can choosing the less visited of two neighbors speed up grid coverage by an unbounded factor?](questions/FRL-264/v1/) | Exploration | Conjecture |
+| [FRL-265](questions/FRL-265/v1/) | [Can a fixed shortcut budget approximate the shortest average round trip?](questions/FRL-265/v1/) | Optimization | Open question |
+| [FRL-266](questions/FRL-266/v1/) | [Can agents pool experience at the task-dissimilarity threshold?](questions/FRL-266/v1/) | Exploration | Conjecture |
+| [FRL-267](questions/FRL-267/v1/) | [Can sequential bandits learn a shared subspace at the square-root transfer rate?](questions/FRL-267/v1/) | Representation learning | Open question |
+| [FRL-268](questions/FRL-268/v1/) | [Must the cost of sharing a policy grow linearly with the horizon?](questions/FRL-268/v1/) | Learning theory | Conjecture |
+| [FRL-269](questions/FRL-269/v1/) | [Can a learner efficiently match return distributions without knowing the reward?](questions/FRL-269/v1/) | Imitation learning | Open question |
+| [FRL-270](questions/FRL-270/v1/) | [How many outcome queries does fully on-policy language-model fine-tuning need?](questions/FRL-270/v1/) | Optimization | Open question |
+| [FRL-271](questions/FRL-271/v1/) | [Do extra bad arms force smaller steps for logarithmic policy-gradient regret?](questions/FRL-271/v1/) | Optimization | Conjecture |
+| [FRL-272](questions/FRL-272/v1/) | [Can entropy-regularized policy identification pay only a quadratic horizon cost?](questions/FRL-272/v1/) | Exploration | Conjecture |
+| [FRL-273](questions/FRL-273/v1/) | [Can maximum trajectory entropy be learned at a cubic horizon rate?](questions/FRL-273/v1/) | Exploration | Conjecture |
+| [FRL-274](questions/FRL-274/v1/) | [Can visitation entropy be learned with an inverse-linear accuracy cost?](questions/FRL-274/v1/) | Exploration | Conjecture |
+| [FRL-275](questions/FRL-275/v1/) | [Can hindsight training stay near optimal when deterministic moves become slightly noisy?](questions/FRL-275/v1/) | Optimization | Open question |
 
 Open questions and conjectures reflect a dated literature search. A conjecture includes a proposed answer by the original authors. Further evidence may change either label.
 
-[Full edition ZIP](https://frontierrltheory.com/downloads/frontierrl-2026.12.zip) · [Latest complete JSON](https://frontierrltheory.com/downloads/catalogue.json) · [Question index](data/catalogue.json) · [BibTeX](data/sources.bib) · [Verification](VERIFICATION.md) · [Contributing](CONTRIBUTING.md)
+[Full edition ZIP](https://frontierrltheory.com/downloads/frontierrl-2026.13.zip) · [Latest complete JSON](https://frontierrltheory.com/downloads/catalogue.json) · [Question index](data/catalogue.json) · [BibTeX](data/sources.bib) · [Verification](VERIFICATION.md) · [Contributing](CONTRIBUTING.md)
 
 The ZIP includes the complete schema 1 catalogue. From edition 2026.7, the GitHub index uses schema 2. It lists each question’s path and SHA-256 digest alongside the digest of the complete catalogue. Every revision and its sources remain available in this repository.
 

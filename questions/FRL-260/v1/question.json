@@ -1,0 +1,94 @@
+{
+  "edition": "2026.13",
+  "posed": "2026-10-15",
+  "question": {
+    "boundary": "Replacing one-sided full prediction by alternating half prediction for both players changes the update being tested.",
+    "id": "FRL-260",
+    "lead": "Two self-play updates let the column player see the row player’s freshly computed policy. Keeping that information in the regret state and using it only for the next decision may lead to very different trajectories.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∀</mi><mi>a</mi><mo>∈</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>4</mn><mo stretchy=\"false\">]</mo><mtext> </mtext><mi mathvariant=\"normal\">∃</mi><mi>δ</mi><mo>&gt;</mo><mn>0</mn><mo separator=\"true\">,</mo><msub><mi>T</mi><mn>0</mn></msub><mo>:</mo><mspace width=\"1em\"/><msubsup><mi>y</mi><mi>t</mi><mrow><mi mathvariant=\"normal\">A</mi><mi mathvariant=\"normal\">L</mi><mi mathvariant=\"normal\">T</mi></mrow></msubsup><mo>∈</mo><mo stretchy=\"false\">[</mo><mi>δ</mi><mo separator=\"true\">,</mo><mn>1</mn><mo>−</mo><mi>δ</mi><mo stretchy=\"false\">]</mo><mo separator=\"true\">,</mo><mtext> </mtext><msubsup><mi>x</mi><mi>t</mi><mrow><mi mathvariant=\"normal\">A</mi><mi mathvariant=\"normal\">L</mi><mi mathvariant=\"normal\">T</mi></mrow></msubsup><mo>∈</mo><mo stretchy=\"false\">(</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mtext> </mtext><mo stretchy=\"false\">(</mo><mi>t</mi><mo>≥</mo><msub><mi>T</mi><mn>0</mn></msub><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"1em\"/><msubsup><mi>y</mi><mi>t</mi><mrow><mi mathvariant=\"normal\">O</mi><mi mathvariant=\"normal\">S</mi></mrow></msubsup><mo>∈</mo><mo stretchy=\"false\">{</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo stretchy=\"false\">}</mo><mtext> infinitely often</mtext></mrow><annotation encoding=\"application/x-tex\">\\forall a\\in(1,4]\\ \\exists\\delta&gt;0,T_0:\\quad y_t^{\\rm ALT}\\in[\\delta,1-\\delta],\\ x_t^{\\rm ALT}\\in(0,1)\\ (t\\ge T_0),\\quad y_t^{\\rm OS}\\in\\{0,1\\}\\ \\text{infinitely often}</annotation></semantics></math>",
+    "meaning": "Here x and y are the first-action probabilities. Does ALT eventually keep its column in an interior band and its row strictly mixed, while OS plays a pure column strategy infinitely often? At each such pure visit in the tail the two column policies are at least 2δ apart in ℓ¹. Both δ and the start of the band may depend on a.",
+    "page": 10,
+    "paper": "lihuangalternation",
+    "progress": [
+      {
+        "id": "FRL-260-E1",
+        "note": "Given the eventual interior band, infinitely many pure visits imply recurring distance at least 2δ. The row’s best-response payoff at any pure OS column iterate exceeds the game value by at least 4/7, regardless of the ALT band.",
+        "page": 9,
+        "paper": "lihuangalternation",
+        "where": "Theorem 2 and Corollary 1"
+      },
+      {
+        "id": "FRL-260-E2",
+        "note": "Alternating half-prediction converges to a Nash equilibrium in finite two-player zero-sum matrix games. In a fixed four-action game the simultaneous half-prediction gap has limit inferior at least 1/√3 from standard initialization.",
+        "page": 18,
+        "paper": "alternatingmatching",
+        "where": "Theorems 7.5 and 8.1"
+      },
+      {
+        "id": "FRL-260-E3",
+        "note": "For simultaneous scale-invariant IRO-PRM+, a test based on running regret norms and game geometry certifies a linear rate when its spectral threshold is met under the stated equilibrium and start conditions.",
+        "page": 9,
+        "paper": "singlecallrm",
+        "where": "Corollary 11 and Theorem 12"
+      }
+    ],
+    "related": [
+      "FRL-188",
+      "FRL-216",
+      "FRL-259"
+    ],
+    "revision": 1,
+    "setup": "For each a in (1,4], play the zero-sum game ((a,−1),(−1,1)), with the row maximizing and the column minimizing. The regret vector is each action’s exact payoff minus the player’s mixed payoff at the specified profile. Start all regret states at zero. Add regrets and clip below at zero. To play, normalize the resulting vector or use uniform at zero. Both rules update the row using the old profile. ALT updates the column state with the new row and old column regrets. OS updates the column state with the old profile. For its next column play only, OS adds one full regret vector evaluated at the new row and old column to that clipped state, then clips and normalizes again.",
+    "status": "Conjecture",
+    "tex": "\\forall a\\in(1,4]\\ \\exists\\delta>0,T_0:\\quad y_t^{\\rm ALT}\\in[\\delta,1-\\delta],\\ x_t^{\\rm ALT}\\in(0,1)\\ (t\\ge T_0),\\quad y_t^{\\rm OS}\\in\\{0,1\\}\\ \\text{infinitely often}",
+    "title": "Does a one-sided regret prediction keep returning to pure play?",
+    "topic": "Optimization",
+    "where": "Section 5, Conjecture 1 (unconditional separation)",
+    "year": 2026
+  },
+  "source_versions": {
+    "alternatingmatching": "2026-11-02",
+    "lihuangalternation": "2026-10-15",
+    "singlecallrm": "2026-11-26"
+  },
+  "sources": {
+    "alternatingmatching": {
+      "authors": [
+        "Anh Duc Nguyen",
+        "Ioannis Anagnostides",
+        "Brian Hu Zhang",
+        "Tuomas Sandholm"
+      ],
+      "edition": "arXiv 2611.02521v1",
+      "pages": 67,
+      "sha256": "a548ec7f5eee5e0943dc542ed90631b2a4becac4239fce03889945e173231664",
+      "title": "On the Convergence of Alternating Regret Matching Algorithms",
+      "url": "https://arxiv.org/pdf/2611.02521v1",
+      "year": 2026
+    },
+    "lihuangalternation": {
+      "authors": [
+        "Boning Li",
+        "Longbo Huang"
+      ],
+      "edition": "arXiv 2610.21970v1",
+      "pages": 34,
+      "sha256": "8f648049489f420735610f05d8c75111454dbed77aeb71d344a1c9347ed4dd64",
+      "title": "Why Alternation Speeds Up Counterfactual Regret Minimization?",
+      "url": "https://arxiv.org/pdf/2610.21970v1",
+      "year": 2026
+    },
+    "singlecallrm": {
+      "authors": [
+        "Boning Li",
+        "Longbo Huang"
+      ],
+      "edition": "arXiv 2611.36410v1",
+      "pages": 49,
+      "sha256": "ac98ba97533eeac1f57de25c3fcbb9a9e1f77aa76c818d646072d97c5b1e1942",
+      "title": "Linear Last-Iterate Convergence of Single-Call Scale-Invariant Regret Matching",
+      "url": "https://arxiv.org/pdf/2611.36410v1",
+      "year": 2026
+    }
+  }
+}

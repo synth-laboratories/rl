@@ -1,0 +1,101 @@
+{
+  "context": {
+    "label": "Original formulation · NeurIPS 2022 Offline RL Workshop, p. 6",
+    "url": "https://drive.usercontent.google.com/download?id=1I4YI7GFxOwkPrZcJioBqugVCk-JTu_qo&export=download#page=6"
+  },
+  "edition": "2026.13",
+  "posed": "2022-12-02",
+  "question": {
+    "boundary": "The pointwise guarantee fixes the target before data collection and uses the unmodified empirical MDP.",
+    "id": "FRL-249",
+    "lead": "In a dataset collected as the logging policy changes, different transitions can have very different sample counts. Does the ordinary plug-in evaluator keep the optimal leading horizon dependence when it uses every observation?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∣</mi><msup><mover accent=\"true\"><mi>v</mi><mo stretchy=\"true\">^</mo></mover><mi>π</mi></msup><mo>−</mo><msup><mi>v</mi><mi>π</mi></msup><mi mathvariant=\"normal\">∣</mi><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mfrac><mi>H</mi><msqrt><mrow><mi>n</mi><mover accent=\"true\"><mi>d</mi><mo>ˉ</mo></mover></mrow></msqrt></mfrac><mo>+</mo><mfrac><mrow><msup><mi>H</mi><mn>3</mn></msup><mi>S</mi></mrow><mrow><mi>n</mi><mover accent=\"true\"><mi>d</mi><mo>ˉ</mo></mover></mrow></mfrac><mo fence=\"true\">)</mo></mrow><mspace width=\"1em\"/><mtext>with probability </mtext><mn>1</mn><mo>−</mo><mi>δ</mi></mrow><annotation encoding=\"application/x-tex\">|\\widehat v^\\pi-v^\\pi|\\le\\widetilde O\\!\\left(\\frac{H}{\\sqrt{n\\bar d}}+\\frac{H^3S}{n\\bar d}\\right)\\quad\\text{with probability }1-\\delta</annotation></semantics></math>",
+    "meaning": "Does this estimator attain the displayed high-probability bound for every fixed target and every adaptive logging rule satisfying the realized count condition? The formula specifies the authors’ proposed horizon improvement and keeps the existing lower-order term as a convention.",
+    "page": 9,
+    "paper": "adaptivelogging",
+    "progress": [
+      {
+        "id": "FRL-249-E1",
+        "note": "The leading worst-case error bound for the full-data estimate is of order √(H³/(nd̄)) up to logarithms. Theorem 3.3 can be tighter on a particular instance.",
+        "page": 7,
+        "paper": "adaptivelogging",
+        "where": "Corollary 3.4"
+      },
+      {
+        "id": "FRL-249-E2",
+        "note": "The authors state a leading bound of order H/√(nd̄) for the estimator that keeps the same number of observations in every empirical row.",
+        "page": 6,
+        "paper": "madhowrates",
+        "where": "Theorem 3"
+      },
+      {
+        "id": "FRL-249-E3",
+        "note": "For independent trajectories from one fixed logging policy, the empirical-model estimate has the same linear-in-H leading error for any fixed target. Its coverage parameter comes from the logging policy’s population occupancy.",
+        "page": 5,
+        "paper": "yinuniformeval",
+        "where": "Lemma 3.4"
+      }
+    ],
+    "related": [
+      "FRL-081",
+      "FRL-082",
+      "FRL-226"
+    ],
+    "revision": 1,
+    "setup": "Consider an H-step tabular MDP with S states, A actions, unknown stage-dependent transitions, deterministic rewards in [−1,1], and a common initial-state law. The dataset has n full episodes. A possibly randomized rule chooses each Markov logging policy using earlier episodes. Fix a Markov target policy π before data collection. For a fixed positive d̄, assume all stage–state–action counts reach nd̄ with probability at least one minus δ/2. Form the empirical MDP using every observation in each row and the empirical initial law. Evaluate π in that model to obtain the full-data estimate v̂π. Empty rows contribute zero.",
+    "status": "Open question",
+    "tex": "|\\widehat v^\\pi-v^\\pi|\\le\\widetilde O\\!\\left(\\frac{H}{\\sqrt{n\\bar d}}+\\frac{H^3S}{n\\bar d}\\right)\\quad\\text{with probability }1-\\delta",
+    "title": "Can full-data evaluation match the independent-data rate under adaptive logging?",
+    "topic": "Learning theory",
+    "where": "Section 5, paragraph on the horizon gap, and Section 2.2, p. 5",
+    "year": 2022
+  },
+  "source_versions": {
+    "adaptivelogging": "2024-05-01",
+    "madhowrates": "2025-06",
+    "yinuniformeval": "2021-04"
+  },
+  "sources": {
+    "adaptivelogging": {
+      "authors": [
+        "Sunil Madhow",
+        "Dan Qiao",
+        "Ming Yin",
+        "Yu-Xiang Wang"
+      ],
+      "edition": "arXiv 2306.14063v2",
+      "pages": 20,
+      "sha256": "6821bf7ea2d8e933d45a8844e48b1d7ec11befa7279c27e394ed989d69779c1a",
+      "title": "Offline Policy Evaluation for Reinforcement Learning with Adaptively Collected Data",
+      "url": "https://arxiv.org/pdf/2306.14063v2",
+      "year": 2024
+    },
+    "madhowrates": {
+      "authors": [
+        "Sunil Madhow",
+        "Dan Qiao",
+        "Ming Yin",
+        "Yu-Xiang Wang"
+      ],
+      "edition": "L4DC 2025",
+      "pages": 13,
+      "sha256": "b1e94fe4031caa96955278d7c1afadaeee3a3927f8fc6a4659d8eaf236b5d6c7",
+      "title": "Rates for Offline Reinforcement Learning with Adaptively Collected Data",
+      "url": "https://raw.githubusercontent.com/mlresearch/v283/main/assets/madhow25a/madhow25a.pdf",
+      "year": 2025
+    },
+    "yinuniformeval": {
+      "authors": [
+        "Ming Yin",
+        "Yu Bai",
+        "Yu-Xiang Wang"
+      ],
+      "edition": "AISTATS 2021",
+      "pages": 11,
+      "sha256": "f0ffe940087bfbc71daecc9bca2fef0b6b90bdd058392c478d7c3f611aee50dd",
+      "title": "Near-Optimal Provable Uniform Convergence in Offline Policy Evaluation for Reinforcement Learning",
+      "url": "https://proceedings.mlr.press/v130/yin21a/yin21a.pdf",
+      "year": 2021
+    }
+  }
+}

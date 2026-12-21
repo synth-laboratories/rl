@@ -1,0 +1,92 @@
+{
+  "edition": "2026.13",
+  "posed": "2026-09-07",
+  "question": {
+    "boundary": "Reinforcing visits to a site, maintaining a separate count of every crossing, or changing the edge weight after repeated crossings defines a different walk.",
+    "id": "FRL-263",
+    "lead": "A walker that favors edges it has already crossed may discover new sites much more slowly than an ordinary random walk. Bou-Rabee and Peres ask for a matching upper bound on the growth rate when that preference is strong.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∀</mi><mi>d</mi><mo>≥</mo><mn>2</mn><mtext> </mtext><mi mathvariant=\"normal\">∃</mi><msub><mi>β</mi><mi>d</mi></msub><mo>≥</mo><mn>1</mn><mtext> </mtext><mi mathvariant=\"normal\">∀</mi><mi>β</mi><mo>&gt;</mo><msub><mi>β</mi><mi>d</mi></msub><mtext> </mtext><mi mathvariant=\"normal\">∃</mi><mi>C</mi><mo stretchy=\"false\">(</mo><mi>β</mi><mo separator=\"true\">,</mo><mi>d</mi><mo stretchy=\"false\">)</mo><mo>&lt;</mo><mi mathvariant=\"normal\">∞</mi><mtext> </mtext><mi mathvariant=\"normal\">∀</mi><mi>n</mi><mo>≥</mo><mn>1</mn><mo>:</mo><mspace width=\"1em\"/><msub><mi mathvariant=\"double-struck\">E</mi><mi>β</mi></msub><mi mathvariant=\"normal\">∣</mi><msub><mi>R</mi><mi>n</mi></msub><mi mathvariant=\"normal\">∣</mi><mo>≤</mo><mi>C</mi><mo stretchy=\"false\">(</mo><mi>β</mi><mo separator=\"true\">,</mo><mi>d</mi><mo stretchy=\"false\">)</mo><msup><mi>n</mi><mrow><mi>d</mi><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><mi>d</mi><mo>+</mo><mn>1</mn><mo stretchy=\"false\">)</mo></mrow></msup></mrow><annotation encoding=\"application/x-tex\">\\forall d\\ge2\\ \\exists\\beta_d\\ge1\\ \\forall\\beta&gt;\\beta_d\\ \\exists C(\\beta,d)&lt;\\infty\\ \\forall n\\ge1:\\quad\\mathbb E_\\beta|R_n|\\le C(\\beta,d)n^{d/(d+1)}</annotation></semantics></math>",
+    "meaning": "Above some finite reinforcement threshold in each dimension, does the expected number of different sites visited grow at most as n to the power d over d plus one? The known lower bound would give the matching order at each fixed reinforcement strength.",
+    "page": 13,
+    "paper": "reinforcedrangelower",
+    "progress": [
+      {
+        "id": "FRL-263-E1",
+        "note": "For the same walk, the expected range is at least a dimension-dependent constant times the number of moves divided by beta, raised to the power d over d plus one. This holds uniformly over beta at least one.",
+        "page": 2,
+        "paper": "reinforcedrangelower",
+        "where": "Section 1.1, Theorem 1.1"
+      },
+      {
+        "id": "FRL-263-E2",
+        "note": "For the same walk, a previous tail bound showed that the range is unlikely to fall below a constant times n to the power d over d plus two. This is a weaker growth exponent.",
+        "page": 4,
+        "paper": "polymerorrw",
+        "where": "Theorem 1.1"
+      },
+      {
+        "id": "FRL-263-E3",
+        "note": "On the square lattice, a walker with independent uniform initial arrows that cycles through directions at each site has range of order n to the two thirds almost surely. That rule balances local departures by rotation.",
+        "page": 2,
+        "paper": "eulerianrange",
+        "where": "Section 1.1, Theorem 1.1 (continues on p. 3)"
+      }
+    ],
+    "related": [
+      "FRL-043",
+      "FRL-044",
+      "FRL-264"
+    ],
+    "revision": 1,
+    "setup": "Fix a dimension d of at least two and start one walker at the origin of the integer lattice. Each undirected nearest-neighbor edge initially has weight one. At each move, draw a neighbor with probability proportional to the current weight of the connecting edge. After the first crossing in either direction, set that edge's weight permanently to a fixed reinforcement level beta greater than one. Let the range R_n be the set of distinct sites visited through move n, including the origin. Take expectations over the walk for each fixed beta. The proposed threshold may depend on d, and the proposed upper-bound constant may depend on both beta and d.",
+    "status": "Open question",
+    "tex": "\\forall d\\ge2\\ \\exists\\beta_d\\ge1\\ \\forall\\beta>\\beta_d\\ \\exists C(\\beta,d)<\\infty\\ \\forall n\\ge1:\\quad\\mathbb E_\\beta|R_n|\\le C(\\beta,d)n^{d/(d+1)}",
+    "title": "How fast can a walker discover new sites when it favors familiar edges?",
+    "topic": "Exploration",
+    "where": "Section 9, first question in Problem 1",
+    "year": 2026
+  },
+  "source_versions": {
+    "eulerianrange": "2026-08-24",
+    "polymerorrw": "2025-09-04",
+    "reinforcedrangelower": "2026-09-07"
+  },
+  "sources": {
+    "eulerianrange": {
+      "authors": [
+        "Ahmed Bou-Rabee",
+        "Yuval Peres"
+      ],
+      "edition": "arXiv 2608.23545v1",
+      "pages": 29,
+      "sha256": "170558b219362a72ab49ce372ed1c1c4085ef6c6e83219415a25f0c4e858b385",
+      "title": "Eulerian walkers on ℤ² have range exponent 2/3",
+      "url": "https://arxiv.org/pdf/2608.23545v1",
+      "year": 2026
+    },
+    "polymerorrw": {
+      "authors": [
+        "Andrea Collevecchio",
+        "Pierre Tarrès"
+      ],
+      "edition": "arXiv 2509.04318v1",
+      "pages": 29,
+      "sha256": "120a933d4cd9ae0b6a8e29baa593389eef9b7e419adf4814821a7764ea7f9fbc",
+      "title": "Once-Reinforced and Self-Interacting Random Walks beyond exchangeability",
+      "url": "https://arxiv.org/pdf/2509.04318v1",
+      "year": 2025
+    },
+    "reinforcedrangelower": {
+      "authors": [
+        "Ahmed Bou-Rabee",
+        "Yuval Peres"
+      ],
+      "edition": "arXiv 2610.00090v1",
+      "pages": 15,
+      "sha256": "a9d3922fced7a8a8834e91b5584c81b984ff0a0c575541f275cbff678e7167b5",
+      "title": "Once-reinforced random walk on ℤ^d has range exponent at least d/(d+1)",
+      "url": "https://arxiv.org/pdf/2610.00090v1",
+      "year": 2026
+    }
+  }
+}

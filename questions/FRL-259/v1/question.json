@@ -1,0 +1,85 @@
+{
+  "context": {
+    "label": "Original formulation · arXiv v1, p. 12",
+    "url": "https://arxiv.org/pdf/2612.26146v1#page=12"
+  },
+  "edition": "2026.13",
+  "posed": "2026-12-16",
+  "question": {
+    "boundary": "Averaged, random and final iterates each have a separate rate question.",
+    "id": "FRL-259",
+    "lead": "The players may both be close to equilibrium at some point in training, even if a late snapshot misses that window. The three-action case asks how long the worst game can delay that first good iterate.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msubsup><mi>p</mi><mn>3</mn><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">l</mi></mrow></msubsup><mo stretchy=\"false\">(</mo><mi>η</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msubsup><mi>p</mi><mn>3</mn><mrow><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">t</mi></mrow></msubsup><mo stretchy=\"false\">(</mo><mi>η</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mstyle displaystyle=\"false\" scriptlevel=\"0\"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle></mrow><annotation encoding=\"application/x-tex\">p_3^{\\mathrm{all}}(\\eta)=p_3^{\\mathrm{int}}(\\eta)=\\tfrac13</annotation></semantics></math>",
+    "meaning": "For every fixed η in this range, do both worst-case best-iterate exponents equal one third? The constant must work for the entire class at that step size. The worst game can vary with T. The supremum allows logarithmic factors in the rate at the endpoint.",
+    "page": 13,
+    "paper": "zoufirstpassage",
+    "progress": [
+      {
+        "id": "FRL-259-E1",
+        "note": "For each fixed positive η at most 1/320, the preprint reports a lower bound of order (T log T)^(−1/3) over the interior class for sufficiently large T.",
+        "page": 6,
+        "paper": "zoufirstpassage",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-259-E2",
+        "note": "For each fixed positive η at most 1/4, the preprint reports a T^(−1/28) upper bound with one constant across all normalized three-action games, including singular matrices and boundary equilibria.",
+        "page": 11,
+        "paper": "zoufirstpassage",
+        "where": "Theorem 4"
+      },
+      {
+        "id": "FRL-259-E3",
+        "note": "With two actions per side and an interior equilibrium, the paper proves a uniform best-iterate gap bound of order sqrt(log T / T) under repeated uniform initialization and its admissible fixed step-size condition.",
+        "page": 10,
+        "paper": "lazarsfeldenergy",
+        "where": "Theorem 5.2"
+      }
+    ],
+    "related": [
+      "FRL-097",
+      "FRL-216",
+      "FRL-260"
+    ],
+    "revision": 1,
+    "setup": "Take a zero-sum 3×3 game with A in [−1,1]^{3×3}. The row minimizes and the column maximizes pᵀAq, with exact action payoffs. Set current and previous strategies to uniform. For fixed positive η at most 1/320, multiply p_t by exp(−ηA(2q_t−q_{t−1})) and q_t by exp(ηAᵀ(2p_t−p_{t−1})), entrywise, and normalize each. The gap G is max_j(Aᵀp)_j−min_i(Aq)_i. In each class take the supremum over A of min_{1≤t≤T} G(p_t,q_t). The exponent is the supremum of powers r giving a bound O_η(T^{−r}) for this quantity. The all class is the full cube. The interior class requires a unique fully mixed equilibrium and η ≤ (216‖A‖₂+36)⁻¹.",
+    "status": "Open question",
+    "tex": "p_3^{\\mathrm{all}}(\\eta)=p_3^{\\mathrm{int}}(\\eta)=\\tfrac13",
+    "title": "How fast does optimistic multiplicative weights first reach low exploitability?",
+    "topic": "Optimization",
+    "where": "Section 6, Open Questions (optimal three-action exponents)",
+    "year": 2026
+  },
+  "source_versions": {
+    "lazarsfeldenergy": "2026-12-08",
+    "zoufirstpassage": "2026-12-17"
+  },
+  "sources": {
+    "lazarsfeldenergy": {
+      "authors": [
+        "John Lazarsfeld",
+        "Anas Barakat",
+        "Georgios Piliouras",
+        "Antonios Varvitsiotis",
+        "Andre Wibisono"
+      ],
+      "edition": "arXiv 2605.13242v2",
+      "pages": 97,
+      "sha256": "628afbec65a14cf124fb296b2920e1bc86aed926ad5088484f6948f190f253cb",
+      "title": "When and Why is Optimistic Multiplicative Weights Slow? The Geometry of Energy Dissipation",
+      "url": "https://arxiv.org/pdf/2605.13242v2",
+      "year": 2026
+    },
+    "zoufirstpassage": {
+      "authors": [
+        "Zhen Zou"
+      ],
+      "edition": "arXiv 2612.26146v2",
+      "pages": 40,
+      "sha256": "f0a675ae7b60168e36eb9e7f702d036ced68d0837dfaff6c1c280548e5d213ae",
+      "title": "Dimension-Dependent Best-Iterate Convergence of Optimistic Multiplicative Weights",
+      "url": "https://arxiv.org/pdf/2612.26146v2",
+      "year": 2026
+    }
+  }
+}

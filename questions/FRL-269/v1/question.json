@@ -1,0 +1,92 @@
+{
+  "context": {
+    "label": "Original formulation · September 2025 preprint, p. 8",
+    "url": "https://arxiv.org/pdf/2509.12026v1#page=8"
+  },
+  "edition": "2026.13",
+  "posed": "2025-09-15",
+  "question": {
+    "boundary": "Knowing the reward before policy construction allows the policy to summarize its history by accumulating that reward.",
+    "id": "FRL-269",
+    "lead": "The same demonstrations can be scored under many possible rewards. Can a learner efficiently find one policy whose return distribution matches the demonstrations across all of them?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>F</mi><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>π</mi><mo stretchy=\"true\">^</mo></mover><mo stretchy=\"false\">)</mo><mo>≤</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi>π</mi><mo>∈</mo><msub><mi mathvariant=\"normal\">Π</mi><mrow><mi mathvariant=\"normal\">N</mi><mi mathvariant=\"normal\">M</mi></mrow></msub></mrow></munder><mi>F</mi><mo stretchy=\"false\">(</mo><mi>π</mi><mo stretchy=\"false\">)</mo><mo>+</mo><mi>α</mi><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi>F</mi><mo stretchy=\"false\">(</mo><mi>π</mi><mo stretchy=\"false\">)</mo><mo>=</mo><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>r</mi><mo>∈</mo><mo stretchy=\"false\">[</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><msup><mo stretchy=\"false\">]</mo><mrow><mi>S</mi><mo>×</mo><mi>A</mi><mo>×</mo><mi>H</mi></mrow></msup></mrow></munder><msub><mi>W</mi><mn>1</mn></msub><mo stretchy=\"false\">(</mo><msubsup><mi>η</mi><mi>r</mi><mi>π</mi></msubsup><mo separator=\"true\">,</mo><msub><mover accent=\"true\"><mi>η</mi><mo stretchy=\"true\">^</mo></mover><mi>r</mi></msub><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">F(\\widehat\\pi)\\le\\inf_{\\pi\\in\\Pi_{\\rm NM}}F(\\pi)+\\alpha,\\quad F(\\pi)=\\sup_{r\\in[0,1]^{S\\times A\\times H}}W_1(\\eta_r^\\pi,\\widehat\\eta_r)</annotation></semantics></math>",
+    "meaning": "The authors ask for efficient optimization of Equation (12). Here the editorial convention requires an additive tolerance α in (0,H], runtime polynomial in the input length, 1/θ and 1/α, and polynomial-time evaluation of next-action probabilities. A supremum handles boundaries where rounding makes the objective discontinuous.",
+    "page": 8,
+    "paper": "robustreturn",
+    "progress": [
+      {
+        "id": "FRL-269-E1",
+        "note": "The same demonstrations estimate expert return laws uniformly over reward tables. A solution of Equation (12) then transfers the empirical guarantee to the true expert laws.",
+        "page": 7,
+        "paper": "robustreturn",
+        "where": "Section 5, Theorems 5.1 and 5.2"
+      },
+      {
+        "id": "FRL-269-E2",
+        "note": "For a known reward, RS-KT solves a polynomial-size linear program that tracks its discretized cumulative total as part of the state.",
+        "page": 6,
+        "paper": "robustreturn",
+        "where": "Section 4.3, Theorem 4.4 and Equation (10) on p. 7"
+      },
+      {
+        "id": "FRL-269-E3",
+        "note": "A finite specified menu has a linear program tracking one rounded total per reward. The product state space is exponential in the menu size.",
+        "page": 37,
+        "paper": "robustreturn",
+        "where": "Appendix C.4, Algorithm 4 and Equation (24)"
+      },
+      {
+        "id": "FRL-269-E4",
+        "note": "For two fixed distributions, subgradient search for a maximum projected Wasserstein-2 distance gives a local guarantee. Their global search can require exponentially many evaluations in dimension.",
+        "page": 8,
+        "paper": "maxslice",
+        "where": "Section 5.2, Proposition 6 and Remark 10"
+      }
+    ],
+    "related": [
+      "FRL-031",
+      "FRL-177",
+      "FRL-225"
+    ],
+    "revision": 1,
+    "setup": "Consider a finite-horizon tabular MDP with known rational transitions, state set S, action set A, horizon H, and a fixed initial state. The input includes N independent reward-free expert trajectories and a rational resolution θ in (0,1]. For each time-indexed reward table r in [0,1], let ηᵣ(π) be the law of its unrounded undiscounted total under policy π. Let η̂ᵣ be the empirical law on the demonstrations after rounding each entry of r to the nearest nonnegative multiple of θ at most 1, with a fixed tie rule. One reward-independent policy is compared with all randomized history-dependent policies. Use one-dimensional Wasserstein-1 distance.",
+    "status": "Open question",
+    "tex": "F(\\widehat\\pi)\\le\\inf_{\\pi\\in\\Pi_{\\rm NM}}F(\\pi)+\\alpha,\\quad F(\\pi)=\\sup_{r\\in[0,1]^{S\\times A\\times H}}W_1(\\eta_r^\\pi,\\widehat\\eta_r)",
+    "title": "Can a learner efficiently match return distributions without knowing the reward?",
+    "topic": "Imitation learning",
+    "where": "Section 5, question following Theorem 5.2 and Equation (12)",
+    "year": 2025
+  },
+  "source_versions": {
+    "maxslice": "2022-11",
+    "robustreturn": "2026-04"
+  },
+  "sources": {
+    "maxslice": {
+      "authors": [
+        "Sloan Nietert",
+        "Ritwik Sadhu",
+        "Ziv Goldfeld",
+        "Kengo Kato"
+      ],
+      "edition": "NeurIPS 2022",
+      "pages": 15,
+      "sha256": "b20ded63a53b42f84b2eda8b2b5f5302563a8c6000a89e5b9a2f243474c5fb95",
+      "title": "Statistical, Robustness, and Computational Guarantees for Sliced Wasserstein Distances",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/b4bc180bf09d513c34ecf66e53101595-Paper-Conference.pdf",
+      "year": 2022
+    },
+    "robustreturn": {
+      "authors": [
+        "Filippo Lazzati",
+        "Alberto Maria Metelli"
+      ],
+      "edition": "ICLR 2026",
+      "pages": 55,
+      "sha256": "bd61c95f0e0451712317530504200184df92252fca7f7592a7a8a9d18b3426dc",
+      "title": "Imitation Learning as Return Distribution Matching",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/83ae75c127e2a3ea3315379020f8c19f-Paper-Conference.pdf",
+      "year": 2026
+    }
+  }
+}

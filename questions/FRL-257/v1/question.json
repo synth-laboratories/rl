@@ -1,0 +1,90 @@
+{
+  "edition": "2026.13",
+  "posed": "2026-07-09",
+  "question": {
+    "boundary": "Giving the assistant the current preference or a separate message channel changes the information available to the learners.",
+    "id": "FRL-257",
+    "lead": "An informed player chooses an action that both earns reward and signals its private preference. How do the sizes of the two players’ action sets affect the cost of learning to use that signal?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>r</mi><mo separator=\"true\">,</mo><mtext> </mtext><msub><mi>θ</mi><mrow><mn>1</mn><mo>:</mo><mi>T</mi></mrow></msub></mrow></munder><mi mathvariant=\"double-struck\">E</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">[</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy=\"false\">)</mo><msub><mrow><mi mathvariant=\"normal\">OPT</mi><mo>⁡</mo></mrow><mi>T</mi></msub><mo>−</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><msub><mi>r</mi><mi>t</mi></msub><mo fence=\"true\">]</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\sup_{r,\\,\\theta_{1:T}}\\mathbb{E}\\!\\left[(1-e^{-1})\\operatorname{OPT}_T-\\sum_{t=1}^T r_t\\right]</annotation></semantics></math>",
+    "meaning": "Among pairs with a uniform polynomial runtime bound in N, M_H, M_A and T, what is the sharp dependence of the worst-case expected regret on M_H and M_A? The expectation includes all shared and private randomness. This version of the authors’ question fixes the (1−1/e) benchmark and the pre-game synchronization protocol of Theorem 4.2. The preference sequence remains oblivious.",
+    "page": 10,
+    "paper": "assistanceonline",
+    "progress": [
+      {
+        "id": "FRL-257-E1",
+        "note": "With a common decoder and a shared random signaling string, the paper bounds expected approximate regret by order M_A M_H √T plus M_H √(M_H M_A T) log(M_A T) log T.",
+        "page": 5,
+        "paper": "assistanceonline",
+        "where": "Theorem 4.2 and Appendix D.9, pp. 25–26"
+      },
+      {
+        "id": "FRL-257-E2",
+        "note": "Without that initial synchronization, the bound has a leading T to the three-quarters term with action factor M_H to the five-quarters times M_A to the three-quarters, plus M_A M_H √T and logarithmic factors.",
+        "page": 5,
+        "paper": "assistanceonline",
+        "where": "Theorem 4.1"
+      },
+      {
+        "id": "FRL-257-E3",
+        "note": "A centralized decision maker with the source’s full-information access achieves order M_H √(T log M_A) expected approximate regret.",
+        "page": 7,
+        "paper": "assistanceonline",
+        "where": "Proposition 5.1 and its proof on p. 22"
+      },
+      {
+        "id": "FRL-257-E4",
+        "note": "Two sequentially acting cooperative players attain square-root dependence on the product of action counts in the stochastic bandit setting with rewards depending only on the two actions.",
+        "page": 8,
+        "paper": "hierarchbandit",
+        "where": "Theorem 1"
+      }
+    ],
+    "related": [
+      "FRL-090",
+      "FRL-109",
+      "FRL-190"
+    ],
+    "revision": 1,
+    "setup": "Nature fixes T private preferences from a set of size N before play. In each round the human sees the preference and picks one of M_H≥2 actions. The assistant sees that action and responds with one of M_A actions. A fixed payoff table gives both agents the same reward in [0,1]. The human can evaluate every action pair at its observed preference. The assistant sees only the played actions and their reward. As in Theorem 4.2, the agents may share a decoder and an independent uniform flag of ⌈2 log(T)/log(M_H)⌉ human-action symbols. All in-game signals use ordinary human actions. Let OPT_T be the best hindsight reward of fixed maps from preference to human action and from human action to assistant action. Let r_t be the earned reward.",
+    "status": "Open question",
+    "tex": "\\sup_{r,\\,\\theta_{1:T}}\\mathbb{E}\\!\\left[(1-e^{-1})\\operatorname{OPT}_T-\\sum_{t=1}^T r_t\\right]",
+    "title": "How do more choices affect regret for a person and an assistant learning together?",
+    "topic": "Learning theory",
+    "where": "Section 7, Limitations and Extensions, first question",
+    "year": 2026
+  },
+  "source_versions": {
+    "assistanceonline": "2026-07-09",
+    "hierarchbandit": "2022-03"
+  },
+  "sources": {
+    "assistanceonline": {
+      "authors": [
+        "Nivasini Ananthakrishnan",
+        "Mark Bedaywi",
+        "Michael I. Jordan",
+        "Stuart Russell",
+        "Nika Haghtalab"
+      ],
+      "edition": "arXiv 2607.08012v1",
+      "pages": 31,
+      "sha256": "efd6bc8d029d797f213da648ee1a5b3a7f7e8dbfee019162ea2c6a325ff71269",
+      "title": "Provably Optimal Learning Algorithms for Assistance Games",
+      "url": "https://arxiv.org/pdf/2607.08012v1",
+      "year": 2026
+    },
+    "hierarchbandit": {
+      "authors": [
+        "Hsu Kao",
+        "Chen-Yu Wei",
+        "Vijay Subramanian"
+      ],
+      "edition": "ALT 2022",
+      "pages": 33,
+      "sha256": "a2508a69de9e594c96cd3da0d1d5be55ae8b5da58ae28c637c15b47217227654",
+      "title": "Decentralized Cooperative Reinforcement Learning with Hierarchical Information Structure",
+      "url": "https://proceedings.mlr.press/v167/kao22a/kao22a.pdf",
+      "year": 2022
+    }
+  }
+}

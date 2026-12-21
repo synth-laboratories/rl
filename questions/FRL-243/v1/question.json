@@ -1,0 +1,115 @@
+{
+  "edition": "2026.13",
+  "posed": "2026-11-10",
+  "question": {
+    "boundary": "Allowing separate models for different subsets changes the minimality property. Testing whether an intervention can be reward-optimal also changes the question.",
+    "id": "FRL-243",
+    "lead": "Different causal models can account for the same observed independences. Park and Lee ask for a fast test of whether one compatible model makes every target in a proposed intervention matter.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><mi>M</mi><mo>∈</mo><mo stretchy=\"false\">[</mo><mi>P</mi><mo stretchy=\"false\">]</mo><mo>:</mo><mspace width=\"1em\"/><mi>X</mi><mo>⊆</mo><msub><mrow><mi mathvariant=\"normal\">An</mi><mo>⁡</mo></mrow><msub><mi>M</mi><mover accent=\"true\"><mi>X</mi><mo stretchy=\"true\">‾</mo></mover></msub></msub><mo stretchy=\"false\">(</mo><mi>Y</mi><mo stretchy=\"false\">)</mo><mspace width=\"2em\"/><mtext>decidable in polynomial time</mtext></mrow><annotation encoding=\"application/x-tex\">\\exists M\\in[P]:\\quad X\\subseteq\\operatorname{An}_{M_{\\overline X}}(Y)\\qquad\\text{decidable in polynomial time}</annotation></semantics></math>",
+    "meaning": "Can one decide this property in time polynomial in the size of the supplied graph? In the equivalent graph test, one represented graph M must have a directed path from each target to Y after edges with arrowheads into X are removed. All paths must occur in that same graph.",
+    "page": 39,
+    "paper": "structuralbanditpark",
+    "progress": [
+      {
+        "id": "FRL-243-E1",
+        "note": "For one maximal ancestral graph, directed reachability after intervening characterizes minimality. The partial-graph test is equivalent to finding one represented graph passing this test for the entire target set.",
+        "page": 38,
+        "paper": "structuralbanditpark",
+        "where": "Proposition 7, with Theorem 4 on p. 31"
+      },
+      {
+        "id": "FRL-243-E2",
+        "note": "The earlier paper claimed a criterion based on pairs of paths. The later paper gives a counterexample showing that the proposed condition is insufficient to ensure that all paths can occur in a single compatible graph.",
+        "page": 6,
+        "paper": "parkmarkovequiv",
+        "where": "Theorem 2, reassessed by Park and Lee 2026, Remark 2 on p. 39"
+      },
+      {
+        "id": "FRL-243-E3",
+        "note": "An earlier search incorporates directed-path constraints into partial ancestral graphs. It can branch over exponentially many unresolved edge marks and does not give the requested polynomial-time test.",
+        "page": 5,
+        "paper": "borboudakispaths",
+        "where": "Section 4 and Algorithms 1–2 on p. 4"
+      },
+      {
+        "id": "FRL-243-E4",
+        "note": "Lists all graphs represented by a partial ancestral graph at polynomial cost per graph. The number of graphs examined before a valid witness or a negative decision can be exponential.",
+        "page": 7,
+        "paper": "wangmaglisting",
+        "where": "Theorems 2 and 3 and Algorithm 1 on p. 6"
+      }
+    ],
+    "related": [
+      "FRL-131",
+      "FRL-221",
+      "FRL-220"
+    ],
+    "revision": 1,
+    "setup": "Given a valid partial ancestral graph P on observed variables V, a reward node Y, and a set X of other observed variables, let [P] be the class of maximal ancestral graphs represented by P. Allow hidden confounding and exclude selection bias. No observational distribution is fixed. An intervention sets X to constants x. Write μˢ(x) for its mean reward under structural causal model S. Call X definitely minimal if one S compatible with P satisfies the following condition. For every proper subset Z of X there is an assignment x such that μˢ(x) differs from μˢ(x restricted to Z). The assignment may depend on Z.",
+    "status": "Open question",
+    "tex": "\\exists M\\in[P]:\\quad X\\subseteq\\operatorname{An}_{M_{\\overline X}}(Y)\\qquad\\text{decidable in polynomial time}",
+    "title": "Can one test whether every intervention target can matter in the same causal model?",
+    "topic": "Exploration",
+    "where": "Section 4.1.2, Remark 2, with Definition 17 and Proposition 7 on pp. 37–38",
+    "year": 2026
+  },
+  "source_versions": {
+    "borboudakispaths": "2012-06-27",
+    "parkmarkovequiv": "2025-12",
+    "structuralbanditpark": "2026-11-10",
+    "wangmaglisting": "2025-07"
+  },
+  "sources": {
+    "borboudakispaths": {
+      "authors": [
+        "Giorgos Borboudakis",
+        "Ioannis Tsamardinos"
+      ],
+      "edition": "arXiv 1206.6390v1",
+      "pages": 8,
+      "sha256": "b01029645fa0cab9bb7f126c414228c403c4f1f1c2ede1d249e7f8e3398dfa4b",
+      "title": "Incorporating Causal Prior Knowledge as Path-Constraints in Bayesian Networks and Maximal Ancestral Graphs",
+      "url": "https://arxiv.org/pdf/1206.6390v1",
+      "year": 2012
+    },
+    "parkmarkovequiv": {
+      "authors": [
+        "Min Woo Park",
+        "Andy Arditi",
+        "Elias Bareinboim",
+        "Sanghack Lee"
+      ],
+      "edition": "NeurIPS 2025",
+      "pages": 49,
+      "sha256": "2d21ff54d726c0b5202458ebebcdaf2ee1526e5fe57e4f395041346d3eb4257e",
+      "title": "Structural Causal Bandits under Markov Equivalence",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/8e7a9fa55aa7747061afb33b876396fa-Paper-Conference.pdf",
+      "year": 2025
+    },
+    "structuralbanditpark": {
+      "authors": [
+        "Min Woo Park",
+        "Sanghack Lee"
+      ],
+      "edition": "arXiv 2611.14066v1",
+      "pages": 152,
+      "sha256": "e7440d3d678483e0c5e6f26d2249ca54d586006ed58fad23f58e0f06fe17834b",
+      "title": "Generalizing Causal Decision-Making: Markov Equivalence, Transportability and Counterfactuals",
+      "url": "https://arxiv.org/pdf/2611.14066v1",
+      "year": 2026
+    },
+    "wangmaglisting": {
+      "authors": [
+        "Tian-Zuo Wang",
+        "Wen-Bo Du",
+        "Zhi-Hua Zhou"
+      ],
+      "edition": "ICML 2025",
+      "pages": 21,
+      "sha256": "1f3554e8b60f3c34cb35e5ad4f98a5b9979ab4bcf6f534bc29b33289a21384b4",
+      "title": "Polynomial-Delay MAG Listing with Novel Locally Complete Orientation Rules",
+      "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/wang25y/wang25y.pdf",
+      "year": 2025
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "context": {
+    "label": "Original formulation · March 2023 arXiv v1, p. 8",
+    "url": "https://arxiv.org/pdf/2303.08059v1#page=8"
+  },
+  "edition": "2026.13",
+  "posed": "2023-03-14",
+  "question": {
+    "boundary": "Using a simulator to choose the state and action of every transition changes how the learner obtains its data.",
+    "id": "FRL-272",
+    "lead": "Entropy regularization can make an approximately correct policy much easier to identify. Can a learner retain that advantage while paying only quadratic dependence on episode length and linear dependence on the number of states?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>N</mi><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mfrac><mrow><msup><mi>H</mi><mn>2</mn></msup><mi>S</mi><mi>A</mi></mrow><mrow><mi>λ</mi><mi>ε</mi></mrow></mfrac><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">N=\\widetilde O\\!\\left(\\frac{H^2 S A}{\\lambda\\varepsilon}\\right)</annotation></semantics></math>",
+    "meaning": "Can the learner stop within this many episodes with a policy meeting the value guarantee, jointly with probability at least 1−δ? The expression concerns the regularized objective. The fixed reward table follows the planning protocol in the authors’ treatment of that objective.",
+    "page": 9,
+    "paper": "fastentropy",
+    "progress": [
+      {
+        "id": "FRL-272-E1",
+        "note": "The two-phase bound has H⁸S⁴A/(λε) multiplied by a squared reward-scale factor, up to logarithms. For Shannon entropy the scale includes λ log A.",
+        "page": 43,
+        "paper": "fastentropy",
+        "where": "Theorem E.5 and the reward scale on p. 29"
+      },
+      {
+        "id": "FRL-272-E2",
+        "note": "For λ in (0,H], an episodic algorithm needs order H⁵S²A/(λε) episodes up to logarithms. A uniform KL reference makes its value gaps equal to those of the Shannon-entropy objective.",
+        "page": 41,
+        "paper": "demoregularized",
+        "where": "Theorem 5, with the model and sampling rule on pp. 36–37"
+      },
+      {
+        "id": "FRL-272-E3",
+        "note": "For ordinary unregularized policy identification in stage-dependent MDPs, the worst-case expected episode count has a cubic horizon and quadratic inverse-error lower bound in the theorem’s parameter range.",
+        "page": 9,
+        "paper": "episodicminimax",
+        "where": "Theorem 7"
+      },
+      {
+        "id": "FRL-272-E4",
+        "note": "In discounted tabular MDPs with a known reward table, generative queries achieve a sharp cubic effective-horizon rate with inverse-linear accuracy at fixed temperature. This rate counts separately queried transitions.",
+        "page": 3,
+        "paper": "liusharpkl",
+        "where": "Corollary 1 and Theorem 2, with the online question on p. 8"
+      }
+    ],
+    "related": [
+      "FRL-003",
+      "FRL-018",
+      "FRL-273"
+    ],
+    "revision": 1,
+    "setup": "Use a finite episodic Markov decision process with S states, A actions, H stages, a fixed start s₁ and unknown stage-dependent transitions. A deterministic stage reward table taking values in [0,1] is supplied. At each episode the learner chooses a policy using its previous observations and obtains a trajectory from s₁. A Markov policy’s regularized value is its expected total reward plus λ times the expected sum of Shannon entropies of its action distributions at visited states. For positive accuracy ε, failure probability δ∈(0,1) and positive weight λ, return a policy within ε of the optimal regularized value at s₁. Count all completed training episodes.",
+    "status": "Conjecture",
+    "tex": "N=\\widetilde O\\!\\left(\\frac{H^2 S A}{\\lambda\\varepsilon}\\right)",
+    "title": "Can entropy-regularized policy identification pay only a quadratic horizon cost?",
+    "topic": "Exploration",
+    "where": "Section 7, Optimal rate for entropy-regularized RL. Remark 4.3 on p. 7 defines the objective.",
+    "year": 2023
+  },
+  "source_versions": {
+    "demoregularized": "2024-05",
+    "episodicminimax": "2021-03",
+    "fastentropy": "2023-07",
+    "liusharpkl": "2026-11-10"
+  },
+  "sources": {
+    "demoregularized": {
+      "authors": [
+        "Daniil Tiapkin",
+        "Denis Belomestny",
+        "Daniele Calandriello",
+        "Éric Moulines",
+        "Alexey Naumov",
+        "Pierre Perrault",
+        "Michal Valko",
+        "Pierre Ménard"
+      ],
+      "edition": "ICLR 2024",
+      "pages": 65,
+      "sha256": "b22a2922ba5125a845c4324c1711cf51d92c09081f1ddecd353a6f3212164ac5",
+      "title": "Demonstration-Regularized RL",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/7b5d3047939b63ed97fcbbee23f8eb77-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "episodicminimax": {
+      "authors": [
+        "Omar Darwiche Domingues",
+        "Pierre Ménard",
+        "Emilie Kaufmann",
+        "Michal Valko"
+      ],
+      "edition": "ALT 2021 · PMLR 132",
+      "pages": 21,
+      "sha256": "4726b26823cc1b858a15cc6d3d9833b9b51d3984d8dac2b5a15f79c5905a3026",
+      "title": "Episodic Reinforcement Learning in Finite MDPs: Minimax Lower Bounds Revisited",
+      "url": "https://proceedings.mlr.press/v132/domingues21a/domingues21a.pdf",
+      "year": 2021
+    },
+    "fastentropy": {
+      "authors": [
+        "Daniil Tiapkin",
+        "Denis Belomestny",
+        "Daniele Calandriello",
+        "Éric Moulines",
+        "Rémi Munos",
+        "Alexey Naumov",
+        "Pierre Perrault",
+        "Yunhao Tang",
+        "Michal Valko",
+        "Pierre Ménard"
+      ],
+      "edition": "ICML 2023",
+      "pages": 61,
+      "sha256": "b8d9496f6ea096c026484051f07fb7b92d6ad146d85ea7ff9d48e3112a79d609",
+      "title": "Fast Rates for Maximum Entropy Exploration",
+      "url": "https://proceedings.mlr.press/v202/tiapkin23a/tiapkin23a.pdf",
+      "year": 2023
+    },
+    "liusharpkl": {
+      "authors": [
+        "Andrew Liu"
+      ],
+      "edition": "arXiv 2611.13480v1",
+      "pages": 22,
+      "sha256": "c810b718d89da10974493b696b6437b11985202f1f396e5a55c1d761122d6ba1",
+      "title": "Sharp Sample Complexity of KL-Regularized Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2611.13480v1",
+      "year": 2026
+    }
+  }
+}

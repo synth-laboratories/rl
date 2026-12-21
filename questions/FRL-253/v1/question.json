@@ -1,0 +1,105 @@
+{
+  "context": {
+    "label": "Original formulation · 2018 preprint, p. 9",
+    "url": "https://arxiv.org/pdf/1806.07838v1#page=9"
+  },
+  "edition": "2026.13",
+  "posed": "2018-06-20",
+  "question": {
+    "boundary": "The alternating recursion uses the same offspring law for both players and the same deterministic depth cutoff for every terminal payoff.",
+    "id": "FRL-253",
+    "lead": "Increasing the search depth changes the root win probability in a randomly branching game. Can a single branching law preserve infinitely many leaf win probabilities while changing others?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><mtext> </mtext><mi mathvariant=\"script\">L</mi><mo stretchy=\"false\">(</mo><mi>M</mi><mo stretchy=\"false\">)</mo><mo>:</mo><mspace width=\"1em\"/><mi>f</mi><mo>≢</mo><mrow><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">d</mi></mrow><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi mathvariant=\"normal\">∣</mi><mo stretchy=\"false\">{</mo><mi>x</mi><mo>∈</mo><mo stretchy=\"false\">[</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo stretchy=\"false\">]</mo><mo>:</mo><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>x</mi><mo stretchy=\"false\">}</mo><mi mathvariant=\"normal\">∣</mi><mo>=</mo><mi mathvariant=\"normal\">∞</mi></mrow><annotation encoding=\"application/x-tex\">\\exists\\,\\mathcal L(M):\\quad f\\not\\equiv\\mathrm{id},\\qquad |\\{x\\in[0,1]:f(x)=x\\}|=\\infty</annotation></semantics></math>",
+    "meaning": "Does a single offspring law give a nonidentity backup with infinitely many fixed points? The source notes that interior analyticity and pairing under R would force these points to accumulate at both endpoints.",
+    "page": 9,
+    "paper": "randomminimax",
+    "progress": [
+      {
+        "id": "FRL-253-E1",
+        "note": "A mixture of one-child and three-child nodes already gives examples with several isolated fixed points.",
+        "page": 6,
+        "paper": "randomminimax",
+        "where": "Section 2, Figure 2.1"
+      },
+      {
+        "id": "FRL-253-E2",
+        "note": "For independent uniform terminal values and a nonidentity backup, the limiting law has atoms at exactly the fixed points unstable from at least one side. This identifies which fixed points matter for that limit.",
+        "page": 4,
+        "paper": "randomminimax",
+        "where": "Theorem 1.2, continued on PDF p. 5"
+      },
+      {
+        "id": "FRL-253-E3",
+        "note": "For constant branching, the backup has a single interior fixed point, and the scaled root value has a nondegenerate limit near the corresponding quantile.",
+        "page": 3,
+        "paper": "regularminimax",
+        "where": "Section 1, Theorem 1 and preceding paragraph"
+      },
+      {
+        "id": "FRL-253-E4",
+        "note": "A later model proves fixed-point properties for the payoff distribution on regular trees with independent edge rewards. Its path payoffs and distributional map differ from independent terminal Bernoulli draws.",
+        "page": 2,
+        "paper": "noisyminimax",
+        "where": "Theorem 1.4, with the model on p. 1"
+      }
+    ],
+    "related": [
+      "FRL-094",
+      "FRL-183",
+      "FRL-254"
+    ],
+    "revision": 1,
+    "setup": "Draw a Galton–Watson tree cut off at even depth 2n. At every internal node the number of children has the same positive-integer distribution M and is independent of the other counts. There is no moment assumption. Each leaf independently takes value zero with probability x and one otherwise, independently of the tree. Back up minima at even levels and maxima at odd levels, with zero interpreted as a win for the first player. Put G(z)=E[z^M] and R(z)=1−G(z). The two-level backup is f=R∘R. If f fixes x, then the root has win probability x at every even depth under that leaf law.",
+    "status": "Open question",
+    "tex": "\\exists\\,\\mathcal L(M):\\quad f\\not\\equiv\\mathrm{id},\\qquad |\\{x\\in[0,1]:f(x)=x\\}|=\\infty",
+    "title": "Can deeper minimax lookahead preserve infinitely many win probabilities?",
+    "topic": "Planning",
+    "where": "Section 2.2, Question 5",
+    "year": 2018
+  },
+  "source_versions": {
+    "noisyminimax": "2026-05-12",
+    "randomminimax": "2019-12-06",
+    "regularminimax": "2005-12-21"
+  },
+  "sources": {
+    "noisyminimax": {
+      "authors": [
+        "Omer Angel",
+        "Gourab Ray",
+        "Yinon Spinka"
+      ],
+      "edition": "arXiv 2605.11539v1",
+      "pages": 34,
+      "sha256": "c65243da87550b65b59de63b2481b5d91f8f27cd5831546b0430f14a62759272",
+      "title": "A noisy min-max game on trees",
+      "url": "https://arxiv.org/pdf/2605.11539v1",
+      "year": 2026
+    },
+    "randomminimax": {
+      "authors": [
+        "James B. Martin",
+        "Roman Stasiński"
+      ],
+      "edition": "Combinatorics, Probability and Computing 29(3), accepted manuscript",
+      "pages": 31,
+      "sha256": "01e2e3c8d5c247add91f4afdf1f705a7b649dc50924901be4f70194f9db3b2f1",
+      "title": "Minimax functions on Galton-Watson trees",
+      "url": "https://ora.ox.ac.uk/objects/uuid%3A36b8d532-627e-4e4a-8df5-422d58fb3dc1/files/m836206c3dcd9b848d762e42506d39607",
+      "year": 2019
+    },
+    "regularminimax": {
+      "authors": [
+        "Tämur Ali Khan",
+        "Luc Devroye",
+        "Ralph Neininger"
+      ],
+      "edition": "Electronic Communications in Probability 10",
+      "pages": 9,
+      "sha256": "8538bd439745053f7c039d866ce20e7bf346bedd34bd5194cef39d4e2be6f2d1",
+      "title": "A Limit Law for the Root Value of Minimax Trees",
+      "url": "https://luc.devroye.org/ECP-2005-1760.pdf",
+      "year": 2005
+    }
+  }
+}

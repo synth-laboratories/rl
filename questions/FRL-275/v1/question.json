@@ -1,0 +1,97 @@
+{
+  "context": {
+    "label": "Original formulation · February 2025 preprint, p. 84",
+    "url": "https://arxiv.org/pdf/2502.05672v1#page=84"
+  },
+  "edition": "2026.13",
+  "posed": "2025-02-08",
+  "question": {
+    "boundary": "A guarantee for every fixed iteration or convergence to one particular policy would answer a different question.",
+    "id": "FRL-275",
+    "lead": "Hindsight training can use the goal a rollout reached as a new label. Štrupl and colleagues ask whether a little transition noise can make the eventual policy put substantial weight on actions that were suboptimal in the deterministic environment.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>P</mi><mo>→</mo><msub><mi>P</mi><mn>0</mn></msub></mrow></munder><mtext> </mtext><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi>π</mi><mo>∈</mo><mi>L</mi><mo stretchy=\"false\">(</mo><mi>P</mi><mo stretchy=\"false\">)</mo></mrow></munder><mi>π</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msub><mi>O</mi><msub><mi>P</mi><mn>0</mn></msub></msub><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>∣</mo><mi>x</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">\\lim_{P\\to P_0}\\ \\inf_{\\pi\\in L(P)}\\pi\\bigl(O_{P_0}(x)\\mid x\\bigr)=1</annotation></semantics></math>",
+    "meaning": "Does this hold for every such environment, fixed initialization and critical command x? At P0, x is critical when the initial policy visits the command with positive probability and the separate segment conditioning event has positive probability. O contains all actions that can start an optimal policy for x at P0. The transition laws converge in the maximum one-norm over state-action pairs. The formula groups tied actions and takes the long-run limit for each P before reducing the noise.",
+    "page": 84,
+    "paper": "commandstability",
+    "progress": [
+      {
+        "id": "FRL-275-E1",
+        "note": "The limit holds if the reset distribution covers every critical command. It also holds if each critical command has just one optimal action.",
+        "page": 49,
+        "paper": "commandstability",
+        "where": "Section 7, Theorem 25 and Theorem 31 on p. 64"
+      },
+      {
+        "id": "FRL-275-E2",
+        "note": "The optimal-action mass is continuous at deterministic kernels after each fixed positive number of updates, without reset coverage or uniqueness. The theorem fixes the iteration count before varying the transition law.",
+        "page": 34,
+        "paper": "commandstability",
+        "where": "Section 6.2, Theorem 16"
+      },
+      {
+        "id": "FRL-275-E3",
+        "note": "Mixing each update with a fixed positive share ε of uniform action choice gives continuity without either assumption. The reference optimal-action mass is 1−ε(1−|O|/|A|).",
+        "page": 73,
+        "paper": "commandstability",
+        "where": "Section 8, Theorem 34"
+      },
+      {
+        "id": "FRL-275-E4",
+        "note": "At a fixed stochastic kernel, the same idealized update can fail to distinguish goals enough to approach an optimal policy. This result gives nonoptimality at nonzero noise without determining how the gap behaves as the noise vanishes.",
+        "page": 4,
+        "paper": "hindsightdivergence",
+        "where": "Sections 4–5, Lemma 4.1 and following example"
+      }
+    ],
+    "related": [
+      "FRL-012",
+      "FRL-045",
+      "FRL-156"
+    ],
+    "revision": 1,
+    "setup": "Take a finite MDP with transition law P, a fixed goal label for each state and a finite maximum horizon. A reset draws a command x=(s,h,g) from a fixed distribution with h positive, and gives success if the label after exactly h actions is g. Fix a fully supported tabular policy for the initial iterate, common to all P. Each population update uses all contiguous nonempty segments of the current policy's rollouts, with weights proportional to their expected occurrence counts. At x the new policy is the distribution of first actions conditional on a segment starting at s, lasting h steps and ending with label g. Use a uniform action distribution when that event has probability zero. Vary only P about a deterministic reference P0, and let L(P) be the set of accumulation points of the policy iterates.",
+    "status": "Open question",
+    "tex": "\\lim_{P\\to P_0}\\ \\inf_{\\pi\\in L(P)}\\pi\\bigl(O_{P_0}(x)\\mid x\\bigr)=1",
+    "title": "Can hindsight training stay near optimal when deterministic moves become slightly noisy?",
+    "topic": "Optimization",
+    "where": "Section 10.2, relative continuity beyond the special cases of Theorems 25 and 31",
+    "year": 2025
+  },
+  "source_versions": {
+    "commandstability": "2025-11-11",
+    "hindsightdivergence": "2022-05-13"
+  },
+  "sources": {
+    "commandstability": {
+      "authors": [
+        "Miroslav Štrupl",
+        "Oleg Szehr",
+        "Francesco Faccio",
+        "Dylan R. Ashley",
+        "Rupesh Kumar Srivastava",
+        "Jürgen Schmidhuber"
+      ],
+      "edition": "arXiv 2502.05672v2",
+      "pages": 115,
+      "sha256": "828677a7d6b4c2ca6a66766b2ffa09eb6f293fc3fc4808f7132a1517934d2194",
+      "title": "On the Convergence and Stability of Upside-Down Reinforcement Learning, Goal-Conditioned Supervised Learning, and Online Decision Transformers",
+      "url": "https://arxiv.org/pdf/2502.05672v2",
+      "year": 2025
+    },
+    "hindsightdivergence": {
+      "authors": [
+        "Miroslav Štrupl",
+        "Francesco Faccio",
+        "Dylan R. Ashley",
+        "Jürgen Schmidhuber",
+        "Rupesh Kumar Srivastava"
+      ],
+      "edition": "arXiv 2205.06595v1",
+      "pages": 9,
+      "sha256": "276b5ed8ebae8df5221c1607c2839987eeec4b60f34f7d369d29922d1b4085dc",
+      "title": "Upside-Down Reinforcement Learning Can Diverge in Stochastic Environments With Episodic Resets",
+      "url": "https://arxiv.org/pdf/2205.06595v1",
+      "year": 2022
+    }
+  }
+}

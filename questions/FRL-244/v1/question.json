@@ -1,0 +1,92 @@
+{
+  "edition": "2026.13",
+  "posed": "2026-10-10",
+  "question": {
+    "boundary": "The same controller must attain the exact expected-reward threshold in each candidate environment. The problem uses known model tables with no prior over the environment choice.",
+    "id": "FRL-244",
+    "lead": "A larger controller can make robust planning easier to certify in blind environments. Bovy and colleagues ask whether a memory threshold can yield NP-completeness with general observation kernels.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><mi>π</mi><mo>∈</mo><msub><mi mathvariant=\"normal\">Π</mi><mi>m</mi></msub><mo>:</mo><mspace width=\"1em\"/><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mn>1</mn><mo>≤</mo><mi>i</mi><mo>≤</mo><mi>n</mi></mrow></munder><msub><mi mathvariant=\"double-struck\">E</mi><mrow><msub><mi>M</mi><mi>i</mi></msub><mo separator=\"true\">,</mo><mi>π</mi></mrow></msub><mo fence=\"false\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">[</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>H</mi><mo>−</mo><mn>1</mn></mrow></munderover><msub><mi>R</mi><mi>i</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>s</mi><mi>t</mi></msub><mo separator=\"true\">,</mo><msub><mi>a</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo fence=\"false\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">]</mo><mo>≥</mo><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">\\exists\\pi\\in\\Pi_m:\\quad\\min_{1\\le i\\le n}\\mathbb{E}_{M_i,\\pi}\\Big[\\sum_{t=0}^{H-1}R_i(s_t,a_t)\\Big]\\ge B</annotation></semantics></math>",
+    "meaning": "Is there a uniform lower bound on m in terms of n or other model parameters that makes this promised decision problem NP-complete for general observations? The supplied cap may exceed the lower bound and remains polynomially bounded.",
+    "page": 8,
+    "paper": "bovymemory",
+    "progress": [
+      {
+        "id": "FRL-244-E1",
+        "note": "For blind environments the promise that m is at least n yields NP-completeness. For each fixed rational α strictly between zero and one, the promise m≥αn yields completeness for the existential theory of the reals.",
+        "page": 8,
+        "paper": "bovymemory",
+        "where": "Lemma 7.5 and Theorem 7.6"
+      },
+      {
+        "id": "FRL-244-E2",
+        "note": "With general observation kernels, the promise m≥n yields completeness for the existential theory of the reals.",
+        "page": 8,
+        "paper": "bovymemory",
+        "where": "Proposition 7.7"
+      },
+      {
+        "id": "FRL-244-E3",
+        "note": "For a single POMDP and a supplied polynomial memory cap, a deterministic controller can attain the constrained optimum. The decision problem is NP-complete.",
+        "page": 5,
+        "paper": "bovymemory",
+        "where": "Lemma 4.6"
+      },
+      {
+        "id": "FRL-244-E4",
+        "note": "The exact unary-horizon threshold problem with general history-dependent policies is PSPACE-complete. That policy class places no cap on the controller’s memory.",
+        "page": 7,
+        "paper": "binaryhorizon",
+        "where": "Theorem 1"
+      }
+    ],
+    "related": [
+      "FRL-017",
+      "FRL-207",
+      "FRL-208"
+    ],
+    "revision": 1,
+    "setup": "The input gives n finite POMDPs on common state, action and observation sets, with rational model tables and unary horizon H. The controller knows all tables. A hidden environment is fixed for the whole episode. The controller starts from a shared initial memory law. At each time it draws an action from its memory and current observation, then updates memory using those inputs and the action. Both kernels may depend on time. The input supplies a cap m, polynomially bounded in the model encoding length, and rational threshold B. Write Πₘ for the allowed randomized controllers.",
+    "status": "Open question",
+    "tex": "\\exists\\pi\\in\\Pi_m:\\quad\\min_{1\\le i\\le n}\\mathbb{E}_{M_i,\\pi}\\Big[\\sum_{t=0}^{H-1}R_i(s_t,a_t)\\Big]\\ge B",
+    "title": "Can a memory threshold make robust POMDP planning NP-complete?",
+    "topic": "Partial observability",
+    "where": "Section 7.2, paragraph after Proposition 7.7",
+    "year": 2026
+  },
+  "source_versions": {
+    "binaryhorizon": "2026-11-13",
+    "bovymemory": "2026-10-10"
+  },
+  "sources": {
+    "binaryhorizon": {
+      "authors": [
+        "Léonard Brice",
+        "Filip Cano",
+        "Krishnendu Chatterjee",
+        "Thomas A. Henzinger",
+        "Stefanie Muroya"
+      ],
+      "edition": "NeurIPS 2026 · arXiv 2605.07537v2",
+      "pages": 33,
+      "sha256": "53b58c01b8ea41c6e44e08281a4450afe71f62f713d718b39c831b1d57829550",
+      "title": "Multi-Environment POMDPs with Finite-Horizon Objectives",
+      "url": "https://arxiv.org/pdf/2605.07537v2",
+      "year": 2026
+    },
+    "bovymemory": {
+      "authors": [
+        "Eline M. Bovy",
+        "Caleb Probine",
+        "Marnix Suilen",
+        "Ufuk Topcu",
+        "Nils Jansen"
+      ],
+      "edition": "arXiv 2610.15010v1",
+      "pages": 45,
+      "sha256": "158c581f922b4363e73e46e2fb37460e25b18d9b82cbc64803eabcf9e0052ed1",
+      "title": "On the Complexity Gap Between POMDPs and Multi-Environment POMDPs",
+      "url": "https://arxiv.org/pdf/2610.15010v1",
+      "year": 2026
+    }
+  }
+}

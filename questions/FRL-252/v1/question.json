@@ -1,0 +1,103 @@
+{
+  "edition": "2026.13",
+  "posed": "2026-05-06",
+  "question": {
+    "boundary": "Revealing the disturbances, supplying a stabilizing observer or imposing uniformly bounded outputs changes the information or trajectory class.",
+    "id": "FRL-252",
+    "lead": "A model-based observer can provide forecasts with uniformly bounded errors even when the observations grow. Pai and Zheng ask whether past observations can supply the same kind of forecast when the system has unknown oscillatory modes.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mn>1</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mi>T</mi></mrow></munder><mi mathvariant=\"normal\">∥</mi><msub><mi>y</mi><mi>t</mi></msub><mo>−</mo><msub><mover accent=\"true\"><mi>y</mi><mo stretchy=\"true\">~</mo></mover><mi>t</mi></msub><mi mathvariant=\"normal\">∥</mi><mo>=</mo><mi>O</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mo stretchy=\"false\">(</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>2</mn><mo>+</mo><mi>T</mi><mo stretchy=\"false\">)</mo><msup><mo stretchy=\"false\">)</mo><mi>b</mi></msup><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\max_{1\\le t\\le T}\\|y_t-\\widetilde y_t\\|=O\\!\\left((\\log(2+T))^b\\right)</annotation></semantics></math>",
+    "meaning": "Can a causal hint rule attain this bound for a fixed exponent b against every allowed disturbance sequence, without knowing either matrix or the oscillation frequencies? Constants may depend on fixed system bounds. This residual condition would give polylogarithmic squared-loss regret against the benchmark through Theorem 2.",
+    "page": 8,
+    "paper": "paitdynamics",
+    "progress": [
+      {
+        "id": "FRL-252-E1",
+        "note": "Finite-memory predictive least squares gives polylogarithmic regret if the maximum hint error grows at most polylogarithmically. A stable observer using the true matrices supplies a bounded-error hint.",
+        "page": 6,
+        "paper": "paitdynamics",
+        "where": "Theorem 2 and Corollary 1"
+      },
+      {
+        "id": "FRL-252-E2",
+        "note": "High-order differencing gives bounded hint errors for real spectra, including bounded-size Jordan blocks. A single fixed polynomial cannot cancel every possible oscillatory mode on the unit circle.",
+        "page": 8,
+        "paper": "paitdynamics",
+        "where": "Theorem 4 and Section 4.2"
+      },
+      {
+        "id": "FRL-252-E3",
+        "note": "A predictor combining spectral features and autoregression covers complex modes with polylogarithmic cumulative loss when observed inputs generate uniformly bounded outputs in a noiseless model.",
+        "page": 28,
+        "paper": "ranmiloarchive",
+        "where": "Theorem 22 and Assumption 2 on p. 4"
+      },
+      {
+        "id": "FRL-252-E4",
+        "note": "Online least squares attains polylogarithmic regret for a partially observed system under the stated stochastic assumptions. It competes against the Kalman predictor.",
+        "page": 10,
+        "paper": "ghaimarginal",
+        "where": "Theorem 8"
+      }
+    ],
+    "related": [
+      "FRL-130",
+      "FRL-165",
+      "FRL-251"
+    ],
+    "revision": 1,
+    "setup": "Let xₜ₊₁=Axₜ+wₜ and yₜ=Cxₜ+vₜ from x₀=0. The pair (A,C) is observable and unknown. The spectral radius of A is at most one, with bounded Jordan block size and possible nonreal unit-modulus modes. Each round the learner chooses its hint ỹₜ from y₁,…,yₜ₋₁. After it commits to the prediction, an adversary selects the bounded disturbances wₜ₋₁ and vₜ, and the learner observes yₜ. There is no horizon-independent bound on the outputs. The regret benchmark is the best fixed gain L in hindsight with ‖L‖≤κ and (κ,γ)-strongly stable A−LC, using the same observed sequence.",
+    "status": "Open question",
+    "tex": "\\max_{1\\le t\\le T}\\|y_t-\\widetilde y_t\\|=O\\!\\left((\\log(2+T))^b\\right)",
+    "title": "Can past observations give a reliable hint for unknown oscillatory modes?",
+    "topic": "Partial observability",
+    "where": "Section 4.2, Complex Marginal Eigenvalues",
+    "year": 2026
+  },
+  "source_versions": {
+    "ghaimarginal": "2020-07",
+    "paitdynamics": "2026-05-06",
+    "ranmiloarchive": "2026-11-05"
+  },
+  "sources": {
+    "ghaimarginal": {
+      "authors": [
+        "Udaya Ghai",
+        "Holden Lee",
+        "Karan Singh",
+        "Cyril Zhang",
+        "Yi Zhang"
+      ],
+      "edition": "COLT 2020",
+      "pages": 44,
+      "sha256": "13fbc070580dc5cd46dae04dd87d2647e51e76fd871e00f818c49b1ef7021eb2",
+      "title": "No-Regret Prediction in Marginally Stable Systems",
+      "url": "https://proceedings.mlr.press/v125/ghai20a/ghai20a.pdf",
+      "year": 2020
+    },
+    "paitdynamics": {
+      "authors": [
+        "Chih-Fan Pai",
+        "Yang Zheng"
+      ],
+      "edition": "arXiv 2605.04364v1",
+      "pages": 28,
+      "sha256": "bc6770b18f04cda6b4c25226a150b75a9cb49d125a95d5a38b2cd6c407120ef5",
+      "title": "Online Nonstochastic Prediction: Logarithmic Regret via Predictive Online Least Squares",
+      "url": "https://arxiv.org/pdf/2605.04364v1",
+      "year": 2026
+    },
+    "ranmiloarchive": {
+      "authors": [
+        "Yuval Ran-Milo",
+        "Angelos Assos",
+        "Elad Hazan"
+      ],
+      "edition": "arXiv 2607.02050v3",
+      "pages": 41,
+      "sha256": "d5e1ef5854d746606aa12465aa04ed76e32aa0932b2b3ad2f19f6c0d0765e674",
+      "title": "A Memory Efficient Unified Algorithm for Online Learning of Linear Dynamical Systems",
+      "url": "https://arxiv.org/pdf/2607.02050v3",
+      "year": 2026
+    }
+  }
+}

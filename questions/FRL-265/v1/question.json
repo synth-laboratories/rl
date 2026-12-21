@@ -1,0 +1,115 @@
+{
+  "context": {
+    "label": "Earlier broader approximation question · Yalamanchili and Bhaskara, AISTATS 2026 §1.1 p. 2",
+    "url": "https://raw.githubusercontent.com/mlresearch/v300/main/assets/yalamanchili26a/yalamanchili26a.pdf#page=2"
+  },
+  "edition": "2026.13",
+  "posed": "2026-12-09",
+  "question": {
+    "boundary": "The round-trip interpretation counts decisions with identical final budgets. Primitive execution time with variable option duration and time to visit every state give different objectives.",
+    "id": "FRL-265",
+    "lead": "Suppose an agent explores by choosing uniformly among moves and shortcuts. Balic asks whether a polynomial-time algorithm can choose a fixed number of shortcuts whose average round-trip time is within a constant factor of the best achievable with that budget.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∣</mi><mi>F</mi><mi mathvariant=\"normal\">∣</mi><mo>=</mo><mi>k</mi><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi>K</mi><mo stretchy=\"false\">(</mo><mi>G</mi><mo>+</mo><mi>F</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>A</mi><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mi>S</mi><mo>⊆</mo><mi>C</mi><mo stretchy=\"false\">(</mo><mi>G</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mtext> </mtext><mi mathvariant=\"normal\">∣</mi><mi>S</mi><mi mathvariant=\"normal\">∣</mi><mo>=</mo><mi>k</mi></mrow></munder><mi>K</mi><mo stretchy=\"false\">(</mo><mi>G</mi><mo>+</mo><mi>S</mi><mo stretchy=\"false\">)</mo><mspace width=\"2em\"/><mo stretchy=\"false\">(</mo><mi>A</mi><mtext> universal</mtext><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">|F|=k,\\qquad K(G+F)\\le A\\min_{S\\subseteq C(G),\\ |S|=k} K(G+S)\\qquad (A\\text{ universal})</annotation></semantics></math>",
+    "meaning": "The running time must be polynomial in the full input with k variable. For a uniform-neighbor walk, mean round-trip time over all distinct state pairs is proportional to total resistance at a fixed number of edges. In the exploration interpretation, a shortcut is a pair of opposite deterministic point options and either direction counts as one decision.",
+    "page": 13,
+    "paper": "balickirchhoff",
+    "progress": [
+      {
+        "id": "FRL-265-E1",
+        "note": "For each fixed budget of at least two, the exact greedy rule has an unbounded final-cost ratio on some graphs, even with an optimal choice of the remaining edges after the first greedy step. Its gain fraction on the same family approaches one.",
+        "page": 2,
+        "paper": "balickirchhoff",
+        "where": "Section 1.1, Theorems 1–2 and Corollary 1"
+      },
+      {
+        "id": "FRL-265-E2",
+        "note": "A polynomial-time method for simple graphs uses at most twice the budget times one plus an accuracy parameter. Its final resistance bound has both a multiplicative factor and an additive term of n times n minus one.",
+        "page": 20,
+        "paper": "yalaresistances",
+        "where": "Theorem 5.1"
+      },
+      {
+        "id": "FRL-265-E3",
+        "note": "An earlier algorithm obtains a factor of four plus an accuracy parameter by adding on the order of k log k edges, for fixed accuracy, and allows parallel edges.",
+        "page": 6,
+        "paper": "yalaaugment",
+        "where": "Theorem 2 on p. 2 and proof in §4 on p. 6"
+      },
+      {
+        "id": "FRL-265-E4",
+        "note": "Exact optimization is NP-hard. This hardness result leaves constant-factor approximation with the original budget possible.",
+        "page": 2,
+        "paper": "kooijresistance",
+        "where": "Theorem 2"
+      }
+    ],
+    "related": [
+      "FRL-157",
+      "FRL-158",
+      "FRL-264"
+    ],
+    "revision": 1,
+    "setup": "Input a finite connected simple undirected graph G=(V,E) with at least two vertices and unit resistance on every edge. Let C(G) be all missing unordered vertex pairs, and let k be an input integer from zero to the size of C(G). Output a set F of exactly k distinct pairs in C(G). Write K(H) for the sum over all unordered pairs of vertices of their effective resistance in H, defined by treating each edge as a unit resistor. The benchmark is the smallest K(G+S) over sets S of exactly k admissible additions. The approximation factor must be independent of the graph and k.",
+    "status": "Open question",
+    "tex": "|F|=k,\\qquad K(G+F)\\le A\\min_{S\\subseteq C(G),\\ |S|=k} K(G+S)\\qquad (A\\text{ universal})",
+    "title": "Can a fixed shortcut budget approximate the shortest average round trip?",
+    "topic": "Optimization",
+    "where": "Section 7, open problem 5, first algorithmic question",
+    "year": 2026
+  },
+  "source_versions": {
+    "balickirchhoff": "2026-12-09",
+    "kooijresistance": "2023-10",
+    "yalaaugment": "2026-05",
+    "yalaresistances": "2026-12-07"
+  },
+  "sources": {
+    "balickirchhoff": {
+      "authors": [
+        "Nikola Balic"
+      ],
+      "edition": "arXiv 2612.14559v1",
+      "pages": 19,
+      "sha256": "2c9ccecc943a3ce2a1e58bfb0cec418ab8b6c266729dc8e2dbbd8738ca43508a",
+      "title": "Unbounded Cost-Ratio Gaps and Cost–Gain Separation for Greedy Kirchhoff-Index Edge Augmentation",
+      "url": "https://arxiv.org/pdf/2612.14559v1",
+      "year": 2026
+    },
+    "kooijresistance": {
+      "authors": [
+        "Robert E. Kooij",
+        "Massimo A. Achterberg"
+      ],
+      "edition": "Operations Research Letters",
+      "pages": 5,
+      "sha256": "8458070347bb3238c88e5c79565ba86490229240dd5522eae77bc614193bf32e",
+      "title": "Minimizing the effective graph resistance by adding links is NP-hard",
+      "url": "https://pure.tudelft.nl/ws/portalfiles/portal/163265615/1_s2.0_S0167637723001669_main.pdf",
+      "year": 2023
+    },
+    "yalaaugment": {
+      "authors": [
+        "Prasanth Yalamanchili",
+        "Aditya Bhaskara"
+      ],
+      "edition": "AISTATS 2026",
+      "pages": 20,
+      "sha256": "1075dfb7242ecc7df2af0e28550e41e1bd8d813be99b62f624c19de0ec618f37",
+      "title": "Clustering-Based Edge Augmentation for Minimizing the Kirchhoff Index",
+      "url": "https://raw.githubusercontent.com/mlresearch/v300/main/assets/yalamanchili26a/yalamanchili26a.pdf",
+      "year": 2026
+    },
+    "yalaresistances": {
+      "authors": [
+        "Prasanth Yalamanchili",
+        "Aditya Bhaskara"
+      ],
+      "edition": "arXiv 2612.12105v1",
+      "pages": 38,
+      "sha256": "6a46fb4d3fad0620cff8112b041939ec1b8eea5cfd226ef416b7b2252d79e577",
+      "title": "Graph Augmentation for Minimizing Effective Resistances using Column Subset Selection",
+      "url": "https://arxiv.org/pdf/2612.12105v1",
+      "year": 2026
+    }
+  }
+}
