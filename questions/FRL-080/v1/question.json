@@ -1,0 +1,103 @@
+{
+  "edition": "2026.7",
+  "posed": "2026-09-14",
+  "question": {
+    "boundary": "This concerns the mean error after reaching stationarity at fixed α. A decreasing step schedule changes the limiting experiment.",
+    "id": "FRL-080",
+    "lead": "Using the same step size indefinitely can leave a systematic error after transients have passed. When does that error shrink only as the square root of the step size?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>α</mi><mo>↓</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi mathvariant=\"double-struck\">E</mi><msubsup><mi>θ</mi><mi mathvariant=\"normal\">∞</mi><mrow><mo stretchy=\"false\">(</mo><mi>α</mi><mo stretchy=\"false\">)</mo></mrow></msubsup><mo>−</mo><msup><mi>θ</mi><mo>∗</mo></msup></mrow><msqrt><mi>α</mi></msqrt></mfrac><mo mathvariant=\"normal\">≠</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">\\lim_{\\alpha\\downarrow 0}\\frac{\\mathbb E\\theta_\\infty^{(\\alpha)}-\\theta^*}{\\sqrt{\\alpha}}\\ne 0</annotation></semantics></math>",
+    "meaning": "The limit exists. Within the nonlinear directional regime, what additional structural conditions on H and Σₕ are necessary for it to be nonzero? The conditions should be checkable from the directional update and the noise covariance. Restricting to nonlinear H sharpens the authors’ necessity question.",
+    "page": 26,
+    "paper": "steadyapproximation",
+    "progress": [
+      {
+        "id": "FRL-080-E1",
+        "note": "The limiting scaled stationary mean gives the coefficient. Positive definite long-run noise covariance and a nonsingleton Fenchel subdifferential or superdifferential at zero in a coordinate of H suffice.",
+        "page": 16,
+        "paper": "steadyapproximation",
+        "where": "Equation (14) and Corollary 2"
+      },
+      {
+        "id": "FRL-080-E2",
+        "note": "For independent noise, a coordinate with the same property at zero and nonsingular noise suffice. Differentiability of the mean map at the fixed point makes the square-root coefficient vanish.",
+        "page": 15,
+        "paper": "nonsmoothcoupling",
+        "where": "Theorem 3, pp. 15–16"
+      },
+      {
+        "id": "FRL-080-E3",
+        "note": "For asynchronous Q-learning, tied optimal actions and positive definite equilibrium-noise covariance force square-root bias under the paper’s behavior-policy conditions.",
+        "page": 23,
+        "paper": "steadyapproximation",
+        "where": "Corollary 5"
+      },
+      {
+        "id": "FRL-080-E4",
+        "note": "With smooth Markovian updates, the first-order bias is linear in the step size. Its coefficient separates memory, curvature and their interaction.",
+        "page": 7,
+        "paper": "colludingbias",
+        "where": "Theorem 4.6"
+      }
+    ],
+    "related": [
+      "FRL-061",
+      "FRL-079",
+      "FRL-022"
+    ],
+    "revision": 1,
+    "setup": "Run θₜ₊₁ = θₜ + α(T̃(Xₜ,θₜ) − θₜ) in finite dimensions with constant α and an exogenous, uniformly ergodic Markov chain Xₜ. The random map T̃ is uniformly Lipschitz and bounded at θ∗. Its stationary mean T is contractive, with fixed point θ∗ and one-sided directional derivative H there. For small α assume the joint chain converges to a unique stationary law, with geometric 2-Wasserstein convergence of the iterate marginal after the mixing threshold in Assumption 3. Let θ∞⁽ᵅ⁾ have that stationary marginal and let Σₕ be the long-run covariance of T̃(Xₜ,θ∗) − θ∗, possibly singular. Work in the nonlinear H regime under Assumptions 1–3 and 5.",
+    "status": "Open question",
+    "tex": "\\lim_{\\alpha\\downarrow 0}\\frac{\\mathbb E\\theta_\\infty^{(\\alpha)}-\\theta^*}{\\sqrt{\\alpha}}\\ne 0",
+    "title": "When does a fixed learning rate leave a square-root bias?",
+    "topic": "Optimization",
+    "where": "Section 9, necessary conditions for bias",
+    "year": 2026
+  },
+  "source_versions": {
+    "colludingbias": "2024-12",
+    "nonsmoothcoupling": "2026-09-12",
+    "steadyapproximation": "2026-09-14"
+  },
+  "sources": {
+    "colludingbias": {
+      "authors": [
+        "Dongyan Lucy Huo",
+        "Yixuan Zhang",
+        "Yudong Chen",
+        "Qiaomin Xie"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 64,
+      "sha256": "82cc16902d1d7dc519e1a94cce83af95eb18d450304b453acf8a00ef41b99959",
+      "title": "The Collusion of Memory and Nonlinearity in Stochastic Approximation With Constant Stepsize",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/2676109d49d1eb26d6bc584a8f556305-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "nonsmoothcoupling": {
+      "authors": [
+        "Yixuan Zhang",
+        "Dongyan (Lucy) Huo",
+        "Yudong Chen",
+        "Qiaomin Xie"
+      ],
+      "edition": "arXiv 2404.06023v3",
+      "pages": 77,
+      "sha256": "2dbc5cc55372f7dce6353ed7c050c4bc7acc087c5935a1bd3a4dc6dd0c7de7d6",
+      "title": "Prelimit Coupling and Steady-State Convergence of Constant-stepsize Nonsmooth Contractive SA",
+      "url": "https://arxiv.org/pdf/2404.06023v3",
+      "year": 2026
+    },
+    "steadyapproximation": {
+      "authors": [
+        "Yixuan Zhang",
+        "Qiaomin Xie"
+      ],
+      "edition": "arXiv 2609.14922v1",
+      "pages": 56,
+      "sha256": "bda5ca7913306db78b78238cd77cb41bf8ad1757f274add1fc52a174f3952bfc",
+      "title": "Steady-State Convergence of Stochastic Approximation",
+      "url": "https://arxiv.org/pdf/2609.14922v1",
+      "year": 2026
+    }
+  }
+}

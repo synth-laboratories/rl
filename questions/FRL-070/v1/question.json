@@ -1,0 +1,108 @@
+{
+  "context": {
+    "label": "Original formulation · October 2025 preprint, p. 14",
+    "url": "https://arxiv.org/pdf/2510.24700v1#page=14"
+  },
+  "edition": "2026.7",
+  "posed": "2025-10-28",
+  "question": {
+    "boundary": "Choosing the second action for information changes the fixed-reference sampling rule.",
+    "id": "FRL-070",
+    "lead": "A greedy learner trains from comparisons between its current policy and a fixed reference. Its regret can grow logarithmically in the number of rounds for preference classes of bounded complexity. The bound has an exponential factor as the penalty for departing from the reference weakens.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">g</mi></mrow><mrow><mi mathvariant=\"normal\">G</mi><mi mathvariant=\"normal\">P</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>f</mi><mo stretchy=\"false\">(</mo><mi>η</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msub><mi>d</mi><mrow><mi mathvariant=\"normal\">G</mi><mi mathvariant=\"normal\">P</mi></mrow></msub><mo stretchy=\"false\">(</mo><mn>1</mn><mo separator=\"true\">,</mo><mi mathvariant=\"script\">P</mi><mo separator=\"true\">,</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo>+</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>N</mi><mi>T</mi><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\mathrm{Reg}_{\\rm GP}(T)\\le f(\\eta)\\bigl(d_{\\rm GP}(1,\\mathcal P,T)+\\log(1/\\delta)\\bigr)\\log(NT/\\delta)</annotation></semantics></math>",
+    "meaning": "Can this rule satisfy the bound with probability at least 1−δ for η positive, T≥2 and any δ in (0,1), with log f(η) = o(η)? Require one f for all realizable instances, reference policies and likelihood-maximizing fits. The finite full-support setting and squared-width dimension d_GP with λ=1 specify the general-preference branch of the authors’ question.",
+    "page": 21,
+    "paper": "greedypreferencewu",
+    "progress": [
+      {
+        "id": "FRL-070-E1",
+        "note": "The original greedy method gives a logarithmic-in-rounds bound times the preference class dimension, with an exponential factor in the inverse penalty weight.",
+        "page": 6,
+        "paper": "greedypreferencewu",
+        "where": "Theorem 1, with explicit factors on p. 30"
+      },
+      {
+        "id": "FRL-070-E2",
+        "note": "With equilibrium initialization and the same later updates, the dimension-dependent prefactor is order η exp(η). A second bound removes the dimension and adds a logarithm in the number of rounds and a larger exponential factor.",
+        "page": 11,
+        "paper": "greedypreferencewang",
+        "where": "Theorem 2, with Algorithm 2 on p. 10"
+      },
+      {
+        "id": "FRL-070-E3",
+        "note": "An informative choice of the second action gives a bound linear in η up to logarithms and class complexity.",
+        "page": 11,
+        "paper": "greedypreferencewang",
+        "where": "Corollary 2"
+      },
+      {
+        "id": "FRL-070-E4",
+        "note": "A lower bound exhibits an exponential comparison cost for a different iterative policy update based on mirror descent.",
+        "page": 6,
+        "paper": "preferencenan",
+        "where": "Proposition 3.2"
+      }
+    ],
+    "related": [
+      "FRL-059",
+      "FRL-069",
+      "FRL-060"
+    ],
+    "revision": 1,
+    "setup": "Contexts are independent draws from a fixed law. The learner observes Bernoulli comparisons from a known finite class P of size N. Reversing the pair gives complementary win probabilities. On a finite action set the reference assigns positive mass to every action. Algorithm 1 starts both policies at the reference and samples actions independently given the context. It then fits any maximum-likelihood model in P and deploys its equilibrium policy as the first player. The second player continues to sample from the reference. The game payoff is the win probability minus the first player's KL to the reference plus the second player's KL, weighted by 1/η. Regret sums the gap between the true game value and the true payoff against a minimizing best response.",
+    "status": "Open question",
+    "tex": "\\mathrm{Reg}_{\\rm GP}(T)\\le f(\\eta)\\bigl(d_{\\rm GP}(1,\\mathcal P,T)+\\log(1/\\delta)\\bigr)\\log(NT/\\delta)",
+    "title": "Must greedy preference learning pay an exponential cost?",
+    "topic": "Learning theory",
+    "where": "Appendix A.2, first listed direction",
+    "year": 2025
+  },
+  "source_versions": {
+    "greedypreferencewang": "2026-09-20",
+    "greedypreferencewu": "2025-12",
+    "preferencenan": "2026-10-23"
+  },
+  "sources": {
+    "greedypreferencewang": {
+      "authors": [
+        "Zichen Wang",
+        "Haoyang Hong",
+        "Huazheng Wang"
+      ],
+      "edition": "arXiv 2609.13564v2",
+      "pages": 37,
+      "sha256": "df9af5418fadcbefcbbb6f3ee5c71298a894131b8ce20b9d5ec958e39609ba3d",
+      "title": "When Greedy Sampling Explores: KL-Regularized Contextual Bandits without Eluder-Dimension Dependence",
+      "url": "https://arxiv.org/pdf/2609.13564v2",
+      "year": 2026
+    },
+    "greedypreferencewu": {
+      "authors": [
+        "Di Wu",
+        "Chengshuai Shi",
+        "Jing Yang",
+        "Cong Shen"
+      ],
+      "edition": "NeurIPS 2025",
+      "pages": 35,
+      "sha256": "6f350668d50a7734535080ff5b7c4f05ae9ca5adf8aeaa29bbe2ee0c2124f259",
+      "title": "Greedy Sampling Is Provably Efficient for RLHF",
+      "url": "https://papers.neurips.cc/paper_files/paper/2025/file/9b8b97be7dc3364562a576701599822f-Paper-Conference.pdf",
+      "year": 2025
+    },
+    "preferencenan": {
+      "authors": [
+        "Tianlong Nan",
+        "Xiaopeng Li",
+        "Christian Kroer",
+        "Tianyi Lin"
+      ],
+      "edition": "arXiv 2606.01382v3",
+      "pages": 59,
+      "sha256": "622d61b371109f71724fb822a9bc312efdeeb14b796770178ef142672780cf8b",
+      "title": "Efficient Exploration for Iterative Nash Preference Optimization",
+      "url": "https://arxiv.org/pdf/2606.01382v3",
+      "year": 2026
+    }
+  }
+}

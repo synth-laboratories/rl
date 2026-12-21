@@ -2,9 +2,9 @@
 
 [Research library](https://frontierrltheory.com/) · [Open questions](https://frontierrltheory.com/?scope=open#questions) · [Results](https://frontierrltheory.com/results) · [Data](https://frontierrltheory.com/data)
 
-Edition 2026.6 · Reviewed 21 Dec 2026
+Edition 2026.7 · Reviewed 21 Dec 2026
 
-The 64 questions come from the reinforcement learning literature. **48** have no listed answer, **13** have a FrontierRL Lean submission and **3** have an answer published elsewhere. The original question files preserve the literature review at the time of each revision.
+The 86 questions come from the reinforcement learning literature. **70** have no listed answer, **13** have a FrontierRL Lean submission and **3** have an answer published elsewhere. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -178,7 +178,33 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-062](questions/FRL-062/v1/) | [Can a constrained learner save a factor of the effective horizon?](questions/FRL-062/v1/) | Planning | Open question |
 | [FRL-063](questions/FRL-063/v1/) | [How much can occasional steering increase visits to a rare state?](questions/FRL-063/v1/) | Exploration | Conjecture |
 | [FRL-064](questions/FRL-064/v1/) | [Is a cycle as slow as any regular graph for parallel exploration?](questions/FRL-064/v1/) | Markov chains | Conjecture |
+| [FRL-065](questions/FRL-065/v1/) | [Can the fastest walk mix with just one logarithmic factor?](questions/FRL-065/v1/) | Markov chains | Open question |
+| [FRL-066](questions/FRL-066/v1/) | [Can ordinary mixing time bound visits to a rare set under steering?](questions/FRL-066/v1/) | Markov chains | Conjecture |
+| [FRL-067](questions/FRL-067/v1/) | [Do parallel walks still speed up coverage without reversibility?](questions/FRL-067/v1/) | Markov chains | Open question |
+| [FRL-068](questions/FRL-068/v1/) | [How much data reveals the long-run variance of rewards?](questions/FRL-068/v1/) | Markov chains | Open question |
+| [FRL-069](questions/FRL-069/v1/) | [How much do repeated demonstrations reveal about hidden rewards?](questions/FRL-069/v1/) | Imitation learning | Open question |
+| [FRL-070](questions/FRL-070/v1/) | [Must greedy preference learning pay an exponential cost?](questions/FRL-070/v1/) | Learning theory | Open question |
+| [FRL-071](questions/FRL-071/v1/) | [How many noisy payoffs reveal which actions an equilibrium uses?](questions/FRL-071/v1/) | Learning theory | Open question |
+| [FRL-072](questions/FRL-072/v1/) | [Can independent players learn a strict equilibrium at the optimal rate?](questions/FRL-072/v1/) | Learning theory | Open question |
+| [FRL-073](questions/FRL-073/v1/) | [Does Thompson sampling stay fast when a game has several equilibria?](questions/FRL-073/v1/) | Learning theory | Open question |
+| [FRL-074](questions/FRL-074/v1/) | [Can a grid planner beat a factor of 1.5 with fewer robots?](questions/FRL-074/v1/) | Planning | Open question |
+| [FRL-075](questions/FRL-075/v1/) | [Can a few robots take optimal routes through any grid maze?](questions/FRL-075/v1/) | Planning | Conjecture |
+| [FRL-076](questions/FRL-076/v1/) | [How hard is it to tell whether every step of a plan could be necessary?](questions/FRL-076/v1/) | Planning | Open question |
+| [FRL-077](questions/FRL-077/v1/) | [Can a learner handle long memory when hidden states are noisy?](questions/FRL-077/v1/) | Partial observability | Open question |
+| [FRL-078](questions/FRL-078/v1/) | [How much does a longer episode cost when the dynamics are smooth?](questions/FRL-078/v1/) | Learning theory | Open question |
+| [FRL-079](questions/FRL-079/v1/) | [How long does quantile TD take to approach its target?](questions/FRL-079/v1/) | Optimization | Open question |
+| [FRL-080](questions/FRL-080/v1/) | [When does a fixed learning rate leave a square-root bias?](questions/FRL-080/v1/) | Optimization | Open question |
+| [FRL-081](questions/FRL-081/v1/) | [Can reusing the same trajectories save a horizon factor in policy evaluation?](questions/FRL-081/v1/) | Learning theory | Open question |
+| [FRL-082](questions/FRL-082/v1/) | [Can an offline learner use trajectories from a mix of policies?](questions/FRL-082/v1/) | Learning theory | Open question |
+| [FRL-083](questions/FRL-083/v1/) | [Can imitation avoid a horizon penalty if the model fits the expert’s values?](questions/FRL-083/v1/) | Imitation learning | Open question |
+| [FRL-084](questions/FRL-084/v1/) | [Can an efficient learner match optimal regret with one score per episode?](questions/FRL-084/v1/) | Learning theory | Open question |
+| [FRL-085](questions/FRL-085/v1/) | [How many recordings suffice when two players act almost alike?](questions/FRL-085/v1/) | Representation learning | Open question |
+| [FRL-086](questions/FRL-086/v1/) | [Which predictive features can remain stable despite being suboptimal?](questions/FRL-086/v1/) | Representation learning | Open question |
 
 Open questions and conjectures reflect a dated literature search. A conjecture includes a proposed answer by the original authors. Further evidence may change either label.
 
-[Literature catalogue](data/catalogue.json) · [BibTeX](data/sources.bib) · [Verification](VERIFICATION.md) · [Contributing](CONTRIBUTING.md)
+[Full edition ZIP](https://frontierrltheory.com/downloads/frontierrl-2026.7.zip) · [Latest complete JSON](https://frontierrltheory.com/downloads/catalogue.json) · [Question index](data/catalogue.json) · [BibTeX](data/sources.bib) · [Verification](VERIFICATION.md) · [Contributing](CONTRIBUTING.md)
+
+The ZIP includes the complete schema 1 catalogue. From edition 2026.7, the GitHub index uses schema 2. It lists each question’s path and SHA-256 digest alongside the digest of the complete catalogue. Every revision and its sources remain available in this repository.
+
+To reconstruct the complete JSON offline, read the indexed files in order, collect each `question` into `questions` and merge their `sources` by key into `papers`. Use `schema` 1 with the index’s `edition` and `as_of`. Serialize as compact UTF-8 JSON with sorted object keys, unescaped Unicode and one final newline.

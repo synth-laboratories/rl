@@ -1,0 +1,112 @@
+{
+  "context": {
+    "label": "Original formulation · 27 May 2024 preprint, p. 10",
+    "url": "https://arxiv.org/pdf/2405.16809v1#page=10"
+  },
+  "edition": "2026.7",
+  "posed": "2024-05-27",
+  "question": {
+    "boundary": "Resampling a logger independently at each decision changes the distribution of full trajectories.",
+    "id": "FRL-082",
+    "lead": "A stored dataset may combine runs from several controllers. Can their combined coverage support learning when the log omits which controller generated each run?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>n</mi><mo>=</mo><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>H</mi><mo separator=\"true\">,</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>m</mi><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">∣</mi><mi>A</mi><mi mathvariant=\"normal\">∣</mi><mo separator=\"true\">,</mo><mi>C</mi><mo separator=\"true\">,</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>ε</mi><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>2</mn><mo>+</mo><mi>B</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">n=\\operatorname{poly}(H,d,m,|A|,C,1/\\varepsilon,\\log(2+B),\\log(1/\\delta))</annotation></semantics></math>",
+    "meaning": "Can a learner use at most this many trajectories to return a policy within ε of optimal expected total reward with probability at least 1−δ, uniformly over the number of states? Computation is unrestricted. The finite-state exact-realizability case and the unlabeled one-time choice of logger per episode specify the mixture extension for this question.",
+    "page": 10,
+    "paper": "trajectorycomplete",
+    "progress": [
+      {
+        "id": "FRL-082-E1",
+        "note": "A tighter analysis gives Õ(C³H⁷d³/ε²) full trajectories for policy optimization with one unknown Markov logger and all-policy coverage.",
+        "page": 5,
+        "paper": "trajectorycolt",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-082-E2",
+        "note": "A later preprint gives a method using polynomially many arithmetic operations under exact all-policy realizability, all-policy coverage and complete trajectories from one unknown Markov logger.",
+        "page": 3,
+        "paper": "trajectoryefficient",
+        "where": "Assumption 2.2 and Theorem 2.4"
+      },
+      {
+        "id": "FRL-082-E3",
+        "note": "A lower bound allows a logging distribution formed from a policy mixture in a discounted model. The observations are independent one-step transitions.",
+        "page": 4,
+        "paper": "offlinebarriers",
+        "where": "Theorem 1.2, continued on p. 5"
+      }
+    ],
+    "related": [
+      "FRL-081",
+      "FRL-018",
+      "FRL-052"
+    ],
+    "revision": 1,
+    "setup": "Use a finite layered H-stage MDP with fixed start, finite actions and rewards in [0,1]. Every Markov policy has exactly linear action values in d features of norm at most one, with coefficient norms bounded by B. Each independent episode starts by drawing a logger from an unknown mixture of at most m Markov policies and follows it to the end. Record all states, actions and rewards through the terminal state, with access to features for all actions at logged and deployment states. The mixture labels and component action probabilities are hidden. If μₕ is the logged state-action law and dₕ(π) is the law for policy π, a supplied C satisfies dₕ(π) ≤ Cμₕ pointwise for every stage and Markov policy. The coverage bound applies to the combined law.",
+    "status": "Open question",
+    "tex": "n=\\operatorname{poly}(H,d,m,|A|,C,1/\\varepsilon,\\log(2+B),\\log(1/\\delta))",
+    "title": "Can an offline learner use trajectories from a mix of policies?",
+    "topic": "Learning theory",
+    "where": "Section 6, limitations on the data collection policy",
+    "year": 2024
+  },
+  "source_versions": {
+    "offlinebarriers": "2022-08-30",
+    "trajectorycolt": "2026-06",
+    "trajectorycomplete": "2024-12",
+    "trajectoryefficient": "2026-11-08"
+  },
+  "sources": {
+    "offlinebarriers": {
+      "authors": [
+        "Dylan J. Foster",
+        "Akshay Krishnamurthy",
+        "David Simchi-Levi",
+        "Yunzong Xu"
+      ],
+      "edition": "arXiv 2111.10919v2",
+      "pages": 42,
+      "sha256": "acffa785e92dd4f4f3f3d3dbf36363eaa58e84bbf865b697591aa4258012b314",
+      "title": "Offline Reinforcement Learning: Fundamental Barriers for Value Function Approximation",
+      "url": "https://arxiv.org/pdf/2111.10919v2",
+      "year": 2022
+    },
+    "trajectorycolt": {
+      "authors": [
+        "Volodymyr Tkachuk",
+        "Csaba Szepesvári",
+        "Xiaoqi Tan"
+      ],
+      "edition": "COLT 2026",
+      "pages": 34,
+      "sha256": "3a0846b65b54dea50f4b674143d053f2d859957625aa904c3f4433ae906b0192",
+      "title": "Trajectory Data Suffices for Statistically Efficient Policy Evaluation in Fixed-Horizon Offline RL with Linear q^π-Realizability and Concentrability",
+      "url": "https://raw.githubusercontent.com/mlresearch/v336/main/assets/tkachuk26a/tkachuk26a.pdf",
+      "year": 2026
+    },
+    "trajectorycomplete": {
+      "authors": [
+        "Volodymyr Tkachuk",
+        "Gellért Weisz",
+        "Csaba Szepesvári"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 46,
+      "sha256": "295c83560d6006758507f44a141bdc256c979130112cd862ec5fdec9eb8f1830",
+      "title": "Trajectory Data Suffices for Statistically Efficient Learning in Offline RL with Linear q^π-Realizability and Concentrability",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/97aa3f6600add4b521e1f2ae297653ad-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "trajectoryefficient": {
+      "authors": [
+        "Zhijie Zheng"
+      ],
+      "edition": "arXiv 2611.11423v1",
+      "pages": 25,
+      "sha256": "4db26ace7cb49d0dd10508f00a7fae535faebf5ee8cbeff08d99f24dd8d6b75f",
+      "title": "Computationally Efficient Offline Policy Optimization with All-Policy Linear Realizability",
+      "url": "https://arxiv.org/pdf/2611.11423v1",
+      "year": 2026
+    }
+  }
+}

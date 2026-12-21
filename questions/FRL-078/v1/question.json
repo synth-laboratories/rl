@@ -1,0 +1,85 @@
+{
+  "context": {
+    "label": "Sobolev formulation · October 2026 preprint, p. 28",
+    "url": "https://arxiv.org/pdf/2610.34045v1#page=28"
+  },
+  "edition": "2026.7",
+  "posed": "2026-10-25",
+  "question": {
+    "boundary": "Fixing H before letting T grow, replacing trajectories with simulator queries, or bounding total reward per episode by one changes the rate comparison.",
+    "id": "FRL-078",
+    "lead": "Smoothness lets an agent learn about nearby states and actions from a single visit. The sharp rate is known when episodes have fixed length. How does that rate change when the horizon grows along with the number of episodes?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"fraktur\">R</mi><mo stretchy=\"false\">(</mo><mi>T</mi><mo separator=\"true\">,</mo><mi>H</mi><mo stretchy=\"false\">)</mo><mo>=</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi mathvariant=\"normal\">A</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">g</mi></mrow></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>M</mi><mo separator=\"true\">,</mo><mrow><mi mathvariant=\"normal\">A</mi><mi mathvariant=\"normal\">d</mi><mi mathvariant=\"normal\">v</mi></mrow></mrow></munder><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">g</mi></mrow><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">\\mathfrak R(T,H)=\\inf_{\\mathrm{Alg}}\\sup_{M,\\mathrm{Adv}}\\mathbb E[\\mathrm{Reg}(T)]</annotation></semantics></math>",
+    "meaning": "Determine the minimax expected cumulative regret up to logarithmic factors in T and H, and give a learner that attains it. Fix the dimensions, smoothness, kernel and norm bounds. Require comparison constants uniform in T and H. This is the horizon and episode part of the authors’ joint question, with unrestricted computation.",
+    "page": 31,
+    "paper": "sobolevregret",
+    "progress": [
+      {
+        "id": "FRL-078-E1",
+        "note": "For fixed kernel and norm parameters, the upper bound scales as H³ times T to the larger of eA and eB, up to logs. Here eA = (ν + dA)/(2ν + dA) and eB = (ν + dA + 3dS/2)/(2ν + dA + 2dS).",
+        "page": 28,
+        "paper": "sobolevregret",
+        "where": "Theorem 7.1 and equation (7.3)"
+      },
+      {
+        "id": "FRL-078-E2",
+        "note": "The lower bound is the larger of cA times T to the power eA and cB times floor(H/2) times T to the power eB. The positive constants cA and cB are independent of H and T. The episode exponent therefore matches for fixed H.",
+        "page": 30,
+        "paper": "sobolevregret",
+        "where": "Theorem 7.2 and equation (7.4)"
+      },
+      {
+        "id": "FRL-078-E3",
+        "note": "A separate locally linear method obtains sublinear episode regret and polynomial horizon dependence for mildly smooth Bellman operators. Its episode power and smoothness model differ from the Sobolev minimax comparison.",
+        "page": 8,
+        "paper": "locallysmooth",
+        "where": "Section 4, Theorem 4"
+      }
+    ],
+    "related": [
+      "FRL-003",
+      "FRL-083",
+      "FRL-052"
+    ],
+    "revision": 1,
+    "setup": "Use an episodic MDP with H ≥ 2 steps, T ≥ 2 episodes and unit cubes of fixed positive dimensions dS and dA for states and actions. The learner knows H, T, the normalized Sobolev kernel of smoothness ν and norm bounds Br and Bp. It observes states and rewards in [0,1] as it acts. At each stage the mean reward has RKHS norm at most Br. At stages before the last, each Lebesgue transition density section as a function of the current state and action has RKHS norm at most Bp. Fix Br positive and Bp above the norm of the constant-one function. Before each episode an adversary chooses the observed start using earlier trajectories and private randomness. Regret sums gaps to the optimal expected total reward from each start.",
+    "status": "Open question",
+    "tex": "\\mathfrak R(T,H)=\\inf_{\\mathrm{Alg}}\\sup_{M,\\mathrm{Adv}}\\mathbb E[\\mathrm{Reg}(T)]",
+    "title": "How much does a longer episode cost when the dynamics are smooth?",
+    "topic": "Learning theory",
+    "where": "Section 8, joint minimax dependence",
+    "year": 2026
+  },
+  "source_versions": {
+    "locallysmooth": "2024-12",
+    "sobolevregret": "2026-11-07"
+  },
+  "sources": {
+    "locallysmooth": {
+      "authors": [
+        "Davide Maran",
+        "Alberto Maria Metelli",
+        "Matteo Papini",
+        "Marcello Restelli"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 44,
+      "sha256": "0849343428989872ba4769a45e8219f25035494e27e57c6e000a991e35b92746",
+      "title": "Local Linearity: the Key for No-regret Reinforcement Learning in Continuous MDPs",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/8ac80f6cdd1fffc43a4ba4ba49f40186-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "sobolevregret": {
+      "authors": [
+        "Haichen Hu",
+        "David Simchi-Levi"
+      ],
+      "edition": "arXiv 2610.34045v2",
+      "pages": 113,
+      "sha256": "af7fec7a0c4524a2a8777f0debbdd02e5b5da67b82cbb38a5ee870e994a9bf81",
+      "title": "Minimax Regret for Sobolev Kernel-Based Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2610.34045v2",
+      "year": 2026
+    }
+  }
+}

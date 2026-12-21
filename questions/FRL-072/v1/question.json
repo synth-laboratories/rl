@@ -1,0 +1,103 @@
+{
+  "context": {
+    "label": "Original formulation · 24 February 2025 arXiv v1, p. 13",
+    "url": "https://arxiv.org/pdf/2502.17625v1#page=13"
+  },
+  "edition": "2026.7",
+  "posed": "2025-02-24",
+  "question": {
+    "boundary": "Direct choice of both actions lets one learner query any matrix entry and recover the established centralized benchmark.",
+    "id": "FRL-072",
+    "lead": "Two players can learn a stable pair of actions by playing the game. How many rounds do they need when each sees only their own move and payoff?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>T</mi><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">[</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo mathvariant=\"normal\">≠</mo><msup><mi>i</mi><mo>∗</mo></msup></mrow></munder><msubsup><mi mathvariant=\"normal\">Δ</mi><mi>i</mi><mrow><mo>−</mo><mn>2</mn></mrow></msubsup><mo>+</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo mathvariant=\"normal\">≠</mo><msup><mi>j</mi><mo>∗</mo></msup></mrow></munder><mo stretchy=\"false\">(</mo><msubsup><mi mathvariant=\"normal\">Δ</mi><mi>j</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msubsup><msup><mo stretchy=\"false\">)</mo><mrow><mo>−</mo><mn>2</mn></mrow></msup><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">]</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">T=\\widetilde O\\!\\left(\\Bigl[\\sum_{i\\ne i^*}\\Delta_i^{-2}+\\sum_{j\\ne j^*}(\\Delta&#x27;_j)^{-2}\\Bigr]\\log(1/\\delta)\\right)</annotation></semantics></math>",
+    "meaning": "Can the reports be jointly correct with probability at least 1−δ for every supplied budget T above this instance-dependent threshold? The learners do not know the gaps or the equilibrium. The common fixed budget and bounded payoff model specify a version of the authors’ strongly uncoupled question.",
+    "page": 14,
+    "paper": "uncoupledregret",
+    "progress": [
+      {
+        "id": "FRL-072-E1",
+        "note": "Tsallis-INF in self-play identifies the pair at constant confidence using the sum of inverse gaps divided by the smallest gap. Independent repetitions raise confidence given a suitable run length.",
+        "page": 10,
+        "paper": "uncoupledregret",
+        "where": "Theorem 8 and Section 4.3, pp. 10–11"
+      },
+      {
+        "id": "FRL-072-E2",
+        "note": "MidSearch and verification attain the sum of inverse squared gaps up to logarithms when one learner can directly sample a chosen row and column together.",
+        "page": 3,
+        "paper": "strictmidsearch",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-072-E3",
+        "note": "A related adversarial guarantee measures a single player’s cumulative payoff deficit against the best pure security value.",
+        "page": 5,
+        "paper": "puremaximin",
+        "where": "Section 2, Pure-Strategy Maximin Regret"
+      }
+    ],
+    "related": [
+      "FRL-071",
+      "FRL-073",
+      "FRL-060"
+    ],
+    "revision": 1,
+    "setup": "An unknown n-by-m zero-sum payoff matrix M has a strict pure equilibrium (i*, j*) of value v. The row player maximizes and the column player minimizes. Put Δᵢ=v−M(i,j*) for i≠i* and Δ′ⱼ=M(i*,j)−v for j≠j*. In each round the simultaneous moves (i,j) give a fresh payoff in [−1,1] of conditional mean M(i,j), with opposite signs. Each learner uses its own action set, local actions and payoffs, private randomness, and the public clock, T and δ. There is no prior joint-action protocol, shared randomness or opponent-side input. Each learner must guarantee sublinear expected external regret at the supplied horizon T uniformly over nonanticipating opponents. In self-play, each reports its own equilibrium action after T rounds.",
+    "status": "Open question",
+    "tex": "T=\\widetilde O\\!\\left(\\Bigl[\\sum_{i\\ne i^*}\\Delta_i^{-2}+\\sum_{j\\ne j^*}(\\Delta'_j)^{-2}\\Bigr]\\log(1/\\delta)\\right)",
+    "title": "Can independent players learn a strict equilibrium at the optimal rate?",
+    "topic": "Learning theory",
+    "where": "Section 6, final paragraph",
+    "year": 2025
+  },
+  "source_versions": {
+    "puremaximin": "2026-02-06",
+    "strictmidsearch": "2024-05",
+    "uncoupledregret": "2025-06"
+  },
+  "sources": {
+    "puremaximin": {
+      "authors": [
+        "Shinji Ito",
+        "Haipeng Luo",
+        "Arnab Maiti",
+        "Taira Tsuchiya",
+        "Yue Wu"
+      ],
+      "edition": "arXiv 2602.06348v1",
+      "pages": 27,
+      "sha256": "a24e1b60b1c182fea73a44d5a654ae88e2d8745e13baddbf5586a3edd31b3fd1",
+      "title": "Adversarial Learning in Games with Bandit Feedback: Logarithmic Pure-Strategy Maximin Regret",
+      "url": "https://arxiv.org/pdf/2602.06348v1",
+      "year": 2026
+    },
+    "strictmidsearch": {
+      "authors": [
+        "Arnab Maiti",
+        "Ross Boczar",
+        "Kevin Jamieson",
+        "Lillian J. Ratliff"
+      ],
+      "edition": "AISTATS 2024 · PMLR 238",
+      "pages": 16,
+      "sha256": "a2433101dad36e9054b6beb8ba33da77934779b1fc915bf0878ffe9e25adb124",
+      "title": "Near-Optimal Pure Exploration in Matrix Games: A Generalization of Stochastic Bandits & Dueling Bandits",
+      "url": "https://proceedings.mlr.press/v238/maiti24a/maiti24a.pdf",
+      "year": 2024
+    },
+    "uncoupledregret": {
+      "authors": [
+        "Shinji Ito",
+        "Haipeng Luo",
+        "Taira Tsuchiya",
+        "Yue Wu"
+      ],
+      "edition": "COLT 2025 · PMLR 291",
+      "pages": 35,
+      "sha256": "35ff76946ce348b38e2ce6546033ade136b06e988320d74cebbca482d9411bb8",
+      "title": "Instance-Dependent Regret Bounds for Learning Two-Player Zero-Sum Games with Bandit Feedback",
+      "url": "https://raw.githubusercontent.com/mlresearch/v291/main/assets/ito25a/ito25a.pdf",
+      "year": 2025
+    }
+  }
+}

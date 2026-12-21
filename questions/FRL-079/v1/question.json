@@ -1,0 +1,117 @@
+{
+  "edition": "2026.7",
+  "posed": "2026-08-27",
+  "question": {
+    "boundary": "The first entry time is a property of the specified QTD recursion. Accuracy of a different estimator or staying near the target afterward gives a different guarantee.",
+    "id": "FRL-079",
+    "lead": "One learning update moves all the return quantiles at a state. How does the time needed to bring even the hardest quantile near its target grow with the number of quantiles?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mi>T</mi></mrow></munder><mi mathvariant=\"normal\">∥</mi><msup><mi>θ</mi><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></msup><mo>−</mo><msub><mi>θ</mi><mi>m</mi></msub><msub><mi mathvariant=\"normal\">∥</mi><mi mathvariant=\"normal\">∞</mi></msub><mo>≤</mo><msub><mi>r</mi><mrow><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">u</mi><mi mathvariant=\"normal\">t</mi></mrow></msub><mi mathvariant=\"normal\">/</mi><mn>2</mn><mo fence=\"true\">)</mo></mrow><mo>≥</mo><mn>3</mn><mi mathvariant=\"normal\">/</mi><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">\\Pr\\!\\left(\\min_{0\\le t\\le T}\\|\\theta^{(t)}-\\theta_m\\|_\\infty\\le r_{\\mathrm{out}}/2\\right)\\ge 3/4</annotation></semantics></math>",
+    "meaning": "How large must T be for this probability bound to hold for every MDP and deterministic initialization in the class, with state and action counts, discount and regularity bounds fixed? First entry under a fixed harmonic tuning is one version of the authors’ broader global burn-in question.",
+    "page": 16,
+    "paper": "quantilefirst",
+    "progress": [
+      {
+        "id": "FRL-079-E1",
+        "note": "For harmonic steps, the analysis guarantees first entrance and initial capture within order m⁴ rounds up to logarithms. The sufficient burn-in for the sharp last-iterate bound has the larger exponent 13/3.",
+        "page": 37,
+        "paper": "quantilelastiterate",
+        "where": "Appendix C, equations (33)–(34), pp. 37–38"
+      },
+      {
+        "id": "FRL-079-E2",
+        "note": "After a sufficient burn-in, the harmonic last iterate reaches the inverse-square-root sample rate up to logarithms at fixed quantile resolution.",
+        "page": 8,
+        "paper": "quantilelastiterate",
+        "where": "Corollary 3.3, pp. 8–9"
+      },
+      {
+        "id": "FRL-079-E3",
+        "note": "A model-based estimator using generative samples gives maximum W∞ error of order √(m/n) up to logarithms. It directly solves an empirical fixed-point equation.",
+        "page": 15,
+        "paper": "quantileefficiency",
+        "where": "Theorem 3.1"
+      },
+      {
+        "id": "FRL-079-E4",
+        "note": "The fixed-resolution local asymptotic minimax risk grows nearly as √m in W∞ along a subsequence on one MDP. The result concerns estimation from generative samples.",
+        "page": 16,
+        "paper": "nearminimaxqtd",
+        "where": "Theorems 3.4–3.5, pp. 15–16"
+      }
+    ],
+    "related": [
+      "FRL-080",
+      "FRL-061",
+      "FRL-042"
+    ],
+    "revision": 1,
+    "setup": "Run synchronous tabular QTD to evaluate a fixed policy in a finite MDP with discount γ. Each round, sample independently once per state, giving reward r and successor s′. Coordinate i adds the step size times the difference between (i−1/2)/m and the fraction of targets r+γθ(s′,j) below it. Let θₘ be the projected Bellman fixed point. Use v2 Assumptions 1(ii) and 2 at every resolution, with common reward-density bounds C₀ and L, endpoint neighborhood κ and a positive lower bound on CDF growth cℳ. Start anywhere in [0,1/(1−γ)] in each coordinate. Use steps c/(t+t₀), c=K/μ, t₀=K′cC₀ with fixed admissible constants and μ=cℳ(1−γ)/(4m). Set rₒᵤₜ to the smaller of 1/[8mC₀(1+γ)] and cℳ(1−γ)/[32mL(1+γ)²].",
+    "status": "Open question",
+    "tex": "\\Pr\\!\\left(\\min_{0\\le t\\le T}\\|\\theta^{(t)}-\\theta_m\\|_\\infty\\le r_{\\mathrm{out}}/2\\right)\\ge 3/4",
+    "title": "How long does quantile TD take to approach its target?",
+    "topic": "Optimization",
+    "where": "Conclusion, lower bounds for global burn-in",
+    "year": 2026
+  },
+  "source_versions": {
+    "nearminimaxqtd": "2026-11-03",
+    "quantileefficiency": "2026-07-12",
+    "quantilefirst": "2026-08-27",
+    "quantilelastiterate": "2026-09-17"
+  },
+  "sources": {
+    "nearminimaxqtd": {
+      "authors": [
+        "Zijie Cheng",
+        "Zhihua Zhang"
+      ],
+      "edition": "arXiv 2610.29595v2",
+      "pages": 72,
+      "sha256": "f905bfad2f0ce296aa8a10f7f40f9f714212465d5266c07349497fbbee49e240",
+      "title": "Near Minimax Rates for Quantile Distributional Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2610.29595v2",
+      "year": 2026
+    },
+    "quantileefficiency": {
+      "authors": [
+        "Zijie Cheng",
+        "Yang Peng",
+        "Zhihua Zhang"
+      ],
+      "edition": "arXiv 2607.08444v2",
+      "pages": 73,
+      "sha256": "df94ba9dab47e5042a3270f60650b8b985c21b55a88f6385d9cdaaaa435681bd",
+      "title": "Statistical Efficiency and Inference of Quantile Distributional Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2607.08444v2",
+      "year": 2026
+    },
+    "quantilefirst": {
+      "authors": [
+        "Zijie Cheng",
+        "Xiang Li",
+        "Yang Peng",
+        "Zhihua Zhang"
+      ],
+      "edition": "arXiv 2608.27313v1",
+      "pages": 27,
+      "sha256": "aa3b74bab240f48d9b4aa7c3e237c13f913f59a4899a48f8e8166906c96ec35f",
+      "title": "A Finite Sample Analysis for Quantile Temporal Difference Learning in Distributional Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2608.27313v1",
+      "year": 2026
+    },
+    "quantilelastiterate": {
+      "authors": [
+        "Zijie Cheng",
+        "Xiang Li",
+        "Yang Peng",
+        "Zhihua Zhang"
+      ],
+      "edition": "arXiv 2608.27313v2",
+      "pages": 44,
+      "sha256": "6748d6ec3348db6ccb4bc5b677ce6c7c8f2035fc1f3456db34b530e07c79af5c",
+      "title": "A Finite-Sample Analysis of Quantile Temporal-Difference Learning",
+      "url": "https://arxiv.org/pdf/2608.27313v2",
+      "year": 2026
+    }
+  }
+}

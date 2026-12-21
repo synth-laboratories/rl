@@ -1,0 +1,128 @@
+{
+  "edition": "2026.7",
+  "posed": "2025-06",
+  "question": {
+    "boundary": "The target is both sets of used actions. A small duality gap for estimated strategies can permit additional actions with small weights.",
+    "id": "FRL-071",
+    "lead": "A mixed equilibrium can use only a few of the available moves. How many noisy payoff queries reveal exactly which moves it uses?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>Pr</mi><mo>⁡</mo></mrow><mi>M</mi></munder><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>I</mi><mo stretchy=\"true\">^</mo></mover><mo separator=\"true\">,</mo><mover accent=\"true\"><mi>J</mi><mo stretchy=\"true\">^</mo></mover><mo stretchy=\"false\">)</mo><mo>=</mo><mo stretchy=\"false\">(</mo><msup><mi>I</mi><mo>∗</mo></msup><mo separator=\"true\">,</mo><msup><mi>J</mi><mo>∗</mo></msup><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mtext> </mtext><mi>τ</mi><mo>≤</mo><mi>N</mi><mo stretchy=\"false\">(</mo><mi>M</mi><mo separator=\"true\">,</mo><mi>δ</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo>≥</mo><mn>1</mn><mo>−</mo><mi>δ</mi></mrow><annotation encoding=\"application/x-tex\">\\Pr_M\\bigl((\\widehat I,\\widehat J)=(I^*,J^*),\\ \\tau\\le N(M,\\delta)\\bigr)\\ge1-\\delta</annotation></semantics></math>",
+    "meaning": "What instance-dependent sample bound N(M,δ) can a single procedure guarantee across this model? Seek matching upper and lower bounds in terms of the support size, margins and any other relevant matrix quantities. The jointly high-probability sample budget and restriction to mixed equilibria specify a finite-confidence version.",
+    "page": 3,
+    "paper": "noisymatrix",
+    "progress": [
+      {
+        "id": "FRL-071-E1",
+        "note": "For a square matrix and exact entry queries, the support size controls how many entries suffice to recover all equilibria. The upper bound scales as nk⁵ up to logarithms when the equilibrium is unique.",
+        "page": 3,
+        "paper": "supportexact",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-071-E2",
+        "note": "Uniform noisy sampling identifies a valid optimal linear-program basis given enough queries. The bound depends on the full matrix size, LP value gaps and conditioning of candidate bases.",
+        "page": 11,
+        "paper": "supportbasis",
+        "where": "Theorem 2, with Theorem 1 on p. 8"
+      },
+      {
+        "id": "FRL-071-E3",
+        "note": "An asymptotic allocation theory treats Gaussian queries for finding a pair of approximately optimal mixed strategies, with correctness measured by their combined deviation gains.",
+        "page": 15,
+        "paper": "infiniteanswers",
+        "where": "Appendix A.4"
+      },
+      {
+        "id": "FRL-071-E4",
+        "note": "For two-column games, a gap-dependent bound permits exact support recovery in a large-gap regime. The approximate-solution lower bound is driven by support identification in a three-row family.",
+        "page": 8,
+        "paper": "rectangularmix",
+        "where": "Theorems 7–8 and Algorithm 3, pp. 8–9"
+      }
+    ],
+    "related": [
+      "FRL-072",
+      "FRL-073",
+      "FRL-050"
+    ],
+    "revision": 1,
+    "setup": "An unknown n-by-m zero-sum payoff matrix M has a unique equilibrium (x*, y*) with row and column supports I* and J* of the same size k≥2. The row player maximizes and the column player minimizes. An entry query returns a fresh independent sample with mean M(i,j) and centered 1-subgaussian noise. A learner knows the dimensions and confidence level δ. It chooses entries adaptively and reports two sets at a stopping time τ. Write v=(x*)ᵀ M y*. Outside the supports the margins v−(My*)ᵢ and ((x*)ᵀM)ⱼ−v are strictly positive. The learner observes no support, margin or value parameters.",
+    "status": "Open question",
+    "tex": "\\Pr_M\\bigl((\\widehat I,\\widehat J)=(I^*,J^*),\\ \\tau\\le N(M,\\delta)\\bigr)\\ge1-\\delta",
+    "title": "How many noisy payoffs reveal which actions an equilibrium uses?",
+    "topic": "Learning theory",
+    "where": "Section 3, after the support-margin inequalities",
+    "year": 2025
+  },
+  "source_versions": {
+    "infiniteanswers": "2026-03-10",
+    "noisymatrix": "2025-06",
+    "rectangularmix": "2023-04",
+    "supportbasis": "2026-02-13",
+    "supportexact": "2024-09-04"
+  },
+  "sources": {
+    "infiniteanswers": {
+      "authors": [
+        "Riccardo Poiani",
+        "Martino Bernasconi",
+        "Andrea Celli"
+      ],
+      "edition": "arXiv 2505.22473v2",
+      "pages": 50,
+      "sha256": "aa2cb0e6a498a050b268d682b6f38fb6aa3d78d1dc21ea0f8af862f198adf60f",
+      "title": "Pure Exploration with Infinite Answers",
+      "url": "https://arxiv.org/pdf/2505.22473v2",
+      "year": 2026
+    },
+    "noisymatrix": {
+      "authors": [
+        "Arnab Maiti"
+      ],
+      "edition": "COLT 2025 · PMLR 291",
+      "pages": 5,
+      "sha256": "c139cf2e5da13df4e84e48ca1ea1a493e7b4cf7e972949d844bd0355ab7de2bf",
+      "title": "Open Problem: Optimal Instance-Dependent Sample Complexity for finding Nash Equilibrium in Two Player Zero-Sum Matrix games",
+      "url": "https://raw.githubusercontent.com/mlresearch/v291/main/assets/maiti25b/maiti25b.pdf",
+      "year": 2025
+    },
+    "rectangularmix": {
+      "authors": [
+        "Arnab Maiti",
+        "Kevin Jamieson",
+        "Lillian J. Ratliff"
+      ],
+      "edition": "AISTATS 2023 · PMLR 206",
+      "pages": 41,
+      "sha256": "5733754255d094d16d898d56960b7303ef9c88b7e1b67e30fc8d8e7adf06db8f",
+      "title": "Instance-dependent Sample Complexity Bounds for Zero-sum Matrix Games",
+      "url": "https://proceedings.mlr.press/v206/maiti23a/maiti23a.pdf",
+      "year": 2023
+    },
+    "supportbasis": {
+      "authors": [
+        "Jiashuo Jiang",
+        "Mengxiao Zhang"
+      ],
+      "edition": "arXiv 2602.12513v1",
+      "pages": 60,
+      "sha256": "fe1a975140f065a747c5cd7ebd19c17defe1c1b73bf29b50a14c42b60f138284",
+      "title": "An LP-Based Approach for Bilinear Saddle Point Problem with Instance-dependent Guarantee and Noisy Feedback",
+      "url": "https://arxiv.org/pdf/2602.12513v1",
+      "year": 2026
+    },
+    "supportexact": {
+      "authors": [
+        "Arnab Maiti",
+        "Ross Boczar",
+        "Kevin Jamieson",
+        "Lillian J. Ratliff"
+      ],
+      "edition": "arXiv 2310.16236v3",
+      "pages": 19,
+      "sha256": "cc48ea7e4768085a9fafb52a57a714af148262291916f025c53ede82a061bc9c",
+      "title": "Query-Efficient Algorithm to Find all Nash Equilibria in a Two-Player Zero-Sum Matrix Game",
+      "url": "https://arxiv.org/pdf/2310.16236v3",
+      "year": 2024
+    }
+  }
+}

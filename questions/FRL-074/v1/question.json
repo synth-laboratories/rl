@@ -1,0 +1,83 @@
+{
+  "context": {
+    "label": "Original formulation · January 2022 preprint, p. 10",
+    "url": "https://arxiv.org/pdf/2201.08976v1#page=10"
+  },
+  "edition": "2026.7",
+  "posed": "2022-01-22",
+  "question": {
+    "boundary": "Worst-case input placements, interchangeable goals, and arrivals revealed while the robots move each give different planning problems.",
+    "id": "FRL-074",
+    "lead": "A square grid has many open cells, but several robots can still need the same passage at the same time. Can a fast planner take enough advantage of the open space to improve its guaranteed completion time?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><msub><mi>L</mi><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">g</mi></mrow></msub><mo>≤</mo><mo stretchy=\"false\">(</mo><mn>3</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn><mo>−</mo><mi>ε</mi><mo stretchy=\"false\">)</mo><msub><mi>L</mi><mo>⋆</mo></msub><mo stretchy=\"false\">}</mo><mo>⟶</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">\\Pr\\{L_{\\rm alg}\\le (3/2-\\varepsilon)L_\\star\\}\\longrightarrow 1</annotation></semantics></math>",
+    "meaning": "Is there an algorithm running in polynomial time in the grid size that attains this bound for some fixed positive ε? The probability covers the random placements and any planner randomness. Fixing square grids and density exactly one ninth selects a concrete case of the authors’ question about lower density.",
+    "page": 9,
+    "paper": "gridroutingrss",
+    "progress": [
+      {
+        "id": "FRL-074-E1",
+        "note": "At any fixed positive density, with probability tending to one at least one robot must cross nearly two side lengths on a square grid. Even a planner with unlimited computation needs nearly that many rounds.",
+        "page": 4,
+        "paper": "gridroutingrss",
+        "where": "Proposition 6"
+      },
+      {
+        "id": "FRL-074-E2",
+        "note": "A polynomial-time planner finishes in at most about three side lengths on random square grids at densities up to one third, giving the asymptotic factor of 1.5 with high probability.",
+        "page": 5,
+        "paper": "gridroutingrss",
+        "where": "Theorems 10 and 11"
+      },
+      {
+        "id": "FRL-074-E3",
+        "note": "The extended journal analysis retains the polynomial-time factor of 1.5 on square grids at each fixed positive density up to one third.",
+        "page": 14,
+        "paper": "gridroutingjair",
+        "where": "Theorem 4.3"
+      }
+    ],
+    "related": [
+      "FRL-075",
+      "FRL-064",
+      "FRL-037"
+    ],
+    "revision": 1,
+    "setup": "Use an obstacle-free m by m grid with moves along the four grid directions. Let m grow through multiples of three and put m²/9 labeled robots on it. Draw the starting and goal placements independently and uniformly from assignments of distinct cells to the labels. In each round a robot waits or moves one edge. Two robots may neither end a round in the same cell nor swap adjacent cells in one round. The centralized planner receives both placements before planning. Its makespan is the number of rounds until all robots are at their own goal cells, and L* is the least makespan of any legal schedule for the same placements.",
+    "status": "Open question",
+    "tex": "\\Pr\\{L_{\\rm alg}\\le (3/2-\\varepsilon)L_\\star\\}\\longrightarrow 1",
+    "title": "Can a grid planner beat a factor of 1.5 with fewer robots?",
+    "topic": "Planning",
+    "where": "Section VII, better optimality at lower robot density",
+    "year": 2022
+  },
+  "source_versions": {
+    "gridroutingjair": "2024-10",
+    "gridroutingrss": "2022-06"
+  },
+  "sources": {
+    "gridroutingjair": {
+      "authors": [
+        "Teng Guo",
+        "Jingjin Yu"
+      ],
+      "edition": "Journal of Artificial Intelligence Research 81",
+      "pages": 37,
+      "sha256": "0b5070c9ac546f7c71ca19d37e90a4bc53726a4c7aeb0af84d012cd98eca5197",
+      "title": "Expected 1.x Makespan-Optimal Multi-Agent Path Finding on Grid Graphs in Low Polynomial Time",
+      "url": "https://www.jair.org/index.php/jair/article/download/16299/27094",
+      "year": 2024
+    },
+    "gridroutingrss": {
+      "authors": [
+        "Teng Guo",
+        "Jingjin Yu"
+      ],
+      "edition": "Robotics: Science and Systems 2022",
+      "pages": 11,
+      "sha256": "460893d29a2b9297674d744669d75453710938f11340ad943c1718c6fe6e9242",
+      "title": "Sub-1.5 Time-Optimal Multi-Robot Path Planning on Grids in Polynomial Time",
+      "url": "https://www.roboticsproceedings.org/rss18/p057.pdf",
+      "year": 2022
+    }
+  }
+}

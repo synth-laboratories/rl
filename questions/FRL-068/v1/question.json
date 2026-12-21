@@ -1,0 +1,98 @@
+{
+  "context": {
+    "label": "Original formulation · Sep 2024 preprint, p. 24",
+    "url": "https://arxiv.org/pdf/2409.05733v1#page=24"
+  },
+  "edition": "2026.7",
+  "posed": "2024-09-09",
+  "question": {
+    "boundary": "The target includes correlations across time. Estimating the stationary variance of one observation uses a different functional.",
+    "id": "FRL-068",
+    "lead": "Correlated rewards can have more long-run variability than their one-step variance suggests. How much trajectory data is necessary to measure that variability?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mover accent=\"true\"><mi>κ</mi><mo>^</mo></mover></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>P</mi><mo separator=\"true\">,</mo><mi>f</mi><mo separator=\"true\">,</mo><msub><mi>X</mi><mn>0</mn></msub></mrow></munder><mi mathvariant=\"double-struck\">E</mi><mi mathvariant=\"normal\">∣</mi><mover accent=\"true\"><mi>κ</mi><mo>^</mo></mover><mo>−</mo><mi>κ</mi><mo stretchy=\"false\">(</mo><mi>f</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">∣</mi><mo>≤</mo><mi>ε</mi></mrow><annotation encoding=\"application/x-tex\">\\inf_{\\hat\\kappa}\\sup_{P,f,X_0}\\mathbb E|\\hat\\kappa-\\kappa(f)|\\le\\varepsilon</annotation></semantics></math>",
+    "meaning": "How many transitions n are necessary to reach mean absolute error ε uniformly over this class? Find lower bounds with explicit dependence on S, a, B and ε. The constraints on Δ₁ and the Poisson solution specify a uniform version of the authors’ question.",
+    "page": 25,
+    "paper": "chainvariance",
+    "progress": [
+      {
+        "id": "FRL-068-E1",
+        "note": "For a tuned estimator on a fixed chain, the corollary reports a sample bound of order ε⁻²∥V∗∥₂²Δ₁⁻⁴. The analysis allows additional chain-dependent constants.",
+        "page": 10,
+        "paper": "chainvariance",
+        "where": "Corollary 2.1.1"
+      },
+      {
+        "id": "FRL-068-E2",
+        "note": "The earlier policy-evaluation method achieves inverse-sample mean square error up to logarithms using two independent trajectories.",
+        "page": 6,
+        "paper": "twotrajectory",
+        "where": "Theorem 4.3 and Section 6, p. 9"
+      },
+      {
+        "id": "FRL-068-E3",
+        "note": "A weighted spectral estimator of long-run variance is strongly consistent for reversible chains under geometric ergodicity and the paper’s tuning assumptions.",
+        "page": 24,
+        "paper": "weightedcovariances",
+        "where": "Theorem 3"
+      }
+    ],
+    "related": [
+      "FRL-009",
+      "FRL-025",
+      "FRL-061"
+    ],
+    "revision": 1,
+    "setup": "Observe X₀,…,Xₙ and their values under an unknown function f taking values in [−1,1], along one trajectory of an unknown irreducible, aperiodic chain P on S ≥ 2 states. The record has n transitions, starts from any state and allows no resets. Let π be the stationary law and Dπ its diagonal matrix. Define Δ₁(P) as the minimum of vᵀDπ(I−P)v over Euclidean unit vectors of coordinate sum zero. The target κ(f) is the limiting variance per step of the sum of f along the trajectory. For a nonempty class, fix positive a and B and require Δ₁(P) ≥ a and ∥V∗∥₂ ≤ B, where V∗ has coordinate sum zero and solves (I−P)V∗ = f−π(f)1.",
+    "status": "Open question",
+    "tex": "\\inf_{\\hat\\kappa}\\sup_{P,f,X_0}\\mathbb E|\\hat\\kappa-\\kappa(f)|\\le\\varepsilon",
+    "title": "How much data reveals the long-run variance of rewards?",
+    "topic": "Markov chains",
+    "where": "Section 6, first direction",
+    "year": 2024
+  },
+  "source_versions": {
+    "chainvariance": "2024-09-22",
+    "twotrajectory": "2024-07",
+    "weightedcovariances": "2024-08-06"
+  },
+  "sources": {
+    "chainvariance": {
+      "authors": [
+        "Shubhada Agrawal",
+        "Prashanth L. A.",
+        "Siva Theja Maguluri"
+      ],
+      "edition": "arXiv 2409.05733v2",
+      "pages": 62,
+      "sha256": "349d49b88c884127c71e0b8c76713962bcd856a3fdd5c21cb15a54a81c067dbb",
+      "title": "Markov Chain Variance Estimation: A Stochastic Approximation Approach",
+      "url": "https://arxiv.org/pdf/2409.05733v2",
+      "year": 2024
+    },
+    "twotrajectory": {
+      "authors": [
+        "Shubhada Agrawal",
+        "Prashanth L A",
+        "Siva Theja Maguluri"
+      ],
+      "edition": "ICML 2024",
+      "pages": 32,
+      "sha256": "b23c2aaab5f9c7f2df6e75907f420f4d505166ad32ee4f59cc1e1214c13d2883",
+      "title": "Policy Evaluation for Variance in Average Reward Reinforcement Learning",
+      "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/agrawal24a/agrawal24a.pdf",
+      "year": 2024
+    },
+    "weightedcovariances": {
+      "authors": [
+        "Hyebin Song",
+        "Stephen Berg"
+      ],
+      "edition": "arXiv 2408.03024v1",
+      "pages": 72,
+      "sha256": "8093a236def0bf8a1431e3d5a51dc3671761f0b635de6c2c576b842856106560",
+      "title": "Weighted shape-constrained estimation for the autocovariance sequence from a reversible Markov chain",
+      "url": "https://arxiv.org/pdf/2408.03024v1",
+      "year": 2024
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "context": {
+    "label": "Original formulation · 31 July 2026 preprint, p. 12",
+    "url": "https://arxiv.org/pdf/2607.29617v1#page=12"
+  },
+  "edition": "2026.7",
+  "posed": "2026-07-31",
+  "question": {
+    "boundary": "A bound using rewards, resets or a class containing the expert’s policy changes the imitation problem.",
+    "id": "FRL-083",
+    "lead": "A learner can ask an expert what it would do and has a class that can represent the expert’s action values. When the total reward stays bounded, do longer episodes still require many more training episodes?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><mi>J</mi><mo stretchy=\"false\">(</mo><msup><mi>π</mi><mi>E</mi></msup><mo stretchy=\"false\">)</mo><mo>−</mo><mi>J</mi><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>π</mi><mo stretchy=\"true\">^</mo></mover><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>ε</mi><mo stretchy=\"false\">}</mo><mo>≥</mo><mn>1</mn><mo>−</mo><mi>δ</mi><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi>N</mi><mo>≤</mo><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>e</mi><mi>H</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">∣</mi><mi>A</mi><mi mathvariant=\"normal\">∣</mi><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"script\">Q</mi><mi mathvariant=\"normal\">∣</mi><mo separator=\"true\">,</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>ε</mi><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\Pr\\{J(\\pi^E)-J(\\widehat\\pi)\\le\\varepsilon\\}\\ge1-\\delta,\\quad N\\le\\operatorname{poly}(\\log(eH),|A|,\\log|\\mathcal Q|,1/\\varepsilon,\\log(1/\\delta))</annotation></semantics></math>",
+    "meaning": "Can one learner attain this guarantee for every such process and expert with only the supplied value class and action annotations? J is expected total reward. Count every independently started rollout, including ones cut short or without annotations. A full episode may carry up to H annotations. The polylogarithmic horizon dependence is an editorial benchmark for nearly horizon-free. Allow unrestricted computation to isolate episode complexity.",
+    "page": 12,
+    "paper": "imitate",
+    "progress": [
+      {
+        "id": "FRL-083-E1",
+        "note": "Q-OVI uses one rollout per expert query, with one group of rollouts per stage. Its bound on both counts has cubic horizon and inverse-square accuracy dependence, up to logarithms at bounded total reward.",
+        "page": 64,
+        "paper": "imitate",
+        "where": "Theorem I.1 and Algorithm 4 on p. 63"
+      },
+      {
+        "id": "FRL-083-E2",
+        "note": "Log-loss behavior cloning has horizon-independent demonstration complexity at bounded total reward when the supplied class contains the expert’s policy, including stochastic experts.",
+        "page": 10,
+        "paper": "recover",
+        "where": "Corollary 3.1 and Proposition 3.1 on p. 11"
+      },
+      {
+        "id": "FRL-083-E3",
+        "note": "Model-based adversarial imitation bounds expert demonstrations and environment episodes separately. The bounds have no explicit horizon factor and use transition class complexity plus transition, reward and optimal-policy realizability.",
+        "page": 7,
+        "paper": "adversarialvariance",
+        "where": "Corollary 5.2 and Theorem 5.1 on p. 6"
+      },
+      {
+        "id": "FRL-083-E4",
+        "note": "DELPHI’s expert-call bound is horizon independent. It observes rewards, uses local resets and assumes a deterministic expert with linear state values. Its environment sample bound is polynomial in the horizon.",
+        "page": 4,
+        "paper": "delphi",
+        "where": "Theorem 3.1"
+      }
+    ],
+    "related": [
+      "FRL-021",
+      "FRL-038",
+      "FRL-003",
+      "FRL-032"
+    ],
+    "revision": 1,
+    "setup": "Use an unknown H-stage Markov decision process with finite states, at least two actions and a fixed initial law. The hidden deterministic stage rewards are nonnegative and sum to at most one on every feasible trajectory. A supplied finite class Q of action-value sequences in [0,1] contains the values of a possibly stochastic, suboptimal nonstationary Markov expert. These are the expected returns from taking an action and then following the expert. Before each episode the learner chooses a rollout policy from past interaction. On its trajectory it may request at most one independent expert action draw per visited state and stage. The output policy acts without expert access.",
+    "status": "Open question",
+    "tex": "\\Pr\\{J(\\pi^E)-J(\\widehat\\pi)\\le\\varepsilon\\}\\ge1-\\delta,\\quad N\\le\\operatorname{poly}(\\log(eH),|A|,\\log|\\mathcal Q|,1/\\varepsilon,\\log(1/\\delta))",
+    "title": "Can imitation avoid a horizon penalty if the model fits the expert’s values?",
+    "topic": "Imitation learning",
+    "where": "Section 6, second future direction",
+    "year": 2026
+  },
+  "source_versions": {
+    "adversarialvariance": "2026-02-01",
+    "delphi": "2022-07-18",
+    "imitate": "2026-11-13",
+    "recover": "2024-11-30"
+  },
+  "sources": {
+    "adversarialvariance": {
+      "authors": [
+        "Shangzhe Li",
+        "Dongruo Zhou",
+        "Weitong Zhang"
+      ],
+      "edition": "arXiv 2510.09487v3",
+      "pages": 39,
+      "sha256": "135053dfbf52f0d86cf00bd1fb79b264531f8ada3829a22eccd6f46327158bfd",
+      "title": "Near-Optimal Second-Order Guarantees for Model-Based Adversarial Imitation Learning",
+      "url": "https://arxiv.org/pdf/2510.09487v3",
+      "year": 2026
+    },
+    "delphi": {
+      "authors": [
+        "Philip Amortila",
+        "Nan Jiang",
+        "Dhruv Madeka",
+        "Dean P. Foster"
+      ],
+      "edition": "arXiv 2207.08342v1",
+      "pages": 25,
+      "sha256": "7cd21f512d69fdc5a3b338e1f47dc735fc7e5e7afa3b97f6a90d7ea14b093264",
+      "title": "A Few Expert Queries Suffices for Sample-Efficient RL with Resets and Linear Value Approximation",
+      "url": "https://arxiv.org/pdf/2207.08342v1",
+      "year": 2022
+    },
+    "imitate": {
+      "authors": [
+        "Luca Viano",
+        "Antoine Moulin",
+        "Audrey Huang",
+        "Volkan Cevher",
+        "Philip Amortila",
+        "Dylan J. Foster"
+      ],
+      "edition": "arXiv 2607.29617v2",
+      "pages": 78,
+      "sha256": "1d863dca0adea5e1c176fa65d079e9754079743bed0fccc136121703847165c2",
+      "title": "When Does On-Policy Interaction Help? Representational Tradeoffs in Value-Based Imitation Learning",
+      "url": "https://arxiv.org/pdf/2607.29617v2",
+      "year": 2026
+    },
+    "recover": {
+      "authors": [
+        "Dylan J. Foster",
+        "Adam Block",
+        "Dipendra Misra"
+      ],
+      "edition": "arXiv 2407.15007v2",
+      "pages": 64,
+      "sha256": "ec9523a26118468fbd31b74ae0f8c6ca5670c454d7e97d8595b65ca1aee20089",
+      "title": "Is Behavior Cloning All You Need? Understanding Horizon in Imitation Learning",
+      "url": "https://arxiv.org/pdf/2407.15007v2",
+      "year": 2024
+    }
+  }
+}

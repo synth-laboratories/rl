@@ -1,0 +1,117 @@
+{
+  "edition": "2026.7",
+  "posed": "2024-07",
+  "question": {
+    "boundary": "Independent runs reset the learner’s information, so they change the observation law even at the same total number of actions.",
+    "id": "FRL-069",
+    "lead": "A learner explores before it settles on a good choice. If we can watch that process start over several times, how much can we learn about the rewards while keeping the cost of each run low?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>E</mi><mi>i</mi></msub><mo stretchy=\"false\">(</mo><mi>n</mi><mo separator=\"true\">,</mo><mi>T</mi><mo separator=\"true\">,</mo><mi>r</mi><mo separator=\"true\">,</mo><mi>α</mi><mo stretchy=\"false\">)</mo><mo>=</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mover accent=\"true\"><mi>μ</mi><mo stretchy=\"true\">^</mo></mover></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>ν</mi><mo>∈</mo><msub><mi mathvariant=\"script\">B</mi><mi>i</mi></msub><mo stretchy=\"false\">(</mo><mi>T</mi><mo separator=\"true\">,</mo><mi>r</mi><mo separator=\"true\">,</mo><mi>α</mi><mo stretchy=\"false\">)</mo></mrow></munder><msub><mi mathvariant=\"double-struck\">E</mi><mi>ν</mi></msub><mi mathvariant=\"normal\">∣</mi><msub><mover accent=\"true\"><mi>μ</mi><mo stretchy=\"true\">^</mo></mover><mi>i</mi></msub><mo>−</mo><msub><mi>μ</mi><mi>i</mi></msub><mi mathvariant=\"normal\">∣</mi></mrow><annotation encoding=\"application/x-tex\">E_i(n,T,r,\\alpha)=\\inf_{\\widehat\\mu}\\sup_{\\nu\\in\\mathcal B_i(T,r,\\alpha)}\\mathbb E_\\nu|\\widehat\\mu_i-\\mu_i|</annotation></semantics></math>",
+    "meaning": "What matching upper and lower bounds describe this error as the restart count and per-run regret budget r vary? The class Bᵢ contains the stipulated bandit laws where arm i is suboptimal and the demonstrator’s per-run expected regret is at most r. Allow prescribed ranges of gaps in rate comparisons. The estimator returns all arm means from action logs. The risk measures one suboptimal arm at a time. Bounded rewards, this minimax risk and equal-length independent restarts specify the editorial benchmark. Total expected regret is at most nr.",
+    "page": 4,
+    "paper": "inverseworkshop",
+    "progress": [
+      {
+        "id": "FRL-069-E1",
+        "note": "A two-arm simulation compares one and fifty demonstrations under squared error. Aggregating the runs improves the reward estimates in this example.",
+        "page": 4,
+        "paper": "inverseworkshop",
+        "where": "Section 4.2, Figure 2"
+      },
+      {
+        "id": "FRL-069-E2",
+        "note": "For one run and two arms, the informal corollary gives an inverse-root regret rate up to logarithms and gap factors, with a constant cap on the lower bound. The formal upper bound requires a sufficiently long run relative to the arm gaps.",
+        "page": 8,
+        "paper": "exploringdemonstrator",
+        "where": "Corollary 4.3 and Theorem 4.2 on p. 7"
+      },
+      {
+        "id": "FRL-069-E3",
+        "note": "For a known batched probability-matching policy, actions from a single run estimate the learner’s internal posterior reward gaps. Each batch repeats one action distribution.",
+        "page": 6,
+        "paper": "banditlearner",
+        "where": "Theorem 4.2"
+      },
+      {
+        "id": "FRL-069-E4",
+        "note": "Above a local regret threshold, the square root of regret times the expected length of a valid reward confidence interval has a positive lower bound. The Gaussian bandit data include observed rewards.",
+        "page": 9,
+        "paper": "regretinference",
+        "where": "Section 2.3, Theorem 1"
+      }
+    ],
+    "related": [
+      "FRL-051",
+      "FRL-036",
+      "FRL-070"
+    ],
+    "revision": 1,
+    "setup": "Consider a K-arm bandit with independent reward draws in [0,1], T ≥ K ≥ 2, and one best arm. The observer knows its mean μ⋆ but does not know its index. It sees only the arm sequences from n independent fresh runs of length T on the same bandit. The demonstrator uses Guo et al.’s Algorithm 2 with known α strictly between zero and one. Unpulled arms have infinite confidence width. For a pulled arm its index adds sqrt(2(T^α−1)/(α times its pull count)) to its sample mean. Use a fixed known tie rule. Per-run expected regret is the expected sum of the gaps μ⋆−μᵢ for the arms pulled.",
+    "status": "Open question",
+    "tex": "E_i(n,T,r,\\alpha)=\\inf_{\\widehat\\mu}\\sup_{\\nu\\in\\mathcal B_i(T,r,\\alpha)}\\mathbb E_\\nu|\\widehat\\mu_i-\\mu_i|",
+    "title": "How much do repeated demonstrations reveal about hidden rewards?",
+    "topic": "Imitation learning",
+    "where": "Section 4.2, Question 3",
+    "year": 2024
+  },
+  "source_versions": {
+    "banditlearner": "2026-10-19",
+    "exploringdemonstrator": "2022-03",
+    "inverseworkshop": "2024-07",
+    "regretinference": "2026-12-03"
+  },
+  "sources": {
+    "banditlearner": {
+      "authors": [
+        "Michela Petriconi",
+        "Nicolas Menet",
+        "Claire Vernade"
+      ],
+      "edition": "arXiv 2610.26103v1",
+      "pages": 36,
+      "sha256": "7506faacf80b98ff314dc234916c7d58ae8ac13ee5a1cd97d2a0662b6c8e2319",
+      "title": "Learning from a Bandit Learner",
+      "url": "https://arxiv.org/pdf/2610.26103v1",
+      "year": 2026
+    },
+    "exploringdemonstrator": {
+      "authors": [
+        "Wenshuo Guo",
+        "Kumar Krishna Agrawal",
+        "Aditya Grover",
+        "Vidya Muthukumar",
+        "Ashwin Pananjady"
+      ],
+      "edition": "AISTATS 2022",
+      "pages": 30,
+      "sha256": "c39453e0e4ebad85ce39c74b851f5b4fc15a30a037a810e3f0ce589ebf441a76",
+      "title": "Learning from an Exploring Demonstrator: Optimal Reward Estimation for Bandits",
+      "url": "https://proceedings.mlr.press/v151/guo22b/guo22b.pdf",
+      "year": 2022
+    },
+    "inverseworkshop": {
+      "authors": [
+        "Michela Petriconi",
+        "Claire Vernade"
+      ],
+      "edition": "ICML ARLET 2024",
+      "pages": 5,
+      "sha256": "c20945e9a1b6284176cb1608fc5f056338dad556fbc73a0a71acef2cd3f8f5c4",
+      "title": "Open Problem: Reward Estimation in Inverse Bandit Problems",
+      "url": "https://petriconi.org/assets/pdf/ARLET_2024.pdf",
+      "year": 2024
+    },
+    "regretinference": {
+      "authors": [
+        "Wanteng Ma",
+        "T. Tony Cai",
+        "Yuting Wei"
+      ],
+      "edition": "arXiv 2612.06557v1",
+      "pages": 63,
+      "sha256": "9b812a5db48da9ff4a8ee6a29dff15aa5b20cf6100b1e6d6f7c5e68b15cd52fc",
+      "title": "Optimal Regret-Inference Tradeoffs in Bandits: A Geometric Characterization",
+      "url": "https://arxiv.org/pdf/2612.06557v1",
+      "year": 2026
+    }
+  }
+}

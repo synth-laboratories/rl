@@ -1,0 +1,128 @@
+{
+  "context": {
+    "label": "Original formulation · 4 June 2024 preprint, p. 17",
+    "url": "https://arxiv.org/pdf/2406.02035v1#page=17"
+  },
+  "edition": "2026.7",
+  "posed": "2024-06-04",
+  "question": {
+    "boundary": "A guarantee of convergence from random initialization would be a separate question about the same population flow.",
+    "id": "FRL-086",
+    "lead": "A learner builds a few features by predicting how each action changes them. The best features for this objective are known, but a stable representation with a worse score could keep the learner from finding them.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mover accent=\"true\"><mi mathvariant=\"normal\">Φ</mi><mo>˙</mo></mover><mo>=</mo><mo stretchy=\"false\">(</mo><mi>I</mi><mo>−</mo><mi mathvariant=\"normal\">Φ</mi><msup><mi mathvariant=\"normal\">Φ</mi><mi mathvariant=\"normal\">⊤</mi></msup><mo stretchy=\"false\">)</mo><munder><mo>∑</mo><mrow><mi>a</mi><mo>∈</mo><mi>A</mi></mrow></munder><msub><mi>T</mi><mi>a</mi></msub><mi mathvariant=\"normal\">Φ</mi><mo stretchy=\"false\">(</mo><msup><mi mathvariant=\"normal\">Φ</mi><mi mathvariant=\"normal\">⊤</mi></msup><msub><mi>T</mi><mi>a</mi></msub><mi mathvariant=\"normal\">Φ</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mover accent=\"true\"><mi mathvariant=\"normal\">Φ</mi><mo>˙</mo></mover><mo>=</mo><mn>0</mn><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi>f</mi><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">Φ</mi><mo stretchy=\"false\">)</mo><mo>&lt;</mo><msub><mi>f</mi><mi>max</mi><mo>⁡</mo></msub></mrow><annotation encoding=\"application/x-tex\">\\dot\\Phi=(I-\\Phi\\Phi^\\top)\\sum_{a\\in A} T_a\\Phi(\\Phi^\\top T_a\\Phi),\\qquad \\dot\\Phi=0,\\quad f(\\Phi)&lt;f_{\\max}</annotation></semantics></math>",
+    "meaning": "Which stationary representations with score below the global maximum are locally stable? Use Lyapunov stability of the column space as an editorial convention, with perturbations measured by the Frobenius distance between orthogonal projectors. The action kernels can differ and their eigenvalues can have either sign or repeat. The question selects the action-conditioned flow from the three flows considered by the authors.",
+    "page": 20,
+    "paper": "actionprediction",
+    "progress": [
+      {
+        "id": "FRL-086-E1",
+        "note": "The score is nondecreasing along the exact flow. Eigenvectors associated with the largest eigenvalues of the average squared transition matrix give a maximizing representation.",
+        "page": 4,
+        "paper": "actionprediction",
+        "where": "Lemma 4 and Theorem 2"
+      },
+      {
+        "id": "FRL-086-E2",
+        "note": "For one real-diagonalizable transition matrix with positive eigenvalues, invariant subspaces outside the leading eigenspaces are unstable under the stated conditions.",
+        "page": 6,
+        "paper": "auxiliaryprediction",
+        "where": "Proposition 1 and Appendix D"
+      },
+      {
+        "id": "FRL-086-E3",
+        "note": "A related flow decreases a loss for approximating several successor measures. The same appendix recovers the global score maximization result for the action-conditioned objective.",
+        "page": 21,
+        "paper": "multitasklatent",
+        "where": "Appendix C.2, Theorem 5 and discussion"
+      },
+      {
+        "id": "FRL-086-E4",
+        "note": "For a single symmetric transition matrix, this report derives sign conservation for the predictor and gives a conditional formal result for invariant limits. The classification uses a single predictor.",
+        "page": 156,
+        "paper": "singledynamic",
+        "where": "Section 10.37.5, continued on p. 157"
+      }
+    ],
+    "related": [
+      "FRL-026",
+      "FRL-085",
+      "FRL-042"
+    ],
+    "revision": 1,
+    "setup": "Take n finite states and a finite action set A. For each action a, let T_a be its symmetric Markov transition matrix. All the matrices share an orthonormal eigenbasis. The data law is uniform over states and actions. A linear encoder is an n-by-k matrix Φ with orthonormal columns, where k is positive and smaller than n. Each action's linear prediction head is always at its exact least-squares optimum ΦᵀT_aΦ. Use the population stop-gradient representation flow in Equation 27, rescaling time by its positive constant. Write f(Φ) for the average across actions of the squared Frobenius norm of ΦᵀT_aΦ. Let f_max be its maximum over all orthonormal k-column encoders.",
+    "status": "Open question",
+    "tex": "\\dot\\Phi=(I-\\Phi\\Phi^\\top)\\sum_{a\\in A} T_a\\Phi(\\Phi^\\top T_a\\Phi),\\qquad \\dot\\Phi=0,\\quad f(\\Phi)<f_{\\max}",
+    "title": "Which predictive features can remain stable despite being suboptimal?",
+    "topic": "Representation learning",
+    "where": "Appendix E.2, On convergence, with Equation 27 on p. 22",
+    "year": 2024
+  },
+  "source_versions": {
+    "actionprediction": "2025-05",
+    "auxiliaryprediction": "2024-08",
+    "multitasklatent": "2026-04",
+    "singledynamic": "2026-12-01"
+  },
+  "sources": {
+    "actionprediction": {
+      "authors": [
+        "Khimya Khetarpal",
+        "Zhaohan Daniel Guo",
+        "Bernardo Avila Pires",
+        "Yunhao Tang",
+        "Clare Lyle",
+        "Mark Rowland",
+        "Nicolas Heess",
+        "Diana L Borsa",
+        "Arthur Guez",
+        "Will Dabney"
+      ],
+      "edition": "AISTATS 2025, PMLR 258",
+      "pages": 31,
+      "sha256": "ab1cea06c1b3ec5d15633e97f21f0285132a3d18b158c0c69a865016c61b4d99",
+      "title": "A Unifying Framework for Action-Conditional Self-Predictive Reinforcement Learning",
+      "url": "https://raw.githubusercontent.com/mlresearch/v258/main/assets/khetarpal25a/khetarpal25a.pdf",
+      "year": 2025
+    },
+    "auxiliaryprediction": {
+      "authors": [
+        "Claas Voelcker",
+        "Tyler Kastner",
+        "Igor Gilitschenski",
+        "Amir-massoud Farahmand"
+      ],
+      "edition": "RLJ 2024",
+      "pages": 31,
+      "sha256": "a98b25c0ee7b4640037b1c1903ae99fdfc06d0ea5697075ebed769ba11f23684",
+      "title": "When does Self-Prediction help? Understanding Auxiliary Tasks in Reinforcement Learning",
+      "url": "https://rlj.cs.umass.edu/2024/papers/RLJ_RLC_2024_197.pdf",
+      "year": 2024
+    },
+    "multitasklatent": {
+      "authors": [
+        "Marco Bagatella",
+        "Matteo Pirotta",
+        "Ahmed Touati",
+        "Alessandro Lazaric",
+        "Andrea Tirinzoni"
+      ],
+      "edition": "ICLR 2026",
+      "pages": 34,
+      "sha256": "8153e49f01785ed0834475e2aa2f6cae72b8bfdf801e43fa49c2a62dc46d7264",
+      "title": "TD-JEPA: Latent-predictive Representations for Zero-Shot Reinforcement Learning",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/3d158f054ff0cb83397367234899db07-Paper-Conference.pdf",
+      "year": 2026
+    },
+    "singledynamic": {
+      "authors": [
+        "Sebastian Senge"
+      ],
+      "edition": "arXiv 2612.01141v1",
+      "pages": 194,
+      "sha256": "a5b2516aa41018ec9262ceede98317f54148ce283796e07c1e94faa7b435407d",
+      "title": "LAIF: Autoresearch for the Rest of Us. A Framework for Open Computational Problems, with its Results of October and November 2026",
+      "url": "https://arxiv.org/pdf/2612.01141v1",
+      "year": 2026
+    }
+  }
+}

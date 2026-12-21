@@ -1,0 +1,101 @@
+{
+  "edition": "2026.7",
+  "posed": "2025-09-16",
+  "question": {
+    "boundary": "Bounding the number of Boolean variables or giving the observer the states visited along the plan changes the decision problem.",
+    "id": "FRL-076",
+    "lead": "An observer sees the actions in a successful plan, while the states and rules behind them are hidden. Could those rules make every shorter version of the plan fail?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><mi>D</mi><mtext>  </mtext><mo stretchy=\"false\">[</mo><mi>π</mi><mo>∈</mo><mi mathvariant=\"normal\">Π</mi><mo stretchy=\"false\">(</mo><mi>D</mi><mo stretchy=\"false\">)</mo><mo>∧</mo><mi mathvariant=\"normal\">¬</mi><mi mathvariant=\"normal\">∃</mi><mtext> </mtext><msup><mi>π</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mo>∈</mo><mi mathvariant=\"normal\">Π</mi><mo stretchy=\"false\">(</mo><mi>D</mi><mo stretchy=\"false\">)</mo><mtext>  </mtext><mo stretchy=\"false\">(</mo><msup><mi>π</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mo>⊲</mo><mi>π</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">\\exists D\\;[\\pi\\in\\Pi(D)\\land\\neg\\exists\\,\\pi^{\\prime}\\in\\Pi(D)\\;(\\pi^{\\prime}\\lhd\\pi)]</annotation></semantics></math>",
+    "meaning": "Does this coNP decision problem have a matching coNP-hardness result under polynomial-time many-one reductions? Π(D) denotes sequences executable from the empty state in domain D. The relation in the formula means a proper subsequence with the same final symbol. This specifies one of the tight lower bounds requested by the authors.",
+    "page": 8,
+    "paper": "unobserveddomain",
+    "progress": [
+      {
+        "id": "FRL-076-E1",
+        "note": "The existence of a domain that perfectly justifies an action sequence is in coNP when there is no variable limit.",
+        "page": 6,
+        "paper": "unobserveddomain",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-076-E2",
+        "note": "A polynomial-time test suffices for the weaker requirement that no individual action before the goal can be removed.",
+        "page": 6,
+        "paper": "unobserveddomain",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-076-E3",
+        "note": "Perfect justification is coNP-complete when the learner receives the full observed state trace as part of its input.",
+        "page": 5,
+        "paper": "observeddomain",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-076-E4",
+        "note": "For complete traces from a lifted planning instance, the learned model preserves the tested action applicability. That setting supplies a collection of traces and aims to recover a model with matching behavior.",
+        "page": 5,
+        "paper": "liftedtraces",
+        "where": "Theorem 15"
+      }
+    ],
+    "related": [
+      "FRL-075",
+      "FRL-054",
+      "FRL-047"
+    ],
+    "revision": 1,
+    "setup": "The input is one nonempty finite sequence π of action symbols. A candidate domain has any finite set of Boolean variables. Each symbol has fixed sets of positive preconditions, additions and deletions, shared across all its occurrences. Its additions are disjoint from its preconditions and deletions. All variables start false. An action is executable when all its preconditions hold, and then it applies its deletions and additions. The full sequence must be executable, with the final symbol serving as the goal action. Perfect justification requires that every proper subsequence ending in the same action symbol be inexecutable. The input gives no observations of intermediate states and no separate model constraints.",
+    "status": "Open question",
+    "tex": "\\exists D\\;[\\pi\\in\\Pi(D)\\land\\neg\\exists\\,\\pi^{\\prime}\\in\\Pi(D)\\;(\\pi^{\\prime}\\lhd\\pi)]",
+    "title": "How hard is it to tell whether every step of a plan could be necessary?",
+    "topic": "Planning",
+    "where": "Conclusion, lower bounds for perfect justification",
+    "year": 2025
+  },
+  "source_versions": {
+    "liftedtraces": "2025-05-02",
+    "observeddomain": "2024-03",
+    "unobserveddomain": "2025-09-16"
+  },
+  "sources": {
+    "liftedtraces": {
+      "authors": [
+        "Jonas Gösgens",
+        "Niklas Jansen",
+        "Hector Geffner"
+      ],
+      "edition": "arXiv 2411.14995v2",
+      "pages": 13,
+      "sha256": "56aa7f1966372678524e0a3b759b6907a1062223ae5218c4da0a50f5f4a2a82d",
+      "title": "Learning Lifted STRIPS Models from Action Traces Alone: A Simple, General, and Scalable Solution",
+      "url": "https://arxiv.org/pdf/2411.14995v2",
+      "year": 2025
+    },
+    "observeddomain": {
+      "authors": [
+        "Pascal Bachor",
+        "Gregor Behnke"
+      ],
+      "edition": "AAAI 2024",
+      "pages": 8,
+      "sha256": "cf53761e33e6cc5033ee3c2580edc55349552917b7ef2002bad67ff980056280",
+      "title": "Learning Planning Domains from Non-redundant Fully-Observed Traces: Theoretical Foundations and Complexity Analysis",
+      "url": "https://staff.fnwi.uva.nl/g.behnke/papers/Bachor2024ComplexLearning.pdf",
+      "year": 2024
+    },
+    "unobserveddomain": {
+      "authors": [
+        "Pascal Bachor",
+        "P. Maurice Dekker",
+        "Gregor Behnke"
+      ],
+      "edition": "ICAPS 2025",
+      "pages": 10,
+      "sha256": "3806b2e35eb9aef6ee18cfd955747e825147d8e5c93a2eb9d34701ea2fdc85f5",
+      "title": "Is This Plan Necessarily Redundant? On the Computational Complexity of Unobserved Domain Learning",
+      "url": "https://staff.fnwi.uva.nl/p.m.dekker/Bachoretal2025.pdf",
+      "year": 2025
+    }
+  }
+}

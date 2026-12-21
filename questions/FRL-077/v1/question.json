@@ -1,0 +1,121 @@
+{
+  "context": {
+    "label": "Original formulation · March 2022 preprint, p. 13",
+    "url": "https://arxiv.org/pdf/2011.10006v3#page=13"
+  },
+  "edition": "2026.7",
+  "posed": "2022-03-07",
+  "question": {
+    "boundary": "The target is the plant response to inputs at every lag. Forecasting future measurements from previously observed outputs uses a different transfer function.",
+    "id": "FRL-077",
+    "lead": "A small hidden system can remember an input for a long time. How much does the memory length slow learning when fresh disturbances enter the hidden state?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∥</mi><mover accent=\"true\"><mi>F</mi><mo stretchy=\"true\">^</mo></mover><mo>−</mo><mi>F</mi><msub><mi mathvariant=\"normal\">∥</mi><msub><mi mathvariant=\"script\">H</mi><mn>2</mn></msub></msub><mo>≲</mo><msub><mi>σ</mi><mn>0</mn></msub><msqrt><mrow><mi>d</mi><mo stretchy=\"false\">(</mo><msub><mi>d</mi><mi>u</mi></msub><mo>+</mo><msub><mi>d</mi><mi>y</mi></msub><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mi>T</mi></mrow></msqrt><mtext> </mtext><mi mathvariant=\"normal\">polylog</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>2</mn><mi>L</mi><msub><mi>d</mi><mi>u</mi></msub><msub><mi>d</mi><mi>y</mi></msub><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo><mo>+</mo><msqrt><mi>d</mi></msqrt><mtext> </mtext><msub><mi>ε</mi><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">u</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">c</mi></mrow></msub><mo>+</mo><mi mathvariant=\"normal\">∥</mi><mi>F</mi><msub><mn>1</mn><mrow><mo stretchy=\"false\">(</mo><mi>L</mi><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">∞</mi><mo stretchy=\"false\">)</mo></mrow></msub><msub><mi mathvariant=\"normal\">∥</mi><msub><mi mathvariant=\"script\">H</mi><mn>2</mn></msub></msub></mrow><annotation encoding=\"application/x-tex\">\\|\\widehat F-F\\|_{\\mathcal H_2}\\lesssim\\sigma_0\\sqrt{d(d_u+d_y)/T}\\,\\operatorname{polylog}(2Ld_ud_y/\\delta)+\\sqrt d\\,\\varepsilon_{\\rm trunc}+\\|F1_{(L,\\infty)}\\|_{\\mathcal H_2}</annotation></semantics></math>",
+    "meaning": "Can a polynomial-time estimator attain this bound with probability at least 1−δ, uniformly over the stated model for δ in (0, 1/2] and T ≥ cLdᵤ log(Ldᵤ/δ) with a universal c? Set σ₀² = ‖Σᵧ‖ + ‖Σₓ‖‖Mₗ‖², with operator norms for the covariances. The term ε_trunc is √dᵤ times the H∞ norm of the input response from lag 2L onward plus the Frobenius norm of Σₓ¹ᐟ² times the H∞ norm of the process response G from lag 2L onward. The bound hides only universal constants and the displayed logarithmic factors. Theorem 2.2 has an additional explicit √L factor on the process-noise scale. Removing this factor at a fixed ‖Mₗ‖ gives a precise benchmark for the author’s request for mild memory dependence.",
+    "page": 13,
+    "paper": "noisyimpulsearchive",
+    "progress": [
+      {
+        "id": "FRL-077-E1",
+        "note": "With no process disturbances the bound has only logarithmic memory factors. With process noise its statistical term picks up a square-root memory factor multiplying the state-to-output norm.",
+        "page": 5,
+        "paper": "noisyimpulsearchive",
+        "where": "Theorem 2.2 and Remarks 1–2, pp. 5–6"
+      },
+      {
+        "id": "FRL-077-E2",
+        "note": "A method of moments learns finitely many response coefficients and a realization under quantitative observability and controllability conditions.",
+        "page": 21,
+        "paper": "noisyimpulsemoments",
+        "where": "Theorems 6.5–6.6, pp. 21–22"
+      },
+      {
+        "id": "FRL-077-E3",
+        "note": "A subspace method controls the estimation error of a finite matrix of predictor coefficients. Its bound depends on the past and future windows.",
+        "page": 7,
+        "paper": "noisyimpulsesubspace",
+        "where": "Theorem 4.2, equation (39)"
+      },
+      {
+        "id": "FRL-077-E4",
+        "note": "A stationary model with independent innovations and spectral coverage admits a transfer-function bound for the predictor that sees past outputs.",
+        "page": 9,
+        "paper": "noisyimpulsebayes",
+        "where": "Corollary 3.4, equation (14)"
+      }
+    ],
+    "related": [
+      "FRL-041",
+      "FRL-056",
+      "FRL-015"
+    ],
+    "revision": 1,
+    "setup": "Observe one trajectory of T input–output pairs from x₀ = 0, with xₜ₊₁ = Axₜ + Buₜ + wₜ and yₜ = Cxₜ + Duₜ + vₜ. The unknown stable system has state, input and output dimensions d, dᵤ and dᵧ, and rank(D) ≤ d. The inputs are i.i.d. standard Gaussian. The process and measurement noises are independent i.i.d. centered Gaussian sequences with covariances Σₓ ≠ 0 and Σᵧ, independent of the inputs. The learner estimates the entire input response F, given by F₀ = D and Fⱼ = CAʲ⁻¹B for j ≥ 1. Let Gⱼ = CAʲ and let Mₗ be the vertical stack of 0, C, CA, …, CAᴸ⁻¹. Use the operator norm for Mₗ. The truncation length L may be supplied along with d and the confidence parameter δ.",
+    "status": "Open question",
+    "tex": "\\|\\widehat F-F\\|_{\\mathcal H_2}\\lesssim\\sigma_0\\sqrt{d(d_u+d_y)/T}\\,\\operatorname{polylog}(2Ld_ud_y/\\delta)+\\sqrt d\\,\\varepsilon_{\\rm trunc}+\\|F1_{(L,\\infty)}\\|_{\\mathcal H_2}",
+    "title": "Can a learner handle long memory when hidden states are noisy?",
+    "topic": "Partial observability",
+    "where": "Section 6, Process noise",
+    "year": 2022
+  },
+  "source_versions": {
+    "noisyimpulsearchive": "2022-03-07",
+    "noisyimpulsebayes": "2026-11-07",
+    "noisyimpulsemoments": "2023-01-23",
+    "noisyimpulsesubspace": "2025-09-17"
+  },
+  "sources": {
+    "noisyimpulsearchive": {
+      "authors": [
+        "Holden Lee"
+      ],
+      "edition": "ALT 2022",
+      "pages": 31,
+      "sha256": "000eaba653b0c43c65af6746451a9cd78bcbbd56698c4d4a737719ac7d1db215",
+      "title": "Improved rates for prediction and identification of partially observed linear dynamical systems",
+      "url": "https://proceedings.mlr.press/v167/lee22a/lee22a.pdf",
+      "year": 2022
+    },
+    "noisyimpulsebayes": {
+      "authors": [
+        "Mihaly Petreczky",
+        "Mohamad Al Ahab",
+        "John Leth"
+      ],
+      "edition": "arXiv 2609.08740v2",
+      "pages": 68,
+      "sha256": "830e18b95edd369a7981551da9c303255147e748c03ae83eac7d33b1a4bf9b86",
+      "title": "PAC-Bayesian Bounds for Learning Partially Observed Stochastic Linear Time-Invariant State-Space Systems with Inputs and Sub-Gaussian Noise",
+      "url": "https://arxiv.org/pdf/2609.08740v2",
+      "year": 2026
+    },
+    "noisyimpulsemoments": {
+      "authors": [
+        "Ainesh Bakshi",
+        "Allen Liu",
+        "Ankur Moitra",
+        "Morris Yau"
+      ],
+      "edition": "arXiv 2301.09519v1",
+      "pages": 43,
+      "sha256": "cb6d8bc5e7c986ab8cd2fb58b9ffc58dab93ac0b87d4dddd2e837166ee5ab654",
+      "title": "A New Approach to Learning Linear Dynamical Systems",
+      "url": "https://arxiv.org/pdf/2301.09519v1",
+      "year": 2023
+    },
+    "noisyimpulsesubspace": {
+      "authors": [
+        "Jiabao He",
+        "Ingvar Ziemann",
+        "Cristian R. Rojas",
+        "S. Joe Qin",
+        "Håkan Hjalmarsson"
+      ],
+      "edition": "arXiv 2501.16639v2",
+      "pages": 16,
+      "sha256": "3a6c7fb74b66f8c70d92c8d8e9260e7a45e58d08d240a14b4931f47363a12839",
+      "title": "Finite Sample Analysis of Open-loop Subspace Identification Methods",
+      "url": "https://arxiv.org/pdf/2501.16639v2",
+      "year": 2025
+    }
+  }
+}

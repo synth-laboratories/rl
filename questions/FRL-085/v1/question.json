@@ -1,0 +1,124 @@
+{
+  "context": {
+    "label": "Original formulation · 26 March 2025 preprint, p. 12",
+    "url": "https://arxiv.org/pdf/2503.21018v1#page=12"
+  },
+  "edition": "2026.7",
+  "posed": "2025-03-26",
+  "question": {
+    "boundary": "The cost counts occurrences of feasible latent edges in fixed observation groups, with neither logged actions nor extra interaction.",
+    "id": "FRL-085",
+    "lead": "Two players record the same game without logging their actions. Differences between the players can help a learner distinguish controllable game state from background motion. How quickly does that advantage disappear as their behavior becomes similar?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>m</mi><mo>∗</mo></msub><mo stretchy=\"false\">(</mo><mi>α</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mover accent=\"true\"><mi mathvariant=\"normal\">Θ</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><msup><mi>α</mi><mrow><mo>−</mo><mn>4</mn></mrow></msup><mo stretchy=\"false\">)</mo><mspace width=\"2em\"/><mo stretchy=\"false\">(</mo><mi>α</mi><mo>↓</mo><mrow></mrow><mn>0</mn><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">m_*(\\alpha)=\\widetilde{\\Theta}(\\alpha^{-4})\\qquad(\\alpha\\downarrow{}0)</annotation></semantics></math>",
+    "meaning": "The authors ask about sharpness of Equation 16. This version isolates α and fixes the horizon, finite action and state count bounds, coverage floors including pooled state frequency, and bounds on the sizes of the realizable encoder and separator classes in Appendix A. The auxiliary log-odds grid in Algorithm 2 may grow as α decreases. Among all estimators with the same observations and supplied inputs, m_* is the least pooled count on every feasible edge sufficient to guarantee Equation 17 uniformly, conditional on the controllable paths. With probability at least 9/10, one relabeling bijection per stage must give error at most 1/10 on a fresh observation from every controllable state. Does some fixed nontrivial choice of the other parameters require the fourth power up to logarithms?",
+    "page": 13,
+    "paper": "craftvideo",
+    "progress": [
+      {
+        "id": "FRL-085-E1",
+        "note": "CRAFT achieves the required per-state accuracy using a per-edge count proportional to the fourth power of the inverse behavior gap, up to logarithms and fixed factors.",
+        "page": 12,
+        "paper": "craftvideo",
+        "where": "Theorem 3.1, Equations 16–17"
+      },
+      {
+        "id": "FRL-085-E2",
+        "note": "Under its own policy diversity conditions, CARDPol has enough information to recover the controllable state at a population optimum. The encoder may keep additional information, and the result gives no sample count.",
+        "page": 4,
+        "paper": "distinctvideo",
+        "where": "Theorem 1 and the discussion in Section 3"
+      },
+      {
+        "id": "FRL-085-E3",
+        "note": "With exogenous noise, ungrouped video can fail to identify a compact representation suitable for downstream control even with unlimited footage. The lower bound allows video without a group diversity guarantee.",
+        "page": 7,
+        "paper": "videolower",
+        "where": "Theorem 2, Lower Bound for Video"
+      },
+      {
+        "id": "FRL-085-E4",
+        "note": "Demixing can recover base distributions in probability when the mixture weights have full rank and the base distributions satisfy a support condition. It estimates distributions from mixtures, with no count for recovering a stage-wise encoder on these trajectories.",
+        "page": 22,
+        "paper": "demixvideo",
+        "where": "Theorem 5"
+      }
+    ],
+    "related": [
+      "FRL-086",
+      "FRL-033",
+      "FRL-034"
+    ],
+    "revision": 1,
+    "setup": "Observe two groups of H-step observation-only episodes. The finite controllable state starts at a common state and changes deterministically given an action. Condition on the full collection of controllable paths, which may be dependent. In Equation 1, independent exogenous Markov paths with a common law combine with these paths through stagewise emissions. Each observation determines both latent components. Each feasible stage-specific edge meets a fixed pooled frequency floor, and each group provides a fixed positive share of its count. For each pair of feasible successors of one state, the ratio of their counts in one group differs from the ratio in the other by a factor of at least exp(α) in one direction. The learner receives α and the pooled edge and group share floors.",
+    "status": "Open question",
+    "tex": "m_*(\\alpha)=\\widetilde{\\Theta}(\\alpha^{-4})\\qquad(\\alpha\\downarrow{}0)",
+    "title": "How many recordings suffice when two players act almost alike?",
+    "topic": "Representation learning",
+    "where": "Section 6, final paragraph on Equation 16",
+    "year": 2025
+  },
+  "source_versions": {
+    "craftvideo": "2025-08",
+    "demixvideo": "2019-01",
+    "distinctvideo": "2026-12-06",
+    "videolower": "2024-05"
+  },
+  "sources": {
+    "craftvideo": {
+      "authors": [
+        "Alexander Levine",
+        "Peter Stone",
+        "Amy Zhang"
+      ],
+      "edition": "RLJ 2025",
+      "pages": 33,
+      "sha256": "2e7349816a6545b2d912bbec0f327b723aa2a40e5a6c5b3638618e8949ce8781",
+      "title": "Offline Action-Free Learning of Ex-BMDPs by Comparing Diverse Datasets",
+      "url": "https://rlj.cs.umass.edu/2025/papers/RLJ_RLC_2025_297.pdf",
+      "year": 2025
+    },
+    "demixvideo": {
+      "authors": [
+        "Julian Katz-Samuels",
+        "Gilles Blanchard",
+        "Clayton Scott"
+      ],
+      "edition": "JMLR 2019",
+      "pages": 57,
+      "sha256": "53b9842bfafa5babf5874ad759a0e4d106bbb1ac4d6de4be11d3b87f9c4f9b16",
+      "title": "Decontamination of Mutual Contamination Models",
+      "url": "https://www.jmlr.org/papers/volume20/17-576/17-576.pdf",
+      "year": 2019
+    },
+    "distinctvideo": {
+      "authors": [
+        "Max Rudolph",
+        "Rohan Patel",
+        "Alexander Levine",
+        "Peter Stone",
+        "Amy Zhang"
+      ],
+      "edition": "arXiv 2612.09957v1",
+      "pages": 27,
+      "sha256": "1607d5b4ed2745ac3c4804fe71ddcd3202783c7af438ad35b7376e8004edadfe",
+      "title": "Control-centric Representation Learning using Action-free Datasets with Distinct Policies",
+      "url": "https://arxiv.org/pdf/2612.09957v1",
+      "year": 2026
+    },
+    "videolower": {
+      "authors": [
+        "Dipendra Misra",
+        "Akanksha Saran",
+        "Tengyang Xie",
+        "Alex Lamb",
+        "John Langford"
+      ],
+      "edition": "ICLR 2024",
+      "pages": 40,
+      "sha256": "7fbcf10f73d338dfec31cd0e61621fd88c2123d5186ea3ffa832acc4aca8e976",
+      "title": "Towards Principled Representation Learning from Videos for Reinforcement Learning",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/eb60f103645fd14c94826665f8505a6d-Paper-Conference.pdf",
+      "year": 2024
+    }
+  }
+}

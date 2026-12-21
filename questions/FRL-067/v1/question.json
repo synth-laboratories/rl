@@ -1,0 +1,98 @@
+{
+  "edition": "2026.7",
+  "posed": "2025-10-29",
+  "question": {
+    "boundary": "All walkers use the original kernel and begin independently in equilibrium. Replacing them with one periodically reset walk or changing the starting law changes the question.",
+    "id": "FRL-067",
+    "lead": "For reversible chains, the expected time for independent walkers to cover the state space is bounded by a constant times the rounded-up ratio of solo cover time to team size. Does this estimate, and the regime where it is sharp, extend to directional dynamics?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>a</mi><mi>k</mi></msub><mo>≤</mo><mi>C</mi><mrow><mo fence=\"true\">⌈</mo><msub><mi>t</mi><mrow><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">v</mi></mrow></msub><mi mathvariant=\"normal\">/</mi><mi>k</mi><mo fence=\"true\">⌉</mo></mrow><mspace width=\"1em\"/><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">∀</mi><mi>k</mi><mo>≥</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>a</mi><mi>k</mi></msub><mo>≥</mo><msub><mi>t</mi><mrow><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">v</mi></mrow></msub><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><mi>C</mi><mi>k</mi><mo stretchy=\"false\">)</mo><mspace width=\"1em\"/><mo stretchy=\"false\">(</mo><mn>1</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mi>c</mi><mtext> </mtext><msub><mi>t</mi><mrow><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">v</mi></mrow></msub><mi>γ</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">a_k\\le C\\left\\lceil t_{\\rm cov}/k\\right\\rceil\\quad(\\forall k\\ge1),\\qquad a_k\\ge t_{\\rm cov}/(Ck)\\quad(1\\le k\\le c\\,t_{\\rm cov}\\gamma)</annotation></semantics></math>",
+    "meaning": "Do there exist universal positive constants c and C so that the upper bound holds for every positive integer k, and the lower bound holds up to the stated threshold, on every such chain? The first claim compares elapsed steps with a worst-start solo walk. The second identifies a range where that speedup is sharp.",
+    "page": 3,
+    "paper": "walks",
+    "progress": [
+      {
+        "id": "FRL-067-E1",
+        "note": "For reversible chains, the stationary team achieves the ceiling upper bound for every worker count.",
+        "page": 2,
+        "paper": "walks",
+        "where": "Theorem 1.2"
+      },
+      {
+        "id": "FRL-067-E2",
+        "note": "For reversible chains, the matching lower bound holds up to a constant times the one-walk cover time divided by the ordinary relaxation time.",
+        "page": 3,
+        "paper": "walks",
+        "where": "Theorem 1.6"
+      },
+      {
+        "id": "FRL-067-E3",
+        "note": "For general irreducible chains, the proposed singular gap governs mean-square convergence of empirical averages along a stationary trajectory.",
+        "page": 1,
+        "paper": "walkgap",
+        "where": "Definition 1.1 and Theorem 1.2 beginning on p. 2"
+      },
+      {
+        "id": "FRL-067-E4",
+        "note": "A comparison with a symmetrized chain bounds the cover time of one nonreversible trajectory, with an extra factor controlled by chain asymmetry.",
+        "page": 27,
+        "paper": "coverisomorphism",
+        "where": "Theorem 5.2"
+      }
+    ],
+    "related": [
+      "FRL-004",
+      "FRL-011",
+      "FRL-064"
+    ],
+    "revision": 1,
+    "setup": "Use a finite irreducible discrete-time transition matrix P with at least two states and invariant law π. Allow periodic and nonreversible chains. Start k independent trajectories independently from π. Let a_k be their expected elapsed time to visit every state between them, counting initial states at time zero. Let t_cov be the largest expected cover time of one trajectory over its starting state. Let γ be the second-smallest singular value, counting multiplicity, of I − P in the inner product weighted by π. For real functions on states this inner product is the mean of their product under π.",
+    "status": "Open question",
+    "tex": "a_k\\le C\\left\\lceil t_{\\rm cov}/k\\right\\rceil\\quad(\\forall k\\ge1),\\qquad a_k\\ge t_{\\rm cov}/(Ck)\\quad(1\\le k\\le c\\,t_{\\rm cov}\\gamma)",
+    "title": "Do parallel walks still speed up coverage without reversibility?",
+    "topic": "Markov chains",
+    "where": "Question 1.7, extensions of Theorems 1.2 and 1.6",
+    "year": 2025
+  },
+  "source_versions": {
+    "coverisomorphism": "2026-05-21",
+    "walkgap": "2025-01-04",
+    "walks": "2025-10-29"
+  },
+  "sources": {
+    "coverisomorphism": {
+      "authors": [
+        "Qinghua (Devon) Ding",
+        "Venkat Anantharam"
+      ],
+      "edition": "arXiv 2503.12859v2",
+      "pages": 37,
+      "sha256": "bb01083df84f128860a1fe8973a2c587096de18e70e31f6bde56e85a303c078e",
+      "title": "The Density Formula Approach for Non-reversible Isomorphism Theorems, with Applications",
+      "url": "https://arxiv.org/pdf/2503.12859v2",
+      "year": 2026
+    },
+    "walkgap": {
+      "authors": [
+        "Sourav Chatterjee"
+      ],
+      "edition": "arXiv 2310.10876v3",
+      "pages": 34,
+      "sha256": "63859215145b926f0bf3a16f666c0b8148659707cdc8bf3c91d6c57a4dc9a40a",
+      "title": "Spectral Gap of Nonreversible Markov Chains",
+      "url": "https://arxiv.org/pdf/2310.10876v3",
+      "year": 2025
+    },
+    "walks": {
+      "authors": [
+        "Jonathan Hermon",
+        "Perla Sousi"
+      ],
+      "edition": "arXiv 2104.00665v3 · 2025 revision",
+      "pages": 25,
+      "sha256": "8be7b54a9fefeb2a57e056eb356f8ac3f090d4c81b58c07c94370896dd24d959",
+      "title": "Covering a graph with independent walks",
+      "url": "https://arxiv.org/pdf/2104.00665v3",
+      "year": 2021
+    }
+  }
+}

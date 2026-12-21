@@ -1,0 +1,79 @@
+{
+  "edition": "2026.7",
+  "posed": "2026-01",
+  "question": {
+    "boundary": "Bipartite graphs require a separate mixing-time convention because the unbiased walk has period two.",
+    "id": "FRL-066",
+    "lead": "A walk normally chooses each next neighbor uniformly, but a controller can occasionally take over a move. Does the ordinary walk's mixing time limit how much that controller can raise the long-run frequency of a rare set?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mi>π</mi><mo>+</mo></msup><mo stretchy=\"false\">(</mo><mi>S</mi><mo stretchy=\"false\">)</mo><mo>&lt;</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo>+</mo><mi>α</mi><mo stretchy=\"false\">)</mo><mi>exp</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mn>2</mn><mi>ε</mi><msqrt><mrow><mn>2</mn><mi>d</mi><mtext> </mtext><msub><mi>t</mi><mrow><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">x</mi></mrow></msub><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>π</mi><mo stretchy=\"false\">(</mo><mi>S</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo></mrow></msqrt><mo fence=\"true\">)</mo></mrow><mi>π</mi><mo stretchy=\"false\">(</mo><mi>S</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\pi^+(S)&lt;(1+\\alpha)\\exp\\!\\left(2\\varepsilon\\sqrt{2d\\,t_{\\rm mix}\\log(1/\\pi(S))}\\right)\\pi(S)</annotation></semantics></math>",
+    "meaning": "Does this upper bound hold for every starting law and every set S with positive stationary mass at most 1 − α? The proposed change uses total variation mixing time in place of upper separation time. This formulation specializes the source to nonbipartite graphs at tolerance 1/4 and makes the almost-sure occupancy convention explicit.",
+    "page": 10,
+    "paper": "markovrobustness",
+    "progress": [
+      {
+        "id": "FRL-066-E1",
+        "note": "The theorem states the same expression with upper separation time. That time controls the largest relative excess above stationary mass at any state.",
+        "page": 4,
+        "paper": "markovrobustness",
+        "where": "Theorem 1.2 and Definition 2.7 on p. 11"
+      },
+      {
+        "id": "FRL-066-E2",
+        "note": "At intervention probability on the order of the reciprocal of √(d t_mix) or smaller, the same occasional control allows approximate total variation mixing. The bound concerns additive probability error.",
+        "page": 5,
+        "paper": "markovrobustness",
+        "where": "Theorem 1.6"
+      },
+      {
+        "id": "FRL-066-E3",
+        "note": "For a target vertex of stationary mass p, a suitable fixed controller achieves mass at least p to the power 1 − ε divided by the product of 16 and the ordinary mixing time.",
+        "page": 11,
+        "paper": "boostmass",
+        "where": "Theorem 4.3"
+      }
+    ],
+    "related": [
+      "FRL-063",
+      "FRL-065",
+      "FRL-043"
+    ],
+    "revision": 1,
+    "setup": "Take a finite connected simple undirected nonbipartite graph of maximum degree d. Its unbiased simple walk has stationary law π. At each step, independently with probability ε in (0,1), a controller can choose a neighbor using the full history. The other moves choose a neighbor uniformly. For a given starting law, write π⁺(S) for the supremum over controllers of the essential supremum of the limiting upper fraction of visits to S. Fix the tolerance α at 1/4. Let t_mix be the first nonnegative integer time at which the unbiased walk is within total variation distance α of π from every starting vertex.",
+    "status": "Conjecture",
+    "tex": "\\pi^+(S)<(1+\\alpha)\\exp\\!\\left(2\\varepsilon\\sqrt{2d\\,t_{\\rm mix}\\log(1/\\pi(S))}\\right)\\pi(S)",
+    "title": "Can ordinary mixing time bound visits to a rare set under steering?",
+    "topic": "Markov chains",
+    "where": "Section 1.10, nonbipartite case of Conjecture 1.18",
+    "year": 2026
+  },
+  "source_versions": {
+    "boostmass": "2021-08-04",
+    "markovrobustness": "2026-01-23"
+  },
+  "sources": {
+    "boostmass": {
+      "authors": [
+        "John Haslegrave",
+        "Thomas Sauerwald",
+        "John Sylvester"
+      ],
+      "edition": "arXiv 2006.02475v2",
+      "pages": 32,
+      "sha256": "7fc6a4734b6ad904b1aab13597f8b030f21fad62ffa4da91a068c6e9a015c0b1",
+      "title": "Time Dependent Biased Random Walks",
+      "url": "https://arxiv.org/pdf/2006.02475v2",
+      "year": 2021
+    },
+    "markovrobustness": {
+      "authors": [
+        "David Zuckerman"
+      ],
+      "edition": "ITCS 2026 · LIPIcs 362",
+      "pages": 22,
+      "sha256": "c388d8f0eaccadf4ebc7bbc07c228672e7353aa7104a6045338acf5599787ac1",
+      "title": "Markov Chain Robustness",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol362-itcs2026/LIPIcs.ITCS.2026.118/LIPIcs.ITCS.2026.118.pdf",
+      "year": 2026
+    }
+  }
+}
