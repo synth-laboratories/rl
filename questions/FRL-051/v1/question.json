@@ -1,0 +1,132 @@
+{
+  "edition": "2026.5",
+  "posed": "2026-08-06",
+  "question": {
+    "boundary": "The loss measures recovery of the reward parameter in the intrinsic Hessian norm. A policy imitation bound alone would leave this target unresolved. The issue is whether the leading term can avoid an extra factor from the variance of the environment.",
+    "id": "FRL-051",
+    "lead": "A player chooses where to move, but the environment decides where the move lands. Can we infer the player’s preferences at the best statistical rate without a costly global search?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>θ</mi><mo stretchy=\"true\">^</mo></mover><mo>−</mo><mi>θ</mi><msup><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">⊤</mi></msup><mi>H</mi><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>θ</mi><mo stretchy=\"true\">^</mo></mover><mo>−</mo><mi>θ</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>C</mi><mtext> </mtext><mfrac><mrow><mi>β</mi><mi>d</mi></mrow><mi>n</mi></mfrac><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>e</mi><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">(\\widehat\\theta-\\theta)^\\top H(\\widehat\\theta-\\theta)\\le C\\,\\frac{\\beta d}{n}\\log(e/\\delta)</annotation></semantics></math>",
+    "meaning": "Can an efficient estimator attain this bound up to logarithmic factors with probability at least one minus δ? Give an explicit polynomial sample threshold. Allow dependence on the horizon, dimensions, norm bounds, β, 1/β and the inverse of the smallest eigenvalue of H in this threshold. Keep the leading constant universal. Specify arithmetic and optimization accuracy. Time should be polynomial in those parameters, the input table sizes, sample size and log(1/δ).",
+    "page": 9,
+    "paper": "fastinverse",
+    "progress": [
+      {
+        "id": "FRL-051-E1",
+        "note": "The convex estimator has a finite-sample guarantee with an effective dimension that depends on the trajectory feature covariance.",
+        "page": 7,
+        "paper": "fastinverse",
+        "where": "Theorem 4.4"
+      },
+      {
+        "id": "FRL-051-E2",
+        "note": "A local minimax lower bound gives the scale βd divided by n at constant confidence, including for stochastic transitions.",
+        "page": 9,
+        "paper": "fastinverse",
+        "where": "Theorem 4.5"
+      },
+      {
+        "id": "FRL-051-E3",
+        "note": "For the correctly specified expert, random initial states and transitions can inflate the effective dimension of the convex method. Likelihood has favorable local information, but the sample likelihood objective can be nonconvex.",
+        "page": 33,
+        "paper": "fastinverse",
+        "where": "Proposition D.8 and Remark D.9"
+      },
+      {
+        "id": "FRL-051-E4",
+        "note": "A finite-sample bound for an aggregated dynamic choice model includes both coverage and approximation costs. The parameter loss is Euclidean.",
+        "page": 6,
+        "paper": "ddcfinite",
+        "where": "Theorem 2, continued on p. 7"
+      },
+      {
+        "id": "FRL-051-E5",
+        "note": "The asymptotic guarantee for coefficients of a normalized reward model concerns time-homogeneous discounted decisions. The authors identify finite horizons as a further direction.",
+        "page": 30,
+        "paper": "efficientirl",
+        "where": "Theorem S3 and Section 8 on p. 22"
+      },
+      {
+        "id": "FRL-051-E6",
+        "note": "The confidence sequence in the active setting still depends on the covariance of the projected trajectory features. The learner there can also vary the dynamics.",
+        "page": 4,
+        "paper": "fastlater",
+        "where": "Equation 3 and Lemma 3.1"
+      }
+    ],
+    "related": [
+      "FRL-031",
+      "FRL-032",
+      "FRL-033"
+    ],
+    "revision": 1,
+    "setup": "Use the tabular case with a finite horizon, known initial law and known stochastic transition tables. The expert maximizes expected total reward plus β times total policy entropy, for known β positive. Its rewards are linear in known d-dimensional features with bounded suffix sums. The true parameter θ lies in a known Euclidean ball. Observe n independent expert trajectories. Let H be the positive definite Hessian of the optimal regularized return at θ.",
+    "status": "Open question",
+    "tex": "(\\widehat\\theta-\\theta)^\\top H(\\widehat\\theta-\\theta)\\le C\\,\\frac{\\beta d}{n}\\log(e/\\delta)",
+    "title": "Can we learn an expert’s rewards efficiently despite random transitions?",
+    "topic": "Imitation learning",
+    "where": "Section 4.4, after Theorem 4.5",
+    "year": 2026
+  },
+  "source_versions": {
+    "ddcfinite": "2023-08",
+    "efficientirl": "2026-11-19",
+    "fastinverse": "2026-08-06",
+    "fastlater": "2026-11-02"
+  },
+  "sources": {
+    "ddcfinite": {
+      "authors": [
+        "Sinong Geng",
+        "Houssam Nassif",
+        "Carlos A. Manzanares"
+      ],
+      "edition": "UAI 2023 · PMLR 216",
+      "pages": 11,
+      "sha256": "396812cdf3fd2afe34beec50e03cd0dc7b4f6f66aa11345d6c941692e1ab2e1f",
+      "title": "A Data-Driven State Aggregation Approach for Dynamic Discrete Choice Models",
+      "url": "https://proceedings.mlr.press/v216/geng23a/geng23a.pdf",
+      "year": 2023
+    },
+    "efficientirl": {
+      "authors": [
+        "Lars van der Laan",
+        "Aurélien Bibaut",
+        "Nathan Kallus"
+      ],
+      "edition": "arXiv 2512.24407v3",
+      "pages": 117,
+      "sha256": "67c90a4194be7a1fd23b0ece8e9d331ce8d008f99ec6d38c812173d958a107e3",
+      "title": "Efficient Inference for Inverse Reinforcement Learning and Dynamic Discrete Choice Models",
+      "url": "https://arxiv.org/pdf/2512.24407v3",
+      "year": 2026
+    },
+    "fastinverse": {
+      "authors": [
+        "Andreas Schlaginhaufen",
+        "Maryam Kamgarpour"
+      ],
+      "edition": "arXiv 2605.14599v2",
+      "pages": 44,
+      "sha256": "11ff9bcef3c0815154f97e837fbb5c042554010102fcd7a9347dab3091cb14c1",
+      "title": "Fast Rates for Inverse Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2605.14599v2",
+      "year": 2026
+    },
+    "fastlater": {
+      "authors": [
+        "Victor Villin",
+        "Till Freihaut",
+        "Andreas Schlaginhaufen",
+        "Christos Dimitrakakis",
+        "Maryam Kamgarpour",
+        "Giorgia Ramponi"
+      ],
+      "edition": "arXiv 2611.03296v1",
+      "pages": 39,
+      "sha256": "04d6ef3af0b0ee28203c625f2fdbfe6330a0cac416981ac3eddf01c1b064da8e",
+      "title": "Inferring Transferable Rewards via Active Inverse Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2611.03296v1",
+      "year": 2026
+    }
+  }
+}

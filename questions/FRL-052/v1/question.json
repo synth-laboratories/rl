@@ -1,0 +1,174 @@
+{
+  "edition": "2026.5",
+  "posed": "2024-08-08",
+  "question": {
+    "boundary": "The coverage condition is on the normalized population matrix, before summing over episodes or adding a ridge. No constant bound on the ratio of optimal to behavior visitation probabilities is assumed. Counting individual transitions instead of episodes introduces another factor of H.",
+    "id": "FRL-052",
+    "lead": "Suppose the recorded games cover every direction in a known feature space. For a fixed accuracy, is a sample size proportional to the cube of the episode length enough, even when the rules change from one stage to the next?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msubsup><mi>V</mi><mn>1</mn><mo>∗</mo></msubsup><mo stretchy=\"false\">(</mo><mi>ρ</mi><mo stretchy=\"false\">)</mo><mo>−</mo><msubsup><mi>V</mi><mn>1</mn><mover accent=\"true\"><mi>π</mi><mo stretchy=\"true\">^</mo></mover></msubsup><mo stretchy=\"false\">(</mo><mi>ρ</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msqrt><mfrac><mrow><msup><mi>d</mi><mn>2</mn></msup><msup><mi>H</mi><mn>3</mn></msup></mrow><mi>N</mi></mfrac></msqrt><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">V_1^*(\\rho)-V_1^{\\widehat\\pi}(\\rho)\\le\\widetilde O\\!\\left(\\sqrt{\\frac{d^2H^3}{N}}\\right)</annotation></semantics></math>",
+    "meaning": "Can an offline learner guarantee this leading error with probability at least one minus δ above an explicit polynomial sample threshold? Values are expected sums of rewards from initial law ρ. The bound may hide logarithms in d, H, N and 1/δ, with constants depending on c. It should be independent of the numbers of states and actions.",
+    "page": 14,
+    "paper": "fineexcept",
+    "progress": [
+      {
+        "id": "FRL-052-E1",
+        "note": "The coverage condition uses a population expectation at each stage. Here its lower bound is a constant times the reciprocal of the feature dimension.",
+        "page": 3,
+        "paper": "varianceaware",
+        "where": "Assumption 1"
+      },
+      {
+        "id": "FRL-052-E2",
+        "note": "A bound using variance-weighted feature matrices gives the sharper horizon dependence for tabular problems. Replacing every conditional variance by its maximum loses a factor of H in the episode count.",
+        "page": 7,
+        "paper": "varianceaware",
+        "where": "Theorem 2 and interpretation on pp. 7–8"
+      },
+      {
+        "id": "FRL-052-E3",
+        "note": "A cubic dependence on the effective horizon is available for a discounted model with a simulator that samples from chosen state-action pairs. An offline learner cannot choose which state and action to sample.",
+        "page": 6,
+        "paper": "generative",
+        "where": "Theorem 5.3, continued on p. 7"
+      },
+      {
+        "id": "FRL-052-E4",
+        "note": "The displayed cubic dependence comes with a relative covariance factor for the policy being learned. The marginal lower bound alone allows that factor to grow with dimension.",
+        "page": 6,
+        "paper": "offlower",
+        "where": "Theorem 4.2"
+      },
+      {
+        "id": "FRL-052-E5",
+        "note": "The conference version repeats the question. The paper’s hybrid guarantees also permit online exploration.",
+        "page": 10,
+        "paper": "hybridfinal",
+        "where": "Section 5, offline horizon question"
+      },
+      {
+        "id": "FRL-052-E6",
+        "note": "The lower bound uses a discounted process, independent transition samples and a class of functions closed under Bellman updates. It does not impose this episodic linear model and coverage condition.",
+        "page": 5,
+        "paper": "discountoff",
+        "where": "Theorem 2 and model on pp. 3–4"
+      }
+    ],
+    "related": [
+      "FRL-018",
+      "FRL-035",
+      "FRL-003"
+    ],
+    "revision": 1,
+    "setup": "Observe N independent episodes of H steps from one behavior policy, with no further interaction. Use the linear model of Assumption 1. A known d-dimensional feature φ has norm at most one. At each stage, the unknown reward in [0,1] and transition probabilities are linear in φ, with signed transition measures allowed. Assume the smallest eigenvalue of the population second moment of φ under the behavior policy is at least c/d at each stage for a fixed positive c.",
+    "status": "Open question",
+    "tex": "V_1^*(\\rho)-V_1^{\\widehat\\pi}(\\rho)\\le\\widetilde O\\!\\left(\\sqrt{\\frac{d^2H^3}{N}}\\right)",
+    "title": "Can offline learning achieve a cubic horizon cost with linear features?",
+    "topic": "Learning theory",
+    "where": "Section 5, offline horizon question",
+    "year": 2024
+  },
+  "source_versions": {
+    "discountoff": "2026-12-14",
+    "fineexcept": "2024-08-08",
+    "generative": "2023-07",
+    "hybridfinal": "2024-12",
+    "offlower": "2023-12",
+    "varianceaware": "2023-05"
+  },
+  "sources": {
+    "discountoff": {
+      "authors": [
+        "Sarina Xi",
+        "Tengyang Xie"
+      ],
+      "edition": "arXiv 2612.22753v1",
+      "pages": 67,
+      "sha256": "06df40aa0da1bcd34d5e98d478ec1f190d0a4c27ffa5199291c9238d62c3e2af",
+      "title": "Closing the Horizon Gaps in Sample-Efficient Offline Reinforcement Learning with Function Approximation",
+      "url": "https://arxiv.org/pdf/2612.22753v1",
+      "year": 2026
+    },
+    "fineexcept": {
+      "authors": [
+        "Kevin Tan",
+        "Wei Fan",
+        "Yuting Wei"
+      ],
+      "edition": "arXiv 2408.04526v1",
+      "pages": 37,
+      "sha256": "6805a4495fd67666b2d2d4f3778f13111f0a546107fd3bf050391775cd7f32f4",
+      "title": "Hybrid Reinforcement Learning Breaks Sample Size Barriers in Linear MDPs",
+      "url": "https://arxiv.org/pdf/2408.04526v1",
+      "year": 2024
+    },
+    "generative": {
+      "authors": [
+        "Toshinori Kitamura",
+        "Tadashi Kozuno",
+        "Yunhao Tang",
+        "Nino Vieillard",
+        "Michal Valko",
+        "Wenhao Yang",
+        "Jincheng Mei",
+        "Pierre Ménard",
+        "Mohammad Gheshlaghi Azar",
+        "Rémi Munos",
+        "Olivier Pietquin",
+        "Matthieu Geist",
+        "Csaba Szepesvári",
+        "Wataru Kumagai",
+        "Yutaka Matsuo"
+      ],
+      "edition": "ICML 2023 · PMLR 202",
+      "pages": 41,
+      "sha256": "617d8ad3c45e8471c1f7e614b63cf5c9140232e60643105db9cf3ddb66b02ce0",
+      "title": "Regularization and Variance-Weighted Regression Achieves Minimax Optimality in Linear MDPs: Theory and Practice",
+      "url": "https://proceedings.mlr.press/v202/kitamura23a/kitamura23a.pdf",
+      "year": 2023
+    },
+    "hybridfinal": {
+      "authors": [
+        "Kevin Tan",
+        "Wei Fan",
+        "Yuting Wei"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 40,
+      "sha256": "d62677299c2a387741e2ee29e0eee0cee6f2714f8b7a49683b857efc05ace1ba",
+      "title": "Hybrid Reinforcement Learning Breaks Sample Size Barriers in Linear MDPs",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/d9251dc20346dffe9b6db86dcc6f8cc9-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "offlower": {
+      "authors": [
+        "Hao Hu",
+        "Yiqin Yang",
+        "Jianing Ye",
+        "Ziqing Mai",
+        "Chongjie Zhang"
+      ],
+      "edition": "NeurIPS 2023",
+      "pages": 24,
+      "sha256": "51bd4b101402724d000a8804601cce34cabb288d8639f02f9982090b1ab5a82e",
+      "title": "Unsupervised Behavior Extraction via Random Intent Priors",
+      "url": "https://papers.nips.cc/paper_files/paper/2023/file/a1c8a68e52499c9396854e3f967e37c0-Paper-Conference.pdf",
+      "year": 2023
+    },
+    "varianceaware": {
+      "authors": [
+        "Wei Xiong",
+        "Han Zhong",
+        "Chengshuai Shi",
+        "Cong Shen",
+        "Liwei Wang",
+        "Tong Zhang"
+      ],
+      "edition": "ICLR 2023",
+      "pages": 32,
+      "sha256": "730925cde6fde3b3a8e51ab8cc965e45d1f3c05bc5541cdeee7157fb013e91ea",
+      "title": "Nearly Minimax Optimal Offline Reinforcement Learning with Linear Function Approximation: MDP and MG",
+      "url": "https://weixiongust.github.io/WeiXiongUST/offlinelinearrl.pdf",
+      "year": 2023
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "edition": "2026.5",
+  "posed": "2023-12",
+  "question": {
+    "boundary": "The target is the highest action reward, even if the scores cannot express a policy that approaches it. The question concerns convergence in value. The parameters need not have a finite limit. Sampling noise, entropy regularization and natural gradients would change the problem.",
+    "id": "FRL-049",
+    "lead": "Two actions can share features, so raising the score of one can raise the score of the other. Which feature and reward pairs make exact gradient ascent converge to the best action from every starting point?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>J</mi><mo stretchy=\"false\">(</mo><mi>θ</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msup><mi>r</mi><mi mathvariant=\"normal\">⊤</mi></msup><mrow><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">f</mi><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">x</mi></mrow><mo stretchy=\"false\">(</mo><mi>X</mi><mi>θ</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>t</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mi>J</mi><mo stretchy=\"false\">(</mo><msub><mi>θ</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo>=</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>i</mi></munder><msub><mi>r</mi><mi>i</mi></msub></mrow><annotation encoding=\"application/x-tex\">J(\\theta)=r^\\top\\mathrm{softmax}(X\\theta),\\qquad \\lim_{t\\to\\infty}J(\\theta_t)=\\max_i r_i</annotation></semantics></math>",
+    "meaning": "Give necessary and sufficient conditions on X and r for this limit from every finite initialization. For precision, require it for every sufficiently small constant step size, with a threshold that can depend on X and r. The criterion should be stated in terms of the instance, without running the iteration.",
+    "page": 10,
+    "paper": "orderfinal",
+    "progress": [
+      {
+        "id": "FRL-049-E1",
+        "note": "The update uses the exact gradient of the expected reward. Algorithm 2 preconditions the gradient and defines a different iteration.",
+        "page": 3,
+        "paper": "orderfinal",
+        "where": "Algorithm 1"
+      },
+      {
+        "id": "FRL-049-E2",
+        "note": "If the features can rank all actions by reward, an explicit step bound gives increasing value and convergence to some action. This need not be the best one.",
+        "page": 8,
+        "paper": "orderlater",
+        "where": "Lemma 3 and equation 5"
+      },
+      {
+        "id": "FRL-049-E3",
+        "note": "For three actions, a positive inner product between two feature differences suffices together with reward ordering.",
+        "page": 10,
+        "paper": "orderlater",
+        "where": "Theorem 4"
+      },
+      {
+        "id": "FRL-049-E4",
+        "note": "With more actions, related inequalities on feature differences and reward ordering suffice for global convergence.",
+        "page": 12,
+        "paper": "orderlater",
+        "where": "Theorem 6"
+      },
+      {
+        "id": "FRL-049-E5",
+        "note": "Lin and coauthors report a counterexample to the original Theorem 1. They strengthen its geometric assumption.",
+        "page": 13,
+        "paper": "orderlater",
+        "where": "Remark 7 and Example 6 on p. 35"
+      },
+      {
+        "id": "FRL-049-E6",
+        "note": "Dropping a hypothesis can allow a bad example. That leaves open which individual instances still converge when that hypothesis fails.",
+        "page": 31,
+        "paper": "orderlater",
+        "where": "Appendix B.1, discussion of necessity"
+      }
+    ],
+    "related": [
+      "FRL-005",
+      "FRL-024",
+      "FRL-030"
+    ],
+    "revision": 1,
+    "setup": "There are K actions with distinct expected rewards r and a fixed K by d feature matrix X. At parameters θ, the action probabilities are softmax of Xθ. Write J(θ) for the resulting expected reward. At every step, add η times the exact gradient of J to θ. Use a constant positive step size.",
+    "status": "Open question",
+    "tex": "J(\\theta)=r^\\top\\mathrm{softmax}(X\\theta),\\qquad \\lim_{t\\to\\infty}J(\\theta_t)=\\max_i r_i",
+    "title": "When does softmax policy gradient find the best action?",
+    "topic": "Optimization",
+    "where": "Section 7, first open direction",
+    "year": 2023
+  },
+  "source_versions": {
+    "orderfinal": "2023-12",
+    "orderlater": "2026-10-01"
+  },
+  "sources": {
+    "orderfinal": {
+      "authors": [
+        "Jincheng Mei",
+        "Bo Dai",
+        "Alekh Agarwal",
+        "Mohammad Ghavamzadeh",
+        "Csaba Szepesvári",
+        "Dale Schuurmans"
+      ],
+      "edition": "NeurIPS 2023",
+      "pages": 12,
+      "sha256": "15cf0de75fc12d447083625b9101073ba01a2e2b7deb006cba7054197ae532f8",
+      "title": "Ordering-based Conditions for Global Convergence of Policy Gradient Methods",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/61c00c07e6d27285e4b952e96cc65666-Paper-Conference.pdf",
+      "year": 2023
+    },
+    "orderlater": {
+      "authors": [
+        "Max Qiushi Lin",
+        "Jincheng Mei",
+        "Matin Aghaei",
+        "Michael Lu",
+        "Bo Dai",
+        "Alekh Agarwal",
+        "Dale Schuurmans",
+        "Csaba Szepesvári",
+        "Sharan Vaswani"
+      ],
+      "edition": "arXiv 2505.03155v2",
+      "pages": 88,
+      "sha256": "cc34e31319297198efa616b245ab37fdf493e2d77a67c77da75ba53f85a07cd4",
+      "title": "Rethinking the Global Convergence of Softmax Policy Gradient with Linear Function Approximation: The Case of Multi-Armed Bandits",
+      "url": "https://arxiv.org/pdf/2505.03155v2",
+      "year": 2026
+    }
+  }
+}

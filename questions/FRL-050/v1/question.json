@@ -1,0 +1,144 @@
+{
+  "edition": "2026.5",
+  "posed": "2021-11-05",
+  "question": {
+    "boundary": "The recommendation must be truly optimal. An expected stopping time at a prescribed confidence level gives a different guarantee from a fixed cap on every run. A bound that assumes a known gap or fraction of best arms also changes the question.",
+    "id": "FRL-050",
+    "lead": "Imagine a pool of machines. Several pay the highest average reward. A learner can try a fresh machine or play a familiar one. How quickly can it drive down the chance of recommending an inferior machine?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>e</mi><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>C</mi><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>e</mi><mi>T</mi><mo stretchy=\"false\">)</mo><mi>exp</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mo>−</mo><mi>c</mi><mtext> </mtext><mi>T</mi><mi>p</mi><msup><mi mathvariant=\"normal\">Δ</mi><mn>2</mn></msup><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">e(T)\\le C\\log(eT)\\exp\\!\\left(-c\\,T p\\Delta^2\\right)</annotation></semantics></math>",
+    "meaning": "Can one algorithm achieve this bound for all reservoirs and budgets with universal positive constants c and C? The question concerns removing the factor log T from the denominator inside the exponential. The displayed bound allows a logarithmic prefactor.",
+    "page": 3,
+    "paper": "many",
+    "progress": [
+      {
+        "id": "FRL-050-E1",
+        "note": "The first draft put a function of the gap in the exponent instead. The revision changed the allocation rule and replaced this guarantee.",
+        "page": 9,
+        "paper": "manyfirst",
+        "where": "Version 1, Algorithm 2 and Theorem 5"
+      },
+      {
+        "id": "FRL-050-E2",
+        "note": "Elimination repeatedly drops weak arms and draws fresh ones. It gives an error bound with T divided by log T in the exponent, without knowing either the gap or the fraction of best arms.",
+        "page": 8,
+        "paper": "many",
+        "where": "Version 2, Theorem 4"
+      },
+      {
+        "id": "FRL-050-E3",
+        "note": "For small p and Δ the lower bound has exponent of order T p Δ². It leaves open whether the logarithmic loss is necessary.",
+        "page": 9,
+        "paper": "many",
+        "where": "Version 2, Theorem 5"
+      },
+      {
+        "id": "FRL-050-E4",
+        "note": "A lower bound for finding an arm above a threshold allows reservoirs without an isolated top mean. Its hard instance does not satisfy the gap condition here.",
+        "page": 5,
+        "paper": "quantile",
+        "where": "Section 1.3 and Theorem 1.4 on p. 8"
+      },
+      {
+        "id": "FRL-050-E5",
+        "note": "The guarantee for returning a good arm by successive halving uses an effective sample count of t divided by 4 log t.",
+        "page": 43,
+        "paper": "manyarm",
+        "where": "Theorem 14"
+      },
+      {
+        "id": "FRL-050-E6",
+        "note": "The two-mean example recovers the budget dependence up to logarithmic factors. Those factors matter here.",
+        "page": 9,
+        "paper": "reservoir",
+        "where": "Section 4.2 and discussion of Theorem 2.1 on p. 5"
+      }
+    ],
+    "related": [
+      "FRL-035",
+      "FRL-036",
+      "FRL-043"
+    ],
+    "revision": 1,
+    "setup": "Each of T pulls either samples a fresh arm independently from a reservoir or reuses an earlier arm. Each arm gives independent rewards in [0,1] from its own fixed law. A fresh arm has the highest mean with probability p strictly between zero and one. The gap Δ from this mean to the supremum of all smaller means is positive. Only T is given. Let e(T) be the probability that the final recommendation is suboptimal.",
+    "status": "Open question",
+    "tex": "e(T)\\le C\\log(eT)\\exp\\!\\left(-c\\,T p\\Delta^2\\right)",
+    "title": "Can a learner find a best arm without losing a logarithm?",
+    "topic": "Exploration",
+    "where": "Section 1.2, best-arm identification",
+    "year": 2021
+  },
+  "source_versions": {
+    "many": "2021-11-05",
+    "manyarm": "2023-07",
+    "manyfirst": "2021-03-23",
+    "quantile": "2023-06-03",
+    "reservoir": "2026-06-17"
+  },
+  "sources": {
+    "many": {
+      "authors": [
+        "Rianne de Heide",
+        "James Cheshire",
+        "Pierre Ménard",
+        "Alexandra Carpentier"
+      ],
+      "edition": "arXiv 2103.12452v2",
+      "pages": 25,
+      "sha256": "b22a1ec87dee3db3209093ced0fa1f6ef4ad2689708a915efb1ee42f5a714583",
+      "title": "Bandits with many optimal arms",
+      "url": "https://arxiv.org/pdf/2103.12452v2",
+      "year": 2021
+    },
+    "manyarm": {
+      "authors": [
+        "Yao Zhao",
+        "Connor James Stephens",
+        "Csaba Szepesvári",
+        "Kwang-Sung Jun"
+      ],
+      "edition": "ICML 2023 · PMLR 202",
+      "pages": 49,
+      "sha256": "6f27abd0f43656e22f406335c82433dc8503f272fd7bcc4654e4fef255b8ba9c",
+      "title": "Revisiting Simple Regret: Fast Rates for Returning a Good Arm",
+      "url": "https://proceedings.mlr.press/v202/zhao23g/zhao23g.pdf",
+      "year": 2023
+    },
+    "manyfirst": {
+      "authors": [
+        "Rianne de Heide",
+        "James Cheshire",
+        "Pierre Ménard",
+        "Alexandra Carpentier"
+      ],
+      "edition": "arXiv 2103.12452v1",
+      "pages": 31,
+      "sha256": "7b877fe867227d80eac6c7dceca6c458d92ac5b97769bb8b712381ebe898f999",
+      "title": "Bandits with many optimal arms",
+      "url": "https://arxiv.org/pdf/2103.12452v1",
+      "year": 2021
+    },
+    "quantile": {
+      "authors": [
+        "Xiao-Yue Gong",
+        "Mark Sellke"
+      ],
+      "edition": "arXiv 2306.01995v1",
+      "pages": 36,
+      "sha256": "ca22b44db1e30236e0643bdbe0c883c051fad91517d0ee95d0c23b83be16dd82",
+      "title": "Asymptotically Optimal Pure Exploration for Infinite-Armed Bandits",
+      "url": "https://arxiv.org/pdf/2306.01995v1",
+      "year": 2023
+    },
+    "reservoir": {
+      "authors": [
+        "Emmanuel Pilliat"
+      ],
+      "edition": "arXiv 2510.27319v3",
+      "pages": 21,
+      "sha256": "be063b834c9614c2dfc72b16cf87418c6154fbd46b784d38f785d8466f6143fe",
+      "title": "Adaptive Algorithms for Infinitely Many-Armed Bandits: A Unified Framework",
+      "url": "https://arxiv.org/pdf/2510.27319v3",
+      "year": 2026
+    }
+  }
+}

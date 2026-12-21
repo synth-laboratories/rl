@@ -1,0 +1,145 @@
+{
+  "edition": "2026.5",
+  "posed": "2026-01-15",
+  "question": {
+    "boundary": "To specify a finite input, give the independent time slices as explicit finite joint outcome lists with rational probabilities and rewards. Fix lexicographic tie breaking. These encoding and threshold conventions make the conjecture precise. The question concerns optimizing over the specified controller class.",
+    "id": "FRL-054",
+    "lead": "A planner can see the next few moves exactly. It scores the state just beyond that window, takes one action and plans again. Is finding the best table of these scores computationally hard even when the environment is known?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><mtext> </mtext><mi>W</mi><mo>:</mo><mspace width=\"1em\"/><msub><mi mathvariant=\"double-struck\">E</mi><msub><mi>π</mi><mi>W</mi></msub></msub><mtext> ⁣</mtext><mrow><mo fence=\"true\">[</mo><munderover><mo>∑</mo><mrow><mi>h</mi><mo>=</mo><mn>1</mn></mrow><mi>H</mi></munderover><msub><mi>R</mi><mi>h</mi></msub><mo fence=\"true\">]</mo></mrow><mo>≥</mo><mi>b</mi></mrow><annotation encoding=\"application/x-tex\">\\exists\\,W:\\quad \\mathbb E_{\\pi_W}\\!\\left[\\sum_{h=1}^{H}R_h\\right]\\ge b</annotation></semantics></math>",
+    "meaning": "Merlis conjectures that global optimization of the scores is NP-hard. We use this decision version. Given a window length, model and rational threshold b, is it NP-hard to decide whether some real score table W fixed before play achieves the target? The objective counts actual rewards. The scores only guide the planner.",
+    "page": 8,
+    "paper": "pstepfirst",
+    "progress": [
+      {
+        "id": "FRL-054-E1",
+        "note": "Time steps are independent. Within a step the outcomes of alternative moves can be correlated.",
+        "page": 3,
+        "paper": "pstep",
+        "where": "Section 2, lookahead information"
+      },
+      {
+        "id": "FRL-054-E2",
+        "note": "The controller chooses a plan using a terminal score, then renews its preview after each action.",
+        "page": 40,
+        "paper": "pstep",
+        "where": "Appendix I.2, equation 37"
+      },
+      {
+        "id": "FRL-054-E3",
+        "note": "A local way of assigning scores can lose an exponential factor. A globally chosen table succeeds in the same examples.",
+        "page": 41,
+        "paper": "pstep",
+        "where": "Claim I.1"
+      },
+      {
+        "id": "FRL-054-E4",
+        "note": "Exact planning with rolling transition previews is hard in the discounted model. That theorem allows the controller to use the whole observation in its policy.",
+        "page": 7,
+        "paper": "plafirst",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-054-E5",
+        "note": "Fixed discounts also admit a hardness result, alongside a randomized approximation algorithm at fixed depth. The policies need not arise from a table of continuation scores.",
+        "page": 4,
+        "paper": "plastep",
+        "where": "Theorem 1 and Theorem 2 on p. 6"
+      },
+      {
+        "id": "FRL-054-E6",
+        "note": "The open-loop hardness construction uses uninformative predictions and stochastic outcomes. A rolling controller with exact observations makes a different choice.",
+        "page": 53,
+        "paper": "lustep",
+        "where": "Theorem F.2"
+      }
+    ],
+    "related": [
+      "FRL-053",
+      "FRL-037",
+      "FRL-017"
+    ],
+    "revision": 1,
+    "setup": "Use a finite tabular process with a fixed initial state and rewards in [0,1]. At each step the planner observes the realized rewards and successors for every reachable plan in its window. It maximizes their sum plus a score that depends only on the ending state and time. It executes just the first move. The window then advances one step, keeping the outcomes that overlap. Terminal scores after the episode are zero.",
+    "status": "Conjecture",
+    "tex": "\\exists\\,W:\\quad \\mathbb E_{\\pi_W}\\!\\left[\\sum_{h=1}^{H}R_h\\right]\\ge b",
+    "title": "Is choosing the best scores beyond a planning window NP-hard?",
+    "topic": "Planning",
+    "where": "Section 6, conjecture on optimal values",
+    "year": 2026
+  },
+  "source_versions": {
+    "lustep": "2026-12-03",
+    "plafirst": "2026-10-25",
+    "plastep": "2026-09-28",
+    "pstep": "2026-10-25",
+    "pstepfirst": "2026-01-15"
+  },
+  "sources": {
+    "lustep": {
+      "authors": [
+        "Chenbei Lu",
+        "Zaiwei Chen",
+        "Tongxin Li",
+        "Chenye Wu",
+        "Adam Wierman"
+      ],
+      "edition": "arXiv 2610.32887v2",
+      "pages": 54,
+      "sha256": "ca9d5c1c56ea55767071ebec62dfe37178469c2dc1404d05436faa6f1f99ce13",
+      "title": "Reinforcement Learning with Multi-Step Transition Predictions: A Bellman Theory",
+      "url": "https://arxiv.org/pdf/2610.32887v2",
+      "year": 2026
+    },
+    "plafirst": {
+      "authors": [
+        "Corentin Pla",
+        "Hugo Richard",
+        "Marc Abeille",
+        "Nadav Merlis",
+        "Vianney Perchet"
+      ],
+      "edition": "arXiv 2510.19372v3",
+      "pages": 25,
+      "sha256": "97d6b2e3657dc67500e1f996ef22d2338fdfa5d613ec268a932e61b2e3b659dc",
+      "title": "On the Hardness of Reinforcement Learning with Transition Look-Ahead",
+      "url": "https://arxiv.org/pdf/2510.19372v3",
+      "year": 2026
+    },
+    "plastep": {
+      "authors": [
+        "Corentin Pla",
+        "Hugo Richard",
+        "Marc Abeille",
+        "Vianney Perchet"
+      ],
+      "edition": "arXiv 2609.11807v2",
+      "pages": 38,
+      "sha256": "6778aca41c6d8461f61772b4c424ea627962cd33f5aa466ac6316a96aa1bf93a",
+      "title": "Near-Optimal Reinforcement Learning with Multi-Step Transition Lookahead",
+      "url": "https://arxiv.org/pdf/2609.11807v2",
+      "year": 2026
+    },
+    "pstep": {
+      "authors": [
+        "Nadav Merlis"
+      ],
+      "edition": "arXiv 2601.10418v2",
+      "pages": 50,
+      "sha256": "409442a927b347a5fa8375ba551651d8b3986f6ad33302e213158cca172a6285",
+      "title": "Reinforcement Learning with Multi-Step Lookahead Information Via Adaptive Batching",
+      "url": "https://arxiv.org/pdf/2601.10418v2",
+      "year": 2026
+    },
+    "pstepfirst": {
+      "authors": [
+        "Nadav Merlis"
+      ],
+      "edition": "arXiv 2601.10418v1",
+      "pages": 37,
+      "sha256": "c5a08df79f29550cc160878bcb0c4a68ae73d1e5a2d366cf873a25e65d867433",
+      "title": "Reinforcement Learning with Multi-Step Lookahead Information Via Adaptive Batching",
+      "url": "https://arxiv.org/pdf/2601.10418v1",
+      "year": 2026
+    }
+  }
+}

@@ -2,9 +2,9 @@
 
 [Research library](https://frontierrltheory.com/) · [Open questions](https://frontierrltheory.com/?scope=open#questions) · [Results](https://frontierrltheory.com/results) · [Data](https://frontierrltheory.com/data)
 
-Edition 2026.4 · Reviewed 21 Dec 2026
+Edition 2026.5 · Reviewed 21 Dec 2026
 
-The 46 questions come from the reinforcement learning literature. **33** have no listed answer, **10** have a FrontierRL Lean submission and **3** have an answer published elsewhere. The original question files preserve the literature review at the time of each revision.
+The 54 questions come from the reinforcement learning literature. **41** have no listed answer, **10** have a FrontierRL Lean submission and **3** have an answer published elsewhere. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -142,6 +142,14 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-044](questions/FRL-044/v1/) | [Does a little steering beat quadratic time on every graph?](questions/FRL-044/v1/) | Exploration | Conjecture |
 | [FRL-045](questions/FRL-045/v1/) | [Can an agent learn temporal goals with no fixed deadline?](questions/FRL-045/v1/) | Planning | Published elsewhere |
 | [FRL-046](questions/FRL-046/v1/) | [Can one trajectory give exponential tails without reversibility?](questions/FRL-046/v1/) | Markov chains | Published elsewhere |
+| [FRL-047](questions/FRL-047/v1/) | [Can policy iteration visit all 27 policies?](questions/FRL-047/v1/) | Optimization | Open question |
+| [FRL-048](questions/FRL-048/v1/) | [How fast does more memory help distinguish two coins?](questions/FRL-048/v1/) | Partial observability | Open question |
+| [FRL-049](questions/FRL-049/v1/) | [When does softmax policy gradient find the best action?](questions/FRL-049/v1/) | Optimization | Open question |
+| [FRL-050](questions/FRL-050/v1/) | [Can a learner find a best arm without losing a logarithm?](questions/FRL-050/v1/) | Exploration | Open question |
+| [FRL-051](questions/FRL-051/v1/) | [Can we learn an expert’s rewards efficiently despite random transitions?](questions/FRL-051/v1/) | Imitation learning | Open question |
+| [FRL-052](questions/FRL-052/v1/) | [Can offline learning achieve a cubic horizon cost with linear features?](questions/FRL-052/v1/) | Learning theory | Open question |
+| [FRL-053](questions/FRL-053/v1/) | [How does the length of a preview change the cost of learning?](questions/FRL-053/v1/) | Exploration | Open question |
+| [FRL-054](questions/FRL-054/v1/) | [Is choosing the best scores beyond a planning window NP-hard?](questions/FRL-054/v1/) | Planning | Conjecture |
 
 Open questions and conjectures reflect a dated literature search. A conjecture includes a proposed answer by the original authors. Further evidence may change either label.
 

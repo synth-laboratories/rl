@@ -1,0 +1,106 @@
+{
+  "edition": "2026.5",
+  "posed": "2026-01-15",
+  "question": {
+    "boundary": "The learner chooses the batch length before seeing its contents. A rolling preview refreshed after each move changes the problem. At the endpoint ℓ equal to H, seeing the whole episode at the start already permits an optimal plan.",
+    "id": "FRL-053",
+    "lead": "At each decision point a player chooses how many moves to preview. A longer preview shows more possible futures but also commits the player to a longer plan. What does that trade cost over many games?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>K</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>K</mi></munderover><mrow><mo fence=\"true\">(</mo><msubsup><mi>V</mi><mn>1</mn><mrow><mo>∗</mo><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">ℓ</mi></mrow></msubsup><mo stretchy=\"false\">(</mo><msubsup><mi>s</mi><mn>1</mn><mi>k</mi></msubsup><mo stretchy=\"false\">)</mo><mo>−</mo><msubsup><mi>V</mi><mn>1</mn><msub><mi>π</mi><mi>k</mi></msub></msubsup><mo stretchy=\"false\">(</mo><msubsup><mi>s</mi><mn>1</mn><mi>k</mi></msubsup><mo stretchy=\"false\">)</mo><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">R_K=\\sum_{k=1}^K\\left(V_1^{*,\\ell}(s_1^k)-V_1^{\\pi_k}(s_1^k)\\right)</annotation></semantics></math>",
+    "meaning": "How does the sharp worst-case regret bound depend on ℓ, up to logarithmic factors? Compare the learner with the best policy using the same batch protocol and measure the difference in expected total rewards. Starting states may be chosen adversarially. Seek matching upper and lower bounds for the leading term as K grows, at fixed confidence.",
+    "page": 8,
+    "paper": "pstepfirst",
+    "progress": [
+      {
+        "id": "FRL-053-E1",
+        "note": "The best adaptive batching policy is the comparator. Each new batch starts with no overlapping observations from the previous batch.",
+        "page": 6,
+        "paper": "pstep",
+        "where": "Section 3, values and performance criterion"
+      },
+      {
+        "id": "FRL-053-E2",
+        "note": "For large K the leading term is the square root of H³SKℓ, up to logarithms. The bound also has a term of order H³S²ℓ up to logarithms.",
+        "page": 9,
+        "paper": "pstep",
+        "where": "Theorem 4.1"
+      },
+      {
+        "id": "FRL-053-E3",
+        "note": "The proposed delayed construction suggests a lower bound with K divided by ℓ in place of K times ℓ. The authors describe a candidate argument for multiple steps.",
+        "page": 10,
+        "paper": "pstep",
+        "where": "Discussion after Theorem 4.1"
+      },
+      {
+        "id": "FRL-053-E4",
+        "note": "Revealing the full window even when a shorter batch is chosen removes the square root of ℓ from the leading upper bound.",
+        "page": 32,
+        "paper": "pstep",
+        "where": "Appendix E.1"
+      },
+      {
+        "id": "FRL-053-E5",
+        "note": "The discounted transition-preview protocol updates the preview at every step. It has a different information structure and comparator.",
+        "page": 8,
+        "paper": "plastep",
+        "where": "Theorem 3"
+      }
+    ],
+    "related": [
+      "FRL-054",
+      "FRL-003",
+      "FRL-039"
+    ],
+    "revision": 1,
+    "setup": "Consider K episodes of H steps in an unknown tabular model with S states and A actions. Rewards lie in [0,1]. At each time, rewards and next states for different moves may be correlated. Draws at different times are independent. A batch policy chooses a length from one to ℓ, capped by the remaining time, using the current state and time. It then sees all reachable outcomes for exactly that many steps, chooses a plan and plays through the batch before the next preview.",
+    "status": "Open question",
+    "tex": "R_K=\\sum_{k=1}^K\\left(V_1^{*,\\ell}(s_1^k)-V_1^{\\pi_k}(s_1^k)\\right)",
+    "title": "How does the length of a preview change the cost of learning?",
+    "topic": "Exploration",
+    "where": "Section 5, tightness for longer previews",
+    "year": 2026
+  },
+  "source_versions": {
+    "plastep": "2026-09-28",
+    "pstep": "2026-10-25",
+    "pstepfirst": "2026-01-15"
+  },
+  "sources": {
+    "plastep": {
+      "authors": [
+        "Corentin Pla",
+        "Hugo Richard",
+        "Marc Abeille",
+        "Vianney Perchet"
+      ],
+      "edition": "arXiv 2609.11807v2",
+      "pages": 38,
+      "sha256": "6778aca41c6d8461f61772b4c424ea627962cd33f5aa466ac6316a96aa1bf93a",
+      "title": "Near-Optimal Reinforcement Learning with Multi-Step Transition Lookahead",
+      "url": "https://arxiv.org/pdf/2609.11807v2",
+      "year": 2026
+    },
+    "pstep": {
+      "authors": [
+        "Nadav Merlis"
+      ],
+      "edition": "arXiv 2601.10418v2",
+      "pages": 50,
+      "sha256": "409442a927b347a5fa8375ba551651d8b3986f6ad33302e213158cca172a6285",
+      "title": "Reinforcement Learning with Multi-Step Lookahead Information Via Adaptive Batching",
+      "url": "https://arxiv.org/pdf/2601.10418v2",
+      "year": 2026
+    },
+    "pstepfirst": {
+      "authors": [
+        "Nadav Merlis"
+      ],
+      "edition": "arXiv 2601.10418v1",
+      "pages": 37,
+      "sha256": "c5a08df79f29550cc160878bcb0c4a68ae73d1e5a2d366cf873a25e65d867433",
+      "title": "Reinforcement Learning with Multi-Step Lookahead Information Via Adaptive Batching",
+      "url": "https://arxiv.org/pdf/2601.10418v1",
+      "year": 2026
+    }
+  }
+}

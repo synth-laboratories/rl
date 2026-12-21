@@ -1,0 +1,94 @@
+{
+  "edition": "2026.5",
+  "posed": "2020-05-15",
+  "question": {
+    "boundary": "The memory budget counts states, so a b-bit memory has up to 2ᵇ states. A time-dependent rule could use an external clock. A randomized rule could use fresh private randomness. Neither resource is available here.",
+    "id": "FRL-048",
+    "lead": "A hidden choice between two coins stays fixed. A learner sees an endless stream of tosses but can only carry one of S memory states forward. How fast can the error fall as S grows?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>E</mi><mi>S</mi></msub><mo stretchy=\"false\">(</mo><mi>p</mi><mo separator=\"true\">,</mo><mi>q</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mo>−</mo><mfrac><mrow><mi>log</mi><mo>⁡</mo><mi>e</mi><mo stretchy=\"false\">(</mo><mi>S</mi><mo stretchy=\"false\">)</mo></mrow><mi>S</mi></mfrac><mo separator=\"true\">,</mo><mspace width=\"2em\"/><munder><mrow><mi mathvariant=\"normal\">lim inf</mi><mo>⁡</mo></mrow><mrow><mi>S</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><msub><mi>E</mi><mi>S</mi></msub><mo stretchy=\"false\">(</mo><mi>p</mi><mo separator=\"true\">,</mo><mi>q</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"1em\"/><munder><mrow><mi mathvariant=\"normal\">lim sup</mi><mo>⁡</mo></mrow><mrow><mi>S</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><msub><mi>E</mi><mi>S</mi></msub><mo stretchy=\"false\">(</mo><mi>p</mi><mo separator=\"true\">,</mo><mi>q</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">E_S(p,q)=-\\frac{\\log e(S)}{S},\\qquad \\liminf_{S\\to\\infty}E_S(p,q),\\quad\\limsup_{S\\to\\infty}E_S(p,q)</annotation></semantics></math>",
+    "meaning": "Determine these two quantities for each fixed pair of biases, including whether they agree. Use natural logarithms. Take the long-run average for each machine before increasing its number of states.",
+    "page": 1,
+    "paper": "coin",
+    "progress": [
+      {
+        "id": "FRL-048-E1",
+        "note": "A converse and an explicit machine bound the exponent from opposite sides. The bounds coincide in certain limits as one bias approaches an endpoint.",
+        "page": 2,
+        "paper": "coin",
+        "where": "Theorems 1 and 2 and Corollary 1"
+      },
+      {
+        "id": "FRL-048-E2",
+        "note": "The exact exponent is known when the update can be randomized. The survey asks for its deterministic counterpart.",
+        "page": 21,
+        "paper": "coinfirst",
+        "where": "Equations 27 and 28"
+      },
+      {
+        "id": "FRL-048-E3",
+        "note": "The authors report a gap even for two fixed distributions. They collect the general bounds and a better construction for symmetric biases, then extend guarantees to intervals of possible biases.",
+        "page": 14,
+        "paper": "coinlater",
+        "where": "Section VII, equations 46–51"
+      }
+    ],
+    "related": [
+      "FRL-014",
+      "FRL-041",
+      "FRL-028"
+    ],
+    "revision": 1,
+    "setup": "Fix two biases p and q strictly between zero and one, with p larger than q. Give the coins equal prior probabilities. Given the chosen bias, tosses are independent. Start from a common fixed memory state. Use a deterministic update from the current state and toss to the next state, then guess the coin from that state. Both rules are constant over time. Let e(S) be the least limiting time average of the error probabilities over all such machines.",
+    "status": "Open question",
+    "tex": "E_S(p,q)=-\\frac{\\log e(S)}{S},\\qquad \\liminf_{S\\to\\infty}E_S(p,q),\\quad\\limsup_{S\\to\\infty}E_S(p,q)",
+    "title": "How fast does more memory help distinguish two coins?",
+    "topic": "Partial observability",
+    "where": "Section I, equations 1–8",
+    "year": 2020
+  },
+  "source_versions": {
+    "coin": "2020-05-15",
+    "coinfirst": "2023-12-23",
+    "coinlater": "2026-11-12"
+  },
+  "sources": {
+    "coin": {
+      "authors": [
+        "Tomer Berg",
+        "Or Ordentlich",
+        "Ofer Shayevitz"
+      ],
+      "edition": "arXiv 2005.07445v1",
+      "pages": 6,
+      "sha256": "0888a77a7c7a511130e917ea635067aa6e24db21d0e7b32a7f7457c92a1380ad",
+      "title": "Binary Hypothesis Testing with Deterministic Finite-Memory Decision Rules",
+      "url": "https://arxiv.org/pdf/2005.07445v1",
+      "year": 2020
+    },
+    "coinfirst": {
+      "authors": [
+        "Tomer Berg",
+        "Or Ordentlich",
+        "Ofer Shayevitz"
+      ],
+      "edition": "arXiv 2312.15225v1",
+      "pages": 51,
+      "sha256": "a3f264453822783a6bed21a6eec72fb14dab6214701d522f0b7183af56765ab3",
+      "title": "Statistical Inference with Limited Memory: A Survey",
+      "url": "https://arxiv.org/pdf/2312.15225v1",
+      "year": 2023
+    },
+    "coinlater": {
+      "authors": [
+        "Malhar A. Managoli",
+        "Vinod M. Prabhakaran"
+      ],
+      "edition": "arXiv 2605.12063v2",
+      "pages": 22,
+      "sha256": "b741903317c9d0322014bb7983d27642cd818556f95113fca02b00df155cce48",
+      "title": "Memory Constrained Adversarial Hypothesis Testing",
+      "url": "https://arxiv.org/pdf/2605.12063v2",
+      "year": 2026
+    }
+  }
+}
