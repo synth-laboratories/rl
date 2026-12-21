@@ -4,7 +4,7 @@
 
 Edition 2026.5 · Reviewed 21 Dec 2026
 
-The 54 questions come from the reinforcement learning literature. **41** have no listed answer, **10** have a FrontierRL Lean submission and **3** have an answer published elsewhere. The original question files preserve the literature review at the time of each revision.
+The 54 questions come from the reinforcement learning literature. **40** have no listed answer, **11** have a FrontierRL Lean submission and **3** have an answer published elsewhere. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -71,6 +71,12 @@ When actions are sampled independently of state, try merging each pair that resp
 With enough codes, every maximizer preserves all optimal action values exactly when states with matching forward and reverse predictions also match under each action.
 
 [One-pager](solutions/FRL-034/v1/summary.md) · [Paper](solutions/FRL-034/v1/manuscript.md) · [Lean](solutions/FRL-034/v1/lean/Solution.lean) · [Prior work](solutions/FRL-034/v1/review/literature.md)
+
+[**FRL-054 · Choosing terminal scores is NP-hard with three decisions**](solutions/FRL-054/v1/) · Proof
+
+Yes. Choosing the best scores is NP-hard even with three decisions, two actions and a two-step preview. One score table must resolve competing comparisons across the game.
+
+[One-pager](solutions/FRL-054/v1/summary.md) · [Paper](solutions/FRL-054/v1/manuscript.md) · [Lean](solutions/FRL-054/v1/lean/Solution.lean) · [Prior work](solutions/FRL-054/v1/review/literature.md)
 
 **Model design** · OpenAI (GPT-6.3 Astra, GPT-6.2 Sol)
 
@@ -149,7 +155,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-051](questions/FRL-051/v1/) | [Can we learn an expert’s rewards efficiently despite random transitions?](questions/FRL-051/v1/) | Imitation learning | Open question |
 | [FRL-052](questions/FRL-052/v1/) | [Can offline learning achieve a cubic horizon cost with linear features?](questions/FRL-052/v1/) | Learning theory | Open question |
 | [FRL-053](questions/FRL-053/v1/) | [How does the length of a preview change the cost of learning?](questions/FRL-053/v1/) | Exploration | Open question |
-| [FRL-054](questions/FRL-054/v1/) | [Is choosing the best scores beyond a planning window NP-hard?](questions/FRL-054/v1/) | Planning | Conjecture |
+| [FRL-054](questions/FRL-054/v1/) | [Is choosing the best scores beyond a planning window NP-hard?](questions/FRL-054/v1/) | Planning | [Lean submission](solutions/FRL-054/v1/) |
 
 Open questions and conjectures reflect a dated literature search. A conjecture includes a proposed answer by the original authors. Further evidence may change either label.
 

@@ -1,0 +1,131 @@
+{
+  "controller_source_pdf_sha256": "409442a927b347a5fa8375ba551651d8b3986f6ad33302e213158cca172a6285",
+  "coverage": "The same project curated and attempted the question. This is a direct research effort with no timed benchmark run. Dates refer to recorded artifacts and reviews. Private drafts, transcripts, local identifiers and individual editing calls are omitted.",
+  "design": "Unblinded. The ordering construction was considered during selection of the question.",
+  "editorial_response": "Two AI readers assessed the literature and the argument. We clarified that the problem asks whether a suitable table exists. We explain the role of classical ordering results and distinguish the formal equivalence from the complexity argument. Human review is pending.",
+  "finite_grid_checks": {
+    "graphs": 527,
+    "lower_and_upper_tie_values": true,
+    "sizes": [
+      {
+        "graphs": 1,
+        "profiles": 4,
+        "tables": 5,
+        "vertices": 1
+      },
+      {
+        "graphs": 15,
+        "profiles": 22,
+        "tables": 61,
+        "vertices": 2
+      },
+      {
+        "graphs": 511,
+        "profiles": 166,
+        "tables": 1105,
+        "vertices": 3
+      }
+    ],
+    "triangle": "209/384"
+  },
+  "formalization": [
+    {
+      "file": "terminal/Target.lean",
+      "recorded_utc": "2026-12-21T10:59:55.000Z",
+      "source_sha256": "e022be33e9691c360042e18d181b32a4abbb3cfc8e438ad998b4863e82e0a766"
+    },
+    {
+      "file": "terminal/Decision.lean",
+      "recorded_utc": "2026-12-21T11:13:28.000Z",
+      "source_sha256": "8ed68b7304a013d50e53064db4f145414270a51ae7a66a97f038eb4b93e711f4"
+    },
+    {
+      "file": "terminal/Order.lean",
+      "recorded_utc": "2026-12-21T11:13:28.000Z",
+      "source_sha256": "cd57d64558b76af27cb39c11b1a0b017c31cd640dcde2d69c1defbc4f68fe917"
+    },
+    {
+      "file": "terminal/Preview.lean",
+      "recorded_utc": "2026-12-21T11:13:28.000Z",
+      "source_sha256": "4722f107d47274a7b1adea3ebb7f23974e946cc7d21c5b2626c236c96ca6711a"
+    }
+  ],
+  "formalization_effort": "persistent",
+  "formalization_model": "gpt-6.3-astra",
+  "literature_search_topics": [
+    "Merlis, global terminal tables and multi-step lookahead",
+    "unrestricted and open-loop planning with transition information",
+    "leaf heuristics and designing costs in model predictive control",
+    "ranking, linear action scores and Feedback Arc Set",
+    "publicly indexed AI answers and formal proofs"
+  ],
+  "problem": "FRL-054",
+  "question_source_pdf_sha256": "c5a08df79f29550cc160878bcb0c4a68ae73d1e5a2d366cf873a25e65d867433",
+  "research": [
+    {
+      "file_sha256": "db2e220231576c1756638e98dfa199c1ba65230738b21499af6b0748a89d9c80",
+      "recorded_utc": "2026-12-21T10:31:30.000Z",
+      "stage": "decision version recorded"
+    },
+    {
+      "file_sha256": "96c1318d340f714dd5a29dbe8a94c2fd6545a8d8908e16008b16165cb2ee7dea",
+      "recorded_utc": "2026-12-21T10:46:54.000Z",
+      "stage": "archived revision 1"
+    }
+  ],
+  "review": [
+    {
+      "disposition": "refer overlap with classical ordering results to human review",
+      "effort": "high",
+      "final_response_sha256": "c9f1a7035a65c21b00c64d90f4692065f8a33a19c06da07993e0b5a00698c995",
+      "finish_utc": "2026-12-21T11:05:53.000Z",
+      "model": "gpt-6.2-sol",
+      "stage": "prior work",
+      "start_utc": "2026-12-21T11:03:06.000Z"
+    },
+    {
+      "disposition": "separate formal equivalence from encoding and complexity argument",
+      "effort": "high",
+      "final_response_sha256": "eb12cfb8f9ae74aac949e7bc563924237041937561037641d006e382a8f0e844",
+      "finish_utc": "2026-12-21T11:04:13.000Z",
+      "model": "gpt-6.2-sol",
+      "stage": "source correspondence",
+      "start_utc": "2026-12-21T11:03:16.000Z"
+    },
+    {
+      "disposition": "clarify existential quantifier",
+      "effort": "high",
+      "final_response_sha256": "4f194089f954fbec54a1061c2151db0da327b2eb4a0e22b606d8ea60b2979eb3",
+      "finish_utc": "2026-12-21T11:14:00.000Z",
+      "model": "gpt-6.2-sol",
+      "reviewed_sha256": {
+        "exercise.md": "6695255e8d6f341749e5beb7acc2530b5c4cfc8dab6a4f6698dd9cc6e09be7e7",
+        "lean/Solution.lean": "0862e673791c1b40c8a37f7a27794e8dc3e0ab7f98223285fb7b14e8aa5d8809",
+        "manuscript.md": "1476f99049a6f4150864d53675608348ceb6f5ffbff3cb97a1fe2bab98415972",
+        "review/literature.md": "d710d65433607f169100429a7bac144c53527f18f3fabfac85db1bb4cfe703d5",
+        "review/scope.md": "84ba09a564aeb44085f084c77b58c32deaf60188854ba3178bd2c2a47e6e4109",
+        "summary.md": "445800ab46c0d7886a5eb202514be67d1ff07be9452345dc52a31f883ceed86e"
+      },
+      "stage": "manuscript assessment",
+      "start_utc": "2026-12-21T11:12:23.000Z"
+    },
+    {
+      "disposition": "accept",
+      "effort": "high",
+      "final_response_sha256": "34806b2bb39f85b27123acaffb90c9d97ec79503885719f0fba8e719e0dcefe9",
+      "finish_utc": "2026-12-21T11:14:47.000Z",
+      "model": "gpt-6.2-sol",
+      "reviewed_sha256": {
+        "exercise.md": "6695255e8d6f341749e5beb7acc2530b5c4cfc8dab6a4f6698dd9cc6e09be7e7",
+        "lean/Solution.lean": "0862e673791c1b40c8a37f7a27794e8dc3e0ab7f98223285fb7b14e8aa5d8809",
+        "manuscript.md": "5dba86a3cfacee951a40b3e7c02259d81d79106e57cb859ec87531722a7f5bb1",
+        "review/literature.md": "d710d65433607f169100429a7bac144c53527f18f3fabfac85db1bb4cfe703d5",
+        "review/scope.md": "84ba09a564aeb44085f084c77b58c32deaf60188854ba3178bd2c2a47e6e4109",
+        "summary.md": "445800ab46c0d7886a5eb202514be67d1ff07be9452345dc52a31f883ceed86e"
+      },
+      "stage": "review after clarification",
+      "start_utc": "2026-12-21T11:14:32.000Z"
+    }
+  ],
+  "version": 1
+}
