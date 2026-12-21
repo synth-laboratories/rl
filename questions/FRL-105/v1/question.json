@@ -1,0 +1,117 @@
+{
+  "edition": "2026.8",
+  "posed": "2026-12-03",
+  "question": {
+    "boundary": "Freezing the empirical offline maximizer before exploration is a stronger constraint than preserving its score asymptotically.",
+    "id": "FRL-105",
+    "lead": "Historical episodes can guide a policy recommendation before the learner pays for any fresh data. How many new episodes are needed to certify a policy if several ways to preserve its offline score remain available?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>c</mi><mrow><mi mathvariant=\"normal\">A</mi><mi mathvariant=\"normal\">F</mi></mrow></msub><mo>=</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mo stretchy=\"false\">{</mo><msub><mi mathvariant=\"script\">A</mi><mi>δ</mi></msub><mo stretchy=\"false\">}</mo><mo>∈</mo><mrow><mi mathvariant=\"normal\">A</mi><mi mathvariant=\"normal\">F</mi></mrow></mrow></munder><munder><mrow><mi mathvariant=\"normal\">lim inf</mi><mo>⁡</mo></mrow><mrow><mi>δ</mi><mo>↓</mo><mn>0</mn></mrow></munder><mfrac><mrow><msub><mi mathvariant=\"double-struck\">E</mi><mi>θ</mi></msub><mo stretchy=\"false\">[</mo><msub><mi>τ</mi><mi>δ</mi></msub><mo stretchy=\"false\">]</mo></mrow><msqrt><mi>L</mi></msqrt></mfrac><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi>n</mi><mo>=</mo><mo stretchy=\"false\">⌊</mo><mi>L</mi><mi mathvariant=\"normal\">/</mi><mi>I</mi><mo>+</mo><mi>κ</mi><msqrt><mi>L</mi></msqrt><mo stretchy=\"false\">⌋</mo><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi>L</mi><mo>=</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">c_{\\rm AF}=\\inf_{\\{\\mathcal A_\\delta\\}\\in\\rm AF}\\liminf_{\\delta\\downarrow0}\\frac{\\mathbb E_\\theta[\\tau_\\delta]}{\\sqrt L},\\quad n=\\lfloor L/I+\\kappa\\sqrt L\\rfloor,\\quad L=\\log(1/\\delta)</annotation></semantics></math>",
+    "meaning": "Characterize the coefficient for a fixed instance, tolerance ε and offset κ with several residual directions and a set of first-order score-preserving shifts. A policy's offline score is the infimum of the realized log-likelihood ratio of the true model to alternatives where that policy is more than ε suboptimal. AF learners may use history-dependent exploration and revise the recommendation. The final score may fall short of the best score on the same log by only o(√L) in probability at θ. The learner gets n and the confidence target, with the same n used to define validity across models. It does not get θ, I or κ. The stopping time τδ counts paid episodes and can be zero. The first-order set contains feasible local shifts v of the unique population maximizer minimizing maxⱼ(zⱼ−gⱼᵀv), where z is the Gaussian limit of the signed log deficits and gⱼ is the evidence gradient for active alternative j.",
+    "page": 41,
+    "paper": "criticalcertification",
+    "progress": [
+      {
+        "id": "FRL-105-E1",
+        "note": "The joint coefficient has an exact formula. The score-preserving coefficient has general bounds and an exact formula under the theorem's single-residual condition.",
+        "page": 5,
+        "paper": "criticalcertification",
+        "where": "Theorem 4.1"
+      },
+      {
+        "id": "FRL-105-E2",
+        "note": "For a unique best arm with historical pulls, a KL allocation yields an online sample lower bound that is matched asymptotically in the stated budget regimes.",
+        "page": 4,
+        "paper": "offlinearminference",
+        "where": "Theorem 2.1 and Theorem 3.3 on p. 9"
+      },
+      {
+        "id": "FRL-105-E3",
+        "note": "Posterior sampling attains the leading log(1/δ) coefficient for exact policy identification in a purely online episodic MDP under the stated stopping conditions.",
+        "page": 7,
+        "paper": "posteriorpolicy",
+        "where": "Theorem 4 and Lemma 5"
+      },
+      {
+        "id": "FRL-105-E4",
+        "note": "With independent testing streams and simultaneous stopping, the expected sample size has a square-root logarithmic correction in a multiple-bottleneck regime.",
+        "page": 13,
+        "paper": "sequentialtesting",
+        "where": "Theorem 2"
+      }
+    ],
+    "related": [
+      "FRL-035",
+      "FRL-106",
+      "FRL-052"
+    ],
+    "revision": 1,
+    "setup": "Take a finite tabular H-stage MDP with known initial law, legal actions and deterministic rewards in [0,1]. The transition class is a product of known compact row polytopes with common known supports and a positive probability floor. The learner gets n independent full episodes from a known replayable policy, then collects fresh online episodes. It must stop almost surely and return a randomized Markov policy that is ε-optimal in expected return with probability at least 1−δ in every model, averaging over both data sources and learner randomness. Fix a true model θ with finite positive I and Assumption 3.1. Here I is the maximum, over recommendation policies, of the infimum of the one-episode logging KL from θ to models where the policy fails the ε tolerance.",
+    "status": "Open question",
+    "tex": "c_{\\rm AF}=\\inf_{\\{\\mathcal A_\\delta\\}\\in\\rm AF}\\liminf_{\\delta\\downarrow0}\\frac{\\mathbb E_\\theta[\\tau_\\delta]}{\\sqrt L},\\quad n=\\lfloor L/I+\\kappa\\sqrt L\\rfloor,\\quad L=\\log(1/\\delta)",
+    "title": "What does it cost to preserve an offline recommendation score?",
+    "topic": "Learning theory",
+    "where": "Appendix J.1, Asymptotic Regime and Offline Scaling",
+    "year": 2026
+  },
+  "source_versions": {
+    "criticalcertification": "2026-12-03",
+    "offlinearminference": "2023-06-15",
+    "posteriorpolicy": "2026-08-30",
+    "sequentialtesting": "2026-03-05"
+  },
+  "sources": {
+    "criticalcertification": {
+      "authors": [
+        "Kaixiang Wang",
+        "Zhaojiacheng Zhou",
+        "Junjie Li",
+        "Jiong Lou",
+        "Jie Li"
+      ],
+      "edition": "arXiv 2612.05912v1",
+      "pages": 43,
+      "sha256": "612834571e97efe20187ca4893c77994d679e032a9391fac24b256dbcb182ca8",
+      "title": "The Price of Decoupling Recommendation and Exploration in Hybrid Policy Identification",
+      "url": "https://arxiv.org/pdf/2612.05912v1",
+      "year": 2026
+    },
+    "offlinearminference": {
+      "authors": [
+        "Shubhada Agrawal",
+        "Sandeep Juneja",
+        "Karthikeyan Shanmugam",
+        "Arun Sai Suggala"
+      ],
+      "edition": "arXiv 2306.09048v1",
+      "pages": 45,
+      "sha256": "69dd411b622820b687b82231caf640748a2899ee9b9805c07de96eb1316a95db",
+      "title": "Optimal Best-Arm Identification in Bandits with Access to Offline Data",
+      "url": "https://arxiv.org/pdf/2306.09048v1",
+      "year": 2023
+    },
+    "posteriorpolicy": {
+      "authors": [
+        "Cyrille Kone",
+        "Kevin Jamieson"
+      ],
+      "edition": "AISTATS 2026",
+      "pages": 70,
+      "sha256": "077315c60b53f031b09e1bf6aa13948f0be984e08146e5ca3b50e5caa1ab594a",
+      "title": "Optimal Posterior Sampling for Policy Identification in Tabular Markov Decision Processes",
+      "url": "https://raw.githubusercontent.com/mlresearch/v300/main/assets/kone26a/kone26a.pdf",
+      "year": 2026
+    },
+    "sequentialtesting": {
+      "authors": [
+        "Jingyu Liu",
+        "Yanglei Song"
+      ],
+      "edition": "arXiv 2603.04685v1",
+      "pages": 60,
+      "sha256": "ff3cccbf6f2baf9d9ba28b8a4785283bb7e69ad4b751aceb08def31f46c2651d",
+      "title": "Sequential Multiple Testing: A Second-Order Asymptotic Analysis",
+      "url": "https://arxiv.org/pdf/2603.04685v1",
+      "year": 2026
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "edition": "2026.8",
+  "posed": "2025-11",
+  "question": {
+    "boundary": "Each deployment uses a fixed batch size chosen in advance, so adapting the stopping time to trajectories within a deployment gives a different guarantee.",
+    "id": "FRL-107",
+    "lead": "In reward-free exploration, an agent collects experience before seeing the task. Can it do so in a number of policy deployments proportional to the episode length when its value-function class can be nonlinear?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>K</mi><mo>=</mo><mi>O</mi><mo stretchy=\"false\">(</mo><mi>H</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi>L</mi><mo>=</mo><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>C</mi><mo separator=\"true\">,</mo><mi>H</mi><mo separator=\"true\">,</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>ε</mi><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">K=O(H),\\qquad L=\\operatorname{poly}(d,C,H,1/\\varepsilon,\\log(1/\\delta))</annotation></semantics></math>",
+    "meaning": "Can K be bounded by a constant times H independently of d and C while keeping L polynomial? The value-function closure and covering assumptions specify the extension in the reward-free model of Kong et al. The episode budget must hold uniformly without a lower bound on the reachability of states or features.",
+    "page": 10,
+    "paper": "nonlineardeploy",
+    "progress": [
+      {
+        "id": "FRL-107-E1",
+        "note": "For linear MDPs, H deployments and a polynomial episode budget suffice uniformly over all allowed linear rewards, with no reachability coefficient in the budget.",
+        "page": 9,
+        "paper": "nonlineardeploy",
+        "where": "Theorem 4"
+      },
+      {
+        "id": "FRL-107-E2",
+        "note": "Under transition closure the learner uses polynomially many episodes, with a class-dependent bound on policy changes. It can use fresh observations to decide after each episode whether to switch.",
+        "page": 11,
+        "paper": "subsampleeluder",
+        "where": "Theorem 4 and its formal statement on p. 24"
+      },
+      {
+        "id": "FRL-107-E3",
+        "note": "Fully adaptive exploration is sample-efficient under reward-uniform realizability, Bellman completeness and a bound on Bellman–eluder dimension. Its data collection has no linear-in-H deployment bound.",
+        "page": 6,
+        "paper": "nonlinearrewardfree",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-107-E4",
+        "note": "Variance-weighted exploration strengthens episode bounds under general function approximation. The exploration policy is recomputed using the latest data, with no bound of order H on fixed-size deployments.",
+        "page": 7,
+        "paper": "uncertaintyfree",
+        "where": "Corollaries 5.2 and 5.4"
+      }
+    ],
+    "related": [
+      "FRL-108",
+      "FRL-019",
+      "FRL-001"
+    ],
+    "revision": 1,
+    "setup": "Use an H-step episodic MDP with unknown transitions and a fixed start. A given class F contains the conditional expectation of every next-state value in [0,H] at each stage. The downstream reward at each stage belongs to a given class R of functions in [0,1]. Let d bound the eluder dimension of F and C bound log covering numbers of F, R and state–action pairs in the metric induced by F, at the statistical accuracies in Kong et al. Each deployment runs one policy or a fixed mixture for L full episodes, with L set in advance and shared across deployments. On one event of probability at least 1−δ, the learner must be able to return an ε-optimal policy from the initial state for every allowed reward revealed after collection, using the collected data alone.",
+    "status": "Open question",
+    "tex": "K=O(H),\\qquad L=\\operatorname{poly}(d,C,H,1/\\varepsilon,\\log(1/\\delta))",
+    "title": "Can a nonlinear learner explore in a number of deployments linear in the horizon?",
+    "topic": "Exploration",
+    "where": "Section 7, Conclusion",
+    "year": 2025
+  },
+  "source_versions": {
+    "nonlineardeploy": "2025-11",
+    "nonlinearrewardfree": "2022-12",
+    "subsampleeluder": "2023-04-18",
+    "uncertaintyfree": "2024-07"
+  },
+  "sources": {
+    "nonlineardeploy": {
+      "authors": [
+        "Zihan Zhang",
+        "Yuxin Chen",
+        "Jason D. Lee",
+        "Simon S. Du",
+        "Lin F. Yang",
+        "Ruosong Wang"
+      ],
+      "edition": "NeurIPS 2025",
+      "pages": 36,
+      "sha256": "35c8148215d8769cb4cc05b9628e957d481bee1e4f26b6c1b8d18a6716920670",
+      "title": "Deployment Efficient Reward-Free Exploration with Linear Function Approximation",
+      "url": "https://papers.neurips.cc/paper_files/paper/2025/file/240cc9ac4789351653d13cfcba4ee85c-Paper-Conference.pdf",
+      "year": 2025
+    },
+    "nonlinearrewardfree": {
+      "authors": [
+        "Jinglin Chen",
+        "Aditya Modi",
+        "Akshay Krishnamurthy",
+        "Nan Jiang",
+        "Alekh Agarwal"
+      ],
+      "edition": "NeurIPS 2022",
+      "pages": 14,
+      "sha256": "41ccd6e4345d7417c571d1052948587b0c78573ebd48c45f847e908f143eac55",
+      "title": "On the Statistical Efficiency of Reward-Free Exploration in Non-Linear RL",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/8433bb4f7477bf8202614ce1ae8b1169-Paper-Conference.pdf",
+      "year": 2022
+    },
+    "subsampleeluder": {
+      "authors": [
+        "Dingwen Kong",
+        "Ruslan Salakhutdinov",
+        "Ruosong Wang",
+        "Lin F. Yang"
+      ],
+      "edition": "arXiv 2106.07203v2",
+      "pages": 54,
+      "sha256": "70252439c3f34bd07654cfa9e12131e1c7dab66f72f0d634b208d639d711543a",
+      "title": "Online Sub-Sampling for Reinforcement Learning with General Function Approximation",
+      "url": "https://arxiv.org/pdf/2106.07203v2",
+      "year": 2023
+    },
+    "uncertaintyfree": {
+      "authors": [
+        "Junkai Zhang",
+        "Weitong Zhang",
+        "Dongruo Zhou",
+        "Quanquan Gu"
+      ],
+      "edition": "ICML 2024",
+      "pages": 32,
+      "sha256": "31267b093f60dad2ddc656ab9f2358c12337fe28462830b0fe2c0a9cf57acfb1",
+      "title": "Uncertainty-Aware Reward-Free Exploration with General Function Approximation",
+      "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/zhang24ci/zhang24ci.pdf",
+      "year": 2024
+    }
+  }
+}

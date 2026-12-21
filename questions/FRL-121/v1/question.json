@@ -1,0 +1,85 @@
+{
+  "edition": "2026.8",
+  "posed": "2026-10-06",
+  "question": {
+    "boundary": "A numerical sum for each segment changes the feedback channel.",
+    "id": "FRL-121",
+    "lead": "A trainer can rate several clips from one playthrough. Can the learner train faster by seeing what happened before choosing where to cut?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mfrac><mrow><msub><mi mathvariant=\"fraktur\">R</mi><mrow><mi mathvariant=\"normal\">b</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">f</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">e</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>K</mi><mo stretchy=\"false\">)</mo></mrow><mrow><msub><mi mathvariant=\"fraktur\">R</mi><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">f</mi><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">r</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>K</mi><mo stretchy=\"false\">)</mo></mrow></mfrac></mrow><annotation encoding=\"application/x-tex\">\\frac{\\mathfrak R_{\\rm before}(K)}{\\mathfrak R_{\\rm after}(K)}</annotation></semantics></math>",
+    "meaning": "For fixed transitions, start law and features, each risk is the infimum over the corresponding learners of their worst expected regret over feasible θ. How large can the ratio be across known models where both risks are positive? Both protocols allow uneven cuts and use the same label budget. Independent label draws and the pre-action comparator specify the editorial benchmark.",
+    "page": 23,
+    "paper": "featuresegments",
+    "progress": [
+      {
+        "id": "FRL-121-E1",
+        "note": "The paper bounds regret for arbitrary cuts. At fixed label count, balanced lengths minimize the dominant segment terms when sigmoid curvature is the main cost.",
+        "page": 22,
+        "paper": "featuresegments",
+        "where": "Theorem 7 and discussion through p. 23"
+      },
+      {
+        "id": "FRL-121-E2",
+        "note": "For equal lengths and known linear dynamics, a lower bound has an exponential dependence on segment length once the episode count is sufficiently large.",
+        "page": 12,
+        "paper": "featuresegments",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-121-E3",
+        "note": "The tabular lower bound exhibits an exponential penalty for long binary-rated segments. The conclusion asks whether unequal cut placement can improve regret.",
+        "page": 5,
+        "paper": "tabularsegments",
+        "where": "Theorem 3.2"
+      }
+    ],
+    "related": [
+      "FRL-084",
+      "FRL-119",
+      "FRL-038"
+    ],
+    "revision": 1,
+    "setup": "Use an H-step linear MDP with known transitions Pₕ(·|s,a)=ψ(s,a)ᵀμₕ(·), a fixed start law, finite actions and known ψ in ℝᵈ. Impose ∥ψ∥₂≤1, ∥μₕ(S)∥₂≤√d, and unknown rewards r=ψᵀθ with ∥θ∥₂≤rₘₐₓ√d and |r|≤rₘₐₓ. After observing the start, the learner commits to a policy and records every state and action. It chooses exactly m contiguous nonempty segments covering the H steps, either before the first action or after seeing the full trajectory. In both protocols all cuts precede all labels. Given the trajectory and cuts, each segment independently gets a binary label whose success probability is the logistic sigmoid of its total reward. Regret over K episodes compares expected cumulative reward to the optimal policy.",
+    "status": "Open question",
+    "tex": "\\frac{\\mathfrak R_{\\rm before}(K)}{\\mathfrak R_{\\rm after}(K)}",
+    "title": "Does choosing clips after an episode improve reward learning?",
+    "topic": "Learning theory",
+    "where": "Section 6, discussion after Theorem 7",
+    "year": 2026
+  },
+  "source_versions": {
+    "featuresegments": "2026-10-06",
+    "tabularsegments": "2025-07"
+  },
+  "sources": {
+    "featuresegments": {
+      "authors": [
+        "Fengxu Liu",
+        "Siwei Wang",
+        "Gal Dalal",
+        "Shie Mannor",
+        "Yihan Du"
+      ],
+      "edition": "arXiv 2610.08271v1",
+      "pages": 102,
+      "sha256": "bd5f6480c0c7b76000f798282b8a3cd10b51d31e7abe39026af98e47cf799ca4",
+      "title": "Reinforcement Learning with Segment Reward Feedback under Linear Function Approximation",
+      "url": "https://arxiv.org/pdf/2610.08271v1",
+      "year": 2026
+    },
+    "tabularsegments": {
+      "authors": [
+        "Yihan Du",
+        "Anna Winnicki",
+        "Gal Dalal",
+        "Shie Mannor",
+        "R. Srikant"
+      ],
+      "edition": "ICML 2025",
+      "pages": 50,
+      "sha256": "048d1cabd77d465cce6852e408efa08d8ba2cdc655b508b4f210cfaf0924911b",
+      "title": "Reinforcement Learning with Segment Feedback",
+      "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/du25e/du25e.pdf",
+      "year": 2025
+    }
+  }
+}

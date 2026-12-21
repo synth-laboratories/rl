@@ -1,0 +1,100 @@
+{
+  "context": {
+    "label": "Original formulation · February 2022 arXiv v1, p. 12",
+    "url": "https://arxiv.org/pdf/2202.03983v1#page=12"
+  },
+  "edition": "2026.8",
+  "posed": "2022-02-08",
+  "question": {
+    "boundary": "A supplied decoder or model class and the ability to restart from an intermediate state each give the learner additional information or access.",
+    "id": "FRL-087",
+    "lead": "A short window of observations and actions can identify a hidden state. Is it enough to provide candidate action-value functions containing the optimal one?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>N</mi><mrow><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">d</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">s</mi></mrow></msub><mo>≤</mo><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>S</mi><mo separator=\"true\">,</mo><mi>H</mi><mo separator=\"true\">,</mo><msup><mi>A</mi><mi>m</mi></msup><mo separator=\"true\">,</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>ε</mi><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"script\">F</mi><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">N_{\\mathrm{episodes}}\\le\\operatorname{poly}(S,H,A^m,1/\\varepsilon,\\log(|\\mathcal F|/\\delta))</annotation></semantics></math>",
+    "meaning": "Can a learner return a policy whose value is within ε of the best full-history policy with probability at least 1−δ, using the displayed episode bound uniformly over the observation alphabet size? The finite-class polynomial target is a statistical formulation of the authors’ question about removing generalized Bellman completeness.",
+    "page": 8,
+    "paper": "shortrecall",
+    "progress": [
+      {
+        "id": "FRL-087-E1",
+        "note": "The m-GOLF sample guarantee uses an auxiliary class containing the Bellman backups of the supplied value functions. A two-step decodable example gives an observation-dependent sample cost for OLIVE.",
+        "page": 5,
+        "paper": "shortrecall",
+        "where": "Theorem 4.1 and Proposition 5.1 on p. 7"
+      },
+      {
+        "id": "FRL-087-E2",
+        "note": "Theorems 9 and 10 give polynomial episode complexity in Aᵐ, H, S and the observation count for tabular decodable POMDPs. With rich observations the bound uses the complexity of a supplied realizable model class.",
+        "page": 12,
+        "paper": "shortrecallpsr",
+        "where": "Section 5, Decodable low-rank POMDPs"
+      },
+      {
+        "id": "FRL-087-E3",
+        "note": "In an MDP with suitable coverability, optimal-Q realizability suffices for sample-efficient learning when the learner can resume from previously visited states.",
+        "page": 5,
+        "paper": "online",
+        "where": "Section 3.2, Theorem 3.1"
+      }
+    ],
+    "related": [
+      "FRL-001",
+      "FRL-088",
+      "FRL-089"
+    ],
+    "revision": 1,
+    "setup": "Consider an episodic POMDP with horizon H, at most S latent states, A actions and a finite observation alphabet of unrestricted size. Each episode starts from the same unknown initial law. Transitions and emissions are unknown. At each step, the current observation and the previous m−1 observation–action pairs, or the whole shorter history, determine the latent state on each reachable trajectory through an unknown stage-specific decoder. Stage rewards are deterministic functions of the observation and sum to at most one per episode. The learner sees observations, actions and rewards in fresh episodes. It can evaluate a supplied finite class F of window-based action-value functions containing the optimal Q-function. The learner receives no additional model or decoder class.",
+    "status": "Open question",
+    "tex": "N_{\\mathrm{episodes}}\\le\\operatorname{poly}(S,H,A^m,1/\\varepsilon,\\log(|\\mathcal F|/\\delta))",
+    "title": "Do optimal action values suffice when a short history reveals the state?",
+    "topic": "Partial observability",
+    "where": "Section 6, second open question",
+    "year": 2022
+  },
+  "source_versions": {
+    "online": "2024-04-26",
+    "shortrecall": "2022-07",
+    "shortrecallpsr": "2022-12-16"
+  },
+  "sources": {
+    "online": {
+      "authors": [
+        "Zakaria Mhammedi",
+        "Dylan J. Foster",
+        "Alexander Rakhlin"
+      ],
+      "edition": "arXiv 2404.15417v2",
+      "pages": 69,
+      "sha256": "7d6f2ad7e9728acc6dbef6fd10c2935e07be83688b99d1c33c6038f5a7312f70",
+      "title": "The Power of Resets in Online Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2404.15417v2",
+      "year": 2024
+    },
+    "shortrecall": {
+      "authors": [
+        "Yonathan Efroni",
+        "Chi Jin",
+        "Akshay Krishnamurthy",
+        "Sobhan Miryoosefi"
+      ],
+      "edition": "ICML 2022",
+      "pages": 19,
+      "sha256": "eea8cad9dc36d9e0287b043f704c33f575a76d597eecbae3a84471e90024522f",
+      "title": "Provable Reinforcement Learning with a Short-Term Memory",
+      "url": "https://proceedings.mlr.press/v162/efroni22a/efroni22a.pdf",
+      "year": 2022
+    },
+    "shortrecallpsr": {
+      "authors": [
+        "Fan Chen",
+        "Yu Bai",
+        "Song Mei"
+      ],
+      "edition": "arXiv 2209.14990v2",
+      "pages": 50,
+      "sha256": "a25c6d5d7635ac9747552b63ba1e0692df34554be52e4c3b40ff78e8656661df",
+      "title": "Partially Observable RL with B-Stability: Unified Structural Condition and Sharp Sample-Efficient Algorithms",
+      "url": "https://arxiv.org/pdf/2209.14990v2",
+      "year": 2022
+    }
+  }
+}

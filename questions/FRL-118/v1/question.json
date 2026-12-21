@@ -1,0 +1,106 @@
+{
+  "context": {
+    "label": "Original formulation · 2021 preprint, Section 5, p. 12",
+    "url": "https://arxiv.org/pdf/2111.12306v1#page=12"
+  },
+  "edition": "2026.8",
+  "posed": "2021-11-24",
+  "question": {
+    "boundary": "A separate hindsight best response in every round is a stronger comparator and can impose a linear regret cost in the agnostic setting.",
+    "id": "FRL-118",
+    "lead": "At each game situation, a learner gets one judgment comparing two available moves. Can it keep up with the best fixed policy when it can search a large policy class and has no model of the judge's preferences?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>π</mi><mo>∈</mo><mi mathvariant=\"normal\">Π</mi></mrow></munder><mfrac><mn>1</mn><mn>2</mn></mfrac><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><mo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi>M</mi><mo stretchy=\"false\">(</mo><msub><mi>x</mi><mi>t</mi></msub><msub><mo stretchy=\"false\">)</mo><mrow><mi>π</mi><mo stretchy=\"false\">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><msub><mi>a</mi><mi>t</mi></msub></mrow></msub><mo>+</mo><mi>M</mi><mo stretchy=\"false\">(</mo><msub><mi>x</mi><mi>t</mi></msub><msub><mo stretchy=\"false\">)</mo><mrow><mi>π</mi><mo stretchy=\"false\">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><msub><mi>b</mi><mi>t</mi></msub></mrow></msub><mo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><msqrt><mrow><mi>K</mi><mi>T</mi><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>2</mn><mi>N</mi><mo stretchy=\"false\">)</mo></mrow></msqrt><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\mathbb E\\max_{\\pi\\in\\Pi}\\frac12\\sum_{t=1}^T\\big(M(x_t)_{\\pi(x_t),a_t}+M(x_t)_{\\pi(x_t),b_t}\\big)\\le\\widetilde O(\\sqrt{KT\\log(2N)})</annotation></semantics></math>",
+    "meaning": "Can an algorithm attain this rate with polynomially many oracle calls and polynomial overhead in T, K and log(2N), counting policy evaluation as one operation? The expected-regret convention and the K and N dependence use the established statistical rate to specify the authors’ question about square-root growth in T.",
+    "page": 13,
+    "paper": "agnosticdueling",
+    "progress": [
+      {
+        "id": "FRL-118-E1",
+        "note": "Two bandit learners playing against each other achieve the statistical square-root rate for fixed-policy regret, with time and space proportional to the number of policies.",
+        "page": 7,
+        "paper": "contextualduels",
+        "where": "Theorem 2 and following paragraph"
+      },
+      {
+        "id": "FRL-118-E2",
+        "note": "A cost-sensitive classification oracle allows polynomial running time with only logarithmic dependence on the policy count, and explore-then-exploit regret grows as T to the two-thirds power.",
+        "page": 10,
+        "paper": "contextualduels",
+        "where": "Theorem 5"
+      },
+      {
+        "id": "FRL-118-E3",
+        "note": "An algorithm that maintains simultaneous relative estimates of population regret for every policy can incur near-linear regret. The lower bound applies to that estimation requirement.",
+        "page": 14,
+        "paper": "agnosticdueling",
+        "where": "Proposition 4"
+      },
+      {
+        "id": "FRL-118-E4",
+        "note": "An offline oracle for fitting preference matrices attains square-root best-response regret for finite preference-model classes under realizability.",
+        "page": 7,
+        "paper": "offlinedueloracle",
+        "where": "Theorem 5 and Corollary 6"
+      }
+    ],
+    "related": [
+      "FRL-119",
+      "FRL-070",
+      "FRL-059"
+    ],
+    "revision": 1,
+    "setup": "Fix K≥2 actions, T rounds, and a finite, evaluable class Π of N deterministic policies. Contexts xₜ are independent draws from an unknown distribution. At each context there is an arbitrary unknown skew-symmetric preference matrix M(xₜ) with entries in [−1,1]. The learner sees xₜ, selects (aₜ,bₜ), and receives one binary comparison favoring aₜ with probability (1+M(xₜ)_{aₜ,bₜ})/2. An offline oracle returns a policy minimizing the sum of supplied action costs on supplied contexts. Regret compares both chosen actions to the same policy selected in hindsight.",
+    "status": "Open question",
+    "tex": "\\mathbb E\\max_{\\pi\\in\\Pi}\\frac12\\sum_{t=1}^T\\big(M(x_t)_{\\pi(x_t),a_t}+M(x_t)_{\\pi(x_t),b_t}\\big)\\le\\widetilde O(\\sqrt{KT\\log(2N)})",
+    "title": "Can a policy oracle learn at the square-root rate from duels alone?",
+    "topic": "Learning theory",
+    "where": "Section 5, first three paragraphs",
+    "year": 2021
+  },
+  "source_versions": {
+    "agnosticdueling": "2022-03",
+    "contextualduels": "2015-06-26",
+    "offlinedueloracle": "2025-12"
+  },
+  "sources": {
+    "agnosticdueling": {
+      "authors": [
+        "Aadirupa Saha",
+        "Akshay Krishnamurthy"
+      ],
+      "edition": "ALT 2022 · PMLR 167",
+      "pages": 27,
+      "sha256": "ad711f6ca6a8ad0e758450dfb4b6219d08f7b02c84704961f61f5fa885675edb",
+      "title": "Efficient and Optimal Algorithms for Contextual Dueling Bandits under Realizability",
+      "url": "https://proceedings.mlr.press/v167/saha22a/saha22a.pdf",
+      "year": 2022
+    },
+    "contextualduels": {
+      "authors": [
+        "Miroslav Dudík",
+        "Katja Hofmann",
+        "Robert E. Schapire",
+        "Aleksandrs Slivkins",
+        "Masrour Zoghi"
+      ],
+      "edition": "COLT 2015 · PMLR 40",
+      "pages": 25,
+      "sha256": "344386a93138fa0bf1253f9700ada64deabae235bbfa38d901dc5c787be85f18",
+      "title": "Contextual Dueling Bandits",
+      "url": "https://proceedings.mlr.press/v40/Dudik15.pdf",
+      "year": 2015
+    },
+    "offlinedueloracle": {
+      "authors": [
+        "Aadirupa Saha",
+        "Robert E. Schapire"
+      ],
+      "edition": "NeurIPS 2025",
+      "pages": 39,
+      "sha256": "0d7cc31d41ab38a9955dc4b61c53fed0b19090cc739d457b55b1198082692e60",
+      "title": "Efficient and Near-Optimal Algorithm for Contextual Dueling Bandits with Offline Regression Oracles",
+      "url": "https://papers.neurips.cc/paper_files/paper/2025/file/d64efbf45d8aa17835829492f040a7c7-Paper-Conference.pdf",
+      "year": 2025
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "edition": "2026.8",
+  "posed": "2023-05-01",
+  "question": {
+    "boundary": "The guarantee concerns the direct TD update over arbitrarily long time with moving multilayer weights.",
+    "id": "FRL-117",
+    "lead": "A value network can update its own features with temporal-difference learning. How far from a correct solution can training start and still converge without a step that constrains the weights?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>E</mi><mo stretchy=\"false\">)</mo><mo>≥</mo><mn>1</mn><mo>−</mo><mi>δ</mi><mo separator=\"true\">,</mo><mspace width=\"2em\"/><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>t</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><mi mathvariant=\"normal\">∥</mi><msub><mi>V</mi><msub><mi>θ</mi><mi>t</mi></msub></msub><mo>−</mo><msup><mi>V</mi><mi>π</mi></msup><msubsup><mi mathvariant=\"normal\">∥</mi><mrow><msup><mi>L</mi><mn>2</mn></msup><mo stretchy=\"false\">(</mo><mi>μ</mi><mo stretchy=\"false\">)</mo></mrow><mn>2</mn></msubsup><mo>∣</mo><mi>E</mi><mo stretchy=\"false\">]</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">\\Pr(E)\\ge 1-\\delta,\\qquad \\lim_{t\\to\\infty}\\mathbb E[\\|V_{\\theta_t}-V^\\pi\\|_{L^2(\\mu)}^2\\mid E]=0</annotation></semantics></math>",
+    "meaning": "For fixed depth and every δ in (0,1), are there width-independent radii c√m and C√m so that, for every sufficiently large m and start within c√m of θ★, a choice of η gives both conclusions? Let E be the event that all iterates stay within C√m of θ★, using the Euclidean norm of all layer weights. The scaled row Gram assumption and conditional mean-square prediction error specify an editorial benchmark for the authors’ conjecture.",
+    "page": 10,
+    "paper": "neuraltdperformance",
+    "progress": [
+      {
+        "id": "FRL-117-E1",
+        "note": "With a fixed-radius projection and multiple hidden layers, the paper bounds average prediction error through optimization, approximation and width terms.",
+        "page": 7,
+        "paper": "neuraltdperformance",
+        "where": "Theorem 3.1"
+      },
+      {
+        "id": "FRL-117-E2",
+        "note": "Projection-free TD attains a prescribed accuracy after a finite run with a wide one-hidden-layer ReLU network.",
+        "page": 5,
+        "paper": "projectionfreentd",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-117-E3",
+        "note": "Projected deep TD gives a finite-time rate for a fixed policy under Markov sampling with a local feature-covariance condition.",
+        "page": 6,
+        "paper": "improveddeeptd",
+        "where": "Theorem 3.6, with Algorithm 1 on p. 4"
+      },
+      {
+        "id": "FRL-117-E4",
+        "note": "Unprojected TD with fixed linear features has an averaged-iterate error bound under Markov sampling that avoids inverse curvature in its leading rate.",
+        "page": 7,
+        "paper": "unprojectedlinear",
+        "where": "Theorem 4.2"
+      }
+    ],
+    "related": [
+      "FRL-086",
+      "FRL-115",
+      "FRL-061"
+    ],
+    "revision": 1,
+    "setup": "Take a fixed policy inducing a finite ergodic chain P with stationary law μ, bounded state rewards r and discount γ. Draw fresh independent transitions S∼μ, S′∼P(S,·) and encode states as unit-bounded vectors. Use L≥2 hidden layers of width m with smooth Lipschitz activation and normalization 1/√m at each layer, and a fixed readout bᵀx_L/√m with |bᵢ|≤1. Assume an exact realization θ★ with layer operator norms O(√m) and a width-independent lower eigenvalue bound on m times its state-value Jacobian row Gram matrix. Update θ by η/(t+1) times [r(S)+γVθ(S′)−Vθ(S)]∇θVθ(S), without projection.",
+    "status": "Conjecture",
+    "tex": "\\Pr(E)\\ge 1-\\delta,\\qquad \\lim_{t\\to\\infty}\\mathbb E[\\|V_{\\theta_t}-V^\\pi\\|_{L^2(\\mu)}^2\\mid E]=0",
+    "title": "Can deep TD converge from a wide neighborhood without projecting its weights?",
+    "topic": "Optimization",
+    "where": "Section 6, conjecture on the unprojected update",
+    "year": 2023
+  },
+  "source_versions": {
+    "improveddeeptd": "2024-05-07",
+    "neuraltdperformance": "2023-05",
+    "projectionfreentd": "2021-08-06",
+    "unprojectedlinear": "2026-06-07"
+  },
+  "sources": {
+    "improveddeeptd": {
+      "authors": [
+        "Zhifa Ke",
+        "Zaiwen Wen",
+        "Junyu Zhang"
+      ],
+      "edition": "arXiv 2405.04017v1",
+      "pages": 23,
+      "sha256": "9e4cacc19fc4a9bd32a19b93411e738d69a38ff6a034dff768bce3f735467957",
+      "title": "An Improved Finite-time Analysis of Temporal Difference Learning with Deep Neural Networks",
+      "url": "https://arxiv.org/pdf/2405.04017v1",
+      "year": 2024
+    },
+    "neuraltdperformance": {
+      "authors": [
+        "Haoxing Tian",
+        "Ioannis Ch. Paschalidis",
+        "Alex Olshevsky"
+      ],
+      "edition": "ICLR 2023, institutional copy",
+      "pages": 31,
+      "sha256": "369f4c237e86f1fa93124130759b8a710d124d142f86101e2ba009edc7858e54",
+      "title": "On the Performance of Temporal Difference Learning With Neural Networks",
+      "url": "https://open.bu.edu/bitstreams/8c00eb63-91f7-4f90-b371-75da1448e6be/download",
+      "year": 2023
+    },
+    "projectionfreentd": {
+      "authors": [
+        "Semih Cayci",
+        "Siddhartha Satpathi",
+        "Niao He",
+        "R. Srikant"
+      ],
+      "edition": "arXiv 2103.01391v3",
+      "pages": 13,
+      "sha256": "ca86af7ab2770998aebd39110d5bbb786212e8bbdad86821e66fc9636b8ce1c2",
+      "title": "Sample Complexity and Overparameterization Bounds for Temporal Difference Learning with Neural Network Approximation",
+      "url": "https://arxiv.org/pdf/2103.01391v3",
+      "year": 2021
+    },
+    "unprojectedlinear": {
+      "authors": [
+        "Wei-Cheng Lee",
+        "Francesco Orabona"
+      ],
+      "edition": "arXiv 2506.01052v3",
+      "pages": 35,
+      "sha256": "7f7f4c825568ed82bc74f7b7d2f5ebef26ca461ff8c54a1d7deb62c25b1d25c6",
+      "title": "A Robust Õ(1/√T) Rate for Unprojected TD Learning with Linear Function Approximation",
+      "url": "https://arxiv.org/pdf/2506.01052v3",
+      "year": 2026
+    }
+  }
+}

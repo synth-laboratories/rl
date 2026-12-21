@@ -1,0 +1,102 @@
+{
+  "edition": "2026.8",
+  "posed": "2026-06-29",
+  "question": {
+    "boundary": "The hindsight maximum is taken over all fixed substitutions of the played point, including nonlinear maps. External regret only allows constant maps.",
+    "id": "FRL-100",
+    "lead": "A learner chooses a point on an interval and sees the loss at that point. How much better could it have done by consistently substituting a different action for every point it actually played?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">g</mi></mrow></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">d</mi><mi mathvariant=\"normal\">v</mi></mrow></munder><mi mathvariant=\"double-struck\">E</mi><mrow><mo fence=\"true\">[</mo><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>σ</mi><mo>:</mo><mo stretchy=\"false\">[</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo stretchy=\"false\">]</mo><mo>→</mo><mo stretchy=\"false\">[</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo stretchy=\"false\">]</mo></mrow></munder><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><mo stretchy=\"false\">{</mo><msub><mi mathvariant=\"normal\">ℓ</mi><mi>t</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>p</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo>−</mo><msub><mi mathvariant=\"normal\">ℓ</mi><mi>t</mi></msub><mo stretchy=\"false\">(</mo><mi>σ</mi><mo stretchy=\"false\">(</mo><msub><mi>p</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">}</mo><mo fence=\"true\">]</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\inf_{\\mathrm{alg}}\\sup_{\\mathrm{adv}}\\mathbb E\\left[\\sup_{\\sigma:[0,1]\\to[0,1]}\\sum_{t=1}^T\\{\\ell_t(p_t)-\\ell_t(\\sigma(p_t))\\}\\right]</annotation></semantics></math>",
+    "meaning": "What is the optimal dependence on T, up to logarithmic factors? In particular, does one scalar observation per round preserve the square-root rate that holds when the learner can query the whole loss function?",
+    "page": 3,
+    "paper": "convexswap",
+    "progress": [
+      {
+        "id": "FRL-100-E1",
+        "note": "With full access to each round’s loss function after choosing the distribution, a polynomial-time strategy gives O(√T log T) expected swap regret against adaptive adversaries.",
+        "page": 3,
+        "paper": "convexswap",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-100-E2",
+        "note": "Independent random absolute losses already force Ω(√T) expected swap regret, even with full feedback.",
+        "page": 4,
+        "paper": "convexswap",
+        "where": "Lemma 4"
+      },
+      {
+        "id": "FRL-100-E3",
+        "note": "With K discrete actions and bandit feedback, the expected realized swap regret is O(K√(T log K)). Hu et al. point to finite grids for a sublinear guarantee on the interval.",
+        "page": 7,
+        "paper": "finiteswapbandit",
+        "where": "Corollary 5.4"
+      },
+      {
+        "id": "FRL-100-E4",
+        "note": "For one-dimensional bandit convex optimization against an oblivious loss sequence, O(√T log T) regret is possible against the best single fixed action.",
+        "page": 2,
+        "paper": "intervalexternal",
+        "where": "Theorem 1"
+      }
+    ],
+    "related": [
+      "FRL-101",
+      "FRL-070",
+      "FRL-109"
+    ],
+    "revision": 1,
+    "setup": "On round t, a learner chooses a distribution ρₜ on [0,1]. After seeing ρₜ and the history, an adversary chooses a convex 1-Lipschitz loss ℓₜ from [0,1] to [−1,1]. The learner then draws pₜ from ρₜ and observes the scalar ℓₜ(pₜ). After T rounds, compare the realized loss with the best map σ from [0,1] to itself chosen in hindsight. The same σ applies at every occurrence of a repeated pₜ. Take the infimum over randomized learning strategies, which may know T, and the supremum over adversaries with this timing.",
+    "status": "Open question",
+    "tex": "\\inf_{\\mathrm{alg}}\\sup_{\\mathrm{adv}}\\mathbb E\\left[\\sup_{\\sigma:[0,1]\\to[0,1]}\\sum_{t=1}^T\\{\\ell_t(p_t)-\\ell_t(\\sigma(p_t))\\}\\right]",
+    "title": "How small can swap regret be with one loss observation per round?",
+    "topic": "Learning theory",
+    "where": "Section 1.1, Feedback model",
+    "year": 2026
+  },
+  "source_versions": {
+    "convexswap": "2026-06-29",
+    "finiteswapbandit": "2023-07-02",
+    "intervalexternal": "2015-07"
+  },
+  "sources": {
+    "convexswap": {
+      "authors": [
+        "Lunjia Hu",
+        "Jon Schneider",
+        "Yifan Wu"
+      ],
+      "edition": "COLT 2026 · PMLR 336",
+      "pages": 29,
+      "sha256": "c7253dacd2aaccc843952375e81cde1f532e409b6c4c630514a27a14ae076796",
+      "title": "Near-optimal Swap Regret Minimization for Convex Losses",
+      "url": "https://raw.githubusercontent.com/mlresearch/v336/main/assets/hu26a/hu26a.pdf",
+      "year": 2026
+    },
+    "finiteswapbandit": {
+      "authors": [
+        "Zhiming Huang",
+        "Jianping Pan"
+      ],
+      "edition": "UAI 2023 · PMLR 216",
+      "pages": 11,
+      "sha256": "6e73fe94140b04688e1bc5d7b777790fcc6e5462aac2fc6fb44e21fb9c8107d3",
+      "title": "A near-optimal high-probability swap-Regret upper bound for multi-agent bandits in unknown general-sum games",
+      "url": "https://proceedings.mlr.press/v216/huang23b/huang23b.pdf",
+      "year": 2023
+    },
+    "intervalexternal": {
+      "authors": [
+        "Sébastien Bubeck",
+        "Ofer Dekel",
+        "Tomer Koren",
+        "Yuval Peres"
+      ],
+      "edition": "COLT 2015 · PMLR 40",
+      "pages": 13,
+      "sha256": "1f7c66da29415f2d4925aa8e22d968a727a1f5a2019c27fe40ad013299a1b6cf",
+      "title": "Bandit Convex Optimization: √T Regret in One Dimension",
+      "url": "https://proceedings.mlr.press/v40/Bubeck15a.pdf",
+      "year": 2015
+    }
+  }
+}

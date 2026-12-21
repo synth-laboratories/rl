@@ -1,0 +1,90 @@
+{
+  "edition": "2026.8",
+  "posed": "2026-11-13",
+  "question": {
+    "boundary": "The benchmark is one fixed Euclidean proximal map evaluated at the actual sequence of actions. Self-play assumptions and benchmarks restricted to convex comparator objectives give different guarantees.",
+    "id": "FRL-101",
+    "lead": "An online learner may wish to rule out improvements from changing each action according to the same proximal map. Ordinary gradient descent has a regret guarantee across all such maps. Can its optimistic variant match that scope?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>f</mi><mo separator=\"true\">,</mo><msub><mi>p</mi><mi>f</mi></msub></mrow></munder><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">[</mo><msub><mi mathvariant=\"normal\">ℓ</mi><mi>t</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo>−</mo><msub><mi mathvariant=\"normal\">ℓ</mi><mi>t</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>p</mi><mi>f</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">]</mo><mo>=</mo><mi>o</mi><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\sup_{f,p_f}\\sum_{t=1}^T\\bigl[\\ell_t(x_t)-\\ell_t(p_f(x_t))\\bigr]=o(T)</annotation></semantics></math>",
+    "meaning": "For every such X and G, can positive, nonincreasing step sizes guarantee that the displayed regret is sublinear uniformly over all bounded-gradient convex loss sequences? The step rules can use bounds and past gradients. The question concerns the full family of objectives and selections.",
+    "page": 17,
+    "paper": "proximalrev",
+    "progress": [
+      {
+        "id": "FRL-101-E1",
+        "note": "Ordinary online gradient descent attains O(√T) uniformly over proper lower-semicontinuous objectives and their proximal selections on a bounded domain with bounded gradients.",
+        "page": 11,
+        "paper": "proximalrev",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-101-E2",
+        "note": "For convex comparator objectives, the optimistic method has a regret bound in terms of how much consecutive loss gradients change.",
+        "page": 17,
+        "paper": "proximalrev",
+        "where": "Theorem 3"
+      },
+      {
+        "id": "FRL-101-E3",
+        "note": "In smooth convex games, using optimistic gradient descent for every player with a fixed step chosen for the horizon gives each player O(T¹⁄⁴) regret against convex proximal comparators.",
+        "page": 18,
+        "paper": "proximalrev",
+        "where": "Theorem 4"
+      },
+      {
+        "id": "FRL-101-E4",
+        "note": "Ordinary projected gradient descent has O(√T) regret against deviations whose displacement is the gradient of a smooth potential with bounded oscillation and uniformly bounded smoothness.",
+        "page": 6,
+        "paper": "exactforms",
+        "where": "Theorem 4.1 and Corollary 4.3 on p. 7"
+      }
+    ],
+    "related": [
+      "FRL-100",
+      "FRL-072",
+      "FRL-005"
+    ],
+    "revision": 1,
+    "setup": "Let X be a nonempty compact convex subset of Euclidean space. On round t the learner plays xₜ and receives gₜ=∇ℓₜ(xₜ) for a differentiable convex loss ℓₜ, with ‖gₜ‖₂ bounded by G. Optimistic gradient descent starts with w₀ in X and g₀ = 0. It projects wₜ₋₁ − ηₜgₜ₋₁ onto X to play xₜ and projects wₜ₋₁ − ηₜgₜ onto X to obtain wₜ. For any proper lower semicontinuous objective f on X, allowed to take the value +∞, let p_f be a fixed selection of a minimizer of f(y) + ‖y − x‖₂²/2 over y in X at each x.",
+    "status": "Open question",
+    "tex": "\\sup_{f,p_f}\\sum_{t=1}^T\\bigl[\\ell_t(x_t)-\\ell_t(p_f(x_t))\\bigr]=o(T)",
+    "title": "Can optimistic gradient descent compete with nonconvex proximal maps?",
+    "topic": "Optimization",
+    "where": "Section 4, Remark 6",
+    "year": 2026
+  },
+  "source_versions": {
+    "exactforms": "2026-12-03",
+    "proximalrev": "2026-11-13"
+  },
+  "sources": {
+    "exactforms": {
+      "authors": [
+        "Ashkan Soleymani",
+        "Gabriele Farina",
+        "Patrick Jaillet"
+      ],
+      "edition": "arXiv 2609.09466v3",
+      "pages": 62,
+      "sha256": "313dd1854f50409e49d8633e16874fda7aad79a4d61635bdb9ab8cb4d359069e",
+      "title": "Exact-Form Regret for Gradient Descent, Mirror Descent and Follow-the-Regularized-Leader",
+      "url": "https://arxiv.org/pdf/2609.09466v3",
+      "year": 2026
+    },
+    "proximalrev": {
+      "authors": [
+        "Yang Cai",
+        "Constantinos Daskalakis",
+        "Haipeng Luo",
+        "Chen-Yu Wei",
+        "Weiqiang Zheng"
+      ],
+      "edition": "arXiv 2511.01852v3",
+      "pages": 31,
+      "sha256": "59806e330bad75abc1a1cf65e043beb23882b45f1851a8a36c7b407ad0899a16",
+      "title": "Proximal Regret and Proximal Correlated Equilibria: A New Tractable Solution Concept for Online Learning and Games",
+      "url": "https://arxiv.org/pdf/2511.01852v3",
+      "year": 2026
+    }
+  }
+}

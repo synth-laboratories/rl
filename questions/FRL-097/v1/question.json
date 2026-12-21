@@ -1,0 +1,100 @@
+{
+  "edition": "2026.8",
+  "posed": "2026-10-26",
+  "question": {
+    "boundary": "The learner uses all past payoff vectors through the cumulative score, with the same update rule for every time horizon. A fresh learner tuned to each finite horizon changes the benchmark.",
+    "id": "FRL-097",
+    "lead": "A player who knows how its opponent learns can choose actions that change the opponent’s future behavior. Can the player estimate the best average payoff it could sustain indefinitely?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>V</mi><mi mathvariant=\"normal\">∞</mi></msub><mo stretchy=\"false\">(</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>B</mi><mo stretchy=\"false\">)</mo><mo>=</mo><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mo stretchy=\"false\">(</mo><msub><mi>x</mi><mi>t</mi></msub><msub><mo stretchy=\"false\">)</mo><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow></msub></mrow></munder><munder><mrow><mi mathvariant=\"normal\">lim inf</mi><mo>⁡</mo></mrow><mrow><mi>T</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mfrac><mn>1</mn><mi>T</mi></mfrac><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>T</mi><mo>−</mo><mn>1</mn></mrow></munderover><msubsup><mi>x</mi><mi>t</mi><mi mathvariant=\"normal\">⊤</mi></msubsup><mi>A</mi><msub><mi>y</mi><mi>t</mi></msub></mrow><annotation encoding=\"application/x-tex\">V_\\infty(A,B)=\\sup_{(x_t)_{t\\ge0}}\\liminf_{T\\to\\infty}\\frac1T\\sum_{t=0}^{T-1}x_t^\\top A y_t</annotation></semantics></math>",
+    "meaning": "Given A, B and a rational ε in (0,1), can an algorithm return an additive ε approximation to V∞ in time polynomial in the matrix encoding and 1/ε? Zero scores and the square-root schedule fix one version of the authors’ anytime Hedge example. Take the lower time-average for a single infinite sequence before optimizing over sequences.",
+    "page": 48,
+    "paper": "strategizinglearners",
+    "progress": [
+      {
+        "id": "FRL-097-E1",
+        "note": "With a finite input horizon T and a sufficiently strongly mean-based learner family, there is an NP-hard additive cT approximation barrier for constructing a mixed-action plan even relative to the best pure plan. The proof permits learner parameters depending on T.",
+        "page": 7,
+        "paper": "strategizinglearners",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-097-E2",
+        "note": "For zero-sum games and an anytime learner with sublinear external regret, V∞ equals the minimax value. A pure best response earns at least that value each round.",
+        "page": 48,
+        "paper": "strategizinglearners",
+        "where": "Appendix E, Direction (C), using Proposition 5"
+      },
+      {
+        "id": "FRL-097-E3",
+        "note": "A cumulative-utility control problem characterizes the asymptotic payoff guarantee of horizon-scaled plans against mean-based learners. The benchmark allows the plan to change with the horizon.",
+        "page": 7,
+        "paper": "meanbasedcontrol",
+        "where": "Section 4.2, through p. 8"
+      },
+      {
+        "id": "FRL-097-E4",
+        "note": "With a bounded-memory opponent and the paper’s average-reward MDP assumptions, an online optimizer can compete with the best average-reward policy at square-root-in-T regret up to logarithms and memory-dependent factors.",
+        "page": 8,
+        "paper": "avgmemory",
+        "where": "Corollary 5.3"
+      }
+    ],
+    "related": [
+      "FRL-098",
+      "FRL-099",
+      "FRL-073"
+    ],
+    "revision": 1,
+    "setup": "Fix a finite two-player general-sum game with known rational payoff matrices A and B in [−1,1]. On round t = 0, 1, …, the optimizer selects a mixture xₜ over rows. The learner plays the softmax yₜ of Sₜ/√(t+1) over columns. It starts at S₀ = 0 and updates Sₜ₊₁ = Sₜ + Bᵀxₜ using the expected full payoff vector. The optimizer earns the expected payoff xₜᵀAyₜ. The benchmark ranges over all infinite sequences of optimizer mixtures.",
+    "status": "Open question",
+    "tex": "V_\\infty(A,B)=\\sup_{(x_t)_{t\\ge0}}\\liminf_{T\\to\\infty}\\frac1T\\sum_{t=0}^{T-1}x_t^\\top A y_t",
+    "title": "Can a player compute its best long-run payoff against Hedge?",
+    "topic": "Planning",
+    "where": "Appendix E, Direction (C)",
+    "year": 2026
+  },
+  "source_versions": {
+    "avgmemory": "2026-08-30",
+    "meanbasedcontrol": "2019-12",
+    "strategizinglearners": "2026-10-26"
+  },
+  "sources": {
+    "avgmemory": {
+      "authors": [
+        "Alireza Masoumian",
+        "James R. Wright"
+      ],
+      "edition": "AISTATS 2026 · PMLR 300",
+      "pages": 35,
+      "sha256": "31407a4acbdaed1524a6cbf7739464eda1546a3b04a2dac351402d47090cbd1f",
+      "title": "Model Selection for Average Reward RL with Application to Utility Maximization in Repeated Games",
+      "url": "https://raw.githubusercontent.com/mlresearch/v300/main/assets/masoumian26a/masoumian26a.pdf",
+      "year": 2026
+    },
+    "meanbasedcontrol": {
+      "authors": [
+        "Yuan Deng",
+        "Jon Schneider",
+        "Balasubramanian Sivan"
+      ],
+      "edition": "NeurIPS 2019",
+      "pages": 9,
+      "sha256": "92db01625d5c8f1195a4fdcc684923c83506c3ff7d6a3204f9ec0f9e6d909f91",
+      "title": "Strategizing against No-regret Learners",
+      "url": "https://proceedings.neurips.cc/paper/2019/file/8b6dd7db9af49e67306feb59a8bdc52c-Paper.pdf",
+      "year": 2019
+    },
+    "strategizinglearners": {
+      "authors": [
+        "Yiheng Su",
+        "Emmanouil-Vasileios Vlatakis-Gkaragkounis"
+      ],
+      "edition": "arXiv 2610.36261v1",
+      "pages": 49,
+      "sha256": "bf80c5dc4cf80cd8f7acfb2e70c59f54383f2b0826f907aebee6f8ac16be5fec",
+      "title": "The Complexity of Strategizing Against No-Regret Learners: Pure When It Is Easy, Hard Even When Mixed",
+      "url": "https://arxiv.org/pdf/2610.36261v1",
+      "year": 2026
+    }
+  }
+}

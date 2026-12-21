@@ -1,0 +1,107 @@
+{
+  "context": {
+    "label": "Original formulation · June 2022 preprint, p. 9",
+    "url": "https://arxiv.org/pdf/2206.10022v1#page=9"
+  },
+  "edition": "2026.8",
+  "posed": "2022-06-20",
+  "question": {
+    "boundary": "Worst-case regret over adversarial losses uses a different benchmark from regret for an instance with fixed means.",
+    "id": "FRL-109",
+    "lead": "Playing an action can also reveal the rewards of its neighbors. Which patterns of side observations keep the cost of identifying good actions in line with the long-run exploration cost?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mi>d</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mi>G</mi><mo separator=\"true\">,</mo><mi>μ</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>C</mi><mrow><mo fence=\"true\">(</mo><msup><mi>c</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mi>G</mi><mo separator=\"true\">,</mo><mi>μ</mi><mo stretchy=\"false\">)</mo><mo>+</mo><msubsup><mi mathvariant=\"normal\">Δ</mi><mi>min</mi><mo>⁡</mo><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">d^*(G,\\mu)\\le C\\left(c^*(G,\\mu)+\\Delta_{\\min}^{-1}\\right)</annotation></semantics></math>",
+    "meaning": "Which graph families obey this inequality for one constant C across every member graph and every admissible gap vector? The inverse minimum-gap term is an editorial normalization from Lemma 7.2. The authors ask for a structural characterization comparing the finite-time and asymptotic costs.",
+    "page": 10,
+    "paper": "feedbackgraphregret",
+    "progress": [
+      {
+        "id": "FRL-109-E1",
+        "note": "The bound holds if merging vertices with identical closed neighborhoods leaves no simple path longer than two edges. The authors describe another example outside this sufficient condition.",
+        "page": 9,
+        "paper": "feedbackgraphregret",
+        "where": "Lemma 7.2 and Section 8 on p. 10"
+      },
+      {
+        "id": "FRL-109-E2",
+        "note": "In one graph family, every algorithm can incur finite-time regret polynomially larger in the action count than the asymptotic coefficient plus the inverse minimum gap.",
+        "page": 5,
+        "paper": "feedbackgraphregret",
+        "where": "Theorem 4.1"
+      },
+      {
+        "id": "FRL-109-E3",
+        "note": "A different graph quantity characterizes worst-case regret over loss sequences up to logarithms at any horizon. This benchmark has no fixed mean-gap vector.",
+        "page": 5,
+        "paper": "trueshaperegret",
+        "where": "Theorem 3.1 and Theorem 4.4 on p. 7"
+      },
+      {
+        "id": "FRL-109-E4",
+        "note": "A more general Gaussian side-information model admits matching asymptotic allocation bounds up to constants. The optimization uses a long-run allocation.",
+        "page": 8,
+        "paper": "gaussiansideinfo",
+        "where": "Corollary 5.1 and Theorem 4.1"
+      }
+    ],
+    "related": [
+      "FRL-053",
+      "FRL-038",
+      "FRL-100"
+    ],
+    "revision": 1,
+    "setup": "Take a known undirected graph G with at least two actions and a self-loop at every action. Playing an action reveals fresh Gaussian rewards of variance 1/√2 in its closed neighborhood. Means μ lie in [0,1] with a unique best action. Let Δᵢ be the gap from the best mean to action i’s mean and Δₘᵢₙ the smallest positive gap. In LP1, c* is the minimum gap-weighted cost of nonnegative play counts that observe each suboptimal action at least 1/Δᵢ² times. For q=2⁻ˢ, LP2 instead prices each play at max(Δᵢ,q) and requires 1/q² observations of each action with gap at most 2q. Let d* be the largest LP2 value over integers 0≤s≤log₂(1/Δₘᵢₙ).",
+    "status": "Open question",
+    "tex": "d^*(G,\\mu)\\le C\\left(c^*(G,\\mu)+\\Delta_{\\min}^{-1}\\right)",
+    "title": "Which feedback graphs keep early exploration costs low?",
+    "topic": "Exploration",
+    "where": "Section 8, first open direction",
+    "year": 2022
+  },
+  "source_versions": {
+    "feedbackgraphregret": "2022-11",
+    "gaussiansideinfo": "2022-07",
+    "trueshaperegret": "2023-07-03"
+  },
+  "sources": {
+    "feedbackgraphregret": {
+      "authors": [
+        "Teodor V. Marinov",
+        "Mehryar Mohri",
+        "Julian Zimmert"
+      ],
+      "edition": "NeurIPS 2022",
+      "pages": 13,
+      "sha256": "0eab955c600804f4d00d52c6517eec237cc3b39af67cbb4b3f4276b46d9b33f6",
+      "title": "Stochastic Online Learning with Feedback Graphs: Finite-Time and Asymptotic Optimality",
+      "url": "https://papers.nips.cc/paper_files/paper/2022/file/9e79aefb538d02a7c0610fa43bdb0d0f-Paper-Conference.pdf",
+      "year": 2022
+    },
+    "gaussiansideinfo": {
+      "authors": [
+        "Alexia Atsidakou",
+        "Orestis Papadigenopoulos",
+        "Constantine Caramanis",
+        "Sujay Sanghavi",
+        "Sanjay Shakkottai"
+      ],
+      "edition": "ICML 2022",
+      "pages": 21,
+      "sha256": "e4981fcf0ff5681cd9961b218c42172ef4630ea591bbca8f7069e594845c6c9c",
+      "title": "Asymptotically-Optimal Gaussian Bandits with Side Observations",
+      "url": "https://proceedings.mlr.press/v162/atsidakou22a/atsidakou22a.pdf",
+      "year": 2022
+    },
+    "trueshaperegret": {
+      "authors": [
+        "Tomáš Kočák",
+        "Alexandra Carpentier"
+      ],
+      "edition": "ICML 2023",
+      "pages": 23,
+      "sha256": "1ef371cefca9372bf3b50df531f692ff84c9e26fb78613653fcfc860e7541cac",
+      "title": "Online Learning with Feedback Graphs: The True Shape of Regret",
+      "url": "https://proceedings.mlr.press/v202/kocak23a/kocak23a.pdf",
+      "year": 2023
+    }
+  }
+}

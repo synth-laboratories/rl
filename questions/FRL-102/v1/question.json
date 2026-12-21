@@ -1,0 +1,119 @@
+{
+  "context": {
+    "label": "Original formulation · May 2026 preprint, p. 12",
+    "url": "https://arxiv.org/pdf/2605.11586v1#page=12"
+  },
+  "edition": "2026.8",
+  "posed": "2026-05-12",
+  "question": {
+    "boundary": "The metric is aggregate signed violation on one continuing trajectory. Requiring feasibility at every step changes the problem.",
+    "id": "FRL-102",
+    "lead": "A learner following one continuing trajectory has to earn reward while keeping an average constraint. Can a low-dimensional model match the square-root dependence on time available in tabular models?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><msub><mi>R</mi><mi>T</mi></msub><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><msqrt><mi>T</mi></msqrt><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mtext> </mtext><msub><mi>V</mi><mi>T</mi></msub><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><msqrt><mi>T</mi></msqrt><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">}</mo><mo>≥</mo><mn>1</mn><mo>−</mo><mi>δ</mi></mrow><annotation encoding=\"application/x-tex\">\\Pr\\{R_T\\le\\widetilde O(\\sqrt T),\\ V_T\\le\\widetilde O(\\sqrt T)\\}\\ge1-\\delta</annotation></semantics></math>",
+    "meaning": "For every instance, target horizon T and confidence level δ, can a polynomial-time learner obtain both bounds on the same trajectory with probability at least 1−δ? As an editorial convention for a linear-model rate, the suppressed factors may depend polynomially on feature dimension, action count, inverse margin and relevant bias spans, with at most logarithmic dependence on the number of states. The horizon and confidence level may be supplied to the learner.",
+    "page": 13,
+    "paper": "cmdpstateaugment",
+    "progress": [
+      {
+        "id": "FRL-102-E1",
+        "note": "Primal–dual clipped value iteration obtains both high-probability bounds with a leading time exponent of two-thirds and no polynomial state-count factor.",
+        "page": 10,
+        "paper": "cmdplinearfirst",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-102-E2",
+        "note": "State augmentation attains simultaneous square-root regret and violation bounds in the tabular case. The bounds include a quadratic state-count factor.",
+        "page": 9,
+        "paper": "cmdpstateaugment",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-102-E3",
+        "note": "An inefficient policy search attains square-root time dependence. An efficient method with additional assumptions gives a three-quarters time exponent for both bounds.",
+        "page": 5,
+        "paper": "linearcmdpghosh",
+        "where": "Theorem 1, with Theorem 2 on p. 7"
+      },
+      {
+        "id": "FRL-102-E4",
+        "note": "Deviation-controlled value iteration attains square-root regret and state-count-independent computation for unconstrained average-reward linear MDPs.",
+        "page": 8,
+        "paper": "averagelinearhong",
+        "where": "Theorem 3.6 and complexity analysis on p. 9"
+      }
+    ],
+    "related": [
+      "FRL-062",
+      "FRL-104",
+      "FRL-113"
+    ],
+    "revision": 1,
+    "setup": "Take a finite weakly communicating constrained MDP with known d-dimensional features φ of Euclidean norm at most one. The unknown transition law is P(s′|s,a) = φ(s,a)ᵀψ(s′), with ψ(s′) nonnegative and the Euclidean norm of its sum at most √d. The known deterministic reward r and utility g are linear in φ with parameter norms at most √d and lie in [0,1]. A stationary policy exceeds the utility budget b by a known positive margin in average gain from the starting state. Assume an optimal stationary policy with state-independent reward and utility gains and known bias spans. The learner observes a single unreset trajectory. Let Rₜ sum the shortfalls from the optimal feasible reward gain and Vₜ sum b−g(sₜ,aₜ) over the observed steps.",
+    "status": "Open question",
+    "tex": "\\Pr\\{R_T\\le\\widetilde O(\\sqrt T),\\ V_T\\le\\widetilde O(\\sqrt T)\\}\\ge1-\\delta",
+    "title": "Can linear features give square-root regret and constraint violation?",
+    "topic": "Learning theory",
+    "where": "Section 6, Conclusion, with Appendix F on p. 42",
+    "year": 2026
+  },
+  "source_versions": {
+    "averagelinearhong": "2025-07",
+    "cmdplinearfirst": "2026-05-12",
+    "cmdpstateaugment": "2026-09-30",
+    "linearcmdpghosh": "2023-05"
+  },
+  "sources": {
+    "averagelinearhong": {
+      "authors": [
+        "Kihyuk Hong",
+        "Ambuj Tewari"
+      ],
+      "edition": "ICML 2025 · PMLR 267",
+      "pages": 23,
+      "sha256": "b90e30c48f367ea11ccbabd4dadbce6e08a55eac50b589ee3818152390fd767a",
+      "title": "A Computationally Efficient Algorithm for Infinite-Horizon Average-Reward Linear MDPs",
+      "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/hong25g/hong25g.pdf",
+      "year": 2025
+    },
+    "cmdplinearfirst": {
+      "authors": [
+        "Kihyun Yu",
+        "Beomhan Baek",
+        "Dabeen Lee"
+      ],
+      "edition": "arXiv 2605.11586v1",
+      "pages": 43,
+      "sha256": "b7fc14f61269a7c79484c11106ae22d569bf0e60b0db519ab2a5a3f80b11a791",
+      "title": "Learning Weakly Communicating Average-Reward CMDPs: Strong Duality and Improved Regret",
+      "url": "https://arxiv.org/pdf/2605.11586v1",
+      "year": 2026
+    },
+    "cmdpstateaugment": {
+      "authors": [
+        "Kihyun Yu",
+        "Seoungbin Bae",
+        "Dabeen Lee"
+      ],
+      "edition": "arXiv 2609.39093v1",
+      "pages": 43,
+      "sha256": "201331d303548d01d2147c8c90e912cbad1d7a4d24f5289f6486f0f82b876ed6",
+      "title": "Learning Infinite-Horizon Average-Reward CMDPs via State Augmentation",
+      "url": "https://arxiv.org/pdf/2609.39093v1",
+      "year": 2026
+    },
+    "linearcmdpghosh": {
+      "authors": [
+        "Arnob Ghosh",
+        "Xingyu Zhou",
+        "Ness Shroff"
+      ],
+      "edition": "ICLR 2023",
+      "pages": 47,
+      "sha256": "c001b8d4548c4b8257de31d1bba72176fc359e9c7de16e507d94ae39da02b03d",
+      "title": "Achieving Sub-linear Regret in Infinite Horizon Average Reward Constrained MDP with Linear Function Approximation",
+      "url": "https://openreview.net/references/pdf?id=3xwLZYGeP",
+      "year": 2023
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "context": {
+    "label": "Original formulation · January 2026 preprint, p. 24",
+    "url": "https://arxiv.org/pdf/2601.07524v1#page=24"
+  },
+  "edition": "2026.8",
+  "posed": "2026-01-12",
+  "question": {
+    "boundary": "The regret uses expected stage rewards along each realized state-action path, and the likelihood ratios refer to the logging laws used to generate those paths.",
+    "id": "FRL-116",
+    "lead": "A Gibbs distribution over policies uses both observed returns and the geometry of nearly optimal policies. Some trajectories can beat the optimal expected return. When does the logarithmic complexity term still describe this distribution?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>F</mi><mi>n</mi></msub><mo stretchy=\"false\">(</mo><mi>U</mi><mo stretchy=\"false\">)</mo><mo>−</mo><mi>n</mi><msub><mi>G</mi><mi>n</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>w</mi><mn>0</mn></msub><mo stretchy=\"false\">)</mo><mo>=</mo><msub><mi>λ</mi><mi>U</mi></msub><mi>log</mi><mo>⁡</mo><mi>n</mi><mo>+</mo><msub><mi>o</mi><mi mathvariant=\"double-struck\">P</mi></msub><mo stretchy=\"false\">(</mo><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">F_n(U)-nG_n(w_0)=\\lambda_U\\log n+o_{\\mathbb P}(\\log n)</annotation></semantics></math>",
+    "meaning": "Which conditions on the MDP and policy family preserve this expansion, and under which conditions does it fail? Here λ_U is the leading power in the small sublevel-set volume of G−G(w₀) within U. The benchmark uses inverse temperature one and full observability. The population loss is assumed to vary on U so its local volume exponent describes a genuine concentration problem.",
+    "page": 19,
+    "paper": "stagewiseregret",
+    "progress": [
+      {
+        "id": "FRL-116-E1",
+        "note": "The expansion holds when reachable trajectories have nonnegative regret and the local relative second moment condition holds.",
+        "page": 9,
+        "paper": "stagewiseregret",
+        "where": "Equation (7), following Theorem 4.3 on p. 8"
+      },
+      {
+        "id": "FRL-116-E2",
+        "note": "The local second moment condition yields a normal form for fluctuations of the importance-weighted regret. The same paper’s full free-energy theorem assumes the trajectory-sign condition.",
+        "page": 41,
+        "paper": "stagewiseregret",
+        "where": "Proposition D.46 and Theorem D.47"
+      },
+      {
+        "id": "FRL-116-E3",
+        "note": "The follow-up applies the geometry to policy interpretability and explicitly leaves environments that violate the trajectory-sign condition outside its theoretical coverage.",
+        "page": 23,
+        "paper": "policysusceptibility",
+        "where": "Section 5.1, item 2"
+      },
+      {
+        "id": "FRL-116-E4",
+        "note": "Distinct optimal distributions can yield a square-root sample-size correction to expected free energy for ordinary independent likelihood observations.",
+        "page": 5,
+        "paper": "nonuniquebayes",
+        "where": "Section 4, Equation (20)"
+      }
+    ],
+    "related": [
+      "FRL-115",
+      "FRL-081",
+      "FRL-086"
+    ],
+    "revision": 1,
+    "setup": "Take a finite-horizon finite MDP with a fixed start law and stochastic transitions. For a trajectory τ, let R(τ) sum the discounted expected reward at each visited state-action pair. The compact analytic policy family with trajectory laws q_w contains an optimal policy. Define g(τ)=V*(s₀)−R(τ) and G(w)=E_qw[g]. Assume g is negative on some reachable trajectory. For each i draw τᵢ independently under a fixed sequence of behavior laws bᵢ that converge to a full-support law and are uniformly positive on reachable trajectories. Let Gₙ(w) average the exact ratios q_w(τᵢ)/bᵢ(τᵢ) times g(τᵢ). At a global minimizer w₀ take a small neighborhood U and a positive analytic prior ϕ. Set Fₙ(U)=−log∫_U exp(−nGₙ(w))ϕ(w)dw.",
+    "status": "Open question",
+    "tex": "F_n(U)-nG_n(w_0)=\\lambda_U\\log n+o_{\\mathbb P}(\\log n)",
+    "title": "When does signed trajectory regret preserve the free-energy law?",
+    "topic": "Learning theory",
+    "where": "Section 7.3.2, Fundamental Conditions and Stochastic Transitions",
+    "year": 2026
+  },
+  "source_versions": {
+    "nonuniquebayes": "2020-12-15",
+    "policysusceptibility": "2026-11-06",
+    "stagewiseregret": "2026-11-06"
+  },
+  "sources": {
+    "nonuniquebayes": {
+      "authors": [
+        "Shuya Nagayasu",
+        "Sumio Watanabe"
+      ],
+      "edition": "arXiv 2012.08338v1",
+      "pages": 14,
+      "sha256": "1f17ca17b6f40a3b1537fcf7ede5858a220d23abef6769362c82f72bff4ae745",
+      "title": "Asymptotic Behavior of Free Energy When Optimal Probability Distribution Is Not Unique",
+      "url": "https://arxiv.org/pdf/2012.08338v1",
+      "year": 2020
+    },
+    "policysusceptibility": {
+      "authors": [
+        "Chris Elliott",
+        "Einar Urdshals",
+        "David Quarel",
+        "Daniel Murfet"
+      ],
+      "edition": "arXiv 2605.08007v2",
+      "pages": 55,
+      "sha256": "1ad68d57505fb031f30c38992d44b1b4bb30bc8ec265ccebb87bbece94d5141d",
+      "title": "Interpreting Reinforcement Learning Agents with Susceptibilities",
+      "url": "https://arxiv.org/pdf/2605.08007v2",
+      "year": 2026
+    },
+    "stagewiseregret": {
+      "authors": [
+        "Chris Elliott",
+        "Einar Urdshals",
+        "David Quarel",
+        "Matthew Farrugia-Roberts",
+        "Daniel Murfet"
+      ],
+      "edition": "arXiv 2601.07524v3",
+      "pages": 50,
+      "sha256": "65fab4fc3ddcae3b39a0ebe780c22b117541026bd01746fd1a47c794652b551b",
+      "title": "Stagewise Reinforcement Learning and the Geometry of the Regret Landscape",
+      "url": "https://arxiv.org/pdf/2601.07524v3",
+      "year": 2026
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "edition": "2026.8",
+  "posed": "2022-09-22",
+  "question": {
+    "boundary": "The target concerns static closures learned locally on internally vertex-disjoint routes, with a potentially incorrect forecast supplied before departure.",
+    "id": "FRL-093",
+    "lead": "A traveler has a map of possible routes and a forecast of which links are closed. How much extra distance must a randomized route planner allow for faulty forecasts if it promises a near-shortest trip when the forecast is right?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><mi>L</mi><mo stretchy=\"false\">]</mo><mo>≤</mo><mo stretchy=\"false\">(</mo><mi>k</mi><mo>+</mo><mi>k</mi><mi mathvariant=\"normal\">/</mi><mi>ε</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><mrow><mi mathvariant=\"normal\">O</mi><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">T</mi></mrow><mspace width=\"2em\"/><mtext>for every </mtext><mi>P</mi><mo mathvariant=\"normal\">≠</mo><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">\\mathbb E[L]\\le (k+k/\\varepsilon)\\,\\mathrm{OPT}\\qquad\\text{for every }P\\ne B</annotation></semantics></math>",
+    "meaning": "For each k and ε, can one randomized planner also meet the formula on every input with an inaccurate forecast? The expectation is over its own random choices for each fixed input. The offline benchmark knows the actual closures from the start.",
+    "page": 12,
+    "paper": "predictedblockages",
+    "progress": [
+      {
+        "id": "FRL-093-E1",
+        "note": "The worst-case ratio of any planner with the exact-forecast guarantee is at least k + k/ε. This lower bound already holds when the forecast gets at most two edge statuses wrong.",
+        "page": 8,
+        "paper": "predictedblockages",
+        "where": "Theorem 3"
+      },
+      {
+        "id": "FRL-093-E2",
+        "note": "A randomized strategy keeps the exact-forecast guarantee and limits its distance for arbitrary forecasts to k + 4k/ε times the optimum.",
+        "page": 10,
+        "paper": "predictedblockages",
+        "where": "Theorem 4"
+      },
+      {
+        "id": "FRL-093-E3",
+        "note": "The proposed bound is achieved when at most one edge can close and when all complete routes have equal costs.",
+        "page": 12,
+        "paper": "predictedblockages",
+        "where": "Theorems 5 and 6"
+      },
+      {
+        "id": "FRL-093-E4",
+        "note": "On unit-weight solid grids with no forecast, the optimal deterministic ratio is of order √k. This guarantee uses the grid geometry and addresses the cost of routing without predictions.",
+        "page": 3,
+        "paper": "solidgridtraveler",
+        "where": "Section 1, Main result"
+      }
+    ],
+    "related": [
+      "FRL-092",
+      "FRL-075",
+      "FRL-096"
+    ],
+    "revision": 1,
+    "setup": "In a known finite undirected graph with nonnegative edge lengths, distinct simple s-to-t routes share only s and t. For an integer k ≥ 1, fix an actual closure set B and a predicted closure set P, each containing at most k edges, before the algorithm draws any randomness. At least one s-to-t route is open. The traveler starts at s knowing P, k and a positive parameter ε at most k. At each vertex, including s, it learns the true status of incident edges. Write L for total distance to t, counting backtracking, and OPT for the shortest open distance. Require expected distance at most (1 + ε) OPT on every input with P = B.",
+    "status": "Conjecture",
+    "tex": "\\mathbb E[L]\\le (k+k/\\varepsilon)\\,\\mathrm{OPT}\\qquad\\text{for every }P\\ne B",
+    "title": "How far should a traveler trust a forecast of road closures?",
+    "topic": "Planning",
+    "where": "Section 3.2, conjecture immediately before Theorem 5",
+    "year": 2022
+  },
+  "source_versions": {
+    "predictedblockages": "2022-09-22",
+    "solidgridtraveler": "2026-10-09"
+  },
+  "sources": {
+    "predictedblockages": {
+      "authors": [
+        "Evripidis Bampis",
+        "Bruno Escoffier",
+        "Michalis Xefteris"
+      ],
+      "edition": "arXiv 2209.11100v1",
+      "pages": 27,
+      "sha256": "1362db7ade04a01dfffa8b9b1312815f06130c210b995733085ee091f5188ee4",
+      "title": "Canadian Traveller Problem with Predictions",
+      "url": "https://arxiv.org/pdf/2209.11100v1",
+      "year": 2022
+    },
+    "solidgridtraveler": {
+      "authors": [
+        "Pierre Bergé",
+        "Vsevolod Chernyshev",
+        "Malory Marin",
+        "Alexey Pyrko",
+        "Lou Salaün"
+      ],
+      "edition": "arXiv 2610.13712v1",
+      "pages": 21,
+      "sha256": "aa563bb8f3f3eb95d6775562e454bb62feea9c569fa94e498ec2509426161b66",
+      "title": "Tight asymptotic competitive ratio for the Canadian Traveller Problem on unit-weighted grids",
+      "url": "https://arxiv.org/pdf/2610.13712v1",
+      "year": 2026
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "context": {
+    "label": "Original formulation · March 2022 preprint, Remark C.7 p. 21",
+    "url": "https://arxiv.org/pdf/2203.07475v1#page=21"
+  },
+  "edition": "2026.8",
+  "posed": "2022-03-14",
+  "question": {
+    "boundary": "Finite fragments, expected returns of policies, and lotteries over complete paths each give a different observation model.",
+    "id": "FRL-120",
+    "lead": "Suppose a trainer can compare any two complete playthroughs, including declaring a tie. Which different reward tables would give exactly the same answers?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>G</mi><mi>R</mi></msub><mo stretchy=\"false\">(</mo><mi>ξ</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><msub><mi>G</mi><mi>R</mi></msub><mo stretchy=\"false\">(</mo><mi>ζ</mi><mo stretchy=\"false\">)</mo><mspace width=\"1em\"/><mo>⟺</mo><mspace width=\"1em\"/><msub><mi>G</mi><msup><mi>R</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup></msub><mo stretchy=\"false\">(</mo><mi>ξ</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><msub><mi>G</mi><msup><mi>R</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup></msub><mo stretchy=\"false\">(</mo><mi>ζ</mi><mo stretchy=\"false\">)</mo><mspace width=\"2em\"/><mtext>for all feasible </mtext><mi>ξ</mi><mo separator=\"true\">,</mo><mi>ζ</mi></mrow><annotation encoding=\"application/x-tex\">G_R(\\xi)\\le G_R(\\zeta)\\quad\\Longleftrightarrow\\quad G_{R&#x27;}(\\xi)\\le G_{R&#x27;}(\\zeta)\\qquad\\text{for all feasible }\\xi,\\zeta</annotation></semantics></math>",
+    "meaning": "Give necessary and sufficient conditions in terms of the transition support, discount and reward tables for the two weak orders to agree. The data consist of the complete exact order.",
+    "page": 9,
+    "paper": "preferenceinvariance",
+    "progress": [
+      {
+        "id": "FRL-120-E1",
+        "note": "Scaling, potential shaping constant on the initial support, and arbitrary changes to unreachable transitions preserve the exact order. These changes exhaust the ambiguity for comparisons of expected returns over all trajectory lotteries. Known-temperature Boltzmann comparisons identify the scale as well.",
+        "page": 7,
+        "paper": "preferenceinvariance",
+        "where": "Theorems 3.9, 3.11 and 3.12"
+      },
+      {
+        "id": "FRL-120-E2",
+        "note": "For successor-independent rewards, γ at least one half, and comparisons of every state-action sequence, two returns with the same order must be related by a positive affine transformation. A tree example in the discussion allows further changes when only feasible trajectories are compared.",
+        "page": 5,
+        "paper": "markovianlimits",
+        "where": "Theorem 2 and discussion"
+      },
+      {
+        "id": "FRL-120-E3",
+        "note": "For bounded integer weights and a discount equal to the reciprocal of an integer, finite automata can test exact inequalities and equality of discounted sums. This supplies a finite-state comparison tool in a restricted regime.",
+        "page": 20,
+        "paper": "comparatorautomata",
+        "where": "Corollary 4.12"
+      },
+      {
+        "id": "FRL-120-E4",
+        "note": "A polynomial-time procedure can determine whether a Markov reward realizes a supplied ordering over fixed-length trajectories and return a realizing reward when one exists.",
+        "page": 7,
+        "paper": "markovrewardexpress",
+        "where": "Theorem 4.3"
+      }
+    ],
+    "related": [
+      "FRL-119",
+      "FRL-051",
+      "FRL-069"
+    ],
+    "revision": 1,
+    "setup": "Fix a finite MDP with a known initial-state support, a known transition support, and discount γ in (0,1). A feasible trajectory starts in the initial support and follows an infinite sequence of transitions with positive kernel probability. Its return G_R is the discounted sum of a bounded deterministic reward R(s,a,s′), which may depend on the successor state. If the model has terminal states, they are represented by absorbing states with zero subsequent reward. Keep the support and discount fixed and compare the weak order of all feasible trajectories under R and R′, with every tie preserved.",
+    "status": "Open question",
+    "tex": "G_R(\\xi)\\le G_R(\\zeta)\\quad\\Longleftrightarrow\\quad G_{R'}(\\xi)\\le G_{R'}(\\zeta)\\qquad\\text{for all feasible }\\xi,\\zeta",
+    "title": "Which rewards rank every feasible trajectory the same way?",
+    "topic": "Learning theory",
+    "where": "Section 5.1, first open direction after Theorem 3.11",
+    "year": 2022
+  },
+  "source_versions": {
+    "comparatorautomata": "2022-07-29",
+    "markovianlimits": "2023-07",
+    "markovrewardexpress": "2021-12",
+    "preferenceinvariance": "2023-07"
+  },
+  "sources": {
+    "comparatorautomata": {
+      "authors": [
+        "Suguman Bansal",
+        "Swarat Chaudhuri",
+        "Moshe Y. Vardi"
+      ],
+      "edition": "Logical Methods in Computer Science 18(3), 2022",
+      "pages": 28,
+      "sha256": "2c5088332d65fa52f42d4df8038adc18f429c030497733e9ca715d8fb45b293b",
+      "title": "Comparator Automata in Quantitative Verification",
+      "url": "https://lmcs.episciences.org/9865/pdf",
+      "year": 2022
+    },
+    "markovianlimits": {
+      "authors": [
+        "Joar Skalse",
+        "Alessandro Abate"
+      ],
+      "edition": "UAI 2023 · PMLR 216",
+      "pages": 11,
+      "sha256": "a16bfff27f981ba401aca982f87b630624419131ad58808f2cd092f6fb670aa4",
+      "title": "On the limitations of Markovian rewards to express multi-objective, risk-sensitive, and modal tasks",
+      "url": "https://proceedings.mlr.press/v216/skalse23a/skalse23a.pdf",
+      "year": 2023
+    },
+    "markovrewardexpress": {
+      "authors": [
+        "David Abel",
+        "Will Dabney",
+        "Anna Harutyunyan",
+        "Mark K. Ho",
+        "Michael L. Littman",
+        "Doina Precup",
+        "Satinder Singh"
+      ],
+      "edition": "NeurIPS 2021",
+      "pages": 14,
+      "sha256": "324c17994859d5e64742ae3b2b1522f501f372f3fb9ab496e7a8491821878b43",
+      "title": "On the Expressivity of Markov Reward",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2021/file/4079016d940210b4ae9ae7d41c4a2065-Paper.pdf",
+      "year": 2021
+    },
+    "preferenceinvariance": {
+      "authors": [
+        "Joar Skalse",
+        "Matthew Farrugia-Roberts",
+        "Stuart Russell",
+        "Alessandro Abate",
+        "Adam Gleave"
+      ],
+      "edition": "ICML 2023 · PMLR 202",
+      "pages": 26,
+      "sha256": "31c03876c36ffd7f22e3e68e6d48beaeec96f228511e7d8edd80054dd7303a7b",
+      "title": "Invariance in Policy Optimisation and Partial Identifiability in Reward Learning",
+      "url": "https://proceedings.mlr.press/v202/skalse23a/skalse23a.pdf",
+      "year": 2023
+    }
+  }
+}

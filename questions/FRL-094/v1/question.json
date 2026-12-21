@@ -1,0 +1,92 @@
+{
+  "context": {
+    "label": "Original formulation · 2015 preprint, p. 22",
+    "url": "https://arxiv.org/pdf/1509.00149v1#page=22"
+  },
+  "edition": "2026.8",
+  "posed": "2015-09-01",
+  "question": {
+    "boundary": "The bound concerns the limiting gain from deviations under the reported empirical strategy. Each update uses only the sampled move's feedback.",
+    "id": "FRL-094",
+    "lead": "In a simultaneous-move game, Monte Carlo tree search can learn which actions to sample separately at every node. How much can small local regret compound across many moves?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi mathvariant=\"normal\">lim sup</mi><mo>⁡</mo></mrow><mrow><mi>t</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>h</mi><mo separator=\"true\">,</mo><mi>i</mi></mrow></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><msub><mi>τ</mi><mi>i</mi></msub></munder><mo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">[</mo><msubsup><mi>u</mi><mi>i</mi><mi>h</mi></msubsup><mo stretchy=\"false\">(</mo><msub><mi>τ</mi><mi>i</mi></msub><mo separator=\"true\">,</mo><msub><mover accent=\"true\"><mi>σ</mi><mo>^</mo></mover><mrow><mo>−</mo><mi>i</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo>−</mo><msubsup><mi>u</mi><mi>i</mi><mi>h</mi></msubsup><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>σ</mi><mo>^</mo></mover><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">]</mo><mo>≤</mo><mi>k</mi><mi>D</mi><mi>ε</mi><mspace width=\"1em\"/><mtext>a.s.</mtext></mrow><annotation encoding=\"application/x-tex\">\\limsup_{t\\to\\infty}\\max_{h,i}\\sup_{\\tau_i}\\big[u^h_i(\\tau_i,\\hat\\sigma_{-i}(t))-u^h_i(\\hat\\sigma(t))\\big]\\le kD\\varepsilon\\quad\\text{a.s.}</annotation></semantics></math>",
+    "meaning": "Is there a universal positive constant k for which this bound holds for every ε ≥ 0, game tree and eligible selector? The gain is from an arbitrary unilateral strategy τ_i, measured from each subgame root h, including nodes that the output strategy never reaches. This is the SM-MCTS-A part of Problem 1.",
+    "page": 29,
+    "paper": "kovariklisymcts",
+    "progress": [
+      {
+        "id": "FRL-094-E1",
+        "note": "The averaging algorithm bounds the limiting gain from a deviation in every subgame by 2D(D+1)ε.",
+        "page": 21,
+        "paper": "kovariklisymcts",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-094-E2",
+        "note": "There are trees and selectors for which the worst-case dependence on depth is at least linear, even if exploration moves are removed from the output.",
+        "page": 28,
+        "paper": "kovariklisymcts",
+        "where": "Proposition 5"
+      },
+      {
+        "id": "FRL-094-E3",
+        "note": "An earlier variant also achieves a quadratic depth bound for subgame-perfect approximation. In that variant the values passed up the tree are themselves averaged again at higher levels.",
+        "page": 6,
+        "paper": "lisymctsorigin",
+        "where": "Theorem 4.11"
+      },
+      {
+        "id": "FRL-094-E4",
+        "note": "Using the latest rollout payoff gives a bound exponential in depth for the whole game when the selectors satisfy an additional condition on payoff observations.",
+        "page": 26,
+        "paper": "kovariklisymcts",
+        "where": "Theorem 3"
+      }
+    ],
+    "related": [
+      "FRL-095",
+      "FRL-060",
+      "FRL-098"
+    ],
+    "revision": 1,
+    "setup": "Take any finite two-player zero-sum game tree of depth D, with no chance moves and terminal payoffs in [0,1] for player one. Both players observe the history and choose current actions simultaneously. Their joint action fixes the next node. In SM-MCTS-A, each player uses a separate copy at each node of a bandit algorithm whose average external regret has limsup at most ε almost surely against adaptive, nonanticipating payoffs. Both players use the same algorithm. Selectors act on local history, and the algorithm guarantees that every joint action at every node is sampled infinitely often almost surely in every such game. The selector update for the sampled move uses the running mean of raw rollout payoffs from its child. The output σ̂(t) consists of each player's empirical action frequencies at each node after t root simulations, including exploration.",
+    "status": "Conjecture",
+    "tex": "\\limsup_{t\\to\\infty}\\max_{h,i}\\sup_{\\tau_i}\\big[u^h_i(\\tau_i,\\hat\\sigma_{-i}(t))-u^h_i(\\hat\\sigma(t))\\big]\\le kD\\varepsilon\\quad\\text{a.s.}",
+    "title": "Does tree search error grow only linearly with depth?",
+    "topic": "Planning",
+    "where": "Section 5.3, Problem 1",
+    "year": 2015
+  },
+  "source_versions": {
+    "kovariklisymcts": "2019-07-25",
+    "lisymctsorigin": "2013-12"
+  },
+  "sources": {
+    "kovariklisymcts": {
+      "authors": [
+        "Vojtěch Kovařík",
+        "Viliam Lisý"
+      ],
+      "edition": "Machine Learning 109",
+      "pages": 50,
+      "sha256": "3e14f734bdceb670b19af1b0a0a211635bc073ea7d81457654f73a81cf3a9a3a",
+      "title": "Analysis of Hannan consistent selection for Monte Carlo tree search in simultaneous move games",
+      "url": "https://link.springer.com/content/pdf/10.1007/s10994-019-05832-z.pdf",
+      "year": 2019
+    },
+    "lisymctsorigin": {
+      "authors": [
+        "Viliam Lisý",
+        "Vojtěch Kovařík",
+        "Marc Lanctot",
+        "Branislav Bošanský"
+      ],
+      "edition": "NeurIPS 2013",
+      "pages": 9,
+      "sha256": "bab50c9b0798e57b46a789afab546638da8e4b1bcd33b2c4d3fac0248c4c5e9b",
+      "title": "Convergence of Monte Carlo Tree Search in Simultaneous Move Games",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2013/file/1579779b98ce9edb98dd85606f2c119d-Paper.pdf",
+      "year": 2013
+    }
+  }
+}

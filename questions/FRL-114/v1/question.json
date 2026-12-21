@@ -1,0 +1,123 @@
+{
+  "context": {
+    "label": "Original formulation · May 2024 preprint, p. 11",
+    "url": "https://arxiv.org/pdf/2405.13136v1#page=11"
+  },
+  "edition": "2026.8",
+  "posed": "2024-05-21",
+  "question": {
+    "boundary": "Resetting the logits at each boundary or using a fixed step changes the training process.",
+    "id": "FRL-114",
+    "lead": "An exponential step schedule can be set for a known number of training rounds. Doubling the schedule length lets training continue without a fixed budget. How much does that change the rate?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>g</mi><mi>n</mi></msub><mo>=</mo><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mn>1</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mi>n</mi><mo>+</mo><mn>1</mn></mrow></munder><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><msup><mi>r</mi><mo>∗</mo></msup><mo>−</mo><mo stretchy=\"false\">⟨</mo><mi>r</mi><mo separator=\"true\">,</mo><msub><mi>π</mi><mi>t</mi></msub><mo stretchy=\"false\">⟩</mo><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">g_n=\\min_{1\\le t\\le n+1}\\mathbb E[r^*-\\langle r,\\pi_t\\rangle]</annotation></semantics></math>",
+    "meaning": "How fast does this quantity decay with n, and how does the rate depend on K and Δ? The best expected gap is an editorial choice of metric based on the fixed-budget theorem. It compares expected gaps at deterministic times.",
+    "page": 11,
+    "paper": "doubledsoftmax",
+    "progress": [
+      {
+        "id": "FRL-114-E1",
+        "note": "The paper gives a bound for one exponential schedule with known length. Its coefficient depends on the trajectory’s smallest optimal-arm probability through an inverse moment.",
+        "page": 10,
+        "paper": "doubledsoftmax",
+        "where": "Corollary 1"
+      },
+      {
+        "id": "FRL-114-E2",
+        "note": "Keeping the weights and doubling the schedule length performs well in the reported bandit experiments. The paper gives no rate for the repeated schedule.",
+        "page": 11,
+        "paper": "doubledsoftmax",
+        "where": "Section 5, Figure 2"
+      },
+      {
+        "id": "FRL-114-E3",
+        "note": "A constant learning rate chosen using the horizon and reward gaps gives a polylogarithmic expected cumulative regret bound.",
+        "page": 1,
+        "paper": "analyticalbanditsteps",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-114-E4",
+        "note": "A sufficiently small gap-dependent constant step gives logarithmic expected regret for discrete-time updates. The theorem covers bounded rewards and a zero baseline.",
+        "page": 17,
+        "paper": "banditdiffusionregret",
+        "where": "Theorem 3 and Remark 1, p. 20"
+      },
+      {
+        "id": "FRL-114-E5",
+        "note": "For a fixed instance and a sufficiently small constant step η, the exact expected logarithmic regret coefficient is (K−1)/(Kη). The estimate uses the note’s moment conditions.",
+        "page": 1,
+        "paper": "improvedgradientbandits",
+        "where": "Lemma 3.1, as summarized in the introduction"
+      }
+    ],
+    "related": [
+      "FRL-049",
+      "FRL-050",
+      "FRL-005"
+    ],
+    "revision": 1,
+    "setup": "Take a stochastic bandit with K≥2 arms. Conditional on the arm pulled, each reward is drawn independently from that arm’s fixed distribution on [0,1]. The unknown arm means r(a) are pairwise distinct. Start all logits at zero and set πₜ to their softmax. Pull Aₜ from πₜ, observe Rₜ and add ηₜRₜ(e_{Aₜ}−πₜ) to the logit vector, where e_a is the unit vector for action a. Run epochs of lengths Lⱼ=5000·2ʲ for j=0,1,…. For step i=1,…,Lⱼ of an epoch set ηₜ=(1/18)Lⱼ^(−i/Lⱼ). At each boundary restart only the schedule and carry over the logits. The number of pulls available is unknown to the learner. Let r∗ be the largest mean and Δ the minimum of |r(a)−r(b)| over a≠b.",
+    "status": "Open question",
+    "tex": "g_n=\\min_{1\\le t\\le n+1}\\mathbb E[r^*-\\langle r,\\pi_t\\rangle]",
+    "title": "How fast does softmax policy gradient learn without a fixed budget?",
+    "topic": "Optimization",
+    "where": "Sections 5–6, doubling the step schedule",
+    "year": 2024
+  },
+  "source_versions": {
+    "analyticalbanditsteps": "2026-03-27",
+    "banditdiffusionregret": "2026-07-31",
+    "doubledsoftmax": "2024-08",
+    "improvedgradientbandits": "2026-11-16"
+  },
+  "sources": {
+    "analyticalbanditsteps": {
+      "authors": [
+        "Tor Lattimore"
+      ],
+      "edition": "arXiv 2603.26547v1",
+      "pages": 6,
+      "sha256": "f5a6602c8cb45b836b383759238f9ab94aca693154a16a63e4b5bf581081edec",
+      "title": "A Lyapunov Analysis of Softmax Policy Gradient for Stochastic Bandits",
+      "url": "https://arxiv.org/pdf/2603.26547v1",
+      "year": 2026
+    },
+    "banditdiffusionregret": {
+      "authors": [
+        "Yanwei Jia",
+        "Du Ouyang"
+      ],
+      "edition": "arXiv 2607.29593v1",
+      "pages": 32,
+      "sha256": "a0b2e536d0234ae3cad5f478359ddd1d26822d1b4027cbb42affb3c16107a51c",
+      "title": "Convergence and Regret of the Policy Gradient for Multi-Armed Bandits in Diffusion Environment",
+      "url": "https://arxiv.org/pdf/2607.29593v1",
+      "year": 2026
+    },
+    "doubledsoftmax": {
+      "authors": [
+        "Michael Lu",
+        "Matin Aghaei",
+        "Anant Raj",
+        "Sharan Vaswani"
+      ],
+      "edition": "Reinforcement Learning Journal 2024",
+      "pages": 67,
+      "sha256": "1f778644653536aa348709d7505b64115a78eb3b3abf77c95292a96fb19e3406",
+      "title": "Towards Principled, Practical Policy Gradient for Bandits and Tabular MDPs",
+      "url": "https://rlj.cs.umass.edu/2024/papers/RLJ_RLC_2024_35.pdf",
+      "year": 2024
+    },
+    "improvedgradientbandits": {
+      "authors": [
+        "Dorian Baudry"
+      ],
+      "edition": "Research note · v1",
+      "pages": 23,
+      "sha256": "8918d1e6eeb86a5f6a52ad441ce09378433ecbd3590639d926f0f8e709002ab4",
+      "title": "Improved regret for Stochastic Gradient Bandits",
+      "url": "https://dbaudry.github.io/files/research/sgb-regret.pdf",
+      "year": 2026
+    }
+  }
+}

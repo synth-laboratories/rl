@@ -1,0 +1,96 @@
+{
+  "edition": "2026.8",
+  "posed": "2022-11",
+  "question": {
+    "boundary": "Supplying the dynamics and reward laws gives the learner a planning problem in a known model.",
+    "id": "FRL-088",
+    "lead": "Sensors can separate hidden-state beliefs well in Euclidean distance. This suffices for quasipolynomial-time planning with a known model. Can a learner get the same type of guarantee when it has only its own experience?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mrow><mi mathvariant=\"normal\">T</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">e</mi></mrow><mo>≤</mo><mo stretchy=\"false\">(</mo><mi>H</mi><mi>S</mi><mi>A</mi><mi>O</mi><mi mathvariant=\"normal\">/</mi><mi>ε</mi><msup><mo stretchy=\"false\">)</mo><mrow><mi mathvariant=\"normal\">polylog</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>H</mi><mi>S</mi><mi>A</mi><mi>O</mi><mi mathvariant=\"normal\">/</mi><mi>ε</mi><mo stretchy=\"false\">)</mo></mrow></msup><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\mathrm{Time}\\le(HSAO/\\varepsilon)^{\\operatorname{polylog}(HSAO/\\varepsilon)}\\operatorname{poly}(\\log(1/\\delta))</annotation></semantics></math>",
+    "meaning": "For each fixed γ, can an algorithm return a policy within ε of the best full-history policy with probability at least 1−δ in the displayed end-to-end time? Count interaction, estimation and policy construction. The quasipolynomial target uses the benchmark of the authors’ ℓ₁ result.",
+    "page": 10,
+    "paper": "observed",
+    "progress": [
+      {
+        "id": "FRL-088-E1",
+        "note": "Euclidean separation implies the existence of a one-observation decoder that is correct with probability at least γ²/6 for each state. The known-model planner runs in quasipolynomial time, and Appendix C shows slow filter forgetting is possible under the same sensor condition.",
+        "page": 4,
+        "paper": "decodable",
+        "where": "Theorems 1 and 5, pp. 4 and 13, and Appendix C"
+      },
+      {
+        "id": "FRL-088-E2",
+        "note": "BaSeCAMP learns with quasipolynomial episode and runtime bounds under total-variation separation of beliefs, without a separate optimization oracle.",
+        "page": 5,
+        "paper": "observed",
+        "where": "Theorem 3.1"
+      },
+      {
+        "id": "FRL-088-E3",
+        "note": "A minimum singular-value assumption gives polynomial episode complexity. The separate polynomial-time result uses a deterministic initial state and deterministic transitions along with separation of observation laws for distinct states.",
+        "page": 6,
+        "paper": "undercomplete",
+        "where": "Theorems 3–4, pp. 6–7"
+      }
+    ],
+    "related": [
+      "FRL-002",
+      "FRL-087",
+      "FRL-089"
+    ],
+    "revision": 1,
+    "setup": "Consider an unknown episodic POMDP with H steps, S hidden states, A actions and O observations. Kernels may depend on the stage and every episode starts from the same unknown initial law. The first decision precedes the first observation and reward. Later rewards are unknown deterministic functions of the observations with values in [0,1]. The learner interacts through full episodes, seeing observations and rewards while the underlying states remain hidden. At every observed stage h, the emission matrix Oₕ sends a hidden-state belief b to the induced observation distribution. Assume ‖Oₕ(b−b′)‖₂ ≥ γ‖b−b′‖₂ for every pair of beliefs b and b′, with γ above zero.",
+    "status": "Open question",
+    "tex": "\\mathrm{Time}\\le(HSAO/\\varepsilon)^{\\operatorname{polylog}(HSAO/\\varepsilon)}\\operatorname{poly}(\\log(1/\\delta))",
+    "title": "Can a learner exploit Euclidean separation of beliefs about hidden states?",
+    "topic": "Partial observability",
+    "where": "Section 6, second open question",
+    "year": 2022
+  },
+  "source_versions": {
+    "decodable": "2026-11-06",
+    "observed": "2022-11",
+    "undercomplete": "2020-12"
+  },
+  "sources": {
+    "decodable": {
+      "authors": [
+        "Oliver Dobson",
+        "Varun Jog",
+        "Chun Hei Michael Shiu"
+      ],
+      "edition": "arXiv 2611.09778v1",
+      "pages": 32,
+      "sha256": "35a1e9f569693186f85a187322e3d5f3290b6406be39e4674a57e3e050a10739",
+      "title": "Quasipolynomial-Time Planning for Decodable POMDPs",
+      "url": "https://arxiv.org/pdf/2611.09778v1",
+      "year": 2026
+    },
+    "observed": {
+      "authors": [
+        "Noah Golowich",
+        "Ankur Moitra",
+        "Dhruv Rohatgi"
+      ],
+      "edition": "NeurIPS 2022",
+      "pages": 16,
+      "sha256": "6638b0762c4b386546db223e9c394c8e9e45a99d876f72012e41f3481c5eae82",
+      "title": "Learning in Observable POMDPs, without Computationally Intractable Oracles",
+      "url": "https://papers.nips.cc/paper_files/paper/2022/file/099607cd970f4e1ac2fdd30624dffff8-Paper-Conference.pdf",
+      "year": 2022
+    },
+    "undercomplete": {
+      "authors": [
+        "Chi Jin",
+        "Sham M. Kakade",
+        "Akshay Krishnamurthy",
+        "Qinghua Liu"
+      ],
+      "edition": "NeurIPS 2020",
+      "pages": 10,
+      "sha256": "5b88eb64b29a080d7b96898c9ded546d9ebc7b3268e3888e9df34fd4b88a9e1b",
+      "title": "Sample-Efficient Reinforcement Learning of Undercomplete POMDPs",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2020/file/d783823cc6284b929c2cd8df2167d212-Paper.pdf",
+      "year": 2020
+    }
+  }
+}

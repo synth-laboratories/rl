@@ -1,0 +1,112 @@
+{
+  "edition": "2026.8",
+  "posed": "2023-02",
+  "question": {
+    "boundary": "Sharing the observation and action histories during play gives each player a different information set.",
+    "id": "FRL-090",
+    "lead": "Each player has an informative sensor for the shared state and keeps their observations and actions private. Is that enough to compute a coarse correlated equilibrium efficiently?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>i</mi></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><msubsup><mi>π</mi><mi>i</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msubsup></munder><mo stretchy=\"false\">{</mo><msub><mi>V</mi><mi>i</mi></msub><mo stretchy=\"false\">(</mo><msubsup><mi>π</mi><mi>i</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msubsup><mo separator=\"true\">,</mo><msub><mi>σ</mi><mrow><mo>−</mo><mi>i</mi></mrow></msub><mo stretchy=\"false\">)</mo><mo>−</mo><msub><mi>V</mi><mi>i</mi></msub><mo stretchy=\"false\">(</mo><mi>σ</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">}</mo><mo>≤</mo><mi>ϵ</mi></mrow><annotation encoding=\"application/x-tex\">\\max_i\\sup_{\\pi&#x27;_i}\\{V_i(\\pi&#x27;_i,\\sigma_{-i})-V_i(\\sigma)\\}\\le\\epsilon</annotation></semantics></math>",
+    "meaning": "For fixed positive γ and every positive ε, can a planner find σ with quasipolynomial time for planning, the initial policy draw and each action, in the model description length and 1/ε? The deviation is any local policy chosen before seeing the private draw. The time target follows the public-history result. The local reward and pre-play device conventions specify the private execution model.",
+    "page": 60,
+    "paper": "privatebeliefthesis",
+    "progress": [
+      {
+        "id": "FRL-090-E1",
+        "note": "Quasipolynomial planning for a coarse correlated equilibrium is possible when the observation and joint action history are shared.",
+        "page": 63,
+        "paper": "privatebeliefthesis",
+        "where": "Theorem 6.5"
+      },
+      {
+        "id": "FRL-090-E2",
+        "note": "Jointly informative observations alone allow PSPACE-hard games without sharing. The hardness guarantees joint separation, with no guarantee on each player’s sensor. The quasipolynomial planner uses specified sharing structures.",
+        "page": 41,
+        "paper": "sharingposg",
+        "where": "Proposition 7 and Theorem 3, p. 12"
+      },
+      {
+        "id": "FRL-090-E3",
+        "note": "Centralized self-play learns a coarse correlated equilibrium with polynomial sample complexity under single-step joint weak revealing. The normal-form computation ranges over full local policies.",
+        "page": 7,
+        "paper": "samplepomgames",
+        "where": "Theorem 7 and Corollary 8"
+      },
+      {
+        "id": "FRL-090-E4",
+        "note": "Independent learning reaches approximate Nash equilibrium with decoupled local states and dynamics, potential structure and additional assumptions on filtering and visits.",
+        "page": 9,
+        "paper": "decoupledpotential",
+        "where": "Theorem 1"
+      }
+    ],
+    "related": [
+      "FRL-089",
+      "FRL-060",
+      "FRL-099"
+    ],
+    "revision": 1,
+    "setup": "A planner knows a finite-horizon tabular general-sum partially observable Markov game. At each stage h, the state emits a joint observation, each player privately sees their component, and the players act simultaneously. Player i knows its own observation and action history. Its stage reward in [0,1] is a known function of its observation. For every i and h, its marginal sensor Oᵢ,ₕ satisfies ‖Oᵢ,ₕ(b−b′)‖₁ ≥ γ‖b−b′‖₁ for all state beliefs b,b′. Before play a device samples a joint tuple of deterministic local policies from σ and privately assigns one policy to each player. There are no further messages. Let Vᵢ denote expected total reward.",
+    "status": "Open question",
+    "tex": "\\max_i\\sup_{\\pi'_i}\\{V_i(\\pi'_i,\\sigma_{-i})-V_i(\\sigma)\\}\\le\\epsilon",
+    "title": "Can players plan an equilibrium efficiently with informative private signals?",
+    "topic": "Partial observability",
+    "where": "Chapter 6, On the decentralized setting",
+    "year": 2023
+  },
+  "source_versions": {
+    "decoupledpotential": "2026-11-07",
+    "privatebeliefthesis": "2023-02",
+    "samplepomgames": "2022-11",
+    "sharingposg": "2026-03-12"
+  },
+  "sources": {
+    "decoupledpotential": {
+      "authors": [
+        "Philip Jordan",
+        "Maryam Kamgarpour"
+      ],
+      "edition": "arXiv 2605.06377v3",
+      "pages": 33,
+      "sha256": "67be2b5d10d0607d4be1b058b089562a1ee5e01366e77245714e87e323661a66",
+      "title": "Independent Learning of Nash Equilibria in Partially Observable Markov Potential Games with Decoupled Dynamics",
+      "url": "https://arxiv.org/pdf/2605.06377v3",
+      "year": 2026
+    },
+    "privatebeliefthesis": {
+      "authors": [
+        "Dhruv Rohatgi"
+      ],
+      "edition": "MIT S.M. thesis",
+      "pages": 143,
+      "sha256": "3cb82ee5e31aec29db5745e22528ad30efda32ce48077f49facf88b3867d6402",
+      "title": "Computationally Efficient Reinforcement Learning under Partial Observability",
+      "url": "https://dspace.mit.edu/server/api/core/bitstreams/60f0e5db-6093-4e5f-81c9-79ad1c47e325/content",
+      "year": 2023
+    },
+    "samplepomgames": {
+      "authors": [
+        "Qinghua Liu",
+        "Csaba Szepesvári",
+        "Chi Jin"
+      ],
+      "edition": "NeurIPS 2022",
+      "pages": 13,
+      "sha256": "aa204b5f2aeba5f7f63471512ef5585b64ccbc19e18123b27c76f033cd87e854",
+      "title": "Sample-Efficient Reinforcement Learning of Partially Observable Markov Games",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/743459dae9b2c5d2904e5432d5298128-Paper-Conference.pdf",
+      "year": 2022
+    },
+    "sharingposg": {
+      "authors": [
+        "Xiangyu Liu",
+        "Kaiqing Zhang"
+      ],
+      "edition": "arXiv 2308.08705v5",
+      "pages": 75,
+      "sha256": "674f5476c81d777e13e8047fc8b32cf0ec87e8ff49fd593d2d26c037cd914a20",
+      "title": "Partially Observable Multi-Agent Reinforcement Learning with Information Sharing",
+      "url": "https://arxiv.org/pdf/2308.08705v5",
+      "year": 2026
+    }
+  }
+}

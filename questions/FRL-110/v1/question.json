@@ -1,0 +1,106 @@
+{
+  "context": {
+    "label": "Original formulation · January 2026 preprint, p. 6",
+    "url": "https://arxiv.org/pdf/2601.07492v1#page=6"
+  },
+  "edition": "2026.8",
+  "posed": "2026-01-12",
+  "question": {
+    "boundary": "The question concerns a single continuing trajectory and nonlinear losses of the induced laws, with an exact terminal law constraint on the comparator.",
+    "id": "FRL-110",
+    "lead": "A periodic policy brings a system back to the same distribution at the end of each block. Can one continuing trajectory suffice to compete with the best periodic policy in hindsight?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence=\"true\">[</mo><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>π</mi><mo>:</mo><mtext> </mtext><mi>ρ</mi><msup><mi>P</mi><mi>π</mi></msup><mo>=</mo><mi>ρ</mi></mrow></munder><msub><mi>R</mi><mi>T</mi></msub><mo stretchy=\"false\">(</mo><mi>π</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><msub><mi>b</mi><mi>T</mi></msub><mo fence=\"true\">]</mo></mrow><mo>≥</mo><mn>1</mn><mo>−</mo><mi>δ</mi><mo separator=\"true\">,</mo><mspace width=\"1em\"/><msub><mi>b</mi><mi>T</mi></msub><mo>=</mo><mi>o</mi><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\Pr\\!\\left[\\sup_{\\pi:\\,\\rho P^\\pi=\\rho}R_T(\\pi)\\le b_T\\right]\\ge1-\\delta,\\quad b_T=o(T)</annotation></semantics></math>",
+    "meaning": "For every confidence level and fixed problem parameters, can a single learner guarantee a uniform sublinear upper bound over the allowed transition models and loss sequences? This formalizes the single-agent question within Framework 1. The given starting law is the distribution propagated through the chosen policy sequence. Its definition uses the full law even though the observed boundary pair determines the actual next start.",
+    "page": 6,
+    "paper": "terminalperiodic",
+    "progress": [
+      {
+        "id": "FRL-110-E1",
+        "note": "With a known law at each block boundary and multiple agents, the reset-free algorithm achieves a high-probability periodic regret bound of order T to the three-quarter power up to logs, with a lower-order square-root term.",
+        "page": 10,
+        "paper": "terminalperiodic",
+        "where": "Theorem 4"
+      },
+      {
+        "id": "FRL-110-E2",
+        "note": "When the current law is unknown, the authors get the same leading exponent with stronger contraction and permission to reset one of the agents at each block boundary.",
+        "page": 12,
+        "paper": "terminalperiodic",
+        "where": "Theorem 8"
+      },
+      {
+        "id": "FRL-110-E3",
+        "note": "With known dynamics, full loss feedback and a suitable stay action, one continuing agent achieves square-root expected regret against a stationary policy in a communicating MDP. The comparator has no terminal law constraint.",
+        "page": 7,
+        "paper": "communicatingonline",
+        "where": "Theorem 5.6"
+      },
+      {
+        "id": "FRL-110-E4",
+        "note": "A single trajectory of a fixed behavior policy in a weakly communicating MDP suffices to learn an approximately optimal average-reward policy for a fixed reward. Periodic regret compares with a hindsight policy under changing losses.",
+        "page": 7,
+        "paper": "singleaveragepolicy",
+        "where": "Theorem 3.3"
+      }
+    ],
+    "related": [
+      "FRL-007",
+      "FRL-012",
+      "FRL-062"
+    ],
+    "revision": 1,
+    "setup": "Use a finite tabular MDP with unknown stage-dependent transitions repeated in N-step blocks. One agent starts from a prescribed state–action law ρ, follows a randomized Markov policy πₜ each block and carries its terminal pair forward. At block start the learner is given the law ρₜ obtained by propagating ρ through its previous policies. At block end it sees its trajectory and the full loss Fₜ, a sum of convex ℓ-Lipschitz functions of the stage occupancy laws. A periodic policy fixes ρ under its N-step kernel. Assume such a policy exists and every periodic policy's kernel contracts ℓ₁ by a common factor α below one. Periodic regret after T blocks compares total loss with a fixed periodic policy and adds γ times the sum of ℓ₁ deviations of the starting laws from ρ, for fixed positive γ.",
+    "status": "Open question",
+    "tex": "\\Pr\\!\\left[\\sup_{\\pi:\\,\\rho P^\\pi=\\rho}R_T(\\pi)\\le b_T\\right]\\ge1-\\delta,\\quad b_T=o(T)",
+    "title": "Can one agent learn periodic control without resets?",
+    "topic": "Exploration",
+    "where": "Section 2.3, Learning frameworks",
+    "year": 2026
+  },
+  "source_versions": {
+    "communicatingonline": "2023-07",
+    "singleaveragepolicy": "2026-06-15",
+    "terminalperiodic": "2026-02"
+  },
+  "sources": {
+    "communicatingonline": {
+      "authors": [
+        "Gautam Chandrasekaran",
+        "Ambuj Tewari"
+      ],
+      "edition": "UAI 2023 · PMLR 216",
+      "pages": 10,
+      "sha256": "12ff4441d271af648d23a2a32890e8161aa49c15cd8efed1f13464254aa980bf",
+      "title": "Learning in Online MDPs: Is there a Price for Handling the Communicating Case?",
+      "url": "https://proceedings.mlr.press/v216/chandrasekaran23a/chandrasekaran23a.pdf",
+      "year": 2023
+    },
+    "singleaveragepolicy": {
+      "authors": [
+        "Jongmin Lee",
+        "Ernest K. Ryu",
+        "Vaneet Aggarwal"
+      ],
+      "edition": "arXiv 2606.16729v1",
+      "pages": 29,
+      "sha256": "d7d1092d94ef2a5c13e491c0c57aad7e80fc2a59a8eda98574329d055a538033",
+      "title": "Learning Policy from a Single Trajectory in Average-Reward Markov Decision Process",
+      "url": "https://arxiv.org/pdf/2606.16729v1",
+      "year": 2026
+    },
+    "terminalperiodic": {
+      "authors": [
+        "Bianca Marin Moreno",
+        "Margaux Brégère",
+        "Pierre Gaillard",
+        "Nadia Oudjane"
+      ],
+      "edition": "ALT 2026 · PMLR 313",
+      "pages": 52,
+      "sha256": "83e745a51bcc97e8e99bb763ad8c2396433e8de76fb6e04371c781a26eb55f4e",
+      "title": "Online Markov Decision Processes with Terminal Law Constraints",
+      "url": "https://raw.githubusercontent.com/mlresearch/v313/main/assets/moreno26a/moreno26a.pdf",
+      "year": 2026
+    }
+  }
+}

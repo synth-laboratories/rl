@@ -1,0 +1,105 @@
+{
+  "context": {
+    "label": "Original formulation · May 2026 preprint, p. 9",
+    "url": "https://arxiv.org/pdf/2605.06874v1#page=9"
+  },
+  "edition": "2026.8",
+  "posed": "2026-05-07",
+  "question": {
+    "boundary": "Using visit counts as the clock, discounting future rewards or proving instability only for the mean equation changes the question.",
+    "id": "FRL-112",
+    "lead": "A TD learner can shrink its step size by elapsed time or by visits to the current state. A model with the first schedule has unstable mean dynamics. Can its actual value estimates become unbounded on almost every run?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence=\"true\">[</mo><munder><mrow><mi mathvariant=\"normal\">lim sup</mi><mo>⁡</mo></mrow><mrow><mi>t</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi>b</mi><mo>∈</mo><mi mathvariant=\"double-struck\">R</mi></mrow></munder><mi mathvariant=\"normal\">∥</mi><msub><mi>v</mi><mi>t</mi></msub><mo>−</mo><mi>b</mi><mn mathvariant=\"bold\">1</mn><msub><mi mathvariant=\"normal\">∥</mi><mn>2</mn></msub><mo>=</mo><mi mathvariant=\"normal\">∞</mi><mo fence=\"true\">]</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">\\Pr\\!\\left[\\limsup_{t\\to\\infty}\\inf_{b\\in\\mathbb R}\\|v_t-b\\mathbf 1\\|_2=\\infty\\right]=1</annotation></semantics></math>",
+    "meaning": "Does there exist an MDP, a pair of policies, an η, a step schedule of the stated form and a deterministic initialization for which the displayed event has probability one? The power-law schedule and unboundedness modulo constants specify a version of the authors’ question.",
+    "page": 10,
+    "paper": "differentialclock",
+    "progress": [
+      {
+        "id": "FRL-112-E1",
+        "note": "One instance has unstable limiting mean dynamics for an interval of η. At η=2ε, the global-clock simulation with step size 0.45/(10⁴+t+1)⁰·⁶ shows growing distance to the line of constant vectors.",
+        "page": 6,
+        "paper": "differentialclock",
+        "where": "Example 4.5 and Figure 2, p. 9"
+      },
+      {
+        "id": "FRL-112-E2",
+        "note": "The positive-stability region of the mean-dynamics matrix can be characterized and can be disconnected as η changes.",
+        "page": 5,
+        "paper": "differentialclock",
+        "where": "Theorems 4.3–4.4"
+      },
+      {
+        "id": "FRL-112-E3",
+        "note": "Global-clock differential TD converges almost surely for sufficiently small η under the stated conditions. Corollary 4.13 supplies a threshold when every entry of the target n-step transition matrix is positive. Antrobius and Zhang give step-size qualifications in Appendix C, p. 18.",
+        "page": 7,
+        "paper": "differentialconverge",
+        "where": "Corollaries 4.10 and 4.13"
+      },
+      {
+        "id": "FRL-112-E4",
+        "note": "The proof of Theorem 3 uses visit-indexed steps under its coverage, visitation and step-size conditions. It gives almost-sure convergence for every fixed positive η.",
+        "page": 6,
+        "paper": "localdifferential",
+        "where": "Theorem 3"
+      }
+    ],
+    "related": [
+      "FRL-022",
+      "FRL-113",
+      "FRL-061"
+    ],
+    "revision": 1,
+    "setup": "Use a finite average-reward MDP with bounded rewards. One trajectory follows a fixed behavior policy μ while the learner evaluates a fixed target policy π. Both induce irreducible, aperiodic chains, and μ covers the support of π. Let ρₜ=π(Aₜ|Sₜ)/μ(Aₜ|Sₜ) and δₜ=Rₜ₊₁−Jₜ+vₜ(Sₜ₊₁)−vₜ(Sₜ). At step t, add αₜρₜδₜ to vₜ(Sₜ) and add ηαₜρₜδₜ to Jₜ, for fixed positive η. Take αₜ=c(t+t₀)⁻ᵝ with c,t₀ positive and β in (1/2,1], so steps depend only on elapsed time. Start from a deterministic state and finite deterministic estimates. The differential value is defined up to a common additive constant. The same αₜ is used in both updates, and all other value coordinates stay fixed.",
+    "status": "Open question",
+    "tex": "\\Pr\\!\\left[\\limsup_{t\\to\\infty}\\inf_{b\\in\\mathbb R}\\|v_t-b\\mathbf 1\\|_2=\\infty\\right]=1",
+    "title": "Can average-reward TD diverge almost surely with a global clock?",
+    "topic": "Optimization",
+    "where": "Section 6, almost-sure divergence",
+    "year": 2026
+  },
+  "source_versions": {
+    "differentialclock": "2026-11-03",
+    "differentialconverge": "2026-05",
+    "localdifferential": "2021-07"
+  },
+  "sources": {
+    "differentialclock": {
+      "authors": [
+        "David Antrobius",
+        "Shangtong Zhang"
+      ],
+      "edition": "NeurIPS 2026 camera-ready · arXiv 2605.06874v2",
+      "pages": 18,
+      "sha256": "362af1133fbc6f96f94e256f89dd3469cb976845729be96c1e1665eb7c050df4",
+      "title": "On the Divergence of Differential Temporal Difference Learning without Local Clocks",
+      "url": "https://arxiv.org/pdf/2605.06874v2",
+      "year": 2026
+    },
+    "differentialconverge": {
+      "authors": [
+        "Ethan Blaser",
+        "Jiuqi Wang",
+        "Shangtong Zhang"
+      ],
+      "edition": "AISTATS 2026",
+      "pages": 17,
+      "sha256": "87be4db06628fc778e188211b23cc711f00d4416d053d95d072bc6b191a52988",
+      "title": "Almost Sure Convergence of Differential Temporal Difference Learning for Average Reward Markov Decision Processes",
+      "url": "https://raw.githubusercontent.com/mlresearch/v300/main/assets/blaser26a/blaser26a.pdf",
+      "year": 2026
+    },
+    "localdifferential": {
+      "authors": [
+        "Yi Wan",
+        "Abhishek Naik",
+        "Richard S. Sutton"
+      ],
+      "edition": "ICML 2021",
+      "pages": 10,
+      "sha256": "6468ece1e349471ad586913d377c4fcec1b47bc9d71760f5e47807557a4b81c0",
+      "title": "Learning and Planning in Average-Reward Markov Decision Processes",
+      "url": "https://proceedings.mlr.press/v139/wan21a/wan21a.pdf",
+      "year": 2021
+    }
+  }
+}

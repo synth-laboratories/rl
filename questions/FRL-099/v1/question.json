@@ -1,0 +1,98 @@
+{
+  "edition": "2026.8",
+  "posed": "2026-11-01",
+  "question": {
+    "boundary": "Observing the opponent’s chosen actions, controlling it in self-play or switching to the ordinary Nash-value benchmark changes the problem.",
+    "id": "FRL-099",
+    "lead": "A learner can now guarantee square-root regret against an adaptive opponent without seeing that opponent’s moves. The current method searches over exponentially many candidate value functions. Can a polynomial-time learner give the same guarantee?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><msub><mrow><mi mathvariant=\"normal\">E</mi><mi mathvariant=\"normal\">N</mi><mi mathvariant=\"normal\">R</mi></mrow><mi>K</mi></msub><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><msup><mi>H</mi><mrow><mn>3</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mi>S</mi><msqrt><mrow><mi>A</mi><mi>K</mi></mrow></msqrt><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">}</mo><mo>≥</mo><mn>1</mn><mo>−</mo><mi>δ</mi></mrow><annotation encoding=\"application/x-tex\">\\Pr\\{\\mathrm{ENR}_K\\le\\widetilde O(H^{3/2}S\\sqrt{AK})\\}\\ge 1-\\delta</annotation></semantics></math>",
+    "meaning": "Does there exist an algorithm with total computation polynomial in H, S, A, K and log(1/δ) that, for every game and every admissible opponent, achieves this guarantee for every δ in (0,1)? Empirical Nash-value regret ENRₖ sums the expected loss under each episode’s actual policy pair minus the empirical benchmark at that episode’s initial state.",
+    "page": 14,
+    "paper": "uninformedrootregret",
+    "progress": [
+      {
+        "id": "FRL-099-E1",
+        "note": "The authors obtain the displayed high-probability regret bound, independently of the opponent’s action-space size. The implementation stores and optimizes over a grid of candidate values whose size grows exponentially with the number of states.",
+        "page": 13,
+        "paper": "uninformedrootregret",
+        "where": "Theorem 2.1"
+      },
+      {
+        "id": "FRL-099-E2",
+        "note": "Adaptive epoch V-learning improves the bound when the opponent varies little, including a square-root episode rate against a fixed opponent. Its worst-case bound grows as K²⁄³ up to logarithms and game factors.",
+        "page": 35,
+        "paper": "uninformedadaptive",
+        "where": "Appendix D, Theorem 27"
+      },
+      {
+        "id": "FRL-099-E3",
+        "note": "Earlier V-learning attains a K²⁄³ episode rate against the ordinary Nash-value benchmark with hidden opponent actions. That benchmark allows all opponent action distributions in the Bellman recursion and is therefore weaker.",
+        "page": 6,
+        "paper": "uninformedtian",
+        "where": "Theorem 2"
+      }
+    ],
+    "related": [
+      "FRL-060",
+      "FRL-072",
+      "FRL-090"
+    ],
+    "revision": 1,
+    "setup": "Consider a tabular two-player zero-sum game with K episodes of H ≥ 2 steps, S stage-labeled nonterminal states and A distinct learner actions in the union of its stage action sets. Losses lie in [0,1], and the loss and transition functions are fixed and unknown. The learner knows H, K, the state spaces and its own action spaces. It observes its own action, loss and next state. Each player commits to a Markov policy for the episode. The opponent may adapt to earlier play and see the learner’s current policy before committing, with future draws hidden. Initial states can be adversarial. The benchmark is the Bellman minimax value with the opponent restricted at each state and step to the distributions prescribed there by its K actual episode policies.",
+    "status": "Open question",
+    "tex": "\\Pr\\{\\mathrm{ENR}_K\\le\\widetilde O(H^{3/2}S\\sqrt{AK})\\}\\ge 1-\\delta",
+    "title": "Can a fast learner keep square-root regret when opposing moves are hidden?",
+    "topic": "Learning theory",
+    "where": "Section 3, Computational efficiency",
+    "year": 2026
+  },
+  "source_versions": {
+    "uninformedadaptive": "2026-06-29",
+    "uninformedrootregret": "2026-11-01",
+    "uninformedtian": "2021-07-01"
+  },
+  "sources": {
+    "uninformedadaptive": {
+      "authors": [
+        "Junyan Liu",
+        "Haipeng Luo",
+        "Zihan Zhang",
+        "Lillian J. Ratliff"
+      ],
+      "edition": "COLT 2026 · PMLR 336",
+      "pages": 38,
+      "sha256": "e17f122e945ca6a2a576a0a6850d0629797771a3587120f3d1869afb98129462",
+      "title": "Online Learning for Uninformed Markov Games: Empirical Nash-Value Regret and Non-Stationarity Adaptation",
+      "url": "https://raw.githubusercontent.com/mlresearch/v336/main/assets/liu26b/liu26b.pdf",
+      "year": 2026
+    },
+    "uninformedrootregret": {
+      "authors": [
+        "Junyan Liu",
+        "Haipeng Luo",
+        "Lillian J. Ratliff",
+        "Zihan Zhang"
+      ],
+      "edition": "arXiv 2611.01649v1",
+      "pages": 30,
+      "sha256": "97107bad44ce7c45aaed37cc0d93acc7a65c2346af24ee8b1cef04d93125d50a",
+      "title": "Near-Optimal √K-Regret for Online Learning in Uninformed Markov Games",
+      "url": "https://arxiv.org/pdf/2611.01649v1",
+      "year": 2026
+    },
+    "uninformedtian": {
+      "authors": [
+        "Yi Tian",
+        "Yuanhao Wang",
+        "Tiancheng Yu",
+        "Suvrit Sra"
+      ],
+      "edition": "ICML 2021 · PMLR 139",
+      "pages": 10,
+      "sha256": "3f32d7a0e2f24080bb4f1a0f1c402e76bcd019227c35bf8a86f6bc27a2b7bc88",
+      "title": "Online Learning in Unknown Markov Games",
+      "url": "https://proceedings.mlr.press/v139/tian21b/tian21b.pdf",
+      "year": 2021
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "context": {
+    "label": "Earlier multidimensional formulation · October 2024 preprint, p. 163",
+    "url": "https://arxiv.org/pdf/2410.21081v1#page=163"
+  },
+  "edition": "2026.8",
+  "posed": "2026-06",
+  "question": {
+    "boundary": "A marginal bound on the probability of leaving the cube at one time changes the safety requirement over a learning trajectory.",
+    "id": "FRL-104",
+    "lead": "A robot learning its own dynamics has to stay within limits while taking useful actions. A square-root cost bound is known for one coordinate. Coupled coordinates can change which directions are safe to explore.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mo stretchy=\"false\">{</mo><mi mathvariant=\"normal\">∀</mi><mi>t</mi><mo>&lt;</mo><mi>T</mi><mo separator=\"true\">,</mo><mtext> </mtext><mi>A</mi><msub><mi>x</mi><mi>t</mi></msub><mo>+</mo><mi>B</mi><msub><mi>u</mi><mi>t</mi></msub><mo>∈</mo><mi>S</mi><mo stretchy=\"false\">}</mo><mo>∩</mo><mo stretchy=\"false\">{</mo><msub><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">g</mi></mrow><mi>T</mi></msub><mo>≤</mo><mi>C</mi><msqrt><mi>T</mi></msqrt><mo stretchy=\"false\">(</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>e</mi><mi>T</mi><mo stretchy=\"false\">)</mo><msup><mo stretchy=\"false\">)</mo><mi>k</mi></msup><mo stretchy=\"false\">}</mo><mo fence=\"true\">)</mo></mrow><mo>≥</mo><mn>1</mn><mo>−</mo><mi>o</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>T</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\Pr\\!\\left(\\{\\forall t&lt;T,\\ Ax_t+Bu_t\\in S\\}\\cap\\{\\mathrm{Reg}_T\\le C\\sqrt T(\\log(eT))^k\\}\\right)\\ge1-o(1/T)</annotation></semantics></math>",
+    "meaning": "Can a learner with arbitrary computation attain both safety at every step and this regret bound on one event, uniformly over the admitted models? Regret is realized total cost minus the infimum expected cost over controllers in Equation 160. For each horizon the comparator knows the model and can choose any fixed real gain. It plays its proposed linear action when feasible and otherwise takes the feasible action of least quadratic input cost. The gain range and the uniform vector initializer specialize the authors’ cube example.",
+    "page": 86,
+    "paper": "safelqfinal",
+    "progress": [
+      {
+        "id": "FRL-104-E1",
+        "note": "The authors prove square-root regret for the corresponding scalar model and its clipped linear comparator, treating small and large noise separately.",
+        "page": 7,
+        "paper": "safelqfinal",
+        "where": "Theorem 2 and Lemmas 2–3"
+      },
+      {
+        "id": "FRL-104-E2",
+        "note": "For vector systems with Gaussian disturbances, an optimistic covariance method achieves square-root regret. Its constraints bound each violation probability separately and its benchmark is a strongly stable linear controller.",
+        "page": 7,
+        "paper": "chancecontrol",
+        "where": "Theorem 1 and comparator on p. 4"
+      },
+      {
+        "id": "FRL-104-E3",
+        "note": "For vector dynamics and bounded noise, safe adaptive control gives a two-thirds power regret bound against a safe linear controller, with constraints on both states and inputs.",
+        "page": 10,
+        "paper": "safeadaptation",
+        "where": "Theorem 4"
+      }
+    ],
+    "related": [
+      "FRL-103",
+      "FRL-056",
+      "FRL-077"
+    ],
+    "revision": 1,
+    "setup": "From x₀ = 0, observe one trajectory xₜ₊₁ = Axₜ + Buₜ + wₜ of known length T, in fixed dimension n ≥ 2 with n inputs. The known prior bounds ‖A‖, ‖B‖ and ‖B⁻¹‖. The disturbances are independent and identically distributed from a known origin-symmetric sub-Gaussian law with bounded density. Safety requires Axₜ+Buₜ in a fixed known cube S centered at zero. A known noise set W contains zero and has probability at least 1−T⁻⁴. A known initializer g satisfies Ax+B(g(x)+v) ∈ S for every admitted model, every x ∈ S+W and every v with Euclidean norm at most c/log(eT), for a known positive c. Total cost uses fixed known positive definite quadratic state and input costs and the same state cost at T.",
+    "status": "Open question",
+    "tex": "\\Pr\\!\\left(\\{\\forall t<T,\\ Ax_t+Bu_t\\in S\\}\\cap\\{\\mathrm{Reg}_T\\le C\\sqrt T(\\log(eT))^k\\}\\right)\\ge1-o(1/T)",
+    "title": "Can a learner control coupled coordinates safely with square-root regret?",
+    "topic": "Learning theory",
+    "where": "Appendix J, symmetric box case after Equation 160",
+    "year": 2026
+  },
+  "source_versions": {
+    "chancecontrol": "2026-05-07",
+    "safeadaptation": "2021-10-31",
+    "safelqfinal": "2026-06"
+  },
+  "sources": {
+    "chancecontrol": {
+      "authors": [
+        "Spencer Hutchinson",
+        "Nanfei Jiang",
+        "Mahnoosh Alizadeh"
+      ],
+      "edition": "arXiv 2604.22158v2",
+      "pages": 53,
+      "sha256": "1d38168d3a1ec2c9701e2a92f92dbb6a3f5a38f5d7a28e7d098d224c3210a4f4",
+      "title": "Rate-Optimal Regret for the Safe Learning-based Control of the Constrained Linear Quadratic Regulator",
+      "url": "https://arxiv.org/pdf/2604.22158v2",
+      "year": 2026
+    },
+    "safeadaptation": {
+      "authors": [
+        "Yingying Li",
+        "Subhro Das",
+        "Jeff Shamma",
+        "Na Li"
+      ],
+      "edition": "arXiv 2111.00411v1",
+      "pages": 38,
+      "sha256": "ccb557bb8f76d04dffce8a47f593a3635c6e6aa46dfd6747686f0c84409f212c",
+      "title": "Safe Adaptive Learning-based Control for Constrained Linear Quadratic Regulators with Regret Guarantees",
+      "url": "https://arxiv.org/pdf/2111.00411v1",
+      "year": 2021
+    },
+    "safelqfinal": {
+      "authors": [
+        "Benjamin Schiffer",
+        "Lucas Janson"
+      ],
+      "edition": "L4DC 2026, PMLR 331",
+      "pages": 88,
+      "sha256": "25b9eb94e862a412663f956b575de5003031f381d82875f4414c1c93d736a97b",
+      "title": "Foundations of Safe Online Reinforcement Learning in the Linear Quadratic Regulator: √T-Regret",
+      "url": "https://raw.githubusercontent.com/mlresearch/v331/main/assets/schiffer26a/schiffer26a.pdf",
+      "year": 2026
+    }
+  }
+}

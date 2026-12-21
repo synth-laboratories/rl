@@ -1,0 +1,97 @@
+{
+  "context": {
+    "label": "Original formulation · 28 October 2024 preprint, p. 24",
+    "url": "https://arxiv.org/pdf/2410.21081v1#page=24"
+  },
+  "edition": "2026.8",
+  "posed": "2024-10-28",
+  "question": {
+    "boundary": "Restricting the model-aware comparator to a prescribed parametric family narrows the claim.",
+    "id": "FRL-103",
+    "lead": "The known square-root regret bound compares a learner with the best clipped linear rule. Schiffer and Janson ask whether the same rate is possible against the best safe controller, even if it uses time and the history.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">g</mi></mrow><mi>T</mi></msub><mo>=</mo><msubsup><mi>L</mi><mi>T</mi><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">g</mi></mrow></msubsup><mo>−</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi>π</mi><mo>∈</mo><msub><mi mathvariant=\"normal\">Π</mi><mrow><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">f</mi><mi mathvariant=\"normal\">e</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>a</mi><mo separator=\"true\">,</mo><mi>b</mi><mo stretchy=\"false\">)</mo></mrow></munder><mi mathvariant=\"double-struck\">E</mi><msubsup><mi>L</mi><mi>T</mi><mi>π</mi></msubsup><mtext> </mtext><mo>≤</mo><mtext> </mtext><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><msqrt><mi>T</mi></msqrt><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\mathrm{Reg}_T=L_T^{\\mathrm{alg}}-\\inf_{\\pi\\in\\Pi_{\\mathrm{safe}}(a,b)}\\mathbb E L_T^\\pi\\ \\le\\ \\widetilde O(\\sqrt T)</annotation></semantics></math>",
+    "meaning": "Can one learner guarantee both the displayed rate and safety at every step on the same event with probability 1−o(1/T), uniformly over the admitted dynamics? The comparator may use the true dynamics, time, state history and independent randomization. It satisfies the constraint almost surely and its cost is averaged over disturbances and its own randomization. The authors also ask about the weaker two-thirds power bound.",
+    "page": 19,
+    "paper": "safegeneral",
+    "progress": [
+      {
+        "id": "FRL-103-E1",
+        "note": "With additional assumptions on a specified parametric nonlinear comparator, the authors give two-thirds regret for sub-Gaussian noise and square-root regret for noise with sufficiently large support.",
+        "page": 13,
+        "paper": "safegeneral",
+        "where": "Theorems 1–2, pp. 13–14"
+      },
+      {
+        "id": "FRL-103-E2",
+        "note": "In one dimension the authors prove square-root regret against the best truncated linear controller, treating small and large noise separately.",
+        "page": 7,
+        "paper": "safelqfinal",
+        "where": "Theorem 2 and Lemmas 2–3"
+      },
+      {
+        "id": "FRL-103-E3",
+        "note": "For vector systems with Gaussian disturbances, an optimistic covariance method achieves square-root regret. Its constraints bound each violation probability separately and its benchmark is a strongly stable linear controller.",
+        "page": 7,
+        "paper": "chancecontrol",
+        "where": "Theorem 1 and comparator on p. 4"
+      }
+    ],
+    "related": [
+      "FRL-056",
+      "FRL-104",
+      "FRL-062"
+    ],
+    "revision": 1,
+    "setup": "From x₀ = 0, observe the scalar system xₜ₊₁ = axₜ + buₜ + wₜ for T known steps. The unknown a,b lie in a known positive rectangle. The noise is independent and identically distributed with a known mean-zero sub-Gaussian law, unit variance and bounded density. For known endpoints ℓ below zero and u above zero, each chosen action must satisfy axₜ+buₜ ∈ [ℓ,u]. A known initializer g satisfies ℓ+b/log T ≤ ax+bg(x) ≤ u−b/log T for each admitted a,b and x in [ℓ+F⁻¹(T⁻⁴),u+F⁻¹(1−T⁻⁴)], with F the noise distribution function. Total cost sums the known quadratic state and action costs at t = 0,…,T−1 and the same state cost at T.",
+    "status": "Open question",
+    "tex": "\\mathrm{Reg}_T=L_T^{\\mathrm{alg}}-\\inf_{\\pi\\in\\Pi_{\\mathrm{safe}}(a,b)}\\mathbb E L_T^\\pi\\ \\le\\ \\widetilde O(\\sqrt T)",
+    "title": "Can adaptive control compete with the best safe policy?",
+    "topic": "Learning theory",
+    "where": "Section 5, final question",
+    "year": 2024
+  },
+  "source_versions": {
+    "chancecontrol": "2026-05-07",
+    "safegeneral": "2025-04-29",
+    "safelqfinal": "2026-06"
+  },
+  "sources": {
+    "chancecontrol": {
+      "authors": [
+        "Spencer Hutchinson",
+        "Nanfei Jiang",
+        "Mahnoosh Alizadeh"
+      ],
+      "edition": "arXiv 2604.22158v2",
+      "pages": 53,
+      "sha256": "1d38168d3a1ec2c9701e2a92f92dbb6a3f5a38f5d7a28e7d098d224c3210a4f4",
+      "title": "Rate-Optimal Regret for the Safe Learning-based Control of the Constrained Linear Quadratic Regulator",
+      "url": "https://arxiv.org/pdf/2604.22158v2",
+      "year": 2026
+    },
+    "safegeneral": {
+      "authors": [
+        "Benjamin Schiffer",
+        "Lucas Janson"
+      ],
+      "edition": "arXiv 2410.21081v2",
+      "pages": 85,
+      "sha256": "acc88f697394f530ecd5e02b75f72e5e7726cebe63ad41e20c033e0e81927276",
+      "title": "Foundations of Safe Online Reinforcement Learning in the Linear Quadratic Regulator: Generalized Baselines",
+      "url": "https://arxiv.org/pdf/2410.21081v2",
+      "year": 2025
+    },
+    "safelqfinal": {
+      "authors": [
+        "Benjamin Schiffer",
+        "Lucas Janson"
+      ],
+      "edition": "L4DC 2026, PMLR 331",
+      "pages": 88,
+      "sha256": "25b9eb94e862a412663f956b575de5003031f381d82875f4414c1c93d736a97b",
+      "title": "Foundations of Safe Online Reinforcement Learning in the Linear Quadratic Regulator: √T-Regret",
+      "url": "https://raw.githubusercontent.com/mlresearch/v331/main/assets/schiffer26a/schiffer26a.pdf",
+      "year": 2026
+    }
+  }
+}

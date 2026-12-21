@@ -1,0 +1,105 @@
+{
+  "edition": "2026.8",
+  "posed": "2026-05-11",
+  "question": {
+    "boundary": "The planner can sample any leaf directly and must decide at a fixed budget. The target is an order-wise guarantee across instances in this two-ply max–min tree.",
+    "id": "FRL-095",
+    "lead": "A planner can simulate any of an opponent's possible replies, but the simulation budget is fixed. Which gaps in the tree determine how likely the planner is to choose the best first move?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>Pr</mi><mo>⁡</mo></mrow><mi>ν</mi></munder><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msub><mover accent=\"true\"><mi>i</mi><mo stretchy=\"true\">^</mo></mover><mi>T</mi></msub><mo mathvariant=\"normal\">≠</mo><mi>arg</mi><mo>⁡</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>i</mi></munder><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mi>j</mi></munder><msub><mi>μ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\Pr_\\nu\\!\\left(\\widehat i_T\\ne\\arg\\max_i\\min_j\\mu_{ij}\\right)</annotation></semantics></math>",
+    "meaning": "Which leaf gaps govern this error for a single sampling rule across unknown instances? Seek a matching upper guarantee and worst-case lower bound over classes of comparably difficult instances, up to universal constants and logarithmic factors. The known lower bound can place the hard instance anywhere in a class defined by the reference instance’s gap complexity.",
+    "page": 10,
+    "paper": "budgetedtreesearch",
+    "progress": [
+      {
+        "id": "FRL-095-E1",
+        "note": "For T larger than KL, Successive Rejects makes the error fall exponentially in (T − KL) divided by a logarithmic factor and a complexity using gaps at all leaves.",
+        "page": 7,
+        "paper": "budgetedtreesearch",
+        "where": "Theorem 2, stated on pp. 6–7"
+      },
+      {
+        "id": "FRL-095-E2",
+        "note": "Every algorithm has a hard instance in a class bounded by four times the reference sum-of-inverse-squared-gaps complexity. The exponent scale uses one minimizing leaf of each losing move and every leaf of the winning move except one minimizing leaf.",
+        "page": 9,
+        "paper": "budgetedtreesearch",
+        "where": "Theorem 7"
+      },
+      {
+        "id": "FRL-095-E3",
+        "note": "When oracle sampling weights satisfy the required regularity, tracking them attains the optimal leading sample cost as the error target goes to zero, using a data-dependent stopping time.",
+        "page": 24,
+        "paper": "treeconfidence",
+        "where": "Section 5.2.2, using Theorem 17"
+      },
+      {
+        "id": "FRL-095-E4",
+        "note": "A conversion turns suitable high-probability stopping-time guarantees into fixed-budget upper bounds with logarithmic overhead. It gives upper bounds from such inputs without supplying a matching tree-specific lower bound.",
+        "page": 4,
+        "paper": "confidencebudget",
+        "where": "Theorem 3.2, with Definition 3.1"
+      }
+    ],
+    "related": [
+      "FRL-094",
+      "FRL-074",
+      "FRL-096"
+    ],
+    "revision": 1,
+    "setup": "A known depth-two tree has K ≥ 2 first moves and L ≥ 1 replies per move. Querying leaf (i,j) gives a fresh Gaussian draw of variance one and unknown mean μᵢⱼ, independent of past draws. The value of move i is vᵢ = minⱼ μᵢⱼ, and a unique move maximizes vᵢ. A possibly randomized planner knows K, L and its budget T. Each round it may query any leaf using its previous observations. After T rounds it outputs a first move. The guarantee must apply across all unknown mean matrices with a unique best move. This formulation selects exact identification and the Gaussian case shared by the paper’s upper and lower bounds.",
+    "status": "Open question",
+    "tex": "\\Pr_\\nu\\!\\left(\\widehat i_T\\ne\\arg\\max_i\\min_j\\mu_{ij}\\right)",
+    "title": "How fast can a fixed search budget reveal the best first move?",
+    "topic": "Planning",
+    "where": "Section 5, upper–lower gap for exact identification, with Appendix F",
+    "year": 2026
+  },
+  "source_versions": {
+    "budgetedtreesearch": "2026-05-11",
+    "confidencebudget": "2026-07",
+    "treeconfidence": "2021-11"
+  },
+  "sources": {
+    "budgetedtreesearch": {
+      "authors": [
+        "Yinan Li",
+        "Tuan Nguyen",
+        "Kwang-Sung Jun"
+      ],
+      "edition": "arXiv 2605.11324v1",
+      "pages": 42,
+      "sha256": "20a8a296703b6bea6dd3682b8ea821b5d8d931f365c40492bb259a3c2b8b362b",
+      "title": "ε-Good Action Identification in Fixed-Budget Monte Carlo Tree Search",
+      "url": "https://arxiv.org/pdf/2605.11324v1",
+      "year": 2026
+    },
+    "confidencebudget": {
+      "authors": [
+        "Kapilan Balagopalan",
+        "Yinan Li",
+        "Yao Zhao",
+        "Tuan Ngo Nguyen",
+        "Anton Daitche",
+        "Houssam Nassif",
+        "Kwang-Sung Jun"
+      ],
+      "edition": "ICML 2026, PMLR 306",
+      "pages": 31,
+      "sha256": "1d083d52192aa6e3ba862c04d75d9f69b9bbb98ce8f87d720268b0085e6b5e58",
+      "title": "Fixed Budget is No Harder Than Fixed Confidence in Best-Arm Identification up to Logarithmic Factors",
+      "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/balagopalan26a/balagopalan26a.pdf",
+      "year": 2026
+    },
+    "treeconfidence": {
+      "authors": [
+        "Emilie Kaufmann",
+        "Wouter M. Koolen"
+      ],
+      "edition": "JMLR 22(246), 2021",
+      "pages": 44,
+      "sha256": "3d641b7317c70757cfb9a54ea199fdbe6580daa3c1ea7143f14caf70eb2d2d59",
+      "title": "Mixture Martingales Revisited with Applications to Sequential Tests and Confidence Intervals",
+      "url": "https://www.jmlr.org/papers/volume22/18-798/18-798.pdf",
+      "year": 2021
+    }
+  }
+}

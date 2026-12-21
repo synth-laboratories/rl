@@ -1,0 +1,110 @@
+{
+  "context": {
+    "label": "Original formulation · EWRL 2023, p. 10",
+    "url": "https://re.public.polimi.it/retrieve/7e718ec0-c81b-41e9-815a-13afb65b525a/TwoPhase_EWRL2023_cameraready.pdf#page=10"
+  },
+  "edition": "2026.8",
+  "posed": "2023-09-15",
+  "question": {
+    "boundary": "Fixing all option policies before training or replacing Assumption 4.1 by a specified sparse-goal decomposition changes the learning problem.",
+    "id": "FRL-122",
+    "lead": "Learning which option to use changes which situations each option sees during training. Drappo, Metelli and Restelli ask whether the resulting visitation-ratio factors are necessary in their regret guarantee.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>K</mi></msub><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi>H</mi><msqrt><mrow><mi>S</mi><mi>O</mi><mi>K</mi><mi>d</mi></mrow></msqrt><mo>+</mo><msub><mi>H</mi><mi>O</mi></msub><msqrt><mrow><mi>O</mi><mi>S</mi><mi>A</mi><mi>K</mi><msub><mi>H</mi><mi>O</mi></msub></mrow></msqrt><mo fence=\"true\">)</mo></mrow><mo>+</mo><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">R_K \\le \\widetilde O\\!\\left(H\\sqrt{SOKd}+H_O\\sqrt{OSAKH_O}\\right)+B</annotation></semantics></math>",
+    "meaning": "Can an online learner guarantee this regret with probability at least 1−δ uniformly over the stated model class and independently of visitation ratios? Here d is the average number of options invoked across the learner's K episodes. R_K sums expected value gaps to the joint optimum. The display permits a K-independent additive cost B polynomial in the structural parameters and log(1/δ). Both this convention and allowing any algorithm specify one reading of the authors' question.",
+    "page": 9,
+    "paper": "optioncoveragecost",
+    "progress": [
+      {
+        "id": "FRL-122-E1",
+        "note": "The two leading terms for alternating learning each have a multiplicative factor from the change in state-and-stage visitation between policies at the other level.",
+        "page": 8,
+        "paper": "optioncoveragecost",
+        "where": "Lemma 4.2 and Theorem 4.3"
+      },
+      {
+        "id": "FRL-122-E2",
+        "note": "For a specified sparse-reward hierarchy, a regret bound uses low-level learning costs and failure probabilities of optimal subtasks. It relies on the known high-level structure and an optimistic low-level learner.",
+        "page": 7,
+        "paper": "optionpac",
+        "where": "Theorem 4.1"
+      },
+      {
+        "id": "FRL-122-E3",
+        "note": "For fixed trained options and known option rewards, Options-UCBVI attains the high-level leading term with no learned low-level policies to account for.",
+        "page": 5,
+        "paper": "optioncoveragecost",
+        "where": "Theorem 3.1"
+      },
+      {
+        "id": "FRL-122-E4",
+        "note": "Under an assumption tying local policy suboptimality to exit laws and rewards, HBPI-UCRL learns both levels with a finite fixed-confidence episode budget. The guarantee evaluates the final policy.",
+        "page": 7,
+        "paper": "jonsson",
+        "where": "Theorems 4.1–4.2"
+      }
+    ],
+    "related": [
+      "FRL-039",
+      "FRL-040",
+      "FRL-003"
+    ],
+    "revision": 1,
+    "setup": "Use K online episodes from a fixed start in a fully observed MDP with S states, A primitive actions, horizon H, known bounded primitive rewards and unknown stage-dependent transitions. The learner receives O admissible options with given start sets and termination rules, local state and action sets and local rewards. It observes primitive transitions and rewards while executing options. Each option's internal policy must be learned, and H_O is the largest option duration cap. Under Assumption 4.1, for every optimal selector, every locally optimal internal policy for an option it uses is also optimal for that option in the joint problem. Compare to the best jointly chosen selector and internal policies.",
+    "status": "Open question",
+    "tex": "R_K \\le \\widetilde O\\!\\left(H\\sqrt{SOKd}+H_O\\sqrt{OSAKH_O}\\right)+B",
+    "title": "Can a learner train both levels of an option hierarchy without a coverage penalty?",
+    "topic": "Learning theory",
+    "where": "Section 5, Conclusions",
+    "year": 2023
+  },
+  "source_versions": {
+    "jonsson": "2026-07-31",
+    "optioncoveragecost": "2024-08",
+    "optionpac": "2025-05"
+  },
+  "sources": {
+    "jonsson": {
+      "authors": [
+        "Anders Jonsson",
+        "Emilie Kaufmann",
+        "Gianmarco Tedeschi",
+        "Lorenzo Steccanella"
+      ],
+      "edition": "arXiv 2607.29294v1",
+      "pages": 35,
+      "sha256": "4854967ce4c84104cd4813caa90762f1a0324bc4533f413d6aade27de9a38ff9",
+      "title": "Sample Efficient Hierarchical Reinforcement Learning via Best Policy Identification",
+      "url": "https://arxiv.org/pdf/2607.29294v1",
+      "year": 2026
+    },
+    "optioncoveragecost": {
+      "authors": [
+        "Gianluca Drappo",
+        "Alberto Maria Metelli",
+        "Marcello Restelli"
+      ],
+      "edition": "RLJ / RLC 2024",
+      "pages": 21,
+      "sha256": "7ba28d5a6320803977740e3ff9fe0ac37884750dfac0b254629a9cebf2f7c576",
+      "title": "A Provably Efficient Option-Based Algorithm for both High-Level and Low-Level Learning",
+      "url": "https://rlj.cs.umass.edu/2024/papers/RLJ_RLC_2024_110.pdf",
+      "year": 2024
+    },
+    "optionpac": {
+      "authors": [
+        "Gianluca Drappo",
+        "Arnaud Robert",
+        "Marcello Restelli",
+        "Aldo A. Faisal",
+        "Alberto Maria Metelli",
+        "Ciara Pike-Burke"
+      ],
+      "edition": "AISTATS 2025 · PMLR 258",
+      "pages": 21,
+      "sha256": "1f60228a536579bdc3c51210c74383612cd7aa2a3afdd9ea48c0702004bbd53a",
+      "title": "Efficient Exploitation of Hierarchical Structure in Sparse Reward Reinforcement Learning",
+      "url": "https://raw.githubusercontent.com/mlresearch/v258/main/assets/drappo25a/drappo25a.pdf",
+      "year": 2025
+    }
+  }
+}

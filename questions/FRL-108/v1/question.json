@@ -1,0 +1,128 @@
+{
+  "context": {
+    "label": "Original formulation · 2021 preprint v3, p. 20",
+    "url": "https://arxiv.org/pdf/2102.00815v3#page=20"
+  },
+  "edition": "2026.8",
+  "posed": "2021-06-07",
+  "question": {
+    "boundary": "Scoring recommended policies while collecting trajectories with a different policy gives a different regret benchmark.",
+    "id": "FRL-108",
+    "lead": "Small V-type Bellman eluder dimension makes it possible to learn a good policy in polynomially many episodes. Can a learner also keep the cumulative cost of its exploratory actions at the square-root rate?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">[</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>K</mi></munderover><mo stretchy=\"false\">(</mo><msubsup><mi>V</mi><mn>1</mn><mo>⋆</mo></msubsup><mo stretchy=\"false\">(</mo><msub><mi>s</mi><mn>1</mn></msub><mo stretchy=\"false\">)</mo><mo>−</mo><msubsup><mi>V</mi><mn>1</mn><msub><mi>π</mi><mi>k</mi></msub></msubsup><mo stretchy=\"false\">(</mo><msub><mi>s</mi><mn>1</mn></msub><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo fence=\"true\">]</mo></mrow><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>H</mi><mo separator=\"true\">,</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>2</mn><mo>+</mo><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"script\">F</mi><mi mathvariant=\"normal\">∣</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><msqrt><mi>K</mi></msqrt><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\mathbb E\\!\\left[\\sum_{k=1}^K(V_1^\\star(s_1)-V_1^{\\pi_k}(s_1))\\right]\\le\\widetilde O(\\operatorname{poly}(H,A,d,\\log(2+|\\mathcal F|))\\sqrt K)</annotation></semantics></math>",
+    "meaning": "The regret charges the policy π_k actually executed in episode k, including any exploratory actions. Can the bound hold for every episode budget K and every MDP in the stated class, independently of the number of states? This formulation uses the finite-class realizability setting of V-type OLIVE, a uniform dimension bound over scales and expected regret.",
+    "page": 5,
+    "paper": "vbellmansupplement",
+    "progress": [
+      {
+        "id": "FRL-108-E1",
+        "note": "V-type OLIVE finds a near-optimal policy using polynomially many episodes in the finite realizable setting. The guarantee concerns the policy it returns after exploration.",
+        "page": 5,
+        "paper": "vbellmansupplement",
+        "where": "Theorem 23, V-type OLIVE"
+      },
+      {
+        "id": "FRL-108-E2",
+        "note": "Adaptive Value-function Elimination attains square-root cumulative regret using a low-rank Bellman factorization and a value class closed under concatenating stages.",
+        "page": 16,
+        "paper": "avelowrank",
+        "where": "Corollary 5.10 and Assumption 2.2 on p. 7"
+      },
+      {
+        "id": "FRL-108-E3",
+        "note": "With bounded V-type dimension, the stochastic Dig-DEC framework bounds expected executed-policy regret by order K to the 7/9 power, improving the exponent to 2/3 with Bellman completeness.",
+        "page": 9,
+        "paper": "digdec",
+        "where": "Section 5.1, Table 1 and Appendix H.4"
+      },
+      {
+        "id": "FRL-108-E4",
+        "note": "MEX bounds the regret of recommended greedy policies at the square-root rate. Its data collection uses separate rollouts that play a uniformly random action at the target stage.",
+        "page": 51,
+        "paper": "mex",
+        "where": "Lemma D.5, Eq. (D.4), and regret definition Eq. (2.4) on p. 8"
+      }
+    ],
+    "related": [
+      "FRL-107",
+      "FRL-001",
+      "FRL-111"
+    ],
+    "revision": 1,
+    "setup": "An unknown H-step MDP has A actions, a fixed starting state s₁ and deterministic nonnegative rewards that sum to at most one on every trajectory. The learner sees each state, takes an action and observes its reward and next state. A known finite class F of stage-indexed action-value functions in [0,1] contains Q*. At stage h, a V-type residual is the difference between fₕ and its one-step Bellman backup of fₕ₊₁, evaluated at the action greedy for fₕ. Use fixed tie breaking. Let D_F,h contain the laws of the stage-h state under policies greedy for each g in F. Assume the distributional eluder dimension of these residual functions under D_F,h is at most d for every stage and every positive accuracy scale.",
+    "status": "Open question",
+    "tex": "\\mathbb E\\!\\left[\\sum_{k=1}^K(V_1^\\star(s_1)-V_1^{\\pi_k}(s_1))\\right]\\le\\widetilde O(\\operatorname{poly}(H,A,d,\\log(2+|\\mathcal F|))\\sqrt K)",
+    "title": "Can low V-type Bellman eluder dimension give square-root regret?",
+    "topic": "Exploration",
+    "where": "Supplement Section B.1, final paragraph, following Definition 20 on p. 4",
+    "year": 2021
+  },
+  "source_versions": {
+    "avelowrank": "2020-06-20",
+    "digdec": "2026-04",
+    "mex": "2026-12-08",
+    "vbellmansupplement": "2021-12"
+  },
+  "sources": {
+    "avelowrank": {
+      "authors": [
+        "Kefan Dong",
+        "Jian Peng",
+        "Yining Wang",
+        "Yuan Zhou"
+      ],
+      "edition": "arXiv 1909.02506v3",
+      "pages": 39,
+      "sha256": "6da070451277be087259d3ed1ed4246eb9f49570814e10196837e75d95177ac1",
+      "title": "√n-Regret for Learning in Markov Decision Processes with Function Approximation and Low Bellman Rank",
+      "url": "https://arxiv.org/pdf/1909.02506v3",
+      "year": 2020
+    },
+    "digdec": {
+      "authors": [
+        "Haolin Liu",
+        "Chen-Yu Wei",
+        "Julian Zimmert"
+      ],
+      "edition": "ICLR 2026",
+      "pages": 45,
+      "sha256": "421af998af087e7f7bc527da7f4d6e3b16196adc799be4963e43bcbd399eb589",
+      "title": "An Improved Model-Free Decision-estimation Coefficient with Applications in Adversarial MDPs",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/0c4bc137edaf0eb7f66a87275a8be706-Paper-Conference.pdf",
+      "year": 2026
+    },
+    "mex": {
+      "authors": [
+        "Zhihan Liu",
+        "Miao Lu",
+        "Hao Hu",
+        "Wei Xiong",
+        "Han Zhong",
+        "Shenao Zhang",
+        "Sirui Zheng",
+        "Zhuoran Yang",
+        "Jose Blanchet",
+        "Zhaoran Wang"
+      ],
+      "edition": "arXiv 2305.18258v3",
+      "pages": 72,
+      "sha256": "d51632fe1c4d1e3caf421c562d0b7891dfa5a3166793061dea752a88813db726",
+      "title": "Bridging Optimism and Pessimism via Optimization: A Unified Framework for Online and Offline RL",
+      "url": "https://arxiv.org/pdf/2305.18258v3",
+      "year": 2026
+    },
+    "vbellmansupplement": {
+      "authors": [
+        "Chi Jin",
+        "Qinghua Liu",
+        "Sobhan Miryoosefi"
+      ],
+      "edition": "NeurIPS 2021 supplement",
+      "pages": 24,
+      "sha256": "0e9d60e7e015e16aae57d2273d460a591f592e0974af0f7876907420f6155540",
+      "title": "Bellman Eluder Dimension: New Rich Classes of RL Problems, and Sample-Efficient Algorithms",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2021/file/6f5e4e86a87220e5d361ad82f1ebc335-Supplemental.pdf",
+      "year": 2021
+    }
+  }
+}

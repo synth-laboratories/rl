@@ -1,0 +1,122 @@
+{
+  "context": {
+    "label": "Original formulation · November 2024 preprint, p. 10",
+    "url": "https://arxiv.org/pdf/2411.06739v1#page=10"
+  },
+  "edition": "2026.8",
+  "posed": "2024-11-11",
+  "question": {
+    "boundary": "Giving the learner the true feature map or a class of full transition models changes the information available to it.",
+    "id": "FRL-111",
+    "lead": "When a learner observes losses only along its own trajectories, can it learn a useful low-rank representation during play and still keep regret proportional to the square root of episodes, up to logarithmic factors?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">[</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><msub><mi>J</mi><mi>t</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>π</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo fence=\"true\">]</mo></mrow><mo>−</mo><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mi>π</mi><mtext>  </mtext><mrow><mi mathvariant=\"normal\">M</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">k</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">v</mi></mrow></mrow></munder><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><msub><mi>J</mi><mi>t</mi></msub><mo stretchy=\"false\">(</mo><mi>π</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><mo>≤</mo><mtext> </mtext><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>H</mi><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"normal\">Φ</mi><mi mathvariant=\"normal\">∣</mi><mo stretchy=\"false\">)</mo><msqrt><mi>T</mi></msqrt><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\mathbb E\\!\\left[\\sum_{t=1}^T J_t(\\pi_t)\\right]-\\min_{\\pi\\;\\mathrm{Markov}}\\sum_{t=1}^T J_t(\\pi)\\ \\le\\ \\widetilde O\\!\\left(\\operatorname{poly}(A,d,H,\\log|\\Phi|)\\sqrt T\\right)</annotation></semantics></math>",
+    "meaning": "Ask for this expected regret uniformly over the stated MDPs and oblivious loss sequences, with time outside the oracles and the number of oracle calls polynomial in T, A, d, H and log |Φ|. This specializes the paper's question to its oblivious-adversary oracle model. Every episode counts, including any preliminary exploration.",
+    "page": 10,
+    "paper": "adversarialfeatures",
+    "progress": [
+      {
+        "id": "FRL-111-E1",
+        "note": "Algorithm 3 gives an oracle-efficient T⁴⁄⁵ regret bound under the same feedback and unknown feature assumptions.",
+        "page": 9,
+        "paper": "adversarialfeatures",
+        "where": "Theorem 4.1"
+      },
+      {
+        "id": "FRL-111-E2",
+        "note": "Model aggregation gives square-root regret with bandit feedback under adversarial linear losses. Its input and logarithmic complexity include a class of full transition models, in addition to the policy class.",
+        "page": 10,
+        "paper": "hybridmodels",
+        "where": "Section 4, low-rank MDP example"
+      },
+      {
+        "id": "FRL-111-E3",
+        "note": "A polynomial-time algorithm attains square-root regret even with only total loss per episode when the common feature map for transitions and losses is supplied to the learner.",
+        "page": 3,
+        "paper": "linearrateregret",
+        "where": "Theorem 2.1"
+      },
+      {
+        "id": "FRL-111-E4",
+        "note": "VoX constructs policy covers in the unknown-feature model using a regression-based representation oracle. The guarantee counts reward-free exploration episodes.",
+        "page": 12,
+        "paper": "voxlowrank",
+        "where": "Theorem 3.2 and Equation 6"
+      }
+    ],
+    "related": [
+      "FRL-108",
+      "FRL-020",
+      "FRL-057"
+    ],
+    "revision": 1,
+    "setup": "Run T ordinary H-step episodes from a fixed start in a layered MDP with countably many states and A actions. Its fixed unknown kernels factor as P_h(x′|x,a)=φ*_h(x,a)ᵀμ*_{h+1}(x′) in d dimensions, with ‖∑_{x′} f(x′)μ*_{h+1}(x′)‖₂ ≤ √d for every f into [0,1]. A finite candidate class Φ contains φ* and consists of feature maps of norm at most one. An oblivious adversary fixes stage losses ℓᵗ_h(x,a)=φ*_h(x,a)ᵀgᵗ_h in [0,1] with coefficient norms at most one. The learner sees visited states and losses of played actions. It has feature-class access with the least-squares oracles used by Algorithm 3 and VoX and the VoX representation oracle in Eq. (6). Write J_t(π) for expected total loss in episode t under policy π and the true kernels.",
+    "status": "Open question",
+    "tex": "\\mathbb E\\!\\left[\\sum_{t=1}^T J_t(\\pi_t)\\right]-\\min_{\\pi\\;\\mathrm{Markov}}\\sum_{t=1}^T J_t(\\pi)\\ \\le\\ \\widetilde O\\!\\left(\\operatorname{poly}(A,d,H,\\log|\\Phi|)\\sqrt T\\right)",
+    "title": "Can an agent learn its own features and keep square-root regret?",
+    "topic": "Representation learning",
+    "where": "Section 5, Conclusion",
+    "year": 2024
+  },
+  "source_versions": {
+    "adversarialfeatures": "2024-12",
+    "hybridmodels": "2025-07",
+    "linearrateregret": "2026-10-22",
+    "voxlowrank": "2024-02-29"
+  },
+  "sources": {
+    "adversarialfeatures": {
+      "authors": [
+        "Haolin Liu",
+        "Zakaria Mhammedi",
+        "Chen-Yu Wei",
+        "Julian Zimmert"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 56,
+      "sha256": "c32a33ab4379d51882a53413549552d4b913164c30f9707d42448951fce8fe07",
+      "title": "Beating Adversarial Low-Rank MDPs with Unknown Transition and Bandit Feedback",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/f2ae937c93d45def2b0eb246831c8685-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "hybridmodels": {
+      "authors": [
+        "Haolin Liu",
+        "Chen-Yu Wei",
+        "Julian Zimmert"
+      ],
+      "edition": "COLT 2025",
+      "pages": 34,
+      "sha256": "56d70a39acee7bdb025a0f86f362436d5fb262e8eadae9bdeb9f90eb58d133a1",
+      "title": "Decision Making in Hybrid Environments: A Model Aggregation Approach",
+      "url": "https://raw.githubusercontent.com/mlresearch/v291/main/assets/liu25a/liu25a.pdf",
+      "year": 2025
+    },
+    "linearrateregret": {
+      "authors": [
+        "Haolin Liu",
+        "Chen-Yu Wei",
+        "Hanbin Zhou"
+      ],
+      "edition": "arXiv 2610.30801v1",
+      "pages": 31,
+      "sha256": "c2c9f1ce7d68198197857bdc1c16e02bcbd1d2916722a2a1f474a1e4abb55e05",
+      "title": "A Computationally Efficient and Rate-Optimal Algorithm for Adversarial Linear MDPs with (Aggregate) Bandit Feedback",
+      "url": "https://arxiv.org/pdf/2610.30801v1",
+      "year": 2026
+    },
+    "voxlowrank": {
+      "authors": [
+        "Zakaria Mhammedi",
+        "Adam Block",
+        "Dylan J. Foster",
+        "Alexander Rakhlin"
+      ],
+      "edition": "arXiv 2307.03997v2",
+      "pages": 51,
+      "sha256": "32d768471928b91b51b90c8e0d22017494c815d7fa6a8d270c97279569895ea2",
+      "title": "Efficient Model-Free Exploration in Low-Rank MDPs",
+      "url": "https://arxiv.org/pdf/2307.03997v2",
+      "year": 2024
+    }
+  }
+}

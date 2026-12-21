@@ -1,0 +1,125 @@
+{
+  "context": {
+    "label": "Original formulation · October 2026 preprint, p. 10",
+    "url": "https://arxiv.org/pdf/2610.14988v1#page=10"
+  },
+  "edition": "2026.8",
+  "posed": "2026-10-10",
+  "question": {
+    "boundary": "The target is the fixed-temperature regularized action-value function, with synchronized generative draws from every state–action pair.",
+    "id": "FRL-113",
+    "lead": "Mixing can make the updates of average-reward Q-learning forget where they started. The authors ask whether the time scale set by mixing can play the same role as the discount horizon in the fourth-power sample bound.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>N</mi><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi mathvariant=\"normal\">∣</mi><mi>S</mi><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"normal\">∣</mi><mi>A</mi><mi mathvariant=\"normal\">∣</mi><msubsup><mi>H</mi><mrow><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">f</mi><mi mathvariant=\"normal\">f</mi></mrow><mn>4</mn></msubsup><mi mathvariant=\"normal\">/</mi><msup><mi>ε</mi><mn>2</mn></msup><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mspace width=\"1em\"/><mtext>for</mtext><mspace width=\"1em\"/><mi mathvariant=\"normal\">∥</mi><msub><mi>Q</mi><mi>T</mi></msub><mo>−</mo><msubsup><mi>Q</mi><mi mathvariant=\"normal\">Ω</mi><mo>∗</mo></msubsup><msub><mi mathvariant=\"normal\">∥</mi><mrow><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">p</mi></mrow></msub><mo>≤</mo><mi>ε</mi></mrow><annotation encoding=\"application/x-tex\">N=\\widetilde O\\bigl(|S||A|H_{\\rm eff}^4/\\varepsilon^2\\bigr)\\quad\\text{for}\\quad \\|Q_T-Q^*_{\\Omega}\\|_{\\rm sp}\\le\\varepsilon</annotation></semantics></math>",
+    "meaning": "Can a step-size schedule attain this uniform transition budget with probability at least 1−δ? The benchmark allows tuning with tight certificates for a lower bound on β̃ and an upper bound on the target span, each within a constant factor. This tuning convention and the use of the paper’s one-step reward and initialization conditions at general m specify the rate question. The displayed bound suppresses logarithms.",
+    "page": 10,
+    "paper": "mixingregularized",
+    "progress": [
+      {
+        "id": "FRL-113-E1",
+        "note": "The synchronous bound scales as |S||A| m⁴ times the squared noise bound divided by β̃³ε² up to logs. At one-step mixing, the authors obtain fifth-power dependence after charging the possible growth of the differential-value span.",
+        "page": 6,
+        "paper": "mixingregularized",
+        "where": "Theorem 1 and Corollary H.4 on p. 49"
+      },
+      {
+        "id": "FRL-113-E2",
+        "note": "Synchronous tabular Q-learning with exponential discounting admits a fourth-power effective-horizon bound in the maximum absolute error for discounted Q-values.",
+        "page": 9,
+        "paper": "qfinal",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-113-E3",
+        "note": "At a fixed population, one-step-minorized entropy regularization gives a synchronous mean-square span bound. Its leading term includes the cube of the inverse minorization mass times the squared target span.",
+        "page": 24,
+        "paper": "softmeanfield",
+        "where": "Theorem 5.5"
+      },
+      {
+        "id": "FRL-113-E4",
+        "note": "Synchronous average-reward Q-learning with options has mean-square convergence using an explicitly multistep estimator. The primitive-action specialization retains that estimator and targets an unregularized optimum.",
+        "page": 9,
+        "paper": "optionrev",
+        "where": "Theorems 5.1–5.2 and comparison on p. 10"
+      }
+    ],
+    "related": [
+      "FRL-112",
+      "FRL-023",
+      "FRL-040"
+    ],
+    "revision": 1,
+    "setup": "In a finite average-reward MDP with known deterministic rewards in [0,1], a supplied full-support policy μ gives a common m-step state minorization of mass βₘ, with full support from every initial state–action pair. The closed strongly convex regularizer Ω admits μ, has the same minimum at every state and uses a fixed positive temperature. Its greedy policies dominate γΩ(R)μ on action span at most R, with positive γΩ(R) at finite R. Start at Q₀=0 and let e₀ be its span error from the differential optimum Q*Ω. Set β̃=βₘγΩ(sp_action(Q*Ω)+2e₀)^(m−1) and H_eff=m/β̃. Every sweep draws one independent next state per pair, takes one regularized Bellman update with a scalar step size, then subtracts the table mean.",
+    "status": "Open question",
+    "tex": "N=\\widetilde O\\bigl(|S||A|H_{\\rm eff}^4/\\varepsilon^2\\bigr)\\quad\\text{for}\\quad \\|Q_T-Q^*_{\\Omega}\\|_{\\rm sp}\\le\\varepsilon",
+    "title": "Can mixing give a fourth-power bound for synchronous Q-learning?",
+    "topic": "Optimization",
+    "where": "Section 7, Discussion and Limitations",
+    "year": 2026
+  },
+  "source_versions": {
+    "mixingregularized": "2026-11-19",
+    "optionrev": "2026-12-15",
+    "qfinal": "2023-03-17",
+    "softmeanfield": "2026-10-11"
+  },
+  "sources": {
+    "mixingregularized": {
+      "authors": [
+        "Julien Roger",
+        "Sam Bodmer",
+        "Jian Qian",
+        "Benjamin Riviere"
+      ],
+      "edition": "arXiv 2610.14988v2",
+      "pages": 68,
+      "sha256": "88844cdd4e4c331732024d4247f68607cfae94250d7b57a15bbb2f2e4189139e",
+      "title": "Mixing Regularization for Average-Reward Q-Learning and Q-Planning",
+      "url": "https://arxiv.org/pdf/2610.14988v2",
+      "year": 2026
+    },
+    "optionrev": {
+      "authors": [
+        "Kintan Saha",
+        "Ahana Deb",
+        "Anders Jonsson",
+        "Debabrota Basu"
+      ],
+      "edition": "arXiv 2610.20347v2",
+      "pages": 64,
+      "sha256": "3faa806f07bdfe589d99c26825f5e4ba0b88668823b94d3c1e98126a8efb6d64",
+      "title": "Non-asymptotic Convergence of Average-reward Q-learning with Options",
+      "url": "https://arxiv.org/pdf/2610.20347v2",
+      "year": 2026
+    },
+    "qfinal": {
+      "authors": [
+        "Gen Li",
+        "Changxiao Cai",
+        "Yuxin Chen",
+        "Yuting Wei",
+        "Yuejie Chi"
+      ],
+      "edition": "arXiv 2102.06548v4",
+      "pages": 72,
+      "sha256": "b56adf779ee7cb60c766906cb4e861ffcae8a3ed5415dc64088704e41153cf70",
+      "title": "Is Q-Learning Minimax Optimal? A Tight Sample Complexity Analysis",
+      "url": "https://arxiv.org/pdf/2102.06548v4",
+      "year": 2021
+    },
+    "softmeanfield": {
+      "authors": [
+        "Güneş Akbaş",
+        "Naci Saldı",
+        "Berkay Anahtarci",
+        "Can Deha Kariksiz"
+      ],
+      "edition": "arXiv 2610.15871v1",
+      "pages": 37,
+      "sha256": "f6149d892bd8e3ec2517f60d594387dc7420a578a882f7a5aea1e82f7c165842",
+      "title": "Entropy-Regularized Mean-Field Games with Average-Reward Criterion: Span-Seminorm Contractions and Model-Free Learning",
+      "url": "https://arxiv.org/pdf/2610.15871v1",
+      "year": 2026
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "context": {
+    "label": "Original question · 2024 preprint, p. 33",
+    "url": "https://arxiv.org/pdf/2404.15950v1#page=33"
+  },
+  "edition": "2026.8",
+  "posed": "2024-04-24",
+  "question": {
+    "boundary": "The objective is the number of parallel steps until every agent is at its destination. It allows agents to visit a destination earlier and move again.",
+    "id": "FRL-096",
+    "lead": "Even on a tree, agents can block one another's routes. Can a planner find the fastest joint schedule while keeping the exponent of the input size independent of the number of agents?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">time</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>T</mi><mo separator=\"true\">,</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>f</mi><mo stretchy=\"false\">(</mo><mi>k</mi><mo stretchy=\"false\">)</mo><msup><mi>n</mi><mi>c</mi></msup><mspace width=\"1em\"/><mtext>for some computable </mtext><mi>f</mi><mtext> and constant </mtext><mi>c</mi></mrow><annotation encoding=\"application/x-tex\">\\operatorname{time}(T,s,t)\\le f(k)n^c\\quad\\text{for some computable }f\\text{ and constant }c</annotation></semantics></math>",
+    "meaning": "Does a single exact algorithm attain this bound for every tree and choice of starts and destinations? The authors conjecture that the number k of agents alone suffices as a parameter.",
+    "page": 8,
+    "paper": "deligkastreemapf",
+    "progress": [
+      {
+        "id": "FRL-096-E1",
+        "note": "On arbitrary trees, an algorithm running in 2 raised to O(k²) times a polynomial in n finds a schedule at most O(k⁵) steps longer than the optimum.",
+        "page": 4,
+        "paper": "deligkastreemapf",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-096-E2",
+        "note": "Exact fixed-parameter optimization is possible for trees that have no degree-two vertices.",
+        "page": 7,
+        "paper": "deligkastreemapf",
+        "where": "Theorem 3"
+      },
+      {
+        "id": "FRL-096-E3",
+        "note": "Minimum makespan is NP-hard on subdivided stars of depth three when the number of labeled agents is unrestricted.",
+        "page": 10,
+        "paper": "gefttreemapf",
+        "where": "Theorem 11"
+      },
+      {
+        "id": "FRL-096-E4",
+        "note": "For transient agents that disappear upon reaching their destinations, the decision problem is fixed-parameter tractable in the number of agents plus the gap below a sequential routing bound.",
+        "page": 4,
+        "paper": "benterttransientmapf",
+        "where": "Theorem 1"
+      }
+    ],
+    "related": [
+      "FRL-075",
+      "FRL-074",
+      "FRL-093"
+    ],
+    "revision": 1,
+    "setup": "The input is an explicitly given undirected tree T on n vertices and k labeled agents. Agent i starts at s_i and must finish at t_i. Starts are pairwise distinct, and destinations are pairwise distinct. In each synchronous step every agent may wait or move along one edge. Two agents may neither share a vertex at any integer time nor traverse an edge in opposite directions in the same step. Agents occupy vertices through the common end of the schedule, when all are simultaneously at their prescribed destinations. The makespan is the number of steps. The task is to return a schedule of minimum makespan or report infeasibility.",
+    "status": "Conjecture",
+    "tex": "\\operatorname{time}(T,s,t)\\le f(k)n^c\\quad\\text{for some computable }f\\text{ and constant }c",
+    "title": "Can a few agents take optimal routes through any tree?",
+    "topic": "Planning",
+    "where": "Concluding Remarks",
+    "year": 2024
+  },
+  "source_versions": {
+    "benterttransientmapf": "2026-11-20",
+    "deligkastreemapf": "2025-05",
+    "gefttreemapf": "2026-08-25"
+  },
+  "sources": {
+    "benterttransientmapf": {
+      "authors": [
+        "Matthias Bentert",
+        "Eduard Eiben",
+        "Fedor V. Fomin",
+        "Petr A. Golovach"
+      ],
+      "edition": "IPEC 2026",
+      "pages": 16,
+      "sha256": "7d40759d95f5a13838fde455763f7e44723965635377ed2eb18dfaff212ac1c8",
+      "title": "Routing Multiple Agents Below the Sum of Distances",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol398-ipec2026/LIPIcs.IPEC.2026.20/LIPIcs.IPEC.2026.20.pdf",
+      "year": 2026
+    },
+    "deligkastreemapf": {
+      "authors": [
+        "Argyrios Deligkas",
+        "Eduard Eiben",
+        "Robert Ganian",
+        "Iyad Kanj",
+        "M. S. Ramanujan"
+      ],
+      "edition": "AAMAS 2025",
+      "pages": 9,
+      "sha256": "05c1fe1faf5e6a4b913f43b5a3db4ee9f4fbe85ccfdac93887940afc8c8f9c58",
+      "title": "Parameterized Algorithms for Multiagent Pathfinding on Trees",
+      "url": "https://web.archive.org/web/20251010215953id_/https://www.ifaamas.org/Proceedings/aamas2025/pdfs/p584.pdf",
+      "year": 2025
+    },
+    "gefttreemapf": {
+      "authors": [
+        "Tzvika Geft"
+      ],
+      "edition": "ESA 2026",
+      "pages": 15,
+      "sha256": "b66ab3308e6829a50249c3546432fc208a39a8a5eb254483e1e179ec8153162b",
+      "title": "Hardness of Multi-Agent Path Finding on Trees: A Unified Approach",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol388-esa2026/LIPIcs.ESA.2026.159/LIPIcs.ESA.2026.159.pdf",
+      "year": 2026
+    }
+  }
+}

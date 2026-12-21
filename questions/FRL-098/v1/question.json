@@ -1,0 +1,98 @@
+{
+  "context": {
+    "label": "Original formulation · May 2024 preprint, p. 7",
+    "url": "https://arxiv.org/pdf/2405.06797v1#page=7"
+  },
+  "edition": "2026.8",
+  "posed": "2024-05-10",
+  "question": {
+    "boundary": "Payoff perturbations that change which responses are optimal, and rules that choose which candidate responses to admit, change the expansion rule.",
+    "id": "FRL-098",
+    "lead": "Double oracle starts with a few strategies and repeatedly adds best responses. Can uniform tie-breaking still leave it taking exponentially many rounds in a fully observable game?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><mo stretchy=\"false\">(</mo><msub><mi>G</mi><mi>k</mi></msub><msub><mo stretchy=\"false\">)</mo><mrow><mi>k</mi><mo>≥</mo><mn>1</mn></mrow></msub><mo separator=\"true\">,</mo><mtext> </mtext><mi>ε</mi><mo separator=\"true\">,</mo><mi>c</mi><mo>&gt;</mo><mn>0</mn><mspace width=\"1em\"/><mi mathvariant=\"double-struck\">E</mi><mtext> </mtext><msub><mi>τ</mi><mi>ε</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>G</mi><mi>k</mi></msub><mo stretchy=\"false\">)</mo><mo>≥</mo><msup><mn>2</mn><mrow><mi>c</mi><mi>k</mi></mrow></msup><mspace width=\"1em\"/><mtext>for all sufficiently large </mtext><mi>k</mi><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\exists (G_k)_{k\\ge1},\\,\\varepsilon,c&gt;0\\quad \\mathbb{E}\\,\\tau_\\varepsilon(G_k)\\ge 2^{ck}\\quad\\text{for all sufficiently large }k.</annotation></semantics></math>",
+    "meaning": "Can this rule take exponentially many rounds on some family at one fixed accuracy ε? The expectation of the round count τ is over initialization and response draws. The payoff quotient, uniform draws, and requirement of unique restricted equilibria specify a narrower editorial reading of the authors’ nonadversarial question.",
+    "page": 7,
+    "paper": "stochasticoracle",
+    "progress": [
+      {
+        "id": "FRL-098-E1",
+        "note": "Exponential iteration lower bounds already hold with hidden states and unique best responses, or with full observation and adversarial best-response choices.",
+        "page": 4,
+        "paper": "stochasticoracle",
+        "where": "Table 1 and Theorems 3.2–3.3"
+      },
+      {
+        "id": "FRL-098-E2",
+        "note": "The perturbed algorithm finds equilibrium in O(log n) expected rounds on both bigger-number matrices with n pure strategies per player. In the weak example, the specified perturbations select uniformly among the exact ties analyzed in the proof.",
+        "page": 5,
+        "paper": "perturbedoracle",
+        "where": "Lemmas 4–5 and Theorems 6–7"
+      },
+      {
+        "id": "FRL-098-E3",
+        "note": "A different strategy-admission method terminates finitely on matrix games. Its optimal full-information admission policy uses at most the rounds of its double-oracle baseline.",
+        "page": 8,
+        "paper": "predictiveoracle",
+        "where": "Lemmas 3.1 and 3.3"
+      }
+    ],
+    "related": [
+      "FRL-097",
+      "FRL-071",
+      "FRL-099"
+    ],
+    "revision": 1,
+    "setup": "Let Gₖ be a finite, acyclic, fully observable two-player zero-sum stochastic game on at most k states, with a pure equilibrium, terminal payoffs in [−1,1], and a common constant bound on the number of actions per player. A pure policy maps observed state sequences to actions. Merge policies of a player if their expected payoffs agree against every pure opponent policy. Start each player with an independent uniform draw of one policy class. Each round solves the restricted game exactly, with a unique equilibrium required on every reached round. Stop when neither player can gain more than ε by deviating. Otherwise, each player independently draws and adds one uniformly random exact best-response class to the opponent’s restricted-equilibrium mixture, using fresh draws each round.",
+    "status": "Open question",
+    "tex": "\\exists (G_k)_{k\\ge1},\\,\\varepsilon,c>0\\quad \\mathbb{E}\\,\\tau_\\varepsilon(G_k)\\ge 2^{ck}\\quad\\text{for all sufficiently large }k.",
+    "title": "Can random tie-breaking still make double oracle take exponential time?",
+    "topic": "Optimization",
+    "where": "Section 5, first question, fully observable case",
+    "year": 2024
+  },
+  "source_versions": {
+    "perturbedoracle": "2026-03-14",
+    "predictiveoracle": "2026-12-03",
+    "stochasticoracle": "2024-08"
+  },
+  "sources": {
+    "perturbedoracle": {
+      "authors": [
+        "Adam Dziwoki",
+        "Rostislav Horčík"
+      ],
+      "edition": "AAAI 2026",
+      "pages": 8,
+      "sha256": "48fb621fbe5dd3040d05734c6ad41850d4e21e42474f39f04630d3bbea9cc3ec",
+      "title": "Perturbing Best Responses in Zero-Sum Games",
+      "url": "https://ojs.aaai.org/index.php/AAAI/article/download/38731/42693",
+      "year": 2026
+    },
+    "predictiveoracle": {
+      "authors": [
+        "Surya Murthy",
+        "Yue Guan",
+        "David Fridovich-Keil",
+        "Ufuk Topcu"
+      ],
+      "edition": "arXiv 2612.05665v1",
+      "pages": 22,
+      "sha256": "1d8a3db910d653ebfa6130344796f203ac813ef1cd45f1272b14e164a879d9e2",
+      "title": "Predictive Double Oracle: Learning Strategy Admission to Accelerate Equilibrium Computation",
+      "url": "https://arxiv.org/pdf/2612.05665v1",
+      "year": 2026
+    },
+    "stochasticoracle": {
+      "authors": [
+        "Brian Hu Zhang",
+        "Tuomas Sandholm"
+      ],
+      "edition": "IJCAI 2024",
+      "pages": 8,
+      "sha256": "0bd96065c131975c30b7ce93f7b6df12495198e1c0a22b06b3dbc00eb4889563",
+      "title": "Exponential Lower Bounds on the Double Oracle Algorithm in Zero-Sum Games",
+      "url": "https://ijcai.org/proceedings/2024/0336.pdf",
+      "year": 2024
+    }
+  }
+}

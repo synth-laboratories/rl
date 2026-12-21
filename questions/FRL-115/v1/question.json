@@ -1,0 +1,119 @@
+{
+  "context": {
+    "label": "Original formulation · October 2020 preprint, p. 8",
+    "url": "https://arxiv.org/pdf/2010.11858v1#page=8"
+  },
+  "edition": "2026.8",
+  "posed": "2020-10-22",
+  "question": {
+    "boundary": "The flow moves the parameters that define the features and uses only the policy entropy penalty.",
+    "id": "FRL-115",
+    "lead": "A wide neural policy can adjust the features it uses to choose actions. How quickly can that feature-learning process reach a near-optimal policy?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>t</mi><mi>ε</mi></msub><mo>=</mo><mi>inf</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><mi>t</mi><mo>≥</mo><mn>0</mn><mo>:</mo><msubsup><mi>J</mi><mi>τ</mi><mo>∗</mo></msubsup><mo>−</mo><msub><mi>J</mi><mi>τ</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>π</mi><msub><mi>ν</mi><mi>t</mi></msub></msub><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>ε</mi><mo stretchy=\"false\">}</mo></mrow><annotation encoding=\"application/x-tex\">t_\\varepsilon=\\inf\\{t\\ge0:J_\\tau^*-J_\\tau(\\pi_{\\nu_t})\\le\\varepsilon\\}</annotation></semantics></math>",
+    "meaning": "What bound on the time to reach an ε-optimal regularized return holds for this flow and how does it depend on ε and the initialization? Jτ* optimizes entropy-regularized return over all policies. The hitting-time metric specifies the quantitative question in the paper. Assumption 1 includes density of the feature span in L² and regular-value conditions on feature correlations and their directional limits.",
+    "page": 9,
+    "paper": "neuralpolicyflow",
+    "progress": [
+      {
+        "id": "FRL-115-E1",
+        "note": "When the parameter-measure flow converges, its limit induces the optimal regularized policy under the stated assumptions.",
+        "page": 7,
+        "paper": "neuralpolicyflow",
+        "where": "Theorem 4.2"
+      },
+      {
+        "id": "FRL-115-E2",
+        "note": "Sufficient entropy regularization of the parameter law yields exponential convergence to the optimum of an objective with two entropy terms.",
+        "page": 8,
+        "paper": "doubleentropy",
+        "where": "Theorem 2.12"
+      },
+      {
+        "id": "FRL-115-E3",
+        "note": "With regularity and coverage assumptions, a Wasserstein flow that directly transports the action law has exponential value convergence.",
+        "page": 6,
+        "paper": "actionwasserstein",
+        "where": "Theorem 3.4"
+      },
+      {
+        "id": "FRL-115-E4",
+        "note": "Fixed-feature log-linear policies attain exponential value convergence under the stated regularized Q-function realizability and feature conditions.",
+        "page": 7,
+        "paper": "loglinearpolicyflow",
+        "where": "Theorems 5 and 9, pp. 6–7"
+      }
+    ],
+    "related": [
+      "FRL-114",
+      "FRL-117",
+      "FRL-005"
+    ],
+    "revision": 1,
+    "setup": "Take an infinite-horizon discounted MDP with compact Euclidean state and action spaces, bounded continuous rewards and an absolutely continuous start law ρ. Assume the policy-induced transition operator is Lipschitz in the policy as in Section 2. Let Jτ be return from ρ with a positive per-step entropy penalty τ relative to Lebesgue measure on actions. Use the softmax of the logit ∫uϕᵥ(s,a)dν(u,v), where ν is a probability law with finite second moment. With a feature family ϕ satisfying Assumption 1, evolve ν by the exact Wasserstein ascent flow in Equation (10). Initially its support lies in a slab and intersects every path joining the two faces of the slab.",
+    "status": "Open question",
+    "tex": "t_\\varepsilon=\\inf\\{t\\ge0:J_\\tau^*-J_\\tau(\\pi_{\\nu_t})\\le\\varepsilon\\}",
+    "title": "How fast can a mean-field policy gradient approach optimal return?",
+    "topic": "Optimization",
+    "where": "Section 6, Conclusions and Future Work, using the flow in Equation (10)",
+    "year": 2020
+  },
+  "source_versions": {
+    "actionwasserstein": "2026-05-21",
+    "doubleentropy": "2022-07",
+    "loglinearpolicyflow": "2026-11-25",
+    "neuralpolicyflow": "2021-05"
+  },
+  "sources": {
+    "actionwasserstein": {
+      "authors": [
+        "David Šiška",
+        "Yufei Zhang"
+      ],
+      "edition": "arXiv 2605.22622v1",
+      "pages": 10,
+      "sha256": "b3e45c0f04916da0653833de5590b34c0a6765c6fdc6d001baaed093ab5387e6",
+      "title": "A note on convergence of Wasserstein policy optimization",
+      "url": "https://arxiv.org/pdf/2605.22622v1",
+      "year": 2026
+    },
+    "doubleentropy": {
+      "authors": [
+        "Bekzhan Kerimkulov",
+        "James-Michael Leahy",
+        "David Šiška",
+        "Łukasz Szpruch"
+      ],
+      "edition": "ICML 2022",
+      "pages": 31,
+      "sha256": "821d59730b23dbab26b85498848b7802fc51e3438251ae0e3a54196ede510074",
+      "title": "Convergence of Policy Gradient for Entropy Regularized MDPs with Neural Network Approximation in the Mean-Field Regime",
+      "url": "https://proceedings.mlr.press/v162/leahy22a/leahy22a.pdf",
+      "year": 2022
+    },
+    "loglinearpolicyflow": {
+      "authors": [
+        "Ziyue Chen",
+        "David Šiška",
+        "Łukasz Szpruch"
+      ],
+      "edition": "arXiv 2605.24939v2",
+      "pages": 35,
+      "sha256": "63351d23d4a12338ef5a552c638f01b948d881c12c5493182067c4952aaede74",
+      "title": "Global linear convergence of entropy-regularized softmax policy gradient beyond tabular MDPs",
+      "url": "https://arxiv.org/pdf/2605.24939v2",
+      "year": 2026
+    },
+    "neuralpolicyflow": {
+      "authors": [
+        "Andrea Agazzi",
+        "Jianfeng Lu"
+      ],
+      "edition": "ICLR 2021",
+      "pages": 24,
+      "sha256": "2b9e4fdad55b8b4cdaa97b41203578bbe13abfae3b498294c592bb878d6a096f",
+      "title": "Global Optimality of Softmax Policy Gradient with Single Hidden Layer Neural Networks in the Mean-Field Regime",
+      "url": "https://openreview.net/references/pdf?id=0GD5epfQeM",
+      "year": 2021
+    }
+  }
+}

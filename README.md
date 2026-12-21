@@ -2,9 +2,9 @@
 
 [Research library](https://frontierrltheory.com/) · [Open questions](https://frontierrltheory.com/?scope=open#questions) · [Results](https://frontierrltheory.com/results) · [Data](https://frontierrltheory.com/data)
 
-Edition 2026.7 · Reviewed 21 Dec 2026
+Edition 2026.8 · Reviewed 21 Dec 2026
 
-The 86 questions come from the reinforcement learning literature. **70** have no listed answer, **13** have a FrontierRL Lean submission and **3** have an answer published elsewhere. The original question files preserve the literature review at the time of each revision.
+The 122 questions come from the reinforcement learning literature. **106** have no listed answer, **13** have a FrontierRL Lean submission and **3** have an answer published elsewhere. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -152,7 +152,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-036](questions/FRL-036/v1/) | [Does checking a few possible goals require quadratic exploration?](questions/FRL-036/v1/) | Imitation learning | Conjecture |
 | [FRL-037](questions/FRL-037/v1/) | [Can a planner handle randomness with just a few actions?](questions/FRL-037/v1/) | Planning | Open question |
 | [FRL-038](questions/FRL-038/v1/) | [How often must a learner ask an expert what to do?](questions/FRL-038/v1/) | Imitation learning | Open question |
-| [FRL-039](questions/FRL-039/v1/) | [How many episodes certify a good hierarchy of skills?](questions/FRL-039/v1/) | Exploration | Open question |
+| [FRL-039](questions/FRL-039/v2/) | [How many episodes certify a good hierarchy of skills?](questions/FRL-039/v2/) | Exploration | Open question |
 | [FRL-040](questions/FRL-040/v1/) | [How fast do skill values converge when updates are uneven?](questions/FRL-040/v1/) | Optimization | Open question |
 | [FRL-041](questions/FRL-041/v1/) | [When is a fading memory enough to predict future rewards?](questions/FRL-041/v1/) | Partial observability | Open question |
 | [FRL-042](questions/FRL-042/v1/) | [How large a learning rate can TD prediction safely use?](questions/FRL-042/v1/) | Optimization | Open question |
@@ -200,10 +200,46 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-084](questions/FRL-084/v1/) | [Can an efficient learner match optimal regret with one score per episode?](questions/FRL-084/v1/) | Learning theory | Open question |
 | [FRL-085](questions/FRL-085/v1/) | [How many recordings suffice when two players act almost alike?](questions/FRL-085/v1/) | Representation learning | Open question |
 | [FRL-086](questions/FRL-086/v1/) | [Which predictive features can remain stable despite being suboptimal?](questions/FRL-086/v1/) | Representation learning | Open question |
+| [FRL-087](questions/FRL-087/v1/) | [Do optimal action values suffice when a short history reveals the state?](questions/FRL-087/v1/) | Partial observability | Open question |
+| [FRL-088](questions/FRL-088/v1/) | [Can a learner exploit Euclidean separation of beliefs about hidden states?](questions/FRL-088/v1/) | Partial observability | Open question |
+| [FRL-089](questions/FRL-089/v1/) | [Can short observation sequences make planning efficient?](questions/FRL-089/v1/) | Partial observability | Open question |
+| [FRL-090](questions/FRL-090/v1/) | [Can players plan an equilibrium efficiently with informative private signals?](questions/FRL-090/v1/) | Partial observability | Open question |
+| [FRL-091](questions/FRL-091/v1/) | [Does revealing a learner’s random draws make limited memory more costly?](questions/FRL-091/v1/) | Learning theory | Open question |
+| [FRL-092](questions/FRL-092/v1/) | [Can a fixed search order keep up with adaptive navigation?](questions/FRL-092/v1/) | Planning | Conjecture |
+| [FRL-093](questions/FRL-093/v1/) | [How far should a traveler trust a forecast of road closures?](questions/FRL-093/v1/) | Planning | Conjecture |
+| [FRL-094](questions/FRL-094/v1/) | [Does tree search error grow only linearly with depth?](questions/FRL-094/v1/) | Planning | Conjecture |
+| [FRL-095](questions/FRL-095/v1/) | [How fast can a fixed search budget reveal the best first move?](questions/FRL-095/v1/) | Planning | Open question |
+| [FRL-096](questions/FRL-096/v1/) | [Can a few agents take optimal routes through any tree?](questions/FRL-096/v1/) | Planning | Conjecture |
+| [FRL-097](questions/FRL-097/v1/) | [Can a player compute its best long-run payoff against Hedge?](questions/FRL-097/v1/) | Planning | Open question |
+| [FRL-098](questions/FRL-098/v1/) | [Can random tie-breaking still make double oracle take exponential time?](questions/FRL-098/v1/) | Optimization | Open question |
+| [FRL-099](questions/FRL-099/v1/) | [Can a fast learner keep square-root regret when opposing moves are hidden?](questions/FRL-099/v1/) | Learning theory | Open question |
+| [FRL-100](questions/FRL-100/v1/) | [How small can swap regret be with one loss observation per round?](questions/FRL-100/v1/) | Learning theory | Open question |
+| [FRL-101](questions/FRL-101/v1/) | [Can optimistic gradient descent compete with nonconvex proximal maps?](questions/FRL-101/v1/) | Optimization | Open question |
+| [FRL-102](questions/FRL-102/v1/) | [Can linear features give square-root regret and constraint violation?](questions/FRL-102/v1/) | Learning theory | Open question |
+| [FRL-103](questions/FRL-103/v1/) | [Can adaptive control compete with the best safe policy?](questions/FRL-103/v1/) | Learning theory | Open question |
+| [FRL-104](questions/FRL-104/v1/) | [Can a learner control coupled coordinates safely with square-root regret?](questions/FRL-104/v1/) | Learning theory | Open question |
+| [FRL-105](questions/FRL-105/v1/) | [What does it cost to preserve an offline recommendation score?](questions/FRL-105/v1/) | Learning theory | Open question |
+| [FRL-106](questions/FRL-106/v1/) | [Can efficient fine-tuning work with poorly conditioned features?](questions/FRL-106/v1/) | Learning theory | Open question |
+| [FRL-107](questions/FRL-107/v1/) | [Can a nonlinear learner explore in a number of deployments linear in the horizon?](questions/FRL-107/v1/) | Exploration | Open question |
+| [FRL-108](questions/FRL-108/v1/) | [Can low V-type Bellman eluder dimension give square-root regret?](questions/FRL-108/v1/) | Exploration | Open question |
+| [FRL-109](questions/FRL-109/v1/) | [Which feedback graphs keep early exploration costs low?](questions/FRL-109/v1/) | Exploration | Open question |
+| [FRL-110](questions/FRL-110/v1/) | [Can one agent learn periodic control without resets?](questions/FRL-110/v1/) | Exploration | Open question |
+| [FRL-111](questions/FRL-111/v1/) | [Can an agent learn its own features and keep square-root regret?](questions/FRL-111/v1/) | Representation learning | Open question |
+| [FRL-112](questions/FRL-112/v1/) | [Can average-reward TD diverge almost surely with a global clock?](questions/FRL-112/v1/) | Optimization | Open question |
+| [FRL-113](questions/FRL-113/v1/) | [Can mixing give a fourth-power bound for synchronous Q-learning?](questions/FRL-113/v1/) | Optimization | Open question |
+| [FRL-114](questions/FRL-114/v1/) | [How fast does softmax policy gradient learn without a fixed budget?](questions/FRL-114/v1/) | Optimization | Open question |
+| [FRL-115](questions/FRL-115/v1/) | [How fast can a mean-field policy gradient approach optimal return?](questions/FRL-115/v1/) | Optimization | Open question |
+| [FRL-116](questions/FRL-116/v1/) | [When does signed trajectory regret preserve the free-energy law?](questions/FRL-116/v1/) | Learning theory | Open question |
+| [FRL-117](questions/FRL-117/v1/) | [Can deep TD converge from a wide neighborhood without projecting its weights?](questions/FRL-117/v1/) | Optimization | Conjecture |
+| [FRL-118](questions/FRL-118/v1/) | [Can a policy oracle learn at the square-root rate from duels alone?](questions/FRL-118/v1/) | Learning theory | Open question |
+| [FRL-119](questions/FRL-119/v1/) | [Can one batch of trajectory comparisons avoid the extra dimension cost?](questions/FRL-119/v1/) | Learning theory | Open question |
+| [FRL-120](questions/FRL-120/v1/) | [Which rewards rank every feasible trajectory the same way?](questions/FRL-120/v1/) | Learning theory | Open question |
+| [FRL-121](questions/FRL-121/v1/) | [Does choosing clips after an episode improve reward learning?](questions/FRL-121/v1/) | Learning theory | Open question |
+| [FRL-122](questions/FRL-122/v1/) | [Can a learner train both levels of an option hierarchy without a coverage penalty?](questions/FRL-122/v1/) | Learning theory | Open question |
 
 Open questions and conjectures reflect a dated literature search. A conjecture includes a proposed answer by the original authors. Further evidence may change either label.
 
-[Full edition ZIP](https://frontierrltheory.com/downloads/frontierrl-2026.7.zip) · [Latest complete JSON](https://frontierrltheory.com/downloads/catalogue.json) · [Question index](data/catalogue.json) · [BibTeX](data/sources.bib) · [Verification](VERIFICATION.md) · [Contributing](CONTRIBUTING.md)
+[Full edition ZIP](https://frontierrltheory.com/downloads/frontierrl-2026.8.zip) · [Latest complete JSON](https://frontierrltheory.com/downloads/catalogue.json) · [Question index](data/catalogue.json) · [BibTeX](data/sources.bib) · [Verification](VERIFICATION.md) · [Contributing](CONTRIBUTING.md)
 
 The ZIP includes the complete schema 1 catalogue. From edition 2026.7, the GitHub index uses schema 2. It lists each question’s path and SHA-256 digest alongside the digest of the complete catalogue. Every revision and its sources remain available in this repository.
 

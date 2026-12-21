@@ -1,0 +1,117 @@
+{
+  "context": {
+    "label": "Original formulation · November 2022 preprint, p. 16",
+    "url": "https://arxiv.org/pdf/2211.04974v1#page=16"
+  },
+  "edition": "2026.8",
+  "posed": "2022-11-09",
+  "question": {
+    "boundary": "The learner starts with logged transitions and receives fresh episodes from the environment where it will deploy its policy.",
+    "id": "FRL-106",
+    "lead": "A learner can save new trials by targeting gaps in its old data. Can it retain the same episode bound with polynomial computation even when some feature directions are hard to excite?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>N</mi><mrow><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">n</mi></mrow></msub><mo>≤</mo><msub><mi>ι</mi><mn>0</mn></msub><munderover><mo>∑</mo><mrow><mi>h</mi><mo>=</mo><mn>1</mn></mrow><mi>H</mi></munderover><msubsup><mi>T</mi><mrow><mi mathvariant=\"normal\">o</mi><mn>2</mn><mi mathvariant=\"normal\">o</mi></mrow><mi>h</mi></msubsup><mo stretchy=\"false\">(</mo><msub><mi>D</mi><mrow><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">f</mi><mi mathvariant=\"normal\">f</mi></mrow></msub><mo separator=\"true\">,</mo><mi>ε</mi><mo separator=\"true\">;</mo><msub><mi>β</mi><mn>0</mn></msub><mo stretchy=\"false\">)</mo><mo>+</mo><msub><mi>C</mi><mn>0</mn></msub><msup><mi>ε</mi><mrow><mo>−</mo><mn>8</mn><mi mathvariant=\"normal\">/</mi><mn>5</mn></mrow></msup></mrow><annotation encoding=\"application/x-tex\">N_{\\mathrm{on}}\\le\\iota_0\\sum_{h=1}^H T_{\\mathrm{o2o}}^h(D_{\\mathrm{off}},\\varepsilon;\\beta_0)+C_0\\varepsilon^{-8/5}</annotation></semantics></math>",
+    "meaning": "Use the fixed linear-softmax policy cover from Lemma A.14 of PEDEL, specified implicitly. The benchmark is the least online count for which one attainable covariance, scaled by that count and added to the logged covariance sum, covers each policy’s mean feature vector. The squared Mahalanobis norm must be at most the policy’s squared gap floored at ε², divided by β₀. Use the orders of β, the log factor ι₀ and the polynomial remainder coefficient in published Theorem 2 with inverse minimum eigenvalue omitted. As editorial conventions, use the inverse on the covariance range and charge infinite error outside it. Use polynomial arithmetic time in the explicit finite input, sample counts, 1/ε and log(1/δ).",
+    "page": 9,
+    "paper": "tuning",
+    "progress": [
+      {
+        "id": "FRL-106-E1",
+        "note": "FTPEDEL attains the gap-weighted online episode bound with an additive learning-to-explore term. It enumerates a policy cover and its guarantee depends on the worst stage’s best minimum covariance eigenvalue.",
+        "page": 6,
+        "paper": "tuning",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-106-E2",
+        "note": "PEDEL gives an instance-dependent episode bound for online learning with an empty log. It also enumerates a policy class and explicitly leaves computational efficiency open.",
+        "page": 14,
+        "paper": "onlinefast",
+        "where": "Section 6, Conclusion, with the policy cover in Lemma A.14 on p. 26"
+      },
+      {
+        "id": "FRL-106-E3",
+        "note": "HYRULE gives a terminal-policy guarantee through online regret after a prescribed sample threshold. Its complexity depends on an optimal partition into feature domains.",
+        "page": 8,
+        "paper": "hybridfinal",
+        "where": "Theorem 2 and Corollary 2"
+      },
+      {
+        "id": "FRL-106-E4",
+        "note": "Li and Zhang give a sample-efficient method when a supplied reference value function obeys a separable gap and its inaccuracies have bounded visitation probability.",
+        "page": 12,
+        "paper": "valueadaptation",
+        "where": "Corollary 6.3"
+      }
+    ],
+    "related": [
+      "FRL-105",
+      "FRL-035",
+      "FRL-010"
+    ],
+    "revision": 1,
+    "setup": "Consider an H-stage linear MDP with finite states and actions, a fixed start, known d-dimensional features of Euclidean norm at most one, and unknown linear transitions and reward means with the parameter bounds in Definition 3.1. Rewards lie in [0,1]. The learner receives a free stage-tagged log from this MDP. Given the logged past and current state, action and stage, each logged outcome follows its environment law. The learner can run fresh episodes from the same start. For each stage h, let Ωₕ be the covariances attainable by mixtures of Markov policies. Allow the largest minimum eigenvalue at a stage to be arbitrarily small or zero. For any ε and δ in (0,1/2), require an ε-optimal policy and the episode bound on a single event of probability at least 1−δ.",
+    "status": "Open question",
+    "tex": "N_{\\mathrm{on}}\\le\\iota_0\\sum_{h=1}^H T_{\\mathrm{o2o}}^h(D_{\\mathrm{off}},\\varepsilon;\\beta_0)+C_0\\varepsilon^{-8/5}",
+    "title": "Can efficient fine-tuning work with poorly conditioned features?",
+    "topic": "Learning theory",
+    "where": "Section 6, Improving FTPEDEL, with Definitions 4.1–4.2 on p. 5",
+    "year": 2022
+  },
+  "source_versions": {
+    "hybridfinal": "2024-12",
+    "onlinefast": "2023-07-20",
+    "tuning": "2023-07",
+    "valueadaptation": "2026-10-07"
+  },
+  "sources": {
+    "hybridfinal": {
+      "authors": [
+        "Kevin Tan",
+        "Wei Fan",
+        "Yuting Wei"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 40,
+      "sha256": "d62677299c2a387741e2ee29e0eee0cee6f2714f8b7a49683b857efc05ace1ba",
+      "title": "Hybrid Reinforcement Learning Breaks Sample Size Barriers in Linear MDPs",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/d9251dc20346dffe9b6db86dcc6f8cc9-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "onlinefast": {
+      "authors": [
+        "Andrew Wagenmaker",
+        "Kevin Jamieson"
+      ],
+      "edition": "arXiv 2207.02575v2",
+      "pages": 69,
+      "sha256": "17c06ccbb9d50afe6fa6a8abdd22dd8d92efc716a0a29887868a4192507f0fbb",
+      "title": "Instance-Dependent Near-Optimal Policy Identification in Linear MDPs via Online Experiment Design",
+      "url": "https://arxiv.org/pdf/2207.02575v2",
+      "year": 2023
+    },
+    "tuning": {
+      "authors": [
+        "Andrew Wagenmaker",
+        "Aldo Pacchiano"
+      ],
+      "edition": "ICML 2023",
+      "pages": 39,
+      "sha256": "26b11e592133267ebee917542ba4e880269b71043c828b2a53331cb0c7459cad",
+      "title": "Leveraging Offline Data in Online Reinforcement Learning",
+      "url": "https://proceedings.mlr.press/v202/wagenmaker23a/wagenmaker23a.pdf",
+      "year": 2023
+    },
+    "valueadaptation": {
+      "authors": [
+        "Shangzhe Li",
+        "Weitong Zhang"
+      ],
+      "edition": "arXiv 2604.13966v2",
+      "pages": 62,
+      "sha256": "1fe4f494fc7fe6fc785ecbc86b188191cef080d1eb666ed89ffe1b4b92141ec4",
+      "title": "Provably Efficient Offline-to-Online Value Adaptation with General Function Approximation",
+      "url": "https://arxiv.org/pdf/2604.13966v2",
+      "year": 2026
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "edition": "2026.8",
+  "posed": "2026-11-12",
+  "question": {
+    "boundary": "A sampler that sees only past draws cannot choose the current observation law in response to the draw that enters the current update.",
+    "id": "FRL-091",
+    "lead": "Private randomness can make a small detector more reliable. How quickly does its error shrink with more memory when the data source can see each random draw before choosing what the detector observes?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi mathvariant=\"normal\">lim inf</mi><mo>⁡</mo></mrow><mrow><mi>S</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mo>−</mo><mfrac><mn>1</mn><mi>S</mi></mfrac><mi>log</mi><mo>⁡</mo><msub><mi>e</mi><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">u</mi><mi mathvariant=\"normal\">b</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>S</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\liminf_{S\\to\\infty}-\\frac{1}{S}\\log e_{\\mathrm{pub}}(S)</annotation></semantics></math>",
+    "meaning": "Let e_pub(S) be the infimum over testers of the worst-case limsup time-average error probability over hypotheses and admissible adversaries. Characterize the displayed lower error exponent. Can it always match the private-randomness exponent, one half of log γ? Here γ is the minimum over one law from each set of the largest across-symbol likelihood ratio divided by the smallest. Revealing each draw before its round is the one-round version of the authors’ advance-information question.",
+    "page": 16,
+    "paper": "coinlater",
+    "progress": [
+      {
+        "id": "FRL-091-E1",
+        "note": "Private draws yield an exact memory exponent. For deterministic tests, the authors give achievable exponent bounds for separated Bernoulli intervals.",
+        "page": 6,
+        "paper": "coinlater",
+        "where": "Theorem 1 and Corollary 1, with Theorem 7 on p. 14"
+      },
+      {
+        "id": "FRL-091-E2",
+        "note": "For deterministic machines with independent draws from one of two fixed Bernoulli laws, upper and lower exponent bounds generally differ.",
+        "page": 2,
+        "paper": "coin",
+        "where": "Theorems 1–2"
+      },
+      {
+        "id": "FRL-091-E3",
+        "note": "A sequential test against adaptive sampling attains the optimal pair of error exponents measured in expected sample count, with no fixed budget on internal states.",
+        "page": 4,
+        "paper": "sampleexponents",
+        "where": "Theorem 1"
+      }
+    ],
+    "related": [
+      "FRL-055",
+      "FRL-028",
+      "FRL-048"
+    ],
+    "revision": 1,
+    "setup": "A fixed hidden hypothesis h in {0,1} selects one of two known nonempty closed convex sets of laws on a finite alphabet. Each law has full support. In round t, a fresh independent uniform draw Uₜ on [0,1] is revealed to the tester and to an adversary who knows h. Using that draw, past draws and symbols, and the tester’s state history through the end of round t−1, the adversary chooses the round-t law from the corresponding set. A symbol is then drawn conditionally from that law. Starting from a fixed state, the S-state tester uses a time-invariant update based on its current state, the symbol and Uₜ. Its guess depends on the updated state. Any information the tester keeps beyond the current round counts toward S.",
+    "status": "Open question",
+    "tex": "\\liminf_{S\\to\\infty}-\\frac{1}{S}\\log e_{\\mathrm{pub}}(S)",
+    "title": "Does revealing a learner’s random draws make limited memory more costly?",
+    "topic": "Learning theory",
+    "where": "Section VIII, public random coins and advance information",
+    "year": 2026
+  },
+  "source_versions": {
+    "coin": "2020-05-15",
+    "coinlater": "2026-11-12",
+    "sampleexponents": "2025-11-13"
+  },
+  "sources": {
+    "coin": {
+      "authors": [
+        "Tomer Berg",
+        "Or Ordentlich",
+        "Ofer Shayevitz"
+      ],
+      "edition": "arXiv 2005.07445v1",
+      "pages": 6,
+      "sha256": "0888a77a7c7a511130e917ea635067aa6e24db21d0e7b32a7f7457c92a1380ad",
+      "title": "Binary Hypothesis Testing with Deterministic Finite-Memory Decision Rules",
+      "url": "https://arxiv.org/pdf/2005.07445v1",
+      "year": 2020
+    },
+    "coinlater": {
+      "authors": [
+        "Malhar A. Managoli",
+        "Vinod M. Prabhakaran"
+      ],
+      "edition": "arXiv 2605.12063v2",
+      "pages": 22,
+      "sha256": "b741903317c9d0322014bb7983d27642cd818556f95113fca02b00df155cce48",
+      "title": "Memory Constrained Adversarial Hypothesis Testing",
+      "url": "https://arxiv.org/pdf/2605.12063v2",
+      "year": 2026
+    },
+    "sampleexponents": {
+      "authors": [
+        "Eeshan Modak",
+        "Mayank Bakshi",
+        "Bikash Kumar Dey",
+        "Vinod M. Prabhakaran"
+      ],
+      "edition": "arXiv 2511.10181v1",
+      "pages": 22,
+      "sha256": "9b4e8981a05eb3d35533162872dc83f717a6339356a57c6abb31c59750bd8635",
+      "title": "Sequential Adversarial Hypothesis Testing",
+      "url": "https://arxiv.org/pdf/2511.10181v1",
+      "year": 2025
+    }
+  }
+}
