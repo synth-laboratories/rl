@@ -1,9 +1,17 @@
-# Contributing a published solution
+# Reviews, corrections and submissions
 
-FrontierRL records questions and answers from public research. The library welcomes missing sources, corrections and earlier solutions. The original authors retain credit for their results.
+Please use a pull request or the [correction channel](https://frontierrltheory.com/about#corrections). Include the FRL number, question revision and any affected solution version. GitHub submissions are public. Keep unpublished drafts, personal details, private correspondence, credentials and restricted material out of them. Link to papers instead of uploading them.
 
-A proposed change should identify the FRL number, edition and revision, cite a public paper with a page and theorem, and explain how the assumptions and conclusion match. Include a date, author names, any use of AI and permission for material you contribute. Explain any differences in data access, objective, policy class, cost unit or probability guarantee. A related theorem can change the evidence without settling a question.
+## Earlier work
 
-Use a pull request with citations and a short explanation or the [correction channel](https://frontierrltheory.com/about#corrections). GitHub submissions are public. Keep unpublished drafts, private correspondence, personal details and restricted materials out of submissions. Please link to papers instead of uploading them.
+A paper, preprint, talk, public model output or other dated source can change the priority record. Identify the authors, version, pages or timestamp, and exact result. Compare its assumptions, quantifiers and conclusion with the listed problem. Differences in data access, policy class, cost unit, objective and probability guarantee often matter. Earlier work gets credit even if we also supply a proof.
 
-An editor checks the sources, scope, attribution and rights before updating a record. A merged reference does not imply approval by the original authors. For a substantive correction the archive retains the question ID and increments its revision.
+## Lean submissions
+
+Each submission should answer the whole versioned question. Include the formal target and proof, a short explanation, a mathematical argument, an exercise and answer key, and a comparison with prior work. Give a pinned toolchain, dependency lock, exact replay commands, file hashes and axiom reports. Explain the link between the source, the question, the manuscript and the formal statements. Mark additional assumptions and any steps outside the formalization.
+
+Provide attribution, permission to distribute the submitted files, AI use, model and compute credits and a safe record of the work, including failures and unavailable information. Remove confidential inputs and private reasoning. Model-generated submissions carry no human author byline. The [verification guide](VERIFICATION.md) describes the checks.
+
+## Review
+
+State which question revision and proof hashes you reviewed, any conflicts, the strongest objection, what you tried to falsify and your conclusions. A review of mathematical scope, a successful compilation, a priority assessment and a human technical review are separate records. A serious unresolved objection can place a claim on hold. We preserve previous versions and link corrections to the affected files. A changed proof needs its own review.

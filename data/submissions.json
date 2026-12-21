@@ -1,0 +1,126 @@
+[
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 2,
+    "claim": "Six-state chains can mix exactly in three steps with a one-step squared row norm of 2 and arbitrarily large two-step singular concentration.",
+    "comparison": "Unbounded separation at the first shift. The authors’ broader search for bounds under extra structure remains open.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "OpenAI (GPT-6.3 Astra, GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-21",
+    "directory": "solutions/FRL-025/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-025",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-025/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "0c4b4f291bd681616a926cf2ebd33d2a3f27ecf5c38cfda589d5310071c3b8fd",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "1ccbf5bebf42de8f654c77caad63df0333dd760ab5ed5ad859dfab2acec14829",
+    "theorem": "FrontierRL.Shift.checkedNoConstant",
+    "title": "Six states separate row mixing from singular concentration",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Disproof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 1,
+    "claim": "In a three-step example with one reward feature, replanning loses 1/32 per episode. A rolling forecast counts a payoff beyond the reset.",
+    "comparison": "Full prediction windows and the true policy as comparator. Episode-start commitment is a separate algorithm.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "OpenAI (GPT-6.3 Astra, GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-21",
+    "directory": "solutions/FRL-027/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-027",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-027/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "aa888e146e4289a58112c950a8fabc0d7d03546ea587a398c9710cb7fbdfb759",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "67d5c8ba639caa9e651b887e1dd94de11da6721392fca87b6f275fbb693f2ef2",
+    "theorem": "FrontierRL.Replan.checkedCounterexample",
+    "title": "Linear regret from a rolling successor-feature window",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Disproof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 2,
+    "claim": "A four-state example makes the unique greedy policy worse than the baseline for any interior choice of discount and switching probabilities. Even the target can be uniquely greedy at the baseline.",
+    "comparison": "One greedy deployment with exact values. The counterexample goes beyond failure of a sufficient inequality.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "OpenAI (GPT-6.3 Astra, GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-21",
+    "directory": "solutions/FRL-030/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-030",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-030/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "c8eeeba961a274385475f9d4e468364aba151068747f6e065de8c50fd509b539",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "0ab057593a0267c7f4ba28ccd142c02a1aa41b987d7de722cd5b43f2fa5445f0",
+    "theorem": "FrontierRL.Excursion.checkedBadIteration",
+    "title": "Greedy improvement can fail after repeated excursions",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Disproof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 8,
+    "claim": "With enough codes, every maximizer preserves all optimal action values exactly when states with matching forward and reverse predictions also match under each action.",
+    "comparison": "A finite characterization combining known ideas from predictive sufficiency and control. The original research direction is broader.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "OpenAI (GPT-6.3 Astra, GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-21",
+    "directory": "solutions/FRL-034/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-034",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-034/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "2abfeab9c3b4ba84f1b32f522bd97a9171012cf1388b01bc176680c4e68a39b0",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "8095697a2c5f0a7645e900c9050fafd12fa68c3467b28d5ae124fb1dce2a8c2d",
+    "theorem": "FrontierRL.Lag.checkedAtLag",
+    "title": "An exact test for control after passive prediction",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Characterization",
+    "version": 1
+  }
+]

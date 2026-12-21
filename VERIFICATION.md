@@ -1,15 +1,36 @@
-# Reading and checking a record
+# Checking the evidence
 
-The library is a selective, AI-assisted literature review. Identifiers denote questions. A revision records a change to the question or its evidence. When a record is unchanged, its JSON retains the edition in which that revision appeared. Current downloads label that same record with the current edition. An open label means the review located no matching resolution as of the edition date. A conjecture also has an answer proposed by the authors.
+FrontierRL keeps two kinds of records. [The catalogue](data/catalogue.json) freezes the literature review as of its edition date. The [submissions index](data/submissions.json) lists FrontierRL proofs against exact revisions of those questions. Both the dated question and the later submission remain citable. A Git timestamp records when the archive changed.
 
-A published solution links to the authors’ paper and specifies the unit of cost and the assumptions that matter. This archive summarizes the argument and cites the theorem. It makes no claim to a new proof, independent formal verification or a model score. Git timestamps record archive changes. The research dates in the records refer to the cited work.
+## Integrity
 
-## Reproduce the integrity check
-
-At the root of a checkout, run the following command on macOS or a system with shasum installed.
+From a clean checkout, the following command checks the root manifest, each submission manifest and agreement between the index and the individual records. It uses Python 3.12 and the standard library.
 
 ~~~sh
-shasum -a 256 -c SHA256SUMS
+python3 -B verify.py
 ~~~
 
-The manifest covers each tracked file other than itself. Individual JSON records contain the SHA-256 digests and links for the exact PDFs reviewed. PDF pages start at one. The original sources and their rights stay with their authors and publishers. This repository distributes editorial summaries, equations and citations.
+The root `SHA256SUMS` covers all tracked files except itself. Each submission has an independent manifest for its own directory. The root hashes can also be checked with `shasum -a 256 -c SHA256SUMS`. Compare the Git revision with the one linked on the site. Checksums authenticate files relative to that revision.
+
+## Replaying the proof
+
+Use a system with Git, Python 3.12 and [elan](https://github.com/leanprover/elan) on the path. The following commands fetch the pinned mathlib source and its compiled dependencies, then check every submission. Run them in a fresh archive checkout.
+
+~~~sh
+git clone --filter=blob:none --no-checkout https://github.com/leanprover-community/mathlib4.git mathlib4
+git -C mathlib4 checkout --detach f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+(cd mathlib4 && lake exe cache get)
+python3 -B verify.py --mathlib mathlib4
+~~~
+
+For one proof, append `--question FRL-025` to the final command. An existing build of that same mathlib revision also works. By default elan reads the toolchain file next to each source. The verifier accepts an absolute path to an installed compiler with `--lean`.
+
+Each `lean/Solution.lean` is self-contained apart from Lean 4.24.0 and its pinned imports. Its closing examples check the type of each named declaration against the listed target. The script checks the Lean commit, mathlib commit, dependency lock and package revisions, sets the library search path and invokes Lean at trust level zero with warnings as errors. It requires a clean exit, matches the declared targets and checks the axiom reports against `review/verification.json`. Only `propext`, `Classical.choice` and `Quot.sound` are allowed. The recorded compiler binary digest identifies the original review machine's build. Binaries for other platforms can differ.
+
+Use trusted, unmodified dependencies. A replay relies on the Lean toolchain, imported modules, Git checkout and execution environment. It does not independently rebuild every imported module or establish that a definition captures the intended informal question.
+
+## Scope and attribution
+
+Read the original source and `question.json`, compare definitions with the proof, and check `review/scope.md` for the bridge between them. The scope review identifies any mathematical steps outside the Lean certificate. `review/literature.md` records closest results and limits of the priority search. `traces/` documents the research process and exclusions. Human technical review is pending for these submissions. A successful Lean check establishes a proposition as formalized. Originality, the match to the paper and the usefulness of that proposition are separate judgments.
+
+The historical answers credited to other researchers cite their own papers. Those entries document published work and do not enter the FrontierRL submission count. Their Git links point to the date we archived the evidence. A paper's original date, page number and version are given in its question record, with a hash of the PDF reviewed.
