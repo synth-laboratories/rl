@@ -1,0 +1,96 @@
+{
+  "articles": {
+    "exercise.md": "6e458b7dd576cd6a75c2d67ee5af7f83174dd505ed838408cc80fa51b12dee0e",
+    "manuscript.md": "93a0d6a6eaca7c26fdf14756f364b4c9aecf750920bcbf533820ef2b098f80e4",
+    "review/literature.md": "dbb36f86d6faf75020e69f216c39f81720268715b2aafc2ae1b55fc9ac4dc0da",
+    "review/scope.md": "f8123561ca450aa069e965fc484925036cda0fe825e055ef397c8a4c3e8907f4",
+    "summary.md": "f584549cc241c585bd30360f6da20fe89f662a25a97c256aff3577305ec79178"
+  },
+  "catalogue_sources_sha256": {
+    "actionprediction": "ab1cea06c1b3ec5d15633e97f21f0285132a3d18b158c0c69a865016c61b4d99",
+    "auxiliaryprediction": "a98b25c0ee7b4640037b1c1903ae99fdfc06d0ea5697075ebed769ba11f23684",
+    "multitasklatent": "8153e49f01785ed0834475e2aa2f6cae72b8bfdf801e43fa49c2a62dc46d7264",
+    "singledynamic": "a5b2516aa41018ec9262ceede98317f54148ce283796e07c1e94faa7b435407d"
+  },
+  "coverage": "Direct model-generated research by the project that selected this question. No blinded benchmark run. The record gives completed milestones and scope checks. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "import_closure_modules": 2514,
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "mathlib_modules_rebuilt": 129,
+      "source_sha256": "c18d75b0b9cce4663897f920c670fc40ef18cd708359f47dd78f9af33f9ac9f6"
+    },
+    "inputs": [
+      "dd5b95359ee2f7a72643a63fc6b3adcae6dc3cfecd54375ff4c80e89890945fa"
+    ],
+    "released_source_sha256": "c18d75b0b9cce4663897f920c670fc40ef18cd708359f47dd78f9af33f9ac9f6"
+  },
+  "models": {
+    "exposition": "gpt-6.3-astra",
+    "formalization": [
+      "gpt-6.3-astra",
+      "gpt-6.2-sol"
+    ],
+    "research": [
+      "gpt-6.3-astra",
+      "gpt-6.2-sol"
+    ],
+    "review": "gpt-6.2-sol"
+  },
+  "problem": "FRL-086",
+  "question_source_pdf_sha256": "ab1cea06c1b3ec5d15633e97f21f0285132a3d18b158c0c69a865016c61b4d99",
+  "research": [
+    {
+      "commit": "30fe00b429d423ca7be4f71935aa91a5b62a6027",
+      "file_sha256": "eb788b0e30a77f04c4de272e35b98bfeeccd1cc3427dc391cd21bc69d2144934",
+      "recorded_utc": "2026-12-21T17:58:43+00:00",
+      "stage": "archived revision 1"
+    },
+    {
+      "stage": "written candidate",
+      "work": "Joint profiles, a local-extremum argument and the four-state example."
+    },
+    {
+      "stage": "projector proof",
+      "work": "A conditional classification for a supplied forward flow. A direct escape estimate and an overlap argument replace the analytic gradient inequality."
+    },
+    {
+      "stage": "frame proof",
+      "work": "Lift to frames, verify path uniqueness and the attained maximum, then construct global forward paths using compactness and invariance."
+    }
+  ],
+  "review": [
+    {
+      "assessment": "The finite joint eigenbasis and positive time change match the question. The left side requires zero frame velocity, stability for all orthonormal perturbations and strict loss relative to the attained best score. The proof supplies paths and does not assume away repeated profiles. A two-state stochastic example meets the test.",
+      "date": "2026-12-21",
+      "limitations": "A separate AI reader compared definitions and source equations using the recorded compiler output. This assessment did not rerun the proof. The reader had encountered the question as a comparison in adjacent literature.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "statement"
+    },
+    {
+      "assessment": "Earlier work gives the compression score, stationary equation, examples of local traps and strong signed one-operator results. The search found no complete counterpart of the joint test, including exclusion of stable non-invariant points and the distinct-profile zero-margin case.",
+      "date": "2026-12-21",
+      "limitations": "One reviewer had performed an earlier search. A new search and a separate comparison covered RL, numerical analysis, joint matrix approximation and public AI and formal results. These searches can miss an equivalent result in another formulation.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "earlier work"
+    },
+    {
+      "assessment": "The radial estimate proves escape in finite time from a fixed ball. The overlap estimate also works under simultaneous rotations near repeated profiles. The two-state numbers and the initialization-specific four-state probability agree with the equations. The final texts clarify the first-exit bound and distinguish instability from nonexistence.",
+      "date": "2026-12-21",
+      "limitations": "A separate AI reader checked the written mathematics, examples and final five texts. The examples are not additional Lean endpoints. The paper covers the selected population flow, and human technical review remains pending.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "mathematics and teaching"
+    }
+  ],
+  "version": 1
+}
