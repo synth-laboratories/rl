@@ -1,0 +1,72 @@
+{
+  "edition": "2026.4",
+  "posed": "2026-05-18",
+  "question": {
+    "boundary": "A saving that becomes arbitrarily small as the maximum degree grows would leave the conjecture unresolved. The constant multiplying ε in the exponent must also be independent of ε.",
+    "id": "FRL-044",
+    "lead": "Even a controller with a map must wait for a chance to intervene. If a room can have arbitrarily many exits, does steering a small share of moves still save a power of the map size?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>T</mi><mo stretchy=\"false\">(</mo><mi>G</mi><mo separator=\"true\">,</mo><mi>ε</mi><mo stretchy=\"false\">)</mo><mo>&lt;</mo><msup><mi>n</mi><mrow><mn>2</mn><mo>−</mo><mi>c</mi><mi>ε</mi></mrow></msup></mrow><annotation encoding=\"application/x-tex\">T(G,\\varepsilon)&lt;n^{2-c\\varepsilon}</annotation></semantics></math>",
+    "meaning": "Is there one absolute c greater than zero such that for each fixed ε between zero and one the bound holds for every sufficiently large n and every such graph? The size threshold may depend on ε.",
+    "page": 2,
+    "paper": "infrequent",
+    "progress": [
+      {
+        "id": "FRL-044-E1",
+        "note": "Every graph has a bound of order n raised to 2 plus a vanishing term. Some graphs require more than n raised to 2 − 100ε, divided by 256.",
+        "page": 2,
+        "paper": "infrequent",
+        "where": "Proposition 1"
+      },
+      {
+        "id": "FRL-044-E2",
+        "note": "A bound of order Δn times log cubed n divided by ε saves a power when the degree bound Δ is sufficiently small. For Δ of order n this does not give a subquadratic bound.",
+        "page": 2,
+        "paper": "steerdegree",
+        "where": "Corollary 1.3"
+      }
+    ],
+    "related": [
+      "FRL-004",
+      "FRL-011",
+      "FRL-043"
+    ],
+    "revision": 1,
+    "setup": "Consider every connected simple undirected graph on n vertices. Independently with probability ε each step, a controller selects a neighbor using the graph and the history. All remaining moves choose a neighbor uniformly. Let T be the optimal worst-start expected time to visit every vertex.",
+    "status": "Conjecture",
+    "tex": "T(G,\\varepsilon)<n^{2-c\\varepsilon}",
+    "title": "Does a little steering beat quadratic time on every graph?",
+    "topic": "Exploration",
+    "where": "Conjecture following Proposition 1",
+    "year": 2026
+  },
+  "source_versions": {
+    "infrequent": "2026-05-18",
+    "steerdegree": "2026-07-27"
+  },
+  "sources": {
+    "infrequent": {
+      "authors": [
+        "Boris Bukh",
+        "Quentin Dubroff"
+      ],
+      "edition": "arXiv 2605.18712v1",
+      "pages": 15,
+      "sha256": "e36221193e5fd70f1eec6e3cb24ad232c440110f4ee5c6fd78d20dbd0a79dfc8",
+      "title": "Faster random walks via infrequent steering",
+      "url": "https://arxiv.org/pdf/2605.18712v1",
+      "year": 2026
+    },
+    "steerdegree": {
+      "authors": [
+        "Nathan Tung",
+        "Richard Ueltzen"
+      ],
+      "edition": "arXiv 2607.25016v1",
+      "pages": 8,
+      "sha256": "5fac5186d315cb130a2eb1035eda73362e0567c695d815894cd03df75cdaed3e",
+      "title": "On Efficient Graph Covers and Steered Random Walks",
+      "url": "https://arxiv.org/pdf/2607.25016v1",
+      "year": 2026
+    }
+  }
+}

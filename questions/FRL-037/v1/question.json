@@ -1,0 +1,119 @@
+{
+  "edition": "2026.4",
+  "posed": "2021-02-03",
+  "question": {
+    "boundary": "There is no prescribed positive action gap, coverage bound or assumption of linear values for every policy. A lower bound on computation alone would leave the number of samples unresolved.",
+    "id": "FRL-037",
+    "lead": "A planner can simulate a move again at any state it has already seen. If the best action values are linear in known features, can a small action menu keep planning affordable when a move has several possible outcomes?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msubsup><mi>C</mi><mrow><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">l</mi></mrow><mo>∗</mo></msubsup><mo stretchy=\"false\">(</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>H</mi><mo separator=\"true\">,</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>B</mi><mo separator=\"true\">,</mo><mi>δ</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><msub><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mi>A</mi></msub><mo stretchy=\"false\">(</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>H</mi><mo separator=\"true\">,</mo><mi>B</mi><mo separator=\"true\">,</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">C^*_{\\mathrm{local}}(d,H,A,B,\\delta)\\le \\mathrm{poly}_A(d,H,B,1/\\delta)</annotation></semantics></math>",
+    "meaning": "Is this bound possible for every fixed A? Minimize the worst expected number of simulator calls per decision over planners whose induced policy earns expected return within δ of optimal from every start. The polynomial may depend on A and must be independent of the state count.",
+    "page": 13,
+    "paper": "tensorfirst",
+    "progress": [
+      {
+        "id": "FRL-037-E1",
+        "note": "With a fixed number of actions, deterministic transitions suffice for a polynomial query bound. The exponential lower bound permits a growing number of actions.",
+        "page": 3,
+        "paper": "planfinal",
+        "where": "Theorems 1.1 and 1.2"
+      },
+      {
+        "id": "FRL-037-E2",
+        "note": "The authors single out stochastic transitions and rewards under linear optimal action values. Their general stochastic upper bound uses different features.",
+        "page": 5,
+        "paper": "planfinal",
+        "where": "Section 2, remaining stochastic case"
+      },
+      {
+        "id": "FRL-037-E3",
+        "note": "The number of episodes required by the limited-revisiting guarantee depends on the inverse gap between optimal and inferior actions.",
+        "page": 9,
+        "paper": "rategap",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-037-E4",
+        "note": "Weisz restates the question in terms of the minimax query cost at constant action count, separating it from computational hardness.",
+        "page": 34,
+        "paper": "onplanning",
+        "where": "Chapter 1, printed p. 14, open problem"
+      }
+    ],
+    "related": [
+      "FRL-001",
+      "FRL-010",
+      "FRL-003"
+    ],
+    "revision": 1,
+    "setup": "Fix an action count A ≥ 2. A finite, layered Markov decision process has horizon H, rewards in [0,1] and possibly stochastic rewards and transitions. All optimal action values are inner products of known d-dimensional features of norm at most one with a common unknown vector of norm at most B. The planner sees the features for every action at each state it encounters. It can sample a reward and successor at any such state.",
+    "status": "Open question",
+    "tex": "C^*_{\\mathrm{local}}(d,H,A,B,\\delta)\\le \\mathrm{poly}_A(d,H,B,1/\\delta)",
+    "title": "Can a planner handle randomness with just a few actions?",
+    "topic": "Planning",
+    "where": "Conclusion, final question",
+    "year": 2021
+  },
+  "source_versions": {
+    "onplanning": "2024-02-05",
+    "planfinal": "2022-03",
+    "rategap": "2021-10-18",
+    "tensorfirst": "2021-02-03"
+  },
+  "sources": {
+    "onplanning": {
+      "authors": [
+        "Gellért Weisz"
+      ],
+      "edition": "University College London · Doctoral dissertation",
+      "pages": 192,
+      "sha256": "8bccc53a4b78b38709e54d4863aff038d6d0ff5162ba84e10a511d5b450c39ce",
+      "title": "The Complexity of Reinforcement Learning with Linear Function Approximation",
+      "url": "https://discovery.ucl.ac.uk/id/eprint/10186627/8/Weisz_10186627_Thesis_id_removed.pdf",
+      "year": 2024
+    },
+    "planfinal": {
+      "authors": [
+        "Gellért Weisz",
+        "Csaba Szepesvári",
+        "András György"
+      ],
+      "edition": "ALT 2022 · PMLR 167",
+      "pages": 41,
+      "sha256": "58d150b46150bc5cbda8a8dd34036ed4bd6f9f8d54ef32d40f2a884151e5ae57",
+      "title": "TensorPlan and the Few Actions Lower Bound for Planning in MDPs under Linear Realizability of Optimal Value Functions",
+      "url": "https://proceedings.mlr.press/v167/weisz22a/weisz22a.pdf",
+      "year": 2022
+    },
+    "rategap": {
+      "authors": [
+        "Gen Li",
+        "Yuxin Chen",
+        "Yuejie Chi",
+        "Yuantao Gu",
+        "Yuting Wei"
+      ],
+      "edition": "arXiv 2105.08024v2",
+      "pages": 25,
+      "sha256": "47fbe929c5044b66dd2cdb838ae71c4daed5a33475ec85f0c5af79bffab9aed7",
+      "title": "Sample-Efficient Reinforcement Learning Is Feasible for Linearly Realizable MDPs with Limited Revisiting",
+      "url": "https://arxiv.org/pdf/2105.08024v2",
+      "year": 2021
+    },
+    "tensorfirst": {
+      "authors": [
+        "Gellért Weisz",
+        "Philip Amortila",
+        "Barnabás Janzer",
+        "Yasin Abbasi-Yadkori",
+        "Nan Jiang",
+        "Csaba Szepesvári"
+      ],
+      "edition": "arXiv 2102.02049v1",
+      "pages": 22,
+      "sha256": "e83ff62b5986b16fc7285c20d049f52ae630c79a29bb9b6dcbc2c0796d55e010",
+      "title": "On Query-efficient Planning in MDPs under Linear Realizability of the Optimal State-value Function",
+      "url": "https://arxiv.org/pdf/2102.02049v1",
+      "year": 2021
+    }
+  }
+}

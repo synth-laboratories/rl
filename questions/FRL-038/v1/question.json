@@ -1,0 +1,83 @@
+{
+  "edition": "2026.4",
+  "posed": "2022-07-18",
+  "question": {
+    "boundary": "The expert can be suboptimal. Its actions need not be linear in the given features. The question allows the horizon and action set to grow and does not grant arbitrary access to unseen states.",
+    "id": "FRL-038",
+    "lead": "An agent can retry the last move and see its reward. Asking a teacher for the right action costs extra. How does that cost grow with the number of features needed to describe the teacher’s value?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mover accent=\"true\"><mi mathvariant=\"normal\">Ω</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><msqrt><mi>d</mi></msqrt><mo stretchy=\"false\">)</mo><mtext> </mtext><mo>≤</mo><mtext> </mtext><msub><mi>N</mi><mrow><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">x</mi><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">t</mi></mrow></msub><mtext> </mtext><mo>≤</mo><mtext> </mtext><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><mi>d</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\widetilde\\Omega(\\sqrt d)\\ \\le\\ N_{\\mathrm{expert}}\\ \\le\\ \\widetilde O(d)</annotation></semantics></math>",
+    "meaning": "What is the sharp worst-case dimension dependence, up to logarithms, at constant accuracy and confidence? Count calls to the expert separately from ordinary interactions. Allow polynomially many interactions and make dependence on H, A and B explicit. The lower bound uses ε = 0.01.",
+    "page": 8,
+    "paper": "delphi",
+    "progress": [
+      {
+        "id": "FRL-038-E1",
+        "note": "DELPHI uses O(d log(B/ε)) expert queries and polynomially many environment samples. Its output can use resets to select actions.",
+        "page": 4,
+        "paper": "delphiconf",
+        "where": "Theorem 3.1 and deployment discussion"
+      },
+      {
+        "id": "FRL-038-E2",
+        "note": "The lower bound for a linear expert value grows like √d up to logarithms. A separate linear lower bound uses a linear expert policy.",
+        "page": 8,
+        "paper": "delphiconf",
+        "where": "Theorems 4.1 and 4.3"
+      },
+      {
+        "id": "FRL-038-E3",
+        "note": "On the same hard family, the displayed value features have quadratic dimension in the underlying number of bits. The policy features have linear dimension.",
+        "page": 18,
+        "paper": "delphi",
+        "where": "Appendix B, Lemmas B.1 and B.2"
+      }
+    ],
+    "related": [
+      "FRL-021",
+      "FRL-032",
+      "FRL-037"
+    ],
+    "revision": 1,
+    "setup": "Consider an H-step Markov decision process with A actions and rewards in [0,1]. At the current state the agent can query the action of a deterministic expert. After each transition it can reset to the state just left. The expert’s value is linear in d known features with feature vector norm at most one and coefficient norm at most B. The agent must come within ε of the expert’s expected return from the start with high probability.",
+    "status": "Open question",
+    "tex": "\\widetilde\\Omega(\\sqrt d)\\ \\le\\ N_{\\mathrm{expert}}\\ \\le\\ \\widetilde O(d)",
+    "title": "How often must a learner ask an expert what to do?",
+    "topic": "Imitation learning",
+    "where": "Section 4, discussion of the dimension gap",
+    "year": 2022
+  },
+  "source_versions": {
+    "delphi": "2022-07-18",
+    "delphiconf": "2022-11"
+  },
+  "sources": {
+    "delphi": {
+      "authors": [
+        "Philip Amortila",
+        "Nan Jiang",
+        "Dhruv Madeka",
+        "Dean P. Foster"
+      ],
+      "edition": "arXiv 2207.08342v1",
+      "pages": 25,
+      "sha256": "7cd21f512d69fdc5a3b338e1f47dc735fc7e5e7afa3b97f6a90d7ea14b093264",
+      "title": "A Few Expert Queries Suffices for Sample-Efficient RL with Resets and Linear Value Approximation",
+      "url": "https://arxiv.org/pdf/2207.08342v1",
+      "year": 2022
+    },
+    "delphiconf": {
+      "authors": [
+        "Philip Amortila",
+        "Nan Jiang",
+        "Dhruv Madeka",
+        "Dean P. Foster"
+      ],
+      "edition": "NeurIPS 2022",
+      "pages": 12,
+      "sha256": "9d70d6d04d172eced9fd6e8bcd250f77ea9047d6ce848fdcffac2f21f5f0af3f",
+      "title": "A Few Expert Queries Suffices for Sample-Efficient RL with Resets and Linear Value Approximation",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/bef8e5620c699630405adafaa86cb038-Paper-Conference.pdf",
+      "year": 2022
+    }
+  }
+}

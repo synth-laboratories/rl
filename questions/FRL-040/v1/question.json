@@ -1,0 +1,119 @@
+{
+  "edition": "2026.4",
+  "posed": "2026-10-14",
+  "question": {
+    "boundary": "The rate shown is a benchmark for the authors’ question. Without a coverage condition an entry may never change. The duration of a skill also separates iterations from the actual cost in environment steps.",
+    "id": "FRL-040",
+    "lead": "A skill can last a random number of moves. Updating the value of every skill at every state in each training round gives a rate. What survives when each round updates just part of the table?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">[</mo><mrow><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">p</mi></mrow><mo stretchy=\"false\">(</mo><msub><mi>Q</mi><mi>k</mi></msub><mo>−</mo><msup><mi>Q</mi><mo>∗</mo></msup><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo fence=\"true\">]</mo></mrow><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>k</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\mathbb E\\!\\left[\\mathrm{sp}(Q_k-Q^*)^2\\right]=\\widetilde O(1/k)</annotation></semantics></math>",
+    "meaning": "The authors ask for an asynchronous analysis. Can the synchronous rate above be retained? Here sp is the largest entry minus the smallest, so a common shift has no cost. Specify coverage of the pairs, step sizes and how k rounds translate to simulator calls and primitive steps.",
+    "page": 12,
+    "paper": "optionfirst",
+    "progress": [
+      {
+        "id": "FRL-040-E1",
+        "note": "Multi-step inter-option and intra-option algorithms have inverse-linear mean squared span error up to logarithms with synchronous updates.",
+        "page": 9,
+        "paper": "optionrev",
+        "where": "Theorems 5.1 and 5.2"
+      },
+      {
+        "id": "FRL-040-E2",
+        "note": "An inter-option algorithm has an almost-sure convergence guarantee. That guarantee gives no finite-time error rate.",
+        "page": 27,
+        "paper": "optionas",
+        "where": "Theorem 4.2"
+      },
+      {
+        "id": "FRL-040-E3",
+        "note": "A finite-time result treats single-trajectory updates in an ordinary average-reward decision process with additional self-loops.",
+        "page": 2,
+        "paper": "optionasync",
+        "where": "Section 1, asynchronous lazy Q-learning"
+      },
+      {
+        "id": "FRL-040-E4",
+        "note": "The revised paper retains the question of updating only a subset of estimates per iteration.",
+        "page": 12,
+        "paper": "optionrev",
+        "where": "Section 8"
+      }
+    ],
+    "related": [
+      "FRL-022",
+      "FRL-023",
+      "FRL-039"
+    ],
+    "revision": 1,
+    "setup": "Use a finite state space and a fixed set of options available everywhere. A policy chooses options to maximize long-run reward per primitive step. Rewards lie in [0,1] and durations have bounded second moments. Keep the paper’s single recurrent class and positivity conditions for the chosen multi-step update. Allow only some state-option pairs to receive fresh estimates each round.",
+    "status": "Open question",
+    "tex": "\\mathbb E\\!\\left[\\mathrm{sp}(Q_k-Q^*)^2\\right]=\\widetilde O(1/k)",
+    "title": "How fast do skill values converge when updates are uneven?",
+    "topic": "Optimization",
+    "where": "Section 8, asynchronous updates",
+    "year": 2026
+  },
+  "source_versions": {
+    "optionas": "2024-08-29",
+    "optionasync": "2026-01-29",
+    "optionfirst": "2026-10-14",
+    "optionrev": "2026-12-15"
+  },
+  "sources": {
+    "optionas": {
+      "authors": [
+        "Yi Wan",
+        "Huizhen Yu",
+        "Richard S. Sutton"
+      ],
+      "edition": "arXiv 2408.16262v1",
+      "pages": 53,
+      "sha256": "3af72dc539441e4d7fc1568175569c60cbb3a2367331f1223e07a563115a4f12",
+      "title": "On Convergence of Average-Reward Q-Learning in Weakly Communicating Markov Decision Processes",
+      "url": "https://arxiv.org/pdf/2408.16262v1",
+      "year": 2024
+    },
+    "optionasync": {
+      "authors": [
+        "Zijun Chen",
+        "Zaiwei Chen",
+        "Nian Si",
+        "Shengbo Wang"
+      ],
+      "edition": "arXiv 2601.21301v1",
+      "pages": 64,
+      "sha256": "d2e4096c8d3ce059dbc2a85ea8161fbbddc8f9222f0a9785848b566e54f7ba71",
+      "title": "Achieving ε⁻² Dependence for Average-Reward Q-Learning with a New Contraction Principle",
+      "url": "https://arxiv.org/pdf/2601.21301v1",
+      "year": 2026
+    },
+    "optionfirst": {
+      "authors": [
+        "Kintan Saha",
+        "Ahana Deb",
+        "Anders Jonsson",
+        "Debabrota Basu"
+      ],
+      "edition": "arXiv 2610.20347v1",
+      "pages": 66,
+      "sha256": "52c79f0fce87efd72c70a38fc82ac866cd9e30a7c9bb63cb9d55cf1c3b076276",
+      "title": "Non-asymptotic Convergence of Average-reward Q-learning with Options",
+      "url": "https://arxiv.org/pdf/2610.20347v1",
+      "year": 2026
+    },
+    "optionrev": {
+      "authors": [
+        "Kintan Saha",
+        "Ahana Deb",
+        "Anders Jonsson",
+        "Debabrota Basu"
+      ],
+      "edition": "arXiv 2610.20347v2",
+      "pages": 64,
+      "sha256": "3faa806f07bdfe589d99c26825f5e4ba0b88668823b94d3c1e98126a8efb6d64",
+      "title": "Non-asymptotic Convergence of Average-reward Q-learning with Options",
+      "url": "https://arxiv.org/pdf/2610.20347v2",
+      "year": 2026
+    }
+  }
+}

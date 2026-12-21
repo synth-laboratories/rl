@@ -2,15 +2,23 @@
 
 [Research library](https://frontierrltheory.com/) · [Open questions](https://frontierrltheory.com/?scope=open#questions) · [Results](https://frontierrltheory.com/results) · [Data](https://frontierrltheory.com/data)
 
-Edition 2026.3 · Reviewed 20 Dec 2026
+Edition 2026.4 · Reviewed 21 Dec 2026
 
 Research questions in reinforcement learning, with published results, source locations and the assumptions behind each claim. The papers are the authors’ work. This archive records what those papers establish.
 
-## Published solution
+## Published solutions
 
 [**FRL-003 · Must longer horizons cost more episodes?**](solutions/FRL-003/v2/) · Wang, Du, Yang and Kakade · NeurIPS 2020
 
 With total reward capped at one, the 2020 result rules out a necessary polynomial increase in episodes. Later work removed H from the bound entirely. Each episode still takes H steps.
+
+[**FRL-045 · Can an agent learn temporal goals with no fixed deadline?**](solutions/FRL-045/v1/) · Le, Wagner, Witzman, Rabinovich and Ong · NeurIPS 2024
+
+Yes. A finite reward machine and a sequence of discounted problems suffice for convergence. The learner need not know when its recommendations have become optimal.
+
+[**FRL-046 · Can one trajectory give exponential tails without reversibility?**](solutions/FRL-046/v1/) · Huang and Li · Bernoulli 2026
+
+Yes. Huang and Li prove an exponential tail bound with the singular-value gap in the exponent. The same result handles other starting laws with an extra factor.
 
 ## Questions
 
@@ -52,6 +60,16 @@ With total reward capped at one, the 2020 result rules out a necessary polynomia
 | [FRL-034](questions/FRL-034/v1/) | [When can prediction without action labels preserve optimal action values?](questions/FRL-034/v1/) | Representation learning | Open question |
 | [FRL-035](questions/FRL-035/v1/) | [Can fine-tuning avoid the extra cost of learning where to explore?](questions/FRL-035/v1/) | Exploration | Open question |
 | [FRL-036](questions/FRL-036/v1/) | [Does checking a few possible goals require quadratic exploration?](questions/FRL-036/v1/) | Imitation learning | Conjecture |
+| [FRL-037](questions/FRL-037/v1/) | [Can a planner handle randomness with just a few actions?](questions/FRL-037/v1/) | Planning | Open question |
+| [FRL-038](questions/FRL-038/v1/) | [How often must a learner ask an expert what to do?](questions/FRL-038/v1/) | Imitation learning | Open question |
+| [FRL-039](questions/FRL-039/v1/) | [How many episodes certify a good hierarchy of skills?](questions/FRL-039/v1/) | Exploration | Open question |
+| [FRL-040](questions/FRL-040/v1/) | [How fast do skill values converge when updates are uneven?](questions/FRL-040/v1/) | Optimization | Open question |
+| [FRL-041](questions/FRL-041/v1/) | [When is a fading memory enough to predict future rewards?](questions/FRL-041/v1/) | Partial observability | Open question |
+| [FRL-042](questions/FRL-042/v1/) | [How large a learning rate can TD prediction safely use?](questions/FRL-042/v1/) | Optimization | Open question |
+| [FRL-043](questions/FRL-043/v1/) | [Can occasional control make exploration take linear time?](questions/FRL-043/v1/) | Exploration | Open question |
+| [FRL-044](questions/FRL-044/v1/) | [Does a little steering beat quadratic time on every graph?](questions/FRL-044/v1/) | Exploration | Conjecture |
+| [FRL-045](questions/FRL-045/v1/) | [Can an agent learn temporal goals with no fixed deadline?](questions/FRL-045/v1/) | Planning | Answered |
+| [FRL-046](questions/FRL-046/v1/) | [Can one trajectory give exponential tails without reversibility?](questions/FRL-046/v1/) | Markov chains | Answered |
 
 Open questions and conjectures reflect a dated literature search. A conjecture includes a proposed answer by the original authors. Further evidence may change either label.
 

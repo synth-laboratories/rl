@@ -1,0 +1,83 @@
+{
+  "edition": "2026.4",
+  "posed": "2025-07",
+  "question": {
+    "boundary": "A trace might encode an entire history but put two histories with different expected returns arbitrarily close together. A predictor with bounded sensitivity must respect distances. Irreducible randomness in future rewards is allowed.",
+    "id": "FRL-041",
+    "lead": "Two paths through a maze can look almost identical now but call for different predictions because of a cue many steps ago. Can the environment tell us whether one exponentially weighted memory will preserve that cue?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>z</mi><mi>λ</mi></msub><mo>=</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>λ</mi><mo stretchy=\"false\">)</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mi mathvariant=\"normal\">∞</mi></munderover><msup><mi>λ</mi><mi>k</mi></msup><msub><mi>y</mi><mrow><mo>−</mo><mi>k</mi></mrow></msub><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mn>0</mn><mo>≤</mo><mi>λ</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">z_\\lambda=(1-\\lambda)\\sum_{k=0}^{\\infty}\\lambda^k y_{-k},\\qquad 0\\le\\lambda&lt;1</annotation></semantics></math>",
+    "meaning": "Which conditions on the transition and emission probabilities characterize exact prediction by a Lipschitz function of this trace? For fixed decay λ, discount, reward and Lipschitz bound L, exact prediction means attaining the same population squared error as the full history.",
+    "page": 9,
+    "paper": "traces",
+    "progress": [
+      {
+        "id": "FRL-041-E1",
+        "note": "For decay below one half a sufficiently sensitive readout can match a fixed observation window. Conversely a long enough window can approximate a Lipschitz readout.",
+        "page": 6,
+        "paper": "traces",
+        "where": "Theorems 5.5 and 5.6"
+      },
+      {
+        "id": "FRL-041-E2",
+        "note": "In a T-maze family an accurate trace predictor can have much lower function-class complexity than a window predictor.",
+        "page": 7,
+        "paper": "traces",
+        "where": "Theorem 5.8"
+      },
+      {
+        "id": "FRL-041-E3",
+        "note": "Deterministic hidden dynamics admit a structured linear recurrence for belief logits. Its transition matrix can move information among coordinates.",
+        "page": 4,
+        "paper": "traceother",
+        "where": "Theorem 4.4"
+      }
+    ],
+    "related": [
+      "FRL-014",
+      "FRL-019",
+      "FRL-034"
+    ],
+    "revision": 1,
+    "setup": "Fix the policy. A finite hidden Markov chain generates one-hot observations y and a bounded reward r determined by the observation. Consider a stationary history through time zero. The target is the conditional mean of the discounted sum of rewards starting at the next observation, given the entire history. The predictor sees only the vector below.",
+    "status": "Open question",
+    "tex": "z_\\lambda=(1-\\lambda)\\sum_{k=0}^{\\infty}\\lambda^k y_{-k},\\qquad 0\\le\\lambda<1",
+    "title": "When is a fading memory enough to predict future rewards?",
+    "topic": "Partial observability",
+    "where": "Section 7, final paragraph",
+    "year": 2025
+  },
+  "source_versions": {
+    "traceother": "2026-07",
+    "traces": "2025-07"
+  },
+  "sources": {
+    "traceother": {
+      "authors": [
+        "Yike Zhao",
+        "Onno Eberhard",
+        "Malek Khammassi",
+        "Ali H. Sayed",
+        "Michael Muehlebach"
+      ],
+      "edition": "ICML 2026 · PMLR 306",
+      "pages": 36,
+      "sha256": "4411bb438606aae9ae73d9076c4d1fe2865b7c61dd51f6947f217b3aed5763dd",
+      "title": "Why Linear Recurrent Memory Works in Partially Observable Reinforcement Learning",
+      "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/zhao26j/zhao26j.pdf",
+      "year": 2026
+    },
+    "traces": {
+      "authors": [
+        "Onno Eberhard",
+        "Michael Muehlebach",
+        "Claire Vernade"
+      ],
+      "edition": "ICML 2025 · PMLR 267",
+      "pages": 16,
+      "sha256": "8ecbb4bcbd9dd8ec4e78dc9d133ef66737a4cf1d3992511392e309e46a920b3c",
+      "title": "Partially Observable Reinforcement Learning with Memory Traces",
+      "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/eberhard25a/eberhard25a.pdf",
+      "year": 2025
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "edition": "2026.4",
+  "posed": "2021-10-30",
+  "question": {
+    "boundary": "The result concerns the existence of a learner. Use deterministic stationary outputs on the product in the finite-family argument. The wider class of randomized memoryless policies on page 2 need not be finite. There is no uniform bound here on the time to the last mistake.",
+    "id": "FRL-045",
+    "lead": "A goal such as returning to a charging station infinitely often cannot be judged from a fixed length of play. Can a learner nevertheless approach the best possible chance of satisfying it?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>J</mi><mo stretchy=\"false\">(</mo><msub><mi>π</mi><mi>n</mi></msub><mo stretchy=\"false\">)</mo><mo>⟶</mo><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mi>π</mi></munder><mi>J</mi><mo stretchy=\"false\">(</mo><mi>π</mi><mo stretchy=\"false\">)</mo><mspace width=\"1em\"/><mtext>almost surely</mtext></mrow><annotation encoding=\"application/x-tex\">J(\\pi_n)\\longrightarrow\\sup_\\pi J(\\pi)\\quad\\text{almost surely}</annotation></semantics></math>",
+    "meaning": "Does one algorithm achieve this limit for every such process and formula? The randomness in convergence is over training. The learner need not recognize the last time it makes a suboptimal recommendation.",
+    "page": 22,
+    "paper": "ltlop",
+    "progress": [
+      {
+        "id": "FRL-045-E1",
+        "note": "The revised paper renumbers the question. A uniform finite sample guarantee requires a more restrictive class of formulas.",
+        "page": 22,
+        "paper": "ltlbase",
+        "where": "Open Problem 4 and Theorem 10"
+      },
+      {
+        "id": "FRL-045-E2",
+        "note": "Le and coauthors give an affirmative answer for temporal logic and the larger class of ω-regular objectives.",
+        "page": 9,
+        "paper": "ltlanswer",
+        "where": "Theorem 18"
+      },
+      {
+        "id": "FRL-045-E3",
+        "note": "A finite reward machine tracks events and actions. A policy optimal for its limiting average reward also maximizes the original success probability.",
+        "page": 7,
+        "paper": "ltlavg",
+        "where": "Theorem 12"
+      },
+      {
+        "id": "FRL-045-E4",
+        "note": "The learner solves increasingly accurate discounted problems with discounts tending to one and summable failure probabilities.",
+        "page": 9,
+        "paper": "ltlavg",
+        "where": "Algorithm 1 and Theorems 16 and 18"
+      },
+      {
+        "id": "FRL-045-E5",
+        "note": "The proof uses a finite policy family. Deterministic stationary choices on the finite product of the process and reward machine make that step applicable.",
+        "page": 18,
+        "paper": "ltlavg",
+        "where": "Appendix D, Lemma 22"
+      }
+    ],
+    "related": [
+      "FRL-003",
+      "FRL-014",
+      "FRL-017"
+    ],
+    "revision": 1,
+    "setup": "The learner may step and reset an unknown finite Markov decision process with known states, actions, initial state and labels. A formula in linear temporal logic specifies which infinite sequences of labels count as success. Let J be the success probability under a policy started afresh in this process. After n interactions the learner can report a policy πₙ that may use memory.",
+    "status": "Answered",
+    "tex": "J(\\pi_n)\\longrightarrow\\sup_\\pi J(\\pi)\\quad\\text{almost surely}",
+    "title": "Can an agent learn temporal goals with no fixed deadline?",
+    "topic": "Planning",
+    "where": "Open Problem 3 in the first version",
+    "year": 2021
+  },
+  "source_versions": {
+    "ltlanswer": "2024-10-16",
+    "ltlavg": "2024-12",
+    "ltlbase": "2022-05-30",
+    "ltlop": "2021-10-30"
+  },
+  "sources": {
+    "ltlanswer": {
+      "authors": [
+        "Xuan-Bach Le",
+        "Dominik Wagner",
+        "Leon Witzman",
+        "Alexander Rabinovich",
+        "Luke Ong"
+      ],
+      "edition": "arXiv 2410.12175v1",
+      "pages": 23,
+      "sha256": "884e0ab164050d0f5851f6ce5d4cb176688305af7e521f5245396787457f3f1d",
+      "title": "Reinforcement Learning with LTL and ω-Regular Objectives via Optimality-Preserving Translation to Average Rewards",
+      "url": "https://arxiv.org/pdf/2410.12175v1",
+      "year": 2024
+    },
+    "ltlavg": {
+      "authors": [
+        "Xuan-Bach Le",
+        "Dominik Wagner",
+        "Leon Witzman",
+        "Alexander Rabinovich",
+        "Luke Ong"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 24,
+      "sha256": "08af2db4a0868431cfaff256462206be64b9cb8c4499902387a90e73be58eb4a",
+      "title": "Reinforcement Learning with LTL and ω-Regular Objectives via Optimality-Preserving Translation to Average Rewards",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/d4857f724cc1af4c8f1e18032426aa2e-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "ltlbase": {
+      "authors": [
+        "Rajeev Alur",
+        "Suguman Bansal",
+        "Osbert Bastani",
+        "Kishor Jothimurugan"
+      ],
+      "edition": "arXiv 2111.00272v3",
+      "pages": 27,
+      "sha256": "83969981d53f09adb6cfc490da5bc7857eba3aff83c32f602328649de079bd5c",
+      "title": "A Framework for Transforming Specifications in Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2111.00272v3",
+      "year": 2022
+    },
+    "ltlop": {
+      "authors": [
+        "Rajeev Alur",
+        "Suguman Bansal",
+        "Osbert Bastani",
+        "Kishor Jothimurugan"
+      ],
+      "edition": "arXiv 2111.00272v1",
+      "pages": 25,
+      "sha256": "201f6937ce2229e0f40faac42c628eadd459d7ec6dd6e67272f5ec979cfa6df7",
+      "title": "A Framework for Transforming Specifications in Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2111.00272v1",
+      "year": 2021
+    }
+  }
+}

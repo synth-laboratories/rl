@@ -1,0 +1,107 @@
+{
+  "edition": "2026.4",
+  "posed": "2024-12-17",
+  "question": {
+    "boundary": "The controller can select any neighbor only on the steps it controls. A walk that always chooses between two sampled neighbors has different information and different actions.",
+    "id": "FRL-043",
+    "lead": "An explorer usually takes a random exit. On a fixed fraction of moves it can choose the exit. If every room has only a few doors, can the explorer see the whole map in a constant number of moves per room on average?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>T</mi><mo stretchy=\"false\">(</mo><mi>G</mi><mo separator=\"true\">,</mo><mi>ε</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>C</mi><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">Δ</mi><mo separator=\"true\">,</mo><mi>ε</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><mi>n</mi></mrow><annotation encoding=\"application/x-tex\">T(G,\\varepsilon)\\le C(\\Delta,\\varepsilon)\\,n</annotation></semantics></math>",
+    "meaning": "Does this hold for every fixed positive ε below one and every fixed degree bound Δ, with a constant independent of graph size and shape? At least n − 1 moves are necessary.",
+    "page": 33,
+    "paper": "steerfirst",
+    "progress": [
+      {
+        "id": "FRL-043-E1",
+        "note": "Bounded-degree regular expanders admit linear expected cover time. Problem 4.2 on page 11 asks for all bounded-degree graphs.",
+        "page": 4,
+        "paper": "steering",
+        "where": "Corollary 1.7"
+      },
+      {
+        "id": "FRL-043-E2",
+        "note": "A uniform polynomial bound on the number of vertices in balls of each radius also suffices for linear time.",
+        "page": 3,
+        "paper": "infrequent",
+        "where": "Proposition 5"
+      },
+      {
+        "id": "FRL-043-E3",
+        "note": "The general bound is proportional to Δ times n times the cube of log n, divided by ε.",
+        "page": 2,
+        "paper": "steerdegree",
+        "where": "Corollary 1.3"
+      }
+    ],
+    "related": [
+      "FRL-004",
+      "FRL-011",
+      "FRL-044"
+    ],
+    "revision": 1,
+    "setup": "Take any finite connected simple undirected graph on n vertices with maximum degree at most Δ. Independently at each step, a controller chooses a neighbor with probability ε. Otherwise the walk moves to a uniformly random neighbor. The controller knows the graph and may use the full history. Measure expected time to visit every vertex, optimized over strategies and taken in the worst starting position.",
+    "status": "Open question",
+    "tex": "T(G,\\varepsilon)\\le C(\\Delta,\\varepsilon)\\,n",
+    "title": "Can occasional control make exploration take linear time?",
+    "topic": "Exploration",
+    "where": "Open Problem 2",
+    "year": 2024
+  },
+  "source_versions": {
+    "infrequent": "2026-05-18",
+    "steerdegree": "2026-07-27",
+    "steerfirst": "2024-12-17",
+    "steering": "2026-01"
+  },
+  "sources": {
+    "infrequent": {
+      "authors": [
+        "Boris Bukh",
+        "Quentin Dubroff"
+      ],
+      "edition": "arXiv 2605.18712v1",
+      "pages": 15,
+      "sha256": "e36221193e5fd70f1eec6e3cb24ad232c440110f4ee5c6fd78d20dbd0a79dfc8",
+      "title": "Faster random walks via infrequent steering",
+      "url": "https://arxiv.org/pdf/2605.18712v1",
+      "year": 2026
+    },
+    "steerdegree": {
+      "authors": [
+        "Nathan Tung",
+        "Richard Ueltzen"
+      ],
+      "edition": "arXiv 2607.25016v1",
+      "pages": 8,
+      "sha256": "5fac5186d315cb130a2eb1035eda73362e0567c695d815894cd03df75cdaed3e",
+      "title": "On Efficient Graph Covers and Steered Random Walks",
+      "url": "https://arxiv.org/pdf/2607.25016v1",
+      "year": 2026
+    },
+    "steerfirst": {
+      "authors": [
+        "Sam Olesker-Taylor",
+        "Thomas Sauerwald",
+        "John Sylvester"
+      ],
+      "edition": "arXiv 2412.13109v1",
+      "pages": 37,
+      "sha256": "cfb31695748cc6fef1811f760ff762957dff060837b42f7aabe1805cb58b06d4",
+      "title": "Time-Biased Random Walks and Robustness of Expanders",
+      "url": "https://arxiv.org/pdf/2412.13109v1",
+      "year": 2024
+    },
+    "steering": {
+      "authors": [
+        "Sam Olesker-Taylor",
+        "Thomas Sauerwald",
+        "John Sylvester"
+      ],
+      "edition": "SODA 2026 · Accepted manuscript",
+      "pages": 14,
+      "sha256": "c8487f0dfff0d1934e3b5946f681f47db70e82f64bbdd9505165a1da8244aa63",
+      "title": "Time-Biased Random Walks and Robustness of Expanders",
+      "url": "https://api.repository.cam.ac.uk/server/api/core/bitstreams/32740bdd-e2af-42e8-bf37-f5063283bc87/content",
+      "year": 2026
+    }
+  }
+}
