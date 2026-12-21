@@ -1,0 +1,111 @@
+{
+  "context": {
+    "label": "Original formulation · arXiv v1, p. 8",
+    "url": "https://arxiv.org/pdf/2205.11140v1#page=8"
+  },
+  "edition": "2026.11",
+  "posed": "2022-05-23",
+  "question": {
+    "boundary": "The feedback is one comparison of two newly observed trajectories in an unknown linear-mixture MDP. Scalar rewards or a supplied transition kernel would change the learning problem.",
+    "id": "FRL-201",
+    "lead": "A learner observes two complete trajectories and one judgment comparing them. Current regret bounds grow with episode length even when the number of unknown model parameters stays fixed.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">g</mi></mrow><mo stretchy=\"false\">(</mo><mi>K</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mo stretchy=\"false\">(</mo><msub><mi>d</mi><mi>P</mi></msub><mo>+</mo><msub><mi>d</mi><mi>T</mi></msub><mo stretchy=\"false\">)</mo><msqrt><mi>K</mi></msqrt><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\mathrm{Reg}(K)\\le \\widetilde O\\!\\left((d_P+d_T)\\sqrt K\\right)</annotation></semantics></math>",
+    "meaning": "Can this bound hold with probability at least one minus delta uniformly over the stated class, with at most logarithmic dependence on H? Chen and colleagues conjecture that the extra square-root horizon factor can be improved. The displayed rate is the endpoint of their gap.",
+    "page": 8,
+    "paper": "preferenceplanning",
+    "progress": [
+      {
+        "id": "FRL-201-E1",
+        "note": "Optimistic planning gives this dimension dependence with an additional square-root horizon factor on the transition term.",
+        "page": 6,
+        "paper": "preferenceplanning",
+        "where": "Corollary 4.2"
+      },
+      {
+        "id": "FRL-201-E2",
+        "note": "The worst-case lower bound grows as the sum of the transition and comparison dimensions times the square root of the number of rounds.",
+        "page": 7,
+        "paper": "preferenceplanning",
+        "where": "Corollary 4.6"
+      },
+      {
+        "id": "FRL-201-E3",
+        "note": "Variance-adaptive learning attains horizon-free regret for homogeneous linear-mixture dynamics with scalar Markov rewards of bounded total return.",
+        "page": 13,
+        "paper": "varianceadaptivemixture",
+        "where": "Corollary 3.4"
+      },
+      {
+        "id": "FRL-201-E4",
+        "note": "A dual eluder dimension gives square-root round dependence for trajectory comparisons. Its linear MDP specialization still has polynomial horizon dependence and uses a known link on scalar returns.",
+        "page": 8,
+        "paper": "episodicdualed",
+        "where": "Theorem 4.1 and Proposition 4.2"
+      }
+    ],
+    "related": [
+      "FRL-070",
+      "FRL-118",
+      "FRL-169"
+    ],
+    "revision": 1,
+    "setup": "Use a horizon-H MDP with a fixed start and unknown time-homogeneous linear-mixture dynamics. For each state-action pair, weighting and summing the known d_P-dimensional successor features by any [0,1]-valued state function gives a vector of norm at most one. In each of K rounds the learner chooses two history-dependent policies, observes both independent rollouts and receives one Bernoulli comparison. The win probability is linear in known d_T-dimensional pair features and reverses to its complement if the pair is swapped. Use the norm bounds of Remarks 3.5 and 3.7. Let T(pi,pi') be the average win probability. Assume some pi* has T(pi*,pi) at least one half against every policy. Regret sums T(pi*,pi) minus one half over both policies in each round.",
+    "status": "Open question",
+    "tex": "\\mathrm{Reg}(K)\\le \\widetilde O\\!\\left((d_P+d_T)\\sqrt K\\right)",
+    "title": "Can learning from trajectory comparisons avoid the extra horizon cost?",
+    "topic": "Learning theory",
+    "where": "Section 6, first open problem, referring to Corollaries 4.2 and 4.6",
+    "year": 2022
+  },
+  "source_versions": {
+    "episodicdualed": "2026-07",
+    "preferenceplanning": "2022-07",
+    "varianceadaptivemixture": "2023-07"
+  },
+  "sources": {
+    "episodicdualed": {
+      "authors": [
+        "Chenjie Mao",
+        "Yi Fan",
+        "Ning Zhang",
+        "Chongjie Zhang"
+      ],
+      "edition": "ICML 2026",
+      "pages": 33,
+      "sha256": "bd6aa7bd7bfd76e745f0c4defd85e8ffc31142b1e39c6559476d6cdde30afa18",
+      "title": "Rethinking the Hardness of PbRL: A Provable General Regret Bound",
+      "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/mao26a/mao26a.pdf",
+      "year": 2026
+    },
+    "preferenceplanning": {
+      "authors": [
+        "Xiaoyu Chen",
+        "Han Zhong",
+        "Zhuoran Yang",
+        "Zhaoran Wang",
+        "Liwei Wang"
+      ],
+      "edition": "ICML 2022",
+      "pages": 21,
+      "sha256": "81a092d2ef7768626ca49b568e3fb28aa2d34fc675bf7860af03512594a753e8",
+      "title": "Human-in-the-loop: Provably Efficient Preference-based Reinforcement Learning with General Function Approximation",
+      "url": "https://proceedings.mlr.press/v162/chen22ag/chen22ag.pdf",
+      "year": 2022
+    },
+    "varianceadaptivemixture": {
+      "authors": [
+        "Heyang Zhao",
+        "Jiafan He",
+        "Dongruo Zhou",
+        "Tong Zhang",
+        "Quanquan Gu"
+      ],
+      "edition": "COLT 2023",
+      "pages": 44,
+      "sha256": "d2352c85555cff9151670b40f91f51c84d63fa8ff0953c966e8d22a66e1f6795",
+      "title": "Variance-Dependent Regret Bounds for Linear Bandits and Reinforcement Learning: Adaptivity and Computational Efficiency",
+      "url": "https://proceedings.mlr.press/v195/zhao23a/zhao23a.pdf",
+      "year": 2023
+    }
+  }
+}

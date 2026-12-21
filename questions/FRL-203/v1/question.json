@@ -1,0 +1,87 @@
+{
+  "context": {
+    "label": "Original formulation · September 2026 preprint, p. 11",
+    "url": "https://arxiv.org/pdf/2609.33291v1#page=11"
+  },
+  "edition": "2026.11",
+  "posed": "2026-09-27",
+  "question": {
+    "boundary": "The same learned policy must satisfy all reward guarantees on one high-probability event. Each reward may credit a different response from the list.",
+    "id": "FRL-203",
+    "lead": "A learner can submit several responses and receive credit for the best one. How many demonstrations does it need when a single learned policy must match a demonstrator under every candidate scoring rule?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mfrac><mrow><mi>log</mi><mo>⁡</mo><mi>N</mi></mrow><mrow><mi>ϵ</mi><mi>log</mi><mo>⁡</mo><mi>k</mi></mrow></mfrac><mtext>  </mtext><mo>≲</mo><mtext>  </mtext><msup><mi>m</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mi>N</mi><mo separator=\"true\">,</mo><mi>k</mi><mo separator=\"true\">,</mo><mi>ϵ</mi><mo stretchy=\"false\">)</mo><mtext>  </mtext><mo>≲</mo><mtext>  </mtext><mfrac><mrow><mi>log</mi><mo>⁡</mo><mi>N</mi></mrow><mi>ϵ</mi></mfrac></mrow><annotation encoding=\"application/x-tex\">\\frac{\\log N}{\\epsilon\\log k}\\;\\lesssim\\; m^*(N,k,\\epsilon)\\;\\lesssim\\;\\frac{\\log N}{\\epsilon}</annotation></semantics></math>",
+    "meaning": "Determine the sharp dependence on k between these bounds. The authors ask about tolerances beyond the range of their matching robust lower bound. The displayed specialization fixes the confidence and accuracy range and allows any demonstrator.",
+    "page": 14,
+    "paper": "singletomultiple",
+    "progress": [
+      {
+        "id": "FRL-203-E1",
+        "note": "At constant confidence, order log N over ε demonstrations suffice for the simultaneous criterion. A matching worst-case lower bound holds when ε is at most 1/(384k).",
+        "page": 7,
+        "paper": "singletomultiple",
+        "where": "Theorems 2.4 and 2.5, Equations (1) and (2)"
+      },
+      {
+        "id": "FRL-203-E2",
+        "note": "At constant confidence, the sharp dependence for a single fixed evaluation reward is log N over ε log k. Its lower bound also applies to the simultaneous criterion.",
+        "page": 6,
+        "paper": "singletomultiple",
+        "where": "Theorem 2.2 and comparison with Theorem 2.1 on p. 5, with exact accuracy range on p. 24"
+      },
+      {
+        "id": "FRL-203-E3",
+        "note": "With demonstrations optimal for a single fixed evaluation reward, a joint list of k responses gives a logarithmic improvement in the demonstration bound.",
+        "page": 29,
+        "paper": "correctdemoresponses",
+        "where": "Appendix F, Theorem 7 and the statistical lower bound in Theorem 10 on p. 33"
+      }
+    ],
+    "related": [
+      "FRL-083",
+      "FRL-121",
+      "FRL-163"
+    ],
+    "revision": 1,
+    "setup": "The learner knows a class of N reward functions from context–response pairs to [0,1]. It receives independent pairs from an unknown context law and an arbitrary unknown demonstrator, with no reward feedback. On a fresh context, its learned policy generates a joint list of k possibly dependent responses. For each reward r, let Vᵣ be the demonstrator’s expected reward from one response and Wᵣ the learner’s expected best reward in its list. Let m* be the worst-case sample threshold over all such classes for guaranteeing sup over r of Vᵣ−Wᵣ at most ε for every context law and demonstrator, with probability at least 31/32 over demonstrations and training randomness. Take k≥128, N≥2k² and 1/k≤ε≤1/128.",
+    "status": "Open question",
+    "tex": "\\frac{\\log N}{\\epsilon\\log k}\\;\\lesssim\\; m^*(N,k,\\epsilon)\\;\\lesssim\\;\\frac{\\log N}{\\epsilon}",
+    "title": "How much can extra responses reduce the data needed to match several rewards at once?",
+    "topic": "Imitation learning",
+    "where": "Section 4, Discussion, sharp robust dependence on the number of responses",
+    "year": 2026
+  },
+  "source_versions": {
+    "correctdemoresponses": "2026-04",
+    "singletomultiple": "2026-10-13"
+  },
+  "sources": {
+    "correctdemoresponses": {
+      "authors": [
+        "Nirmit Joshi",
+        "Gene Li",
+        "Siddharth Bhandari",
+        "Shiva Prasad Kasiviswanathan",
+        "Cong Ma",
+        "Nathan Srebro"
+      ],
+      "edition": "ICLR 2026",
+      "pages": 33,
+      "sha256": "e8df5ded7ceaf5d53e318aa151b1f96ce47649bcef50d1f61a880622a5517171",
+      "title": "Learning to Answer from Correct Demonstrations",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/4975dfc24b3fd21d069842c90dd07c91-Paper-Conference.pdf",
+      "year": 2026
+    },
+    "singletomultiple": {
+      "authors": [
+        "Chandramauli Chakraborty",
+        "Cong Ma"
+      ],
+      "edition": "arXiv 2609.33291v2",
+      "pages": 46,
+      "sha256": "830e550e42022d70cbb66f30826023d500fea384e9dc1a0a8778d1342a1643eb",
+      "title": "The Statistical Benefits of Multiple Responses for Learning from Demonstrations",
+      "url": "https://arxiv.org/pdf/2609.33291v2",
+      "year": 2026
+    }
+  }
+}

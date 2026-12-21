@@ -1,0 +1,108 @@
+{
+  "context": {
+    "label": "Original formulation · October 2024 preprint, p. 7",
+    "url": "https://arxiv.org/pdf/2410.13067v1#page=7"
+  },
+  "edition": "2026.11",
+  "posed": "2024-10-16",
+  "question": {
+    "boundary": "A guarantee for the fast iterate measured against the equilibrium associated with the current slow iterate would use a different error target.",
+    "id": "FRL-197",
+    "lead": "Gradient TD methods can update a value estimate and a faster auxiliary estimate from the same trajectory. Does the fast estimate pay an extra variance cost when the two updates run at very different speeds?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mi mathvariant=\"normal\">∥</mi><msub><mover accent=\"true\"><mi>y</mi><mo>ˉ</mo></mover><mi>N</mi></msub><mo>−</mo><msup><mi>y</mi><mo>⋆</mo></msup><msubsup><mi mathvariant=\"normal\">∥</mi><mn>2</mn><mn>2</mn></msubsup><mtext> </mtext><mo>≤</mo><mtext> </mtext><mi>C</mi><mo stretchy=\"false\">(</mo><msup><mi>β</mi><mn>2</mn></msup><mo>+</mo><msup><mi>N</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\mathbb E\\|\\bar y_N-y^\\star\\|_2^2\\ \\le\\ C(\\beta^2+N^{-1})</annotation></semantics></math>",
+    "meaning": "Does one finite C work for all admissible step pairs and all window lengths N≥1 on a fixed instance, including when β²/α grows without bound? The target is the fast component of the joint fixed point.",
+    "page": 6,
+    "paper": "kwontail",
+    "progress": [
+      {
+        "id": "FRL-197-E1",
+        "note": "The slow tail average has a step-size-independent coefficient on its inverse-window term. The corresponding fast bound includes an extra β/√α in that coefficient.",
+        "page": 6,
+        "paper": "kwontail",
+        "where": "Theorem 3.5"
+      },
+      {
+        "id": "FRL-197-E2",
+        "note": "At stationarity the fast iterate has variance at most of order β. This controls fluctuations at a single time.",
+        "page": 5,
+        "paper": "kwontail",
+        "where": "Theorem 3.3"
+      },
+      {
+        "id": "FRL-197-E3",
+        "note": "For linear updates with Markov noise, last-iterate mean-square errors track the two individual step sizes. The fast error here is relative to its equilibrium at the current slow iterate.",
+        "page": 6,
+        "paper": "kaledintwostep",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-197-E4",
+        "note": "Under a two-clock coupling assumption, this nonlinear result controls the effect of initialization on the mean of the tail average. Bounding mean-square fluctuations about that mean remains a separate task.",
+        "page": 9,
+        "paper": "madhutwoscale",
+        "where": "Theorem 3"
+      }
+    ],
+    "related": [
+      "FRL-042",
+      "FRL-061",
+      "FRL-080"
+    ],
+    "revision": 1,
+    "setup": "Let x and y subtract α and β times their sampled affine drifts, respectively. Block i has mean drift Jᵢ₁x + Jᵢ₂y + bᵢ and a noise term affine in (x,y). The noise coefficients are bounded and have mean zero under the stationary law of one exogenous, uniformly geometrically mixing chain on a countable space, as in Assumptions 2 and 3. Let −J₂₂ and −(J₁₁−J₁₂J₂₂⁻¹J₂₁) be Hurwitz and let (x*,y*) solve both mean equations. Start with finite fourth moments and use constant steps satisfying both mixing and separation conditions in Assumption 4. Burn in for the deterministic time required in Appendix B.3.1. For clarity, average exactly N consecutive fast iterates after burn-in with weight 1/N each.",
+    "status": "Open question",
+    "tex": "\\mathbb E\\|\\bar y_N-y^\\star\\|_2^2\\ \\le\\ C(\\beta^2+N^{-1})",
+    "title": "Can averaging remove the penalty for using two learning rates?",
+    "topic": "Optimization",
+    "where": "Section 3.3.1, discussion after Theorem 3.5",
+    "year": 2024
+  },
+  "source_versions": {
+    "kaledintwostep": "2020-07",
+    "kwontail": "2025-05",
+    "madhutwoscale": "2026-10-07"
+  },
+  "sources": {
+    "kaledintwostep": {
+      "authors": [
+        "Maxim Kaledin",
+        "Eric Moulines",
+        "Alexey Naumov",
+        "Vladislav Tadic",
+        "Hoi-To Wai"
+      ],
+      "edition": "COLT 2020",
+      "pages": 60,
+      "sha256": "141780ea7a00dee506411c6022e1db533a29718d46be33b9ea04a30e84a31c52",
+      "title": "Finite Time Analysis of Linear Two-timescale Stochastic Approximation with Markovian Noise",
+      "url": "https://proceedings.mlr.press/v125/kaledin20a/kaledin20a.pdf",
+      "year": 2020
+    },
+    "kwontail": {
+      "authors": [
+        "Jeongyeol Kwon",
+        "Luke Dotson",
+        "Yudong Chen",
+        "Qiaomin Xie"
+      ],
+      "edition": "AISTATS 2025",
+      "pages": 33,
+      "sha256": "3e4174cde929956bd2c8175790abd85ccfec454dd67fb46dc1897624717f8029",
+      "title": "Two-Timescale Linear Stochastic Approximation: Constant Stepsizes Go a Long Way",
+      "url": "https://raw.githubusercontent.com/mlresearch/v258/main/assets/kwon25a/kwon25a.pdf",
+      "year": 2025
+    },
+    "madhutwoscale": {
+      "authors": [
+        "A.Ch. Madhusudanarao",
+        "Rahul Singh"
+      ],
+      "edition": "arXiv 2610.10246v1",
+      "pages": 70,
+      "sha256": "80bd6c76467b1077f407bd93b89cfa0b8d4fbdc3fb83b7576141d04f15638680",
+      "title": "Stationary Bias and Extrapolation in Nonlinear Two-Timescale Stochastic Approximation",
+      "url": "https://arxiv.org/pdf/2610.10246v1",
+      "year": 2026
+    }
+  }
+}

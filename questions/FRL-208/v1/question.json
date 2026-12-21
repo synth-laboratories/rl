@@ -1,0 +1,125 @@
+{
+  "context": {
+    "label": "Original formulation · May 2026 preprint, p. 4",
+    "url": "https://arxiv.org/pdf/2605.07537v1#page=4"
+  },
+  "edition": "2026.11",
+  "posed": "2026-05-08",
+  "question": {
+    "boundary": "Replacing the explicit tables by circuits, allowing an unbounded horizon, or fixing a numerical gap next to the threshold changes the decision problem.",
+    "id": "FRL-208",
+    "lead": "A finite horizon can be very long even when it takes only a few bits to specify. How hard is it to decide whether a partially observed controller can attain a given return in that many steps?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mtext>Decide whether </mtext><mspace width=\"1em\"/><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mi>π</mi></munder><msubsup><mi mathvariant=\"double-struck\">E</mi><msub><mi>s</mi><mn>0</mn></msub><mi>π</mi></msubsup><mtext> ⁣</mtext><mrow><mo fence=\"true\">[</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><mi>k</mi></munderover><mi>r</mi><mo stretchy=\"false\">(</mo><msub><mi>S</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo fence=\"true\">]</mo></mrow><mo>≥</mo><mi>λ</mi><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi>k</mi><mtext> encoded in binary</mtext><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\text{Decide whether }\\quad \\sup_\\pi\\mathbb E^\\pi_{s_0}\\!\\left[\\sum_{t=0}^{k}r(S_t)\\right]\\ge\\lambda,\\qquad k\\text{ encoded in binary}.</annotation></semantics></math>",
+    "meaning": "Determine the complexity of the exact threshold decision. The single known start retains the ordinary POMDP case singled out in the authors’ discussion of horizon encoding. A time bound stated only in the numerical value of k may be exponential in the length of its encoding.",
+    "page": 5,
+    "paper": "binaryhorizon",
+    "progress": [
+      {
+        "id": "FRL-208-E1",
+        "note": "With a unary horizon the problem is PSPACE-complete, and their single-start hardness already holds with a promise gap. Applying their unary algorithm after expanding a binary horizon gives an EXPSPACE upper bound.",
+        "page": 7,
+        "paper": "binaryhorizon",
+        "where": "Theorem 1 and Lemma 4"
+      },
+      {
+        "id": "FRL-208-E2",
+        "note": "Sure safety in an explicit POMDP is EXPTIME-complete. Testing for zero total cost over 2 to the power of the number of states captures sure safety, so the binary-horizon threshold problem is EXPTIME-hard.",
+        "page": 9,
+        "paper": "partialobsafety",
+        "where": "Theorem 1 and belief-support construction on pp. 8–9"
+      },
+      {
+        "id": "FRL-208-E3",
+        "note": "For circuits that encode the states and dynamics, deciding whether a history-dependent policy has positive expected payoff over a long horizon is EXPSPACE-complete. Those circuits can describe exponentially many states.",
+        "page": 34,
+        "paper": "finitespaceclass",
+        "where": "Theorem 5.5(2), with the representation in Section 5 on p. 32"
+      },
+      {
+        "id": "FRL-208-E4",
+        "note": "With fully observed states and a binary horizon, deciding if a given first action is optimal is EXPTIME-complete. The authors separately ask for the complexity of comparing the optimal expected reward to a specified threshold.",
+        "page": 12,
+        "paper": "valueiterationbinary",
+        "where": "Theorem 9 and §5, with the problem definitions on pp. 6–7"
+      }
+    ],
+    "related": [
+      "FRL-017",
+      "FRL-087",
+      "FRL-089"
+    ],
+    "revision": 1,
+    "setup": "The input tabulates a finite POMDP with a single known initial state s₀, rational transition probabilities, a deterministic observation label for each state, and an integer reward for each state. These tables apply at every time. A policy chooses an action distribution from the history of actions and observations. The horizon k is the number of transitions and is encoded in binary. The payoff sums the rewards of all k+1 visited states, including both endpoints. The exact decision uses a rational threshold λ. Complexity is measured in the length of the complete input.",
+    "status": "Open question",
+    "tex": "\\text{Decide whether }\\quad \\sup_\\pi\\mathbb E^\\pi_{s_0}\\!\\left[\\sum_{t=0}^{k}r(S_t)\\right]\\ge\\lambda,\\qquad k\\text{ encoded in binary}.",
+    "title": "How hard is POMDP planning when the horizon is written in binary?",
+    "topic": "Planning",
+    "where": "Section 2.4, Problem 2 and Problem Encoding",
+    "year": 2026
+  },
+  "source_versions": {
+    "binaryhorizon": "2026-11-13",
+    "finitespaceclass": "2000-07",
+    "partialobsafety": "2013-10",
+    "valueiterationbinary": "2019-07"
+  },
+  "sources": {
+    "binaryhorizon": {
+      "authors": [
+        "Léonard Brice",
+        "Filip Cano",
+        "Krishnendu Chatterjee",
+        "Thomas A. Henzinger",
+        "Stefanie Muroya"
+      ],
+      "edition": "NeurIPS 2026 · arXiv 2605.07537v2",
+      "pages": 33,
+      "sha256": "53b58c01b8ea41c6e44e08281a4450afe71f62f713d718b39c831b1d57829550",
+      "title": "Multi-Environment POMDPs with Finite-Horizon Objectives",
+      "url": "https://arxiv.org/pdf/2605.07537v2",
+      "year": 2026
+    },
+    "finitespaceclass": {
+      "authors": [
+        "Martin Mundhenk",
+        "Judy Goldsmith",
+        "Christopher Lusena",
+        "Eric Allender"
+      ],
+      "edition": "Journal of the ACM 47(4)",
+      "pages": 40,
+      "sha256": "1f69ddddb5b084de4b4d7c6bcc172b815fee7354448dc1ff8b8ecd321cd533bc",
+      "title": "Complexity of Finite-Horizon Markov Decision Process Problems",
+      "url": "https://people.cs.rutgers.edu/~allender/papers/goldsmith.pdf",
+      "year": 2000
+    },
+    "partialobsafety": {
+      "authors": [
+        "Krishnendu Chatterjee",
+        "Laurent Doyen",
+        "Thomas A. Henzinger"
+      ],
+      "edition": "Formal Methods in System Design 43(2) · author manuscript",
+      "pages": 17,
+      "sha256": "b7d50492fa09911d087483afc55d5a346cf3234cfefba4f8deab0f5b10899d9e",
+      "title": "A Survey of Partial-Observation Stochastic Parity Games",
+      "url": "https://research-explorer.ista.ac.at/download/3128/4882/IST-2014-303-v1%2B1_Survey_Partial-Observation_Stochastic_Parity_Games.pdf",
+      "year": 2013
+    },
+    "valueiterationbinary": {
+      "authors": [
+        "Nikhil Balaji",
+        "Stefan Kiefer",
+        "Petr Novotný",
+        "Guillermo A. Pérez",
+        "Mahsa Shirmohammadi"
+      ],
+      "edition": "ICALP 2019 · LIPIcs 132",
+      "pages": 15,
+      "sha256": "4aedb52842fdda6ac849780fb80ec123cf2987b4da163565ae3fa3649e4bdd44",
+      "title": "On the Complexity of Value Iteration",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol132-icalp2019/LIPIcs.ICALP.2019.102/LIPIcs.ICALP.2019.102.pdf",
+      "year": 2019
+    }
+  }
+}

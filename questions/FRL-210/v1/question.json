@@ -1,0 +1,104 @@
+{
+  "edition": "2026.11",
+  "posed": "2026-10-29",
+  "question": {
+    "boundary": "The horizon counts training prediction steps in an exact population loss. Sample counts and numerical optimization errors are separate.",
+    "id": "FRL-210",
+    "lead": "Even if feedback stabilizes a learned one-dimensional model, it can leave the original system unstable. How far ahead should the training loss evaluate reconstruction to guarantee stability in both systems?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>T</mi><mo>∗</mo></msub><mo>=</mo><mi>min</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><mi>T</mi><mo>≥</mo><mn>1</mn><mo>:</mo><msub><mi mathvariant=\"script\">M</mi><mi>T</mi></msub><mo mathvariant=\"normal\">≠</mo><mi mathvariant=\"normal\">∅</mi><mo separator=\"true\">,</mo><mtext> </mtext><mi mathvariant=\"normal\">∀</mi><mo stretchy=\"false\">(</mo><mi>E</mi><mo separator=\"true\">,</mo><mi>D</mi><mo separator=\"true\">,</mo><mi>L</mi><mo separator=\"true\">,</mo><mi>H</mi><mo stretchy=\"false\">)</mo><mo>∈</mo><msub><mi mathvariant=\"script\">M</mi><mi>T</mi></msub><mo separator=\"true\">,</mo><mtext> </mtext><mi mathvariant=\"normal\">∅</mi><mo mathvariant=\"normal\">≠</mo><mi mathvariant=\"script\">K</mi><mo stretchy=\"false\">(</mo><mi>L</mi><mo separator=\"true\">,</mo><mi>H</mi><mo stretchy=\"false\">)</mo><mo>⊆</mo><mo stretchy=\"false\">{</mo><mi>K</mi><mo>:</mo><mi>ρ</mi><mo stretchy=\"false\">(</mo><msub><mi>A</mi><mi>η</mi></msub><mo>+</mo><mi>B</mi><mi>K</mi><mi>E</mi><mo stretchy=\"false\">)</mo><mo>&lt;</mo><mn>1</mn><mo stretchy=\"false\">}</mo><mo stretchy=\"false\">}</mo></mrow><annotation encoding=\"application/x-tex\">T_*=\\min\\{T\\ge1:\\mathcal M_T\\ne\\varnothing,\\ \\forall (E,D,L,H)\\in\\mathcal M_T,\\ \\varnothing\\ne\\mathcal K(L,H)\\subseteq\\{K:\\rho(A_\\eta+BKE)&lt;1\\}\\}</annotation></semantics></math>",
+    "meaning": "Let K(L,H) denote the gains that minimize sup over complex |z|≥1 of |z−L−HK|⁻¹ among gains |K|≤M₀ with |L+HK| strictly below one. Use M₀=λᵤ√(Δ²+η²)/[(b₁Δ+b₂η)√σ₀], with Δ=λᵤ−λₛ and σ₀ from admissibility. In this scalar latent model, R is nonnegative and vanishes when EEᵀ=1. Admissibility gives σ₀≤EEᵀ≤σ₁ whenever R(E)≤ε₀ for some positive ε₀ and positive σ₀≤1≤σ₁. Characterize the first horizon at which every global training minimizer admits this controller and every minimizing gain also stabilizes the original system. The display makes first success the convention and assigns infinity if no horizon qualifies.",
+    "page": 18,
+    "paper": "latentbackward",
+    "progress": [
+      {
+        "id": "FRL-210-E1",
+        "note": "With one reconstruction step and sufficiently severe nonnormality relative to the loss parameters, every learned model has disjoint sets of gains that stabilize its latent dynamics and gains that stabilize the original system.",
+        "page": 17,
+        "paper": "latentbackward",
+        "where": "Theorem 5.8 and Equation (5.12)"
+      },
+      {
+        "id": "FRL-210-E2",
+        "note": "The authors give a joint sufficient choice. With other plant and data parameters fixed, take T and λ_f above constant multiples of η⁸ and λ_r above a constant times η²/T for large η. Figure 3 reports stability at horizon two for one fixed η.",
+        "page": 18,
+        "paper": "latentbackward",
+        "where": "Section 5.2 specialization of Corollary F.9 on p. 44"
+      },
+      {
+        "id": "FRL-210-E3",
+        "note": "An available latent Lyapunov certificate and a bound on conjugacy error give an invariant, attractive sublevel region of the original system. This transfer theorem takes the latent certificate and error bound as inputs.",
+        "page": 6,
+        "paper": "latentcertificates",
+        "where": "Theorem 2, Stability Guarantee (Discrete Time)"
+      },
+      {
+        "id": "FRL-210-E4",
+        "note": "With rich enough action inputs, exact recovery of an action sequence from endpoint latent states forces the encoder to be injective on the finite-horizon reachable subspace. This theorem concerns an endpoint inverse-dynamics loss.",
+        "page": 8,
+        "paper": "inverseunstable",
+        "where": "Theorem 1, Eq. (16)"
+      }
+    ],
+    "related": [
+      "FRL-086",
+      "FRL-128",
+      "FRL-129"
+    ],
+    "revision": 1,
+    "setup": "Take the noiseless system xₜ₊₁=Aηxₜ+Buₜ, where Aη is upper triangular with diagonal entries λᵤ and λₛ and positive off-diagonal entry η. Assume λᵤ exceeds one, |λₛ| is below one, and B=(b₁,b₂)ᵀ with b₁≥0 and positive b₂. Draw x₀∼N(0,σₓ²I) and each uₜ∼N(0,σᵤ²/T) independently with positive variances. Let M_T be the set of global minimizers over a linear encoder E, decoder D and scalar latent dynamics zₜ₊₁=Lzₜ+Huₜ. Use the same inputs and z₀=Ex₀ in the latent rollout. The population loss averages squared reconstruction error between Dzₜ and xₜ over t=0,…,T, adds λ_f times the averaged squared error between zₜ and Exₜ over t=1,…,T, and adds λ_r R(E). Fix positive weights λ_f, λ_r and an admissible regularizer R from Definition 4.7.",
+    "status": "Open question",
+    "tex": "T_*=\\min\\{T\\ge1:\\mathcal M_T\\ne\\varnothing,\\ \\forall (E,D,L,H)\\in\\mathcal M_T,\\ \\varnothing\\ne\\mathcal K(L,H)\\subseteq\\{K:\\rho(A_\\eta+BKE)<1\\}\\}",
+    "title": "How many reconstruction steps let latent feedback stabilize the original system?",
+    "topic": "Representation learning",
+    "where": "Section 5.2, discussion following Figure 3, with Equation (5.10) on p. 17",
+    "year": 2026
+  },
+  "source_versions": {
+    "inverseunstable": "2026-10-06",
+    "latentbackward": "2026-10-29",
+    "latentcertificates": "2026-01-07"
+  },
+  "sources": {
+    "inverseunstable": {
+      "authors": [
+        "Leonardo F. Toso",
+        "Yann LeCun",
+        "James Anderson",
+        "Oumayma Bounou"
+      ],
+      "edition": "arXiv 2610.07540v1",
+      "pages": 40,
+      "sha256": "f62037f5952e64da41598b51c538100623ab990e18f816909efd64999f3b2e73",
+      "title": "Preserving Unstable Modes Through Inverse Dynamics in JEPA World Models",
+      "url": "https://arxiv.org/pdf/2610.07540v1",
+      "year": 2026
+    },
+    "latentbackward": {
+      "authors": [
+        "Paul Lutkus",
+        "Lars Lindemann",
+        "Stephen Tu"
+      ],
+      "edition": "arXiv 2610.40931v1",
+      "pages": 54,
+      "sha256": "8a7e1fc6b71a324e9df30d57314edbed236e9694fa74cb5e9ed9b4c80dae0570",
+      "title": "Learning Stabilizing Latent Feedback Controllers via Multi-Step Backward Losses",
+      "url": "https://arxiv.org/pdf/2610.40931v1",
+      "year": 2026
+    },
+    "latentcertificates": {
+      "authors": [
+        "Paul Lutkus",
+        "Kaiyuan Wang",
+        "Lars Lindemann",
+        "Stephen Tu"
+      ],
+      "edition": "arXiv 2505.23210v2",
+      "pages": 14,
+      "sha256": "577e24771deba813f542b3229b5390ff5fd7b661f0dab546d3e412185aa1f6a8",
+      "title": "Latent Representations for Control Design with Provable Stability and Safety Guarantees",
+      "url": "https://arxiv.org/pdf/2505.23210v2",
+      "year": 2026
+    }
+  }
+}

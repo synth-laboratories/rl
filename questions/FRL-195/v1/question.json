@@ -1,0 +1,105 @@
+{
+  "context": {
+    "label": "Original formulation · December 2026 preprint, p. 56",
+    "url": "https://arxiv.org/pdf/2612.06281v1#page=56"
+  },
+  "edition": "2026.11",
+  "posed": "2026-12-03",
+  "question": {
+    "boundary": "The matrices are held fixed when measuring the decay rate. A claim about time to learn requires control of the policy as its weights change.",
+    "id": "FRL-195",
+    "lead": "A recurrent student gets a reward only if every decision agrees with a teacher. Does the first change in the long-episode success rate follow from what happens in a two-decision episode?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>μ</mi><mo stretchy=\"false\">(</mo><mi>ε</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>p</mi><mo>+</mo><mfrac><msub><mi>J</mi><mn>2</mn></msub><mi>p</mi></mfrac><mtext> </mtext><msup><mi>ε</mi><mn>2</mn></msup><mo>+</mo><mi>O</mi><mo stretchy=\"false\">(</mo><msup><mi>ε</mi><mn>4</mn></msup><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\mu(\\varepsilon)=p+\\frac{J_2}{p}\\,\\varepsilon^2+O(\\varepsilon^4)</annotation></semantics></math>",
+    "meaning": "For every fixed pair of networks satisfying the stated conditions, does this expansion hold as ε tends to zero? Equation (121) gives ε²J₂ in terms of the instantaneous and one-step lagged responses. The author presents Equation (166) as a formal prediction and identifies the required uniform control in episode length as unestablished by the fixed-length computation.",
+    "page": 56,
+    "paper": "recurrentreward",
+    "progress": [
+      {
+        "id": "FRL-195-E1",
+        "note": "At each fixed horizon the paper computes the quadratic term in episode success. The remainder bound can depend on the horizon.",
+        "page": 51,
+        "paper": "recurrentreward",
+        "where": "Appendix B.7, Equation (123), with Equation (121) on p. 50"
+      },
+      {
+        "id": "FRL-195-E2",
+        "note": "Under stability and the stated spectral and reset conditions, the leading eigenvalue of the killed transfer operator determines the large-horizon success rate.",
+        "page": 55,
+        "paper": "recurrentreward",
+        "where": "Appendix C.4, Equations (151)–(155), continued on p. 56"
+      },
+      {
+        "id": "FRL-195-E3",
+        "note": "A scalar Gaussian AR(1) process staying in a half-line has a persistence eigenvalue with a convergent expansion around zero recurrence.",
+        "page": 4,
+        "paper": "arpersistence",
+        "where": "Theorems 1 and 2"
+      },
+      {
+        "id": "FRL-195-E4",
+        "note": "A Gaussian MA(1) process also has an analytic persistence eigenvalue near zero lag coefficient when the survival condition is that its scalar output stays nonnegative.",
+        "page": 5,
+        "paper": "mapersistence",
+        "where": "Theorems 2.1 and 2.3, with Theorem 2.3 continuing on p. 6"
+      }
+    ],
+    "related": [
+      "FRL-041",
+      "FRL-077",
+      "FRL-175"
+    ],
+    "revision": 1,
+    "setup": "Drive two linear recurrent networks of common finite hidden dimension with the same independent standard Gaussian inputs xₜ. Both start at zero. The student follows hₜ=εAhₜ₋₁+Bxₜ and the teacher follows the starred version. Their actions are the signs of cᵀhₜ and (c*)ᵀh*ₜ. All matrices and readout vectors are fixed. Assume cᵀB and (c*)ᵀB* are nonzero and noncollinear. Write P_T(ε) for the probability of agreement at all T steps, p=P₁(0), and J₂ for the coefficient of ε² in P₂(ε). Let Zₜ be the joint state and χ(z) the agreement indicator at z. For every sufficiently small nonzero ε, assume the killed operator K_ε f(z)=χ(z) E[f(Zₜ₊₁) | Zₜ=z] has a positive simple eigenvalue strictly dominant in modulus on L² of the stationary Gaussian law on the reachable span. Assume nonzero overlap of the reset trajectory with that mode as in Appendix C.4. Let μ(ε)=lim as T→∞ of P_{T+1}(ε)/P_T(ε).",
+    "status": "Conjecture",
+    "tex": "\\mu(\\varepsilon)=p+\\frac{J_2}{p}\\,\\varepsilon^2+O(\\varepsilon^4)",
+    "title": "Can two decisions predict how memory changes success on long episodes?",
+    "topic": "Learning theory",
+    "where": "Appendix C.5, formal prediction in Equation (166)",
+    "year": 2026
+  },
+  "source_versions": {
+    "arpersistence": "2019-09-10",
+    "mapersistence": "2025-07-18",
+    "recurrentreward": "2026-12-09"
+  },
+  "sources": {
+    "arpersistence": {
+      "authors": [
+        "Frank Aurzada",
+        "Marvin Kettner"
+      ],
+      "edition": "arXiv 1810.09861v2",
+      "pages": 20,
+      "sha256": "e00da2c21908f605e2b52c46d8ed4b2547c9a0eebc528aa15eea97f0bcf6e1b4",
+      "title": "Persistence exponents via perturbation theory: AR(1)-processes",
+      "url": "https://arxiv.org/pdf/1810.09861v2",
+      "year": 2019
+    },
+    "mapersistence": {
+      "authors": [
+        "Frank Aurzada",
+        "Dieter Bothe",
+        "Pierre-Étienne Druet",
+        "Marvin Kettner",
+        "Christophe Profeta"
+      ],
+      "edition": "Studia Mathematica 283",
+      "pages": 24,
+      "sha256": "515da1ba3905bfc12cfd73b38403cadca5e42a73142310a59484f1ef6945dc37",
+      "title": "Persistence exponents via perturbation theory: Gaussian MA(1)-processes",
+      "url": "https://www.impan.pl/shop/publication/transaction/download/product/115926",
+      "year": 2025
+    },
+    "recurrentreward": {
+      "authors": [
+        "Dimitra Maoutsa"
+      ],
+      "edition": "arXiv 2612.06281v2",
+      "pages": 75,
+      "sha256": "3289e08d176109dc819f86a658194e43a2f1426b693102acdf884275fb66b15b",
+      "title": "A dynamical systems theory of reward-modulated learning in linear recurrent networks",
+      "url": "https://arxiv.org/pdf/2612.06281v2",
+      "year": 2026
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "context": {
+    "label": "Original formulation · June 2021 preprint, p. 37",
+    "url": "https://arxiv.org/pdf/2106.13947v1#page=37"
+  },
+  "edition": "2026.11",
+  "posed": "2021-06-26",
+  "question": {
+    "boundary": "A changing transition matrix, cumulative online loss, or prediction of a randomly chosen transition changes the model or performance criterion.",
+    "id": "FRL-204",
+    "lead": "From one trajectory, a learner must predict the state immediately after its last observation. Can it match the sharp accuracy guarantee for a stationary start when the chain can begin anywhere?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mover accent=\"true\"><mi>p</mi><mo stretchy=\"true\">^</mo></mover></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>μ</mi><mo separator=\"true\">,</mo><mi>M</mi></mrow></munder><msub><mi mathvariant=\"double-struck\">E</mi><mrow><mi>μ</mi><mo separator=\"true\">,</mo><mi>M</mi></mrow></msub><msub><mi>D</mi><mrow><mi mathvariant=\"normal\">K</mi><mi mathvariant=\"normal\">L</mi></mrow></msub><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi>M</mi><mo stretchy=\"false\">(</mo><msub><mi>X</mi><mi>n</mi></msub><mo separator=\"true\">,</mo><mo>⋅</mo><mo stretchy=\"false\">)</mo><mtext> </mtext><mi mathvariant=\"normal\">∥</mi><mtext> </mtext><mover accent=\"true\"><mi>p</mi><mo stretchy=\"true\">^</mo></mover><mo stretchy=\"false\">(</mo><msub><mi>X</mi><mrow><mn>1</mn><mo>:</mo><mi>n</mi></mrow></msub><mo stretchy=\"false\">)</mo><mo fence=\"true\">)</mo></mrow><mo>≍</mo><mfrac><msup><mi>k</mi><mn>2</mn></msup><mi>n</mi></mfrac><mi>log</mi><mo>⁡</mo><mfrac><mi>n</mi><msup><mi>k</mi><mn>2</mn></msup></mfrac><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\inf_{\\widehat p}\\sup_{\\mu,M}\\mathbb E_{\\mu,M}D_{\\rm KL}\\!\\left(M(X_n,\\cdot)\\,\\|\\,\\widehat p(X_{1:n})\\right)\\asymp \\frac{k^2}{n}\\log\\frac{n}{k^2}.</annotation></semantics></math>",
+    "meaning": "Does the same order hold uniformly over all initial laws? The stationary lower bound already applies because stationary starts are among those laws.",
+    "page": 33,
+    "paper": "markovprediction",
+    "progress": [
+      {
+        "id": "FRL-204-E1",
+        "note": "From a stationary start, the minimax next-state risk is of order (k²/n) log(n/k²) without a spectral-gap condition. The stationary lower bound holds even for reversible irreducible chains.",
+        "page": 2,
+        "paper": "markovprediction",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-204-E2",
+        "note": "The smoothed coding distribution controls total log loss relative to the source over the whole sequence, including for nonstationary starts. The paper’s conversion to risk at the last observation uses stationarity.",
+        "page": 7,
+        "paper": "markovprediction",
+        "where": "Lemma 7"
+      },
+      {
+        "id": "FRL-204-E3",
+        "note": "An earlier lower bound of order k log log(n)/n already holds for the uniform initial law. Han, Jana and Wu identify an implicit mixing condition in the earlier stated prediction upper bound (IEEE p. 2).",
+        "page": 3,
+        "paper": "markovlearningearly",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-204-E4",
+        "note": "The upper bound extends to next-symbol prediction from a stationary hidden chain, with dependence on the observation alphabet and without a mixing condition.",
+        "page": 3,
+        "paper": "hmmsequenceprediction",
+        "where": "Theorem 1.1"
+      }
+    ],
+    "related": [
+      "FRL-009",
+      "FRL-041",
+      "FRL-180"
+    ],
+    "revision": 1,
+    "setup": "Observe the first n states of one time-homogeneous Markov chain on k known states. Its row-stochastic matrix M and initial distribution μ are unknown. The starting distribution can be any law on the state set, including a point mass. There is no quantitative mixing or reversibility assumption. After seeing X₁ through Xₙ, a predictor outputs a distribution for Xₙ₊₁. Measure expected forward Kullback–Leibler divergence from the true transition row M(Xₙ, ·) to that prediction, averaging over the trajectory. Take the worst case over both M and μ and the infimum over all predictors. Use the source’s regime 3 ≤ k ≤ √n/C for a universal constant C.",
+    "status": "Open question",
+    "tex": "\\inf_{\\widehat p}\\sup_{\\mu,M}\\mathbb E_{\\mu,M}D_{\\rm KL}\\!\\left(M(X_n,\\cdot)\\,\\|\\,\\widehat p(X_{1:n})\\right)\\asymp \\frac{k^2}{n}\\log\\frac{n}{k^2}.",
+    "title": "Does an arbitrary start make the next state harder to predict?",
+    "topic": "Markov chains",
+    "where": "Section VII, Other Related Open Questions, Stationarity",
+    "year": 2021
+  },
+  "source_versions": {
+    "hmmsequenceprediction": "2024-06-30",
+    "markovlearningearly": "2018-12",
+    "markovprediction": "2023-01-27"
+  },
+  "sources": {
+    "hmmsequenceprediction": {
+      "authors": [
+        "Yanjun Han",
+        "Tianze Jiang",
+        "Yihong Wu"
+      ],
+      "edition": "COLT 2024, PMLR 247",
+      "pages": 38,
+      "sha256": "47322ccbc1d3733f205617ea43b574ae336eb05eb95153f3652635e1f9dbbe67",
+      "title": "Prediction from compression for models with infinite memory, with applications to hidden Markov and renewal processes",
+      "url": "https://proceedings.mlr.press/v247/han24a/han24a.pdf",
+      "year": 2024
+    },
+    "markovlearningearly": {
+      "authors": [
+        "Yi Hao",
+        "Alon Orlitsky",
+        "Venkatadheeraj Pichapati"
+      ],
+      "edition": "NeurIPS 2018",
+      "pages": 10,
+      "sha256": "963fbb985bddd7d6b1c3dcfb4464b99bf8df42fde4d2ee53e03f350a9fa3d8d2",
+      "title": "On Learning Markov Chains",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2018/file/d34ab169b70c9dcd35e62896010cd9ff-Paper.pdf",
+      "year": 2018
+    },
+    "markovprediction": {
+      "authors": [
+        "Yanjun Han",
+        "Soham Jana",
+        "Yihong Wu"
+      ],
+      "edition": "IEEE Transactions on Information Theory 69(6)",
+      "pages": 40,
+      "sha256": "375c730cb4c9f6dd2eaa4439e59800764faeddbebee73f220e22d6d2cf3116a3",
+      "title": "Optimal Prediction of Markov Chains With and Without Spectral Gap",
+      "url": "https://par.nsf.gov/servlets/purl/10539616",
+      "year": 2023
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "edition": "2026.11",
+  "posed": "2026-08-03",
+  "question": {
+    "boundary": "The plant parameter remains fixed during each rollout, and the cost averages over the design grid.",
+    "id": "FRL-211",
+    "lead": "A feedback schedule can serve several different linear systems. A gradient test certifies convergence to the optimum, but the test can fail below the first cost level that brings another stationary point into the same sublevel component.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mtext>admissible instances</mtext><mo separator=\"true\">,</mo><mtext> </mtext><msup><mi>K</mi><mo>∗</mo></msup></mrow></munder><mfrac><mrow><msub><mi>c</mi><mi>τ</mi></msub><mo>−</mo><msup><mi>J</mi><mo>∗</mo></msup></mrow><mrow><msup><mi>c</mi><mo>†</mo></msup><mo>−</mo><msup><mi>J</mi><mo>∗</mo></msup></mrow></mfrac><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">\\inf_{\\text{admissible instances},\\,K^*}\\frac{c_\\tau-J^*}{c^\\dagger-J^*}&gt;0</annotation></semantics></math>",
+    "meaning": "The mismatch ratio τ(K) compares two gradients in the direction K−K*. Its numerator is the inner product with the gradient that uses the optimal closed-loop second moments, minus the inner product with the actual gradient. Its denominator is Q_H(K) from Eq. (7), the weighted sum over plants of tr[Σ_s* Δ_sᵀ(R+B_sᵀP_sB_s)Δ_s]. Here Δ_s is the deployed gain difference, Σ_s* is the summed state second moment at the optimum, and P_s is the value matrix under the current gain. Let cτ be the first level where the supremum of τ over G_c excluding K* reaches one, interpreted as an infimum. Does the cost fraction have a positive instance-independent lower bound? The ratio is defined here for finite c† strictly above J*.",
+    "page": 9,
+    "paper": "scheduledstar",
+    "progress": [
+      {
+        "id": "FRL-211-E1",
+        "note": "A uniform mismatch ratio below one certifies gradient dominance throughout the connected sublevel component. With a sufficiently small constant step, the cost converges linearly from every schedule in that component.",
+        "page": 6,
+        "paper": "scheduledstar",
+        "where": "Assumption 1 and Theorems 1–2"
+      },
+      {
+        "id": "FRL-211-E2",
+        "note": "In the separate comparison where two distinct plants must use one common gain, a numerical study locates failure of the certificate at about 47 percent of the cost interval to the first competing stationary point in the component.",
+        "page": 9,
+        "paper": "scheduledstar",
+        "where": "Section 5, Figure 2 and the discussion on pp. 8–9"
+      },
+      {
+        "id": "FRL-211-E3",
+        "note": "For a finite-horizon objective, the stage problems of a backward procedure are strongly convex in the vertex gains. The result concerns a different objective from the fixed schedule’s infinite-horizon cost.",
+        "page": 3,
+        "paper": "recedingpolytopic",
+        "where": "Section III, Backward Stage Decomposition"
+      },
+      {
+        "id": "FRL-211-E4",
+        "note": "With small plant heterogeneity and a simultaneous stabilizer costing at most eight times optimum, exact policy gradient on one common gain finds an ε-optimal iterate of the sample-average objective.",
+        "page": 5,
+        "paper": "lqrdomainrandom",
+        "where": "Theorem III.1, pp. 4–5"
+      }
+    ],
+    "related": [
+      "FRL-103",
+      "FRL-104",
+      "FRL-128"
+    ],
+    "revision": 1,
+    "setup": "Take a positively weighted finite grid of discrete-time linear plants. Each plant uses state feedback with a convex combination of vertex gains K, and the grid-weighted Gram matrix of the interpolation weights is positive definite. Use the same interpolation weights for the plant matrices, and include the paper’s special case of distinct plants served by one common gain. Suppose a schedule stabilizes every grid plant. Let J be the grid-weighted infinite-horizon quadratic cost with common positive definite state and input penalties and initial second moment. Fix a minimizing schedule K*. Write J* for its cost and G_c for its connected component in J≤c. Let c† be the supremum of the levels c at which G_c contains no stationary point besides K*.",
+    "status": "Open question",
+    "tex": "\\inf_{\\text{admissible instances},\\,K^*}\\frac{c_\\tau-J^*}{c^\\dagger-J^*}>0",
+    "title": "How early can a control certificate fail as the cost limit rises?",
+    "topic": "Optimization",
+    "where": "Section 5, discussion following Figure 2, and Section 6",
+    "year": 2026
+  },
+  "source_versions": {
+    "lqrdomainrandom": "2025-03-31",
+    "recedingpolytopic": "2026-03-31",
+    "scheduledstar": "2026-08-03"
+  },
+  "sources": {
+    "lqrdomainrandom": {
+      "authors": [
+        "Tesshu Fujinami",
+        "Bruce D. Lee",
+        "Nikolai Matni",
+        "George J. Pappas"
+      ],
+      "edition": "arXiv 2503.24371v1",
+      "pages": 14,
+      "sha256": "8b6926982b4f3b7afd4d106246e881df9ac1742e8a938fd0f615dc91393a19bf",
+      "title": "Policy Gradient for LQR with Domain Randomization",
+      "url": "https://arxiv.org/pdf/2503.24371v1",
+      "year": 2025
+    },
+    "recedingpolytopic": {
+      "authors": [
+        "Shiva Shakeri",
+        "Péter Baranyi",
+        "Mehran Mesbahi"
+      ],
+      "edition": "arXiv 2603.29283v1",
+      "pages": 8,
+      "sha256": "2d7bf9eebbfc172436da3feaf81f7ca22d149e68b49bdc12d02d80e8a0bf0d67",
+      "title": "Receding-Horizon Policy Gradient for Polytopic Controller Synthesis",
+      "url": "https://arxiv.org/pdf/2603.29283v1",
+      "year": 2026
+    },
+    "scheduledstar": {
+      "authors": [
+        "Shiva Shakeri",
+        "Péter Baranyi",
+        "Mehran Mesbahi"
+      ],
+      "edition": "arXiv 2608.02493v1",
+      "pages": 16,
+      "sha256": "a03fd1527fe0630270e7bcc35502912ed2f5cc825251a5397714d78906cb9c39",
+      "title": "Hidden Star-Convexity in Policy Optimization for Gain-Scheduled LQR: Extended Version",
+      "url": "https://arxiv.org/pdf/2608.02493v1",
+      "year": 2026
+    }
+  }
+}

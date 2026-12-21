@@ -1,0 +1,116 @@
+{
+  "edition": "2026.11",
+  "posed": "2026-05-20",
+  "question": {
+    "boundary": "The same harmonic schedule must support every confidence level and the bound must hold simultaneously at every iteration.",
+    "id": "FRL-198",
+    "lead": "A time-uniform bound controls the error even when a learner is stopped after inspecting its trajectory. With Markov noise and harmonic steps, the current guarantee carries a logarithmic cost in the iteration count.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi mathvariant=\"normal\">∀</mi><mi>k</mi><mo>≥</mo><mn>1</mn><mo>:</mo><mtext> </mtext><mi mathvariant=\"normal\">∥</mi><msub><mi>x</mi><mi>k</mi></msub><mo>−</mo><msup><mi>x</mi><mo>⋆</mo></msup><msubsup><mi mathvariant=\"normal\">∥</mi><mi>c</mi><mn>2</mn></msubsup><mo>≤</mo><mi>C</mi><mfrac><mrow><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo><mo>+</mo><mn>1</mn><mo>+</mo><mi>g</mi><mo stretchy=\"false\">(</mo><mi>k</mi><mo stretchy=\"false\">)</mo></mrow><mrow><mi>k</mi><mo>+</mo><mi>h</mi></mrow></mfrac><mo fence=\"true\">)</mo></mrow><mo>≥</mo><mn>1</mn><mo>−</mo><mi>δ</mi><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi>g</mi><mo stretchy=\"false\">(</mo><mi>k</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>o</mi><mo stretchy=\"false\">(</mo><mi>log</mi><mo>⁡</mo><mi>k</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\Pr\\!\\left(\\forall k\\ge1:\\ \\|x_k-x^\\star\\|_c^2\\le C\\frac{\\log(1/\\delta)+1+g(k)}{k+h}\\right)\\ge1-\\delta,\\quad g(k)=o(\\log k)</annotation></semantics></math>",
+    "meaning": "The authors ask to improve the logarithmic time penalty. This formulation asks for one nonnegative sublogarithmic function g and a finite C that work for every confidence level δ in (0,1) on a fixed instance and schedule. The logarithmic dependence on confidence is retained.",
+    "page": 11,
+    "paper": "agrawalmaximal",
+    "progress": [
+      {
+        "id": "FRL-198-E1",
+        "note": "When A₁+A₃ is below one, the squared error is of order log(k/δ)/k on one event. The authors point to the law of the iterated logarithm for empirical means as a time-uniform benchmark.",
+        "page": 11,
+        "paper": "agrawalmaximal",
+        "where": "Theorem 2.1, Equation (16) and Remark 3"
+      },
+      {
+        "id": "FRL-198-E2",
+        "note": "For a fixed harmonic schedule, their construction uses an iterated-logarithm penalty under one-step conditional drift and noise conditions. The Markov update has separate Poisson regularity assumptions.",
+        "page": 11,
+        "paper": "phamtimeuniform",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-198-E3",
+        "note": "Another Markov-noise guarantee holds over all times for a log-damped harmonic schedule, whose squared-error rate decays more slowly than an inverse power of time.",
+        "page": 6,
+        "paper": "qianmarkovmaximal",
+        "where": "Theorem 4"
+      },
+      {
+        "id": "FRL-198-E4",
+        "note": "A data-dependent envelope controls linear TD prediction error whenever the update noise satisfies the stated conditional tail bound. Extending the construction to Markov noise is left open.",
+        "page": 24,
+        "paper": "bonnerjeeanytime",
+        "where": "Theorem 4.1"
+      }
+    ],
+    "related": [
+      "FRL-061",
+      "FRL-124",
+      "FRL-197"
+    ],
+    "revision": 1,
+    "setup": "Start at deterministic x₀≠x*. Update xₖ₊₁ = xₖ + a(F(xₖ,Sₖ)+Zₖ−xₖ)/(k+h). The finite Markov chain S is irreducible and aperiodic. The entire bounded noise sequence Z is independent of S and has conditional mean zero given past S and Z. Write F̄ for the stationary mean with unique fixed point x*. Adopt the growth and Lipschitz Poisson conditions of Assumptions 1–3, with A₁ bounding the linear growth of F−F̄ and A₃ that of F̄−x*. Assume A₁+A₃ is strictly below one. Use the quadratic norm bounds and smooth Lyapunov drift in Assumption 4. Fix harmonic parameters a and h as in Assumption 5 independently of confidence. Measure squared error in the source norm over all k≥1 on one event.",
+    "status": "Open question",
+    "tex": "\\Pr\\!\\left(\\forall k\\ge1:\\ \\|x_k-x^\\star\\|_c^2\\le C\\frac{\\log(1/\\delta)+1+g(k)}{k+h}\\right)\\ge1-\\delta,\\quad g(k)=o(\\log k)",
+    "title": "Can a learner under Markov noise get a tighter error bound at every step?",
+    "topic": "Markov chains",
+    "where": "Section 2.2, Remark 3 following Theorem 2.1",
+    "year": 2026
+  },
+  "source_versions": {
+    "agrawalmaximal": "2026-05-20",
+    "bonnerjeeanytime": "2026-10-30",
+    "phamtimeuniform": "2025-11-23",
+    "qianmarkovmaximal": "2026-11"
+  },
+  "sources": {
+    "agrawalmaximal": {
+      "authors": [
+        "Shubhada Agrawal",
+        "Siva Theja Maguluri",
+        "Martin Zubeldia"
+      ],
+      "edition": "arXiv 2605.20999v1",
+      "pages": 67,
+      "sha256": "2edd6202bd3f46353b9ac568c6692f1ad50d21551d256651659081d76935c820",
+      "title": "Concentration of General Stochastic Approximation Under Heavy-Tailed Markovian Noise",
+      "url": "https://arxiv.org/pdf/2605.20999v1",
+      "year": 2026
+    },
+    "bonnerjeeanytime": {
+      "authors": [
+        "Soham Bonnerjee",
+        "Aaditya Ramdas"
+      ],
+      "edition": "arXiv 2610.23570v2",
+      "pages": 90,
+      "sha256": "e27dbadf202811ebc349885decdc03da8c851d9ec37af70613c0a3b0709ace13",
+      "title": "A general recipe for data-adaptive anytime-valid envelopes for iterative algorithms",
+      "url": "https://arxiv.org/pdf/2610.23570v2",
+      "year": 2026
+    },
+    "phamtimeuniform": {
+      "authors": [
+        "Tuan Pham",
+        "Alessandro Rinaldo",
+        "Purnamrita Sarkar"
+      ],
+      "edition": "arXiv 2511.18273v1",
+      "pages": 58,
+      "sha256": "c1701874840c4189854704b686e3a95ec1567d59268b218f5819cfbb5fe414ec",
+      "title": "Time-uniform concentration bounds for iterative algorithms",
+      "url": "https://arxiv.org/pdf/2511.18273v1",
+      "year": 2025
+    },
+    "qianmarkovmaximal": {
+      "authors": [
+        "Xiaochi Qian",
+        "Zixuan Xie",
+        "Xinyu Liu",
+        "Shangtong Zhang"
+      ],
+      "edition": "JMLR 2026",
+      "pages": 49,
+      "sha256": "dba7f4874821447364337c47d8d03a5117e948101fe22f79346bfa6a718f8adb",
+      "title": "Almost Sure Convergence Rates and Concentration of Stochastic Approximation and Reinforcement Learning with Markovian Noise",
+      "url": "https://www.jmlr.org/papers/volume27/24-2075/24-2075.pdf",
+      "year": 2026
+    }
+  }
+}

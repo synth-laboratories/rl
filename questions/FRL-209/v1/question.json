@@ -1,0 +1,107 @@
+{
+  "context": {
+    "label": "Explicit complexity question · September 2019 revision, p. 27",
+    "url": "https://arxiv.org/pdf/1510.09102v4#page=27"
+  },
+  "edition": "2026.11",
+  "posed": "2019-09-22",
+  "question": {
+    "boundary": "Selecting a label before the reply, testing equivalence of individual states, or fixing a single policy on each side defines a different comparison.",
+    "id": "FRL-209",
+    "lead": "A labelled decision process chooses a probabilistic move and then emits a label. How quickly can we check whether two starting distributions can keep matching each other after every possible label?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mrow><mi mathvariant=\"normal\">D</mi><mi mathvariant=\"normal\">I</mi><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">T</mi><mi mathvariant=\"normal\">B</mi><mi mathvariant=\"normal\">I</mi><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">I</mi><mi mathvariant=\"normal\">M</mi></mrow><mo>=</mo><mo stretchy=\"false\">{</mo><mo stretchy=\"false\">(</mo><mi>D</mi><mo separator=\"true\">,</mo><mi>E</mi><mo stretchy=\"false\">)</mo><mo>:</mo><msubsup><mi>μ</mi><mn>0</mn><mi>D</mi></msubsup><mo>∼</mo><msubsup><mi>μ</mi><mn>0</mn><mi>E</mi></msubsup><mo stretchy=\"false\">}</mo><mo>∈</mo><mi mathvariant=\"normal\">P</mi></mrow><annotation encoding=\"application/x-tex\">\\mathrm{DISTBISIM}=\\{(D,E):\\mu_0^D\\sim\\mu_0^E\\}\\in\\mathrm P</annotation></semantics></math>",
+    "meaning": "Ask for the exact complexity in the bit length of the rational input. The authors ask whether the problem is in P or is coNP-complete. Each reply must be chosen before testing any label, and the same condition applies to every resulting pair of subdistributions.",
+    "page": 27,
+    "paper": "tracebisim",
+    "progress": [
+      {
+        "id": "FRL-209-E1",
+        "note": "For two general labelled MDPs, a polynomially verifiable certificate of non-equivalence puts the equivalence decision in coNP.",
+        "page": 24,
+        "paper": "tracebisim",
+        "where": "Theorem 5.9"
+      },
+      {
+        "id": "FRL-209-E2",
+        "note": "When one process has exactly one move per state, distribution bisimilarity reduces to trace refinement with that Markov chain on the right. The resulting test is in NC and hence in polynomial time.",
+        "page": 26,
+        "paper": "tracebisim",
+        "where": "Theorem 5.12, with Proposition 5.3 on p. 19"
+      },
+      {
+        "id": "FRL-209-E3",
+        "note": "For probabilistic automata with action-indexed label transitions, equivalent distributions admit finite proofs using congruence closure. This result yields decidability for rational probabilities under their semantics.",
+        "page": 24,
+        "paper": "convexbisim",
+        "where": "Proposition 7.3 and Corollary 7.7, pp. 24–25"
+      },
+      {
+        "id": "FRL-209-E4",
+        "note": "In a state-labelled Markov chain, two initial distributions can be compared under every support-compatible transition assignment in NL. The version asking for some assignment is complete for the existential theory of the reals. Each assignment is shared by both distributions.",
+        "page": 10,
+        "paper": "perturbmarkov",
+        "where": "Theorem 11, with Theorem 16 on p. 11"
+      }
+    ],
+    "related": [
+      "FRL-150",
+      "FRL-151",
+      "FRL-156"
+    ],
+    "revision": 1,
+    "setup": "Take two finite labelled Markov decision processes with the same finite label alphabet. Each state has a nonempty finite list of moves, each a joint distribution over an emitted label and a successor state. Move probabilities and the two initial distributions are binary-encoded rationals. A local strategy chooses an arbitrary randomized mixture of moves separately at each state. After a label, keep the successor mass associated with that label. The relation pairs subdistributions of equal mass. For each local strategy on either side there must be one reply on the other side whose successors are related for every label. Decide whether the two initial distributions lie in the largest such relation.",
+    "status": "Open question",
+    "tex": "\\mathrm{DISTBISIM}=\\{(D,E):\\mu_0^D\\sim\\mu_0^E\\}\\in\\mathrm P",
+    "title": "Can we decide bisimilarity of two state distributions in polynomial time?",
+    "topic": "Representation learning",
+    "where": "Section 6, Conclusions, and Section 5.1, p. 18",
+    "year": 2019
+  },
+  "source_versions": {
+    "convexbisim": "2021-07-23",
+    "perturbmarkov": "2026-09-11",
+    "tracebisim": "2020-06-03"
+  },
+  "sources": {
+    "convexbisim": {
+      "authors": [
+        "Filippo Bonchi",
+        "Alexandra Silva",
+        "Ana Sokolova"
+      ],
+      "edition": "Logical Methods in Computer Science 17(3)",
+      "pages": 28,
+      "sha256": "250ad2bd16440070ba78ff67aaa1688158616ca3173567050e90ecad033fe491",
+      "title": "Distribution Bisimilarity via the Power of Convex Algebras",
+      "url": "https://lmcs.episciences.org/7697/pdf",
+      "year": 2021
+    },
+    "perturbmarkov": {
+      "authors": [
+        "Syyeda Zainab Fatmi",
+        "Stefan Kiefer",
+        "James C. A. Main",
+        "David Parker"
+      ],
+      "edition": "arXiv 2609.13401v1",
+      "pages": 53,
+      "sha256": "0c1c70be1f79d31b54cb4837878f9b66d85f66a598875c2110461633c57d4338",
+      "title": "Perturbation equivalence in labelled Markov chains",
+      "url": "https://arxiv.org/pdf/2609.13401v1",
+      "year": 2026
+    },
+    "tracebisim": {
+      "authors": [
+        "Nathanaël Fijalkow",
+        "Stefan Kiefer",
+        "Mahsa Shirmohammadi"
+      ],
+      "edition": "Logical Methods in Computer Science 16(2)",
+      "pages": 28,
+      "sha256": "5d5a6cb2e8107107ca7f598d5026813f3f941d04452db0c6b58e760afe72aa81",
+      "title": "Trace Refinement in Labelled Markov Decision Processes",
+      "url": "https://lmcs.episciences.org/6528/pdf",
+      "year": 2020
+    }
+  }
+}

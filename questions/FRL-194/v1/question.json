@@ -1,0 +1,114 @@
+{
+  "context": {
+    "label": "Original formulation · February 2022 preprint, p. 3",
+    "url": "https://arxiv.org/pdf/2202.07496v1#page=3"
+  },
+  "edition": "2026.11",
+  "posed": "2022-02-15",
+  "question": {
+    "boundary": "The exact greedy label is recomputed at every step. The ordinary update reduces each nongreedy logit in proportion to its current probability and can change the relative odds of two nongreedy actions.",
+    "id": "FRL-194",
+    "lead": "An actor can train on the best action under its current value estimates as if that action were a classification label. Its values can fall after one update. Do they still reach the optimum over time?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>θ</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msub><mi>θ</mi><mi>t</mi></msub><mo stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mo>+</mo><msub><mi>η</mi><mi>t</mi></msub><msub><mi>d</mi><mi>t</mi></msub><mo stretchy=\"false\">(</mo><mi>s</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mn mathvariant=\"bold\">1</mn><mo stretchy=\"false\">{</mo><mi>a</mi><mo>=</mo><msub><mi>g</mi><mi>t</mi></msub><mo stretchy=\"false\">(</mo><mi>s</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">}</mo><mo>−</mo><msub><mi>π</mi><mi>t</mi></msub><mo stretchy=\"false\">(</mo><mi>a</mi><mo>∣</mo><mi>s</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msup><mi>Q</mi><msub><mi>π</mi><mi>t</mi></msub></msup><mo>⟶</mo><msup><mi>Q</mi><mo>∗</mo></msup></mrow><annotation encoding=\"application/x-tex\">\\theta_{t+1}(s,a)=\\theta_t(s,a)+\\eta_t d_t(s)\\bigl(\\mathbf1\\{a=g_t(s)\\}-\\pi_t(a\\mid s)\\bigr),\\qquad Q^{\\pi_t}\\longrightarrow Q^*</annotation></semantics></math>",
+    "meaning": "Do the action values converge to Q* for every such MDP, finite initialization, and sequence of state weights and step sizes? The authors conjecture global convergence for the ordinary update. This formulation takes the uniqueness and coverage assumptions from their adjacent theorem for the modified update and fixes an ordering for any ties during training.",
+    "page": 3,
+    "paper": "actor",
+    "progress": [
+      {
+        "id": "FRL-194-E1",
+        "note": "In a three-action example one ordinary cross-entropy step reduces the value, even with exact evaluation.",
+        "page": 13,
+        "paper": "actor",
+        "where": "Appendix A.2, Proposition 1"
+      },
+      {
+        "id": "FRL-194-E2",
+        "note": "The modified step subtracts the same amount from each nongreedy logit. The paper proves global convergence of its action values when the optimal policy is unique and cumulative state weights diverge.",
+        "page": 4,
+        "paper": "actor",
+        "where": "Theorem 3, with Equations (12)–(13) on p. 3"
+      },
+      {
+        "id": "FRL-194-E3",
+        "note": "With two actions the two updates agree. The modified-update theorem consequently settles that case.",
+        "page": 22,
+        "paper": "actor",
+        "where": "Appendix A.4, proof of Theorem 6(iii)"
+      },
+      {
+        "id": "FRL-194-E4",
+        "note": "Infinite cumulative weight at each state guarantees convergence for the paper’s action-value-weighted softmax and projected direct updates.",
+        "page": 3,
+        "paper": "jekyllupdates",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-194-E5",
+        "note": "With separate timescales for the critic, proposal policy and actor, the conditional cross-entropy actor tracks an optimizer based on upper action-value quantiles. The full actor–critic algorithm remains outside that theorem.",
+        "page": 6,
+        "paper": "greedyactor",
+        "where": "Section 4.2, Theorem B.1, and scope discussion on p. 7"
+      }
+    ],
+    "related": [
+      "FRL-005",
+      "FRL-024",
+      "FRL-049"
+    ],
+    "revision": 1,
+    "setup": "Use a finite MDP with bounded rewards, discount factor γ in (0,1), at least three actions, and a unique Bellman-optimal action at every state. Start at arbitrary finite tabular logits θ₀. At each iteration t, let πₜ be the statewise softmax of θₜ, evaluate its exact action values Q^{πₜ}, and let gₜ(s) maximize Q^{πₜ}(s,·) using a fixed action ordering to break ties. The scalar ηₜ is a finite positive step size. The nonnegative state weights dₜ form a probability distribution and satisfy Σₜ ηₜdₜ(s)=∞ at every state. Q* is the optimal action-value function.",
+    "status": "Conjecture",
+    "tex": "\\theta_{t+1}(s,a)=\\theta_t(s,a)+\\eta_t d_t(s)\\bigl(\\mathbf1\\{a=g_t(s)\\}-\\pi_t(a\\mid s)\\bigr),\\qquad Q^{\\pi_t}\\longrightarrow Q^*",
+    "title": "Does the ordinary cross-entropy update reach optimal action values?",
+    "topic": "Optimization",
+    "where": "Section 3.1, ordinary cross-entropy conjecture following Equation (11)",
+    "year": 2022
+  },
+  "source_versions": {
+    "actor": "2022-03",
+    "greedyactor": "2023-02-28",
+    "jekyllupdates": "2021-12"
+  },
+  "sources": {
+    "actor": {
+      "authors": [
+        "Romain Laroche",
+        "Rémi Tachet des Combes"
+      ],
+      "edition": "AISTATS · PMLR 151",
+      "pages": 31,
+      "sha256": "99929717761cab707e23ba6c629a965fe713e32056e9c4dda77fd6ada2f1af71",
+      "title": "Beyond the Policy Gradient Theorem for Efficient Policy Updates in Actor-Critic Algorithms",
+      "url": "https://proceedings.mlr.press/v151/laroche22a/laroche22a.pdf",
+      "year": 2022
+    },
+    "greedyactor": {
+      "authors": [
+        "Samuel Neumann",
+        "Sungsu Lim",
+        "Ajin Joseph",
+        "Yangchen Pan",
+        "Adam White",
+        "Martha White"
+      ],
+      "edition": "arXiv 1810.09103v4",
+      "pages": 27,
+      "sha256": "3b83757fc03a66b55ca51df3bf3f847fa7adbf6ae7bca80ff9b7f8bc661b8459",
+      "title": "Greedy Actor-Critic: A New Conditional Cross-Entropy Method for Policy Improvement",
+      "url": "https://arxiv.org/pdf/1810.09103v4",
+      "year": 2023
+    },
+    "jekyllupdates": {
+      "authors": [
+        "Romain Laroche",
+        "Rémi Tachet des Combes"
+      ],
+      "edition": "NeurIPS 2021",
+      "pages": 13,
+      "sha256": "965fc983613ba217dffeb220da41499e90e49ed4eefd042aa2c268ce3b032db8",
+      "title": "Dr Jekyll and Mr Hyde: The Strange Case of Off-Policy Policy Updates",
+      "url": "https://proceedings.neurips.cc/paper/2021/file/ccb421d5f36c5a412816d494b15ca9f6-Paper.pdf",
+      "year": 2021
+    }
+  }
+}

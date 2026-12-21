@@ -1,0 +1,101 @@
+{
+  "edition": "2026.11",
+  "posed": "2021-10-28",
+  "question": {
+    "boundary": "The question uses one deterministic successor per action and requires exact distances for every goal.",
+    "id": "FRL-213",
+    "lead": "In a known deterministic environment, each action can discount future costs by a different amount. Can an exact planner share computation across goals when the discount varies by action?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>D</mi><mo stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mo>=</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><msub><mi>e</mi><mn>1</mn></msub><mo>⋯</mo><msub><mi>e</mi><mi>k</mi></msub><mo>:</mo><mi>s</mi><mo>→</mo><mi>t</mi></mrow></munder><mtext> </mtext><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><mi>c</mi><mo stretchy=\"false\">(</mo><msub><mi>e</mi><mi>i</mi></msub><mo stretchy=\"false\">)</mo><munder><mo>∏</mo><mrow><mi>j</mi><mo>&lt;</mo><mi>i</mi></mrow></munder><mi>γ</mi><mo stretchy=\"false\">(</mo><msub><mi>e</mi><mi>j</mi></msub><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi>T</mi><mo stretchy=\"false\">(</mo><mi>n</mi><mo separator=\"true\">,</mo><mi>m</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>o</mi><mo stretchy=\"false\">(</mo><mi>m</mi><msup><mi>n</mi><mn>2</mn></msup><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">D(s,t)=\\inf_{e_1\\cdots e_k:s\\to t}\\ \\sum_{i=1}^{k}c(e_i)\\prod_{j&lt;i}\\gamma(e_j),\\qquad T(n,m)=o(mn^2)</annotation></semantics></math>",
+    "meaning": "Can all exact distances be computed in o(mn²) strongly polynomial time? Count exact arithmetic and comparisons with a bound that depends only on graph size, even when discounts are arbitrarily close to one.",
+    "page": 4,
+    "paper": "discountpaths",
+    "progress": [
+      {
+        "id": "FRL-213-E1",
+        "note": "Computing all start values for one fixed target costs O(mn). Repeating that computation gives the baseline O(mn²) for all targets.",
+        "page": 3,
+        "paper": "discountpaths",
+        "where": "Section 1, Discounted APSP, and footnote 5 on p. 4"
+      },
+      {
+        "id": "FRL-213-E2",
+        "note": "A deterministic algorithm takes O(n³ᐟ²m³ᐟ⁴) time up to logarithmic factors when all edges share a discount, including when that discount is part of the input.",
+        "page": 4,
+        "paper": "discountpaths",
+        "where": "Theorem 1.3"
+      },
+      {
+        "id": "FRL-213-E3",
+        "note": "The original all-pairs algorithm takes randomized O(n²√m) time up to logarithmic factors in the uniform-discount problem.",
+        "page": 10,
+        "paper": "discountmadani",
+        "where": "Section 5.2, final bound"
+      },
+      {
+        "id": "FRL-213-E4",
+        "note": "Obtains approximate generalized min-cost flow with guarantees that depend on numerical scale and tolerance. It permits additive conservation and cost errors.",
+        "page": 5,
+        "paper": "discountflow",
+        "where": "Theorem 1.4"
+      }
+    ],
+    "related": [
+      "FRL-003",
+      "FRL-156",
+      "FRL-157"
+    ],
+    "revision": 1,
+    "setup": "The input is a known directed multigraph with n vertices and m edges, with at least one outgoing edge per vertex. Every edge e incurs a real cost c(e) and discounts all subsequent costs by γ(e) in (0,1). For each ordered pair of vertices s and t, return the infimum of the discounted cost over all finite walks from s to t, or +∞ if t is unreachable. Ending the walk at t is optional on any visit to t, and a length-zero walk is allowed when s=t. Walks can repeat vertices. Their costs can approach the infimum without attaining it. The output is a table of exact distances for all ordered pairs.",
+    "status": "Open question",
+    "tex": "D(s,t)=\\inf_{e_1\\cdots e_k:s\\to t}\\ \\sum_{i=1}^{k}c(e_i)\\prod_{j<i}\\gamma(e_j),\\qquad T(n,m)=o(mn^2)",
+    "title": "Can planning for every goal share work when action discounts vary?",
+    "topic": "Planning",
+    "where": "Section 1.1, paragraph after Theorem 1.3",
+    "year": 2021
+  },
+  "source_versions": {
+    "discountflow": "2025-10-20",
+    "discountmadani": "2009-01",
+    "discountpaths": "2021-10-28"
+  },
+  "sources": {
+    "discountflow": {
+      "authors": [
+        "Shunhua Jiang",
+        "Michael Kapralov",
+        "Lawrence Li",
+        "Aaron Sidford"
+      ],
+      "edition": "arXiv 2510.17740v1",
+      "pages": 65,
+      "sha256": "1fe6f6a37e3658c441e343705711f0b04058792646a7cb76e49b50352d9cadfb",
+      "title": "Generalized Flow in Nearly-linear Time on Moderately Dense Graphs",
+      "url": "https://arxiv.org/pdf/2510.17740v1",
+      "year": 2025
+    },
+    "discountmadani": {
+      "authors": [
+        "Omid Madani",
+        "Mikkel Thorup",
+        "Uri Zwick"
+      ],
+      "edition": "SODA 2009, author manuscript",
+      "pages": 10,
+      "sha256": "ef679440cdc913577b9fbf49b49cafdf9d2caaa379ed5125670eb308d03d358c",
+      "title": "Discounted Deterministic Markov Decision Processes and Discounted All-Pairs Shortest Paths",
+      "url": "https://omadani.net/pubs/2009/ddmdpsSoda09.pdf",
+      "year": 2009
+    },
+    "discountpaths": {
+      "authors": [
+        "Adam Karczmarz"
+      ],
+      "edition": "arXiv 2110.15070v1",
+      "pages": 35,
+      "sha256": "693b744faa9bb8ff8ba67067f72d7211b30a8cf1ef01b55dc0eeb2ff72e2b197",
+      "title": "Improved Strongly Polynomial Algorithms for Deterministic MDPs, 2VPI Feasibility, and Discounted All-Pairs Shortest Paths",
+      "url": "https://arxiv.org/pdf/2110.15070v1",
+      "year": 2021
+    }
+  }
+}

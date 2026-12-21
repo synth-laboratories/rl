@@ -1,0 +1,98 @@
+{
+  "context": {
+    "label": "Matching May 2026 preprint, p. 68",
+    "url": "https://arxiv.org/pdf/2605.03921v1#page=68"
+  },
+  "edition": "2026.11",
+  "posed": "2026-05",
+  "question": {
+    "boundary": "The target concerns computationally efficient exploration with online trajectory access. It leaves the cost of choosing when to stop and returning a certificate as a separate problem.",
+    "id": "FRL-200",
+    "lead": "Several policies can be close enough to optimal in the same environment. A learner can gather evidence for the one that is easiest to verify from its own trajectories.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>F</mi><mrow><mi>M</mi><mo separator=\"true\">,</mo><mi>ε</mi></mrow></msub><mo stretchy=\"false\">(</mo><msub><mi>N</mi><mi>t</mi></msub><mi mathvariant=\"normal\">/</mi><mi>t</mi><mo stretchy=\"false\">)</mo><mo>⟶</mo><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>w</mi><mo>∈</mo><msub><mi mathvariant=\"normal\">Ω</mi><mi>M</mi></msub></mrow></munder><msub><mi>F</mi><mrow><mi>M</mi><mo separator=\"true\">,</mo><mi>ε</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>w</mi><mo stretchy=\"false\">)</mo><mspace width=\"1em\"/><mtext>almost surely</mtext></mrow><annotation encoding=\"application/x-tex\">F_{M,\\varepsilon}(N_t/t)\\longrightarrow\\sup_{w\\in\\Omega_M}F_{M,\\varepsilon}(w)\\quad\\text{almost surely}</annotation></semantics></math>",
+    "meaning": "Can a sampling rule using only past trajectories attain the best information rate for every such M with a finite, positive optimal rate? The limit expresses the information objective used to assess the proposed sampling rule after (L.1). Polynomial expected work per episode in S, A, H, t and 1/ε is an editorial reading of efficiency. The question concerns action selection and excludes the stopping test.",
+    "page": 68,
+    "paper": "posteriorpolicy",
+    "progress": [
+      {
+        "id": "FRL-200-E1",
+        "note": "For exact identification with a unique optimum, PIPS uses challengers from the posterior and online policy updates to attain the optimal posterior rate. Appendix L leaves the positive-tolerance sampling rule open.",
+        "page": 7,
+        "paper": "posteriorpolicy",
+        "where": "Theorems 3–4 and Lemma 5, with Appendix L p. 68"
+      },
+      {
+        "id": "FRL-200-E2",
+        "note": "The positive-tolerance lower bound applies to deterministic answer policies. Its change of measure keeps the transitions fixed and varies Gaussian reward means.",
+        "page": 4,
+        "paper": "pacinstancelower",
+        "where": "Theorem 1 and Appendix A, p. 13"
+      },
+      {
+        "id": "FRL-200-E3",
+        "note": "A sticky sequence of candidate answers gives asymptotically optimal identification when a suitable convergent sequence is available in a bandit experiment. The experiment weights are freely chosen in the simplex.",
+        "page": 7,
+        "paper": "infiniteanswers",
+        "where": "Theorem 3 and §5.2, pp. 7–8"
+      }
+    ],
+    "related": [
+      "FRL-142",
+      "FRL-143",
+      "FRL-144"
+    ],
+    "revision": 1,
+    "setup": "In a tabular horizon-H MDP M with S states and A actions, episodes reset to a fixed start. The learner observes the next state and an independent unit-variance Gaussian reward with unknown mean in (0,1). Transitions are unknown and stage dependent. For a fixed positive ε, an acceptable answer is a possibly randomized Markov policy within ε of optimal from the start. For each answer π, allow alternatives that put positive probability on every transition possible in M and render π more than ε suboptimal. For a visit vector w, define F_M,ε(w) as the largest over acceptable answers of the infimum, over their alternatives, of the w-weighted sum of local KL divergences. Let Ω_M be the feasible set of one-episode visit vectors in M. Write N_t for the visit counts in the first t episodes.",
+    "status": "Open question",
+    "tex": "F_{M,\\varepsilon}(N_t/t)\\longrightarrow\\sup_{w\\in\\Omega_M}F_{M,\\varepsilon}(w)\\quad\\text{almost surely}",
+    "title": "Can an efficient learner gather evidence for a near-optimal policy at the best rate?",
+    "topic": "Exploration",
+    "where": "Appendix L, text after (L.1), with Theorems 47–48 on p. 67",
+    "year": 2026
+  },
+  "source_versions": {
+    "infiniteanswers": "2026-03-10",
+    "pacinstancelower": "2023-10-31",
+    "posteriorpolicy": "2026-08-30"
+  },
+  "sources": {
+    "infiniteanswers": {
+      "authors": [
+        "Riccardo Poiani",
+        "Martino Bernasconi",
+        "Andrea Celli"
+      ],
+      "edition": "arXiv 2505.22473v2",
+      "pages": 50,
+      "sha256": "aa2cb0e6a498a050b268d682b6f38fb6aa3d78d1dc21ea0f8af862f198adf60f",
+      "title": "Pure Exploration with Infinite Answers",
+      "url": "https://arxiv.org/pdf/2505.22473v2",
+      "year": 2026
+    },
+    "pacinstancelower": {
+      "authors": [
+        "Aymen Al-Marjani",
+        "Andrea Tirinzoni",
+        "Emilie Kaufmann"
+      ],
+      "edition": "arXiv 2311.05638v1",
+      "pages": 24,
+      "sha256": "4dd1f509c338601f430505fa2ecd85adc330fd1eafcc367aaf7a43b002fd3c05",
+      "title": "Towards Instance-Optimality in Online PAC Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2311.05638v1",
+      "year": 2023
+    },
+    "posteriorpolicy": {
+      "authors": [
+        "Cyrille Kone",
+        "Kevin Jamieson"
+      ],
+      "edition": "AISTATS 2026",
+      "pages": 70,
+      "sha256": "077315c60b53f031b09e1bf6aa13948f0be984e08146e5ca3b50e5caa1ab594a",
+      "title": "Optimal Posterior Sampling for Policy Identification in Tabular Markov Decision Processes",
+      "url": "https://raw.githubusercontent.com/mlresearch/v300/main/assets/kone26a/kone26a.pdf",
+      "year": 2026
+    }
+  }
+}

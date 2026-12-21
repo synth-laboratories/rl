@@ -1,0 +1,120 @@
+{
+  "context": {
+    "label": "Original formulation · April 2026 revision, p. 35",
+    "url": "https://arxiv.org/pdf/2602.07473v2#page=35"
+  },
+  "edition": "2026.11",
+  "posed": "2026-04-22",
+  "question": {
+    "boundary": "Computing the exact comparison at zero tolerance or supplying observations of the true current state changes the problem.",
+    "id": "FRL-207",
+    "lead": "An action and its observation can determine the next state whenever the current state is known. How much computation does this property save when the starting state is uncertain?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">Val</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>b</mi><mo stretchy=\"false\">)</mo><mo>=</mo><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mi>π</mi></munder><munderover><mrow><mi>Pr</mi><mo>⁡</mo></mrow><mi>b</mi><mi>π</mi></munderover><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">∃</mi><mi>t</mi><mo>:</mo><mtext> </mtext><msub><mi>q</mi><mi>t</mi></msub><mo>∈</mo><mi>G</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi mathvariant=\"normal\">Val</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>b</mi><mo stretchy=\"false\">)</mo><mo>≥</mo><mi>v</mi><mo>+</mo><mi>ϵ</mi><mspace width=\"1em\"/><mtext>or</mtext><mspace width=\"1em\"/><mi mathvariant=\"normal\">Val</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>b</mi><mo stretchy=\"false\">)</mo><mo>&lt;</mo><mi>v</mi><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\operatorname{Val}(b)=\\sup_\\pi\\Pr^\\pi_b(\\exists t:\\,q_t\\in G),\\qquad \\operatorname{Val}(b)\\ge v+\\epsilon\\quad\\text{or}\\quad\\operatorname{Val}(b)&lt;v.</annotation></semantics></math>",
+    "meaning": "What is the tight worst-case complexity of the promise decision in the length of the input? Fijalkow and coauthors ask for the complexity after giving a triply exponential time algorithm. The tolerance is part of the input.",
+    "page": 49,
+    "paper": "posteriorreach",
+    "progress": [
+      {
+        "id": "FRL-207-E1",
+        "note": "A finite unfolding of the belief process, with reductions inside support end components, solves this gap problem in triply exponential time. Remark 3.5 gives finite-memory strategies for approximate optimality.",
+        "page": 14,
+        "paper": "posteriorreach",
+        "where": "Theorem 3.4"
+      },
+      {
+        "id": "FRL-207-E2",
+        "note": "The reduction to models with a fixed hidden environment expands the table exponentially while retaining polynomial bit length per probability. Combining the reduction with the parameterized space bound gives EXPSPACE for the reachability gap after making the target absorbing and observable.",
+        "page": 10,
+        "paper": "priors",
+        "where": "Theorems 8, 10 and 20, pp. 8, 10 and 13–14"
+      },
+      {
+        "id": "FRL-207-E3",
+        "note": "Even with two hidden environments and unary probabilities, a polynomial-time algorithm for the prior gap would give P = NP. The proof begins from universal reachability and uses repeated prior-gap queries.",
+        "page": 10,
+        "paper": "priorslong",
+        "where": "Corollary 12 and its proof in Appendix B.5, p. 36"
+      },
+      {
+        "id": "FRL-207-E4",
+        "note": "The strict positive-threshold comparison can be undecidable in a general POMDP with an undiscounted reachability objective.",
+        "page": 6,
+        "paper": "madaniplanning",
+        "where": "Theorem 4.1"
+      }
+    ],
+    "related": [
+      "FRL-017",
+      "FRL-089",
+      "FRL-187"
+    ],
+    "revision": 1,
+    "setup": "The input tabulates the joint kernel T(o,q′ | q,a) of a finite POMDP, a target set G, and a known initial belief b. For every current state q, action a, and observation o, at most one q′ has positive joint probability. This is posterior determinism. The planner may use the full history of actions and observations. The value Val(b) is the supremum probability of ever visiting G over all such policies. The kernel entries, initial belief, threshold v in [0,1] and positive tolerance ε are rational and encoded in binary. Distinguish the two promised cases below.",
+    "status": "Open question",
+    "tex": "\\operatorname{Val}(b)=\\sup_\\pi\\Pr^\\pi_b(\\exists t:\\,q_t\\in G),\\qquad \\operatorname{Val}(b)\\ge v+\\epsilon\\quad\\text{or}\\quad\\operatorname{Val}(b)<v.",
+    "title": "How hard is reaching a goal when observations track each possible state?",
+    "topic": "Planning",
+    "where": "Section 7, Conclusion",
+    "year": 2026
+  },
+  "source_versions": {
+    "madaniplanning": "1999-07",
+    "posteriorreach": "2026-11-06",
+    "priors": "2026-07",
+    "priorslong": "2026-02-11"
+  },
+  "sources": {
+    "madaniplanning": {
+      "authors": [
+        "Omid Madani",
+        "Steve Hanks",
+        "Anne Condon"
+      ],
+      "edition": "AAAI 1999",
+      "pages": 8,
+      "sha256": "e59dc62fe4962cdd1f7f66c3418e20dc8f8a313bd866ffdf9e946047278834aa",
+      "title": "On the Undecidability of Probabilistic Planning and Infinite-Horizon Partially Observable Markov Decision Problems",
+      "url": "https://cdn.aaai.org/AAAI/1999/AAAI99-077.pdf",
+      "year": 1999
+    },
+    "posteriorreach": {
+      "authors": [
+        "Nathanaël Fijalkow",
+        "Arka Ghosh",
+        "Roman Kniazev",
+        "Guillermo A. Pérez",
+        "Pierre Vandenhove"
+      ],
+      "edition": "arXiv 2602.07473v3",
+      "pages": 52,
+      "sha256": "d415704c507166e0db629fdfc9cc705a257fb87a4264c518983b0540a326f768",
+      "title": "Approximating the Reachability Value of Posterior-Deterministic POMDPs",
+      "url": "https://arxiv.org/pdf/2602.07473v3",
+      "year": 2026
+    },
+    "priors": {
+      "authors": [
+        "Benjamin Bordais",
+        "Jean-François Raskin"
+      ],
+      "edition": "ICALP · LIPIcs 374",
+      "pages": 15,
+      "sha256": "97a06e5825bc02b3f392d3b2e52fbfdf18ae64c9ad801b95d6e85bfdc76cf72d",
+      "title": "Multi-Environment MDPs with Prior and Universal Semantics",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/LIPIcs.ICALP.2026.171/LIPIcs.ICALP.2026.171.pdf",
+      "year": 2026
+    },
+    "priorslong": {
+      "authors": [
+        "Benjamin Bordais",
+        "Jean-François Raskin"
+      ],
+      "edition": "arXiv 2602.10938v1",
+      "pages": 43,
+      "sha256": "34f23639cf6c565497c30ee6343140c93c1d256cd18c0a11efb2bf899b13d68c",
+      "title": "Multi-Environment MDPs with Prior and Universal Semantics",
+      "url": "https://arxiv.org/pdf/2602.10938v1",
+      "year": 2026
+    }
+  }
+}

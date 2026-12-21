@@ -1,0 +1,99 @@
+{
+  "context": {
+    "label": "Original formulation · January 2023 preprint, p. 8",
+    "url": "https://arxiv.org/pdf/2301.05630v1#page=8"
+  },
+  "edition": "2026.11",
+  "posed": "2023-01-13",
+  "question": {
+    "boundary": "A reset between episodes, a different update rule or an opponent whose actions remain hidden changes the problem.",
+    "id": "FRL-214",
+    "lead": "A longer artificial discount horizon improves the expected regret of Nash Q-learning. Does it deliver the same rate with high probability against an adaptive opponent?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi>T</mi><msup><mi>J</mi><mo>∗</mo></msup><mo>−</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><mi>r</mi><mo stretchy=\"false\">(</mo><msub><mi>s</mi><mi>t</mi></msub><mo separator=\"true\">,</mo><msub><mi>a</mi><mi>t</mi></msub><mo separator=\"true\">,</mo><msub><mi>b</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo>≤</mo><msub><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mrow><mi>S</mi><mo separator=\"true\">,</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>B</mi><mo separator=\"true\">,</mo><mi>D</mi></mrow></msub><mo stretchy=\"false\">(</mo><msup><mi>T</mi><mrow><mn>2</mn><mi mathvariant=\"normal\">/</mi><mn>3</mn></mrow></msup><mo stretchy=\"false\">)</mo><mo fence=\"true\">)</mo></mrow><mo>≥</mo><mn>1</mn><mo>−</mo><mi>δ</mi></mrow><annotation encoding=\"application/x-tex\">\\Pr\\!\\left(TJ^*-\\sum_{t=1}^T r(s_t,a_t,b_t)\\le\\widetilde O_{S,A,B,D}(T^{2/3})\\right)\\ge1-\\delta</annotation></semantics></math>",
+    "meaning": "Can this horizon give the two-thirds exponent with confidence 1−δ for every initial state and every history-dependent opponent that chooses before seeing the learner’s current sampled action? The bound is uniform over games with the stated dimensions and diameter and may hide logarithms of T and 1/δ.",
+    "page": 8,
+    "paper": "donqaverage",
+    "progress": [
+      {
+        "id": "FRL-214-E1",
+        "note": "At H=T^{1/3}, the expected regret bound scales as T^{2/3} and the high-probability bound as T^{5/6}, up to logarithms. Retuning to H of order T^{1/4} improves the high-probability bound to T^{3/4}.",
+        "page": 5,
+        "paper": "donqaverage",
+        "where": "Theorem 2, and Theorem 3 and Corollaries 1–2 on p. 6"
+      },
+      {
+        "id": "FRL-214-E2",
+        "note": "A model-based upper-confidence method has a high-probability T^{2/3} rate under the learner's communicating condition. It attains a square-root rate under a stronger diameter assumption on both players' policies.",
+        "page": 4,
+        "paper": "ucsgaverage",
+        "where": "Assumptions 1–2 and Theorems 3.1–3.2"
+      },
+      {
+        "id": "FRL-214-E3",
+        "note": "Posterior sampling reaches a square-root Bayesian regret rate against an arbitrary opponent when the learner knows the reward function and has a prior over transition models with bounded bias span.",
+        "page": 5,
+        "paper": "bayeszerogames",
+        "where": "Theorem 3.1"
+      }
+    ],
+    "related": [
+      "FRL-023",
+      "FRL-099",
+      "FRL-132"
+    ],
+    "revision": 1,
+    "setup": "Take a finite two-player zero-sum stochastic game with S states, action counts A and B, unknown transitions and deterministic rewards r in [0,1] to the learner. Play one continuing trajectory from any initial state. Both players see the current state and move simultaneously. After each move the learner observes the opponent’s action, its reward and the next state. For each stationary minimizer policy and each ordered state pair, the maximizer can reach the target state in expected time at most a known D. Give DONQ-learning Algorithm 1 the number T of steps, horizon H=T^{1/3}, artificial discount 1−1/H and confidence input δ/3. Let J* be the continuing game’s state-independent minimax gain.",
+    "status": "Open question",
+    "tex": "\\Pr\\!\\left(TJ^*-\\sum_{t=1}^T r(s_t,a_t,b_t)\\le\\widetilde O_{S,A,B,D}(T^{2/3})\\right)\\ge1-\\delta",
+    "title": "Can DONQ-learning keep its expected regret rate with high probability?",
+    "topic": "Learning theory",
+    "where": "Section 6, conclusion, printed p. 1237",
+    "year": 2023
+  },
+  "source_versions": {
+    "bayeszerogames": "2024-05",
+    "donqaverage": "2023-05",
+    "ucsgaverage": "2017-12"
+  },
+  "sources": {
+    "bayeszerogames": {
+      "authors": [
+        "Mehdi Jafarnia Jahromi",
+        "Rahul Jain",
+        "Ashutosh Nayyar"
+      ],
+      "edition": "AISTATS 2024",
+      "pages": 10,
+      "sha256": "590b7d274c69107624fb2e89ffe9096074abc4131ab910dbfbb5401b262ca5cf",
+      "title": "A Bayesian Learning Algorithm for Unknown Zero-sum Stochastic Games with an Arbitrary Opponent",
+      "url": "https://proceedings.mlr.press/v238/jafarnia-jahromi24a/jafarnia-jahromi24a.pdf",
+      "year": 2024
+    },
+    "donqaverage": {
+      "authors": [
+        "Romain Cravic",
+        "Nicolas Gast",
+        "Bruno Gaujal"
+      ],
+      "edition": "AAMAS 2023",
+      "pages": 9,
+      "sha256": "6523531d6055e1143bea32386bf67ba5231b73003acd6aad1fe92c8e1876bd7a",
+      "title": "Decentralized Model-Free Reinforcement Learning in Stochastic Games with Average-Reward Objective",
+      "url": "https://www.southampton.ac.uk/~eg/AAMAS2023/pdfs/p1230.pdf",
+      "year": 2023
+    },
+    "ucsgaverage": {
+      "authors": [
+        "Chen-Yu Wei",
+        "Yi-Te Hong",
+        "Chi-Jen Lu"
+      ],
+      "edition": "NeurIPS 2017",
+      "pages": 11,
+      "sha256": "eca9b7b824839931a20f37a1bbe359f229e4ece9ac0716e0c5b020e1b5bae8fc",
+      "title": "Online Reinforcement Learning in Stochastic Games",
+      "url": "https://papers.neurips.cc/paper/7084-online-reinforcement-learning-in-stochastic-games.pdf",
+      "year": 2017
+    }
+  }
+}

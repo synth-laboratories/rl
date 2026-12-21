@@ -1,0 +1,99 @@
+{
+  "edition": "2026.11",
+  "posed": "2026-12-03",
+  "question": {
+    "boundary": "Both players follow the same specified rule. The target measures their current policies from every initial state.",
+    "id": "FRL-216",
+    "lead": "A local Q-learning rule explores more when its current policy predicts fewer visits to a state. Does the same rule approach arbitrarily accurate Nash equilibria when the players’ objectives oppose each other?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∀</mi><mi>ε</mi><mo>&gt;</mo><mn>0</mn><mtext> </mtext><mi mathvariant=\"normal\">∃</mi><msub><mi>τ</mi><mn>0</mn></msub><mo>&gt;</mo><mn>0</mn><mtext> </mtext><mi mathvariant=\"normal\">∀</mi><mi>τ</mi><mo>∈</mo><mo stretchy=\"false\">(</mo><mn>0</mn><mo separator=\"true\">,</mo><msub><mi>τ</mi><mn>0</mn></msub><mo stretchy=\"false\">]</mo><mo>:</mo><mspace width=\"1em\"/><mi>Pr</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><munder><mrow><mi mathvariant=\"normal\">lim sup</mi><mo>⁡</mo></mrow><mrow><mi>k</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mi mathvariant=\"normal\">Gap</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><msub><mi>π</mi><mi>k</mi></msub><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>ε</mi><mo fence=\"true\">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">\\forall\\varepsilon&gt;0\\ \\exists\\tau_0&gt;0\\ \\forall\\tau\\in(0,\\tau_0]:\\quad\\Pr\\!\\left(\\limsup_{k\\to\\infty}\\operatorname{Gap}(\\pi_k)\\le\\varepsilon\\right)=1</annotation></semantics></math>",
+    "meaning": "Gap is the largest discounted gain from switching one player to any stationary policy, over players and all initial states. Can a sufficiently small positive fixed τ make the limiting gap of the last joint policy arbitrarily small in each game? The authors ask how this rule converges in zero-sum games. The displayed approximation test spells out one qualitative convergence target for that question.",
+    "page": 11,
+    "paper": "visitationsoftmax",
+    "progress": [
+      {
+        "id": "FRL-216-E1",
+        "note": "In Markov potential games, the same rule’s limiting Nash gap is at most τ times the largest log action count divided by one minus the discount.",
+        "page": 8,
+        "paper": "visitationsoftmax",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-216-E2",
+        "note": "A different payoff-only two-timescale rule brings weighted average policies to approximate or exact equilibria, depending on its temperature schedule. It updates a separate continuation-value estimate on the slower timescale.",
+        "page": 8,
+        "paper": "sayinlocalq",
+        "where": "Theorem 1, with Table 1 on p. 6"
+      },
+      {
+        "id": "FRL-216-E3",
+        "note": "A synchronized outer value update and an inner loop with uniform exploration give an ε-small expected last-policy Nash gap in order ε⁻⁸ samples up to logarithms under the paper’s mixing conditions.",
+        "page": 13,
+        "paper": "chenbestresponse",
+        "where": "Algorithm 4 and Theorem 3.5"
+      }
+    ],
+    "related": [
+      "FRL-060",
+      "FRL-072",
+      "FRL-190"
+    ],
+    "revision": 1,
+    "setup": "Take a finite two-player discounted Markov game with unknown transitions and deterministic rewards r₁ in [0,1] and r₂=1−r₁. Some stationary joint policy induces an irreducible, aperiodic state chain. Both players run Ünlü, Bitar and Parise’s Algorithm 1 from its allowed initialization, using Assumption 2’s shared two-timescale sequences evaluated at local visit counts. Each sees the public state and its own action and reward. It updates its local continuation and visitation estimates at the visited pair by the policy-expectation TD rules. At the visited state it moves its policy toward the softmax of its previous Q-values with temperature τ/D̂, where D̂ estimates the discounted visits to that state summed over all initial states. Fix τ during each run.",
+    "status": "Open question",
+    "tex": "\\forall\\varepsilon>0\\ \\exists\\tau_0>0\\ \\forall\\tau\\in(0,\\tau_0]:\\quad\\Pr\\!\\left(\\limsup_{k\\to\\infty}\\operatorname{Gap}(\\pi_k)\\le\\varepsilon\\right)=1",
+    "title": "Does visit-based exploration approach equilibrium in zero-sum games?",
+    "topic": "Learning theory",
+    "where": "Section 6, conclusion, zero-sum extension",
+    "year": 2026
+  },
+  "source_versions": {
+    "chenbestresponse": "2026-06-25",
+    "sayinlocalq": "2021-12",
+    "visitationsoftmax": "2026-12-03"
+  },
+  "sources": {
+    "chenbestresponse": {
+      "authors": [
+        "Zaiwei Chen",
+        "Kaiqing Zhang",
+        "Eric Mazumdar",
+        "Asuman Ozdaglar",
+        "Adam Wierman"
+      ],
+      "edition": "arXiv 2409.01447v3",
+      "pages": 73,
+      "sha256": "ba61b59f483a7cd2d6e6b550142aa7b79d0f3adbacac4ab7f37128bf8e0d4044",
+      "title": "Decentralized Best-Response-Based Learning in Two-Player Zero-Sum Stochastic Games: A Finite-Sample Analysis",
+      "url": "https://arxiv.org/pdf/2409.01447v3",
+      "year": 2026
+    },
+    "sayinlocalq": {
+      "authors": [
+        "Muhammed O. Sayin",
+        "Kaiqing Zhang",
+        "David S. Leslie",
+        "Tamer Başar",
+        "Asuman Ozdaglar"
+      ],
+      "edition": "NeurIPS 2021",
+      "pages": 15,
+      "sha256": "cca9fc357831e68ba466988b9242046cae7a39359cdc6ae7d5149644592ff342",
+      "title": "Decentralized Q-Learning in Zero-sum Markov Games",
+      "url": "https://proceedings.neurips.cc/paper/2021/file/985e9a46e10005356bbaf194249f6856-Paper.pdf",
+      "year": 2021
+    },
+    "visitationsoftmax": {
+      "authors": [
+        "Onur Ünlü",
+        "Eilyan Bitar",
+        "Francesca Parise"
+      ],
+      "edition": "NeurIPS 2026, arXiv 2612.06568v1",
+      "pages": 31,
+      "sha256": "943752abb4b99f5cb7ddbc1bc150da44569338768f6fef0ea8c0ec3f482628f6",
+      "title": "Decentralized Q-Learning in Markov Potential Games",
+      "url": "https://arxiv.org/pdf/2612.06568v1",
+      "year": 2026
+    }
+  }
+}

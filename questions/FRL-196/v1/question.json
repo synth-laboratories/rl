@@ -1,0 +1,103 @@
+{
+  "edition": "2026.11",
+  "posed": "2026-04-05",
+  "question": {
+    "boundary": "A method that changes the trajectory by adding lazy transitions or replaces the single-transition target with a multi-step estimate would change the learning rule.",
+    "id": "FRL-196",
+    "lead": "The best bound for harmonic visit-count steps in average-reward Q-learning needs a sufficiently large gain. Can a slower-decaying schedule make the rate exponent insensitive to that gain?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><mi mathvariant=\"normal\">span</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><msub><mi>Q</mi><mi>k</mi></msub><mo>−</mo><msup><mi>Q</mi><mo>⋆</mo></msup><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo stretchy=\"false\">]</mo><mo>=</mo><mi>O</mi><mo stretchy=\"false\">(</mo><msup><mi>k</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup><mo stretchy=\"false\">)</mo><mspace width=\"2em\"/><mo stretchy=\"false\">(</mo><mn>0</mn><mo>&lt;</mo><mi>z</mi><mo>&lt;</mo><mn>1</mn><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\mathbb E[\\operatorname{span}(Q_k-Q^\\star)^2]=O(k^{-z})\\qquad(0&lt;z&lt;1)</annotation></semantics></math>",
+    "meaning": "Chen and Nanda conjecture that the exponent z holds for every positive gain a. Squared span error follows the convention in their harmonic theorem and the result they cite for the power-law rate. The rate constant and transient can depend on a, h and the instance.",
+    "page": 13,
+    "paper": "powerclock",
+    "progress": [
+      {
+        "id": "FRL-196-E1",
+        "note": "For z=1, the same algorithm has a mean-square bound of order 1/k up to logarithms when a(1−χ) exceeds two, where χ is the one-step span contraction factor.",
+        "page": 7,
+        "paper": "powerclock",
+        "where": "Theorem 3.2"
+      },
+      {
+        "id": "FRL-196-E2",
+        "note": "The simulation varies the decay exponent at a fixed gain and plots span error.",
+        "page": 65,
+        "paper": "powerclock",
+        "where": "Appendix C.2, Figure 6"
+      },
+      {
+        "id": "FRL-196-E3",
+        "note": "Explicit or implicit lazy Q-learning attains inverse-square accuracy dependence under a reachability condition. The result uses modified updates and its own prescribed harmonic local clock.",
+        "page": 10,
+        "paper": "optionasync",
+        "where": "Section 5, Theorems 5.1 and 5.2"
+      },
+      {
+        "id": "FRL-196-E4",
+        "note": "The December revision discusses a slower polynomial-step rate for empirically corrected multi-step option targets. Its bias counterexample also concerns multi-step targets.",
+        "page": 11,
+        "paper": "optionrev",
+        "where": "Section 5, Choices of stepsizes"
+      }
+    ],
+    "related": [
+      "FRL-040",
+      "FRL-112",
+      "FRL-113"
+    ],
+    "revision": 1,
+    "setup": "Use a finite average-reward MDP with deterministic rewards in [−1,1] and a one-step Bellman operator that contracts in span. Here span is half the difference between the largest and smallest coordinates. Fix the starting state and table. Sample one trajectory from a fixed full-support policy that makes the state chain irreducible and aperiodic. At step k add the gain times R(s,a) + max_b Q_k(S_{k+1},b) − Q_k(s,a) to the visited pair (s,a). Use gain a(k+h)^(1−z)/(N_k(s,a)+h) with a,h positive and z in (0,1). The visit count N_k includes the current pair. Let Q* be an optimal differential action-value table, defined up to a common additive constant. Take expectation over the trajectory.",
+    "status": "Conjecture",
+    "tex": "\\mathbb E[\\operatorname{span}(Q_k-Q^\\star)^2]=O(k^{-z})\\qquad(0<z<1)",
+    "title": "Can slower step-size decay make any gain work in average-reward Q-learning?",
+    "topic": "Learning theory",
+    "where": "Section 5.3, second stepsize schedule",
+    "year": 2026
+  },
+  "source_versions": {
+    "optionasync": "2026-01-29",
+    "optionrev": "2026-12-15",
+    "powerclock": "2026-04-05"
+  },
+  "sources": {
+    "optionasync": {
+      "authors": [
+        "Zijun Chen",
+        "Zaiwei Chen",
+        "Nian Si",
+        "Shengbo Wang"
+      ],
+      "edition": "arXiv 2601.21301v1",
+      "pages": 64,
+      "sha256": "d2e4096c8d3ce059dbc2a85ea8161fbbddc8f9222f0a9785848b566e54f7ba71",
+      "title": "Achieving ε⁻² Dependence for Average-Reward Q-Learning with a New Contraction Principle",
+      "url": "https://arxiv.org/pdf/2601.21301v1",
+      "year": 2026
+    },
+    "optionrev": {
+      "authors": [
+        "Kintan Saha",
+        "Ahana Deb",
+        "Anders Jonsson",
+        "Debabrota Basu"
+      ],
+      "edition": "arXiv 2610.20347v2",
+      "pages": 64,
+      "sha256": "3faa806f07bdfe589d99c26825f5e4ba0b88668823b94d3c1e98126a8efb6d64",
+      "title": "Non-asymptotic Convergence of Average-reward Q-learning with Options",
+      "url": "https://arxiv.org/pdf/2610.20347v2",
+      "year": 2026
+    },
+    "powerclock": {
+      "authors": [
+        "Zaiwei Chen",
+        "Phalguni Nanda"
+      ],
+      "edition": "arXiv 2504.18743v2",
+      "pages": 65,
+      "sha256": "d5ac2e0048ed8d61ae3069fc6cc5c1086fd8fb57ba0e8eff97b5482681d90320",
+      "title": "From Set Convergence to Pointwise Convergence: Finite-Time Guarantees for Average-Reward Q-Learning with Adaptive Stepsizes",
+      "url": "https://arxiv.org/pdf/2504.18743v2",
+      "year": 2026
+    }
+  }
+}

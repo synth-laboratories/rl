@@ -1,0 +1,99 @@
+{
+  "context": {
+    "label": "Original formulation · June 2026 preprint, p. 9",
+    "url": "https://arxiv.org/pdf/2606.02363v1#page=9"
+  },
+  "edition": "2026.11",
+  "posed": "2026-06-01",
+  "question": {
+    "boundary": "The fixed comparison policy induces its own opponent response. Only stabilized episodes contribute to the posterior, while all episodes count toward regret.",
+    "id": "FRL-215",
+    "lead": "An opponent can react to the learner's choice of policy. Can the learner explore by sampling models of the world and the opponent while still competing with the best policy under the reaction it would have elicited?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><mi mathvariant=\"normal\">PR</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi>H</mi><msqrt><mrow><msub><mover accent=\"true\"><mi>β</mi><mo>ˉ</mo></mover><mi>T</mi></msub><msub><mi>d</mi><mi>E</mi></msub><mi>T</mi></mrow></msqrt><mo>+</mo><mi>m</mi><mi>H</mi><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\mathbb E[\\operatorname{PR}(T)]\\le\\widetilde O\\!\\left(H\\sqrt{\\bar\\beta_T d_E T}+mH\\right)</annotation></semantics></math>",
+    "meaning": "Does a stopping rule give the displayed Bayesian expected bound uniformly over such priors and compatible opponent responses, counting every episode? Policy regret compares expected returns against the actual responses to those of the best fixed policy against its own stationary response. The finite prior and Bayesian expectation specify a version of Arora’s proposed analogue. Let d_E be the worst channel-sum aggregate Eluder dimension over true models in Ξ at scale 1/(2T). Set β̄_T=H(1+log|Ξ|+mB₀), with B₀ the uniform log-likelihood-ratio bound.",
+    "page": 9,
+    "paper": "arorapomg",
+    "progress": [
+      {
+        "id": "FRL-215-E1",
+        "note": "Optimistic joint maximum likelihood with adaptive epoch termination attains this statistical scale with high probability. Running that optimistic algorithm for the full epoch caps can give linear policy regret.",
+        "page": 7,
+        "paper": "arorapomg",
+        "where": "Theorem 3.3 and Proposition D.5 on p. 29"
+      },
+      {
+        "id": "FRL-215-E2",
+        "note": "A value-tilted posterior over models gives square-root expected regret in partially observable zero-sum games under its complexity and prior conditions. Its comparator is the game’s Nash value.",
+        "page": 8,
+        "paper": "qiucompetition",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-215-E3",
+        "note": "For fully observable Markov games with function approximation, batch optimistic learning achieves a square-root policy-regret bound under its memory, response and Eluder-type conditions.",
+        "page": 8,
+        "paper": "functionpolicyregret",
+        "where": "Theorem 1"
+      }
+    ],
+    "related": [
+      "FRL-073",
+      "FRL-097",
+      "FRL-099"
+    ],
+    "revision": 1,
+    "setup": "Take an H-step finite partially observable Markov game. The learner sees only its own observation-action history and earns a stage reward in [0,1] determined by its observation. Fix a learner policy class Π. The opponent uses a time-invariant response to the last m deployed policies, including the current one. Use Arora’s Assumptions 2.3, 2.4 and 3.1. Draw the true world and stationary response jointly from any known prior on a finite regular model class Ξ. At each epoch sample a joint model from the posterior based on earlier stabilized episodes and deploy a policy optimal in that model. Use m−1 warm-up episodes and a cap of 2^e further episodes in epoch e, with data-dependent stopping allowed below the cap.",
+    "status": "Open question",
+    "tex": "\\mathbb E[\\operatorname{PR}(T)]\\le\\widetilde O\\!\\left(H\\sqrt{\\bar\\beta_T d_E T}+mH\\right)",
+    "title": "Can posterior sampling keep policy regret low against an adapting opponent?",
+    "topic": "Partial observability",
+    "where": "Section 5.4, Computational Considerations",
+    "year": 2026
+  },
+  "source_versions": {
+    "arorapomg": "2026-07",
+    "functionpolicyregret": "2025-07",
+    "qiucompetition": "2023-12"
+  },
+  "sources": {
+    "arorapomg": {
+      "authors": [
+        "Raman Arora"
+      ],
+      "edition": "ICML 2026",
+      "pages": 48,
+      "sha256": "26a0624facffba36c0507d61bc0946fd4e43a72f1c5295880e30338601264983",
+      "title": "Minimax-Optimal Policy Regret in Partially Observable Markov Games",
+      "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/arora26b/arora26b.pdf",
+      "year": 2026
+    },
+    "functionpolicyregret": {
+      "authors": [
+        "Thanh Nguyen-Tang",
+        "Raman Arora"
+      ],
+      "edition": "ICML 2025",
+      "pages": 23,
+      "sha256": "a9fdf8fe27b87906f8b59230cf854472a661e78b1f7834efa4bd13f80b72e742",
+      "title": "Policy-Regret Minimization in Markov Games with Function Approximation",
+      "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/nguyen-tang25a/nguyen-tang25a.pdf",
+      "year": 2025
+    },
+    "qiucompetition": {
+      "authors": [
+        "Shuang Qiu",
+        "Ziyu Dai",
+        "Han Zhong",
+        "Zhaoran Wang",
+        "Zhuoran Yang",
+        "Tong Zhang"
+      ],
+      "edition": "NeurIPS 2023",
+      "pages": 53,
+      "sha256": "40ba431cf2808b1360f710db5eb88f2be9e1250994ec113e8131ea33d047ede4",
+      "title": "Posterior Sampling for Competitive RL: Function Approximation and Partial Observation",
+      "url": "https://papers.neurips.cc/paper_files/paper/2023/file/545a674417b8c4bcae96eceffad1c4f0-Paper-Conference.pdf",
+      "year": 2023
+    }
+  }
+}

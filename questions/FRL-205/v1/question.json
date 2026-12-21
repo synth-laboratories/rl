@@ -1,0 +1,95 @@
+{
+  "context": {
+    "label": "Original rank-one converse · October 2009 preprint, p. 19",
+    "url": "https://arxiv.org/pdf/0910.3603v1#page=19"
+  },
+  "edition": "2026.11",
+  "posed": "2009-10-19",
+  "question": {
+    "boundary": "The common normalization uses the largest row mass in the sense of a supremum, and convergence is required for each fixed row.",
+    "id": "FRL-205",
+    "lead": "Observations can eventually erase the effect of the prior in a hidden Markov model. On a finite hidden state space, uniqueness of the filter’s invariant law also forces an algebraic property of observation sequences.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><mo stretchy=\"false\">(</mo><msub><mi>w</mi><mi>k</mi></msub><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mi>u</mi><mo separator=\"true\">,</mo><mi>ρ</mi><mo>:</mo><mspace width=\"1em\"/><mi mathvariant=\"normal\">∀</mi><mi>x</mi><mo>∈</mo><mi>E</mi><mo separator=\"true\">,</mo><mspace width=\"1em\"/><msub><mrow><mo fence=\"true\">∥</mo><mfrac><mrow><msub><mi>δ</mi><mi>x</mi></msub><mi>M</mi><mo stretchy=\"false\">(</mo><msub><mi>w</mi><mi>k</mi></msub><mo stretchy=\"false\">)</mo></mrow><mrow><mi mathvariant=\"normal\">∥</mi><mi>M</mi><mo stretchy=\"false\">(</mo><msub><mi>w</mi><mi>k</mi></msub><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">∥</mi></mrow></mfrac><mo>−</mo><mi>u</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mi>ρ</mi><mo fence=\"true\">∥</mo></mrow><mn>1</mn></msub><mo>⟶</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">\\exists(w_k),u,\\rho:\\quad\\forall x\\in E,\\quad\\left\\|\\frac{\\delta_x M(w_k)}{\\|M(w_k)\\|}-u(x)\\rho\\right\\|_1\\longrightarrow0</annotation></semantics></math>",
+    "meaning": "Must there be one sequence of words with nonzero products, a nonnegative function u with supremum one, and a probability law ρ on E, such that the displayed limit holds for every fixed x? This is the necessity of Condition (B1). The norm on each row difference is its ℓ₁ norm.",
+    "page": 20,
+    "paper": "countablefilter",
+    "progress": [
+      {
+        "id": "FRL-205-E1",
+        "note": "Condition (C) characterizes uniqueness with countable hidden states and observations. Condition (KR) gives the rank-one characterization on finite hidden state spaces. Lemma 6.1 on p. 19 proves sufficiency of Condition (B1) in the countable setting.",
+        "page": 9,
+        "paper": "countablefilter",
+        "where": "Theorems 2.6 and 2.7"
+      },
+      {
+        "id": "FRL-205-E2",
+        "note": "The rank-one condition implies another mixing condition that gives asymptotic stability for an irreducible, positive recurrent and aperiodic hidden chain.",
+        "page": 24,
+        "paper": "kaijserpartition",
+        "where": "Proposition 9.1 and Theorem 1.1 on p. 6"
+      },
+      {
+        "id": "FRL-205-E3",
+        "note": "Under regularity and a reachability condition on compact hidden state spaces, the filter converges weakly to its unique invariant law. The theorem supplies sufficient conditions in that setting.",
+        "page": 6,
+        "paper": "filterreachability",
+        "where": "Theorem 2"
+      }
+    ],
+    "related": [
+      "FRL-009",
+      "FRL-077",
+      "FRL-088"
+    ],
+    "revision": 1,
+    "setup": "Let X be an irreducible positive recurrent Markov chain on a countably infinite discrete set E, with a countable observation alphabet F. For each y in F, let M(y) give the joint next-state and observation probabilities from each current state, so their sum is the signal transition matrix. The filter is the conditional hidden-state law given observations. Suppose the filter kernel on probability laws on E has exactly one invariant probability law. For a finite, nonempty observation word w, let M(w) be the ordered product and let its norm be the supremum, over initial states, of the row sums. Let δₓ be unit mass at x.",
+    "status": "Open question",
+    "tex": "\\exists(w_k),u,\\rho:\\quad\\forall x\\in E,\\quad\\left\\|\\frac{\\delta_x M(w_k)}{\\|M(w_k)\\|}-u(x)\\rho\\right\\|_1\\longrightarrow0",
+    "title": "Must a uniquely ergodic filter have a rank-one observation limit?",
+    "topic": "Markov chains",
+    "where": "Section 6.1, paragraph after Lemma 6.2, and Condition (B1) on p. 18",
+    "year": 2009
+  },
+  "source_versions": {
+    "countablefilter": "2010-11-15",
+    "filterreachability": "2025-09-13",
+    "kaijserpartition": "2010-11-12"
+  },
+  "sources": {
+    "countablefilter": {
+      "authors": [
+        "Pavel Chigansky",
+        "Ramon van Handel"
+      ],
+      "edition": "arXiv 0910.3603v2",
+      "pages": 30,
+      "sha256": "dacf7bdbb7259401c901d3415ee90a10901a3fe258cf89938f868afeb0b1a7fd",
+      "title": "A complete solution to Blackwell's unique ergodicity problem for hidden Markov chains",
+      "url": "https://arxiv.org/pdf/0910.3603v2",
+      "year": 2010
+    },
+    "filterreachability": {
+      "authors": [
+        "Yunus Emre Demirci",
+        "Serdar Yüksel"
+      ],
+      "edition": "arXiv 2307.15764v4",
+      "pages": 15,
+      "sha256": "7dbdad74903e6f8f2bcb32f1b485eac0fed9717c1f7e4c1bfd3ec9fff528e8da",
+      "title": "Unique Ergodicity of Non-Linear Filters via Reachability and Uniform Weak Continuity",
+      "url": "https://arxiv.org/pdf/2307.15764v4",
+      "year": 2025
+    },
+    "kaijserpartition": {
+      "authors": [
+        "Thomas Kaijser"
+      ],
+      "edition": "arXiv 0907.4502v2",
+      "pages": 37,
+      "sha256": "5a893b4afeabe13a2b1b6fce065921d3d9f78465ce4e133f5cecb603a235e6ae",
+      "title": "On Markov chains induced by partitioned transition probability matrices",
+      "url": "https://arxiv.org/pdf/0907.4502v2",
+      "year": 2010
+    }
+  }
+}

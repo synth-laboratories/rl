@@ -1,0 +1,106 @@
+{
+  "context": {
+    "label": "Original formulation · 2025 preprint, p. 18",
+    "url": "https://arxiv.org/pdf/2508.03904v1#page=18"
+  },
+  "edition": "2026.11",
+  "posed": "2025-08-05",
+  "question": {
+    "boundary": "The benchmark uses one fixed policy at a time and starts its state process with zero inventory and empty order pipelines.",
+    "id": "FRL-212",
+    "lead": "A controller can order from a slow regular supplier or a fast expedited supplier and sees only fulfilled sales. How long can the initial inventory and order pipeline affect estimates of a fixed ordering policy?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>θ</mi><mo>∈</mo><mi mathvariant=\"normal\">Θ</mi></mrow></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>s</mi><mo separator=\"true\">,</mo><msup><mi>s</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mo>∈</mo><msub><mi>S</mi><mi>θ</mi></msub></mrow></munder><mi mathvariant=\"normal\">∣</mi><msup><mi>v</mi><mi>θ</mi></msup><mo stretchy=\"false\">(</mo><mi>s</mi><mo stretchy=\"false\">)</mo><mo>−</mo><msup><mi>v</mi><mi>θ</mi></msup><mo stretchy=\"false\">(</mo><msup><mi>s</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">∣</mi><mo>≤</mo><mi>C</mi><msub><mi>L</mi><mi>r</mi></msub></mrow><annotation encoding=\"application/x-tex\">\\sup_{\\theta\\in\\Theta}\\sup_{s,s&#x27;\\in S_\\theta}|v^\\theta(s)-v^\\theta(s&#x27;)|\\le C L_r</annotation></semantics></math>",
+    "meaning": "Does a constant C bound the bias span by C L_r for all sufficiently large regular lead times and all policies in the class? Hold L_e, the demand law, the cost coefficients and the stock-target bound fixed as L_r grows.",
+    "page": 25,
+    "paper": "informationorder",
+    "progress": [
+      {
+        "id": "FRL-212-E1",
+        "note": "The average cost is the same on each fixed policy’s reachable states. The upper bound on its bias span is 2 times the one-period cost bound divided by the product of 1−γ and γ to the power L_r.",
+        "page": 24,
+        "paper": "informationorder",
+        "where": "Lemma 3, with the state domain in Assumption 3 on p. 12"
+      },
+      {
+        "id": "FRL-212-E2",
+        "note": "For one supplier and a fixed base-stock target x, the bias span is bounded by 36 max(h,p) L x, where h and p are the holding and lost-sales cost coefficients and L is the delivery lead time.",
+        "page": 14,
+        "paper": "singlesourcebias",
+        "where": "Section 3.4, Lemma 9 (journal p. 1658)"
+      },
+      {
+        "id": "FRL-212-E3",
+        "note": "For dual-index policies with a backlog, the average-cost formula uses regeneration and an overshoot recursion. The model retains unmet demand and the result concerns long-run average cost.",
+        "page": 4,
+        "paper": "dualindexbacklog",
+        "where": "Sections 4.1–4.2, Eq. (5) and Lemma 4.1"
+      },
+      {
+        "id": "FRL-212-E4",
+        "note": "Given Lipschitz average cost, policy elimination has square-root regret in the number of periods. Its stated lead-time dependence comes from both the bias bound and the information ratio for counterfactual estimates.",
+        "page": 25,
+        "paper": "informationorder",
+        "where": "Corollary 2, with the information ratio in Lemma 2 on p. 24"
+      }
+    ],
+    "related": [
+      "FRL-110",
+      "FRL-112",
+      "FRL-172"
+    ],
+    "revision": 1,
+    "setup": "Consider a periodic-review lost-sales inventory system with i.i.d. demand and zero-demand probability γ in (0, 1). Unfilled demand is lost, and only sales reveal demand. The regular and expedited delivery lead times are ordered with L_r longer than L_e. For each bounded pair of stock targets θ in the paper’s dual-index class Θ, the policy first tops up inventory due to arrive within L_e periods, including on-hand stock, then tops up the total inventory position via regular orders. Let S_θ be the states reachable from zero on-hand stock and empty pipelines under that fixed policy. Let v^θ(s) be the bias, the limiting expected cumulative cost in excess of the long-run average cost, using the observable pseudo-cost in Equation (12).",
+    "status": "Open question",
+    "tex": "\\sup_{\\theta\\in\\Theta}\\sup_{s,s'\\in S_\\theta}|v^\\theta(s)-v^\\theta(s')|\\le C L_r",
+    "title": "With two suppliers, does the bias span grow at most linearly with delivery time?",
+    "topic": "Markov chains",
+    "where": "Section 4.2.3, question following Lemma 3",
+    "year": 2025
+  },
+  "source_versions": {
+    "dualindexbacklog": "2008-08",
+    "informationorder": "2026-10-16",
+    "singlesourcebias": "2022-03-25"
+  },
+  "sources": {
+    "dualindexbacklog": {
+      "authors": [
+        "Senthil Veeraraghavan",
+        "Alan Scheller-Wolf"
+      ],
+      "edition": "Operations Research 56(4)",
+      "pages": 15,
+      "sha256": "a8c95eb9641ca13afa84e0d1e4106b6c5971817b4e2c317d8f88bad9b23e0070",
+      "title": "Now or Later: A Simple Policy for Effective Dual Sourcing in Capacitated Systems",
+      "url": "https://faculty.wharton.upenn.edu/wp-content/uploads/2012/04/1-Now-or-Later-Dual-Index.pdf",
+      "year": 2008
+    },
+    "informationorder": {
+      "authors": [
+        "Zhongjun Zhang",
+        "Shipra Agrawal",
+        "Ilan Lobel",
+        "Sean R. Sinclair",
+        "Christina Lee Yu"
+      ],
+      "edition": "arXiv 2508.03904v2",
+      "pages": 94,
+      "sha256": "82abf834a91d1690f253ecf0102a61e29b92fc1fcaa635ea987f1fe583aad124",
+      "title": "Reinforcement Learning in MDPs with Information-Ordered Policies",
+      "url": "https://arxiv.org/pdf/2508.03904v2",
+      "year": 2026
+    },
+    "singlesourcebias": {
+      "authors": [
+        "Shipra Agrawal",
+        "Randy Jia"
+      ],
+      "edition": "Operations Research 70(3)",
+      "pages": 20,
+      "sha256": "8c760f8cf4c46c56adc8776381d36b6dd6901d105c8917ae1a707b0bcf2e0e38",
+      "title": "Learning in Structured MDPs with Convex Cost Functions: Improved Regret Bounds for Inventory Management",
+      "url": "https://par.nsf.gov/servlets/purl/10374181",
+      "year": 2022
+    }
+  }
+}

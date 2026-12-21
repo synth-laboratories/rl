@@ -2,9 +2,9 @@
 
 [Research library](https://frontierrltheory.com/) · [Open questions](https://frontierrltheory.com/?scope=open#questions) · [Results](https://frontierrltheory.com/results) · [Data](https://frontierrltheory.com/data)
 
-Edition 2026.10 · Reviewed 21 Dec 2026
+Edition 2026.11 · Reviewed 21 Dec 2026
 
-The 190 questions come from the reinforcement learning literature. **174** have no listed answer, **13** have a FrontierRL Lean submission and **3** have an answer published elsewhere. The original question files preserve the literature review at the time of each revision.
+The 216 questions come from the reinforcement learning literature. **200** have no listed answer, **13** have a FrontierRL Lean submission and **3** have an answer published elsewhere. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -304,10 +304,36 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-188](questions/FRL-188/v1/) | [Must players take turns changing their top action in a stable cycle?](questions/FRL-188/v1/) | Optimization | Conjecture |
 | [FRL-189](questions/FRL-189/v1/) | [When can learning rules anticipate each other exactly?](questions/FRL-189/v1/) | Optimization | Open question |
 | [FRL-190](questions/FRL-190/v1/) | [Can independent learners match coordinated learning under a shared budget?](questions/FRL-190/v1/) | Learning theory | Open question |
+| [FRL-191](questions/FRL-191/v1/) | [Can online RL learn efficiently when every policy has linear action values?](questions/FRL-191/v1/) | Learning theory | Open question |
+| [FRL-192](questions/FRL-192/v1/) | [Can value iteration tolerate signed Bellman errors without replaying policies?](questions/FRL-192/v1/) | Exploration | Open question |
+| [FRL-193](questions/FRL-193/v1/) | [How does capping the replay buffer change Q-learning’s convergence rate?](questions/FRL-193/v1/) | Learning theory | Open question |
+| [FRL-194](questions/FRL-194/v1/) | [Does the ordinary cross-entropy update reach optimal action values?](questions/FRL-194/v1/) | Optimization | Conjecture |
+| [FRL-195](questions/FRL-195/v1/) | [Can two decisions predict how memory changes success on long episodes?](questions/FRL-195/v1/) | Learning theory | Conjecture |
+| [FRL-196](questions/FRL-196/v1/) | [Can slower step-size decay make any gain work in average-reward Q-learning?](questions/FRL-196/v1/) | Learning theory | Conjecture |
+| [FRL-197](questions/FRL-197/v1/) | [Can averaging remove the penalty for using two learning rates?](questions/FRL-197/v1/) | Optimization | Open question |
+| [FRL-198](questions/FRL-198/v1/) | [Can a learner under Markov noise get a tighter error bound at every step?](questions/FRL-198/v1/) | Markov chains | Open question |
+| [FRL-199](questions/FRL-199/v1/) | [Can linear-time learning attain square-root regret with average rewards?](questions/FRL-199/v1/) | Learning theory | Open question |
+| [FRL-200](questions/FRL-200/v1/) | [Can an efficient learner gather evidence for a near-optimal policy at the best rate?](questions/FRL-200/v1/) | Exploration | Open question |
+| [FRL-201](questions/FRL-201/v1/) | [Can learning from trajectory comparisons avoid the extra horizon cost?](questions/FRL-201/v1/) | Learning theory | Open question |
+| [FRL-202](questions/FRL-202/v1/) | [How much do many optimal actions help when the data are uneven?](questions/FRL-202/v1/) | Learning theory | Open question |
+| [FRL-203](questions/FRL-203/v1/) | [How much can extra responses reduce the data needed to match several rewards at once?](questions/FRL-203/v1/) | Imitation learning | Open question |
+| [FRL-204](questions/FRL-204/v1/) | [Does an arbitrary start make the next state harder to predict?](questions/FRL-204/v1/) | Markov chains | Open question |
+| [FRL-205](questions/FRL-205/v1/) | [Must a uniquely ergodic filter have a rank-one observation limit?](questions/FRL-205/v1/) | Markov chains | Open question |
+| [FRL-206](questions/FRL-206/v1/) | [Can a densely perturbed hidden cycle be learned from a few colors?](questions/FRL-206/v1/) | Partial observability | Open question |
+| [FRL-207](questions/FRL-207/v1/) | [How hard is reaching a goal when observations track each possible state?](questions/FRL-207/v1/) | Planning | Open question |
+| [FRL-208](questions/FRL-208/v1/) | [How hard is POMDP planning when the horizon is written in binary?](questions/FRL-208/v1/) | Planning | Open question |
+| [FRL-209](questions/FRL-209/v1/) | [Can we decide bisimilarity of two state distributions in polynomial time?](questions/FRL-209/v1/) | Representation learning | Open question |
+| [FRL-210](questions/FRL-210/v1/) | [How many reconstruction steps let latent feedback stabilize the original system?](questions/FRL-210/v1/) | Representation learning | Open question |
+| [FRL-211](questions/FRL-211/v1/) | [How early can a control certificate fail as the cost limit rises?](questions/FRL-211/v1/) | Optimization | Open question |
+| [FRL-212](questions/FRL-212/v1/) | [With two suppliers, does the bias span grow at most linearly with delivery time?](questions/FRL-212/v1/) | Markov chains | Open question |
+| [FRL-213](questions/FRL-213/v1/) | [Can planning for every goal share work when action discounts vary?](questions/FRL-213/v1/) | Planning | Open question |
+| [FRL-214](questions/FRL-214/v1/) | [Can DONQ-learning keep its expected regret rate with high probability?](questions/FRL-214/v1/) | Learning theory | Open question |
+| [FRL-215](questions/FRL-215/v1/) | [Can posterior sampling keep policy regret low against an adapting opponent?](questions/FRL-215/v1/) | Partial observability | Open question |
+| [FRL-216](questions/FRL-216/v1/) | [Does visit-based exploration approach equilibrium in zero-sum games?](questions/FRL-216/v1/) | Learning theory | Open question |
 
 Open questions and conjectures reflect a dated literature search. A conjecture includes a proposed answer by the original authors. Further evidence may change either label.
 
-[Full edition ZIP](https://frontierrltheory.com/downloads/frontierrl-2026.10.zip) · [Latest complete JSON](https://frontierrltheory.com/downloads/catalogue.json) · [Question index](data/catalogue.json) · [BibTeX](data/sources.bib) · [Verification](VERIFICATION.md) · [Contributing](CONTRIBUTING.md)
+[Full edition ZIP](https://frontierrltheory.com/downloads/frontierrl-2026.11.zip) · [Latest complete JSON](https://frontierrltheory.com/downloads/catalogue.json) · [Question index](data/catalogue.json) · [BibTeX](data/sources.bib) · [Verification](VERIFICATION.md) · [Contributing](CONTRIBUTING.md)
 
 The ZIP includes the complete schema 1 catalogue. From edition 2026.7, the GitHub index uses schema 2. It lists each question’s path and SHA-256 digest alongside the digest of the complete catalogue. Every revision and its sources remain available in this repository.
 

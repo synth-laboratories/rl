@@ -1,0 +1,99 @@
+{
+  "context": {
+    "label": "Original dense cycle-mixture question · November 2017 preprint, p. 9",
+    "url": "https://arxiv.org/pdf/1711.02309v1#page=9"
+  },
+  "edition": "2026.11",
+  "posed": "2017-11-07",
+  "question": {
+    "boundary": "The hidden graph has a directed cyclic component, and its fixed coloring is shared by every observed window.",
+    "id": "FRL-206",
+    "lead": "A hidden state usually advances around a cycle. Occasionally it makes a jump along a dense graph. The learner sees each visited state’s color and wants to recover the model.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>T</mi><mo>=</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy=\"false\">)</mo><mi>P</mi><mo>+</mo><mi>α</mi><mi>U</mi><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi>N</mi><mo>≤</mo><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>n</mi><mo separator=\"true\">,</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>ε</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">T=(1-\\alpha)P+\\alpha U,\\qquad N\\le\\operatorname{poly}(n,1/\\varepsilon)</annotation></semantics></math>",
+    "meaning": "Is there a polynomial sample bound, uniform over the transition family, for achieving entrywise error ε in both kernels with probability at least 3/4 over the coloring, the data and estimator randomness? The accuracy may decrease with n. Fixed confidence, symbol counting and entrywise error are editorial conventions. We use the paper’s random-color model from Section 2.4 to specify the emission law, which the displayed question leaves implicit.",
+    "page": 7,
+    "paper": "overcompletecyclehmm",
+    "progress": [
+      {
+        "id": "FRL-206-E1",
+        "note": "Sparse, well-conditioned transitions with random sparse emissions permit recovery from short windows. Pure dense regular walks give superpolynomial sample lower bounds even with random emissions.",
+        "page": 6,
+        "paper": "overcompletecyclehmm",
+        "where": "Theorem 2 and Theorem 1 on pp. 1–2"
+      },
+      {
+        "id": "FRL-206-E2",
+        "note": "For a simple random walk on an unknown undirected graph, even infinite data cannot ensure worst-case recovery with a fixed random-color alphabet. Its worst-case class permits arbitrary undirected simple graphs.",
+        "page": 2,
+        "paper": "coloredwalkrecovery",
+        "where": "Theorem 1.1"
+      },
+      {
+        "id": "FRL-206-E3",
+        "note": "In a different overcomplete model class, the authors separate parameter recovery from the existence of an informative future test and quantify the role of conditioning of past-history beliefs.",
+        "page": 9,
+        "paper": "overcompletelimits",
+        "where": "Propositions 3.25 and 3.27 and Theorem 3.29"
+      }
+    ],
+    "related": [
+      "FRL-089",
+      "FRL-152",
+      "FRL-162"
+    ],
+    "revision": 1,
+    "setup": "Consider an ergodic hidden Markov model with n states. Its transition law mixes a directed n-cycle P with the simple random walk U on an unknown undirected simple regular graph of degree at least nᶜ for fixed c in (0,1). Fix the jump probability α in (0,1/2). Give every state a color independently and uniformly from the same fixed alphabet of m≥2 colors, once, and emit that color on every visit. The learner knows the family and n. Its data are independent stationary observation windows, all with the same latent coloring, and its budget N counts observed symbols. It must recover the two kernels up to a common relabeling of the hidden states.",
+    "status": "Open question",
+    "tex": "T=(1-\\alpha)P+\\alpha U,\\qquad N\\le\\operatorname{poly}(n,1/\\varepsilon)",
+    "title": "Can a densely perturbed hidden cycle be learned from a few colors?",
+    "topic": "Partial observability",
+    "where": "Section 3.1, condition 3 and the displayed open question",
+    "year": 2017
+  },
+  "source_versions": {
+    "coloredwalkrecovery": "2026-12-17",
+    "overcompletecyclehmm": "2017-12",
+    "overcompletelimits": "2026-11-09"
+  },
+  "sources": {
+    "coloredwalkrecovery": {
+      "authors": [
+        "Tuan-Minh Nguyen"
+      ],
+      "edition": "arXiv 2612.09407v2",
+      "pages": 20,
+      "sha256": "2ebc8c5fcc7e251dff348df61e0505ebd35a630e1b1dcb1cb1bfd51b81de95b3",
+      "title": "Graph reconstruction from the colours observed along a random walk",
+      "url": "https://arxiv.org/pdf/2612.09407v2",
+      "year": 2026
+    },
+    "overcompletecyclehmm": {
+      "authors": [
+        "Vatsal Sharan",
+        "Sham Kakade",
+        "Percy Liang",
+        "Gregory Valiant"
+      ],
+      "edition": "NeurIPS 2017",
+      "pages": 10,
+      "sha256": "bdb31db1c71c562cd759a2b681f0ed2fa77a9a5654b75790654c44123a7e256c",
+      "title": "Learning Overcomplete HMMs",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2017/file/6aca97005c68f1206823815f66102863-Paper.pdf",
+      "year": 2017
+    },
+    "overcompletelimits": {
+      "authors": [
+        "Jack Zhang",
+        "Saurabh Amin",
+        "Jiawei Zhang",
+        "Patrick Jaillet"
+      ],
+      "edition": "arXiv 2611.12575v1",
+      "pages": 81,
+      "sha256": "2c45bbc465f95e16f79dd8dae64c97199c3e48ee2554e13053894f10634265c4",
+      "title": "From Likelihood Convergence to Parameter Convergence in POMDPs",
+      "url": "https://arxiv.org/pdf/2611.12575v1",
+      "year": 2026
+    }
+  }
+}

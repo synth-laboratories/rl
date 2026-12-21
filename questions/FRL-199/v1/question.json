@@ -1,0 +1,85 @@
+{
+  "context": {
+    "label": "Original formulation · April 2025 preprint, p. 12",
+    "url": "https://arxiv.org/pdf/2504.11997v1#page=12"
+  },
+  "edition": "2026.11",
+  "posed": "2025-04-16",
+  "question": {
+    "boundary": "The benchmark uses a single online trajectory with a supplied span bound. Planning from a transition kernel changes the access model.",
+    "id": "FRL-199",
+    "lead": "A learner can exploit linear features to avoid sweeping a large state space. The known implementation still revisits its growing history to plan, so computation rises much faster than the number of actions taken.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>T</mi></msub><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><mi>B</mi><msup><mi>d</mi><mrow><mn>3</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><msqrt><mi>T</mi></msqrt><mo stretchy=\"false\">)</mo><mtext> with probability </mtext><mn>1</mn><mo>−</mo><mi>δ</mi><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>W</mi><mi>T</mi></msub><mo>=</mo><mi>O</mi><mo stretchy=\"false\">(</mo><mi>T</mi><mtext> </mtext><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">R_T=\\widetilde O(Bd^{3/2}\\sqrt T)\\ \\text{with probability }1-\\delta,\\qquad W_T=O(T\\,\\operatorname{poly}(d,A,\\log(1/\\delta)))</annotation></semantics></math>",
+    "meaning": "Can one algorithm satisfy both bounds for every MDP in this class and each confidence level δ in (0,1)? The authors ask for computation linear in T while retaining the regret guarantee of Theorem 3.6. Counting arithmetic operations and unit-cost feature calls, and taking the supplied span bound at least one, are editorial conventions.",
+    "page": 9,
+    "paper": "averagelinearhong",
+    "progress": [
+      {
+        "id": "FRL-199-E1",
+        "note": "Deviation-controlled value iteration obtains the square-root regret order. The published implementation has cubic total work in T and no state-count factor.",
+        "page": 8,
+        "paper": "averagelinearhong",
+        "where": "Theorem 3.6 and §3.4, pp. 8–9"
+      },
+      {
+        "id": "FRL-199-E2",
+        "note": "OLSVI.FH avoids a sweep over the state space, with a regret bound of order T to the three-quarters power and superlinear work from re-evaluating earlier states.",
+        "page": 6,
+        "paper": "averagelinearwei",
+        "where": "Theorem 5 and the opening of §4"
+      },
+      {
+        "id": "FRL-199-E3",
+        "note": "MDP-EXP2 obtains square-root expected regret under uniform mixing and persistent excitation. Those assumptions restrict trajectories and the feature directions they cover.",
+        "page": 8,
+        "paper": "averagelinearwei",
+        "where": "Theorem 7, with Assumptions 3–5 on pp. 6–7"
+      }
+    ],
+    "related": [
+      "FRL-056",
+      "FRL-102",
+      "FRL-141"
+    ],
+    "revision": 1,
+    "setup": "Consider a continuing MDP with any measurable state space, A actions and known features φ(s,a) in R^d with norm at most one. The deterministic reward is r(s,a)=φ(s,a)ᵀθ in [0,1], with known θ. The unknown kernel is P(ds′|s,a)=φ(s,a)ᵀμ(ds′). The source bounds the norms of θ and μ(S) by √d. Assume a constant J* and bounded bias v* solve J*+v*(s)=maxₐ{r(s,a)+Pv*(s,a)} at every state. The learner gets a bound B≥1 on the span of v*, knows T and δ, and acts for T steps on one trajectory from an arbitrary initial state. Let R_T be the sum of J*−r(sₜ,aₜ) over those steps. Let W_T count total arithmetic work and unit-cost calls to evaluate known features.",
+    "status": "Open question",
+    "tex": "R_T=\\widetilde O(Bd^{3/2}\\sqrt T)\\ \\text{with probability }1-\\delta,\\qquad W_T=O(T\\,\\operatorname{poly}(d,A,\\log(1/\\delta)))",
+    "title": "Can linear-time learning attain square-root regret with average rewards?",
+    "topic": "Learning theory",
+    "where": "§3.4, final paragraph, with Theorem 3.6 on p. 8",
+    "year": 2025
+  },
+  "source_versions": {
+    "averagelinearhong": "2025-07",
+    "averagelinearwei": "2021-04"
+  },
+  "sources": {
+    "averagelinearhong": {
+      "authors": [
+        "Kihyuk Hong",
+        "Ambuj Tewari"
+      ],
+      "edition": "ICML 2025 · PMLR 267",
+      "pages": 23,
+      "sha256": "b90e30c48f367ea11ccbabd4dadbce6e08a55eac50b589ee3818152390fd767a",
+      "title": "A Computationally Efficient Algorithm for Infinite-Horizon Average-Reward Linear MDPs",
+      "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/hong25g/hong25g.pdf",
+      "year": 2025
+    },
+    "averagelinearwei": {
+      "authors": [
+        "Chen-Yu Wei",
+        "Mehdi Jafarnia-Jahromi",
+        "Haipeng Luo",
+        "Rahul Jain"
+      ],
+      "edition": "AISTATS 2021",
+      "pages": 10,
+      "sha256": "4a37b20d45fe6311d52827888a97b2b3c2ce2a8ea5eaffbdc97aa3ed75058cb1",
+      "title": "Learning Infinite-horizon Average-reward MDPs with Linear Function Approximation",
+      "url": "https://proceedings.mlr.press/v130/wei21d/wei21d.pdf",
+      "year": 2021
+    }
+  }
+}

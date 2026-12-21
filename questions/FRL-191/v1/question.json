@@ -1,0 +1,116 @@
+{
+  "context": {
+    "label": "Original formulation · October 2023 preprint, p. 10",
+    "url": "https://arxiv.org/pdf/2310.07811v1#page=10"
+  },
+  "edition": "2026.11",
+  "posed": "2023-10-11",
+  "question": {
+    "boundary": "A simulator that can start from a previously visited state, or a logged batch guaranteed to cover every policy, changes how the learner obtains data.",
+    "id": "FRL-191",
+    "lead": "When every policy has linear action values, online learning needs only polynomially many observations. Can the learner also compute a near-optimal policy in polynomial time when transitions are stochastic?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mi>V</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><msub><mi>s</mi><mn>1</mn></msub><mo stretchy=\"false\">)</mo><mo>−</mo><msup><mi>V</mi><mover accent=\"true\"><mi>π</mi><mo stretchy=\"true\">^</mo></mover></msup><mo stretchy=\"false\">(</mo><msub><mi>s</mi><mn>1</mn></msub><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>ε</mi><mo separator=\"true\">,</mo><mspace width=\"1em\"/><msub><mi>N</mi><mrow><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">s</mi></mrow></msub><mo separator=\"true\">,</mo><mtext> </mtext><msub><mi>T</mi><mrow><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">u</mi><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">e</mi></mrow></msub><mo>≤</mo><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>H</mi><mo separator=\"true\">,</mo><msup><mi>ε</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><msup><mi>δ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>2</mn><mo>+</mo><msub><mi>L</mi><mn>1</mn></msub><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>2</mn><mo>+</mo><msub><mi>L</mi><mn>2</mn></msub><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">V^*(s_1)-V^{\\widehat\\pi}(s_1)\\le\\varepsilon,\\quad N_{\\mathrm{steps}},\\ T_{\\mathrm{compute}}\\le\\operatorname{poly}(A,d,H,\\varepsilon^{-1},\\log\\delta^{-1},\\log(2+L_1),\\log(2+L_2))</annotation></semantics></math>",
+    "meaning": "This takes the exact-realizability case of the source question and permits polynomial action-count dependence in both budgets. The computation budget excludes an external optimization oracle and is independent of the number of states. As an editorial convention, count arithmetic and feature evaluations, with each feature evaluation assumed to cost polynomial time in d.",
+    "page": 10,
+    "paper": "skiponline",
+    "progress": [
+      {
+        "id": "FRL-191-E1",
+        "note": "SkippyEleanor finds a near-optimal policy in roughly H¹¹d⁷/ε² interaction steps up to logarithmic factors, without an action-count factor. Its global optimization subproblem has no known polynomial implementation in this setting.",
+        "page": 6,
+        "paper": "skiponline",
+        "where": "Theorem 4.1"
+      },
+      {
+        "id": "FRL-191-E2",
+        "note": "Optimistic-PSDP uses polynomially many ordinary episodes and cost-sensitive classification calls. The oracle is efficient at fixed feature dimension and NP-hard in general.",
+        "page": 9,
+        "paper": "skiporacle",
+        "where": "Theorem 3.1 and Section 3, Oracle complexity"
+      },
+      {
+        "id": "FRL-191-E3",
+        "note": "Frozen Policy Iteration gives a polynomial-time online PAC guarantee when transitions are deterministic. It permits stochastic rewards and initial states.",
+        "page": 7,
+        "paper": "skipfrozen",
+        "where": "Theorem 1 and Time and Space Complexity"
+      },
+      {
+        "id": "FRL-191-E4",
+        "note": "A December 2026 preprint gives an online algorithm polynomial in the action count with no planning oracle and possibly stochastic transitions. It requires uniformly bounded representations of Bellman backups, even for linear functions outside the class of policy values.",
+        "page": 2,
+        "paper": "skipbellman",
+        "where": "Theorem 1.1 and Definition 2.1 on p. 4"
+      }
+    ],
+    "related": [
+      "FRL-001",
+      "FRL-087",
+      "FRL-155"
+    ],
+    "revision": 1,
+    "setup": "An unknown H-step MDP with A actions starts at the fixed state s₁ in every episode. The stage-dependent transition law may be stochastic, and rewards lie in [0,1]. The learner can evaluate known d-dimensional features for actions at its current state, take one action, and see the reward and successor. It can reset only after H steps. For every stochastic Markov policy π and each stage h, a single coefficient vector of Euclidean norm at most L₂ represents qᵖⁱ(s,a) as an inner product with the feature vector at every state-action pair at that stage. Feature norms are at most L₁. The learner must return a policy within ε of optimal expected return from s₁ with probability at least 1−δ.",
+    "status": "Open question",
+    "tex": "V^*(s_1)-V^{\\widehat\\pi}(s_1)\\le\\varepsilon,\\quad N_{\\mathrm{steps}},\\ T_{\\mathrm{compute}}\\le\\operatorname{poly}(A,d,H,\\varepsilon^{-1},\\log\\delta^{-1},\\log(2+L_1),\\log(2+L_2))",
+    "title": "Can online RL learn efficiently when every policy has linear action values?",
+    "topic": "Learning theory",
+    "where": "Section 6, referring to Problem 3.3",
+    "year": 2023
+  },
+  "source_versions": {
+    "skipbellman": "2026-12-05",
+    "skipfrozen": "2026-04",
+    "skiponline": "2023-12",
+    "skiporacle": "2025-07-02"
+  },
+  "sources": {
+    "skipbellman": {
+      "authors": [
+        "Chenglin Fan"
+      ],
+      "edition": "arXiv 2612.08768v1",
+      "pages": 20,
+      "sha256": "c34a1049eb00b05da77f4458c976b254dd7dca1787f69208ba3c32db85cb5ffa",
+      "title": "Computationally Efficient Reinforcement Learning under Linear Bellman Completeness",
+      "url": "https://arxiv.org/pdf/2612.08768v1",
+      "year": 2026
+    },
+    "skipfrozen": {
+      "authors": [
+        "Yijing Ke",
+        "Zihan Zhang",
+        "Ruosong Wang"
+      ],
+      "edition": "ICLR 2026",
+      "pages": 24,
+      "sha256": "112b9ef110ed86cd27df8a1f77ccb792703b18681b3211c27cbb8e37b55228e8",
+      "title": "Frozen Policy Iteration: Computationally Efficient RL under Linear Qπ Realizability for Deterministic Dynamics",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/1fd79230a683f2c70b07cac5ad704f21-Paper-Conference.pdf",
+      "year": 2026
+    },
+    "skiponline": {
+      "authors": [
+        "Gellért Weisz",
+        "András György",
+        "Csaba Szepesvári"
+      ],
+      "edition": "NeurIPS 2023",
+      "pages": 34,
+      "sha256": "1051a85fdcb118845841b204ad2b2257a3cfe2039a1afcef72d84576f62af578",
+      "title": "Online RL in Linearly qπ-Realizable MDPs Is as Easy as in Linear MDPs If You Learn What to Ignore",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/b973a107336177a274069cefb011244c-Paper-Conference.pdf",
+      "year": 2023
+    },
+    "skiporacle": {
+      "authors": [
+        "Zakaria Mhammedi"
+      ],
+      "edition": "COLT 2025",
+      "pages": 88,
+      "sha256": "a548a68d64d707f45c1b92ffc8b7a5d194fbb87634fde019391e09d01c2f72f0",
+      "title": "Sample and Oracle Efficient Reinforcement Learning for MDPs with Linearly-Realizable Value Functions",
+      "url": "https://raw.githubusercontent.com/mlresearch/v291/main/assets/mhammedi25b/mhammedi25b.pdf",
+      "year": 2025
+    }
+  }
+}
