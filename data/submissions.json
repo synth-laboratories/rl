@@ -1,6 +1,68 @@
 [
   {
     "authorship": "model-generated",
+    "checked_declarations": 13,
+    "claim": "No. On one three-state model per discount, every predetermined shared schedule incurs worst-case mean squared value error at least cD⁴/T for T ≥ D², where D = 1/(1 − γ).",
+    "comparison": "The lower bound covers the final table for 3/4 ≤ γ < 1. Rates that adapt to observed data remain a separate question.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "OpenAI (GPT-6.3 Astra, GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-21",
+    "directory": "solutions/FRL-023/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-023",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-023/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "9db0416db31d1a73c01a5c166e82c9ae4a3090464e03bcef43731c7fbaafe4e7",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "63a4f85362e4a49f37e6c2f62daa08123cf86c923dd44b1937825254936c8e2b",
+    "theorem": "FrontierRL.Rate.checkedIndependentSamples",
+    "title": "A Q-learning lower bound for every predetermined scalar schedule",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Proof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 1,
+    "claim": "No. With exact evaluation and a divergent sum of nonnegative weights at each state, action values converge to the optimum even when the selected greedy action keeps changing.",
+    "comparison": "The policy probabilities can cycle. The result concerns the modified update and the sufficient condition for optimal action values.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "OpenAI (GPT-6.3 Astra, GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-21",
+    "directory": "solutions/FRL-024/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-024",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-024/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "ca19007ea5912f5447efc715b63feff72fd550101b8c75989ab7e5ca8a8a6add",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "092b880c1680d94de6dcfe29b1c106af7c9ec42cfcb19b335366f2f01483a303",
+    "theorem": "FrontierRL.MCE.checkedSufficiency",
+    "title": "Modified cross-entropy converges in value with arbitrary greedy ties",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Proof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
     "checked_declarations": 2,
     "claim": "Six-state chains can mix exactly in three steps with a one-step squared row norm of 2 and arbitrarily large two-step singular concentration.",
     "comparison": "Unbounded separation at the first shift. The authors’ broader search for bounds under extra structure remains open.",
@@ -88,6 +150,37 @@
     "source_sha256": "0ab057593a0267c7f4ba28ccd142c02a1aa41b987d7de722cd5b43f2fa5445f0",
     "theorem": "FrontierRL.Excursion.checkedBadIteration",
     "title": "Greedy improvement can fail after repeated excursions",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Disproof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 5,
+    "claim": "No. Even with known dynamics, one policy learned from N full demonstrations can miss a point on the expert’s arrival curve by order (log N)/N in expectation.",
+    "comparison": "The same policy must serve all times. The construction allows the state count and horizon to grow. Fixing one target layer in advance changes the question.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "OpenAI (GPT-6.3 Astra, GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-21",
+    "directory": "solutions/FRL-031/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-031",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-031/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "63af2d826801d85d7e7aba633988af830ae883589e7e58d92aa90897c92e37aa",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "1c17113ff4d6c52d5caae64ba1481b837edbc7a22da86e13ad1f4b4742f6c7e4",
+    "theorem": "FrontierRL.Arrival.checkedNoConstant",
+    "title": "One policy cannot match the whole arrival curve at the single-deadline rate",
     "trace_coverage": "Stage records with redactions",
     "verdict": "Disproof",
     "version": 1

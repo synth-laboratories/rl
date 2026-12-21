@@ -4,7 +4,7 @@
 
 Edition 2026.4 · Reviewed 21 Dec 2026
 
-The 46 questions come from the reinforcement learning literature. **39** have no listed answer, **4** have a FrontierRL Lean submission and **3** have an answer published elsewhere. The original question files preserve the literature review at the time of each revision.
+The 46 questions come from the reinforcement learning literature. **36** have no listed answer, **7** have a FrontierRL Lean submission and **3** have an answer published elsewhere. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -12,23 +12,41 @@ These submissions answer the exact formulations linked below. Lean checked the n
 
 [Submissions index](data/submissions.json) · [Check the proofs](VERIFICATION.md) · [Report earlier work](CONTRIBUTING.md)
 
+[**FRL-023 · A Q-learning lower bound for every predetermined scalar schedule**](solutions/FRL-023/v1/) · Proof
+
+No. On one three-state model per discount, every predetermined shared schedule incurs worst-case mean squared value error at least cD⁴/T for T ≥ D², where D = 1/(1 − γ).
+
+[One-pager](solutions/FRL-023/v1/summary.md) · [Paper](solutions/FRL-023/v1/manuscript.md) · [Lean](solutions/FRL-023/v1/lean/Solution.lean) · [Prior work](solutions/FRL-023/v1/review/literature.md)
+
+[**FRL-024 · Modified cross-entropy converges in value with arbitrary greedy ties**](solutions/FRL-024/v1/) · Proof
+
+No. With exact evaluation and a divergent sum of nonnegative weights at each state, action values converge to the optimum even when the selected greedy action keeps changing.
+
+[One-pager](solutions/FRL-024/v1/summary.md) · [Paper](solutions/FRL-024/v1/manuscript.md) · [Lean](solutions/FRL-024/v1/lean/Solution.lean) · [Prior work](solutions/FRL-024/v1/review/literature.md)
+
 [**FRL-025 · Six states separate row mixing from singular concentration**](solutions/FRL-025/v1/) · Disproof
 
-Six-state chains can mix exactly in three steps with a one-step squared row norm of 2 and arbitrarily large two-step singular concentration.
+No. Six-state chains can mix exactly in three steps with a one-step squared row norm of 2 and arbitrarily large two-step singular concentration.
 
 [One-pager](solutions/FRL-025/v1/summary.md) · [Paper](solutions/FRL-025/v1/manuscript.md) · [Lean](solutions/FRL-025/v1/lean/Solution.lean) · [Prior work](solutions/FRL-025/v1/review/literature.md)
 
 [**FRL-027 · Linear regret from a rolling successor-feature window**](solutions/FRL-027/v1/) · Disproof
 
-In a three-step example with one reward feature, replanning loses 1/32 per episode. A rolling forecast counts a payoff beyond the reset.
+No. In a three-step example with one reward feature, replanning loses 1/32 per episode. A rolling forecast counts a payoff beyond the reset.
 
 [One-pager](solutions/FRL-027/v1/summary.md) · [Paper](solutions/FRL-027/v1/manuscript.md) · [Lean](solutions/FRL-027/v1/lean/Solution.lean) · [Prior work](solutions/FRL-027/v1/review/literature.md)
 
 [**FRL-030 · Greedy improvement can fail after repeated excursions**](solutions/FRL-030/v1/) · Disproof
 
-A four-state example makes the unique greedy policy worse than the baseline for any interior choice of discount and switching probabilities. Even the target can be uniquely greedy at the baseline.
+Yes. A four-state example makes the unique greedy policy worse than the baseline for any interior choice of discount and switching probabilities. Even the target can be uniquely greedy at the baseline.
 
 [One-pager](solutions/FRL-030/v1/summary.md) · [Paper](solutions/FRL-030/v1/manuscript.md) · [Lean](solutions/FRL-030/v1/lean/Solution.lean) · [Prior work](solutions/FRL-030/v1/review/literature.md)
+
+[**FRL-031 · One policy cannot match the whole arrival curve at the single-deadline rate**](solutions/FRL-031/v1/) · Disproof
+
+No. Even with known dynamics, one policy learned from N full demonstrations can miss a point on the expert’s arrival curve by order (log N)/N in expectation.
+
+[One-pager](solutions/FRL-031/v1/summary.md) · [Paper](solutions/FRL-031/v1/manuscript.md) · [Lean](solutions/FRL-031/v1/lean/Solution.lean) · [Prior work](solutions/FRL-031/v1/review/literature.md)
 
 [**FRL-034 · An exact test for control after passive prediction**](solutions/FRL-034/v1/) · Characterization
 
@@ -82,15 +100,15 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-020](questions/FRL-020/v1/) | [Can the latent state count disappear from the episode bound?](questions/FRL-020/v1/) | Exploration | Open question |
 | [FRL-021](questions/FRL-021/v1/) | [Can efficient imitation use fewer queries and rollouts together?](questions/FRL-021/v1/) | Learning theory | Open question |
 | [FRL-022](questions/FRL-022/v1/) | [Does QV-learning converge as the policy turns greedy?](questions/FRL-022/v1/) | Optimization | Open question |
-| [FRL-023](questions/FRL-023/v1/) | [Can a different learning-rate schedule beat the Q-learning lower bound?](questions/FRL-023/v1/) | Optimization | Open question |
-| [FRL-024](questions/FRL-024/v1/) | [Do tied optimal actions prevent convergence of the modified actor?](questions/FRL-024/v1/) | Optimization | Conjecture |
+| [FRL-023](questions/FRL-023/v1/) | [Can a different learning-rate schedule beat the Q-learning lower bound?](questions/FRL-023/v1/) | Optimization | [Lean submission](solutions/FRL-023/v1/) |
+| [FRL-024](questions/FRL-024/v1/) | [Do tied optimal actions prevent convergence of the modified actor?](questions/FRL-024/v1/) | Optimization | [Lean submission](solutions/FRL-024/v1/) |
 | [FRL-025](questions/FRL-025/v1/) | [Does a mixing bound control spectral concentration after twice as many steps?](questions/FRL-025/v1/) | Successor representations | [Lean submission](solutions/FRL-025/v1/) |
 | [FRL-026](questions/FRL-026/v1/) | [When can a sphere represent future states exactly?](questions/FRL-026/v1/) | Successor representations | Open question |
 | [FRL-027](questions/FRL-027/v1/) | [Can a learner reconsider its task after every step and keep the regret bound?](questions/FRL-027/v1/) | Successor representations | [Lean submission](solutions/FRL-027/v1/) |
 | [FRL-028](questions/FRL-028/v1/) | [Can a learner do without the identity of the updated spin?](questions/FRL-028/v1/) | Partial observability | Open question |
 | [FRL-029](questions/FRL-029/v1/) | [Can a controller learn without seeing the strength of a disturbance?](questions/FRL-029/v1/) | Partial observability | Open question |
 | [FRL-030](questions/FRL-030/v1/) | [Can a greedy update after repeated excursions ever hurt the baseline?](questions/FRL-030/v1/) | Optimization | [Lean submission](solutions/FRL-030/v1/) |
-| [FRL-031](questions/FRL-031/v1/) | [Can one policy match an expert’s visitation probabilities at every step?](questions/FRL-031/v1/) | Imitation learning | Open question |
+| [FRL-031](questions/FRL-031/v1/) | [Can one policy match an expert’s visitation probabilities at every step?](questions/FRL-031/v1/) | Imitation learning | [Lean submission](solutions/FRL-031/v1/) |
 | [FRL-032](questions/FRL-032/v1/) | [Can behavior cloning learn efficiently when every mistake is cheap?](questions/FRL-032/v1/) | Imitation learning | Open question |
 | [FRL-033](questions/FRL-033/v1/) | [When does information about past actions preserve optimal action values?](questions/FRL-033/v1/) | Representation learning | Open question |
 | [FRL-034](questions/FRL-034/v1/) | [When can prediction without action labels preserve optimal action values?](questions/FRL-034/v1/) | Representation learning | [Lean submission](solutions/FRL-034/v1/) |
