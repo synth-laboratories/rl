@@ -1,0 +1,118 @@
+{
+  "context": {
+    "label": "First full classification question in the bounded convex parameter model · February 2023 preprint, p. 19",
+    "url": "https://arxiv.org/pdf/2302.03683v1#page=19"
+  },
+  "edition": "2026.10",
+  "posed": "2023-02-07",
+  "question": {
+    "boundary": "The unknown parameter is fixed throughout play and the learner receives only the signals attached to its chosen actions.",
+    "id": "FRL-167",
+    "lead": "In partial monitoring, each action reveals a signal that can differ from its reward. Finite action sets have a complete classification by how informative their signals are. A continuum of actions can make the shape of the action set matter as well.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msubsup><mi mathvariant=\"fraktur\">R</mi><mi>n</mi><mo>∗</mo></msubsup><mo>=</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mi>π</mi></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>θ</mi><mo separator=\"true\">,</mo><mtext> </mtext><mrow><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">e</mi></mrow></mrow></munder><mi mathvariant=\"double-struck\">E</mi><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>a</mi><mo>∈</mo><mi>A</mi></mrow></munder><msubsup><mi>ϕ</mi><mi>a</mi><mi mathvariant=\"normal\">⊤</mi></msubsup><mi>θ</mi><mo>−</mo><msubsup><mi>ϕ</mi><msub><mi>a</mi><mi>t</mi></msub><mi mathvariant=\"normal\">⊤</mi></msubsup><mi>θ</mi><mo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathfrak R_n^*=\\inf_\\pi\\sup_{\\theta,\\,\\mathrm{noise}}\\mathbb E\\sum_{t=1}^n\\big(\\sup_{a\\in A}\\phi_a^\\top\\theta-\\phi_{a_t}^\\top\\theta\\big).</annotation></semantics></math>",
+    "meaning": "Can the growth of minimax regret in n be classified from the geometry of the reward vectors and how actions reveal the parameter? Taking worst-case feedback within the uniform noise bound specifies the minimax convention.",
+    "page": 19,
+    "paper": "partialmonitoringjl",
+    "progress": [
+      {
+        "id": "FRL-167-E1",
+        "note": "For finite actions, the relevant signal spans classify the rates as zero, square-root, two-thirds power, or linear up to logarithms.",
+        "page": 19,
+        "paper": "partialmonitoringjl",
+        "where": "Theorem 9"
+      },
+      {
+        "id": "FRL-167-E2",
+        "note": "Information-directed sampling attains square-root regret up to logarithms for globally observable games with a smooth full-dimensional convex action set of uniformly positive curvature.",
+        "page": 8,
+        "paper": "partialmonitoringcolt",
+        "where": "Theorem 8"
+      },
+      {
+        "id": "FRL-167-E3",
+        "note": "A generalized information ratio characterizes the asymptotic regret exponent for finitely many actions and possibly infinitely many outcomes in an adversarial model.",
+        "page": 5,
+        "paper": "partialmonitoringinf",
+        "where": "Theorem 3"
+      },
+      {
+        "id": "FRL-167-E4",
+        "note": "The adversarial linear partial-monitoring analysis covers finite action sets and identifies the lack of a general compact-action classification in the stochastic setting.",
+        "page": 11,
+        "paper": "nonstochasticpartial",
+        "where": "Conclusion"
+      }
+    ],
+    "related": [
+      "FRL-057",
+      "FRL-109",
+      "FRL-118"
+    ],
+    "revision": 1,
+    "setup": "Fix a compact action set A and a bounded convex parameter set Θ in ℝᵈ. For each action a, the learner knows a bounded reward vector φₐ and a bounded linear map Mₐ into ℝᵐ. One unknown θ∈Θ stays fixed. At round t the learner chooses aₜ from the observed history and receives Mₐₜθ plus centered noise, with a known uniform conditional sub-Gaussian bound. The reward φₐₜᵀθ is hidden. Compare against the best single action for θ and assume the optimum exists. For each fixed game, take expected minimax regret over all feasible θ and all allowed feedback laws, with unrestricted randomized policies.",
+    "status": "Open question",
+    "tex": "\\mathfrak R_n^*=\\inf_\\pi\\sup_{\\theta,\\,\\mathrm{noise}}\\mathbb E\\sum_{t=1}^n\\big(\\sup_{a\\in A}\\phi_a^\\top\\theta-\\phi_{a_t}^\\top\\theta\\big).",
+    "title": "What determines regret with hidden rewards and a continuum of actions?",
+    "topic": "Learning theory",
+    "where": "Section 4.3, final paragraph after Theorem 9",
+    "year": 2023
+  },
+  "source_versions": {
+    "nonstochasticpartial": "2026-01-14",
+    "partialmonitoringcolt": "2020-07",
+    "partialmonitoringinf": "2022-07",
+    "partialmonitoringjl": "2023-08"
+  },
+  "sources": {
+    "nonstochasticpartial": {
+      "authors": [
+        "Federico Di Gennaro",
+        "Khaled Eldowa",
+        "Nicolò Cesa-Bianchi"
+      ],
+      "edition": "arXiv 2510.19158v2",
+      "pages": 47,
+      "sha256": "4740cfce52ea3c2e943557f90a62a8359795648094c53483fc3bec0e86537e81",
+      "title": "Instance-Dependent Regret Bounds for Nonstochastic Linear Partial Monitoring",
+      "url": "https://arxiv.org/pdf/2510.19158v2",
+      "year": 2026
+    },
+    "partialmonitoringcolt": {
+      "authors": [
+        "Johannes Kirschner",
+        "Tor Lattimore",
+        "Andreas Krause"
+      ],
+      "edition": "COLT 2020",
+      "pages": 42,
+      "sha256": "88b1c46ab1d23e8bd292c1501183c0255c139bc857ea1243e8513b1e9257541d",
+      "title": "Information Directed Sampling for Linear Partial Monitoring",
+      "url": "https://proceedings.mlr.press/v125/kirschner20a/kirschner20a.pdf",
+      "year": 2020
+    },
+    "partialmonitoringinf": {
+      "authors": [
+        "Tor Lattimore"
+      ],
+      "edition": "COLT 2022",
+      "pages": 29,
+      "sha256": "28e33f27fe4f451f011d9a0e919a92bcce2669d0b7a54e30a94e282832883a2c",
+      "title": "Minimax Regret for Partial Monitoring: Infinite Outcomes and Rustichini’s Regret",
+      "url": "https://proceedings.mlr.press/v178/lattimore22a/lattimore22a.pdf",
+      "year": 2022
+    },
+    "partialmonitoringjl": {
+      "authors": [
+        "Johannes Kirschner",
+        "Tor Lattimore",
+        "Andreas Krause"
+      ],
+      "edition": "JMLR 2023",
+      "pages": 45,
+      "sha256": "ec867d577650cca240c7a2f087b014be57df7f84657fc4d8f3a4fee7f438562e",
+      "title": "Linear Partial Monitoring for Sequential Decision Making: Algorithms, Regret Bounds and Applications",
+      "url": "https://www.jmlr.org/papers/volume24/22-1248/22-1248.pdf",
+      "year": 2023
+    }
+  }
+}

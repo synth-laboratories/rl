@@ -1,0 +1,126 @@
+{
+  "context": {
+    "label": "Original stochastic convergence question · July 2026 preprint, p. 10",
+    "url": "https://arxiv.org/pdf/2607.28916v1#page=10"
+  },
+  "edition": "2026.10",
+  "posed": "2026-07-31",
+  "question": {
+    "boundary": "The gate responds to each new value table in the online update. The fixed-gate theorem treats the gate as given throughout.",
+    "id": "FRL-173",
+    "lead": "Gated Q-learning attenuates earlier updates when the behavior policy explores. Its expected update with a fixed gate has a contraction guarantee. The online learner recalculates that gate as its estimates change.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi mathvariant=\"normal\">∃</mi><msub><mi>Q</mi><mi mathvariant=\"normal\">∞</mi></msub><mo>:</mo><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>t</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mi mathvariant=\"normal\">∥</mi><msub><mi>Q</mi><mi>t</mi></msub><mo>−</mo><msub><mi>Q</mi><mi mathvariant=\"normal\">∞</mi></msub><msub><mi mathvariant=\"normal\">∥</mi><mi mathvariant=\"normal\">∞</mi></msub><mo>=</mo><mn>0</mn><mo fence=\"true\">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">\\Pr\\!\\left(\\exists Q_\\infty:\\lim_{t\\to\\infty}\\|Q_t-Q_\\infty\\|_\\infty=0\\right)=1</annotation></semantics></math>",
+    "meaning": "Under what stepsize conditions does the online recursion converge almost surely, and which mixture-policy value would the limit represent? The fixed exploratory policy and tie rule specify a continuing case of the author’s broader question. Identifying how the limit relates to the frozen-gate analysis is part of the question.",
+    "page": 10,
+    "paper": "daleygated",
+    "progress": [
+      {
+        "id": "FRL-173-E1",
+        "note": "With fixed behavior and frozen trace decays, the expected forward-view operator contracts in sup norm. Its fixed point evaluates a state-dependent mixture of behavior and a policy greedy at that fixed point.",
+        "page": 11,
+        "paper": "daleygated",
+        "where": "Theorem 1, with Theorem 2 on p. 12"
+      },
+      {
+        "id": "FRL-173-E2",
+        "note": "At the unattenuated Peng endpoint, repeated application of the expected operator with fixed behavior converges geometrically to the best value over policies with the prescribed behavior mixture.",
+        "page": 4,
+        "paper": "kozunopeng",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-173-E3",
+        "note": "At the full-cutoff Watkins endpoint, a sampled trajectory update converges almost surely to the optimal value under the stated visitation, stepsize and asymptotic commutation hypotheses.",
+        "page": 7,
+        "paper": "munosretraces",
+        "where": "Section 4.2, corollary of Theorem 3"
+      },
+      {
+        "id": "FRL-173-E4",
+        "note": "TBQ uses the same two trace-decay factors for a deterministic greedy target. Its convergence theorem concerns an episodic variant that uses the executed-action residual for all trace updates. Daley uses the greedy-action residual for earlier pairs.",
+        "page": 5,
+        "paper": "shitbq",
+        "where": "Theorem 4.2 and Algorithm 2, with Algorithm 1 on p. 4"
+      }
+    ],
+    "related": [
+      "FRL-023",
+      "FRL-124",
+      "FRL-125"
+    ],
+    "revision": 1,
+    "setup": "Use a continuing finite discounted MDP with bounded rewards, γ in (0,1), trace parameter λ in (0,1] and attenuation χ in (0,1). In Daley’s Algorithm 1, start with any finite table Q₀ and zero traces. At each step compute the one-step greedy target from the current table. Update the executed pair using its own residual. Apply the residual at the current greedy action to past pairs using traces decayed by γλ when the executed action is the selected greedy action and by γλχ otherwise. Then increment the executed pair’s trace. Take a fixed full-support behavior policy inducing an irreducible state chain, a deterministic rule for ties, and diminishing scalar stepsizes.",
+    "status": "Open question",
+    "tex": "\\Pr\\!\\left(\\exists Q_\\infty:\\lim_{t\\to\\infty}\\|Q_t-Q_\\infty\\|_\\infty=0\\right)=1",
+    "title": "Do online gated eligibility traces converge?",
+    "topic": "Optimization",
+    "where": "Section 6, footnote 3 and Algorithm 1 on p. 7",
+    "year": 2026
+  },
+  "source_versions": {
+    "daleygated": "2026-10-11",
+    "kozunopeng": "2021-07",
+    "munosretraces": "2016-12",
+    "shitbq": "2019-05-17"
+  },
+  "sources": {
+    "daleygated": {
+      "authors": [
+        "Brett Daley"
+      ],
+      "edition": "arXiv 2607.28916v2",
+      "pages": 18,
+      "sha256": "45c2c29c703559347330ed2cb0048178ef13350b4cbbf00c399a61317b4e4541",
+      "title": "Gated Q-learning: Add Off-Policy Bias to Taste",
+      "url": "https://arxiv.org/pdf/2607.28916v2",
+      "year": 2026
+    },
+    "kozunopeng": {
+      "authors": [
+        "Tadashi Kozuno",
+        "Yunhao Tang",
+        "Mark Rowland",
+        "Rémi Munos",
+        "Steven Kapturowski",
+        "Will Dabney",
+        "Michal Valko",
+        "David Abel"
+      ],
+      "edition": "ICML 2021",
+      "pages": 11,
+      "sha256": "db5d8856832625d702969d01a603809afea6e03d125b65b67dd31f38b1a71cb0",
+      "title": "Revisiting Peng’s Q(λ) for Modern Reinforcement Learning",
+      "url": "https://proceedings.mlr.press/v139/kozuno21a/kozuno21a.pdf",
+      "year": 2021
+    },
+    "munosretraces": {
+      "authors": [
+        "Rémi Munos",
+        "Thomas Stepleton",
+        "Anna Harutyunyan",
+        "Marc G. Bellemare"
+      ],
+      "edition": "NeurIPS 2016",
+      "pages": 9,
+      "sha256": "ed375f75661da44733b15a4c5e5c56ecc88f53b139fa790bfab57ee566b747b6",
+      "title": "Safe and Efficient Off-Policy Reinforcement Learning",
+      "url": "https://papers.nips.cc/paper_files/paper/2016/file/c3992e9a68c5ae12bd18488bc579b30d-Paper.pdf",
+      "year": 2016
+    },
+    "shitbq": {
+      "authors": [
+        "Longxiang Shi",
+        "Shijian Li",
+        "Longbing Cao",
+        "Long Yang",
+        "Gang Pan"
+      ],
+      "edition": "arXiv 1905.07237v1",
+      "pages": 8,
+      "sha256": "57769489285e697f3dc44a4e22fd6746e8f1c07c307490b2e9060a306f561d6e",
+      "title": "TBQ(σ): Improving Efficiency of Trace Utilization for Off-Policy Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/1905.07237v1",
+      "year": 2019
+    }
+  }
+}

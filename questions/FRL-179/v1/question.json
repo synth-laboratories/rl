@@ -1,0 +1,118 @@
+{
+  "edition": "2026.10",
+  "posed": "2026-12-01",
+  "question": {
+    "boundary": "This is a tail guarantee on realized regret against the best fixed arm over the full horizon.",
+    "id": "FRL-179",
+    "lead": "A learner gets one loss observation per round and can keep only a small state. Can it consistently match the best fixed arm at the square-root rate?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msub><mi>R</mi><mi>T</mi></msub><mo>≤</mo><mi>C</mi><msqrt><mrow><mi>n</mi><mi>T</mi></mrow></msqrt><mtext> </mtext><mo stretchy=\"false\">[</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>n</mi><mi>T</mi><mo stretchy=\"false\">)</mo><msup><mo stretchy=\"false\">]</mo><mi>k</mi></msup><mo fence=\"true\">)</mo></mrow><mo>≥</mo><mn>1</mn><mo>−</mo><mo stretchy=\"false\">(</mo><mi>n</mi><mi>T</mi><msup><mo stretchy=\"false\">)</mo><mrow><mo>−</mo><mi>c</mi></mrow></msup></mrow><annotation encoding=\"application/x-tex\">\\Pr\\!\\left(R_T\\le C\\sqrt{nT}\\,[\\log(nT)]^k\\right)\\ge 1-(nT)^{-c}</annotation></semantics></math>",
+    "meaning": "Can a family of learners, one for each n and T, achieve this for every fixed loss table with universal positive constants C, k and c? The probability is over the learner’s randomness. The exponent c specifies the authors’ inverse-polynomial failure target.",
+    "page": 16,
+    "paper": "groupbanditproof",
+    "progress": [
+      {
+        "id": "FRL-179-E1",
+        "note": "The released Lean proof gives the square-root rate up to logarithms for expected static regret on binary loss tables, using one observed loss per round and worst-case polylogarithmic memory.",
+        "page": 16,
+        "paper": "groupbanditproof",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-179-E2",
+        "note": "For sufficiently large arm counts and horizons, a single-query algorithm with polylogarithmic memory gives a high-probability bound of order n^(1/3)T^(2/3) up to logarithms.",
+        "page": 12,
+        "paper": "lookaheadbandit",
+        "where": "Theorem 17"
+      },
+      {
+        "id": "FRL-179-E3",
+        "note": "With a second loss query each round, polylogarithmic space suffices for a high-probability square-root regret guarantee over intervals.",
+        "page": 4,
+        "paper": "slidingexpertquery",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-179-E4",
+        "note": "EXP3-IX gives the high-probability square-root rate up to logarithms with one observed loss, using a weight per arm.",
+        "page": 5,
+        "paper": "implicitregrettails",
+        "where": "Theorem 1"
+      }
+    ],
+    "related": [
+      "FRL-091",
+      "FRL-100",
+      "FRL-176"
+    ],
+    "revision": 1,
+    "setup": "Fix n arms and T rounds with 2≤n≤T. Before play an oblivious adversary fixes a binary loss for every arm and round. The learner, which knows n and T, pulls one arm per round and observes its incurred loss. Its action rule uses its current state and fresh randomness. Its update rule may also use the chosen arm and observed loss. The same rules apply in every round. The full state carried between rounds, including any clock, fits in polylog(nT) bits on every run. Realized regret R_T is the learner’s total loss minus the smallest total loss of any single arm on the fixed loss table.",
+    "status": "Open question",
+    "tex": "\\Pr\\!\\left(R_T\\le C\\sqrt{nT}\\,[\\log(nT)]^k\\right)\\ge 1-(nT)^{-c}",
+    "title": "Can a low-memory bandit get square-root regret with high probability?",
+    "topic": "Learning theory",
+    "where": "Appendix D.2, Scope paragraph following Theorem 2",
+    "year": 2026
+  },
+  "source_versions": {
+    "groupbanditproof": "2026-12-01",
+    "implicitregrettails": "2015-12",
+    "lookaheadbandit": "2026-02-28",
+    "slidingexpertquery": "2026-01-07"
+  },
+  "sources": {
+    "groupbanditproof": {
+      "authors": [
+        "Sixue Xing",
+        "Kerui Wu",
+        "Haoyu He",
+        "Yipin Guo",
+        "Yiyu Shi"
+      ],
+      "edition": "arXiv 2612.00750v1",
+      "pages": 21,
+      "sha256": "a56305f9bb2d990c70338ef0b1eb696a7311301401bdb54b836e7e6eb4d14b63",
+      "title": "Agentic Group Evolution For Frontier Scientific Discovery",
+      "url": "https://arxiv.org/pdf/2612.00750v1",
+      "year": 2026
+    },
+    "implicitregrettails": {
+      "authors": [
+        "Gergely Neu"
+      ],
+      "edition": "NeurIPS 2015",
+      "pages": 9,
+      "sha256": "7f1deb0d305d78acac482887f9e298874e07edb3d492a43e9622eae0c8abe2e2",
+      "title": "Explore no more: Improved high-probability regret bounds for non-stochastic bandits",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2015/file/e5a4d6bf330f23a8707bb0d6001dfbe8-Paper.pdf",
+      "year": 2015
+    },
+    "lookaheadbandit": {
+      "authors": [
+        "Nataly Brukhim",
+        "Nicolò Cesa-Bianchi",
+        "Carlo Ciliberto"
+      ],
+      "edition": "arXiv 2603.00803v1",
+      "pages": 23,
+      "sha256": "616a916c3b2fea1b474a26abc93ed118dafa80601fa3be654727b760424a96c7",
+      "title": "Lookahead identification in adversarial bandits: accuracy and memory bounds",
+      "url": "https://arxiv.org/pdf/2603.00803v1",
+      "year": 2026
+    },
+    "slidingexpertquery": {
+      "authors": [
+        "Vladimir Braverman",
+        "Sumegha Garg",
+        "Chen Wang",
+        "David P. Woodruff",
+        "Samson Zhou"
+      ],
+      "edition": "arXiv 2601.03533v1",
+      "pages": 61,
+      "sha256": "392953bde4c619c11a1620d798face8942d7bd7251a594f8b6736d9a16371f37",
+      "title": "Online Learning with Limited Information in the Sliding Window Model",
+      "url": "https://arxiv.org/pdf/2601.03533v1",
+      "year": 2026
+    }
+  }
+}

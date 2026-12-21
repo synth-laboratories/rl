@@ -1,0 +1,89 @@
+{
+  "edition": "2026.10",
+  "posed": "2026-06-29",
+  "question": {
+    "boundary": "This access model labels the learner’s own rollouts and reveals the noise law. Offline rollouts made by the noisy expert give different coverage.",
+    "id": "FRL-163",
+    "lead": "A learner may see noisy actions while trying to reproduce a clean demonstrator. Separate policy tests achieve a sample rate independent of the horizon. The question asks whether the episode budget can grow only logarithmically with the number of candidate policies.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><msubsup><mi>D</mi><mi mathvariant=\"normal\">H</mi><mn>2</mn></msubsup><mo stretchy=\"false\">(</mo><msup><mi>P</mi><msup><mi>π</mi><mo>∗</mo></msup></msup><mo separator=\"true\">,</mo><msup><mi>P</mi><mover accent=\"true\"><mi>π</mi><mo stretchy=\"true\">^</mo></mover></msup><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>ε</mi><mo stretchy=\"false\">}</mo><mo>≥</mo><mn>1</mn><mo>−</mo><mi>δ</mi><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi>n</mi><mo>=</mo><mi>O</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mfrac><mrow><mo stretchy=\"false\">(</mo><mn>1</mn><mo>+</mo><mi>η</mi><mi>κ</mi><mo stretchy=\"false\">)</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"normal\">Π</mi><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo></mrow><mrow><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>η</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mi>ε</mi></mrow></mfrac><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\Pr\\{D_{\\rm H}^2(P^{\\pi^*},P^{\\widehat\\pi})\\le\\varepsilon\\}\\ge1-\\delta,\\quad n=O\\!\\left(\\frac{(1+\\eta\\kappa)\\log(|\\Pi|/\\delta)}{(1-\\eta)^2\\varepsilon}\\right)</annotation></semantics></math>",
+    "meaning": "Can one learner attain this guarantee uniformly for every admissible MDP, expert and class? P^π is the law of the entire state and executed-action sequence under policy π. The budget counts learner episodes, with up to H labels per episode. The displayed rate keeps the accuracy, noise and confidence dependence of Theorem 16 and drops its leading factor |Π|. That rate is an editorial benchmark for the authors’ question about logarithmic dependence on the class size. Allow unrestricted computation.",
+    "page": 67,
+    "paper": "noisyteacher",
+    "progress": [
+      {
+        "id": "FRL-163-E1",
+        "note": "A likelihood test achieves the target accuracy and confidence without an explicit horizon factor, using an additional multiplicative factor of |Π| in episodes.",
+        "page": 68,
+        "paper": "noisyteacher",
+        "where": "Theorem 16 and its proof on pp. 68–69"
+      },
+      {
+        "id": "FRL-163-E2",
+        "note": "NAIL achieves logarithmic class-size dependence in its expected error bound with a polynomial horizon cost. The accompanying lower bound is for general noise that may violate κ-domination.",
+        "page": 9,
+        "paper": "noisyteacher",
+        "where": "Theorem 8 and Proposition 2"
+      },
+      {
+        "id": "FRL-163-E3",
+        "note": "A deterministic clean expert and a bound on the noise probability of each action, together with a margin, yield horizon-free expected error with logarithmic class-size dependence.",
+        "page": 10,
+        "paper": "noisyteacher",
+        "where": "Theorem 9"
+      },
+      {
+        "id": "FRL-163-E4",
+        "note": "With clean expert trajectories, supervised log-loss behavior cloning estimates the trajectory law with a high-probability error bound logarithmic in class size and independent of horizon.",
+        "page": 7,
+        "paper": "recover",
+        "where": "Proposition 2.1"
+      }
+    ],
+    "related": [
+      "FRL-021",
+      "FRL-032",
+      "FRL-164"
+    ],
+    "revision": 1,
+    "setup": "In an unknown H-stage MDP with a fixed initial law, a finite class Π contains the possibly stochastic Markov expert π*. The learner chooses and executes its own policy in each episode. After observing the executed path it can request one independent action label at each visited state and stage. The label law is (1−η)π*+ην, with both η∈[0,1) and the noise policy ν known. Assume κ-domination for κ≥1. For every π in Π and every state and stage, require ν(a)≤κ(π*(a)+π(a)) on the union of the two action supports. Only the learner’s executed actions drive the transitions. Rewards are hidden, and the returned Markov policy acts without label queries.",
+    "status": "Open question",
+    "tex": "\\Pr\\{D_{\\rm H}^2(P^{\\pi^*},P^{\\widehat\\pi})\\le\\varepsilon\\}\\ge1-\\delta,\\quad n=O\\!\\left(\\frac{(1+\\eta\\kappa)\\log(|\\Pi|/\\delta)}{(1-\\eta)^2\\varepsilon}\\right)",
+    "title": "Can noisy imitation avoid a cost for each candidate policy?",
+    "topic": "Imitation learning",
+    "where": "Appendix F, Candidate Policy Testing, paragraph before Theorem 16",
+    "year": 2026
+  },
+  "source_versions": {
+    "noisyteacher": "2026-06-29",
+    "recover": "2024-11-30"
+  },
+  "sources": {
+    "noisyteacher": {
+      "authors": [
+        "Ved Sriraman",
+        "Peihan Liu",
+        "Daniel Hsu",
+        "Adam Block"
+      ],
+      "edition": "arXiv 2606.30923v1",
+      "pages": 70,
+      "sha256": "454c7f4c00cafe5066fae6445b64b3e5ca3a66178868e1f86c56f638a6f9a305",
+      "title": "Behavior Cloning is Not All You Need: The Optimality of On-Policy Distillation for Noisy Expert Feedback",
+      "url": "https://arxiv.org/pdf/2606.30923v1",
+      "year": 2026
+    },
+    "recover": {
+      "authors": [
+        "Dylan J. Foster",
+        "Adam Block",
+        "Dipendra Misra"
+      ],
+      "edition": "arXiv 2407.15007v2",
+      "pages": 64,
+      "sha256": "ec9523a26118468fbd31b74ae0f8c6ca5670c454d7e97d8595b65ca1aee20089",
+      "title": "Is Behavior Cloning All You Need? Understanding Horizon in Imitation Learning",
+      "url": "https://arxiv.org/pdf/2407.15007v2",
+      "year": 2024
+    }
+  }
+}

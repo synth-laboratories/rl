@@ -1,0 +1,140 @@
+{
+  "context": {
+    "label": "Earlier stochastic-dynamics formulation · October 2021 preprint, p. 10",
+    "url": "https://arxiv.org/pdf/2110.08847v1#page=10"
+  },
+  "edition": "2026.10",
+  "posed": "2024-10-23",
+  "question": {
+    "boundary": "Intermediate resets, hindsight state labels and observed state coordinates each change the learning protocol.",
+    "id": "FRL-155",
+    "lead": "A small hidden state can control the task while a much larger process generates distractions that persist over time. Can a learner act well with a number of episodes independent of the size of that second process?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mi>V</mi><mo>∗</mo></msup><mo>−</mo><msup><mi>V</mi><mover accent=\"true\"><mi>π</mi><mo>^</mo></mover></msup><mo>≤</mo><mi>ϵ</mi><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi>N</mi><mo>≤</mo><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>S</mi><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">∣</mi><mi>A</mi><mi mathvariant=\"normal\">∣</mi><mo separator=\"true\">,</mo><mi>H</mi><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"normal\">Φ</mi><mi mathvariant=\"normal\">∣</mi><mo separator=\"true\">,</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>ϵ</mi><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">V^*-V^{\\hat\\pi}\\le\\epsilon,\\qquad N\\le\\operatorname{poly}(S,|A|,H,\\log|\\Phi|,1/\\epsilon,\\log(1/\\delta))</annotation></semantics></math>",
+    "meaning": "Does a single learner use the displayed number of episodes and achieve the value bound with probability at least 1−δ for every model and every ε,δ in (0,1)? Value is expected total reward and V* is the best value over policies using the observed history. Computation is unrestricted. The formulation combines the original block observation assumption with the later version in which reward depends only on the controllable state and action.",
+    "page": 16,
+    "paper": "latent",
+    "progress": [
+      {
+        "id": "FRL-155-E1",
+        "note": "SimGolf learns under stochastic controllable dynamics and general distractor dynamics using a polynomial number of training samples if it can restart from a previously visited state.",
+        "page": 7,
+        "paper": "online",
+        "where": "Section 3.3, Assumption 3.3 and Corollary 3.1"
+      },
+      {
+        "id": "FRL-155-E2",
+        "note": "Predictive Path Elimination builds a policy cover from ordinary episodes under near-deterministic controllable dynamics and a realizable inverse path prediction class.",
+        "page": 8,
+        "paper": "exogenousdistractors",
+        "where": "Theorem 1, with the near-deterministic condition on p. 7"
+      },
+      {
+        "id": "FRL-155-E3",
+        "note": "ExoRL permits stochastic dynamics and time-correlated distractions with a reachability parameter when the state factors are already observed as coordinates. The learner must identify which coordinates are controllable.",
+        "page": 12,
+        "paper": "exogenousinformation",
+        "where": "Theorem 4.1"
+      },
+      {
+        "id": "FRL-155-E4",
+        "note": "CRAFT learns an endogenous decoder with deterministic controllable dynamics from two supplied action-free datasets whose behavior policies meet separation and coverage assumptions.",
+        "page": 12,
+        "paper": "craftvideo",
+        "where": "Theorem 3.1"
+      }
+    ],
+    "related": [
+      "FRL-001",
+      "FRL-019",
+      "FRL-020"
+    ],
+    "revision": 1,
+    "setup": "In an H-stage exogenous block MDP, each episode starts from a fixed product law on a controllable state s with S possible values and a distractor state ξ of unrestricted size. Given the current pair and action, the next controllable state has an unknown stochastic law depending only on the stage, s and the action, while the distractor evolves by its own unknown Markov law. The factors transition independently conditional on those inputs. Distinct latent pairs have disjoint observation supports. The law of the reward in [0,1] depends only on the stage, s and the action. A finite supplied decoder class Φ contains the map from observations to s. The learner sees only observations, actions and rewards from fresh episodes, with no intermediate resets or latent labels.",
+    "status": "Open question",
+    "tex": "V^*-V^{\\hat\\pi}\\le\\epsilon,\\qquad N\\le\\operatorname{poly}(S,|A|,H,\\log|\\Phi|,1/\\epsilon,\\log(1/\\delta))",
+    "title": "Can a learner ignore distractions that persist across steps?",
+    "topic": "Representation learning",
+    "where": "Section 5, Statistical modularity, question (ii)",
+    "year": 2024
+  },
+  "source_versions": {
+    "craftvideo": "2025-08",
+    "exogenousdistractors": "2022-03-06",
+    "exogenousinformation": "2022-07",
+    "latent": "2024-10-23",
+    "online": "2024-04-26"
+  },
+  "sources": {
+    "craftvideo": {
+      "authors": [
+        "Alexander Levine",
+        "Peter Stone",
+        "Amy Zhang"
+      ],
+      "edition": "RLJ 2025",
+      "pages": 33,
+      "sha256": "2e7349816a6545b2d912bbec0f327b723aa2a40e5a6c5b3638618e8949ce8781",
+      "title": "Offline Action-Free Learning of Ex-BMDPs by Comparing Diverse Datasets",
+      "url": "https://rlj.cs.umass.edu/2025/papers/RLJ_RLC_2025_297.pdf",
+      "year": 2025
+    },
+    "exogenousdistractors": {
+      "authors": [
+        "Yonathan Efroni",
+        "Dipendra Misra",
+        "Akshay Krishnamurthy",
+        "Alekh Agarwal",
+        "John Langford"
+      ],
+      "edition": "arXiv 2110.08847v2",
+      "pages": 47,
+      "sha256": "9881152356b32ac1b7253253cad129ee06a1d112abc0e40ed024dcff56ab9ace",
+      "title": "Provable RL with Exogenous Distractors via Multistep Inverse Dynamics",
+      "url": "https://arxiv.org/pdf/2110.08847v2",
+      "year": 2022
+    },
+    "exogenousinformation": {
+      "authors": [
+        "Yonathan Efroni",
+        "Dylan J. Foster",
+        "Dipendra Misra",
+        "Akshay Krishnamurthy",
+        "John Langford"
+      ],
+      "edition": "COLT 2022",
+      "pages": 66,
+      "sha256": "478ef6b20ff352702dbd0cfd7f10c9f82a68984277ae1876a8f41447b98cba33",
+      "title": "Reinforcement Learning in the Presence of Exogenous Information",
+      "url": "https://proceedings.mlr.press/v178/efroni22a/efroni22a.pdf",
+      "year": 2022
+    },
+    "latent": {
+      "authors": [
+        "Philip Amortila",
+        "Dylan J. Foster",
+        "Nan Jiang",
+        "Akshay Krishnamurthy",
+        "Zakaria Mhammedi"
+      ],
+      "edition": "arXiv 2410.17904v1",
+      "pages": 80,
+      "sha256": "bf0f38df5800b87d25325e13b5b7c33b0fc58c9ecc194923bde203cf56acb8bb",
+      "title": "Reinforcement Learning under Latent Dynamics: Toward Statistical and Algorithmic Modularity",
+      "url": "https://arxiv.org/pdf/2410.17904v1",
+      "year": 2024
+    },
+    "online": {
+      "authors": [
+        "Zakaria Mhammedi",
+        "Dylan J. Foster",
+        "Alexander Rakhlin"
+      ],
+      "edition": "arXiv 2404.15417v2",
+      "pages": 69,
+      "sha256": "7d6f2ad7e9728acc6dbef6fd10c2935e07be83688b99d1c33c6038f5a7312f70",
+      "title": "The Power of Resets in Online Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2404.15417v2",
+      "year": 2024
+    }
+  }
+}

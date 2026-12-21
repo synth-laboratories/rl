@@ -2,9 +2,9 @@
 
 [Research library](https://frontierrltheory.com/) · [Open questions](https://frontierrltheory.com/?scope=open#questions) · [Results](https://frontierrltheory.com/results) · [Data](https://frontierrltheory.com/data)
 
-Edition 2026.9 · Reviewed 21 Dec 2026
+Edition 2026.10 · Reviewed 21 Dec 2026
 
-The 154 questions come from the reinforcement learning literature. **138** have no listed answer, **13** have a FrontierRL Lean submission and **3** have an answer published elsewhere. The original question files preserve the literature review at the time of each revision.
+The 190 questions come from the reinforcement learning literature. **174** have no listed answer, **13** have a FrontierRL Lean submission and **3** have an answer published elsewhere. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -268,10 +268,46 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-152](questions/FRL-152/v1/) | [Can short observation tests make hidden-state learning quasipolynomial?](questions/FRL-152/v1/) | Partial observability | Open question |
 | [FRL-153](questions/FRL-153/v1/) | [How many Gaussian perturbations let an ensemble match linear UCB?](questions/FRL-153/v1/) | Exploration | Open question |
 | [FRL-154](questions/FRL-154/v1/) | [Can a safe learner match the square-root dependence on the state count?](questions/FRL-154/v1/) | Exploration | Open question |
+| [FRL-155](questions/FRL-155/v1/) | [Can a learner ignore distractions that persist across steps?](questions/FRL-155/v1/) | Representation learning | Open question |
+| [FRL-156](questions/FRL-156/v1/) | [Can values for different goals reveal the transition law?](questions/FRL-156/v1/) | Representation learning | Conjecture |
+| [FRL-157](questions/FRL-157/v1/) | [Is choosing shortcuts that minimize cover time NP-hard?](questions/FRL-157/v1/) | Exploration | Conjecture |
+| [FRL-158](questions/FRL-158/v1/) | [Can the same local shortcut help on one map and hurt on another?](questions/FRL-158/v1/) | Markov chains | Open question |
+| [FRL-159](questions/FRL-159/v1/) | [When do skill values converge if they also set switching costs?](questions/FRL-159/v1/) | Optimization | Open question |
+| [FRL-160](questions/FRL-160/v1/) | [Can exploration before seeing any rewards avoid a burn-in cost?](questions/FRL-160/v1/) | Exploration | Open question |
+| [FRL-161](questions/FRL-161/v1/) | [Can each hidden context cost just one factor of the state–action count?](questions/FRL-161/v1/) | Partial observability | Open question |
+| [FRL-162](questions/FRL-162/v1/) | [How hard is testing a hidden Markov model for identifiability?](questions/FRL-162/v1/) | Partial observability | Open question |
+| [FRL-163](questions/FRL-163/v1/) | [Can noisy imitation avoid a cost for each candidate policy?](questions/FRL-163/v1/) | Imitation learning | Open question |
+| [FRL-164](questions/FRL-164/v1/) | [Can efficient value-based imitation learn a stationary policy?](questions/FRL-164/v1/) | Imitation learning | Open question |
+| [FRL-165](questions/FRL-165/v1/) | [Can projected gradient find the best two-layer predictor?](questions/FRL-165/v1/) | Optimization | Open question |
+| [FRL-166](questions/FRL-166/v1/) | [Can a finite-state generator match a static prediction codebook?](questions/FRL-166/v1/) | Representation learning | Open question |
+| [FRL-167](questions/FRL-167/v1/) | [What determines regret with hidden rewards and a continuum of actions?](questions/FRL-167/v1/) | Learning theory | Open question |
+| [FRL-168](questions/FRL-168/v1/) | [Can delayed bandit reports cost only one logarithmic factor in the number of arms?](questions/FRL-168/v1/) | Learning theory | Open question |
+| [FRL-169](questions/FRL-169/v1/) | [Does learning the dynamics cost extra when actions compete in pairs?](questions/FRL-169/v1/) | Learning theory | Open question |
+| [FRL-170](questions/FRL-170/v1/) | [How large must a group be to expose a failure of synchronization?](questions/FRL-170/v1/) | Planning | Conjecture |
+| [FRL-171](questions/FRL-171/v1/) | [Is safety decidable when a state distribution must avoid the boundary?](questions/FRL-171/v1/) | Planning | Conjecture |
+| [FRL-172](questions/FRL-172/v1/) | [How does mixing time limit linear TD learning?](questions/FRL-172/v1/) | Learning theory | Open question |
+| [FRL-173](questions/FRL-173/v1/) | [Do online gated eligibility traces converge?](questions/FRL-173/v1/) | Optimization | Open question |
+| [FRL-174](questions/FRL-174/v1/) | [Can Q-learning certify when to refresh its frozen target?](questions/FRL-174/v1/) | Optimization | Open question |
+| [FRL-175](questions/FRL-175/v1/) | [Can easy examples teach long paths in a mixed curriculum?](questions/FRL-175/v1/) | Optimization | Conjecture |
+| [FRL-176](questions/FRL-176/v1/) | [Can softmax policy gradient keep its regret coefficient at larger steps?](questions/FRL-176/v1/) | Optimization | Conjecture |
+| [FRL-177](questions/FRL-177/v1/) | [Which finite return statistics have exact Bellman recursions?](questions/FRL-177/v1/) | Representation learning | Open question |
+| [FRL-178](questions/FRL-178/v1/) | [Does the cost of learning rewards grow quadratically with the state count?](questions/FRL-178/v1/) | Imitation learning | Open question |
+| [FRL-179](questions/FRL-179/v1/) | [Can a low-memory bandit get square-root regret with high probability?](questions/FRL-179/v1/) | Learning theory | Open question |
+| [FRL-180](questions/FRL-180/v1/) | [How precisely can one trajectory reveal the average mixing time?](questions/FRL-180/v1/) | Markov chains | Open question |
+| [FRL-181](questions/FRL-181/v1/) | [Can remembering a direction give a square-root gain in spectral gap?](questions/FRL-181/v1/) | Markov chains | Conjecture |
+| [FRL-182](questions/FRL-182/v1/) | [Does Zig-Zag sampling attain its limiting rate on Student-t targets?](questions/FRL-182/v1/) | Markov chains | Open question |
+| [FRL-183](questions/FRL-183/v1/) | [Can we compute the query growth rate of a recursive decision tree?](questions/FRL-183/v1/) | Planning | Open question |
+| [FRL-184](questions/FRL-184/v1/) | [Does Exp3 keep payoff estimates nearly unbiased in tree search?](questions/FRL-184/v1/) | Planning | Conjecture |
+| [FRL-185](questions/FRL-185/v1/) | [Does side-view Sokoban with gravity have polynomial-size certificates?](questions/FRL-185/v1/) | Planning | Open question |
+| [FRL-186](questions/FRL-186/v1/) | [Do reachability games admit pure memoryless subgame-perfect equilibria?](questions/FRL-186/v1/) | Planning | Open question |
+| [FRL-187](questions/FRL-187/v1/) | [How hard is it to combine safety and reachability goals?](questions/FRL-187/v1/) | Planning | Open question |
+| [FRL-188](questions/FRL-188/v1/) | [Must players take turns changing their top action in a stable cycle?](questions/FRL-188/v1/) | Optimization | Conjecture |
+| [FRL-189](questions/FRL-189/v1/) | [When can learning rules anticipate each other exactly?](questions/FRL-189/v1/) | Optimization | Open question |
+| [FRL-190](questions/FRL-190/v1/) | [Can independent learners match coordinated learning under a shared budget?](questions/FRL-190/v1/) | Learning theory | Open question |
 
 Open questions and conjectures reflect a dated literature search. A conjecture includes a proposed answer by the original authors. Further evidence may change either label.
 
-[Full edition ZIP](https://frontierrltheory.com/downloads/frontierrl-2026.9.zip) · [Latest complete JSON](https://frontierrltheory.com/downloads/catalogue.json) · [Question index](data/catalogue.json) · [BibTeX](data/sources.bib) · [Verification](VERIFICATION.md) · [Contributing](CONTRIBUTING.md)
+[Full edition ZIP](https://frontierrltheory.com/downloads/frontierrl-2026.10.zip) · [Latest complete JSON](https://frontierrltheory.com/downloads/catalogue.json) · [Question index](data/catalogue.json) · [BibTeX](data/sources.bib) · [Verification](VERIFICATION.md) · [Contributing](CONTRIBUTING.md)
 
 The ZIP includes the complete schema 1 catalogue. From edition 2026.7, the GitHub index uses schema 2. It lists each question’s path and SHA-256 digest alongside the digest of the complete catalogue. Every revision and its sources remain available in this repository.
 

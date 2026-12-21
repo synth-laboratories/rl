@@ -1,0 +1,93 @@
+{
+  "edition": "2026.10",
+  "posed": "2021-11-01",
+  "question": {
+    "boundary": "The question concerns fixed-start total variation under the given velocity rule. The oscillation-normalized L² profile and χ² decay from a Gaussian initial law are separate quantities.",
+    "id": "FRL-182",
+    "lead": "A one-dimensional fixed-speed sampler converges at every polynomial rate below a sharp threshold on Student-t targets. Does it attain the threshold itself?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∀</mi><mi>z</mi><mtext> </mtext><mi mathvariant=\"normal\">∃</mi><mi>M</mi><mo stretchy=\"false\">(</mo><mi>z</mi><mo stretchy=\"false\">)</mo><mo>&lt;</mo><mi mathvariant=\"normal\">∞</mi><mtext> </mtext><mi mathvariant=\"normal\">∀</mi><mi>t</mi><mo>≥</mo><mn>1</mn><mo>:</mo><mspace width=\"1em\"/><mi mathvariant=\"normal\">∥</mi><msub><mi>P</mi><mi>t</mi></msub><mo stretchy=\"false\">(</mo><mi>z</mi><mo separator=\"true\">,</mo><mo>⋅</mo><mo stretchy=\"false\">)</mo><mo>−</mo><msub><mi>μ</mi><mi>ν</mi></msub><msub><mi mathvariant=\"normal\">∥</mi><mrow><mi mathvariant=\"normal\">T</mi><mi mathvariant=\"normal\">V</mi></mrow></msub><mo>≤</mo><mi>M</mi><mo stretchy=\"false\">(</mo><mi>z</mi><mo stretchy=\"false\">)</mo><msup><mi>t</mi><mrow><mo>−</mo><mi>ν</mi></mrow></msup></mrow><annotation encoding=\"application/x-tex\">\\forall z\\ \\exists M(z)&lt;\\infty\\ \\forall t\\ge 1:\\quad \\|P_t(z,\\cdot)-\\mu_\\nu\\|_{\\mathrm{TV}}\\le M(z)t^{-\\nu}</annotation></semantics></math>",
+    "meaning": "Does the bound hold for every positive ν and admissible refresh rate, including zero refresh? The multiplier may depend on ν, the refresh rate and the starting state. Taking t≥1 is equivalent to a large-time bound.",
+    "page": 6,
+    "paper": "zigzagpolynomial",
+    "progress": [
+      {
+        "id": "FRL-182-E1",
+        "note": "Every positive exponent below ν is attainable in the upper bound. A lower bound of order t raised to −ν from (0,+1) rules out all larger exponents.",
+        "page": 6,
+        "paper": "zigzagpolynomial",
+        "where": "Corollary 1"
+      },
+      {
+        "id": "FRL-182-E2",
+        "note": "For second-order lifts under weak-flow inequalities, a polynomial lower bound on the base diffusion’s L² convergence profile limits the rate of the lift. The Cauchy example conjectures an L² rate and reports χ² measurements from a Gaussian initial law.",
+        "page": 16,
+        "paper": "zigzaglimitations",
+        "where": "Theorem 6.2 and Cauchy discussion on p. 17"
+      },
+      {
+        "id": "FRL-182-E3",
+        "note": "Under the tail and kernel conditions of Theorem 3.1, the discrete-time diffeomorphic contraction sampler has a uniform geometric total-variation bound, including for polynomial-tailed targets.",
+        "page": 6,
+        "paper": "diffeomorphismheavy",
+        "where": "Theorem 3.1"
+      }
+    ],
+    "related": [
+      "FRL-025",
+      "FRL-046",
+      "FRL-181"
+    ],
+    "revision": 1,
+    "setup": "For positive ν, let U(x)=(ν+1) log(1+x²/ν)/2 be the potential of the Student-t distribution πν on the real line. The Zig-Zag process Zₜ=(Xₜ,Vₜ) moves at speed Vₜ∈{−1,+1} and flips Vₜ at rate max(VₜU′(Xₜ),0)+r(Xₜ). The refresh rate r is nonnegative and Lebesgue integrable on the real line, with r(x)/|U′(x)|→0 as |x|→∞. The invariant law μν is πν times the uniform law on the two speeds. Write Pₜ(z,·) for its law starting from state z=(x,v).",
+    "status": "Open question",
+    "tex": "\\forall z\\ \\exists M(z)<\\infty\\ \\forall t\\ge 1:\\quad \\|P_t(z,\\cdot)-\\mu_\\nu\\|_{\\mathrm{TV}}\\le M(z)t^{-\\nu}",
+    "title": "Does Zig-Zag sampling attain its limiting rate on Student-t targets?",
+    "topic": "Markov chains",
+    "where": "Section 2, paragraph following Corollary 1",
+    "year": 2021
+  },
+  "source_versions": {
+    "diffeomorphismheavy": "2026-08-04",
+    "zigzaglimitations": "2026-11-13",
+    "zigzagpolynomial": "2021-11-01"
+  },
+  "sources": {
+    "diffeomorphismheavy": {
+      "authors": [
+        "Miha Brešar",
+        "Aleksandar Mijatović"
+      ],
+      "edition": "arXiv 2608.04284v1",
+      "pages": 38,
+      "sha256": "351f70d904558f11132017ae43fdd1a25055cc6f9e9f8e0e133993959b94abdd",
+      "title": "Diffeomorphic Markov Chain Monte Carlo: fast mixing for heavy-tailed distributions",
+      "url": "https://arxiv.org/pdf/2608.04284v1",
+      "year": 2026
+    },
+    "zigzaglimitations": {
+      "authors": [
+        "Mengxi Gao",
+        "Gareth O. Roberts",
+        "Andi Q. Wang"
+      ],
+      "edition": "arXiv 2611.18548v1",
+      "pages": 21,
+      "sha256": "b6c7f45f8fd8961c4ac30120339cbce61c1489188fc1dff5e3660acb43740d8f",
+      "title": "Limitations of nonreversible lifts for subgeometric diffusions",
+      "url": "https://arxiv.org/pdf/2611.18548v1",
+      "year": 2026
+    },
+    "zigzagpolynomial": {
+      "authors": [
+        "Giorgos Vasdekis",
+        "Gareth O. Roberts"
+      ],
+      "edition": "arXiv 2106.11357v2",
+      "pages": 13,
+      "sha256": "0780bc85da483222ceda2fe8be5a45af13c08d8a1fef01a554c1a7c4f543ed8c",
+      "title": "A Note on the Polynomial Ergodicity of the One-Dimensional Zig-Zag process",
+      "url": "https://arxiv.org/pdf/2106.11357v2",
+      "year": 2021
+    }
+  }
+}

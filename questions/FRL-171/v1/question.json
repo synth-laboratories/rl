@@ -1,0 +1,104 @@
+{
+  "edition": "2026.10",
+  "posed": "2018-07-09",
+  "question": {
+    "boundary": "Initialized safety supplies the initial distribution as part of the input, which changes the quantifiers even for a closed safe region.",
+    "id": "FRL-171",
+    "lead": "A controller can sometimes keep an entire state distribution in a safe region indefinitely. Does an exact decision procedure survive if the safe region excludes some boundary points? The authors expect decidability to extend to mixed boundaries.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><msub><mi>μ</mi><mn>0</mn></msub><mo>∈</mo><mi>H</mi><mo separator=\"true\">,</mo><mtext> </mtext><mo stretchy=\"false\">(</mo><msub><mi>π</mi><mi>t</mi></msub><msub><mo stretchy=\"false\">)</mo><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow></msub><mspace width=\"1em\"/><mi mathvariant=\"normal\">∀</mi><mi>t</mi><mo>≥</mo><mn>0</mn><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>μ</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>μ</mi><mi>t</mi></msub><msub><mi>P</mi><msub><mi>π</mi><mi>t</mi></msub></msub><mo>∈</mo><mi>H</mi></mrow><annotation encoding=\"application/x-tex\">\\exists\\mu_0\\in H,\\, (\\pi_t)_{t\\ge0}\\quad \\forall t\\ge0,\\qquad \\mu_{t+1}=\\mu_tP_{\\pi_t}\\in H</annotation></semantics></math>",
+    "meaning": "Decide whether an initial distribution and an infinite sequence of rules with this property exist for a given input. This is the existential case of the authors’ proposed extension to regions with strict and weak boundaries.",
+    "page": 11,
+    "paper": "distributionsafety",
+    "progress": [
+      {
+        "id": "FRL-171-E1",
+        "note": "For a closed convex safe region described by linear inequalities, deciding whether there is some safe initial distribution is P-complete.",
+        "page": 5,
+        "paper": "distributionsafety",
+        "where": "Theorem 3.1"
+      },
+      {
+        "id": "FRL-171-E2",
+        "note": "With strict and weak boundaries and no access to the current state when choosing actions, the corresponding question for probabilistic finite automata is undecidable.",
+        "page": 6,
+        "paper": "distributionsafety",
+        "where": "Theorem 4.1"
+      },
+      {
+        "id": "FRL-171-E3",
+        "note": "Affine invariant synthesis is complete relative to the stated certificate and policy classes. The method can also search for an initial distribution.",
+        "page": 15,
+        "paper": "affineinvariants",
+        "where": "Theorem 4 and Section 6, uninitialized case"
+      },
+      {
+        "id": "FRL-171-E4",
+        "note": "The reach-avoid synthesis method allows strict safe-set constraints. Completeness for memoryless policies requires an affine certificate, and the extension to distribution-dependent policies is sound and incomplete.",
+        "page": 6,
+        "paper": "distributionreachavoid",
+        "where": "Section 5, Theorem 3, and Section 6"
+      }
+    ],
+    "related": [
+      "FRL-066",
+      "FRL-110",
+      "FRL-170"
+    ],
+    "revision": 1,
+    "setup": "The input is a known finite MDP with rational transition probabilities and a convex region H in the state probability simplex. Finitely many rational linear inequalities, which may be strict or weak, define H. The controller may choose the initial distribution in H. At each integer time t it may choose a stochastic rule π_t with separate action probabilities at each state. Multiplying the current distribution by the transition matrix induced by π_t gives the next distribution. The objective is membership in H at every time. A strict inequality may have positive slack that tends to zero.",
+    "status": "Conjecture",
+    "tex": "\\exists\\mu_0\\in H,\\, (\\pi_t)_{t\\ge0}\\quad \\forall t\\ge0,\\qquad \\mu_{t+1}=\\mu_tP_{\\pi_t}\\in H",
+    "title": "Is safety decidable when a state distribution must avoid the boundary?",
+    "topic": "Planning",
+    "where": "Section 8, final paragraph before References",
+    "year": 2018
+  },
+  "source_versions": {
+    "affineinvariants": "2023-05-26",
+    "distributionreachavoid": "2024-08",
+    "distributionsafety": "2018-07-09"
+  },
+  "sources": {
+    "affineinvariants": {
+      "authors": [
+        "S. Akshay",
+        "Krishnendu Chatterjee",
+        "Tobias Meggendorfer",
+        "Đorđe Žikelić"
+      ],
+      "edition": "arXiv 2305.16796v1",
+      "pages": 30,
+      "sha256": "926a9d9411d5c97da8fcec2704f43a498164c0d3c873508f5506c500a30f828e",
+      "title": "MDPs as Distribution Transformers: Affine Invariant Synthesis for Safety Objectives",
+      "url": "https://arxiv.org/pdf/2305.16796v1",
+      "year": 2023
+    },
+    "distributionreachavoid": {
+      "authors": [
+        "S. Akshay",
+        "Krishnendu Chatterjee",
+        "Tobias Meggendorfer",
+        "Đorđe Žikelić"
+      ],
+      "edition": "IJCAI 2024",
+      "pages": 10,
+      "sha256": "8f8eb0db8b0907213dda4b51ee5dde4cac612db6d218574e6dedd7bba91efaba",
+      "title": "Certified Policy Verification and Synthesis for MDPs under Distributional Reach-Avoidance Properties",
+      "url": "https://ijcai.org/proceedings/2024/0001.pdf",
+      "year": 2024
+    },
+    "distributionsafety": {
+      "authors": [
+        "S. Akshay",
+        "Blaise Genest",
+        "Nikhil Vyas"
+      ],
+      "edition": "LICS 2018, HAL copy",
+      "pages": 11,
+      "sha256": "2ad8cfbb06c4e5b589fcb5e5963f87ba72a045cec3a805986ee69ccadb73e22b",
+      "title": "Distribution-based objectives for Markov Decision Processes",
+      "url": "https://hal.science/hal-01933978v1/file/AGV18.pdf",
+      "year": 2018
+    }
+  }
+}

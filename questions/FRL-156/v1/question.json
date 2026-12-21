@@ -1,0 +1,109 @@
+{
+  "edition": "2026.10",
+  "posed": "2026-06-19",
+  "question": {
+    "boundary": "Giving the observer only optimal action labels, approximate values or values at states reached by the policy changes the available information.",
+    "id": "FRL-156",
+    "lead": "Exact action values for a family of Gaussian rewards can reveal the transition law when the same policy pursues every goal. Does this still work when the policy changes with the goal?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">[</mo><msubsup><mi>Q</mi><mi>P</mi><mi>π</mi></msubsup><mo stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi><mo separator=\"true\">,</mo><mi>g</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msubsup><mi>Q</mi><mover accent=\"true\"><mi>P</mi><mo stretchy=\"true\">~</mo></mover><mi>π</mi></msubsup><mo stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi><mo separator=\"true\">,</mo><mi>g</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><mi mathvariant=\"normal\">∀</mi><mo stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi><mo separator=\"true\">,</mo><mi>g</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">]</mo><mtext> </mtext><mo>⟹</mo><mtext> </mtext><mi>P</mi><mo>=</mo><mover accent=\"true\"><mi>P</mi><mo stretchy=\"true\">~</mo></mover></mrow><annotation encoding=\"application/x-tex\">\\bigl[Q_P^\\pi(s,a,g)=Q_{\\widetilde P}^\\pi(s,a,g)\\ \\forall(s,a,g)\\bigr]\\ \\Longrightarrow\\ P=\\widetilde P</annotation></semantics></math>",
+    "meaning": "For every such goal-conditioned policy, must agreement of the numerical action values imply equality of the two transition laws at every state and action? The choice of Gaussian rewards without termination is a specialization of the authors’ stated extension. Action values are supplied even for first actions the given policy never chooses.",
+    "page": 10,
+    "paper": "invertingbellman",
+    "progress": [
+      {
+        "id": "FRL-156-E1",
+        "note": "For a goal-independent policy and continuation rule, Gaussian rewards identify a stochastic kernel. A goal set with nonempty interior or a countable set dense in an open set suffices.",
+        "page": 33,
+        "paper": "invertingbellman",
+        "where": "Theorem 6 and Appendix D.3.1"
+      },
+      {
+        "id": "FRL-156-E2",
+        "note": "For finite state and action spaces, almost every sufficiently large tuple of Gaussian goals determines the kernel when the policy for each slot is set before choosing the goals. The result also covers optimal policies.",
+        "page": 27,
+        "paper": "invertingbellman",
+        "where": "Appendix C.4, Proposition 8"
+      },
+      {
+        "id": "FRL-156-E3",
+        "note": "With finite candidate supports, Lin and colleagues characterize when frozen action-value functions identify a transition row. The criterion includes normalization of the row probabilities.",
+        "page": 12,
+        "paper": "qmapfusion",
+        "where": "Sections 6.2 and 7.2, Proposition 2"
+      },
+      {
+        "id": "FRL-156-E4",
+        "note": "Grimm and colleagues bound the dimension of the indistinguishable set in finite models. Full sets of independent policies and test functions reduce it to a single transition kernel.",
+        "page": 5,
+        "paper": "valueequivalence",
+        "where": "Proposition 2"
+      }
+    ],
+    "related": [
+      "FRL-026",
+      "FRL-031",
+      "FRL-033"
+    ],
+    "revision": 1,
+    "setup": "Take a fully observed continuing MDP on a Borel state space S⊆ℝᵈ with measurable action space A, discount γ∈[0,1), and an unknown stochastic kernel P(·|s,a) shared across all goals. Fix a positive σ and a goal set G⊆ℝᵈ with nonempty interior. The reward on arriving at x is r_g(x)=exp(−‖x−g‖²/(2σ²)). For every state s, first action a and goal g, the observer knows the exact discounted action value obtained by taking a at s and then following the known measurable stationary policy π(·|s,g). Two candidate kernels are compared using the same policy, goals, rewards and discount.",
+    "status": "Conjecture",
+    "tex": "\\bigl[Q_P^\\pi(s,a,g)=Q_{\\widetilde P}^\\pi(s,a,g)\\ \\forall(s,a,g)\\bigr]\\ \\Longrightarrow\\ P=\\widetilde P",
+    "title": "Can values for different goals reveal the transition law?",
+    "topic": "Representation learning",
+    "where": "Section 7, Limitations, and Appendix D.3.1, Theorem 6 on p. 33",
+    "year": 2026
+  },
+  "source_versions": {
+    "invertingbellman": "2026-06-19",
+    "qmapfusion": "2026-12-06",
+    "valueequivalence": "2020-12"
+  },
+  "sources": {
+    "invertingbellman": {
+      "authors": [
+        "Alistair Letcher",
+        "Mattie Fellows",
+        "Alexander D. Goldie",
+        "Jonathan Richens",
+        "Jakob N. Foerster",
+        "Oliver Richardson"
+      ],
+      "edition": "arXiv 2606.21173v1",
+      "pages": 48,
+      "sha256": "25f31179897e9ea8b6f541a5e7b3e3192c3cfbfa1894b8d2ae6848af5214eb48",
+      "title": "Inverting the Bellman Equation: From Q-Values to World Models",
+      "url": "https://arxiv.org/pdf/2606.21173v1",
+      "year": 2026
+    },
+    "qmapfusion": {
+      "authors": [
+        "Fangzhou Lin",
+        "Shuo Xing",
+        "Xin Li",
+        "Wenbin He",
+        "Zhengzhong Tu",
+        "Liu Ren"
+      ],
+      "edition": "arXiv 2612.02901v2",
+      "pages": 24,
+      "sha256": "5126f645b6a2f2ae23e92e09b4c74608413077a863782d09a60b8e57b88f0df5",
+      "title": "Q-Map Fusion: Recovering Shared World Models from Frozen Value Functions",
+      "url": "https://arxiv.org/pdf/2612.02901v2",
+      "year": 2026
+    },
+    "valueequivalence": {
+      "authors": [
+        "Christopher Grimm",
+        "André Barreto",
+        "Satinder Singh",
+        "David Silver"
+      ],
+      "edition": "NeurIPS 2020",
+      "pages": 12,
+      "sha256": "84c0f30dba292cfa09d1fef89db30745878f726c66b347e62fa3dcf688fd761b",
+      "title": "The Value Equivalence Principle for Model-Based Reinforcement Learning",
+      "url": "https://papers.nips.cc/paper/2020/file/3bb585ea00014b0e3ebe4c6dd165a358-Paper.pdf",
+      "year": 2020
+    }
+  }
+}

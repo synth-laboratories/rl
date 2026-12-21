@@ -1,0 +1,117 @@
+{
+  "context": {
+    "label": "First explicit NP-hardness formulation · March 2019 preprint, p. 4",
+    "url": "https://arxiv.org/pdf/1903.00606v2#page=4"
+  },
+  "edition": "2026.10",
+  "posed": "2019-03-16",
+  "question": {
+    "boundary": "Charging elapsed primitive steps and observing intermediate states along each option would change the walk and its cover objective.",
+    "id": "FRL-157",
+    "lead": "A pair of skills shuttling between two states acts as an extra edge in a graph model of exploration. How hard is it to choose the edges that make a random walk visit every state fastest?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>s</mi><mo>∈</mo><mi>V</mi></mrow></munder><msub><mi mathvariant=\"double-struck\">E</mi><mi>s</mi></msub><mo stretchy=\"false\">[</mo><msub><mi>τ</mi><mrow><mi>G</mi><mo>+</mo><msup><mi>F</mi><mo>∗</mo></msup></mrow></msub><mo stretchy=\"false\">]</mo><mo>=</mo><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mi>F</mi><mo>:</mo><mtext> </mtext><mi mathvariant=\"normal\">∣</mi><mi>F</mi><mi mathvariant=\"normal\">∣</mi><mo>=</mo><mi>k</mi></mrow></munder><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>s</mi><mo>∈</mo><mi>V</mi></mrow></munder><msub><mi mathvariant=\"double-struck\">E</mi><mi>s</mi></msub><mo stretchy=\"false\">[</mo><msub><mi>τ</mi><mrow><mi>G</mi><mo>+</mo><mi>F</mi></mrow></msub><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">\\max_{s\\in V}\\mathbb E_s[\\tau_{G+F^*}]=\\min_{F:\\,|F|=k}\\max_{s\\in V}\\mathbb E_s[\\tau_{G+F}]</annotation></semantics></math>",
+    "meaning": "Is returning an optimal set NP-hard under polynomial-time Turing reductions? The editorial convention fixes the budget exactly and gives the reduction only a minimizing set on each query. It must work for any choice among tied minimizers.",
+    "page": 4,
+    "paper": "coveringoptions",
+    "progress": [
+      {
+        "id": "FRL-157-E1",
+        "note": "Jinnai and colleagues use a graph eigenvector to choose shortcut endpoints and analyze a spectral upper bound.",
+        "page": 4,
+        "paper": "coveringoptions",
+        "where": "Section 4, opening and spectral rule"
+      },
+      {
+        "id": "FRL-157-E2",
+        "note": "Mosk-Aoyama proves that the threshold problem for maximizing the second eigenvalue of the unnormalized Laplacian by adding edges is NP-complete.",
+        "page": 2,
+        "paper": "algebraicaugmentation",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-157-E3",
+        "note": "Aghazadeh proves counting hardness under polynomial-time Turing reductions for comparing the exact expected cover time of a supplied graph to a rational threshold, including the worst-start objective.",
+        "page": 2,
+        "paper": "computingcovertime",
+        "where": "Theorems 1 and 2"
+      },
+      {
+        "id": "FRL-157-E4",
+        "note": "Gionis and colleagues prove NP-completeness for adding edges to minimize average time to first hit the other group of vertices. This objective stops the walk at that first hit.",
+        "page": 25,
+        "paper": "randomwalkescape",
+        "where": "Theorem L.1"
+      }
+    ],
+    "related": [
+      "FRL-004",
+      "FRL-137",
+      "FRL-158"
+    ],
+    "revision": 1,
+    "setup": "The input gives a finite connected simple undirected graph G=(V,E) by its adjacency lists and an integer budget k between one and the number of missing edges. Add exactly k distinct nonedges F. A shortcut represents two opposite point options, each available only at its start and ending at the other vertex. A simple random walk on G+F chooses an incident edge uniformly at each decision. Each move costs one decision, including a shortcut. From start s, let τ be the first time every vertex has been visited, counting s at time zero. The objective is the largest expected value of τ over starting vertices.",
+    "status": "Conjecture",
+    "tex": "\\max_{s\\in V}\\mathbb E_s[\\tau_{G+F^*}]=\\min_{F:\\,|F|=k}\\max_{s\\in V}\\mathbb E_s[\\tau_{G+F}]",
+    "title": "Is choosing shortcuts that minimize cover time NP-hard?",
+    "topic": "Exploration",
+    "where": "Section 4, opening paragraph and Theorem 2",
+    "year": 2019
+  },
+  "source_versions": {
+    "algebraicaugmentation": "2008-11",
+    "computingcovertime": "2026-11-03",
+    "coveringoptions": "2019-06",
+    "randomwalkescape": "2026-12-17"
+  },
+  "sources": {
+    "algebraicaugmentation": {
+      "authors": [
+        "Damon Mosk-Aoyama"
+      ],
+      "edition": "Operations Research Letters 36(6)",
+      "pages": 5,
+      "sha256": "9f60f8745d713118b078ac297302996de9076a0eb4663e0bab877f33a44ccde6",
+      "title": "Maximum Algebraic Connectivity Augmentation is NP-Hard",
+      "url": "https://cs.stanford.edu/people/damonma/papers/algconnaug.pdf",
+      "year": 2008
+    },
+    "computingcovertime": {
+      "authors": [
+        "Ryan Aghazadeh"
+      ],
+      "edition": "arXiv 2610.38998v2",
+      "pages": 24,
+      "sha256": "a08dc3369fdcea83b4b70aa83703357320e0b88dc644d3256d180c2f5162adb4",
+      "title": "How Hard Is It to Compute Cover Time?",
+      "url": "https://arxiv.org/pdf/2610.38998v2",
+      "year": 2026
+    },
+    "coveringoptions": {
+      "authors": [
+        "Yuu Jinnai",
+        "Jee Won Park",
+        "David Abel",
+        "George Konidaris"
+      ],
+      "edition": "ICML 2019, PMLR 97",
+      "pages": 10,
+      "sha256": "b08710ed8429119b6766826a357920ee226b04ccd7fa540daf4967cf44e36fa3",
+      "title": "Discovering Options for Exploration by Minimizing Cover Time",
+      "url": "https://proceedings.mlr.press/v97/jinnai19b/jinnai19b.pdf",
+      "year": 2019
+    },
+    "randomwalkescape": {
+      "authors": [
+        "Aristides Gionis",
+        "Alessio Mazzetto",
+        "Ilie Sarpe"
+      ],
+      "edition": "arXiv 2612.26490v2",
+      "pages": 27,
+      "sha256": "46fd47cfa426e4187c816bbca090f7c9b53ff8c3b46774379c0d57bb66a03e75",
+      "title": "Optimizing Expected Random-Walk Escape via Link Insertions",
+      "url": "https://arxiv.org/pdf/2612.26490v2",
+      "year": 2026
+    }
+  }
+}

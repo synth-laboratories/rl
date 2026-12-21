@@ -1,0 +1,93 @@
+{
+  "context": {
+    "label": "Original formulation · July 2026 preprint, p. 15",
+    "url": "https://arxiv.org/pdf/2607.07151v1#page=15"
+  },
+  "edition": "2026.10",
+  "posed": "2026-07-08",
+  "question": {
+    "boundary": "Every player has a qualitative reachability objective and the game has no chance moves.",
+    "id": "FRL-186",
+    "lead": "Randomized strategies that use only the current position can keep players from wanting to deviate. Can deterministic strategies do the same when every player only wants to reach its own target?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><mi>σ</mi><mtext> positional</mtext><mo>:</mo><mspace width=\"1em\"/><mi mathvariant=\"normal\">∀</mi><mi>h</mi><mo separator=\"true\">,</mo><mi>i</mi><mo separator=\"true\">,</mo><msub><mi>τ</mi><mi>i</mi></msub><mo separator=\"true\">,</mo><mspace width=\"1em\"/><msub><mi>u</mi><mi>i</mi></msub><mo stretchy=\"false\">(</mo><mi>h</mi><mo separator=\"true\">;</mo><mi>σ</mi><mo stretchy=\"false\">)</mo><mo>≥</mo><msub><mi>u</mi><mi>i</mi></msub><mo stretchy=\"false\">(</mo><mi>h</mi><mo separator=\"true\">;</mo><msub><mi>τ</mi><mi>i</mi></msub><mo separator=\"true\">,</mo><msub><mi>σ</mi><mrow><mo>−</mo><mi>i</mi></mrow></msub><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\exists\\sigma\\text{ positional}:\\quad\\forall h,i,\\tau_i,\\quad u_i(h;\\sigma)\\ge u_i(h;\\tau_i,\\sigma_{-i})</annotation></semantics></math>",
+    "meaning": "For every such game and every specified starting vertex, does a pure memoryless profile satisfying this condition exist? Here h ranges over all legal histories from that vertex and uᵢ is the probability of reaching player i’s target on the complete play. A unilateral deviation may use history and randomization.",
+    "page": 14,
+    "paper": "simplequalnash",
+    "progress": [
+      {
+        "id": "FRL-186-E1",
+        "note": "A randomized memoryless profile can be subgame-perfect from every vertex and gives each player a zero-or-one reachability probability from each vertex.",
+        "page": 12,
+        "paper": "simplequalnash",
+        "where": "Theorem 7"
+      },
+      {
+        "id": "FRL-186-E2",
+        "note": "For reachability and safety objectives with all target and unsafe vertices absorbing, a pure memoryless profile can be subgame-perfect from every vertex.",
+        "page": 14,
+        "paper": "simplequalnash",
+        "where": "Theorem 10"
+      },
+      {
+        "id": "FRL-186-E3",
+        "note": "Mixing reachability and safety players permits games with no pure memoryless subgame-perfect equilibrium.",
+        "page": 7,
+        "paper": "simplequalnash",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-186-E4",
+        "note": "Every qualitative reachability game with a specified start has a pure subgame-perfect equilibrium when history is available to its strategies.",
+        "page": 25,
+        "paper": "relevantequilibria",
+        "where": "Theorem 36"
+      }
+    ],
+    "related": [
+      "FRL-090",
+      "FRL-133",
+      "FRL-187"
+    ],
+    "revision": 1,
+    "setup": "Play on a finite directed graph with at least one outgoing edge at every vertex. The current vertex is publicly observed and its owner chooses the successor. Each player i has a target set and receives one if the infinite play ever visits it, and zero otherwise. Fix a starting vertex. A pure memoryless strategy chooses a single outgoing edge at each vertex the player owns. After every legal finite history from the start, the profile’s continuation must be a Nash equilibrium in the subgame. Target visits in the prefix still count, including for histories that the proposed profile would never produce.",
+    "status": "Open question",
+    "tex": "\\exists\\sigma\\text{ positional}:\\quad\\forall h,i,\\tau_i,\\quad u_i(h;\\sigma)\\ge u_i(h;\\tau_i,\\sigma_{-i})",
+    "title": "Do reachability games admit pure memoryless subgame-perfect equilibria?",
+    "topic": "Planning",
+    "where": "Section 5, Conclusion",
+    "year": 2026
+  },
+  "source_versions": {
+    "relevantequilibria": "2021-08",
+    "simplequalnash": "2026-08-21"
+  },
+  "sources": {
+    "relevantequilibria": {
+      "authors": [
+        "Thomas Brihaye",
+        "Véronique Bruyère",
+        "Aline Goeminne",
+        "Nathan Thomasset"
+      ],
+      "edition": "JCSS 119, accepted manuscript",
+      "pages": 30,
+      "sha256": "94c4ba61bc74b6de9b0001abd758008996bac767c232244a66a16603101e3843",
+      "title": "On Relevant Equilibria in Reachability Games",
+      "url": "https://orbi.umons.ac.be/bitstream/20.500.12907/17822/1/RP19__VersionLongue.pdf",
+      "year": 2021
+    },
+    "simplequalnash": {
+      "authors": [
+        "Mona Alluwaym",
+        "James C. A. Main",
+        "Sven Schewe"
+      ],
+      "edition": "MFCS 2026",
+      "pages": 17,
+      "sha256": "a373a0c7ca7e628daabf34189bdcc38f47f93a62103b3c27d704bb384a153191",
+      "title": "Simple Nash Equilibria for Qualitative Multiplayer Games",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol386-mfcs2026/LIPIcs.MFCS.2026.85/LIPIcs.MFCS.2026.85.pdf",
+      "year": 2026
+    }
+  }
+}

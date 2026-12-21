@@ -1,0 +1,94 @@
+{
+  "context": {
+    "label": "Original conjecture · January 2026 preprint, p. 7, footnote 4",
+    "url": "https://arxiv.org/pdf/2601.15158v1#page=7"
+  },
+  "edition": "2026.10",
+  "posed": "2026-01-21",
+  "question": {
+    "boundary": "The guarantee concerns the next-vertex probability within the same model and chain size, under one fixed training distribution and exact population gradients.",
+    "id": "FRL-175",
+    "lead": "A Transformer sees two directed chains and a starting vertex. It earns a reward for reaching the right endpoint. Can easy training examples teach it to follow the chains when the training mixture also includes intermediate examples?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Q</mi><mo stretchy=\"false\">(</mo><mo stretchy=\"false\">{</mo><mi>n</mi><mo>−</mo><mi>s</mi><mo separator=\"true\">,</mo><mo>…</mo><mo separator=\"true\">,</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\">}</mo><mo stretchy=\"false\">)</mo><mo>≥</mo><mi>c</mi><mspace width=\"1em\"/><mo>⟹</mo><mspace width=\"1em\"/><mi mathvariant=\"normal\">∃</mi><mi>t</mi><mo>≤</mo><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>n</mi><mo separator=\"true\">,</mo><msup><mi>ε</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy=\"false\">)</mo><mo>:</mo><mtext> </mtext><msub><mi>p</mi><mi>min</mi><mo>⁡</mo></msub><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mo>≥</mo><mn>1</mn><mo>−</mo><mi>ε</mi></mrow><annotation encoding=\"application/x-tex\">Q(\\{n-s,\\ldots,n-1\\})\\ge c\\quad\\Longrightarrow\\quad \\exists t\\le\\operatorname{poly}(n,\\varepsilon^{-1}):\\ p_{\\min}(t)\\ge 1-\\varepsilon</annotation></semantics></math>",
+    "meaning": "The question drops the restriction on where the remaining training mass lies. The polynomial may depend on s, c, and the fixed initialization margins. This states the nonvanishing easy-mass regime. Here pₘᵢₙ(t) is the least probability of generating the next vertex of the current chain over all test prompts of the same size and nonterminal rollout positions. One time t must work for all these tests at each requested accuracy ε.",
+    "page": 7,
+    "paper": "outcometraversal",
+    "progress": [
+      {
+        "id": "FRL-175-E1",
+        "note": "If the mass within constant distance s is the same as that within a larger fixed linear-distance cutoff, the per-step guarantee follows in time O(n²/(cε²)), where c is their common mass.",
+        "page": 7,
+        "paper": "outcometraversal",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-175-E2",
+        "note": "If the training law puts no mass within a fixed linear distance of the endpoint, the rollout law stays close to initialization up to exponential training time.",
+        "page": 8,
+        "paper": "outcometraversal",
+        "where": "Theorem 3"
+      },
+      {
+        "id": "FRL-175-E3",
+        "note": "At sizes 4, 8 and 12, uniform training starts produced mostly forward traversals under sampled policy gradient with both attention and value matrices trained. Evaluation used greedy decoding.",
+        "page": 88,
+        "paper": "outcometraversal",
+        "where": "Appendix I.1.1, Table 2"
+      },
+      {
+        "id": "FRL-175-E4",
+        "note": "A separate hidden-tree model learns depth-first search using stages on depth-one and depth-two trees, with selected weights frozen in the second stage.",
+        "page": 15,
+        "paper": "agentictreesearch",
+        "where": "Appendix A.1, Theorem 5, continuing on p. 16"
+      }
+    ],
+    "related": [
+      "FRL-115",
+      "FRL-140",
+      "FRL-165"
+    ],
+    "revision": 1,
+    "setup": "Each prompt lists the edges of two uniformly relabeled directed chains of n vertices each. Choose the start chain uniformly and the position i from a law Q on {1,…,n−1}. Generation stops at either endpoint and pays one for the endpoint of the start chain and zero otherwise. Use the single-layer linear Transformer in Section 5.2. It samples vertices by softmax, with the previous vertex masked. Values for edge tokens indicate both endpoints, and values for vertex tokens are zero. Initialize attention symmetrically with the fixed forward advantage and chain-switch floor in Assumption 2. Train attention alone by exact expected-reward gradient flow. Fix an integer s and a positive mass floor c independent of n. Suppose Q puts mass at least c within s steps of the endpoint.",
+    "status": "Conjecture",
+    "tex": "Q(\\{n-s,\\ldots,n-1\\})\\ge c\\quad\\Longrightarrow\\quad \\exists t\\le\\operatorname{poly}(n,\\varepsilon^{-1}):\\ p_{\\min}(t)\\ge 1-\\varepsilon",
+    "title": "Can easy examples teach long paths in a mixed curriculum?",
+    "topic": "Optimization",
+    "where": "Section 5.3, paragraph before Theorem 2, and Section 7 on p. 10",
+    "year": 2026
+  },
+  "source_versions": {
+    "agentictreesearch": "2026-05-29",
+    "outcometraversal": "2026-11-06"
+  },
+  "sources": {
+    "agentictreesearch": {
+      "authors": [
+        "Tong Yang",
+        "Yu Huang",
+        "Yingbin Liang",
+        "Yuejie Chi"
+      ],
+      "edition": "arXiv 2606.00183v1",
+      "pages": 122,
+      "sha256": "bef41172c7f0c07b078ff27ec40df332967bd1a637f999a8a48097cf9da2ff46",
+      "title": "Agentic Transformers Provably Learn to Search via Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2606.00183v1",
+      "year": 2026
+    },
+    "outcometraversal": {
+      "authors": [
+        "Yuval Ran-Milo",
+        "Yotam Alexander",
+        "Shahar Mendel",
+        "Nadav Cohen"
+      ],
+      "edition": "arXiv 2601.15158v5",
+      "pages": 96,
+      "sha256": "ec461160cede47b10c0218563e322eca71cc0eed3890b1e5a3ac1a605fef3c71",
+      "title": "Outcome-Based RL Provably Leads Transformers to Reason, but Only With the Right Data",
+      "url": "https://arxiv.org/pdf/2601.15158v5",
+      "year": 2026
+    }
+  }
+}

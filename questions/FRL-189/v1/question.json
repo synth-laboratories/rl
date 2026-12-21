@@ -1,0 +1,90 @@
+{
+  "context": {
+    "label": "Original formulation · March 2022 preprint, p. 10",
+    "url": "https://arxiv.org/pdf/2203.04098v1#page=10"
+  },
+  "edition": "2026.10",
+  "posed": "2022-03-08",
+  "question": {
+    "boundary": "The target requires exact equality across the full parameter space, including values outside the bounded regions used in the numerical experiments.",
+    "id": "FRL-189",
+    "lead": "Two learners may each plan their update around the update they expect from the other. When do both expectations agree with the update rules the learners actually use?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>f</mi><mi>i</mi></msub><mo stretchy=\"false\">(</mo><mi>θ</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mo>−</mo><mi>α</mi><msub><mi>D</mi><mi>i</mi></msub><mtext> ⁣</mtext><mrow><mo fence=\"true\">[</mo><msub><mi>L</mi><mi>i</mi></msub><mo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msub><mi>θ</mi><mi>i</mi></msub><mo separator=\"true\">,</mo><msub><mi>θ</mi><mrow><mo>−</mo><mi>i</mi></mrow></msub><mo>+</mo><msub><mi>f</mi><mrow><mo>−</mo><mi>i</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>θ</mi><mo stretchy=\"false\">)</mo><mo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo fence=\"true\">]</mo></mrow><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi>i</mi><mo>=</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>2.</mn></mrow><annotation encoding=\"application/x-tex\">f_i(\\theta)=-\\alpha D_i\\!\\left[L_i\\big(\\theta_i,\\theta_{-i}+f_{-i}(\\theta)\\big)\\right],\\qquad i=1,2.</annotation></semantics></math>",
+    "meaning": "Given the two losses and the common look-ahead rate, ask when there exists a pair of differentiable maps satisfying both equations everywhere. The authors ask about existence in general differentiable games.",
+    "page": 9,
+    "paper": "willi",
+    "progress": [
+      {
+        "id": "FRL-189-E1",
+        "note": "An infinite hierarchy of opponent look-ahead updates gives consistent maps if the hierarchy and the required derivatives converge. Competitive gradient descent can fail the same consistency equations.",
+        "page": 5,
+        "paper": "willi",
+        "where": "Proposition 4.3 and Proposition 4.4"
+      },
+      {
+        "id": "FRL-189-E2",
+        "note": "The authors exhibit multiple linear consistent updates for the Tandem game and give an explicit consistent update for the Hamiltonian game. The Tandem examples separate consistency from preserving stable fixed points.",
+        "page": 6,
+        "paper": "willi",
+        "where": "Propositions 4.5–4.7"
+      },
+      {
+        "id": "FRL-189-E3",
+        "note": "Duque and coauthors rewrite the one-step LOLA shaping term using advantage alignment when the opponent is modeled by a policy-gradient step. This specifies the opponent’s update before differentiating.",
+        "page": 5,
+        "paper": "advantagealignment",
+        "where": "Theorem 1"
+      }
+    ],
+    "related": [
+      "FRL-072",
+      "FRL-097",
+      "FRL-188"
+    ],
+    "revision": 1,
+    "setup": "Two players have parameters θ₁ and θ₂ in Euclidean spaces and smooth losses L₁ and L₂ of their joint parameter θ. Take a common positive look-ahead rate α. Each player considers its loss with the opponent’s parameters shifted by that opponent’s actual update. The proposed update maps f₁ and f₂ are differentiable functions of both parameters, defined on the full Euclidean parameter space. In each equation differentiate the entire composed loss with respect to the player’s current parameters, including the derivative through the opponent’s update. Require both equations at every joint parameter.",
+    "status": "Open question",
+    "tex": "f_i(\\theta)=-\\alpha D_i\\!\\left[L_i\\big(\\theta_i,\\theta_{-i}+f_{-i}(\\theta)\\big)\\right],\\qquad i=1,2.",
+    "title": "When can learning rules anticipate each other exactly?",
+    "topic": "Optimization",
+    "where": "Section 7, Conclusion and Future Work",
+    "year": 2022
+  },
+  "source_versions": {
+    "advantagealignment": "2025-02-06",
+    "willi": "2022-07"
+  },
+  "sources": {
+    "advantagealignment": {
+      "authors": [
+        "Juan Duque",
+        "Milad Aghajohari",
+        "Tim Cooijmans",
+        "Razvan Ciuca",
+        "Tianyu Zhang",
+        "Gauthier Gidel",
+        "Aaron Courville"
+      ],
+      "edition": "ICLR 2025 · arXiv 2406.14662v3",
+      "pages": 26,
+      "sha256": "d35525afc66accdfbf274381f37d71e53704a6cc67ac6dd3b65101e747d44039",
+      "title": "Advantage Alignment Algorithms",
+      "url": "https://arxiv.org/pdf/2406.14662v3",
+      "year": 2025
+    },
+    "willi": {
+      "authors": [
+        "Timon Willi",
+        "Alistair Letcher",
+        "Johannes Treutlein",
+        "Jakob Foerster"
+      ],
+      "edition": "ICML 2022",
+      "pages": 28,
+      "sha256": "5557162621423a9313022271ddf329b7f269b84c3ee273de7fa464607aed0ed1",
+      "title": "COLA: Consistent Learning with Opponent-Learning Awareness",
+      "url": "https://proceedings.mlr.press/v162/willi22a/willi22a.pdf",
+      "year": 2022
+    }
+  }
+}

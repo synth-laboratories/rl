@@ -1,0 +1,115 @@
+{
+  "edition": "2026.10",
+  "posed": "2026-03-11",
+  "question": {
+    "boundary": "The question concerns exact evaluation of a fixed policy. Algebraic closure alone allows lossless encodings of the entire law and puts no bound on storage or computation.",
+    "id": "FRL-177",
+    "lead": "A Bellman backup can update the mean return or the worst possible return from the corresponding values at successor states. Which finite vectors of return statistics admit this kind of exact update?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>U</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>p</mi><mi>i</mi></msub><msub><mi>τ</mi><msub><mi>r</mi><mi>i</mi></msub></msub><msub><mi>ν</mi><mi>i</mi></msub><mo fence=\"true\">)</mo></mrow><mo>=</mo><msub><mi mathvariant=\"normal\">Φ</mi><mrow><mi>p</mi><mo separator=\"true\">,</mo><mi>r</mi></mrow></msub><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi>U</mi><mo stretchy=\"false\">(</mo><msub><mi>ν</mi><mn>1</mn></msub><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mo>…</mo><mo separator=\"true\">,</mo><mi>U</mi><mo stretchy=\"false\">(</mo><msub><mi>ν</mi><mi>n</mi></msub><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo></mrow><annotation encoding=\"application/x-tex\">U\\!\\left(\\sum_i p_i\\tau_{r_i}\\nu_i\\right)=\\Phi_{p,r}\\bigl(U(\\nu_1),\\ldots,U(\\nu_n)\\bigr)</annotation></semantics></math>",
+    "meaning": "Characterize the maps U such that for every n≥1, every probability vector p of length n and every r∈ℝⁿ, there is an update Φₚ,ᵣ for which the identity holds for all ν₁,…,νₙ in F. The thesis asks for a closed-form update and leaves the allowed operations unspecified. The display uses the algebraic closure condition from Garivier’s later talk specialized to these return laws and rewards.",
+    "page": 73,
+    "paper": "marthesis",
+    "progress": [
+      {
+        "id": "FRL-177-E1",
+        "note": "The minimum and maximum over successors of positive probability give exact updates for both support endpoints. The lower endpoint determines whether the return is nonnegative almost surely.",
+        "page": 73,
+        "paper": "marthesis",
+        "where": "Equations (3.2)–(3.3) and Proposition 3.2"
+      },
+      {
+        "id": "FRL-177-E2",
+        "note": "For discounted policy evaluation, exactly closed vectors of expected-utility coordinates span successive moments once the constant is adjoined. The particular categorical and quantile vectors studied there fail exact closure.",
+        "page": 6,
+        "paper": "statssamples",
+        "where": "Theorem 4.3 and Lemma 4.4"
+      },
+      {
+        "id": "FRL-177-E3",
+        "note": "For vectors of continuous expected utilities in the undiscounted setting, closure holds exactly when the integrands and the constant span a translation-invariant space. Its functions are exponential polynomials, including real sine and cosine pairs.",
+        "page": 41,
+        "paper": "garivierrisk",
+        "where": "Slide 37, Theorem (Bellman-closed families), with the general definition on PDF p. 37"
+      },
+      {
+        "id": "FRL-177-E4",
+        "note": "In a discounted model, normalized moment iteration updates support endpoints and normalized return moments exactly at each step. The resulting finite vector supports approximate reconstruction of the full return law.",
+        "page": 6,
+        "paper": "bellmanmoments",
+        "where": "Proposition 4 and Proposition 5 on p. 20"
+      }
+    ],
+    "related": [
+      "FRL-079",
+      "FRL-106",
+      "FRL-166"
+    ],
+    "revision": 1,
+    "setup": "Evaluate a fixed Markov policy in a known undiscounted MDP with finite state and action spaces and any finite horizon. Rewards are deterministic given the state, action and successor. Write F for the finitely supported probability laws on the real line and τᵣν for the law of X+r when X has law ν. Let U map F into ℝᵐ for a fixed finite m, independent of the model and horizon. A one-step return law mixes shifted successor laws νᵢ with probabilities pᵢ given by the policy and transitions and real rewards rᵢ.",
+    "status": "Open question",
+    "tex": "U\\!\\left(\\sum_i p_i\\tau_{r_i}\\nu_i\\right)=\\Phi_{p,r}\\bigl(U(\\nu_1),\\ldots,U(\\nu_n)\\bigr)",
+    "title": "Which finite return statistics have exact Bellman recursions?",
+    "topic": "Representation learning",
+    "where": "Section 3.1.1, Other Bellman Closed statistics, with Definition 3.1 on p. 70",
+    "year": 2026
+  },
+  "source_versions": {
+    "bellmanmoments": "2026-12-11",
+    "garivierrisk": "2026-11-05",
+    "marthesis": "2026-03-11",
+    "statssamples": "2019-06"
+  },
+  "sources": {
+    "bellmanmoments": {
+      "authors": [
+        "Juliet Bringas Miranda",
+        "Aurélien Garivier",
+        "Olivier Cappé"
+      ],
+      "edition": "arXiv 2612.18265v1",
+      "pages": 48,
+      "sha256": "cd37ad0d70ddc5361c87d29cf7d66eb22ad53273490b765648272df2aefddd6e",
+      "title": "Distributional Reinforcement Learning via Bellman-Closed Statistics",
+      "url": "https://arxiv.org/pdf/2612.18265v1",
+      "year": 2026
+    },
+    "garivierrisk": {
+      "authors": [
+        "Aurélien Garivier"
+      ],
+      "edition": "Stochastic Processes with Reinforcement, WIAS Berlin, workshop slides",
+      "pages": 64,
+      "sha256": "f8f0de1020ac7a242446c42e3467e685bc569d243d5225f03208d4c5bd8e4e46",
+      "title": "Distributional Reinforcement Learning: Risk Optimization and Moment Matching",
+      "url": "https://perso.ens-lyon.fr/aurelien.garivier/talks/2611_Garivier_WIAS.pdf",
+      "year": 2026
+    },
+    "marthesis": {
+      "authors": [
+        "Alexandre Marthe"
+      ],
+      "edition": "ENS de Lyon doctoral thesis, author copy",
+      "pages": 169,
+      "sha256": "8514129ccebde5684c6c5a22532f5eb899f29a29d0e62264caf5990f076ef603",
+      "title": "Risk-Sensitive Planning in Markov Decision Processes: Distributional Perspective and Entropic Front",
+      "url": "https://amarthe.github.io/files/manuscrit.pdf",
+      "year": 2026
+    },
+    "statssamples": {
+      "authors": [
+        "Mark Rowland",
+        "Robert Dadashi",
+        "Saurabh Kumar",
+        "Rémi Munos",
+        "Marc G. Bellemare",
+        "Will Dabney"
+      ],
+      "edition": "ICML 2019, PMLR 97",
+      "pages": 9,
+      "sha256": "4d31acc9410c51aa61e97a92625227c24770b69cfe253b9671c064edd384bf5f",
+      "title": "Statistics and Samples in Distributional Reinforcement Learning",
+      "url": "https://proceedings.mlr.press/v97/rowland19a/rowland19a.pdf",
+      "year": 2019
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "context": {
+    "label": "Original accuracy trigger and Algorithm 3 · February 2026 preprint, pp. 31–32",
+    "url": "https://arxiv.org/pdf/2602.03911v1#page=31"
+  },
+  "edition": "2026.10",
+  "posed": "2026-12-16",
+  "question": {
+    "boundary": "The certificate would use the within-cycle running residuals. A scheduled refresh or a separate estimator of the frozen Bellman target poses a different question.",
+    "id": "FRL-174",
+    "lead": "Tabular Q-learning with a frozen target can spend many updates fitting one Bellman backup. A trustworthy stopping test would let the data determine when that fit is accurate enough to copy into the target.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msub><mi>τ</mi><mi>n</mi></msub><mo>≤</mo><msub><mi>B</mi><mi>n</mi></msub><mo separator=\"true\">,</mo><mtext> </mtext><mi mathvariant=\"normal\">∥</mi><msub><mi>Q</mi><mrow><mi>n</mi><mo separator=\"true\">,</mo><msub><mi>τ</mi><mi>n</mi></msub></mrow></msub><mo>−</mo><msup><mi>T</mi><mo>∗</mo></msup><msub><mi>Q</mi><mi>n</mi></msub><msub><mi mathvariant=\"normal\">∥</mi><mi mathvariant=\"normal\">∞</mi></msub><mo>≤</mo><msub><mi>ε</mi><mi>n</mi></msub><mo>∣</mo><msub><mi mathvariant=\"script\">F</mi><mrow><mi>n</mi><mo separator=\"true\">,</mo><mn>0</mn></mrow></msub><mo fence=\"true\">)</mo></mrow><mo>≥</mo><mn>1</mn><mo>−</mo><msub><mi>δ</mi><mi>n</mi></msub></mrow><annotation encoding=\"application/x-tex\">\\Pr\\!\\left(\\tau_n\\le B_n,\\ \\|Q_{n,\\tau_n}-T^*Q_n\\|_\\infty\\le\\varepsilon_n\\mid\\mathcal F_{n,0}\\right)\\ge1-\\delta_n</annotation></semantics></math>",
+    "meaning": "Can the running-residual trigger be calibrated to certify the current Bellman fit within a quantitative transition budget B_n? The display gives an editorial one-cycle formulation of the authors’ request for guarantees on the estimate and stopping rule. It conditions on the history at the start of the cycle. A refresh at the cap counts as a certificate only if the test certifies it.",
+    "page": 22,
+    "paper": "willecycles",
+    "progress": [
+      {
+        "id": "FRL-174-E1",
+        "note": "The conference paper describes a trigger based on per-pair averages of signed TD errors recorded at changing iterates. Its cap forces a refresh even when its test has yet to fire.",
+        "page": 25,
+        "paper": "weissmanncycles",
+        "where": "Appendix D.2, Algorithm 3"
+      },
+      {
+        "id": "FRL-174-E2",
+        "note": "The expected outer error has a discount contraction term plus the conditional expected inner error at refresh. Summable inner errors are sufficient for almost-sure convergence.",
+        "page": 10,
+        "paper": "willecycles",
+        "where": "Proposition 3"
+      },
+      {
+        "id": "FRL-174-E3",
+        "note": "A predetermined schedule with progressively longer cycles removes an accuracy-dependent logarithmic factor relative to the optimized fixed-period bound.",
+        "page": 18,
+        "paper": "willecycles",
+        "where": "Theorem 14"
+      },
+      {
+        "id": "FRL-174-E4",
+        "note": "Periodic Q-learning gave an expected sup-norm guarantee with a prescribed, common number of stochastic-gradient steps between refreshes and independent asynchronous sampling.",
+        "page": 5,
+        "paper": "leeperiodicq",
+        "where": "Propositions 1–2 and Theorem 3"
+      }
+    ],
+    "related": [
+      "FRL-023",
+      "FRL-113",
+      "FRL-172"
+    ],
+    "revision": 1,
+    "setup": "Use a finite discounted MDP with bounded rewards and discount γ in (0,1). At the start of cycle n, freeze Q_n and initialize a second table from it. On one Markov trajectory, each inner step moves the visited coordinate toward the reward plus γ times the next state’s maximum in Q_n. Use a uniformly ε-soft behavior policy, possibly varying with time, and positive-probability paths of uniformly bounded length between state–action pairs, as in Assumption 5. Algorithm 3 compares a threshold with the mean absolute magnitude of the per-pair averages of signed TD errors recorded before each update. It refreshes at a cap even when the test never fires. Let τ_n be the time at which a calibrated test certifies accuracy, with τ_n infinite if it never does.",
+    "status": "Open question",
+    "tex": "\\Pr\\!\\left(\\tau_n\\le B_n,\\ \\|Q_{n,\\tau_n}-T^*Q_n\\|_\\infty\\le\\varepsilon_n\\mid\\mathcal F_{n,0}\\right)\\ge1-\\delta_n",
+    "title": "Can Q-learning certify when to refresh its frozen target?",
+    "topic": "Optimization",
+    "where": "Section 6, direction (iv)",
+    "year": 2026
+  },
+  "source_versions": {
+    "leeperiodicq": "2020-06",
+    "weissmanncycles": "2026-07",
+    "willecycles": "2026-12-16"
+  },
+  "sources": {
+    "leeperiodicq": {
+      "authors": [
+        "Donghwan Lee",
+        "Niao He"
+      ],
+      "edition": "L4DC 2020",
+      "pages": 17,
+      "sha256": "5b4cb4d09a7d9c00908a45318482ed33d280085b2f8d0dfefbac00db148777ec",
+      "title": "Periodic Q-Learning",
+      "url": "https://proceedings.mlr.press/v120/lee20a/lee20a.pdf",
+      "year": 2020
+    },
+    "weissmanncycles": {
+      "authors": [
+        "Simon Weissmann",
+        "Tilman Aach",
+        "Benedikt Wille",
+        "Sebastian Kassing",
+        "Leif Döring"
+      ],
+      "edition": "ICML 2026",
+      "pages": 26,
+      "sha256": "d815379b6b2cc9ebb654d0301128f85e02325000481797cd3017bf7e1f05d0c4",
+      "title": "The Role of Target Update Frequencies in Q-Learning",
+      "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/weissmann26a/weissmann26a.pdf",
+      "year": 2026
+    },
+    "willecycles": {
+      "authors": [
+        "Benedikt Wille",
+        "Simon Weissmann",
+        "Tilman Aach",
+        "Sebastian Kassing",
+        "Leif Döring"
+      ],
+      "edition": "arXiv 2612.27450v1",
+      "pages": 66,
+      "sha256": "13e998cd1c55839ba334416a608ab48c50cc6ffd6397850063561fe43be890a6",
+      "title": "On Target Update Schedules in Q-learning Under Independent and Markovian Sampling",
+      "url": "https://arxiv.org/pdf/2612.27450v1",
+      "year": 2026
+    }
+  }
+}

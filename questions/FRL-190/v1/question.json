@@ -1,0 +1,122 @@
+{
+  "context": {
+    "label": "Original formulation · February 2024 preprint, p. 8",
+    "url": "https://arxiv.org/pdf/2402.17885v1#page=8"
+  },
+  "edition": "2026.10",
+  "posed": "2024-02-27",
+  "question": {
+    "boundary": "The comparison evaluates a visited stationary profile in expectation and leaves safety during training and feasibility of each realized profile as separate requirements.",
+    "id": "FRL-190",
+    "lead": "Players can share a cost budget while learning only from their own experience. Can they find a profile that respects the budget about as quickly as coordinated learners?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><mi>t</mi><mo>:</mo><mspace width=\"1em\"/><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><msub><mi>V</mi><mi>c</mi></msub><mo stretchy=\"false\">(</mo><msup><mi>π</mi><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></msup><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo><mo>≤</mo><mi>α</mi><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><mi>G</mi><mo stretchy=\"false\">(</mo><msup><mi>π</mi><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></msup><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo><mo>≤</mo><mi>ϵ</mi><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>N</mi><mrow><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">d</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>ϵ</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><msup><mi>ϵ</mi><mrow><mo>−</mo><mn>5</mn></mrow></msup><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\exists t:\\quad\\mathbb E[V_c(\\pi^{(t)})]\\le\\alpha,\\quad\\mathbb E[G(\\pi^{(t)})]\\le\\epsilon,\\qquad N_{\\rm ind}(\\epsilon)=\\widetilde O(\\epsilon^{-5}).</annotation></semantics></math>",
+    "meaning": "Ask whether the independent episode count can be improved from the reported order ε⁻⁷ to the coordinated order ε⁻⁵, with other game parameters fixed. The target follows the source’s best-iterate expectation guarantee. The expectations include training randomness. For an infeasible realized profile, define G using the same feasible-deviation gains with zero included in the maximum as an editorial convention. No observable rule for identifying the best iterate is required.",
+    "page": 8,
+    "paper": "jordancmpg",
+    "progress": [
+      {
+        "id": "FRL-190-E1",
+        "note": "The theorem reports an approximate constrained equilibrium in expectation at some visited iterate after order ε⁻⁷ episodes up to logarithms and game factors. Lemma 5 bounds expected total cost.",
+        "page": 8,
+        "paper": "jordancmpg",
+        "where": "Theorem 2, with Lemma 5 and the proof on pp. 21–23"
+      },
+      {
+        "id": "FRL-190-E2",
+        "note": "With centrally coordinated unilateral updates and stronger information for initializing safe exploration, a finite-horizon method achieves order ε⁻⁵ samples without a generative model. The same preprint gives order ε⁻³ with generative access on p. 9.",
+        "page": 10,
+        "paper": "alaturcmpg",
+        "where": "Corollary 2, continued from p. 9"
+      },
+      {
+        "id": "FRL-190-E3",
+        "note": "An independent algorithm using variance reduction achieves order ε⁻⁴⋅⁵ episodes up to logarithms for unconstrained Markov potential games.",
+        "page": 2,
+        "paper": "maompg",
+        "where": "Contribution 2 and Section 4"
+      },
+      {
+        "id": "FRL-190-E4",
+        "note": "A primal-dual method attains order ε⁻⁵ using a centralized Nash oracle and a sampled mixture of iterates. Its guarantee tolerates expected positive constraint violation of order ε.",
+        "page": 5,
+        "paper": "sharedualmpg",
+        "where": "Theorems 2–3, with Appendix B on p. 8"
+      }
+    ],
+    "related": [
+      "FRL-060",
+      "FRL-062",
+      "FRL-072"
+    ],
+    "revision": 1,
+    "setup": "Take a finite Markov potential game with a fixed start law and a positive stopping probability at every state and joint action. The potential matches unilateral changes in expected total loss from each start state. Players use stationary product policies. Each observes the common state, its own action and loss, and the common stage cost. Assume strictly feasible initialization, uniform Slater slack for the proximal constraints and finite state-visitation mismatch. Players can synchronize and share the common random update index. Let G(π) be the largest loss reduction from a unilateral stationary deviation that satisfies the common cost bound with the other policies fixed.",
+    "status": "Open question",
+    "tex": "\\exists t:\\quad\\mathbb E[V_c(\\pi^{(t)})]\\le\\alpha,\\quad\\mathbb E[G(\\pi^{(t)})]\\le\\epsilon,\\qquad N_{\\rm ind}(\\epsilon)=\\widetilde O(\\epsilon^{-5}).",
+    "title": "Can independent learners match coordinated learning under a shared budget?",
+    "topic": "Learning theory",
+    "where": "Remark 2 and Section 6",
+    "year": 2024
+  },
+  "source_versions": {
+    "alaturcmpg": "2023-06-13",
+    "jordancmpg": "2024-05",
+    "maompg": "2022-07",
+    "sharedualmpg": "2025-04"
+  },
+  "sources": {
+    "alaturcmpg": {
+      "authors": [
+        "Pragnya Alatur",
+        "Giorgia Ramponi",
+        "Niao He",
+        "Andreas Krause"
+      ],
+      "edition": "arXiv 2306.07749v1",
+      "pages": 30,
+      "sha256": "b161589975b8e7f776f857133f0171b80f8dde89e164676cbcadb540f4b6ffd7",
+      "title": "Provably Learning Nash Policies in Constrained Markov Potential Games",
+      "url": "https://arxiv.org/pdf/2306.07749v1",
+      "year": 2023
+    },
+    "jordancmpg": {
+      "authors": [
+        "Philip Jordan",
+        "Anas Barakat",
+        "Niao He"
+      ],
+      "edition": "AISTATS 2024",
+      "pages": 33,
+      "sha256": "a8d20e6e5a74d18de3d88e555bbb1c981614ac11298b436bdf8a12e5dc9f050a",
+      "title": "Independent Learning in Constrained Markov Potential Games",
+      "url": "https://proceedings.mlr.press/v238/jordan24a/jordan24a.pdf",
+      "year": 2024
+    },
+    "maompg": {
+      "authors": [
+        "Weichao Mao",
+        "Lin F. Yang",
+        "Kaiqing Zhang",
+        "Tamer Başar"
+      ],
+      "edition": "ICML 2022",
+      "pages": 43,
+      "sha256": "302d89196c6f35661f4dac3b0aabafa5b3e0ce1a9e9da356d03c0ab1525c9bcf",
+      "title": "On Improving Model-Free Algorithms for Decentralized Multi-Agent Reinforcement Learning",
+      "url": "https://proceedings.mlr.press/v162/mao22a/mao22a.pdf",
+      "year": 2022
+    },
+    "sharedualmpg": {
+      "authors": [
+        "Songtao Feng",
+        "Michael Dorothy",
+        "Jie Fu"
+      ],
+      "edition": "AAAI 2025",
+      "pages": 9,
+      "sha256": "1c2f2f8736eef77c8f3f13617bc7bf901483e3278e32c8d668b46bd3b8b2e2ca",
+      "title": "Learning Nash Equilibrium of Markov Potential Games with a Shared Constraint via Primal-Dual Optimization",
+      "url": "https://ojs.aaai.org/index.php/AAAI/article/download/33821/35976",
+      "year": 2025
+    }
+  }
+}

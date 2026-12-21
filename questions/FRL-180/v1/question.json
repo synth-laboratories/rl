@@ -1,0 +1,79 @@
+{
+  "edition": "2026.10",
+  "posed": "2026-10-07",
+  "question": {
+    "boundary": "The general benchmark retains average mixing and a truncated dependence sum as its time and dependence controls. The uniformly ergodic result uses worst-case mixing.",
+    "id": "FRL-180",
+    "lead": "A single trajectory may reveal how quickly a chain forgets a typical starting point. The general upper bound has an inverse-fourth precision factor, and the known lower bound has an inverse-square factor.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn><mtext>  </mtext><mo>≳</mo><mtext>  </mtext><mfrac><mrow><mo stretchy=\"false\">(</mo><mi>T</mi><mo>+</mo><msub><mi>T</mi><mn>0</mn></msub><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo>+</mo><mi>C</mi><mo stretchy=\"false\">(</mo><mi>n</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo></mrow><msup><mi>q</mi><mn>2</mn></msup></mfrac><mi>log</mi><mo>⁡</mo><mfrac><mrow><mn>4</mn><mi>t</mi><mo stretchy=\"false\">(</mo><mi>ξ</mi><mo stretchy=\"false\">)</mo></mrow><mi>δ</mi></mfrac></mrow><annotation encoding=\"application/x-tex\">n-1\\;\\gtrsim\\;\\frac{(T+T_0)(1+C(n))}{q^2}\\log\\frac{4t(\\xi)}{\\delta}</annotation></semantics></math>",
+    "meaning": "Is there an estimator that takes only the trajectory and requested ξ, ε and δ and meets the guarantee for every such chain whenever the displayed bound holds with a universal constant? This benchmark replaces the explicit inverse-fourth factor in Wolfer and Alquier’s Theorem 3.5(1). The remaining controls can depend on precision. Take ξ, ε and δ in (0,1), with ξ(1+ε) below 1 and Bₚ(n)Jₚ finite for some p.",
+    "page": 4,
+    "paper": "juddesposito",
+    "progress": [
+      {
+        "id": "FRL-180-E1",
+        "note": "The general countable-state upper bound gives the stated threshold band with an explicit inverse-fourth factor in q and the remaining controls shown here.",
+        "page": 16,
+        "paper": "wolferaverage",
+        "where": "Theorem 3.5(1)"
+      },
+      {
+        "id": "FRL-180-E2",
+        "note": "The uniformly ergodic upper bound has an inverse-square factor, together with worst-case mixing and an effective-support term for lagged state pairs.",
+        "page": 16,
+        "paper": "wolferaverage",
+        "where": "Theorem 3.5(2)"
+      },
+      {
+        "id": "FRL-180-E3",
+        "note": "Finite delayed-register chains give an inverse-square lower bound times worst-case mixing and a confidence factor, for ξ and ε at most 1/4 and δ below 1/4.",
+        "page": 6,
+        "paper": "juddesposito",
+        "where": "Theorem 4.1"
+      }
+    ],
+    "related": [
+      "FRL-009",
+      "FRL-046",
+      "FRL-068"
+    ],
+    "revision": 1,
+    "setup": "Observe one length-n stationary trajectory from an unknown irreducible, aperiodic, positive recurrent chain P with stationary law π on a countable state space. Write β(s)=Σₓπ(x)‖Pˢ(x,·)−π‖TV and t(u)=min{s≥1:β(s)≤u}. For threshold ξ, relative tolerance ε and failure probability δ, the output must lie in [t(ξ(1+ε)),t(ξ(1−ε))] with probability at least 1−δ. Set q=ξε, T=t(ξ(1−ε)), Δ=δ/[2t(ξ)] and T₀=t(q²Δ/[c log(8/Δ)]), where c is the universal constant from the known bound. For finite p≥1, let Bₚ(n)=Σ₀≤ⱼ≤ₙ₋₂ β(j)^(1/p) and let Jₚ be the maximum over lags 1≤s≤T of the squared sum of [π(x)Pˢ(x,y)]^((1−1/p)/2) over pairs of positive mass. Put C(n)=infₚ Bₚ(n)Jₚ.",
+    "status": "Open question",
+    "tex": "n-1\\;\\gtrsim\\;\\frac{(T+T_0)(1+C(n))}{q^2}\\log\\frac{4t(\\xi)}{\\delta}",
+    "title": "How precisely can one trajectory reveal the average mixing time?",
+    "topic": "Markov chains",
+    "where": "Section 1, final paragraph",
+    "year": 2026
+  },
+  "source_versions": {
+    "juddesposito": "2026-10-07",
+    "wolferaverage": "2026-09-17"
+  },
+  "sources": {
+    "juddesposito": {
+      "authors": [
+        "Nathan A. Judd",
+        "Amedeo Roberto Esposito"
+      ],
+      "edition": "arXiv 2610.10860v1",
+      "pages": 34,
+      "sha256": "507e4899fffe17beffa2c7dd42a1ac57587b4f27899b14b60585cae15aa58c80",
+      "title": "On the Impossibility of Estimating the Average Mixing Time",
+      "url": "https://arxiv.org/pdf/2610.10860v1",
+      "year": 2026
+    },
+    "wolferaverage": {
+      "authors": [
+        "Geoffrey Wolfer",
+        "Pierre Alquier"
+      ],
+      "edition": "arXiv 2402.10506v5",
+      "pages": 37,
+      "sha256": "ca43c9810cd10a7e6ad0ef0bf3e530cd1d677b31d9a99281c177c9f00a20cd08",
+      "title": "Optimistic Estimation of Convergence in Markov Chains with the Average-Mixing Time",
+      "url": "https://arxiv.org/pdf/2402.10506v5",
+      "year": 2026
+    }
+  }
+}

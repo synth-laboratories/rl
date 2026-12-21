@@ -1,0 +1,134 @@
+{
+  "edition": "2026.10",
+  "posed": "2026-11-10",
+  "question": {
+    "boundary": "A separately learned reselection or termination policy changes the trajectory distribution during learning.",
+    "id": "FRL-159",
+    "lead": "An agent charges itself for ending a skill whose estimated value exceeds that of every alternative. That charge enters the next value update, making each estimate depend on the other.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mo stretchy=\"false\">(</mo><msub><mi>q</mi><mi>t</mi></msub><mo separator=\"true\">,</mo><msub><mi>C</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo>⟶</mo><mo stretchy=\"false\">(</mo><msub><mi>q</mi><mi mathvariant=\"normal\">∞</mi></msub><mo separator=\"true\">,</mo><msub><mi>C</mi><mi mathvariant=\"normal\">∞</mi></msub><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>q</mi><mi mathvariant=\"normal\">∞</mi></msub><mo>=</mo><msub><mi>T</mi><msub><mi>C</mi><mi mathvariant=\"normal\">∞</mi></msub></msub><msub><mi>q</mi><mi mathvariant=\"normal\">∞</mi></msub><mo separator=\"true\">,</mo><mspace width=\"1em\"/><msub><mi>C</mi><mi mathvariant=\"normal\">∞</mi></msub><mo>=</mo><mi>G</mi><mo stretchy=\"false\">(</mo><msub><mi>q</mi><mi mathvariant=\"normal\">∞</mi></msub><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">(q_t,C_t)\\longrightarrow(q_\\infty,C_\\infty),\\qquad q_\\infty=T_{C_\\infty}q_\\infty,\\quad C_\\infty=G(q_\\infty)</annotation></semantics></math>",
+    "meaning": "For which transition laws, fixed policies and discounts do both tables converge almost surely to a joint equilibrium from every starting state and option, for every bounded reward law and finite initialization with C₀≥0? T and G denote the conditional expected critic target and the value-gap target. The continuing fixed policies, direct cost table and common global step size 1/(t+1) from t=0 are editorial conventions that isolate the coupled updates.",
+    "page": 3,
+    "paper": "opportunitycost",
+    "progress": [
+      {
+        "id": "FRL-159-E1",
+        "note": "Harb and colleagues model a fixed charge through an augmented Markov decision process and derive an option critic that accounts for the charge.",
+        "page": 4,
+        "paper": "fixeddeliberation",
+        "where": "The deliberation-cost objective, Equation (5)"
+      },
+      {
+        "id": "FRL-159-E2",
+        "note": "Leal and colleagues adapt the charge using elapsed option duration.",
+        "page": 4,
+        "paper": "flexibledeliberation",
+        "where": "Section 4 and Algorithm 1"
+      },
+      {
+        "id": "FRL-159-E3",
+        "note": "Saha and colleagues bound the mean-square span error for synchronous, multi-step intra-option Q-learning under an average-reward objective with fixed options.",
+        "page": 9,
+        "paper": "optionrev",
+        "where": "Theorem 5.2"
+      },
+      {
+        "id": "FRL-159-E4",
+        "note": "Bellemare and colleagues give an optimal value limit for an advantage-learning operator and propose a persistence operator. Those operators use a value-gap term directly in the backup.",
+        "page": 6,
+        "paper": "increasingactiongap",
+        "where": "Corollary 2 and Persistent Advantage Learning"
+      }
+    ],
+    "related": [
+      "FRL-040",
+      "FRL-061",
+      "FRL-122"
+    ],
+    "revision": 1,
+    "setup": "Take a finite continuing MDP with bounded rewards, discount γ∈(0,1) and at least two Markov options available everywhere. Fix the internal policies, arrival termination probabilities β and reselection policy μ. Every option gives each primitive action positive probability, and the state–active-option chain is irreducible. Write Q(s,o) for the internal-policy average of q(s,o,a). Use a single trajectory. At each step from (s,o,a) to s′ with reward r, move q(s,o,a) toward r−βₒ(s′)C(s′,o)+γ[(1−βₒ(s′))Q(s′,o)+βₒ(s′)Σⱼ μ(j|s′)Q(s′,j)]. Move C(s′,o) toward max{0,Q(s′,o)−maxⱼ≠ₒ Q(s′,j)}. Evaluate both targets before either update. Continue with o unless it terminates, then draw the next option from μ(·|s′).",
+    "status": "Open question",
+    "tex": "(q_t,C_t)\\longrightarrow(q_\\infty,C_\\infty),\\qquad q_\\infty=T_{C_\\infty}q_\\infty,\\quad C_\\infty=G(q_\\infty)",
+    "title": "When do skill values converge if they also set switching costs?",
+    "topic": "Optimization",
+    "where": "Section III-C, Equations (6), (7) and (10), and Algorithm 1 on p. 4",
+    "year": 2026
+  },
+  "source_versions": {
+    "fixeddeliberation": "2018-02",
+    "flexibledeliberation": "2025-05",
+    "increasingactiongap": "2015-12-15",
+    "opportunitycost": "2026-11-10",
+    "optionrev": "2026-12-15"
+  },
+  "sources": {
+    "fixeddeliberation": {
+      "authors": [
+        "Jean Harb",
+        "Pierre-Luc Bacon",
+        "Martin Klissarov",
+        "Doina Precup"
+      ],
+      "edition": "AAAI 2018",
+      "pages": 8,
+      "sha256": "552ab27409772a04040714533ae827cae0775e2a069cb2df46af35f397184ce2",
+      "title": "When Waiting Is Not an Option: Learning Options with a Deliberation Cost",
+      "url": "https://cdn.aaai.org/ojs/11831/11831-13-15359-1-2-20201228.pdf",
+      "year": 2018
+    },
+    "flexibledeliberation": {
+      "authors": [
+        "Augusto Leal",
+        "Mateus Begnini Melchiades",
+        "Gabriel de Oliveira Ramos"
+      ],
+      "edition": "Adaptive and Learning Agents Workshop 2025",
+      "pages": 8,
+      "sha256": "e7d4167b2cb11fa472ff487b82327a68ac6c81df1294a39a50d46719891747b4",
+      "title": "A Flexible Approach to Deliberation Cost in the Option-Critic Architecture",
+      "url": "https://ala-workshop.github.io/papers/ALA2025_paper_28.pdf",
+      "year": 2025
+    },
+    "increasingactiongap": {
+      "authors": [
+        "Marc G. Bellemare",
+        "Georg Ostrovski",
+        "Arthur Guez",
+        "Philip S. Thomas",
+        "Rémi Munos"
+      ],
+      "edition": "arXiv 1512.04860v1",
+      "pages": 14,
+      "sha256": "5adc6a154fda152e25bb2b16bf646e5bf268b013b021bc3a1ebe33137d0d9a83",
+      "title": "Increasing the Action Gap: New Operators for Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/1512.04860v1",
+      "year": 2015
+    },
+    "opportunitycost": {
+      "authors": [
+        "Khaled Ammoura",
+        "Aya Kayal",
+        "Naseem Daher"
+      ],
+      "edition": "arXiv 2611.14099v1",
+      "pages": 8,
+      "sha256": "1885b1fe11b196f0426bb361beb58c8fd58ecc328586a8b8d4c54fcc8a4e37d0",
+      "title": "Opportunity-Cost Option-Critic: Adaptive Switching Costs for Robust Hierarchical Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2611.14099v1",
+      "year": 2026
+    },
+    "optionrev": {
+      "authors": [
+        "Kintan Saha",
+        "Ahana Deb",
+        "Anders Jonsson",
+        "Debabrota Basu"
+      ],
+      "edition": "arXiv 2610.20347v2",
+      "pages": 64,
+      "sha256": "3faa806f07bdfe589d99c26825f5e4ba0b88668823b94d3c1e98126a8efb6d64",
+      "title": "Non-asymptotic Convergence of Average-reward Q-learning with Options",
+      "url": "https://arxiv.org/pdf/2610.20347v2",
+      "year": 2026
+    }
+  }
+}

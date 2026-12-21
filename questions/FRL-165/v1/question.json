@@ -1,0 +1,111 @@
+{
+  "context": {
+    "label": "Original formulation · June 2026 preprint, p. 7",
+    "url": "https://arxiv.org/pdf/2606.12691v1#page=7"
+  },
+  "edition": "2026.10",
+  "posed": "2026-06-10",
+  "question": {
+    "boundary": "The guarantee concerns projected iterates for this empirical prediction loss at fixed width. Finding a stationary controller for the true plant addresses a different objective.",
+    "id": "FRL-165",
+    "lead": "A globally fitted two-layer predictor can approximate the Kalman state estimate. Can projected gradient training find a global fit while enforcing the same norm bounds?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mo stretchy=\"false\">(</mo><msub><mover accent=\"true\"><mi>G</mi><mo stretchy=\"true\">^</mo></mover><mn>1</mn></msub><mo separator=\"true\">,</mo><msub><mover accent=\"true\"><mi>G</mi><mo stretchy=\"true\">^</mo></mover><mn>2</mn></msub><mo stretchy=\"false\">)</mo><mo>∈</mo><mi mathvariant=\"script\">G</mi><mo stretchy=\"false\">(</mo><mi>h</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"1em\"/><msub><mi mathvariant=\"script\">L</mi><mi>R</mi></msub><mo stretchy=\"false\">(</mo><msub><mover accent=\"true\"><mi>G</mi><mo stretchy=\"true\">^</mo></mover><mn>1</mn></msub><mo separator=\"true\">,</mo><msub><mover accent=\"true\"><mi>G</mi><mo stretchy=\"true\">^</mo></mover><mn>2</mn></msub><mo stretchy=\"false\">)</mo><mo>−</mo><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mo stretchy=\"false\">(</mo><msub><mi>G</mi><mn>1</mn></msub><mo separator=\"true\">,</mo><msub><mi>G</mi><mn>2</mn></msub><mo stretchy=\"false\">)</mo><mo>∈</mo><mi mathvariant=\"script\">G</mi><mo stretchy=\"false\">(</mo><mi>h</mi><mo stretchy=\"false\">)</mo></mrow></munder><msub><mi mathvariant=\"script\">L</mi><mi>R</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>G</mi><mn>1</mn></msub><mo separator=\"true\">,</mo><msub><mi>G</mi><mn>2</mn></msub><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>ϵ</mi></mrow><annotation encoding=\"application/x-tex\">(\\widehat G_1,\\widehat G_2)\\in\\mathcal G(h),\\quad \\mathcal L_R(\\widehat G_1,\\widehat G_2)-\\min_{(G_1,G_2)\\in\\mathcal G(h)}\\mathcal L_R(G_1,G_2)\\le\\epsilon</annotation></semantics></math>",
+    "meaning": "Can perturbed projected gradient descent from a randomized feasible start reach the stated gap with high probability for any ε greater than zero? Euclidean projection onto the two factor balls and a finite-accuracy bound on gradient steps make the authors’ global-convergence question concrete. The fixed width is the inner optimization discussed in Section 4.2.",
+    "page": 5,
+    "paper": "latentarpredictor",
+    "progress": [
+      {
+        "id": "FRL-165-E1",
+        "note": "The data supply a full-rank empirical design with high probability. The landscape analysis classifies ordinary critical points of the loss in the ambient factor space.",
+        "page": 5,
+        "paper": "latentarpredictor",
+        "where": "Proposition 2 and Appendix F, p. 24"
+      },
+      {
+        "id": "FRL-165-E2",
+        "note": "With full-row-rank data, the unconstrained factorized loss has global minima and strict saddles as its only stationary points.",
+        "page": 5,
+        "paper": "shallowlinear",
+        "where": "Theorem 3 for Problem (1)"
+      },
+      {
+        "id": "FRL-165-E3",
+        "note": "For coordinatewise box constraints, perturbed projected gradient reaches approximate second-order stationary points. Global empirical optimality over the two matrix norm balls requires a stronger conclusion.",
+        "page": 3,
+        "paper": "boxperturbed",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-165-E4",
+        "note": "With the correct width, balanced full-rank target factors, and the theorem’s estimation conditions, a global fit recovers the Kalman state estimate up to a similarity transform and a finite-sample error.",
+        "page": 6,
+        "paper": "latentarpredictor",
+        "where": "Theorem 4"
+      }
+    ],
+    "related": [
+      "FRL-077",
+      "FRL-086",
+      "FRL-128"
+    ],
+    "revision": 1,
+    "setup": "Observe one input–output trajectory from xₜ₊₁=Axₜ+Buₜ+wₜ and yₜ=Cxₜ+vₜ. The inputs and noises are independent centered Gaussian sequences with positive definite covariances. The plant is observable with spectral radius at most one. The centered Gaussian initial state has the steady-state Kalman error covariance. For a fixed allowed hidden width h, fit H outputs starting at t from the preceding L inputs and outputs zₜ, using zeros at negative indices. The empirical loss is half the mean squared error of G₂G₁zₜ. In the feasible set G(h), both factors have squared Frobenius norm at most c₀. Use the trajectory and history conditions of Proposition 2, which ensure a full-rank input Gram matrix with high probability.",
+    "status": "Open question",
+    "tex": "(\\widehat G_1,\\widehat G_2)\\in\\mathcal G(h),\\quad \\mathcal L_R(\\widehat G_1,\\widehat G_2)-\\min_{(G_1,G_2)\\in\\mathcal G(h)}\\mathcal L_R(G_1,G_2)\\le\\epsilon",
+    "title": "Can projected gradient find the best two-layer predictor?",
+    "topic": "Optimization",
+    "where": "Section 4.2, paragraph after Proposition 2",
+    "year": 2026
+  },
+  "source_versions": {
+    "boxperturbed": "2019-05",
+    "latentarpredictor": "2026-09-29",
+    "shallowlinear": "2018-11-05"
+  },
+  "sources": {
+    "boxperturbed": {
+      "authors": [
+        "Songtao Lu",
+        "Ziping Zhao",
+        "Kejun Huang",
+        "Mingyi Hong"
+      ],
+      "edition": "ICASSP 2019, author-hosted proceedings PDF",
+      "pages": 5,
+      "sha256": "158697395685f52a16379bfb35863406b8bc49ea428603f9f4ad33c1f1579552",
+      "title": "Perturbed Projected Gradient Descent Converges to Approximate Second-Order Points for Bound Constrained Nonconvex Problems",
+      "url": "https://faculty.sist.shanghaitech.edu.cn/zhaoziping/pubs/ZhaoLuHuangHong-ICASSP19-P-PGD.pdf",
+      "year": 2019
+    },
+    "latentarpredictor": {
+      "authors": [
+        "Yahya Sattar",
+        "Sunmook Choi",
+        "Leo Maynard-Zhang",
+        "Yassir Jedra",
+        "Maryam Fazel",
+        "Sarah Dean"
+      ],
+      "edition": "ICML 2026, PMLR 306",
+      "pages": 26,
+      "sha256": "877cb96d85d12bb66a762bc0a41d837f7694f6f72e858decf92a1c967e576b19",
+      "title": "Two-Layer Linear Auto-Regressive Models Estimate Latent States",
+      "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/sattar26a/sattar26a.pdf",
+      "year": 2026
+    },
+    "shallowlinear": {
+      "authors": [
+        "Zhihui Zhu",
+        "Daniel Soudry",
+        "Yonina C. Eldar",
+        "Michael B. Wakin"
+      ],
+      "edition": "arXiv 1805.04938v2",
+      "pages": 12,
+      "sha256": "b98adb442e0fa4cec448290d1d18eadba72fc10a654e8cf3b110b475c4649790",
+      "title": "The Global Optimization Geometry of Shallow Linear Neural Networks",
+      "url": "https://arxiv.org/pdf/1805.04938v2",
+      "year": 2018
+    }
+  }
+}

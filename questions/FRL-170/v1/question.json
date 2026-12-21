@@ -1,0 +1,108 @@
+{
+  "context": {
+    "label": "Explicit double-exponential conjecture · February 2026 preprint, p. 13",
+    "url": "https://arxiv.org/pdf/2411.15181v4#page=13"
+  },
+  "edition": "2026.10",
+  "posed": "2026-02-10",
+  "question": {
+    "boundary": "The question measures population size. Bounding the number of rounds to synchronize a population is a different objective.",
+    "id": "FRL-170",
+    "lead": "One controller broadcasts an action to many agents and tries to gather them in a target set at the same time. If this becomes impossible for large enough groups, how large must the first failing group be?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>N</mi><mo stretchy=\"false\">(</mo><mi>M</mi><mo separator=\"true\">,</mo><mi>i</mi><mo separator=\"true\">,</mo><mi>F</mi><mo stretchy=\"false\">)</mo><mo>&lt;</mo><mi mathvariant=\"normal\">∞</mi><mspace width=\"1em\"/><mo>⟹</mo><mspace width=\"1em\"/><mi>N</mi><mo stretchy=\"false\">(</mo><mi>M</mi><mo separator=\"true\">,</mo><mi>i</mi><mo separator=\"true\">,</mo><mi>F</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><msup><mn>2</mn><msup><mn>2</mn><mrow><mi>p</mi><mo stretchy=\"false\">(</mo><mi>m</mi><mo stretchy=\"false\">)</mo></mrow></msup></msup></mrow><annotation encoding=\"application/x-tex\">N(M,i,F)&lt;\\infty\\quad\\Longrightarrow\\quad N(M,i,F)\\le 2^{2^{p(m)}}</annotation></semantics></math>",
+    "meaning": "Is there a single polynomial p that gives this bound for every MDP, start state, and target set with a finite cutoff? This states the authors’ doubly exponential conjecture as a uniform bound in the number of states per token.",
+    "page": 18,
+    "paper": "randompopulation",
+    "progress": [
+      {
+        "id": "FRL-170-E1",
+        "note": "An example with 2k+6 states has a cutoff between 2^(2^k) and 2^(2^k)+k.",
+        "page": 17,
+        "paper": "randompopulation",
+        "where": "Section 7.2, final paragraph"
+      },
+      {
+        "id": "FRL-170-E2",
+        "note": "Deciding whether all population sizes can be controlled is EXPTIME-complete.",
+        "page": 7,
+        "paper": "randompopulation",
+        "where": "Theorem 9"
+      },
+      {
+        "id": "FRL-170-E3",
+        "note": "For random population control with a single target state, earlier work gave a non-elementary upper bound on the first failing population and recorded a doubly exponential lower bound.",
+        "page": 5,
+        "paper": "populationdecidability",
+        "where": "Section 2, discussion after Example 2.5"
+      },
+      {
+        "id": "FRL-170-E4",
+        "note": "For adversarial token movement, the cutoff is at most 2^(2^O(m^4)) and some instances have a doubly exponential cutoff.",
+        "page": 8,
+        "paper": "adversarialpopulation",
+        "where": "Theorem 2.7"
+      }
+    ],
+    "related": [
+      "FRL-066",
+      "FRL-110",
+      "FRL-171"
+    ],
+    "revision": 1,
+    "setup": "Start n tokens at the same designated state i of a known finite MDP M with m states and target set F. At each round the controller observes the current state of every token and broadcasts one common action. Conditional on that action and their current states, the tokens move independently according to M. The controller wins if, with probability one, every token is in F at the same finite time. Let N(M,i,F) be the smallest positive n for which no policy wins, or ∞ if there is no such n. For almost-sure synchronization the positive transition supports suffice.",
+    "status": "Conjecture",
+    "tex": "N(M,i,F)<\\infty\\quad\\Longrightarrow\\quad N(M,i,F)\\le 2^{2^{p(m)}}",
+    "title": "How large must a group be to expose a failure of synchronization?",
+    "topic": "Planning",
+    "where": "Section 8, final paragraph",
+    "year": 2026
+  },
+  "source_versions": {
+    "adversarialpopulation": "2019-07-29",
+    "populationdecidability": "2021-11-24",
+    "randompopulation": "2026-07-01"
+  },
+  "sources": {
+    "adversarialpopulation": {
+      "authors": [
+        "Nathalie Bertrand",
+        "Miheer Dewaskar",
+        "Blaise Genest",
+        "Hugo Gimbert",
+        "Adwait Amit Godbole"
+      ],
+      "edition": "LMCS 15(3), 2019",
+      "pages": 30,
+      "sha256": "c709670819aa089cf34fd115ea8c30eff686daf7a85a898ed24611a1d2b31ac2",
+      "title": "Controlling a population",
+      "url": "https://lmcs.episciences.org/5647/pdf",
+      "year": 2019
+    },
+    "populationdecidability": {
+      "authors": [
+        "Thomas Colcombet",
+        "Nathanaël Fijalkow",
+        "Pierre Ohlmann"
+      ],
+      "edition": "Logical Methods in Computer Science 17(4)",
+      "pages": 21,
+      "sha256": "d21769d609ecfd251ca4153830c43f8dad49073b4347f81f3589b999ae4cc926",
+      "title": "Controlling a random population",
+      "url": "https://lmcs.episciences.org/8748/pdf",
+      "year": 2021
+    },
+    "randompopulation": {
+      "authors": [
+        "Hugo Gimbert",
+        "Corto Mascle",
+        "Patrick Totzke"
+      ],
+      "edition": "ICALP 2026",
+      "pages": 20,
+      "sha256": "48b8b9100e38596c88202e5416c9622c72079672adc9060ba397acc907365b29",
+      "title": "Optimally Controlling a Random Population",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/LIPIcs.ICALP.2026.180/LIPIcs.ICALP.2026.180.pdf",
+      "year": 2026
+    }
+  }
+}

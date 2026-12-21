@@ -1,0 +1,92 @@
+{
+  "context": {
+    "label": "Original realized-payoff definition · September 2015 preprint, p. 17",
+    "url": "https://arxiv.org/pdf/1509.00149v1#page=17"
+  },
+  "edition": "2026.10",
+  "posed": "2015-09-01",
+  "question": {
+    "boundary": "Feeding a running average into each local selector instead of the current rollout gives SM-MCTS-A, where a separate question concerns the effect of depth on equilibrium error.",
+    "id": "FRL-184",
+    "lead": "In simultaneous-move Monte Carlo tree search, the feedback from a joint move can count several times in the regret calculation at its parent. Does the standard Exp3 selector keep this reweighting from distorting the long-run mean by more than its exploration rate?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi mathvariant=\"normal\">lim sup</mi><mo>⁡</mo></mrow><mrow><mi>n</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mrow><mo fence=\"true\">∣</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>m</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>w</mi><mi>m</mi></msub><msub><mi>x</mi><mi>m</mi></msub></mrow><mrow><munderover><mo>∑</mo><mrow><mi>m</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>w</mi><mi>m</mi></msub></mrow></mfrac><mo>−</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo>∑</mo><mrow><mi>m</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>x</mi><mi>m</mi></msub><mo fence=\"true\">∣</mo></mrow><mo>≤</mo><mi>γ</mi><mspace width=\"1em\"/><mtext>a.s.</mtext></mrow><annotation encoding=\"application/x-tex\">\\limsup_{n\\to\\infty}\\left|\\frac{\\sum_{m=1}^n w_m x_m}{\\sum_{m=1}^n w_m}-\\frac{1}{n}\\sum_{m=1}^n x_m\\right|\\le\\gamma\\quad\\text{a.s.}</annotation></semantics></math>",
+    "meaning": "Does the bound hold almost surely for every node and joint move, with the symmetric count and payoff for player two? This uses the realized-payoff reading of UPO in the original preprint and the published regret calculation. Each copy counted by w_m uses the same realized x_m. The published footnote at Equation (19) describes independent copies.",
+    "page": 39,
+    "paper": "kovariklisymcts",
+    "progress": [
+      {
+        "id": "FRL-184-E1",
+        "note": "A constructed Hannan-consistent selector with guaranteed exploration can make raw-payoff tree search converge outside the set of one-fifth Nash equilibria.",
+        "page": 16,
+        "paper": "kovariklisymcts",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-184-E2",
+        "note": "With the UPO condition, matching local regret control and guaranteed exploration, the empirical strategies approach a neighborhood of Nash equilibrium. The regret argument counts repeated appearances of the same realized payoff.",
+        "page": 26,
+        "paper": "kovariklisymcts",
+        "where": "Theorem 3 and Appendix C.2, Proposition 3"
+      },
+      {
+        "id": "FRL-184-E3",
+        "note": "In four-stage Goofspiel with exploration 0.001, observations supported the matching bias threshold for some actions. The least visited joint moves remained inconclusive after extensive simulations.",
+        "page": 33,
+        "paper": "kovariklisymcts",
+        "where": "Figure 6 and discussion"
+      },
+      {
+        "id": "FRL-184-E4",
+        "note": "An earlier variant that passes running payoff averages up the tree guarantees an approximate equilibrium under local no-regret control and sufficient exploration.",
+        "page": 6,
+        "paper": "lisymctsorigin",
+        "where": "Theorem 4.11 and its discussion"
+      }
+    ],
+    "related": [
+      "FRL-094",
+      "FRL-095",
+      "FRL-183"
+    ],
+    "revision": 1,
+    "setup": "Take a finite two-player zero-sum game tree with simultaneous moves, revealed joint actions, deterministic successors, and terminal payoffs u and 1−u in [0,1]. Each player runs a separate local Exp3 at every node. For each fixed γ in (0,1), a copy with K actions starts with zero cumulative estimates and mixes exponential weights with scale γ/K with uniform exploration of weight γ. It adds the received payoff divided by the action probability to the selected estimate. Each visited copy gets that path's terminal payoff. At a node and joint move (i,j), x_m is player one's payoff on the m-th use. The weight w_m counts visits on which player two chose j after the previous use, through the current use.",
+    "status": "Conjecture",
+    "tex": "\\limsup_{n\\to\\infty}\\left|\\frac{\\sum_{m=1}^n w_m x_m}{\\sum_{m=1}^n w_m}-\\frac{1}{n}\\sum_{m=1}^n x_m\\right|\\le\\gamma\\quad\\text{a.s.}",
+    "title": "Does Exp3 keep payoff estimates nearly unbiased in tree search?",
+    "topic": "Planning",
+    "where": "Appendix B.1, Example 2 discussion, with Section 7.2 and Definition 7",
+    "year": 2015
+  },
+  "source_versions": {
+    "kovariklisymcts": "2019-07-25",
+    "lisymctsorigin": "2013-12"
+  },
+  "sources": {
+    "kovariklisymcts": {
+      "authors": [
+        "Vojtěch Kovařík",
+        "Viliam Lisý"
+      ],
+      "edition": "Machine Learning 109",
+      "pages": 50,
+      "sha256": "3e14f734bdceb670b19af1b0a0a211635bc073ea7d81457654f73a81cf3a9a3a",
+      "title": "Analysis of Hannan consistent selection for Monte Carlo tree search in simultaneous move games",
+      "url": "https://link.springer.com/content/pdf/10.1007/s10994-019-05832-z.pdf",
+      "year": 2019
+    },
+    "lisymctsorigin": {
+      "authors": [
+        "Viliam Lisý",
+        "Vojtěch Kovařík",
+        "Marc Lanctot",
+        "Branislav Bošanský"
+      ],
+      "edition": "NeurIPS 2013",
+      "pages": 9,
+      "sha256": "bab50c9b0798e57b46a789afab546638da8e4b1bcd33b2c4d3fac0248c4c5e9b",
+      "title": "Convergence of Monte Carlo Tree Search in Simultaneous Move Games",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2013/file/1579779b98ce9edb98dd85606f2c119d-Paper.pdf",
+      "year": 2013
+    }
+  }
+}

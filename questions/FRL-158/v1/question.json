@@ -1,0 +1,102 @@
+{
+  "edition": "2026.10",
+  "posed": "2026-08-19",
+  "question": {
+    "boundary": "Replacing the fixed start with the worst start or counting primitive moves used to execute the shortcut changes the quantity being compared.",
+    "id": "FRL-158",
+    "lead": "Adding a shortcut can speed up or slow down a random walk that must visit every vertex. Can two maps of the same size give opposite results even when the areas around the shortcut and start look identical?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∀</mi><mi>r</mi><mo>≥</mo><mn>1</mn><mtext>  </mtext><mi mathvariant=\"normal\">∃</mi><mo stretchy=\"false\">(</mo><msub><mi>G</mi><mo>−</mo></msub><mo separator=\"true\">,</mo><msub><mi>s</mi><mo>−</mo></msub><mo separator=\"true\">,</mo><msub><mi>u</mi><mo>−</mo></msub><mo separator=\"true\">,</mo><msub><mi>v</mi><mo>−</mo></msub><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mo stretchy=\"false\">(</mo><msub><mi>G</mi><mo>+</mo></msub><mo separator=\"true\">,</mo><msub><mi>s</mi><mo>+</mo></msub><mo separator=\"true\">,</mo><msub><mi>u</mi><mo>+</mo></msub><mo separator=\"true\">,</mo><msub><mi>v</mi><mo>+</mo></msub><mo stretchy=\"false\">)</mo><mo>:</mo><mspace width=\"1em\"/><mi mathvariant=\"normal\">∣</mi><mi>V</mi><mo stretchy=\"false\">(</mo><msub><mi>G</mi><mo>−</mo></msub><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">∣</mi><mo>=</mo><mi mathvariant=\"normal\">∣</mi><mi>V</mi><mo stretchy=\"false\">(</mo><msub><mi>G</mi><mo>+</mo></msub><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">∣</mi><mo separator=\"true\">,</mo><mspace width=\"1em\"/><msub><mi mathvariant=\"normal\">Δ</mi><mo>−</mo></msub><mo>&lt;</mo><mn>0</mn><mo>&lt;</mo><msub><mi mathvariant=\"normal\">Δ</mi><mo>+</mo></msub></mrow><annotation encoding=\"application/x-tex\">\\forall r\\ge1\\;\\exists (G_-,s_-,u_-,v_-),(G_+,s_+,u_+,v_+):\\quad |V(G_-)|=|V(G_+)|,\\quad \\Delta_-&lt;0&lt;\\Delta_+</annotation></semantics></math>",
+    "meaning": "Can two configurations satisfying all the matching conditions have strictly opposite changes in expected cover time for every observation radius r? A matched pair at a given radius would make the sign impossible to predict from the listed information alone at that radius.",
+    "page": 25,
+    "paper": "nonlocalcovertime",
+    "progress": [
+      {
+        "id": "FRL-158-E1",
+        "note": "Si constructs opposite-sign examples for every radius with matching neighborhoods, marked degrees, distance and resistance. The two graphs have different numbers of vertices.",
+        "page": 2,
+        "paper": "nonlocalcovertime",
+        "where": "Theorem 1.1"
+      },
+      {
+        "id": "FRL-158-E2",
+        "note": "Si derives the change for every starting vertex in a path with two pendant shortcut endpoints. Changing the starting vertex can change the sign within a single graph.",
+        "page": 20,
+        "paper": "nonlocalcovertime",
+        "where": "Theorem 5.1"
+      },
+      {
+        "id": "FRL-158-E3",
+        "note": "Barlow and colleagues show that adding an edge can increase the worst-start cover time, and that a single added edge increases it by at most a factor of four.",
+        "page": 4,
+        "paper": "covertimeevolution",
+        "where": "Proposition 1.4 and preceding example"
+      },
+      {
+        "id": "FRL-158-E4",
+        "note": "Jinnai and colleagues choose a shortcut using a global graph eigenvector and analyze a worst-start cover-time bound.",
+        "page": 4,
+        "paper": "coveringoptions",
+        "where": "Section 4, spectral rule"
+      }
+    ],
+    "related": [
+      "FRL-004",
+      "FRL-137",
+      "FRL-157"
+    ],
+    "revision": 1,
+    "setup": "Take a finite connected simple undirected graph G with distinct marked vertices s,u,v, where uv is a nonedge. A simple random walk chooses a neighbor uniformly. Let C(G,s) be the expected time until every vertex has been visited from s, including s at time zero. Adding the unit edge uv changes this by Δ=C(G+uv,s)−C(G,s). For each integer r≥1, compare two graphs of equal order. The induced subgraphs on the unions of the three radius-r neighborhoods in the original graphs must be isomorphic, preserving the marks and every visible vertex’s full-graph degree. In both graphs the three marks have degree one, the nearer of u and v is two steps from s and the unit-edge effective resistance between u and v is two.",
+    "status": "Open question",
+    "tex": "\\forall r\\ge1\\;\\exists (G_-,s_-,u_-,v_-),(G_+,s_+,u_+,v_+):\\quad |V(G_-)|=|V(G_+)|,\\quad \\Delta_-<0<\\Delta_+",
+    "title": "Can the same local shortcut help on one map and hurt on another?",
+    "topic": "Markov chains",
+    "where": "Section 7, Problem 2",
+    "year": 2026
+  },
+  "source_versions": {
+    "coveringoptions": "2019-06",
+    "covertimeevolution": "2010-08-17",
+    "nonlocalcovertime": "2026-08-19"
+  },
+  "sources": {
+    "coveringoptions": {
+      "authors": [
+        "Yuu Jinnai",
+        "Jee Won Park",
+        "David Abel",
+        "George Konidaris"
+      ],
+      "edition": "ICML 2019, PMLR 97",
+      "pages": 10,
+      "sha256": "b08710ed8429119b6766826a357920ee226b04ccd7fa540daf4967cf44e36fa3",
+      "title": "Discovering Options for Exploration by Minimizing Cover Time",
+      "url": "https://proceedings.mlr.press/v97/jinnai19b/jinnai19b.pdf",
+      "year": 2019
+    },
+    "covertimeevolution": {
+      "authors": [
+        "Martin T. Barlow",
+        "Jian Ding",
+        "Asaf Nachmias",
+        "Yuval Peres"
+      ],
+      "edition": "arXiv 1001.0609v2",
+      "pages": 15,
+      "sha256": "807d606dba8ded113b9922e04874255f2648500568faa9cc63fa7b9c2651050a",
+      "title": "The evolution of the cover time",
+      "url": "https://arxiv.org/pdf/1001.0609v2",
+      "year": 2010
+    },
+    "nonlocalcovertime": {
+      "authors": [
+        "Ian Meng Si"
+      ],
+      "edition": "arXiv 2608.27474v1",
+      "pages": 26,
+      "sha256": "3594ba52dd56641fcefe7216be28dcb39fed8a8fa3b029a872a683880f610bbb",
+      "title": "Nonlocality of Cover-Time Changes Under Edge Addition",
+      "url": "https://arxiv.org/pdf/2608.27474v1",
+      "year": 2026
+    }
+  }
+}

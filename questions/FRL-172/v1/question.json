@@ -1,0 +1,121 @@
+{
+  "context": {
+    "label": "Original mixing and discount question · June 2026 preprint, p. 14",
+    "url": "https://arxiv.org/pdf/2606.24981v1#page=14"
+  },
+  "edition": "2026.10",
+  "posed": "2026-06-23",
+  "question": {
+    "boundary": "Data thinning, external curvature estimates and tabular-only proofs change the update or problem class.",
+    "id": "FRL-172",
+    "lead": "A single stepsize schedule gives high-probability fast and robust rates for linear TD on one trajectory. The remaining question is how much those finite-time rates must deteriorate as the data mix more slowly or rewards are discounted less.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi mathvariant=\"normal\">∀</mi><mi>T</mi><mo>≥</mo><mn>1</mn><mo>:</mo><mi mathvariant=\"normal\">∥</mi><mi mathvariant=\"normal\">Φ</mi><mo stretchy=\"false\">(</mo><msub><mover accent=\"true\"><mi>θ</mi><mo>ˉ</mo></mover><mi>T</mi></msub><mo>−</mo><msup><mi>θ</mi><mo>∗</mo></msup><mo stretchy=\"false\">)</mo><msubsup><mi mathvariant=\"normal\">∥</mi><mi>D</mi><mn>2</mn></msubsup><mo>≤</mo><mi>R</mi><mo stretchy=\"false\">(</mo><mi>T</mi><mo separator=\"true\">,</mo><mi>δ</mi><mo separator=\"true\">,</mo><msub><mi>τ</mi><mrow><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">x</mi></mrow></msub><mo separator=\"true\">,</mo><mn>1</mn><mo>−</mo><mi>γ</mi><mo separator=\"true\">,</mo><msub><mi>λ</mi><mi>min</mi><mo>⁡</mo></msub><mo stretchy=\"false\">)</mo><mo fence=\"true\">)</mo></mrow><mo>≥</mo><mn>1</mn><mo>−</mo><mi>δ</mi></mrow><annotation encoding=\"application/x-tex\">\\Pr\\!\\left(\\forall T\\ge1:\\|\\Phi(\\bar\\theta_T-\\theta^*)\\|_D^2\\le R(T,\\delta,\\tau_{\\rm mix},1-\\gamma,\\lambda_{\\min})\\right)\\ge1-\\delta</annotation></semantics></math>",
+    "meaning": "What is the sharp joint dependence on mixing time and the discount gap? The display keeps the simultaneous confidence guarantee of the authors’ benchmark. Feature, reward and initialization scales are suppressed, including the scale of the TD solution itself, which can vary with γ.",
+    "page": 14,
+    "paper": "leeorabonarates",
+    "progress": [
+      {
+        "id": "FRL-172-E1",
+        "note": "With every transition and no curvature input, one schedule gives both robust and fast high-probability bounds. The squared value-error fast term scales as τ_mix² divided by (1−γ)² λ_min T, up to logs and scale factors.",
+        "page": 10,
+        "paper": "leeorabonarates",
+        "where": "Theorem 7 and stepsize (15), with discussion on pp. 12–14"
+      },
+      {
+        "id": "FRL-172-E2",
+        "note": "The leading squared value-error term depends linearly on the mixing time. This TD algorithm achieves that by using only one transition from each block.",
+        "page": 13,
+        "paper": "samsonovtd",
+        "where": "Algorithm 2 and Theorem 6"
+      },
+      {
+        "id": "FRL-172-E3",
+        "note": "For tabular TD, the last-iterate sup-norm bound has an additive mixing term in its sample requirement. The tabular argument does not cover arbitrary linear features.",
+        "page": 8,
+        "paper": "pengmarkoviantd",
+        "where": "Theorem 3.1 and Corollary 3.2"
+      },
+      {
+        "id": "FRL-172-E4",
+        "note": "A minimax lower bound gives a necessary dependence on discount, feature leverage and value scale for independent stationary transitions. It supplies no mixing-time lower bound for trajectory observations.",
+        "page": 7,
+        "paper": "lilinearprediction",
+        "where": "Theorem 2"
+      }
+    ],
+    "related": [
+      "FRL-042",
+      "FRL-117",
+      "FRL-125"
+    ],
+    "revision": 1,
+    "setup": "Evaluate a fixed policy in a finite Markov reward process with an irreducible, aperiodic state chain, bounded features and bounded transition rewards, discount γ in (0,1) and full-column-rank feature matrix Φ. Let D be the stationary-distribution matrix, λ_min the smallest eigenvalue of ΦᵀDΦ, and τ_mix the total-variation mixing time. From a single trajectory with any initial state law, plain TD(0) uses every transition without projection. Its stepsizes may use a mixing-time bound and the confidence level without knowing λ_min. Let θ̄_T be the stepsize-weighted average of the first T preupdate iterates and Φθ* the projected Bellman solution. Measure their squared stationary value error.",
+    "status": "Open question",
+    "tex": "\\Pr\\!\\left(\\forall T\\ge1:\\|\\Phi(\\bar\\theta_T-\\theta^*)\\|_D^2\\le R(T,\\delta,\\tau_{\\rm mix},1-\\gamma,\\lambda_{\\min})\\right)\\ge1-\\delta",
+    "title": "How does mixing time limit linear TD learning?",
+    "topic": "Learning theory",
+    "where": "Section 5, final paragraph",
+    "year": 2026
+  },
+  "source_versions": {
+    "leeorabonarates": "2026-06-29",
+    "lilinearprediction": "2024-05-02",
+    "pengmarkoviantd": "2026-10-09",
+    "samsonovtd": "2024-06"
+  },
+  "sources": {
+    "leeorabonarates": {
+      "authors": [
+        "Wei-Cheng Lee",
+        "Francesco Orabona"
+      ],
+      "edition": "COLT 2026",
+      "pages": 47,
+      "sha256": "6a0b7597756aa61f086cb0e5950977cc6738b2acc5a75e1bf23c9bf963874470",
+      "title": "A Single Stepsize Suffices for Unprojected Linear TD(0): Simultaneous Robust and Fast Rates via Polyak–Ruppert Averaging",
+      "url": "https://raw.githubusercontent.com/mlresearch/v336/main/assets/lee26d/lee26d.pdf",
+      "year": 2026
+    },
+    "lilinearprediction": {
+      "authors": [
+        "Gen Li",
+        "Weichen Wu",
+        "Yuejie Chi",
+        "Cong Ma",
+        "Alessandro Rinaldo",
+        "Yuting Wei"
+      ],
+      "edition": "arXiv 2305.19001v2",
+      "pages": 31,
+      "sha256": "148ae8f3fad1becdae2b4ff87c3eb94398b1d181adda70d0c316065c68738362",
+      "title": "High-probability sample complexities for policy evaluation with linear function approximation",
+      "url": "https://arxiv.org/pdf/2305.19001v2",
+      "year": 2024
+    },
+    "pengmarkoviantd": {
+      "authors": [
+        "Yang Peng"
+      ],
+      "edition": "arXiv 2609.38880v2",
+      "pages": 57,
+      "sha256": "be474556a124dd767ebb87ff584ac8631053e866b893e4b6c0cf5d269f8a529a",
+      "title": "Near-Minimax-Optimal Rates for Asynchronous TD Learning with Markovian Data",
+      "url": "https://arxiv.org/pdf/2609.38880v2",
+      "year": 2026
+    },
+    "samsonovtd": {
+      "authors": [
+        "Sergey Samsonov",
+        "Daniil Tiapkin",
+        "Alexey Naumov",
+        "Eric Moulines"
+      ],
+      "edition": "COLT 2024",
+      "pages": 37,
+      "sha256": "1e4d62511b6eaa05f43caa84bd14f44e28a51798e345dc1ca046197a6434f368",
+      "title": "Improved High-Probability Bounds for the Temporal Difference Learning Algorithm via Exponential Stability",
+      "url": "https://proceedings.mlr.press/v247/samsonov24a/samsonov24a.pdf",
+      "year": 2024
+    }
+  }
+}

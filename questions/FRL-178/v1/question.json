@@ -1,0 +1,120 @@
+{
+  "context": {
+    "label": "Original formulation · arXiv v2, p. 10",
+    "url": "https://arxiv.org/pdf/2312.00054v2#page=10"
+  },
+  "edition": "2026.10",
+  "posed": "2024-02-10",
+  "question": {
+    "boundary": "Estimating an unindexed set of feasible rewards or testing the compatibility of supplied rewards would change the required output.",
+    "id": "FRL-178",
+    "lead": "Offline inverse reinforcement learning can estimate a family of rewards that explain an expert’s decisions. The known sample bounds leave open whether the required number of episodes grows quadratically with the number of states when the action set is small.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>K</mi><mi>min</mi><mo>⁡</mo></msub><mo stretchy=\"false\">(</mo><mi>H</mi><mo separator=\"true\">,</mo><mi>S</mi><mo separator=\"true\">,</mo><mi>A</mi><mo separator=\"true\">,</mo><msup><mi>C</mi><mo>⋆</mo></msup><mo separator=\"true\">,</mo><mi>ε</mi><mo stretchy=\"false\">)</mo><mo>≳</mo><msup><mi>H</mi><mn>2</mn></msup><msup><mi>C</mi><mo>⋆</mo></msup><msup><mi>S</mi><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><msup><mi>ε</mi><mn>2</mn></msup></mrow><annotation encoding=\"application/x-tex\">K_{\\min}(H,S,A,C^\\star,\\varepsilon)\\gtrsim H^2 C^\\star S^2/\\varepsilon^2</annotation></semantics></math>",
+    "meaning": "Kₘᵢₙ is the least budget guaranteeing error at most ε with probability at least 2/3 on every admissible instance. For each V, B and stage, compare expected remaining returns under the estimated and target rewards from the same state, both under π and the true dynamics. Average the absolute difference over that stage’s state law under π. Take the supremum over the parameters and stages. Can S replace min(S,A) in the lower bound, even with fixed A? Use H,S≥4, A≥2, C★≥2 and positive ε at most (H−2)/1024.",
+    "page": 7,
+    "paper": "offlinemapirl",
+    "progress": [
+      {
+        "id": "FRL-178-E1",
+        "note": "For the full parameter box, the lower bound scales as H²SC★ min(S,A)/ε². For small errors, the upper bound has quadratic state dependence and quartic horizon dependence up to logarithms. The estimator also satisfies a pointwise pessimism guarantee.",
+        "page": 7,
+        "paper": "offlinemapirl",
+        "where": "Theorems 8 and 10"
+      },
+      {
+        "id": "FRL-178-E2",
+        "note": "Quadratic state dependence is necessary for estimating a feasible reward set with a Hausdorff loss and direct simulator access.",
+        "page": 6,
+        "paper": "genfeasiblerewards",
+        "where": "Theorem 5.1"
+      },
+      {
+        "id": "FRL-178-E3",
+        "note": "With separate behavior and expert logs, IRLO estimates inner and outer feasible reward sets defined using the transition kernels compatible with the logged support. Its loss compares sets under a Hausdorff distance.",
+        "page": 7,
+        "paper": "offlinefeasibleirl",
+        "where": "Theorem 5.1 and Definition 4.3 on p. 6"
+      },
+      {
+        "id": "FRL-178-E4",
+        "note": "Using separate expert and behavior logs, CATY-OFF-IRL estimates best and worst compatibility scores uniformly over a supplied candidate class. Its rate depends on the smallest positive behavior occupancy.",
+        "page": 33,
+        "paper": "inversefinal",
+        "where": "Theorem 7 and Definition 12 on p. 30"
+      }
+    ],
+    "related": [
+      "FRL-051",
+      "FRL-148",
+      "FRL-149"
+    ],
+    "revision": 1,
+    "setup": "Consider a tabular MDP with S states, A actions, horizon H, a fixed start and unknown stage-dependent transitions Pₕ. Each of K independent episodes under a behavior policy b records the visited states, the actions taken and the deterministic expert’s action eₕ(s) at each visited state. Rewards are hidden. For a fixed evaluation policy π, the sum over times, states and actions of the visitation probability under π divided by that under b is at most HSC★. Use 0/0=0 and treat positive mass divided by zero as infinite. For every V and B with |Vₕ(s)|≤H−h+1, V at H+1 zero, and Bₕ(s,a) between zero and H−h+1, the target reward at (h,s,a) is Vₕ(s) minus the expected next value under Pₕ, minus Bₕ(s,a) if a differs from eₕ(s).",
+    "status": "Open question",
+    "tex": "K_{\\min}(H,S,A,C^\\star,\\varepsilon)\\gtrsim H^2 C^\\star S^2/\\varepsilon^2",
+    "title": "Does the cost of learning rewards grow quadratically with the state count?",
+    "topic": "Imitation learning",
+    "where": "Section 4.4, paragraph after Theorem 10, and Theorem H.2 on p. 50",
+    "year": 2024
+  },
+  "source_versions": {
+    "genfeasiblerewards": "2023-07",
+    "inversefinal": "2026-11",
+    "offlinefeasibleirl": "2024-07",
+    "offlinemapirl": "2024-07"
+  },
+  "sources": {
+    "genfeasiblerewards": {
+      "authors": [
+        "Alberto Maria Metelli",
+        "Filippo Lazzati",
+        "Marcello Restelli"
+      ],
+      "edition": "ICML 2023",
+      "pages": 37,
+      "sha256": "e6c05f3d4f3dca1b6ef2811124b354874b8c6bd019a15393800fe4b5479166db",
+      "title": "Towards Theoretical Understanding of Inverse Reinforcement Learning",
+      "url": "https://proceedings.mlr.press/v202/metelli23a/metelli23a.pdf",
+      "year": 2023
+    },
+    "inversefinal": {
+      "authors": [
+        "Filippo Lazzati",
+        "Mirco Mutti",
+        "Alberto Maria Metelli"
+      ],
+      "edition": "JMLR 27, 2026",
+      "pages": 50,
+      "sha256": "0ae6e334a517a28d1b9ab97838cc34da8fe9947dede5c91be5c5d981762dabcb",
+      "title": "Reward Compatibility: A Framework for Inverse RL",
+      "url": "https://www.jmlr.org/papers/volume27/25-0105/25-0105.pdf",
+      "year": 2026
+    },
+    "offlinefeasibleirl": {
+      "authors": [
+        "Filippo Lazzati",
+        "Mirco Mutti",
+        "Alberto Maria Metelli"
+      ],
+      "edition": "ICML 2024, PMLR 235",
+      "pages": 67,
+      "sha256": "2cf570b120c7491a441a4b08f142c84e52a2c05e6743d3ca580c275e96b86a44",
+      "title": "Offline Inverse RL: New Solution Concepts and Provably Efficient Algorithms",
+      "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/lazzati24a/lazzati24a.pdf",
+      "year": 2024
+    },
+    "offlinemapirl": {
+      "authors": [
+        "Lei Zhao",
+        "Mengdi Wang",
+        "Yu Bai"
+      ],
+      "edition": "ICML 2024",
+      "pages": 64,
+      "sha256": "3d8e7649e65cdd6b13c55c7efcf9e45c812037e9a6917a4f867d53c559c8a533",
+      "title": "Is Inverse Reinforcement Learning Harder than Standard Reinforcement Learning? A Theoretical Perspective",
+      "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/zhao24m/zhao24m.pdf",
+      "year": 2024
+    }
+  }
+}

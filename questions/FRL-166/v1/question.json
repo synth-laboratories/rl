@@ -1,0 +1,93 @@
+{
+  "edition": "2026.10",
+  "posed": "2026-11-10",
+  "question": {
+    "boundary": "Private state randomness or a fixed per-symbol error allowance changes the memory question. Sampling the output remains allowed here.",
+    "id": "FRL-166",
+    "lead": "A codebook approximates the next-symbol probabilities of a hidden Markov model. A generator also needs to update its memory after each observed or sampled symbol.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow></munder><msub><mi mathvariant=\"double-struck\">E</mi><mi>P</mi></msub><msub><mi>D</mi><mrow><mi mathvariant=\"normal\">K</mi><mi mathvariant=\"normal\">L</mi></mrow></msub><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi>P</mi><mo stretchy=\"false\">(</mo><msub><mi>Y</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn><mo>:</mo><mi>t</mi><mo>+</mo><mi>T</mi></mrow></msub><mo>∣</mo><msub><mi>Y</mi><mrow><mn>1</mn><mo>:</mo><mi>t</mi></mrow></msub><mo stretchy=\"false\">)</mo><mtext> </mtext><mi mathvariant=\"normal\">∥</mi><mtext> </mtext><msub><mi>Q</mi><mrow><mi>t</mi><mo separator=\"true\">,</mo><msub><mi>Z</mi><mi>t</mi></msub></mrow></msub><mo fence=\"true\">)</mo></mrow><mo>≤</mo><msub><mi>C</mi><mi>P</mi></msub><mi>T</mi><mtext> </mtext><msub><mi mathvariant=\"script\">D</mi><mi>K</mi></msub><mo stretchy=\"false\">(</mo><mi>μ</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\sup_{t\\ge 0}\\mathbb E_P D_{\\mathrm{KL}}\\!\\left(P(Y_{t+1:t+T}\\mid Y_{1:t})\\,\\Vert\\,Q_{t,Z_t}\\right)\\le C_P T\\,\\mathcal D_K(\\mu)</annotation></semantics></math>",
+    "meaning": "For each such source, do there exist constants C_P and K₀ such that for every K ≥ K₀ and every positive integer T, some generator meets the bound? The machine may depend on K and T. The loss is forward KL for all T symbols, averaged over source histories and uniform over start times. The constant-factor target and two-state case give a precise version of the authors’ broader question about attaining the conformal quantization rate.",
+    "page": 20,
+    "paper": "recursivememory",
+    "progress": [
+      {
+        "id": "FRL-166-E1",
+        "note": "The worst-start-time expected total KL is at least twice the horizon times the stationary codebook distortion. In the two-state case a recursively rounded filter guarantees total KL of order T/K² for large K.",
+        "page": 11,
+        "paper": "recursivememory",
+        "where": "Theorems 4.2(ii) and 4.3, pp. 11–12"
+      },
+      {
+        "id": "FRL-166-E2",
+        "note": "For Gibbs measures of finite conformal systems, the static quantization dimension can be read from the Rényi spectrum. This identifies a static exponent even in the presence of overlaps.",
+        "page": 7,
+        "paper": "quantizationrenyi",
+        "where": "Corollary 1.12"
+      },
+      {
+        "id": "FRL-166-E3",
+        "note": "An exactly one-step sufficient state with a recursive update preserves the entire future law. The result permits continuous-valued states and does not supply a finite-state approximation rate.",
+        "page": 4,
+        "paper": "recursivesufficiency",
+        "where": "Theorem 1"
+      }
+    ],
+    "related": [
+      "FRL-041",
+      "FRL-048",
+      "FRL-077"
+    ],
+    "revision": 1,
+    "setup": "Take a known stationary two-state hidden Markov source P on a finite alphabet with positive transition and emission probabilities, distinct transition rows and distinct emission laws. Assume its belief maps are conformal contractions with the strong open set condition and a stationary Gibbs law. Write μ for the law of the next-symbol probability vector given the infinite past. A generator starts from a fixed label in a set of at most K labels, reads a prefix once, then samples a continuation. It uses the same deterministic label update for both observed and sampled symbols. The clock is free. Write Q for its conditional continuation law, and D_K(μ) for the least expected squared total-variation distortion of a static K-point codebook.",
+    "status": "Open question",
+    "tex": "\\sup_{t\\ge 0}\\mathbb E_P D_{\\mathrm{KL}}\\!\\left(P(Y_{t+1:t+T}\\mid Y_{1:t})\\,\\Vert\\,Q_{t,Z_t}\\right)\\le C_P T\\,\\mathcal D_K(\\mu)",
+    "title": "Can a finite-state generator match a static prediction codebook?",
+    "topic": "Representation learning",
+    "where": "Section 6.4, paragraph on conformal systems",
+    "year": 2026
+  },
+  "source_versions": {
+    "quantizationrenyi": "2022-11-23",
+    "recursivememory": "2026-11-10",
+    "recursivesufficiency": "2026-11-17"
+  },
+  "sources": {
+    "quantizationrenyi": {
+      "authors": [
+        "Marc Kesseböhmer",
+        "Aljoscha Niemann",
+        "Sanguo Zhu"
+      ],
+      "edition": "arXiv 2205.15776v2",
+      "pages": 17,
+      "sha256": "70afc785971e840fa3b127b8e056ef1cfad60e2ca2e0e5c93e3d9febd4742837",
+      "title": "Quantization dimensions of compactly supported probability measures via Rényi dimensions",
+      "url": "https://arxiv.org/pdf/2205.15776v2",
+      "year": 2022
+    },
+    "recursivememory": {
+      "authors": [
+        "Pengbin Feng",
+        "Chunlei Meng"
+      ],
+      "edition": "arXiv 2611.13760v1",
+      "pages": 62,
+      "sha256": "41143fa823a2cf09c7f5e9fc217b6762f9c15a3811bbf7ce85902d1f8a651413",
+      "title": "Recursive memory for prediction and generation",
+      "url": "https://arxiv.org/pdf/2611.13760v1",
+      "year": 2026
+    },
+    "recursivesufficiency": {
+      "authors": [
+        "Michael Wieck-Sosa",
+        "Cosma Rohilla Shalizi"
+      ],
+      "edition": "arXiv 2609.38524v4",
+      "pages": 52,
+      "sha256": "ae5538ace22b9951558763b1d5b20617b42c889efa02d09a73eac9ff31644631",
+      "title": "Generative sequence modeling for infinite memory processes via predictive states",
+      "url": "https://arxiv.org/pdf/2609.38524v4",
+      "year": 2026
+    }
+  }
+}

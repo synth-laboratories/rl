@@ -1,0 +1,103 @@
+{
+  "edition": "2026.10",
+  "posed": "2021-07-03",
+  "question": {
+    "boundary": "Requiring the player to reach an exit gives BoxDude. Letting the player lift boxes also changes the decision problem.",
+    "id": "FRL-185",
+    "lead": "In this side-view version of Sokoban, the player and boxes fall under gravity. Can every solvable level be certified using polynomial time and a polynomial-size witness?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>L</mi><mrow><mi mathvariant=\"normal\">B</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">x</mi><mi mathvariant=\"normal\">D</mi><mi mathvariant=\"normal\">u</mi><mi mathvariant=\"normal\">d</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">o</mi></mrow></msub><mtext> </mtext><mo>∈</mo><mtext> </mtext><mrow><mi mathvariant=\"normal\">N</mi><mi mathvariant=\"normal\">P</mi></mrow></mrow><annotation encoding=\"application/x-tex\">L_{\\rm BoxDuderino}\\,\\in\\,\\mathrm{NP}</annotation></semantics></math>",
+    "meaning": "Is the language of solvable levels in NP? A polynomial bound on shortest solution lengths would suffice. The certificate can use another representation. The paper also asks whether the language is PSPACE-hard, which would give PSPACE-completeness.",
+    "page": 12,
+    "paper": "boxstorage",
+    "progress": [
+      {
+        "id": "FRL-185-E1",
+        "note": "Solvability is in PSPACE for every version of the game considered in the paper, including BoxDuderino.",
+        "page": 6,
+        "paper": "boxstorage",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-185-E2",
+        "note": "BoxDuderino is NP-hard even without the extra rug mechanic used in the paper's intermediate construction.",
+        "page": 9,
+        "paper": "boxstorage",
+        "where": "Corollary 5"
+      },
+      {
+        "id": "FRL-185-E3",
+        "note": "With the same side-view push, fall and climb rules, the version whose goal is reaching the exit is PSPACE-complete. The paper leaves the storage objective open.",
+        "page": 4,
+        "paper": "checkableboxes",
+        "where": "Section 1, BoxDuderino comparison, and Section 5"
+      },
+      {
+        "id": "FRL-185-E4",
+        "note": "Ordinary top-down Sokoban with the same storage goal is PSPACE-complete.",
+        "page": 2,
+        "paper": "culbersonsokoban",
+        "where": "Abstract and Section 1"
+      }
+    ],
+    "related": [
+      "FRL-134",
+      "FRL-135",
+      "FRL-136"
+    ],
+    "revision": 1,
+    "setup": "An instance of BoxDuderino is an explicitly given rectangular side-view grid with fixed bricks, one player, and equally many movable boxes and marked target cells. The player walks horizontally, can climb onto an adjacent one-cell step with clearance, and can push a single adjacent box one cell horizontally into a vacant cell. The player and boxes fall vertically when unsupported. Boxes cannot be lifted or pulled. The boxes are interchangeable and the model has no rugs. A solution reaches a configuration with one box on each target at the same time. An exit, if marked, has no role in the goal. The size parameter is the length of the explicit grid encoding.",
+    "status": "Open question",
+    "tex": "L_{\\rm BoxDuderino}\\,\\in\\,\\mathrm{NP}",
+    "title": "Does side-view Sokoban with gravity have polynomial-size certificates?",
+    "topic": "Planning",
+    "where": "Section 6, opening paragraph and second bullet",
+    "year": 2021
+  },
+  "source_versions": {
+    "boxstorage": "2021-07-03",
+    "checkableboxes": "2022-05",
+    "culbersonsokoban": "1997-04-04"
+  },
+  "sources": {
+    "boxstorage": {
+      "authors": [
+        "Austin Barr",
+        "Calvin Chung",
+        "Aaron Williams"
+      ],
+      "edition": "CCCG 2021 author manuscript",
+      "pages": 13,
+      "sha256": "449498af79c11f4486b8fbfe886c5cced40878c3ce340e1c39bd153f1cfa405a",
+      "title": "Block Dude Puzzles are NP-Hard (and the Rugs Really Tie the Reductions Together)",
+      "url": "https://www.cs.ucf.edu/courses/cot6410/Spring2022/SampleTopics/Games/CLAIMED_JesseChehal_BlackDudePuzzles.pdf",
+      "year": 2021
+    },
+    "checkableboxes": {
+      "authors": [
+        "Joshua Ani",
+        "Lily Chung",
+        "Erik D. Demaine",
+        "Yevhenii Diomidov",
+        "Dylan Hendrickson",
+        "Jayson Lynch"
+      ],
+      "edition": "FUN 2022",
+      "pages": 30,
+      "sha256": "d5b91987650524357a47ae3724999aef6f221db74a70b1f290f6609c635308dc",
+      "title": "Pushing Blocks via Checkable Gadgets: PSPACE-Completeness of Push-1F and Block/Box Dude",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol226-fun2022/LIPIcs.FUN.2022.3/LIPIcs.FUN.2022.3.pdf",
+      "year": 2022
+    },
+    "culbersonsokoban": {
+      "authors": [
+        "Joseph C. Culberson"
+      ],
+      "edition": "University of Alberta Technical Report TR 97-02",
+      "pages": 16,
+      "sha256": "dba2243c12d7c46ee5d9192776c8f8510f0ddf9a7bf7beba8dc13e42bc65c413",
+      "title": "Sokoban is PSPACE-complete",
+      "url": "https://www.sokoban.dk/wp-content/uploads/2016/02/Sokoban-is-PSPACE-complete.pdf",
+      "year": 1997
+    }
+  }
+}

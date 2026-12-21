@@ -1,0 +1,98 @@
+{
+  "context": {
+    "label": "Original formulation · 2023 preprint v1, Discussion, p. 29",
+    "url": "https://arxiv.org/pdf/2304.07278v1#page=29"
+  },
+  "edition": "2026.10",
+  "posed": "2023-04-14",
+  "question": {
+    "boundary": "Allowing the reward to be any function selected after inspecting the exploration data turns this into the uniform reward-free problem.",
+    "id": "FRL-160",
+    "lead": "One set of exploratory episodes can help solve several tasks in the same environment. Can the episode count match the known single-task rate up to logarithms when the task rewards are revealed only after exploration?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>N</mi><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><mi>S</mi><mi>A</mi><msup><mi>H</mi><mn>3</mn></msup><mi mathvariant=\"normal\">/</mi><msup><mi>ε</mi><mn>2</mn></msup><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>r</mi><mo>∈</mo><mi mathvariant=\"script\">R</mi></mrow></munder><mo stretchy=\"false\">(</mo><msubsup><mi>V</mi><mi>r</mi><mo>∗</mo></msubsup><mo>−</mo><msubsup><mi>V</mi><mi>r</mi><msub><mover accent=\"true\"><mi>π</mi><mo stretchy=\"true\">^</mo></mover><mi>r</mi></msub></msubsup><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>ε</mi></mrow><annotation encoding=\"application/x-tex\">N\\le\\widetilde O(SAH^3/\\varepsilon^2),\\qquad\\max_{r\\in\\mathcal R}(V_r^*-V_r^{\\widehat\\pi_r})\\le\\varepsilon</annotation></semantics></math>",
+    "meaning": "Can a learner achieve the displayed rate for every such MDP and each fixed list, with probability at least 1−δ that all returned policies satisfy the value bound? The error ε and failure probability δ range over (0,1). The episode count includes all preliminary sampling. The bound suppresses only logarithmic factors in the displayed parameters, M and 1/δ. Computation is unrestricted.",
+    "page": 30,
+    "paper": "rewardagnosticli",
+    "progress": [
+      {
+        "id": "FRL-160-E1",
+        "note": "Theorem 1 reaches the leading sample rate for a fixed finite list when ε is small enough that its preliminary exploration cost is dominated by the main term.",
+        "page": 13,
+        "paper": "rewardagnosticli",
+        "where": "Theorem 1 and Eq. (46)"
+      },
+      {
+        "id": "FRL-160-E2",
+        "note": "The full episode bound adds a term of order S²AH⁴/ε to the displayed target, up to logarithms. Theorem 5.1 counts the final dataset after the exploration policy has been constructed.",
+        "page": 4,
+        "paper": "rewardagnosticridel",
+        "where": "Proposition 3.1 and Algorithm 1, with Theorem 5.1 on pp. 7–8"
+      },
+      {
+        "id": "FRL-160-E3",
+        "note": "The same leading sample rate holds across accuracy levels when the learner can use the reward list during exploration. The authors ask if the delayed-list case can attain that rate too.",
+        "page": 6,
+        "paper": "multirewardchen",
+        "where": "Theorem 1 and Discussion on p. 10"
+      }
+    ],
+    "related": [
+      "FRL-003",
+      "FRL-107",
+      "FRL-141"
+    ],
+    "revision": 1,
+    "setup": "Consider an episodic tabular MDP with S states, A actions, H steps and unknown stage-dependent dynamics. Each episode starts from an independent draw from a fixed unknown distribution. The learner chooses its actions and observes the resulting states. A list ℛ of M deterministic stage-dependent reward functions with values in [0,1] is fixed independently of exploration, with M at most polynomial in S, A and H. The learner receives this list only after collecting N episodes. It then returns a policy for each reward using those episodes alone. For each reward r, Vᵣ is the expected total reward from the initial distribution.",
+    "status": "Open question",
+    "tex": "N\\le\\widetilde O(SAH^3/\\varepsilon^2),\\qquad\\max_{r\\in\\mathcal R}(V_r^*-V_r^{\\widehat\\pi_r})\\le\\varepsilon",
+    "title": "Can exploration before seeing any rewards avoid a burn-in cost?",
+    "topic": "Exploration",
+    "where": "Section 8, Discussion, with the reward-agnostic model on p. 6 and Theorem 1 on p. 13",
+    "year": 2023
+  },
+  "source_versions": {
+    "multirewardchen": "2026-09-29",
+    "rewardagnosticli": "2024-05-23",
+    "rewardagnosticridel": "2026-09-29"
+  },
+  "sources": {
+    "multirewardchen": {
+      "authors": [
+        "Zijun Chen",
+        "Zihan Zhang"
+      ],
+      "edition": "arXiv 2609.36486v1",
+      "pages": 42,
+      "sha256": "0e692571cba066c8c8e4202b952612ae8b60edd8783f2c724728f579a3d6c59d",
+      "title": "Optimal Multi-Reward Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2609.36486v1",
+      "year": 2026
+    },
+    "rewardagnosticli": {
+      "authors": [
+        "Gen Li",
+        "Yuling Yan",
+        "Yuxin Chen",
+        "Jianqing Fan"
+      ],
+      "edition": "arXiv 2304.07278v2",
+      "pages": 35,
+      "sha256": "b05525c1801b3e8a94ae52d4a3570e577279b8933f7b187293072fc3add90581",
+      "title": "Minimax-Optimal Reward-Agnostic Exploration in Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2304.07278v2",
+      "year": 2024
+    },
+    "rewardagnosticridel": {
+      "authors": [
+        "Oran Ridel",
+        "Alon Cohen"
+      ],
+      "edition": "ICML 2026 · PMLR 306",
+      "pages": 28,
+      "sha256": "49c37dd0b1b698e0bcd4dc7752249787b9e0b9618e3ad1bdc1f9cc660779758b",
+      "title": "Improved Bounds for Reward-Agnostic and Reward-Free Exploration",
+      "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/ridel26a/ridel26a.pdf",
+      "year": 2026
+    }
+  }
+}

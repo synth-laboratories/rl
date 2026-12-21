@@ -1,0 +1,88 @@
+{
+  "context": {
+    "label": "Original stationary-policy question · July 2026 preprint, p. 6",
+    "url": "https://arxiv.org/pdf/2607.29617v1#page=6"
+  },
+  "edition": "2026.10",
+  "posed": "2026-07-31",
+  "question": {
+    "boundary": "The benchmark uses rollouts from the fixed initial law and expert action labels at visited states, with stationarity on the original state space.",
+    "id": "FRL-164",
+    "lead": "The expert’s value function can guide imitation even when its policy is hard to represent. The known discounted method produces a stationary policy by maintaining a weight for every candidate value function.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><msub><mi>J</mi><mi>γ</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>π</mi><mi>E</mi></msub><mo stretchy=\"false\">)</mo><mo>−</mo><msub><mi>J</mi><mi>γ</mi></msub><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>π</mi><mo stretchy=\"true\">^</mo></mover><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo><mo>≤</mo><mi>ε</mi><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi>N</mi><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mfrac><mrow><mi>log</mi><mo>⁡</mo><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"script\">Q</mi><mi mathvariant=\"normal\">∣</mi></mrow><mrow><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>γ</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><msup><mi>ε</mi><mn>2</mn></msup></mrow></mfrac><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\mathbb E[J_\\gamma(\\pi_E)-J_\\gamma(\\widehat\\pi)]\\le\\varepsilon,\\quad N=\\widetilde O\\!\\left(\\frac{\\log|\\mathcal Q|}{(1-\\gamma)^2\\varepsilon^2}\\right)</annotation></semantics></math>",
+    "meaning": "Can one learner attain the expected gap using at most N expert queries and N rollouts in expectation, with O(N/(1−γ)) expected transitions? An ordinary rollout stopped at an independent geometric time yields a discounted occupancy sample. The benchmark requires expected computation and oracle calls polynomial in the action count, log class size, 1/ε and 1/(1−γ), including polynomial work to sample the output policy at a newly observed state. The oracle interface and the sample rate up to logarithms specify the authors’ broader computational question.",
+    "page": 6,
+    "paper": "imitate",
+    "progress": [
+      {
+        "id": "FRL-164-E1",
+        "note": "Discounted Q-OVI gives the benchmark expected return and sample rate. At the end of training it selects one stationary iterate and deploys that policy. Training updates a weight for every candidate value function.",
+        "page": 67,
+        "paper": "imitate",
+        "where": "Appendix I.3, Algorithm 5 and Theorem I.2"
+      },
+      {
+        "id": "FRL-164-E2",
+        "note": "Finite-horizon OVI uses empirical linear maximization under expert-value realizability. Its output can use a separate action rule for each stage.",
+        "page": 5,
+        "paper": "imitate",
+        "where": "Theorem 3.1"
+      },
+      {
+        "id": "FRL-164-E3",
+        "note": "Linear SPOIL matches the expert with a stationary policy learned from offline expert data. A known linear representation must contain the values of every policy in its specified softmax class.",
+        "page": 6,
+        "paper": "inverseqlearn",
+        "where": "Theorem 1, with Assumption 1 on p. 4"
+      }
+    ],
+    "related": [
+      "FRL-021",
+      "FRL-083",
+      "FRL-163"
+    ],
+    "revision": 1,
+    "setup": "Consider a finite infinite-horizon MDP with unknown dynamics, hidden rewards in [0,1], discount γ∈[0,1) and resets from a fixed initial law. During its own rollouts, the learner can request independent action draws from a stationary, possibly suboptimal expert π_E at visited states. A finite class Q with at least two members contains the expert’s discounted action-value function. Every member is bounded in absolute value by 1/(1−γ). The learner has pointwise evaluation and an oracle maximizing finite signed weighted sums of evaluations over Q. It returns one policy that gives a fixed action distribution at each state and acts without expert access. Write J_γ for the expected discounted reward sum multiplied by 1−γ.",
+    "status": "Open question",
+    "tex": "\\mathbb E[J_\\gamma(\\pi_E)-J_\\gamma(\\widehat\\pi)]\\le\\varepsilon,\\quad N=\\widetilde O\\!\\left(\\frac{\\log|\\mathcal Q|}{(1-\\gamma)^2\\varepsilon^2}\\right)",
+    "title": "Can efficient value-based imitation learn a stationary policy?",
+    "topic": "Imitation learning",
+    "where": "Section 3.1, final paragraph before Section 3.2, with Appendix I.3",
+    "year": 2026
+  },
+  "source_versions": {
+    "imitate": "2026-11-13",
+    "inverseqlearn": "2025-12"
+  },
+  "sources": {
+    "imitate": {
+      "authors": [
+        "Luca Viano",
+        "Antoine Moulin",
+        "Audrey Huang",
+        "Volkan Cevher",
+        "Philip Amortila",
+        "Dylan J. Foster"
+      ],
+      "edition": "arXiv 2607.29617v2",
+      "pages": 78,
+      "sha256": "1d863dca0adea5e1c176fa65d079e9754079743bed0fccc136121703847165c2",
+      "title": "When Does On-Policy Interaction Help? Representational Tradeoffs in Value-Based Imitation Learning",
+      "url": "https://arxiv.org/pdf/2607.29617v2",
+      "year": 2026
+    },
+    "inverseqlearn": {
+      "authors": [
+        "Antoine Moulin",
+        "Gergely Neu",
+        "Luca Viano"
+      ],
+      "edition": "NeurIPS 2025",
+      "pages": 42,
+      "sha256": "a357f7bd8c5ac0cb1229b2b48f332d8d2e0f9e330fd1b2243f0119a3db72c065",
+      "title": "Inverse Q-Learning Done Right: Offline Imitation Learning in Qπ-Realizable MDPs",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/e8aafe8b2b771540af5ee68c531b4fa9-Paper-Conference.pdf",
+      "year": 2025
+    }
+  }
+}

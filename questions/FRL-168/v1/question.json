@@ -1,0 +1,80 @@
+{
+  "edition": "2026.10",
+  "posed": "2026-11-08",
+  "question": {
+    "boundary": "Reports preserve the arm label and reward, while the underlying pull time and reward-delay law are unknown.",
+    "id": "FRL-168",
+    "lead": "A bandit reward can arrive late or never arrive, and its value can affect the delay. Can the regret due to waiting scale with the largest gap-weighted delay times the logarithm of the number of arms?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>T</mi></msub><mo>≤</mo><mi>min</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><mi>T</mi><mo separator=\"true\">,</mo><mtext> </mtext><mi>C</mi><mo stretchy=\"false\">[</mo><msub><mi>S</mi><mi>T</mi></msub><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>c</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo>+</mo><mi>G</mi><mi>log</mi><mo>⁡</mo><mi>K</mi><mo stretchy=\"false\">]</mo><mo stretchy=\"false\">}</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">R_T\\le\\min\\{T,\\,C[S_T/(1-c)^2+G\\log K]\\}.</annotation></semantics></math>",
+    "meaning": "Can a horizon-aware learner achieve this with a universal constant C over all arm counts, horizons and admissible reward-delay laws? The cutoffs and c specify the performance benchmark. The learner need not receive a report from any optimal arm.",
+    "page": 8,
+    "paper": "rewarddelayhan",
+    "progress": [
+      {
+        "id": "FRL-168-E1",
+        "note": "A family with growing arm count forces regret of order G log K even when the statistical term is negligible. The bound also holds on a family with finite delays for every arm.",
+        "page": 6,
+        "paper": "rewarddelayhan",
+        "where": "Theorem 7 and Corollary U.1 on pp. 42–43"
+      },
+      {
+        "id": "FRL-168-E2",
+        "note": "Theorem 2 uses the maximum cutoff without gap weights, with a squared cutoff logarithm and inverse slack. Proposition 1 controls the delay by the sum of the gap-weighted cutoffs.",
+        "page": 3,
+        "paper": "rewarddelayhan",
+        "where": "Theorem 2 and Proposition 1"
+      },
+      {
+        "id": "FRL-168-E3",
+        "note": "Theorem 5 uses a quantile for the optimal arm together with the largest suboptimal quantile. Equation (8) states a separate bound with a sum of unweighted suboptimal cutoffs.",
+        "page": 7,
+        "paper": "lancewickiuncapped",
+        "where": "Theorem 5 and Eq. (8)"
+      }
+    ],
+    "related": [
+      "FRL-060",
+      "FRL-109",
+      "FRL-144"
+    ],
+    "revision": 1,
+    "setup": "A bandit has K≥2 arms and known horizon T. After each choice, an independent, identically distributed vector of arm reward-delay pairs is drawn. Rewards Yᵢ lie in [0,1], and delays Dᵢ are nonnegative integers or infinity. A finite-delay pull at t reports its arm and reward after the decision in round t+Dᵢ, without a pull identifier. Let Δᵢ be the gap from the largest mean and let I consist of the arms with a positive gap. For c∈[0,1), let hᵢ be the first nonnegative integer h for which the expected loss 1−Yᵢ, counted as zero on outcomes with Dᵢ≤h, is at most cΔᵢ. Assume I is nonempty and these cutoffs are finite. Put G=maxᵢ∈I Δᵢhᵢ and S_T=log(eKT)∑ᵢ∈I 1/Δᵢ. Regret R_T is the expected sum of the chosen arms’ gaps over T pulls.",
+    "status": "Open question",
+    "tex": "R_T\\le\\min\\{T,\\,C[S_T/(1-c)^2+G\\log K]\\}.",
+    "title": "Can delayed bandit reports cost only one logarithmic factor in the number of arms?",
+    "topic": "Learning theory",
+    "where": "Section 8, first paragraph, with Section 2.1 and Appendix U",
+    "year": 2026
+  },
+  "source_versions": {
+    "lancewickiuncapped": "2021-07",
+    "rewarddelayhan": "2026-11-08"
+  },
+  "sources": {
+    "lancewickiuncapped": {
+      "authors": [
+        "Tal Lancewicki",
+        "Shahar Segal",
+        "Tomer Koren",
+        "Yishay Mansour"
+      ],
+      "edition": "ICML 2021",
+      "pages": 10,
+      "sha256": "4aa6b5de7c3e8487b5a6e2504f23f6818e80de7d035e41845f62adad51b3d0a0",
+      "title": "Stochastic Multi-Armed Bandits with Unrestricted Delay Distributions",
+      "url": "https://proceedings.mlr.press/v139/lancewicki21a/lancewicki21a.pdf",
+      "year": 2021
+    },
+    "rewarddelayhan": {
+      "authors": [
+        "Zhong Han"
+      ],
+      "edition": "arXiv 2611.11494v1",
+      "pages": 45,
+      "sha256": "1d36113f6345f0d21c79cb7819f29467c234d6f4baefd3da50e7a49111676f90",
+      "title": "Regret without Optimal-Arm Feedback under Reward-Dependent Delays",
+      "url": "https://arxiv.org/pdf/2611.11494v1",
+      "year": 2026
+    }
+  }
+}

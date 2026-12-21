@@ -1,0 +1,115 @@
+{
+  "edition": "2026.10",
+  "posed": "2026-10-06",
+  "question": {
+    "boundary": "A uniqueness test that identifies models up to hidden-state relabeling uses a different acceptance condition.",
+    "id": "FRL-162",
+    "lead": "The output distribution may be compatible with several hidden Markov models. Fixing some probabilities to known values can rule out rivals. How hard is it to decide whether any distinct rival remains?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">MaskID</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>M</mi><mo separator=\"true\">,</mo><mi>μ</mi><mo stretchy=\"false\">)</mo><mtext>  </mtext><mo>⟺</mo><mtext>  </mtext><mi mathvariant=\"normal\">∀</mi><msup><mi>M</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mo>∈</mo><mi mathvariant=\"script\">U</mi><mo stretchy=\"false\">(</mo><mi>M</mi><mo separator=\"true\">,</mo><mi>μ</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mtext>  </mtext><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">[</mo><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">∀</mi><mi>w</mi><mo>∈</mo><msup><mi mathvariant=\"normal\">Σ</mi><mo>∗</mo></msup><mtext>  </mtext><msub><mi>P</mi><mi>M</mi></msub><mo stretchy=\"false\">(</mo><mi>w</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msub><mi>P</mi><msup><mi>M</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup></msub><mo stretchy=\"false\">(</mo><mi>w</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo>⇒</mo><msup><mi>M</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mo>=</mo><mi>M</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">]</mo></mrow><annotation encoding=\"application/x-tex\">\\operatorname{MaskID}(M,\\mu)\\iff\\forall M&#x27;\\in\\mathcal U(M,\\mu),\\;\\bigl[(\\forall w\\in\\Sigma^*\\; P_M(w)=P_{M&#x27;}(w))\\Rightarrow M&#x27;=M\\bigr]</annotation></semantics></math>",
+    "meaning": "Is this decision problem complete for the universal theory of the reals under polynomial-time many-one reductions? The state count, alphabet, rational target tables and mask are the input. Candidate rivals may have irrational entries.",
+    "page": 15,
+    "paper": "hmmidentification",
+    "progress": [
+      {
+        "id": "FRL-162-E1",
+        "note": "Identifiability with a mask is coNP-hard and belongs to the universal theory of the reals. The stronger lower bound gives completeness when a parameter can be shared among entries.",
+        "page": 10,
+        "paper": "hmmidentification",
+        "where": "Theorem 11 on p. 8 and Theorems 15 and 17"
+      },
+      {
+        "id": "FRL-162-E2",
+        "note": "With a fixed support graph, deciding whether some transition assignment makes two given initial distributions have the same output law is complete for the existential theory of the reals. Both distributions use the same perturbed chain.",
+        "page": 11,
+        "paper": "perturbmarkov",
+        "where": "Definition 1 on p. 6 and Theorem 16"
+      },
+      {
+        "id": "FRL-162-E3",
+        "note": "Deciding whether a supplied covariance has a unique parameterization in a linear structural causal model is hard for the universal theory of the reals. The constraints concern an observed covariance and a causal graph.",
+        "page": 6,
+        "paper": "structuralident",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-162-E4",
+        "note": "An exhaustive summary captures output-law equivalence. Derivative ranks help detect redundancy. Global identification can be tested by solving the full summary equations.",
+        "page": 9,
+        "paper": "hiddenredundancy",
+        "where": "Section 3, symbolic algebra method, pp. 9–10"
+      }
+    ],
+    "related": [
+      "FRL-041",
+      "FRL-088",
+      "FRL-151"
+    ],
+    "revision": 1,
+    "setup": "The input is a finite hidden Markov model M with rational probabilities, an observation alphabet Σ with at least two symbols, and a binary mask on its initial distribution, transition matrix and emission matrix. A rival M′ uses the same labeled states and alphabet and agrees with M on each entry marked 1. Each entry marked 0 is its own real variable, subject to nonnegativity and stochastic normalization. A state emits before transitioning. Write U(M,μ) for the admissible rivals and P_M(w) for the prefix probability of w. The test accepts when every admissible rival with the same prefix probabilities has exactly the same numeric tables, using the supplied labels.",
+    "status": "Open question",
+    "tex": "\\operatorname{MaskID}(M,\\mu)\\iff\\forall M'\\in\\mathcal U(M,\\mu),\\;\\bigl[(\\forall w\\in\\Sigma^*\\; P_M(w)=P_{M'}(w))\\Rightarrow M'=M\\bigr]",
+    "title": "How hard is testing a hidden Markov model for identifiability?",
+    "topic": "Partial observability",
+    "where": "Section 8, Open questions and future work. Problem 10 on p. 8 and Definition 16 on p. 10.",
+    "year": 2026
+  },
+  "source_versions": {
+    "hiddenredundancy": "2019-07-18",
+    "hmmidentification": "2026-10-06",
+    "perturbmarkov": "2026-09-11",
+    "structuralident": "2024-12"
+  },
+  "sources": {
+    "hiddenredundancy": {
+      "authors": [
+        "Diana J. Cole"
+      ],
+      "edition": "METRON 77(2), publisher PDF",
+      "pages": 14,
+      "sha256": "e0c673a8f04dd5730e6a71250fba3346a5529b17606078b721135103e520c675",
+      "title": "Parameter redundancy and identifiability in hidden Markov models",
+      "url": "https://link.springer.com/content/pdf/10.1007/s40300-019-00156-3.pdf",
+      "year": 2019
+    },
+    "hmmidentification": {
+      "authors": [
+        "Markel Zubia",
+        "Nils Jansen"
+      ],
+      "edition": "arXiv 2610.09104v1",
+      "pages": 34,
+      "sha256": "717edc73288fcd737f66637c40ec20e37f8ab395588f79935f465dfe4496138b",
+      "title": "On the Computational Complexity of Hidden Markov Model Identification",
+      "url": "https://arxiv.org/pdf/2610.09104v1",
+      "year": 2026
+    },
+    "perturbmarkov": {
+      "authors": [
+        "Syyeda Zainab Fatmi",
+        "Stefan Kiefer",
+        "James C. A. Main",
+        "David Parker"
+      ],
+      "edition": "arXiv 2609.13401v1",
+      "pages": 53,
+      "sha256": "0c1c70be1f79d31b54cb4837878f9b66d85f66a598875c2110461633c57d4338",
+      "title": "Perturbation equivalence in labelled Markov chains",
+      "url": "https://arxiv.org/pdf/2609.13401v1",
+      "year": 2026
+    },
+    "structuralident": {
+      "authors": [
+        "Julian Dörfler",
+        "Benito van der Zander",
+        "Markus Bläser",
+        "Maciej Liśkiewicz"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 23,
+      "sha256": "d9e6c4859e23dff6e55afd8bc0424e5143baa5b72b7169434ac18d70254d28b0",
+      "title": "On the Complexity of Identification in Linear Structural Causal Models",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/b588d9b67932b459ea66ff6e2804c6b3-Paper-Conference.pdf",
+      "year": 2024
+    }
+  }
+}

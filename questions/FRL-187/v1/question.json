@@ -1,0 +1,87 @@
+{
+  "edition": "2026.10",
+  "posed": "2026-02-13",
+  "question": {
+    "boundary": "Each atom evaluates a probability under a strategy pair before the Boolean connectives combine their truth values.",
+    "id": "FRL-187",
+    "lead": "A controller may need to reach a region with certainty in some cases and keep a positive chance of staying safe in others. How hard is it to decide whether one strategy meets a Boolean combination of these requirements?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mo stretchy=\"false\">{</mo><mo stretchy=\"false\">(</mo><mi>G</mi><mo separator=\"true\">,</mo><msub><mi>s</mi><mn>0</mn></msub><mo separator=\"true\">,</mo><mi>φ</mi><mo stretchy=\"false\">)</mo><mo>:</mo><mi mathvariant=\"normal\">∃</mi><mi>σ</mi><mtext> </mtext><mi mathvariant=\"normal\">∀</mi><mi>τ</mi><mo separator=\"true\">,</mo><mtext>  </mtext><mo stretchy=\"false\">(</mo><mi>σ</mi><mo separator=\"true\">,</mo><mi>τ</mi><mo stretchy=\"false\">)</mo><msub><mo>⊨</mo><mrow><mi>G</mi><mo separator=\"true\">,</mo><msub><mi>s</mi><mn>0</mn></msub></mrow></msub><mi>φ</mi><mo stretchy=\"false\">}</mo><mo>∈</mo><mrow><mi mathvariant=\"sans-serif\">N</mi><mi mathvariant=\"sans-serif\">E</mi><mi mathvariant=\"sans-serif\">X</mi><mi mathvariant=\"sans-serif\">P</mi><mi mathvariant=\"sans-serif\">T</mi><mi mathvariant=\"sans-serif\">I</mi><mi mathvariant=\"sans-serif\">M</mi><mi mathvariant=\"sans-serif\">E</mi></mrow></mrow><annotation encoding=\"application/x-tex\">\\{(G,s_0,\\varphi):\\exists\\sigma\\,\\forall\\tau,\\;(\\sigma,\\tau)\\models_{G,s_0}\\varphi\\}\\in\\mathsf{NEXPTIME}</annotation></semantics></math>",
+    "meaning": "Is this decision problem in NEXPTIME when the input may use all four atom types? Player 1 needs a single history-dependent randomized strategy that satisfies the query against every strategy of player 2. Input size uses an explicit game and formula with rational probabilities written in binary.",
+    "page": 8,
+    "paper": "qualitativegoals",
+    "progress": [
+      {
+        "id": "FRL-187-E1",
+        "note": "The three-atom fragment omitting positive-probability safety is NEXPTIME-complete. A winning strategy can be chosen to use at most exponentially many memory states and uniform choices on its action supports.",
+        "page": 8,
+        "paper": "qualitativegoals",
+        "where": "Theorem 13"
+      },
+      {
+        "id": "FRL-187-E2",
+        "note": "A lower bound of NEXPTIME-hardness already holds for formulas mixing probability-one and positive-probability reachability.",
+        "page": 6,
+        "paper": "qualitativegoals",
+        "where": "Theorem 10"
+      },
+      {
+        "id": "FRL-187-E3",
+        "note": "Conjunctions using all four atom types are PSPACE-complete. Positive Boolean combinations using probability-one atoms alone are PSPACE-complete too.",
+        "page": 3,
+        "paper": "qualitativegoals",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-187-E4",
+        "note": "Disjunctions of probability-one reachability and safety requirements can be decided in polynomial time. A winning strategy can be chosen memoryless and deterministic.",
+        "page": 7,
+        "paper": "disjunctivesafety",
+        "where": "Lemma 2 and Lemma 9 on p. 10"
+      }
+    ],
+    "related": [
+      "FRL-090",
+      "FRL-127",
+      "FRL-186"
+    ],
+    "revision": 1,
+    "setup": "Take a finite turn-based stochastic game, a start state and two players. At a player state its owner chooses a successor, and at a chance state the successor is drawn from a rational distribution. Both players observe the full state history and may randomize. The query φ is an explicit formula using AND and OR over four atom types, given by combining reachability or safety with probability one or positive probability. Reachability visits a given set at least once. Safety stays in a given set forever. For a pair of strategies, each atom tests its own event probability from the start, and the query combines those truth values.",
+    "status": "Open question",
+    "tex": "\\{(G,s_0,\\varphi):\\exists\\sigma\\,\\forall\\tau,\\;(\\sigma,\\tau)\\models_{G,s_0}\\varphi\\}\\in\\mathsf{NEXPTIME}",
+    "title": "How hard is it to combine safety and reachability goals?",
+    "topic": "Planning",
+    "where": "Section 4.2, paragraph following Theorem 13",
+    "year": 2026
+  },
+  "source_versions": {
+    "disjunctivesafety": "2021-09-17",
+    "qualitativegoals": "2026-02-13"
+  },
+  "sources": {
+    "disjunctivesafety": {
+      "authors": [
+        "Tobias Winkler",
+        "Maximilian Weininger"
+      ],
+      "edition": "arXiv 2109.08317v1",
+      "pages": 18,
+      "sha256": "fb1a4acdabe21959f2a493281b5b2c1a0d1b0bc7b05a62456d4af8573328235d",
+      "title": "Stochastic Games with Disjunctions of Multiple Objectives",
+      "url": "https://arxiv.org/pdf/2109.08317v1",
+      "year": 2021
+    },
+    "qualitativegoals": {
+      "authors": [
+        "Moritz Graf",
+        "Anthony Lin",
+        "Rupak Majumdar"
+      ],
+      "edition": "arXiv 2602.12927v1",
+      "pages": 12,
+      "sha256": "03c31c7cedf6079a6a3b38f4c06a5489debd4fc2ddb3ca876757c1a0e1ed8306",
+      "title": "Solving Qualitative Multi-Objective Stochastic Games",
+      "url": "https://arxiv.org/pdf/2602.12927v1",
+      "year": 2026
+    }
+  }
+}

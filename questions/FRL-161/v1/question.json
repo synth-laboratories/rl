@@ -1,0 +1,142 @@
+{
+  "edition": "2026.10",
+  "posed": "2021-02-09",
+  "question": {
+    "boundary": "Observing a noisy proxy for the context or imposing a lower bound on how distinguishable components are changes the problem.",
+    "id": "FRL-161",
+    "lead": "The learner sees states and rewards while an unknown context changes the dynamics from episode to episode. Can the episode count scale with one factor of SA per possible context?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mi>V</mi><mo>∗</mo></msup><mo>−</mo><msup><mi>V</mi><mover accent=\"true\"><mi>π</mi><mo>^</mo></mover></msup><mo>≤</mo><mi>ϵ</mi><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi>N</mi><mo>≤</mo><mo stretchy=\"false\">(</mo><mi>S</mi><mi>A</mi><msup><mo stretchy=\"false\">)</mo><mi>M</mi></msup><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>S</mi><mo separator=\"true\">,</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>H</mi><mo separator=\"true\">,</mo><mi>M</mi><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"script\">R</mi><mi mathvariant=\"normal\">∣</mi><mo separator=\"true\">,</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>ϵ</mi><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">V^*-V^{\\hat\\pi}\\le\\epsilon,\\quad N\\le(SA)^M\\operatorname{poly}(S,A,H,M,|\\mathcal R|,1/\\epsilon,\\log(1/\\delta))</annotation></semantics></math>",
+    "meaning": "For every such mixture and every ε and δ in (0,1), can a learner output a policy satisfying the value bound with probability at least 1−δ after at most N episodes? The display gives a uniform PAC version of the authors’ exponent question, using the finite-reward setting of the later upper bound. The polynomial has universal coefficients and degree as M varies. Computation is unrestricted.",
+    "page": 20,
+    "paper": "latentsharp",
+    "progress": [
+      {
+        "id": "FRL-161-E1",
+        "note": "LMDP-OMLE establishes tractability at each fixed M without separation. Its episode bound includes a polynomial in S, A and H raised to 2M−1. The authors revisit the exponent gap in Section 5.",
+        "page": 9,
+        "paper": "hidden",
+        "where": "Theorem 4.5 and Section 5, Tightness of the Result on p. 10"
+      },
+      {
+        "id": "FRL-161-E2",
+        "note": "The worst-case lower bound is Ω((SA/M)ᴹ/ε²). Its hard family has deterministic transitions and allows stochastic rewards.",
+        "page": 4,
+        "paper": "separate",
+        "where": "Theorem 3.1"
+      },
+      {
+        "id": "FRL-161-E3",
+        "note": "Theorem A.1 gives an episode bound with a factor (SA)ᴹ when the component MDPs are deterministic.",
+        "page": 20,
+        "paper": "latentsharp",
+        "where": "Theorem A.1"
+      },
+      {
+        "id": "FRL-161-E4",
+        "note": "With a known deterministic reward, strong pairwise separation of the component dynamics and episodes long enough relative to separation, the episode bound is polynomial with fixed degree in the number of components.",
+        "page": 10,
+        "paper": "strongseparation",
+        "where": "Corollary 4.4"
+      },
+      {
+        "id": "FRL-161-E5",
+        "note": "With shared transitions and initial law, higher-order reward statistics give an episode bound with a factor (SA) raised to min(2M−1,H). The component is hidden in this model too.",
+        "page": 7,
+        "paper": "contextrewardmixing",
+        "where": "Theorem 4.4"
+      }
+    ],
+    "related": [
+      "FRL-016",
+      "FRL-019",
+      "FRL-152"
+    ],
+    "revision": 1,
+    "setup": "Consider M unknown MDPs on a common set of S states and A actions. Each fresh episode independently draws one component from an unknown mixture and uses it for H steps, with H strictly greater than 2M. The initial law can depend on the component. Given the component and current state and action, the next state and reward are drawn independently from time-homogeneous kernels. Rewards take values in a finite alphabet R in [−1,1]. The learner knows M and observes the states and rewards in ordinary episodes. The context is never revealed. The benchmark is the best expected total reward over policies using the full observable history.",
+    "status": "Open question",
+    "tex": "V^*-V^{\\hat\\pi}\\le\\epsilon,\\quad N\\le(SA)^M\\operatorname{poly}(S,A,H,M,|\\mathcal R|,1/\\epsilon,\\log(1/\\delta))",
+    "title": "Can each hidden context cost just one factor of the state–action count?",
+    "topic": "Partial observability",
+    "where": "Appendix A.2, paragraph following Theorem A.1",
+    "year": 2021
+  },
+  "source_versions": {
+    "contextrewardmixing": "2023-07",
+    "hidden": "2024-12",
+    "latentsharp": "2021-02-09",
+    "separate": "2021-12",
+    "strongseparation": "2024-06"
+  },
+  "sources": {
+    "contextrewardmixing": {
+      "authors": [
+        "Jeongyeol Kwon",
+        "Yonathan Efroni",
+        "Constantine Caramanis",
+        "Shie Mannor"
+      ],
+      "edition": "ICML 2023",
+      "pages": 26,
+      "sha256": "eb6e272b2853660f082c4dd10dd0252860f169fab74fe740fd378ac89f6f4453",
+      "title": "Reward-Mixing MDPs with Few Latent Contexts are Learnable",
+      "url": "https://proceedings.mlr.press/v202/kwon23b/kwon23b.pdf",
+      "year": 2023
+    },
+    "hidden": {
+      "authors": [
+        "Jeongyeol Kwon",
+        "Shie Mannor",
+        "Constantine Caramanis",
+        "Yonathan Efroni"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 31,
+      "sha256": "9ec389849942fcc7683001dbe1a1d14a41b2673bbafc47ddf459d5b30c42c8ee",
+      "title": "RL in Latent MDPs is Tractable: Online Guarantees via Off-Policy Evaluation",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/96bbdd0ed2a9e7cd2fb7caf2fae15f3d-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "latentsharp": {
+      "authors": [
+        "Jeongyeol Kwon",
+        "Yonathan Efroni",
+        "Constantine Caramanis",
+        "Shie Mannor"
+      ],
+      "edition": "arXiv 2102.04939v1",
+      "pages": 48,
+      "sha256": "9873cf200271c34dd9016d01c8073acb544231ef145c4c5c3e8b9f96f136465e",
+      "title": "RL for Latent MDPs: Regret Guarantees and a Lower Bound",
+      "url": "https://arxiv.org/pdf/2102.04939v1",
+      "year": 2021
+    },
+    "separate": {
+      "authors": [
+        "Jeongyeol Kwon",
+        "Yonathan Efroni",
+        "Constantine Caramanis",
+        "Shie Mannor"
+      ],
+      "edition": "NeurIPS 2021",
+      "pages": 12,
+      "sha256": "68b9a557741977f242995c69e24c1514d2e3a02c1588d48f850b5c8462b8fa33",
+      "title": "RL for Latent MDPs: Regret Guarantees and a Lower Bound",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2021/file/cd755a6c6b699f3262bcc2aa46ab507e-Paper.pdf",
+      "year": 2021
+    },
+    "strongseparation": {
+      "authors": [
+        "Fan Chen",
+        "Constantinos Daskalakis",
+        "Noah Golowich",
+        "Alexander Rakhlin"
+      ],
+      "edition": "COLT 2024",
+      "pages": 73,
+      "sha256": "78cff8b42456a731dec52efc31fed8f05f2004ff01ad526198332fd8d5e921c1",
+      "title": "Near-Optimal Learning and Planning in Separated Latent MDPs",
+      "url": "https://proceedings.mlr.press/v247/chen24c/chen24c.pdf",
+      "year": 2024
+    }
+  }
+}

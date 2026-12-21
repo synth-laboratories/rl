@@ -1,0 +1,100 @@
+{
+  "edition": "2026.10",
+  "posed": "2026-01-12",
+  "question": {
+    "boundary": "Here the unknown input is an assignment of leaf bits and any bit is directly queryable. A search tree with sampled rewards and restricted rollout access has a different observation model.",
+    "id": "FRL-183",
+    "lead": "A Boolean rule repeated across a tree can sometimes be evaluated by reading far fewer leaves than the tree contains. Can an algorithm compute the growth rate of the optimal randomized query budget from the rule alone?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mrow><mo fence=\"true\">∣</mo><mi mathvariant=\"script\">A</mi><mo stretchy=\"false\">(</mo><mi>f</mi><mo separator=\"true\">,</mo><mi>m</mi><mo stretchy=\"false\">)</mo><mo>−</mo><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>k</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mi>R</mi><mo stretchy=\"false\">(</mo><msup><mi>f</mi><mrow><mo>∘</mo><mi>k</mi></mrow></msup><msup><mo stretchy=\"false\">)</mo><mrow><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>k</mi></mrow></msup><mo fence=\"true\">∣</mo></mrow><mo>≤</mo><msup><mn>2</mn><mrow><mo>−</mo><mi>m</mi></mrow></msup></mrow><annotation encoding=\"application/x-tex\">\\left|\\mathcal A(f,m)-\\lim_{k\\to\\infty}R(f^{\\circ k})^{1/k}\\right|\\le 2^{-m}</annotation></semantics></math>",
+    "meaning": "Must a single Turing machine halt with a rational estimate satisfying the displayed bound for every f and m? The error tolerance of two to the minus m is an editorial convention. The target is the limiting exponential base across depths. The question places no bound on running time.",
+    "page": 2,
+    "paper": "compositionlimits",
+    "progress": [
+      {
+        "id": "FRL-183-E1",
+        "note": "For binary NAND the exact base is approximately 1.686. For recursive ternary majority the bounded-error and zero-error bases coincide, and the paper reports bounds of about 2.596 and 2.650 on their common value.",
+        "page": 3,
+        "paper": "compositionlimits",
+        "where": "Sections 1.2–1.3 and Theorem 1"
+      },
+      {
+        "id": "FRL-183-E2",
+        "note": "Linearized query complexity and quantum query complexity each lower-bound the randomized growth rate up to constants. The authors suggested characterizing the rate by simpler quantities computable from the truth table.",
+        "page": 7,
+        "paper": "smallbiasminimax",
+        "where": "Section 1.6"
+      },
+      {
+        "id": "FRL-183-E3",
+        "note": "The ordinary query complexity of the single rule times its logarithm upper-bounds the limiting rate up to a constant factor.",
+        "page": 18,
+        "paper": "compositionlimits",
+        "where": "Corollary 56"
+      },
+      {
+        "id": "FRL-183-E4",
+        "note": "A family of total Boolean rules has a logarithmic-factor separation between the one-level query budget and the limiting rate, matching the order of the general bound.",
+        "page": 53,
+        "paper": "imperfectcomposition",
+        "where": "Theorem 10.7"
+      }
+    ],
+    "related": [
+      "FRL-094",
+      "FRL-095",
+      "FRL-184"
+    ],
+    "revision": 1,
+    "setup": "The input is the complete table of a possibly partial Boolean rule f on n bits, with undefined entries marked. In the depth-k repetition, each internal node applies f to the outputs of n children on disjoint leaf blocks. An assignment of leaf bits is valid when every required application of f is defined. At unit cost a randomized decision tree can read any chosen leaf bit. For each valid assignment it must return the correct root bit with probability at least 2/3. The cost R is the smallest worst-case query budget over such algorithms, counting the deepest deterministic tree in the randomized algorithm's support. The computation of the limiting rate also receives a positive precision integer m.",
+    "status": "Open question",
+    "tex": "\\left|\\mathcal A(f,m)-\\lim_{k\\to\\infty}R(f^{\\circ k})^{1/k}\\right|\\le 2^{-m}",
+    "title": "Can we compute the query growth rate of a recursive decision tree?",
+    "topic": "Planning",
+    "where": "Section 1.2, Open Problem 1",
+    "year": 2026
+  },
+  "source_versions": {
+    "compositionlimits": "2026-01-12",
+    "imperfectcomposition": "2026-10-22",
+    "smallbiasminimax": "2022-08-26"
+  },
+  "sources": {
+    "compositionlimits": {
+      "authors": [
+        "Bandar Al-Dhalaan",
+        "Shalev Ben-David"
+      ],
+      "edition": "arXiv 2601.08073v1",
+      "pages": 25,
+      "sha256": "f2103f85a400e0d650ae819707e4705efd74eca32ccd593590fe58a53a04d1b8",
+      "title": "Monte Carlo to Las Vegas for Recursively Composed Functions",
+      "url": "https://arxiv.org/pdf/2601.08073v1",
+      "year": 2026
+    },
+    "imperfectcomposition": {
+      "authors": [
+        "Alexander Meiburg"
+      ],
+      "edition": "arXiv 2610.31638v1",
+      "pages": 56,
+      "sha256": "d0ffc4777582411c6e0da34f476383d29d46243ecc1473c13180c71307a20161",
+      "title": "No Perfect Randomized Composition",
+      "url": "https://arxiv.org/pdf/2610.31638v1",
+      "year": 2026
+    },
+    "smallbiasminimax": {
+      "authors": [
+        "Shalev Ben-David",
+        "Eric Blais",
+        "Mika Göös",
+        "Gilbert Maystre"
+      ],
+      "edition": "arXiv 2208.12896v1",
+      "pages": 41,
+      "sha256": "8b490ddb4d2a227a106a09f1f4462c6288e67f5cb33a5540d15ae0de724d6ed3",
+      "title": "Randomised Composition and Small-Bias Minimax",
+      "url": "https://arxiv.org/pdf/2208.12896v1",
+      "year": 2022
+    }
+  }
+}

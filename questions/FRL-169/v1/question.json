@@ -1,0 +1,84 @@
+{
+  "context": {
+    "label": "Earlier upper–lower gap question · July 2025 preprint, p. 11",
+    "url": "https://arxiv.org/pdf/2507.11706v1#page=11"
+  },
+  "edition": "2026.10",
+  "posed": "2026-10-23",
+  "question": {
+    "boundary": "The transition kernel may react to the ordered pair selected at a state, and the learner sees only the resulting state and comparison.",
+    "id": "FRL-169",
+    "lead": "At each step, a learner offers two options, sees which one wins, and moves to a state that depends on the pair. Can it match the regret rate available when that transition law is given in advance?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><msub><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">g</mi></mrow><mi>T</mi></msub><mo stretchy=\"false\">]</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi>min</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><mi>H</mi><mi>T</mi><mo separator=\"true\">,</mo><mo stretchy=\"false\">(</mo><msup><mi>H</mi><mn>3</mn></msup><mi>S</mi><mi>K</mi><msup><mo stretchy=\"false\">)</mo><mrow><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>3</mn></mrow></msup><msup><mi>T</mi><mrow><mn>2</mn><mi mathvariant=\"normal\">/</mi><mn>3</mn></mrow></msup><mo stretchy=\"false\">}</mo><mo fence=\"true\">)</mo></mrow><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathbb E[\\mathrm{Reg}_T]\\le\\widetilde O\\!\\left(\\min\\{HT,(H^3SK)^{1/3}T^{2/3}\\}\\right).</annotation></semantics></math>",
+    "meaning": "Can one learner attain the known-transition rate uniformly in H, S, K and T when the kernel has to be learned? This is the global-optimization case of the authors’ question about removing the additional transition terms.",
+    "page": 11,
+    "paper": "statewiseduels",
+    "progress": [
+      {
+        "id": "FRL-169-E1",
+        "note": "For fixed unknown transitions, global optimization adds HSK√T and HS⁴K² up to logarithms to the known-transition rate, with the full bound capped at HT.",
+        "page": 22,
+        "paper": "statewiseduels",
+        "where": "Theorem 8"
+      },
+      {
+        "id": "FRL-169-E2",
+        "note": "With known transitions, the global bound reaches the stated rate, and a matching lower bound up to logarithms holds when H≥3, K≥5 and S≥2H.",
+        "page": 7,
+        "paper": "statewiseduels",
+        "where": "Theorem 1 and Theorem 3 on p. 10"
+      },
+      {
+        "id": "FRL-169-E3",
+        "note": "For unknown transitions with ordinary bandit feedback, a later method gives a high-probability bound with leading term H√(SAT) up to logarithms. Its learner observes each visited scalar loss.",
+        "page": 9,
+        "paper": "liordinarybandit",
+        "where": "Theorem 5.1 and feedback model on p. 4"
+      }
+    ],
+    "related": [
+      "FRL-059",
+      "FRL-070",
+      "FRL-118"
+    ],
+    "revision": 1,
+    "setup": "Consider a layered episodic MDP with H steps, S states and a fixed start. At a visited state the learner can select any ordered pair from K arms, including two copies of the same arm. The fixed unknown transition kernel may depend on that pair. Before play an oblivious adversary sets preference probabilities pₜ(s,i,j) for all T episodes, with pₜ(s,i,j)+pₜ(s,j,i)=1. The learner observes visited states and a Bernoulli comparison for each chosen pair. Its hidden loss is one minus the pair's mean Borda score, where the score of arm i is K⁻¹∑ⱼ pₜ(s,i,j). Regret compares the learner's episode policies to the best fixed Markov policy in hindsight under the same kernel.",
+    "status": "Open question",
+    "tex": "\\mathbb E[\\mathrm{Reg}_T]\\le\\widetilde O\\!\\left(\\min\\{HT,(H^3SK)^{1/3}T^{2/3}\\}\\right).",
+    "title": "Does learning the dynamics cost extra when actions compete in pairs?",
+    "topic": "Learning theory",
+    "where": "Section 7, first open direction, with Theorem 8 on p. 22",
+    "year": 2026
+  },
+  "source_versions": {
+    "liordinarybandit": "2026-11-26",
+    "statewiseduels": "2026-10-23"
+  },
+  "sources": {
+    "liordinarybandit": {
+      "authors": [
+        "Mingyi Li",
+        "Taira Tsuchiya"
+      ],
+      "edition": "arXiv 2611.36511v1",
+      "pages": 55,
+      "sha256": "63f855711ab7d5caaa133b006daeef223bff97b01283cf4789958c967a378611",
+      "title": "Minimax Optimal Regret Bound for Adversarial MDPs with Unknown Transitions",
+      "url": "https://arxiv.org/pdf/2611.36511v1",
+      "year": 2026
+    },
+    "statewiseduels": {
+      "authors": [
+        "Taira Tsuchiya",
+        "Shinji Ito",
+        "Haipeng Luo"
+      ],
+      "edition": "arXiv 2507.11706v2",
+      "pages": 58,
+      "sha256": "563fda2ad8db131a73084923f712bc2276328f4b1da0809ca51da1c078b1845d",
+      "title": "From Dueling Bandits to Episodic MDPs: Learning with Adversarial Preference Feedback",
+      "url": "https://arxiv.org/pdf/2507.11706v2",
+      "year": 2026
+    }
+  }
+}

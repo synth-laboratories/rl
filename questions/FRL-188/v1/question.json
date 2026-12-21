@@ -1,0 +1,86 @@
+{
+  "edition": "2026.10",
+  "posed": "2026-02-11",
+  "question": {
+    "boundary": "The claim concerns the order of score-maximizing profiles and allows the dwell times to change on successive laps.",
+    "id": "FRL-188",
+    "lead": "When self-play cycles instead of settling, its most favored action can change for one player at a time. Biggar and Papadimitriou conjecture that in a stable two-player cycle the switches always alternate between the players.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>c</mi><mtext> stable</mtext><mspace width=\"1em\"/><mo>⟹</mo><mspace width=\"1em\"/><msub><mi>i</mi><mi>k</mi></msub><mo mathvariant=\"normal\">≠</mo><msub><mi>i</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mspace width=\"1em\"/><mtext>for all </mtext><mi>k</mi><mspace></mspace><mspace width=\"1em\"/><mo stretchy=\"false\">(</mo><mrow><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">d</mi></mrow><mspace width=\"0.3333em\"/><mi mathvariant=\"normal\">∣</mi><mi>c</mi><mi mathvariant=\"normal\">∣</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">c\\text{ stable}\\quad\\Longrightarrow\\quad i_k\\ne i_{k+1}\\quad\\text{for all }k\\pmod{|c|}.</annotation></semantics></math>",
+    "meaning": "The conjecture quantifies over every stable periodic walk in every finite two-player game. Alternation applies to switches of score-maximizing actions, including between successive laps. The two dynamics agree on stability in the sense specified here.",
+    "page": 19,
+    "paper": "biggarcycles",
+    "progress": [
+      {
+        "id": "FRL-188-E1",
+        "note": "The return matrix of a stable walk has a dominant real eigenvalue above one with a one-dimensional eigenspace and a compatible limiting path. Necessity allows zero limiting dwell times. The converse assumes positive dwell times.",
+        "page": 10,
+        "paper": "biggarcycles",
+        "where": "Theorem 2.7"
+      },
+      {
+        "id": "FRL-188-E2",
+        "note": "The same periodic walk satisfies the authors' stability notion under the best-response dynamic if and only if it does under the replicator dynamic.",
+        "page": 13,
+        "paper": "biggarcycles",
+        "where": "Theorem 3.1"
+      },
+      {
+        "id": "FRL-188-E3",
+        "note": "If a cycle itself is a sink equilibrium of the preference graph, the authors show that it is stable and that its edge faces form a replicator attractor.",
+        "page": 17,
+        "paper": "biggarcycles",
+        "where": "Theorem 4.1"
+      },
+      {
+        "id": "FRL-188-E4",
+        "note": "For strict three-by-three games, this preprint characterizes when the mixed-strategy faces belonging to a sink attract in terms of local sources. Its six-cycle calculation concerns a sink configuration.",
+        "page": 11,
+        "paper": "localsourcesbimatrix",
+        "where": "Theorem 4.1, with the six-cycle case in Section 4.1"
+      }
+    ],
+    "related": [
+      "FRL-071",
+      "FRL-072",
+      "FRL-097"
+    ],
+    "revision": 1,
+    "setup": "Take a finite two-player normal-form game with real payoffs and a periodic walk c in its preference graph. Use continuous-time best-response or replicator dynamics in accumulated payoff coordinates w. The sequence of play records the pure profile of score-maximizing actions on each positive-length interval between switches. Stability requires a nonempty open set of initial scores whose sequences follow c and whose normalized trajectories w/∥w∥ all have the same limit set. Each arc of the walk changes one player’s action. Let iₖ be that player on the k-th arc, including the arc back to the first profile.",
+    "status": "Conjecture",
+    "tex": "c\\text{ stable}\\quad\\Longrightarrow\\quad i_k\\ne i_{k+1}\\quad\\text{for all }k\\pmod{|c|}.",
+    "title": "Must players take turns changing their top action in a stable cycle?",
+    "topic": "Optimization",
+    "where": "Section 5, Structural properties of stable cycles",
+    "year": 2026
+  },
+  "source_versions": {
+    "biggarcycles": "2026-02-11",
+    "localsourcesbimatrix": "2026-12-19"
+  },
+  "sources": {
+    "biggarcycles": {
+      "authors": [
+        "Oliver Biggar",
+        "Christos Papadimitriou"
+      ],
+      "edition": "arXiv 2602.11315v1",
+      "pages": 23,
+      "sha256": "385411c0a4ca8e9b0df1d03f988744d56a703fb0aee448ea19b9820644aa7d85",
+      "title": "Computing stable limit cycles of learning in games",
+      "url": "https://arxiv.org/pdf/2602.11315v1",
+      "year": 2026
+    },
+    "localsourcesbimatrix": {
+      "authors": [
+        "Ruixue Yuan",
+        "Zhenyu Sun"
+      ],
+      "edition": "Hexagon 2612.04438v1",
+      "pages": 23,
+      "sha256": "667ed3f978baaf49d4d52bb63b6a53081001cb791bfdf524b428f9c7e96ff404",
+      "title": "Local sources and minimal attractors in small bimatrix games",
+      "url": "https://hexagonmath.org/pdf/2612.04438v1",
+      "year": 2026
+    }
+  }
+}
