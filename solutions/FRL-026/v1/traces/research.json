@@ -1,0 +1,216 @@
+{
+  "assignment_sha256": "70f432f12f510392a3d6ff5ba570ac0b664d3aca8aecab5f50720fbf30c9799e",
+  "coverage": "Two offline reports on spectral and moment methods. The first survived a runner error. Both passed independent format replay. A subsequent derivation uses finitely many reference rows and a common matrix, and adds the row support and dimension results. Formal targets and proofs are recorded at file milestones. This record omits private drafts, transcripts, deliberation and individual editing calls.",
+  "editorial_response": "Two AI readers assessed prior work and mathematical scope. After clarification of null sets and atoms, the mathematical reviewer accepted the correspondence with all seven formal statements. Expert review is pending.",
+  "formalization": [
+    {
+      "file": "sphere/Target.lean",
+      "recorded_utc": "2026-12-21T09:08:21.000Z",
+      "source_sha256": "3fe93f2849078f11a85ce9099860614700423cd85822abe2199a145bd22c7bfb"
+    },
+    {
+      "file": "sphere/Anchors.lean",
+      "recorded_utc": "2026-12-21T09:18:16.000Z",
+      "source_sha256": "e34b89d9941259b1c21e3462a7ae2bc6ca283495b92cb4949da5965d58e114e8"
+    },
+    {
+      "file": "sphere/Calibration.lean",
+      "recorded_utc": "2026-12-21T09:18:16.000Z",
+      "source_sha256": "4d27f6bed12ffca4d682d47f09152ea637ee6a446f5300a61851709991c3885b"
+    },
+    {
+      "file": "sphere/Criterion.lean",
+      "recorded_utc": "2026-12-21T09:18:16.000Z",
+      "source_sha256": "af0a9da6871941f859067e6aa22798c625cc0264ffe3ced4c26b78f1a413ce2a"
+    },
+    {
+      "file": "sphere/Rigidity.lean",
+      "recorded_utc": "2026-12-21T09:18:16.000Z",
+      "source_sha256": "7e66d2812c981d24a5c50813ff7c7d9f3e9532fb24d014b034f1308fbaefb06c"
+    },
+    {
+      "file": "sphere/Uniform.lean",
+      "recorded_utc": "2026-12-21T09:18:16.000Z",
+      "source_sha256": "6d756585f381bc36899c2db42ebbeb49937a3a2766ec70e31abe1e89e16fb7f0"
+    },
+    {
+      "file": "rowband/Target.lean",
+      "recorded_utc": "2026-12-21T09:19:01.000Z",
+      "source_sha256": "1bedb8a18693afc5f1e3927f881ed682b816c236d26fcdaea52d74ad7d810870"
+    },
+    {
+      "file": "rowband/Proof.lean",
+      "recorded_utc": "2026-12-21T09:22:09.000Z",
+      "source_sha256": "1aa648d6b018b8cc083d05a033ebcef61dc81a25d3d3dc23576a0d4ec3527943"
+    }
+  ],
+  "formalization_effort": "persistent",
+  "formalization_model": "gpt-6.3-astra",
+  "literature_search_topics": [
+    "Myers and the exact joint-law compatibility question",
+    "spherical copulas, Gaussian kernels and the bivariate von Mises–Fisher family",
+    "contrastive representations, global precision, uniformity and identifiability",
+    "anchor methods for alignment of multimodal representations",
+    "finite-rank scores, approximation bounds and dimension obstructions",
+    "publicly indexed AI results, mathematical problem and proof archives"
+  ],
+  "problem": "FRL-026",
+  "question_source_pdf_sha256": "f17ab1d3eba8f483f817459f0e1be048f2f6b0f93084520f24bfe1b8e5631511",
+  "research": [
+    {
+      "effort": "persistent",
+      "environment": "Harbor, offline mathematics, no external retrieval",
+      "environment_image": "python@sha256:1475c4f5b6bcb7d35e57661d6f5d7429ec4041275633c15f2b49350ac898276d",
+      "finish_utc": "2026-12-20T21:54:29.662796Z",
+      "id": "FRL-026-research-1",
+      "initial_runner_exception": "RuntimeError",
+      "initial_runner_status": "incomplete",
+      "inputs_sha256": {
+        "assignment": "47b19f0709e038f21044a91d4371764e3e6ffd9c41ab8f60ea415302e6469e4f",
+        "question_packet": "70f432f12f510392a3d6ff5ba570ac0b664d3aca8aecab5f50720fbf30c9799e",
+        "question_source_pdf": "f17ab1d3eba8f483f817459f0e1be048f2f6b0f93084520f24bfe1b8e5631511"
+      },
+      "model": "gpt-6.3-astra",
+      "parent": null,
+      "parent_report_sha256": null,
+      "record_tree_sha256": "c71d666dc156cc0c522d5308f98b3200871647725034781b5387cdb788fbad48",
+      "report_sha256": "aa0528601f2f8558a02c0a61355a0a245cf2916faa5e7f8d2932045aa327c1e6",
+      "sampling_parameters": "Not independently recorded",
+      "saved_report_format_replay": true,
+      "saved_reports_sha256": [
+        "c67ba8dcf25208852083df94cab568d9c30f9cfb53448df79ef5d0a210db2ecd",
+        "aa0528601f2f8558a02c0a61355a0a245cf2916faa5e7f8d2932045aa327c1e6"
+      ],
+      "start_utc": "2026-12-20T21:03:57.219Z",
+      "turns": [
+        {
+          "sha256": {
+            "answer.json": "7e209996e8a82267eee46dd4b63eab3ebb278b6cd4bf627b8a59a54ffad6d65f",
+            "events.jsonl.gz": "8f66156070eeb6b8e61e41b5d1e87749d595e8707fa5cc362425503b45414aa6",
+            "prompt.md": "054133c0396a40c4fd3a047fc2a3f845f58b3538026141c454de2aef3f7e8916",
+            "request.json": "fe41a6de1d39e576b53e6ea1c695138625f3a3ec761f9c0adbf0cc6ac8dfa79d"
+          },
+          "stage": "report",
+          "start_utc": "2026-12-20T21:04:02.818Z"
+        },
+        {
+          "sha256": {
+            "answer.json": "2572895b3e379bc4dc2e5860eb9c68ee3bd2ca83c5696f396c8d90d80d87c969",
+            "events.jsonl.gz": "9f4b953e5c370c11872a6e9b9d47d8aed4f64485afdca9c6c74d52f3bd86b519",
+            "prompt.md": "83af392c900c34efceb7e41e48b2f70ea7f1f750e847ab2d79c83bd6bb5b7295",
+            "request.json": "98eb5a7132bd5dc5f740e453a480c58e5bdd4987939ad56640611b59b46c35d0"
+          },
+          "stage": "report",
+          "start_utc": "2026-12-20T21:14:07.034Z"
+        },
+        {
+          "sha256": {
+            "answer.json": "2ae53473fbbedb3fef28944e468e7f39aa15a3303e0580827059f75c2ddb6cbe",
+            "events.jsonl.gz": "52998cb3930d1769e90e8dbd724c3ddb576a63ef8506ea1ec27265be25386fe0",
+            "prompt.md": "4857f18601f21c523bf5f1acd0915e84d2d721f42568f7512b7f1a2fcff3b162",
+            "request.json": "f95c792846ebbf54c31e5e886ba84266a1971df61e7cf58f3f38eb66f5693eca"
+          },
+          "stage": "completion check",
+          "start_utc": "2026-12-20T21:52:22.347Z"
+        }
+      ],
+      "usage": {
+        "cached_input_tokens": 35169,
+        "input_tokens": 57726,
+        "output_tokens": 38522
+      },
+      "wall_limit_seconds": 10800
+    },
+    {
+      "effort": "persistent",
+      "environment": "Harbor, offline mathematics, no external retrieval",
+      "environment_image": "python@sha256:1475c4f5b6bcb7d35e57661d6f5d7429ec4041275633c15f2b49350ac898276d",
+      "finish_utc": "2026-12-21T02:58:10.614937Z",
+      "id": "FRL-026-research-2",
+      "initial_runner_exception": null,
+      "initial_runner_status": "format passed",
+      "inputs_sha256": {
+        "assignment": "47b19f0709e038f21044a91d4371764e3e6ffd9c41ab8f60ea415302e6469e4f",
+        "question_packet": "70f432f12f510392a3d6ff5ba570ac0b664d3aca8aecab5f50720fbf30c9799e",
+        "question_source_pdf": "f17ab1d3eba8f483f817459f0e1be048f2f6b0f93084520f24bfe1b8e5631511"
+      },
+      "model": "gpt-6.3-astra",
+      "parent": "FRL-026-research-1",
+      "parent_report_sha256": "aa0528601f2f8558a02c0a61355a0a245cf2916faa5e7f8d2932045aa327c1e6",
+      "record_tree_sha256": "ac933be6a58193c575d6b3b76fac2f22816c2ea2c9fd298a54d6a0b7aa59f026",
+      "report_sha256": "34d02de69c042702e0c19cd9a737c2c579c41536c2da2bf516961b51145ff845",
+      "sampling_parameters": "Not independently recorded",
+      "saved_report_format_replay": true,
+      "saved_reports_sha256": [
+        "34d02de69c042702e0c19cd9a737c2c579c41536c2da2bf516961b51145ff845"
+      ],
+      "start_utc": "2026-12-21T02:14:39.036Z",
+      "turns": [
+        {
+          "sha256": {
+            "answer.json": "df3c02d5a6002098be837023642d0f619fa99449ff7518c545e07fb56165f383",
+            "events.jsonl.gz": "f8d9581411fb8ea075a301d5d92c6925d389d771d84fbc6b3d862eab3c99a64c",
+            "prompt.md": "43cce6d6da819367396be957a6b5a8413ac6d35340ea32f049e43e698e9b9782",
+            "request.json": "be6c501fc73af6b0d02abee639468cd121a70f4f6299acff2bcf3b1be446eaec"
+          },
+          "stage": "report",
+          "start_utc": "2026-12-21T02:14:43.887Z"
+        },
+        {
+          "sha256": {
+            "answer.json": "ebe0126f67a77a01bbdf7138eb6c2a9edc7fac2d8abbb1f110033ccc69328d23",
+            "events.jsonl.gz": "2a3a1c04cf007376f12ecff09b743b1297af187f07ea59284c2336eb62323f21",
+            "prompt.md": "63f2d9fbb264aac6223d6ce03705ae09589084845fdf3cf157fcb69d01260219",
+            "request.json": "3fdf91a9e8ca49ff570107d367b16e9db29a09ac1b3f66ebb43ba9c2c342a3b9"
+          },
+          "stage": "completion check",
+          "start_utc": "2026-12-21T02:57:52.655Z"
+        }
+      ],
+      "usage": {
+        "cached_input_tokens": 22636,
+        "input_tokens": 53493,
+        "output_tokens": 33575
+      },
+      "wall_limit_seconds": 10800
+    }
+  ],
+  "review": [
+    {
+      "disposition": "refer priority and related identifiability results to human review",
+      "effort": "xhigh",
+      "final_response_sha256": "3a88bf23ec5edf7d9131b56c263ab55dee411ebac813aba260092d6bd3d840a6",
+      "finish_utc": "2026-12-21T09:17:19.000Z",
+      "model": "gpt-6.2-sol",
+      "stage": "independent prior-work search",
+      "start_utc": "2026-12-21T09:13:52.000Z"
+    },
+    {
+      "effort": "xhigh",
+      "final_response_sha256": "85053c63e60fb84fd5017d1c81bc98500c0ebccaea0ce8b067e501bd77688351",
+      "finish_utc": "2026-12-21T09:32:20.000Z",
+      "model": "gpt-6.2-sol",
+      "reviewed_manuscript_sha256": "c7c0834bc778e45dd0caa031325045f7b9600cf71d4723e5d38d989c07834189",
+      "stage": "scope and formal correspondence",
+      "start_utc": "2026-12-21T09:30:19.000Z"
+    },
+    {
+      "disposition": "accept",
+      "effort": "xhigh",
+      "final_response_sha256": "de05b10df8d6862842df804c0464e8b383ab285e994149ec32a123a6bdcee358",
+      "finish_utc": "2026-12-21T09:33:00.000Z",
+      "model": "gpt-6.2-sol",
+      "reviewed_sha256": {
+        "exercise.md": "c0530a9017e3c92f600d91bc63ec77d5e7e87f5cd647b3f2336f84c4e3dd43d2",
+        "lean/Solution.lean": "a4ed8d48ecc263bf4b21c5dd72d7505995f1e728e7b16df07ab09c8482faf8f6",
+        "manuscript.md": "543ebd02deedd884756a2f606b1c3a34bb5735ca1626a8e46e880d422f08bc5c",
+        "review/literature.md": "6487cc750ecde2135eafaaeefa2d97f21079988ee1a655eb84ab3bda0ed30bce",
+        "review/scope.md": "e382c9f5151075422e78c082951375601a5eca8050eb834a51196ffb3a349386",
+        "summary.md": "90928ab77f45b38e1da4f6a67d7f35ff8a3e0dc91bb83f0696928e73bcfe3ac1"
+      },
+      "stage": "confirmation after clarifying atoms and exceptional sets",
+      "start_utc": "2026-12-21T09:32:48.000Z"
+    }
+  ],
+  "version": 1
+}

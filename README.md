@@ -4,7 +4,7 @@
 
 Edition 2026.4 · Reviewed 21 Dec 2026
 
-The 46 questions come from the reinforcement learning literature. **34** have no listed answer, **9** have a FrontierRL Lean submission and **3** have an answer published elsewhere. The original question files preserve the literature review at the time of each revision.
+The 46 questions come from the reinforcement learning literature. **33** have no listed answer, **10** have a FrontierRL Lean submission and **3** have an answer published elsewhere. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -29,6 +29,12 @@ No. With exact evaluation and a divergent sum of nonnegative weights at each sta
 No. Six-state chains can mix exactly in three steps with a one-step squared row norm of 2 and arbitrarily large two-step singular concentration.
 
 [One-pager](solutions/FRL-025/v1/summary.md) · [Paper](solutions/FRL-025/v1/manuscript.md) · [Lean](solutions/FRL-025/v1/lean/Solution.lean) · [Prior work](solutions/FRL-025/v1/review/literature.md)
+
+[**FRL-026 · Recovering both encoders from present observations**](solutions/FRL-026/v1/) · Characterization
+
+A sphere fits exactly when a common matrix turns selected rows of the log density ratio and their correlations into valid encoders. The law fixes the dimension. A finite successor alphabet rules out an exact fit.
+
+[One-pager](solutions/FRL-026/v1/summary.md) · [Paper](solutions/FRL-026/v1/manuscript.md) · [Lean](solutions/FRL-026/v1/lean/Solution.lean) · [Prior work](solutions/FRL-026/v1/review/literature.md)
 
 [**FRL-027 · Linear regret from a rolling successor-feature window**](solutions/FRL-027/v1/) · Disproof
 
@@ -115,7 +121,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-023](questions/FRL-023/v1/) | [Can a different learning-rate schedule beat the Q-learning lower bound?](questions/FRL-023/v1/) | Optimization | [Lean submission](solutions/FRL-023/v1/) |
 | [FRL-024](questions/FRL-024/v1/) | [Do tied optimal actions prevent convergence of the modified actor?](questions/FRL-024/v1/) | Optimization | [Lean submission](solutions/FRL-024/v1/) |
 | [FRL-025](questions/FRL-025/v1/) | [Does a mixing bound control spectral concentration after twice as many steps?](questions/FRL-025/v1/) | Successor representations | [Lean submission](solutions/FRL-025/v1/) |
-| [FRL-026](questions/FRL-026/v1/) | [When can a sphere represent future states exactly?](questions/FRL-026/v1/) | Successor representations | Open question |
+| [FRL-026](questions/FRL-026/v1/) | [When can a sphere represent future states exactly?](questions/FRL-026/v1/) | Successor representations | [Lean submission](solutions/FRL-026/v1/) |
 | [FRL-027](questions/FRL-027/v1/) | [Can a learner reconsider its task after every step and keep the regret bound?](questions/FRL-027/v1/) | Successor representations | [Lean submission](solutions/FRL-027/v1/) |
 | [FRL-028](questions/FRL-028/v1/) | [Can a learner do without the identity of the updated spin?](questions/FRL-028/v1/) | Partial observability | Open question |
 | [FRL-029](questions/FRL-029/v1/) | [Can a controller learn without seeing the strength of a disturbance?](questions/FRL-029/v1/) | Partial observability | Open question |
