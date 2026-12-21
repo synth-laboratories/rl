@@ -404,6 +404,37 @@
   },
   {
     "authorship": "model-generated",
+    "checked_declarations": 9,
+    "claim": "Yes. A learner can match the optimal leading regret rate in polynomial time after a large polynomial startup. Lean checks the regret bound. The bit-time proof is written.",
+    "comparison": "The learner sees the whole state and action path and one total. It assumes independent rewards given that path. The proof allows unknown dynamics that change with the stage.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "OpenAI (GPT-6.3 Astra, GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-21",
+    "directory": "solutions/FRL-084/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-084",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-084/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "43868fc59b6ee87debde6f8a46a020d2ba119bd0c9bd8deffa4dee23d32ccd3d",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "4a553da8dc0415de99a59bdd36fe9dd8cce18cd87c19ca28515dcf6ac761650d",
+    "theorem": "FrontierRL.CreditResult.checkedObservedLeadingRate",
+    "title": "Efficient control from one score per episode",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Proof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
     "checked_declarations": 4,
     "claim": "A worse feature space is stable exactly when every action preserves it and each retained eigenvalue profile has a larger dot product with itself than with any distinct omitted profile.",
     "comparison": "The result covers the exact population flow with a shared orthonormal eigenbasis. Even two actions with nonnegative eigenvalues can support a stable space below the optimum.",

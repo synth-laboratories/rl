@@ -1,0 +1,114 @@
+{
+  "articles": {
+    "exercise.md": "7b36ce5eab94321dd5f9ec3ef5665bd2f4442005239763299e1c68ffe1a539ed",
+    "manuscript.md": "140df6b5855cb811455d0f1963662e6f01e553f287c531028b525f3b336a1fb0",
+    "review/literature.md": "1f811b033c8beae71987a708bc541a41d4c10846d5e7687fa88a089c0ddc08d1",
+    "review/scope.md": "833450e415152da103181eb6bef0b95d24b51e31560d63895f15508447a86998",
+    "summary.md": "65c09b3be8d16d1260854bba411c53ae19e58c67cb8747d6a4e2c6da3673849e"
+  },
+  "catalogue_sources_sha256": {
+    "aggregatecassel": "7480cfc9d7545637341aaa0712ae6eced486e8cc995625e6f8feb3ec316f0b95",
+    "aggregatelevy": "f2ff1b10c69f477831a68b99927765dd749d034f964480acc22352300f566ac3",
+    "trajectoryefroni": "7dd8b7000a95417a7b285a97d833c49e6939b22946c5c697576d6b252250b359",
+    "trajectoryzhang": "4a220f8601d4682ccfcd5c40744b94f2acb73d46480a9f6d9e81e2ffb7d4c10d"
+  },
+  "coverage": "Direct model-generated research by the project that selected this question. No blinded benchmark run. The record gives completed milestones and scope checks. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Separate AI verifier, isolated copy, pinned compiler and prebuilt imports. The nine axiom reports matched byte for byte. Dependencies were not rebuilt for this replay.",
+      "source_sha256": "4a553da8dc0415de99a59bdd36fe9dd8cce18cd87c19ca28515dcf6ac761650d"
+    },
+    "inputs": [
+      "c87533dd637ee114aae305bb0fa5207b0f8d4cf77e64c992e0ca39c2810a6f3c",
+      "368565caea38b92a2b4d96603afd26e60af12496941af5281e11e303a0b0a3d8",
+      "e24b9db36c8479d2b3cdae3e70aec1e07e8e70078e602f8f940af394b64f8037",
+      "cb032a6861a3cb958cfc6930947c38892a20286144b2579e49b967852d6469ff",
+      "bde0b6a3251739388a24b440b1a9693fe34b0a626c197097a7bed0e10fb8d4f2",
+      "e721a2416e8f85ee09fbb58cce00b8919dc4992cfb216b9ba52a384a37fcc474",
+      "d7f7c0a75c7f675251dd904d6c9347d0be5378fb4e5def5015f28a2240a579b6",
+      "39e734acae1c4ec0d93988c7969b840f9cbac18b17df99e80decaab2c0802158",
+      "64ede72ab235eae5e831f564ac6fc8b639b76509230dcb36db9ca3da34b7b03e",
+      "25dfe3d3b2d496c16bbad50848ba4b2aa622ec47d2c60bb04710efe04bcaccd7",
+      "09d0227fb43e8c9a5f3e0315c54c901c1421ca3a8a944e43c0a080bef637bca2",
+      "b9159079547d00c3d8856c8ec3e6aa4ae4ba41a4b8375477cd73a99c08de4dda"
+    ],
+    "released_source_sha256": "4a553da8dc0415de99a59bdd36fe9dd8cce18cd87c19ca28515dcf6ac761650d"
+  },
+  "models": {
+    "exposition": "gpt-6.3-astra",
+    "formalization": [
+      "gpt-6.3-astra",
+      "gpt-6.2-sol"
+    ],
+    "research": [
+      "gpt-6.3-astra",
+      "gpt-6.2-sol"
+    ],
+    "review": "gpt-6.2-sol"
+  },
+  "problem": "FRL-084",
+  "question_source_pdf_sha256": "4a220f8601d4682ccfcd5c40744b94f2acb73d46480a9f6d9e81e2ffb7d4c10d",
+  "research": [
+    {
+      "commit": "30fe00b429d423ca7be4f71935aa91a5b62a6027",
+      "file_sha256": "43868fc59b6ee87debde6f8a46a020d2ba119bd0c9bd8deffa4dee23d32ccd3d",
+      "recorded_utc": "2026-12-21T17:58:43+00:00",
+      "stage": "archived revision 1"
+    },
+    {
+      "stage": "written candidate",
+      "work": "From action-independent transitions to calibration, gap-constrained flow design and held-out residual estimation."
+    },
+    {
+      "stage": "statistical proof",
+      "work": "Check concentration and coverage on sequential observations, pass to arbitrary reward marginals and account for all episodes."
+    },
+    {
+      "stage": "observations and computation",
+      "work": "Check the terminal-label convention, finite reports and action draws, canonical rational optimizers and schedule bounds. Give a separate polynomial bit-time argument for the chronological implementation."
+    }
+  ],
+  "review": [
+    {
+      "assessment": "The algorithm is fixed before choosing the unknown instance. Its leading radius and polynomial threshold match revision 1. The terminal extension preserves path masses, tests involving the reward rows and expected returns. The finite reports describe one approximate score and a fresh shift.",
+      "date": "2026-12-21",
+      "limitations": "One-episode padding equivalence is formal. Its iteration on ordinary histories is explained in the scope review. The report rule is fixed across episodes. This reading checks the statement and does not certify the bit-time argument.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "statement"
+    },
+    {
+      "assessment": "The published method attains the rate with potentially exponential policy storage. Efficient guarantees located in adjacent work have different leading factors, models or confidence requirements. The stronger correlated-noise obstruction allows a shared disturbance across stages.",
+      "date": "2026-12-21",
+      "limitations": "The review covers selected primary sources and indexed follow-up, AI and formal searches. The proposed advance concerns the combined guarantee. The individual ingredients have predecessors and an equivalent result could have been missed.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "earlier work"
+    },
+    {
+      "assessment": "The chronological evaluator can cache the prefix success flag, each test oracle result and the design policy. The score denominator depends only on current observations. Fixing the constraints within each design, reducing objective locks and bounding the iterations control intermediate bit lengths even on unsuccessful histories.",
+      "date": "2026-12-21",
+      "limitations": "The cost argument uses an external polynomial-time exact rational linear programming theorem and a bounded-length input convention. Neither an executable LP solver nor an end-to-end Turing runtime theorem is part of the formalization.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "implementation"
+    },
+    {
+      "assessment": "The revised manuscript states the final-block concentration event for all successor coordinates and corrects the residual variance notation. The probability charges, displayed threshold and bit-time argument agree with the checked results. The junction example and six exercise answers use the stipulated information structure.",
+      "date": "2026-12-21",
+      "limitations": "An independent AI mathematical reader examined the manuscript, target, relevant Lean statements and companion documents. This reader did not verify the external literature or run the compiler. Human technical review is pending.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "mathematics and teaching"
+    }
+  ],
+  "version": 1
+}

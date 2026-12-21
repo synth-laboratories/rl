@@ -4,7 +4,7 @@
 
 Edition 2026.13 · Reviewed 21 Dec 2026
 
-The 275 questions come from the reinforcement learning literature. **258** have no listed answer, **14** have a FrontierRL Lean submission and **3** have an answer published elsewhere. The original question files preserve the literature review at the time of each revision.
+The 275 questions come from the reinforcement learning literature. **257** have no listed answer, **15** have a FrontierRL Lean submission and **3** have an answer published elsewhere. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -89,6 +89,12 @@ Yes. With strong feature coverage, least squares can reuse every recorded game. 
 Yes. Choosing the best scores is NP-hard even with three decisions, two actions and a two-step preview. One score table must resolve competing comparisons across the game.
 
 [One-pager](solutions/FRL-054/v1/summary.md) · [Paper](solutions/FRL-054/v1/manuscript.md) · [Lean](solutions/FRL-054/v1/lean/Solution.lean) · [Prior work](solutions/FRL-054/v1/review/literature.md)
+
+[**FRL-084 · Efficient control from one score per episode**](solutions/FRL-084/v1/) · Proof
+
+Yes. A learner can match the optimal leading regret rate in polynomial time after a large polynomial startup. Lean checks the regret bound. The bit-time proof is written.
+
+[One-pager](solutions/FRL-084/v1/summary.md) · [Paper](solutions/FRL-084/v1/manuscript.md) · [Lean](solutions/FRL-084/v1/lean/Solution.lean) · [Prior work](solutions/FRL-084/v1/review/literature.md)
 
 [**FRL-086 · A test for stable but suboptimal predictive features**](solutions/FRL-086/v1/) · Characterization
 
@@ -203,7 +209,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-081](questions/FRL-081/v1/) | [Can reusing the same trajectories save a horizon factor in policy evaluation?](questions/FRL-081/v1/) | Learning theory | Open question |
 | [FRL-082](questions/FRL-082/v1/) | [Can an offline learner use trajectories from a mix of policies?](questions/FRL-082/v1/) | Learning theory | Open question |
 | [FRL-083](questions/FRL-083/v1/) | [Can imitation avoid a horizon penalty if the model fits the expert’s values?](questions/FRL-083/v1/) | Imitation learning | Open question |
-| [FRL-084](questions/FRL-084/v1/) | [Can an efficient learner match optimal regret with one score per episode?](questions/FRL-084/v1/) | Learning theory | Open question |
+| [FRL-084](questions/FRL-084/v1/) | [Can an efficient learner match optimal regret with one score per episode?](questions/FRL-084/v1/) | Learning theory | [Lean submission](solutions/FRL-084/v1/) |
 | [FRL-085](questions/FRL-085/v1/) | [How many recordings suffice when two players act almost alike?](questions/FRL-085/v1/) | Representation learning | Open question |
 | [FRL-086](questions/FRL-086/v1/) | [Which predictive features can remain stable despite being suboptimal?](questions/FRL-086/v1/) | Representation learning | [Lean submission](solutions/FRL-086/v1/) |
 | [FRL-087](questions/FRL-087/v1/) | [Do optimal action values suffice when a short history reveals the state?](questions/FRL-087/v1/) | Partial observability | Open question |
