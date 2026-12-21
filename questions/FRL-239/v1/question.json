@@ -1,0 +1,129 @@
+{
+  "context": {
+    "label": "Original formulation · June 2020 preprint, p. 25",
+    "url": "https://arxiv.org/pdf/2006.04002v1#page=25"
+  },
+  "edition": "2026.12",
+  "posed": "2020-06-07",
+  "question": {
+    "boundary": "The input is a spatial point cloud with explicit boundary information. Learning the operator from policy trajectories or controlling the error between sample locations requires additional assumptions.",
+    "id": "FRL-239",
+    "lead": "Laplacian eigenfunctions can serve as basis functions for value approximation. Jiang and Harlim ask for spectral error bounds for a point-cloud method that handles a boundary by extrapolating to points outside it.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∣</mi><mover accent=\"true\"><mi>λ</mi><mo stretchy=\"true\">^</mo></mover><mo>−</mo><mi>λ</mi><mi mathvariant=\"normal\">∣</mi><mo>+</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi mathvariant=\"normal\">∣</mi><mi>z</mi><mi mathvariant=\"normal\">∣</mi><mo>=</mo><mn>1</mn></mrow></munder><mi mathvariant=\"normal\">∥</mi><mover accent=\"true\"><mi>u</mi><mo stretchy=\"true\">^</mo></mover><mo>−</mo><mi>z</mi><mi>u</mi><msub><mi mathvariant=\"normal\">∥</mi><mrow><msup><mi mathvariant=\"normal\">ℓ</mi><mi mathvariant=\"normal\">∞</mi></msup><mo stretchy=\"false\">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo stretchy=\"false\">)</mo></mrow></msub><mo>≤</mo><msub><mi>r</mi><mi>N</mi></msub><mo>→</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">|\\widehat\\lambda-\\lambda|+\\inf_{|z|=1}\\|\\widehat u-zu\\|_{\\ell^\\infty(X_i)}\\le r_N\\to0</annotation></semantics></math>",
+    "meaning": "Under what joint choice of bandwidth and ghost-point layers can Algorithm 5.1 provably return a corresponding eigenpair with the displayed error bound as the grid grows? Figure 19 motivates measuring maximum error over the sampled interior, including points next to the boundary. The simple eigenvalue, common normalization, phase alignment and full Gaussian kernel are editorial choices that specify one version of the authors’ question.",
+    "page": 30,
+    "paper": "ghostdiffusion",
+    "progress": [
+      {
+        "id": "FRL-239-E1",
+        "note": "The same linear-extrapolation variant has pointwise consistency on smooth inputs. The paper also gives time-stepping solution bounds and computes Dirichlet eigenpairs numerically for a one-dimensional example.",
+        "page": 7,
+        "paper": "parabolicghost",
+        "where": "Lemma 2.3, with Theorem 3.7 on p. 13 and Section 5 on p. 19"
+      },
+      {
+        "id": "FRL-239-E2",
+        "note": "An estimator based on a symmetric graph Laplacian and a discarded boundary strip gives rates for eigenvalues and for eigenvectors in empirical L² on the retained samples.",
+        "page": 28,
+        "paper": "spectralboundary",
+        "where": "Theorem E.1, with Theorem 4.1 on p. 8"
+      },
+      {
+        "id": "FRL-239-E3",
+        "note": "A truncated proximity graph with a cylindrical boundary gives two-sided comparisons to Dirichlet eigenvalues of nearby domains. These bounds concern eigenvalues and use a different boundary construction.",
+        "page": 3,
+        "paper": "cylindricaldirichlet",
+        "where": "Theorem 1.2 and Corollary 1.3"
+      },
+      {
+        "id": "FRL-239-E4",
+        "note": "The proto-value function framework gives the Dirichlet Laplace–Beltrami Green operator as an example for constructing and extending spectral features in continuous state spaces.",
+        "page": 44,
+        "paper": "continuouspvf",
+        "where": "Section 9.1, example (ii), with continuous-state basis construction on p. 17"
+      }
+    ],
+    "related": [
+      "FRL-086",
+      "FRL-151",
+      "FRL-156"
+    ],
+    "revision": 1,
+    "setup": "Take the semi-torus embedded by Equation (17) with a = 2, operator Δ in (51) and homogeneous Dirichlet conditions at both ends of the azimuthal angle. Use N samples on refining deterministic uniform grids in its two angles, counting the periodic endpoint once. The input is the embedded points, boundary labels and the first inward grid neighbor of each boundary point. Place K exterior points at successive multiples of each boundary secant step. On the augmented cloud, form the density-corrected, row-normalized Gaussian kernel P at bandwidth ε and use (P−I)/ε. Eliminate boundary and exterior values by zero boundary values and Algorithm 5.1’s linear extrapolation. For a fixed simple Dirichlet eigenvalue λ of Δ with eigenfunction u, scale the sampled u and the computed right eigenvector to unit empirical root-mean-square on the interior grid Xᵢ.",
+    "status": "Open question",
+    "tex": "|\\widehat\\lambda-\\lambda|+\\inf_{|z|=1}\\|\\widehat u-zu\\|_{\\ell^\\infty(X_i)}\\le r_N\\to0",
+    "title": "Can ghost-point diffusion maps recover Dirichlet eigenfunctions at a provable rate?",
+    "topic": "Representation learning",
+    "where": "Section 6, final open question, with Algorithm 5.1 on p. 25 and the semi-torus experiment on pp. 28–29",
+    "year": 2020
+  },
+  "source_versions": {
+    "continuouspvf": "2006-07-17",
+    "cylindricaldirichlet": "2026-03-12",
+    "ghostdiffusion": "2021-03-17",
+    "parabolicghost": "2021-05-28",
+    "spectralboundary": "2025-05-07"
+  },
+  "sources": {
+    "continuouspvf": {
+      "authors": [
+        "Sridhar Mahadevan",
+        "Mauro Maggioni"
+      ],
+      "edition": "University of Massachusetts Technical Report 2006-35",
+      "pages": 67,
+      "sha256": "2af662748dd68589167773b82085edf90a36cdde2a4098248bfafa91a7601d90",
+      "title": "Proto-value Functions: A Laplacian Framework for Learning Representation and Control in Markov Decision Processes",
+      "url": "https://all.cs.umass.edu/pubs/2006/mahadevan_m_TECH06-35.pdf",
+      "year": 2006
+    },
+    "cylindricaldirichlet": {
+      "authors": [
+        "Anusha Bhattacharya"
+      ],
+      "edition": "arXiv 2603.12371v1",
+      "pages": 12,
+      "sha256": "7b7981367d4c063faaa197de1daac693797ab53d33661522f0fc4cb34b5a726f",
+      "title": "Dirichlet Eigenvalue Approximation on Manifolds with Cylindrical Boundary",
+      "url": "https://arxiv.org/pdf/2603.12371v1",
+      "year": 2026
+    },
+    "ghostdiffusion": {
+      "authors": [
+        "Shixiao Willing Jiang",
+        "John Harlim"
+      ],
+      "edition": "arXiv 2006.04002v3",
+      "pages": 42,
+      "sha256": "51ec26d063ba43d9c7e5fe56ca5d99be8aef29cce48281b3fe81797412b85019",
+      "title": "Ghost Point Diffusion Maps for solving elliptic PDE’s on Manifolds with Classical Boundary Conditions",
+      "url": "https://arxiv.org/pdf/2006.04002v3",
+      "year": 2021
+    },
+    "parabolicghost": {
+      "authors": [
+        "Qile Yan",
+        "Shixiao Willing Jiang",
+        "John Harlim"
+      ],
+      "edition": "arXiv 2105.13835v1",
+      "pages": 26,
+      "sha256": "58e40cac020ffc57fd94fa49ec8f751fe33ff9c58187816f6313a6deb77f353c",
+      "title": "Kernel-based methods for Solving Time-Dependent Advection-Diffusion Equations on Manifolds",
+      "url": "https://arxiv.org/pdf/2105.13835v1",
+      "year": 2021
+    },
+    "spectralboundary": {
+      "authors": [
+        "J. Wilson Peoples",
+        "John Harlim"
+      ],
+      "edition": "arXiv 2110.06988v4",
+      "pages": 38,
+      "sha256": "845746c9fe6a504fd40bf3a32a24d048756587caec75d1578893df1bc578d1a5",
+      "title": "Spectral Convergence of Symmetrized Graph Laplacian on Manifolds with Boundary",
+      "url": "https://arxiv.org/pdf/2110.06988v4",
+      "year": 2025
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "context": {
+    "label": "July 2022 preprint, p. 9",
+    "url": "https://arxiv.org/pdf/2207.03109v1#page=9"
+  },
+  "edition": "2026.12",
+  "posed": "2022-07-07",
+  "question": {
+    "boundary": "The target concerns the product of statewise empirical marginals along a single continuing trajectory in an identical-interest game with observed joint actions.",
+    "id": "FRL-242",
+    "lead": "Smooth fictitious play uses randomization to keep learning the consequences of joint actions. Can a team gradually remove the smoothing while still reaching the exact equilibrium set?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>ϵ</mi><mi>n</mi></msub><mo>↓</mo><mn>0</mn><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi mathvariant=\"normal\">dist</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><msub><mi>x</mi><mi>n</mi></msub><mo separator=\"true\">,</mo><msub><mi mathvariant=\"script\">N</mi><mn>0</mn></msub><mo stretchy=\"false\">)</mo><mo>⟶</mo><mn>0</mn><mspace width=\"1em\"/><mtext>almost surely</mtext></mrow><annotation encoding=\"application/x-tex\">\\epsilon_n\\downarrow0,\\qquad\\operatorname{dist}(x_n,\\mathcal N_0)\\longrightarrow 0\\quad\\text{almost surely}</annotation></semantics></math>",
+    "meaning": "Which positive deterministic schedules decreasing to zero guarantee almost-sure convergence in distance to the unregularized stationary Nash set N₀ along one trajectory? A sufficient condition can specify its dependence on the game. Shared bounded reward feedback, common finite initial continuation estimates and fixed common defaults for as-yet unseen states and actions specify one case of the authors’ question.",
+    "page": 10,
+    "paper": "smoothfictplay",
+    "progress": [
+      {
+        "id": "FRL-242-E1",
+        "note": "For a fixed positive smoothing weight, the empirical action frequencies approach the set of regularized stationary equilibria almost surely.",
+        "page": 6,
+        "paper": "smoothfictplay",
+        "where": "Theorem 3.1"
+      },
+      {
+        "id": "FRL-242-E2",
+        "note": "An earlier asynchronous fictitious-play rule reaches the exact stationary equilibrium set almost surely in identical-interest ergodic games when players know the model.",
+        "page": 6,
+        "paper": "stochasticfictplay",
+        "where": "Theorem 4.1"
+      },
+      {
+        "id": "FRL-242-E3",
+        "note": "An episodic logit-Q variant in stochastic teams reaches team-optimal estimated play under its revision and step-size conditions. It learns joint-action values and uses a strategy supported on the most frequent joint actions.",
+        "page": 10,
+        "paper": "logitqteam",
+        "where": "Theorem 1 and Table 2"
+      },
+      {
+        "id": "FRL-242-E4",
+        "note": "A different Q-learning update with visitation-scaled softmax reaches a fixed-temperature approximate Nash set almost surely in Markov potential games while observing only own actions.",
+        "page": 8,
+        "paper": "visitationsoftmax",
+        "where": "Theorem 1"
+      }
+    ],
+    "related": [
+      "FRL-072",
+      "FRL-188",
+      "FRL-216"
+    ],
+    "revision": 1,
+    "setup": "Use a finite identical-interest game with discount δ in (0,1) and unknown rewards and transitions. For some fixed length, any joint-action sequence of that length takes any state to any target state with positive probability. Players see each state and joint action and a shared bounded reward with the correct conditional mean. Use MFP’s statewise empirical action marginals xₙ and empirical model. Players independently draw entropy-regularized best responses in the realized state. In every state use step β/(n+1) with fixed positive β to update continuation estimates toward the model’s Bellman return under the product of empirical marginals plus their weighted joint entropy. The return uses reward weight 1−δ and discount δ. Use εₙ in both updates.",
+    "status": "Open question",
+    "tex": "\\epsilon_n\\downarrow0,\\qquad\\operatorname{dist}(x_n,\\mathcal N_0)\\longrightarrow 0\\quad\\text{almost surely}",
+    "title": "Can smooth fictitious play approach exact equilibrium as exploration fades?",
+    "topic": "Learning theory",
+    "where": "Section 6, second open direction, with the discrete MFP rule on p. 6",
+    "year": 2022
+  },
+  "source_versions": {
+    "logitqteam": "2025-03-14",
+    "smoothfictplay": "2022-11",
+    "stochasticfictplay": "2022-07",
+    "visitationsoftmax": "2026-12-03"
+  },
+  "sources": {
+    "logitqteam": {
+      "authors": [
+        "Ahmed Said Donmez",
+        "Onur Unlu",
+        "Muhammed O. Sayin"
+      ],
+      "edition": "arXiv 2302.09806v4",
+      "pages": 35,
+      "sha256": "4069e80d1fabd7631c78fd7fb17d6e0b1d60394eb07306c8e8abed12cd4e97b0",
+      "title": "Logit-Q Dynamics for Efficient Learning in Stochastic Teams",
+      "url": "https://arxiv.org/pdf/2302.09806v4",
+      "year": 2025
+    },
+    "smoothfictplay": {
+      "authors": [
+        "Lucas Baudin",
+        "Rida Laraki"
+      ],
+      "edition": "NeurIPS 2022",
+      "pages": 14,
+      "sha256": "4b51756e92b7964c3551001d033b8f4ad6aea162b00940a79a6e6415499186d7",
+      "title": "Smooth Fictitious Play in Stochastic Games with Perturbed Payoffs and Unknown Transitions",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/7f7fa581cc8a1970a4332920cdf87395-Paper-Conference.pdf",
+      "year": 2022
+    },
+    "stochasticfictplay": {
+      "authors": [
+        "Lucas Baudin",
+        "Rida Laraki"
+      ],
+      "edition": "ICML 2022",
+      "pages": 27,
+      "sha256": "92e633a3f0bdfe7b72c62a6c89e91e58eb5bcbf4d0f0fe687a494742424e6395",
+      "title": "Fictitious Play and Best-Response Dynamics in Identical Interest and Zero-Sum Stochastic Games",
+      "url": "https://proceedings.mlr.press/v162/baudin22a/baudin22a.pdf",
+      "year": 2022
+    },
+    "visitationsoftmax": {
+      "authors": [
+        "Onur Ünlü",
+        "Eilyan Bitar",
+        "Francesca Parise"
+      ],
+      "edition": "NeurIPS 2026, arXiv 2612.06568v1",
+      "pages": 31,
+      "sha256": "943752abb4b99f5cb7ddbc1bc150da44569338768f6fef0ea8c0ec3f482628f6",
+      "title": "Decentralized Q-Learning in Markov Potential Games",
+      "url": "https://arxiv.org/pdf/2612.06568v1",
+      "year": 2026
+    }
+  }
+}

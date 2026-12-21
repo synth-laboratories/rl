@@ -1,0 +1,104 @@
+{
+  "context": {
+    "label": "Original formulation · September 2020 preprint, p. 7",
+    "url": "https://arxiv.org/pdf/2009.05986v1#page=7"
+  },
+  "edition": "2026.12",
+  "posed": "2020-09-13",
+  "question": {
+    "boundary": "Revealing the dependency sets or observing only the aggregate reward changes the information available to the learner.",
+    "id": "FRL-221",
+    "lead": "When each part of a world depends on only a few variables, a learner can exploit that structure if it knows which variables matter. How much more regret does it incur when the dependency sets are hidden?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">g</mi></mrow><mi>T</mi></msub><mo>≤</mo><mi>g</mi><mo stretchy=\"false\">(</mo><mi>N</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><mi>d</mi><mi>D</mi><mi>L</mi><msqrt><mrow><mi>W</mi><mi>T</mi></mrow></msqrt><mo>+</mo><mtext>lower-order terms</mtext><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi>g</mi><mo stretchy=\"false\">(</mo><mi>N</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>o</mi><mo stretchy=\"false\">(</mo><mi>N</mi><mo stretchy=\"false\">)</mo><mtext> up to logarithms</mtext></mrow><annotation encoding=\"application/x-tex\">\\mathrm{Reg}_T\\le g(N)\\,dDL\\sqrt{WT}+\\text{lower-order terms},\\qquad g(N)=o(N)\\ \\text{up to logarithms}</annotation></semantics></math>",
+    "meaning": "The authors ask whether the multiplier N in Theorem 1 is necessary. The display spells out a uniform upper-bound interpretation that holds with probability at least 1−δ and preserves the other leading factors. An improvement in the N factor should survive the logarithmic terms hidden in the benchmark. Lower-order terms refer to the dependence on T.",
+    "page": 7,
+    "paper": "unknownfactors",
+    "progress": [
+      {
+        "id": "FRL-221-E1",
+        "note": "The algorithm learns unknown reward and transition scopes while attaining a square-root-in-T bound whose worst-case coefficient includes the number of candidate scopes.",
+        "page": 7,
+        "paper": "unknownfactors",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-221-E2",
+        "note": "An expected-regret construction for supplied scopes forces exponential dependence on scope size. Its action space is unfactored and it leaves open the separate cost of searching unknown scopes.",
+        "page": 9,
+        "paper": "unknownfactors",
+        "where": "Theorem 3"
+      },
+      {
+        "id": "FRL-221-E3",
+        "note": "The comparable oracle-efficient frequentist bound has no scope-search multiplier when the reward and transition scopes are supplied.",
+        "page": 6,
+        "paper": "knownfactored",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-221-E4",
+        "note": "With scopes supplied, factor-specific connectivity and transition support can improve the leading regret term further.",
+        "page": 7,
+        "paper": "factoreddiameter",
+        "where": "Theorem 1"
+      }
+    ],
+    "related": [
+      "FRL-078",
+      "FRL-130",
+      "FRL-191"
+    ],
+    "revision": 1,
+    "setup": "Consider a continuing communicating MDP of diameter D with d state coordinates and n state–action coordinates. Given the current state and action, the next-state coordinates are independent. Each next-state law and each reward component in [0,1] depends on an unknown subset of at most m coordinates. The learner knows the coordinate domains and m, sees each reward component and the full next state, and may call a factored-MDP planning oracle. Let N be the number of m-element subsets, W the largest coordinate domain size and L the largest product of domain sizes over such a subset. Regret is T times the optimal average reward minus the sum of the per-step averages of realized reward components.",
+    "status": "Open question",
+    "tex": "\\mathrm{Reg}_T\\le g(N)\\,dDL\\sqrt{WT}+\\text{lower-order terms},\\qquad g(N)=o(N)\\ \\text{up to logarithms}",
+    "title": "Can the regret bound grow sublinearly in the number of possible dependency sets?",
+    "topic": "Learning theory",
+    "where": "Section 4.4, remark after Theorem 1",
+    "year": 2020
+  },
+  "source_versions": {
+    "factoreddiameter": "2021-04",
+    "knownfactored": "2020-12",
+    "unknownfactors": "2021-12"
+  },
+  "sources": {
+    "factoreddiameter": {
+      "authors": [
+        "Mohammad Sadegh Talebi",
+        "Anders Jonsson",
+        "Odalric-Ambrym Maillard"
+      ],
+      "edition": "AISTATS 2021",
+      "pages": 11,
+      "sha256": "0dfb971b1df791ed4d4c8b7108f4b472ce47c603024eff46a5ff3aa04f512ff5",
+      "title": "Improved Exploration in Factored Average-Reward MDPs",
+      "url": "https://proceedings.mlr.press/v130/talebi21a/talebi21a.pdf",
+      "year": 2021
+    },
+    "knownfactored": {
+      "authors": [
+        "Ziping Xu",
+        "Ambuj Tewari"
+      ],
+      "edition": "NeurIPS 2020",
+      "pages": 11,
+      "sha256": "63cc5575f767b7fe78d6d8f25e2591e5524a01b338ab86f4d34286abd5af1fac",
+      "title": "Reinforcement Learning in Factored MDPs: Oracle-Efficient Algorithms and Tighter Regret Bounds for the Non-Episodic Setting",
+      "url": "https://proceedings.neurips.cc/paper/2020/file/d3b1fb02964aa64e257f9f26a31f72cf-Paper.pdf",
+      "year": 2020
+    },
+    "unknownfactors": {
+      "authors": [
+        "Aviv Rosenberg",
+        "Yishay Mansour"
+      ],
+      "edition": "NeurIPS 2021",
+      "pages": 12,
+      "sha256": "28e321bea296ddad5eded7dc55b1545f6b8654ba5da6b9b5a91a0fabff05e6ed",
+      "title": "Oracle-Efficient Regret Minimization in Factored MDPs with Unknown Structure",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2021/file/5c936263f3428a40227908d5a3847c0b-Paper.pdf",
+      "year": 2021
+    }
+  }
+}

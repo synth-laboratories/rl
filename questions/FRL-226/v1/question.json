@@ -1,0 +1,124 @@
+{
+  "context": {
+    "label": "Original formulation · 2026 preprint, p. 11",
+    "url": "https://arxiv.org/pdf/2605.06474v1#page=11"
+  },
+  "edition": "2026.12",
+  "posed": "2026-05-07",
+  "question": {
+    "boundary": "Giving the analyst the logger's action probabilities permits a different class of estimators.",
+    "id": "FRL-226",
+    "lead": "A data collector may change its policy after each episode. Li and Jiang ask whether recursive reweighting can retain a leading error term without a penalty for the size or dimension of the value-function class.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∣</mi><mover accent=\"true\"><mi>J</mi><mo stretchy=\"true\">^</mo></mover><mo>−</mo><mi>J</mi><mo stretchy=\"false\">(</mo><mi>π</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">∣</mi><mtext> </mtext><mo>≲</mo><mtext> </mtext><msub><mi>B</mi><mi>n</mi></msub><mo>+</mo><msub><mi>V</mi><mi>max</mi><mo>⁡</mo></msub><msub><mi>W</mi><mi>n</mi></msub><msqrt><mrow><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>2</mn><mo stretchy=\"false\">(</mo><mi>H</mi><mo>+</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mi>n</mi></mrow></msqrt></mrow><annotation encoding=\"application/x-tex\">|\\widehat J-J(\\pi)|\\ \\lesssim\\ B_n+V_{\\max}W_n\\sqrt{\\log(2(H+1)/\\delta)/n}</annotation></semantics></math>",
+    "meaning": "Does a universal constant make this bound hold with probability at least 1−δ for every adaptive logger? Li and Jiang ask how to avoid explicit class complexity in the leading term. The display tests the stronger benchmark of retaining their independent-data guarantee, using exact minimization and their optional tie rule. The observed mismatch and norms may still depend on the classes.",
+    "page": 10,
+    "paper": "recursiveqmmr",
+    "progress": [
+      {
+        "id": "FRL-226-E1",
+        "note": "When episodes are independent, prefix-dependent weights yield a return error certificate using their observed mismatch and empirical norms. Its leading statistical term has no explicit class complexity.",
+        "page": 5,
+        "paper": "recursiveqmmr",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-226-E2",
+        "note": "A tabular estimator gives high-probability fixed-policy bounds under adaptive logging. Its guarantee uses visits and uncertainty at particular state-action pairs.",
+        "page": 6,
+        "paper": "adaptivelogging",
+        "where": "Theorems 3.1 and 3.3"
+      },
+      {
+        "id": "FRL-226-E3",
+        "note": "An adaptive scalar estimator has an asymptotically normal expansion under directional stability and convergence conditions, in a model with adaptive experiments and an outcome regression.",
+        "page": 7,
+        "paper": "directionalexperiment",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-226-E4",
+        "note": "A predictable doubly robust score gives an anytime-valid confidence sequence for a fixed policy under adaptive episodic logging. It uses the recorded logging probabilities and bounded overlap.",
+        "page": 7,
+        "paper": "anytimeepisodeope",
+        "where": "Theorem 1 and Assumption 1 on p. 6"
+      }
+    ],
+    "related": [
+      "FRL-082",
+      "FRL-146",
+      "FRL-147"
+    ],
+    "revision": 1,
+    "setup": "Use a layered H-stage MDP with a fixed dummy start and stage rewards in [0,Rₘₐₓ] and Vₘₐₓ = H Rₘₐₓ. Fix a target policy π and finite classes Fₕ containing its action values before collecting data. After each episode the logger may use the entire history to choose the next policy. Given n trajectories without logging probabilities, run Q-MMR (Algorithm 1, p. 4). At each stage minimize the worst absolute empirical moment mismatch over Fₕ and break ties by minimum Euclidean norm. Start with unit weights. Sum the stagewise average weighted rewards to estimate π’s return. Write Bₙ for the sum of the minimized mismatches and Wₙ for the sum of the root-mean-square weights, including the dummy start.",
+    "status": "Open question",
+    "tex": "|\\widehat J-J(\\pi)|\\ \\lesssim\\ B_n+V_{\\max}W_n\\sqrt{\\log(2(H+1)/\\delta)/n}",
+    "title": "Can recursive reweighting avoid a class-size penalty under adaptive logging?",
+    "topic": "Learning theory",
+    "where": "Section 5, first paragraph",
+    "year": 2026
+  },
+  "source_versions": {
+    "adaptivelogging": "2024-05-01",
+    "anytimeepisodeope": "2026-12-13",
+    "directionalexperiment": "2026-02-25",
+    "recursiveqmmr": "2026-10-23"
+  },
+  "sources": {
+    "adaptivelogging": {
+      "authors": [
+        "Sunil Madhow",
+        "Dan Qiao",
+        "Ming Yin",
+        "Yu-Xiang Wang"
+      ],
+      "edition": "arXiv 2306.14063v2",
+      "pages": 20,
+      "sha256": "6821bf7ea2d8e933d45a8844e48b1d7ec11befa7279c27e394ed989d69779c1a",
+      "title": "Offline Policy Evaluation for Reinforcement Learning with Adaptively Collected Data",
+      "url": "https://arxiv.org/pdf/2306.14063v2",
+      "year": 2024
+    },
+    "anytimeepisodeope": {
+      "authors": [
+        "Hongfu Gao",
+        "Dingzi Guo",
+        "Yiming Liu",
+        "Wang Zhou"
+      ],
+      "edition": "arXiv 2612.20518v1",
+      "pages": 30,
+      "sha256": "038296fe9f950f73ef8abcdba05950a96512c0dd78c394137c9dbd850d6fd174",
+      "title": "Anytime-Valid Off-Policy Evaluation for Large Language Models",
+      "url": "https://arxiv.org/pdf/2612.20518v1",
+      "year": 2026
+    },
+    "directionalexperiment": {
+      "authors": [
+        "Zikai Shen",
+        "Houssam Zenati",
+        "Nathan Kallus",
+        "Arthur Gretton",
+        "Koulik Khamaru",
+        "Aurélien Bibaut"
+      ],
+      "edition": "arXiv 2602.21478v1",
+      "pages": 34,
+      "sha256": "a76a694f496bc56e725c04406786f7e7880d7b47c38175d7b3deacdda4104692",
+      "title": "Efficient Inference after Directionally Stable Adaptive Experiments",
+      "url": "https://arxiv.org/pdf/2602.21478v1",
+      "year": 2026
+    },
+    "recursiveqmmr": {
+      "authors": [
+        "Xiang Li",
+        "Nan Jiang"
+      ],
+      "edition": "arXiv 2605.06474v3",
+      "pages": 41,
+      "sha256": "f32f610d14cd229715f0d0dfe57af8898cb25045c7526c3c076803687ed77f28",
+      "title": "Q-MMR: Off-Policy Evaluation via Recursive Reweighting and Moment Matching",
+      "url": "https://arxiv.org/pdf/2605.06474v3",
+      "year": 2026
+    }
+  }
+}

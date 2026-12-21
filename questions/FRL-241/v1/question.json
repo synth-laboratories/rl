@@ -1,0 +1,106 @@
+{
+  "context": {
+    "label": "June 2025 preprint, p. 12",
+    "url": "https://arxiv.org/pdf/2506.16736v1#page=12"
+  },
+  "edition": "2026.12",
+  "posed": "2025-06-20",
+  "question": {
+    "boundary": "The guarantee concerns the empirical average of this simultaneous full-vector update, and every response after initialization is a pure maximizer.",
+    "id": "FRL-241",
+    "lead": "Each player repeats the action favored by its payoff history, giving the most recent round extra weight. Can this small change keep the two players’ combined regret bounded indefinitely?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>T</mi><mo>≥</mo><mn>1</mn></mrow></munder><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msub><mi>R</mi><mn>1</mn></msub><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo>+</mo><msub><mi>R</mi><mn>2</mn></msub><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo>&lt;</mo><mi mathvariant=\"normal\">∞</mi></mrow><annotation encoding=\"application/x-tex\">\\sup_{T\\ge1}\\bigl(R_1(T)+R_2(T)\\bigr)&lt;\\infty</annotation></semantics></math>",
+    "meaning": "Is the sum bounded as T grows for every fixed finite game, any starting pair and any sequence of legal tie choices? The bound may depend on the game. Round zero seeds the update. The sum is T times the duality gap of the empirical pair from rounds 1 through T.",
+    "page": 9,
+    "paper": "optimisticfictplay",
+    "progress": [
+      {
+        "id": "FRL-241-E1",
+        "note": "The total regret stays bounded in every two-by-two game with a unique interior Nash equilibrium, with arbitrary tie breaking. The larger games measured on p. 9 give empirical evidence.",
+        "page": 4,
+        "paper": "optimisticfictplay",
+        "where": "Theorem 3.1"
+      },
+      {
+        "id": "FRL-241-E2",
+        "note": "Alternating fictitious play without the extra payoff vector incurs alternating regret of order at least √T in matching pennies for an irrational initial row probability between 3/4 and 1. Its payoff timing and regret definition differ from simultaneous play.",
+        "page": 5,
+        "paper": "optimisticfictplay",
+        "where": "Theorem 3.2 and Appendix D, Definition D.2"
+      },
+      {
+        "id": "FRL-241-E3",
+        "note": "For every integer k at least two, classical simultaneous fictitious play has a finite game with duality gap of order T to the power −1/k after a prescribed common first move and unique subsequent best responses. The authors formalized the construction in Lean.",
+        "page": 4,
+        "paper": "slowfictitiousplay",
+        "where": "Theorem 1.1"
+      },
+      {
+        "id": "FRL-241-E4",
+        "note": "A multiplicative optimism rule attains bounded individual external regrets in all finite games with exact utility vectors under self-play. Its strategy is a smooth mixed response based on past centered utilities.",
+        "page": 12,
+        "paper": "multiplicativeoptimism",
+        "where": "Theorem 2.4, with Algorithm 1 on p. 10"
+      }
+    ],
+    "related": [
+      "FRL-060",
+      "FRL-101",
+      "FRL-216"
+    ],
+    "revision": 1,
+    "setup": "Let A be any finite two-player zero-sum payoff matrix, with row payoff xᵀAy and column payoff −xᵀAy. Start with zero scores and any mixed pair x₀, y₀. After each simultaneous round t the players see the exact vectors Ayₜ and −Aᵀxₜ. Each adds its vector to its score. For round t+1 it plays a pure action maximizing that score plus one extra copy of the latest vector. The extra copy affects only action choice. A tie may be resolved by any rule, including an adaptive or randomized one. Write Rᵢ(T) for player i’s external regret over rounds 1 through T against its best fixed action in hindsight.",
+    "status": "Open question",
+    "tex": "\\sup_{T\\ge1}\\bigl(R_1(T)+R_2(T)\\bigr)<\\infty",
+    "title": "Does optimistic fictitious play keep total regret bounded in every finite zero-sum game?",
+    "topic": "Learning theory",
+    "where": "Limitations, with Definition 2.3 and Remark 2.2 on p. 4",
+    "year": 2025
+  },
+  "source_versions": {
+    "multiplicativeoptimism": "2026-09-18",
+    "optimisticfictplay": "2025-12",
+    "slowfictitiousplay": "2026-11-03"
+  },
+  "sources": {
+    "multiplicativeoptimism": {
+      "authors": [
+        "Ashkan Soleymani",
+        "Georgios Piliouras"
+      ],
+      "edition": "arXiv 2609.21976v1",
+      "pages": 61,
+      "sha256": "d540cfd1c08f4f723172af776fac6d7f8c2dd4c1c986b346cc7d4c4d1e8a172d",
+      "title": "Multiplicative Optimism for Constant Regret in Games",
+      "url": "https://arxiv.org/pdf/2609.21976v1",
+      "year": 2026
+    },
+    "optimisticfictplay": {
+      "authors": [
+        "John Lazarsfeld",
+        "Georgios Piliouras",
+        "Ryann Sim",
+        "Stratis Skoulakis"
+      ],
+      "edition": "NeurIPS 2025",
+      "pages": 36,
+      "sha256": "1baa6ecaa9480aa4db666356757e7ab37d712fb53fc1f99c7f18bfab702264ca",
+      "title": "Optimism Without Regularization: Constant Regret in Zero-Sum Games",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/b0323c5f6b91f1c4d3b03c578d560674-Paper-Conference.pdf",
+      "year": 2025
+    },
+    "slowfictitiousplay": {
+      "authors": [
+        "Jacob Abernethy",
+        "John Lazarsfeld",
+        "Andre Wibisono"
+      ],
+      "edition": "arXiv 2610.08768v2",
+      "pages": 77,
+      "sha256": "3953fb95bc4e575449248899def9690ddacff3fe1e5757a1d4560b98c96f15d4",
+      "title": "Arbitrarily Slow Polynomial Convergence of Fictitious Play",
+      "url": "https://arxiv.org/pdf/2610.08768v2",
+      "year": 2026
+    }
+  }
+}

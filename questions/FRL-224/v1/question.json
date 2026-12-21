@@ -1,0 +1,120 @@
+{
+  "context": {
+    "label": "Original formulation · July 15, 2025 dissertation, p. 54",
+    "url": "https://escholarship.org/content/qt0dv6h80k/qt0dv6h80k.pdf#page=54"
+  },
+  "edition": "2026.12",
+  "posed": "2025-07-15",
+  "question": {
+    "boundary": "The learner observes all states and actions in each demonstration, begins with known dynamics and returns a deterministic policy.",
+    "id": "FRL-224",
+    "lead": "When the expert is optimal, its chosen actions rule out some hidden reward functions. Can a learner use that information to imitate it at a rate that scales linearly with the horizon?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi mathvariant=\"double-struck\">E</mi><mi>D</mi></msub><mo stretchy=\"false\">[</mo><msub><mi>J</mi><mi>r</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>π</mi><mi>E</mi></msub><mo stretchy=\"false\">)</mo><mo>−</mo><msub><mi>J</mi><mi>r</mi></msub><mo stretchy=\"false\">(</mo><msub><mover accent=\"true\"><mi>π</mi><mo stretchy=\"true\">^</mo></mover><mi>D</mi></msub><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo><mo>≤</mo><msub><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mrow><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"script\">S</mi><mi mathvariant=\"normal\">∣</mi><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"script\">A</mi><mi mathvariant=\"normal\">∣</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>H</mi><mi mathvariant=\"normal\">/</mi><mi>N</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\mathbb E_D[J_r(\\pi_E)-J_r(\\widehat\\pi_D)]\\le\\widetilde O_{|\\mathcal S|,|\\mathcal A|}(H/N)</annotation></semantics></math>",
+    "meaning": "Does the displayed expected gap hold for Algorithm 5 on all such MDPs? The expectation is over the demonstrations at a fixed true reward. The bound holds the state and action counts fixed and allows logarithmic factors in H and N. A fixed deterministic rule for choosing among minimizers makes the policy output explicit.",
+    "page": 55,
+    "paper": "expertthesis",
+    "progress": [
+      {
+        "id": "FRL-224-E1",
+        "note": "The dissertation establishes this rate for the four-state family in Figure 4.1, where the sole branching decision has two actions and the following states each have one.",
+        "page": 56,
+        "paper": "expertthesis",
+        "where": "Theorem 4.3.1"
+      },
+      {
+        "id": "FRL-224-E2",
+        "note": "Specialized learners give a near-linear horizon bound on the original four-state family and a horizon-independent bound with three states and terminal rewards.",
+        "page": 10,
+        "paper": "imitates",
+        "where": "Theorem 4 and Corollary 1"
+      },
+      {
+        "id": "FRL-224-E3",
+        "note": "Mimic-MD obtains a worst-case bound of order H to the three-halves over N at fixed state count with known transitions and arbitrary deterministic experts.",
+        "page": 8,
+        "paper": "fundamentallimitsil",
+        "where": "Theorems 4.1–4.2"
+      },
+      {
+        "id": "FRL-224-E4",
+        "note": "With entropy regularization and a linear reward model, an inverse learner attains an inverse-sample excess trajectory KL bound under curvature and moment assumptions.",
+        "page": 7,
+        "paper": "fastinverse",
+        "where": "Theorem 4.4"
+      }
+    ],
+    "related": [
+      "FRL-031",
+      "FRL-051",
+      "FRL-069"
+    ],
+    "revision": 1,
+    "setup": "Take a finite tabular H-step MDP with known initial law and known stage-dependent transitions. The stage rewards r lie in [0,1] and are hidden. The learner sees only N independent full state-action trajectories D from a deterministic Markov expert optimal for r. Let B(D) contain the deterministic Markov policies matching every demonstrated action at its state and stage. Let R(D) contain every bounded stage-reward table for which some policy in B(D) attains the optimal return from the initial law. Algorithm 5 chooses a policy in B(D) minimizing its worst-case shortfall from the optimal return over R(D). Use J_r for expected cumulative reward under the true reward table.",
+    "status": "Conjecture",
+    "tex": "\\mathbb E_D[J_r(\\pi_E)-J_r(\\widehat\\pi_D)]\\le\\widetilde O_{|\\mathcal S|,|\\mathcal A|}(H/N)",
+    "title": "Can minimax imitation of an optimal expert scale linearly with horizon?",
+    "topic": "Imitation learning",
+    "where": "Section 4.3, Equations (4.7)–(4.8) and Algorithm 5 on p. 56",
+    "year": 2025
+  },
+  "source_versions": {
+    "expertthesis": "2025-07-17",
+    "fastinverse": "2026-08-06",
+    "fundamentallimitsil": "2020-12",
+    "imitates": "2021-02-25"
+  },
+  "sources": {
+    "expertthesis": {
+      "authors": [
+        "Nived Rajaraman"
+      ],
+      "edition": "UC Berkeley dissertation, 2025",
+      "pages": 185,
+      "sha256": "bca5c6139e97e7aa79aeaadc03abed00591c7da5090153164cdb9c1f88c0310e",
+      "title": "Bridging Demonstrations and Decisions: Theory and Algorithms for Provable Imitation Learning",
+      "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2025/Archive/EECS-2025-142.pdf",
+      "year": 2025
+    },
+    "fastinverse": {
+      "authors": [
+        "Andreas Schlaginhaufen",
+        "Maryam Kamgarpour"
+      ],
+      "edition": "arXiv 2605.14599v2",
+      "pages": 44,
+      "sha256": "11ff9bcef3c0815154f97e837fbb5c042554010102fcd7a9347dab3091cb14c1",
+      "title": "Fast Rates for Inverse Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2605.14599v2",
+      "year": 2026
+    },
+    "fundamentallimitsil": {
+      "authors": [
+        "Nived Rajaraman",
+        "Lin F. Yang",
+        "Jiantao Jiao",
+        "Kannan Ramchandran"
+      ],
+      "edition": "NeurIPS 2020",
+      "pages": 11,
+      "sha256": "6d373e96e17feb850bbb6a4c905f6323bb472d2a485c331c0e02f2034b8d369e",
+      "title": "Toward the Fundamental Limits of Imitation Learning",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2020/file/1e7875cf32d306989d80c14308f3a099-Paper.pdf",
+      "year": 2020
+    },
+    "imitates": {
+      "authors": [
+        "Nived Rajaraman",
+        "Yanjun Han",
+        "Lin F. Yang",
+        "Kannan Ramchandran",
+        "Jiantao Jiao"
+      ],
+      "edition": "arXiv 2102.12948v1",
+      "pages": 30,
+      "sha256": "c4e2dcb56d59bbe50b58798ec263e178eb00d5e95e8902f93a21291dea114674",
+      "title": "Provably Breaking the Quadratic Error Compounding Barrier in Imitation Learning, Optimally",
+      "url": "https://arxiv.org/pdf/2102.12948v1",
+      "year": 2021
+    }
+  }
+}

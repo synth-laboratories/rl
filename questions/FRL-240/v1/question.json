@@ -1,0 +1,110 @@
+{
+  "context": {
+    "label": "November 2023 preprint, p. 11",
+    "url": "https://arxiv.org/pdf/2311.00676v1#page=11"
+  },
+  "edition": "2026.12",
+  "posed": "2023-11-01",
+  "question": {
+    "boundary": "The question concerns the current strategy pair under the original full prediction rule, with exact action values and a fixed payoff matrix.",
+    "id": "FRL-240",
+    "lead": "Predictive regret matching updates one player before the other. Does the strategy pair they actually play approach an equilibrium in every two-player zero-sum matrix game?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>t</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mrow><mo fence=\"true\">(</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>y</mi></munder><msubsup><mi>x</mi><mi>t</mi><mi mathvariant=\"normal\">⊤</mi></msubsup><mi>A</mi><mi>y</mi><mo>−</mo><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mi>x</mi></munder><msup><mi>x</mi><mi mathvariant=\"normal\">⊤</mi></msup><mi>A</mi><msub><mi>y</mi><mi>t</mi></msub><mo fence=\"true\">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">\\lim_{t\\to\\infty}\\left(\\max_y x_t^\\top A y-\\min_x x^\\top A y_t\\right)=0</annotation></semantics></math>",
+    "meaning": "Does alternating predictive regret matching plus have vanishing duality gap at the last iterate for every fixed matrix A, and what rate does it attain? The extrema range over mixed strategies. Uniform initialization specializes Algorithm 8 to the start in the paper’s experiments. The uniform fallback specifies how to normalize a zero vector.",
+    "page": 10,
+    "paper": "lastregretmatching",
+    "progress": [
+      {
+        "id": "FRL-240-E1",
+        "note": "Halving the prediction or modifying the regret update to keep its norm from decreasing gives convergence of the played pair to a single equilibrium and an order 1/√T best-iterate gap.",
+        "page": 18,
+        "paper": "alternatingmatching",
+        "where": "Theorem 7.5, with average-iterate bounds in Section 5"
+      },
+      {
+        "id": "FRL-240-E2",
+        "note": "On the same three-action game, the alternating predictive variant approaches equilibrium in simulations while gaps persist for three other variants over the plotted horizon. Separate extragradient and smoothed updates have convergence proofs.",
+        "page": 5,
+        "paper": "lastregretmatching",
+        "where": "Section 3, Figure 1, and Sections 4–5"
+      },
+      {
+        "id": "FRL-240-E3",
+        "note": "For multiplier one, a prescribed utility sequence makes the learner’s plays move indefinitely with bounded alternating regret and bounded utility variation. This defeats a sufficient regret condition for a single learner.",
+        "page": 15,
+        "paper": "alternatingmatching",
+        "where": "Proposition 6.1 at multiplier one"
+      },
+      {
+        "id": "FRL-240-E4",
+        "note": "A scale-invariant variant with increasing regret norm has a linear last-iterate certificate once a trajectory falls below its stability threshold, under the paper’s equilibrium-face assumptions.",
+        "page": 9,
+        "paper": "singlecallrm",
+        "where": "Theorem 12"
+      }
+    ],
+    "related": [
+      "FRL-099",
+      "FRL-100",
+      "FRL-188"
+    ],
+    "revision": 1,
+    "setup": "In a finite two-player zero-sum game, the row player minimizes xᵀAy and the column player maximizes it. Start with zero accumulated regret and uniform strategies. In each round, compute the row player’s gains from switching to each pure action at the current pair. Add the gains to its stored regret and clip at zero. To play its next strategy, add the same gains again, clip again and normalize by the sum, using the uniform strategy when the sum is zero. Carry only the first clipped result forward as regret. Do the same for the column player, using the new row strategy to compute its gains. Let xₜ and yₜ be the strategies after both updates.",
+    "status": "Open question",
+    "tex": "\\lim_{t\\to\\infty}\\left(\\max_y x_t^\\top A y-\\min_x x^\\top A y_t\\right)=0",
+    "title": "Does predictive regret matching converge when the players update in turn?",
+    "topic": "Optimization",
+    "where": "Section 7, Conclusion, and Algorithm 8 on p. 14",
+    "year": 2023
+  },
+  "source_versions": {
+    "alternatingmatching": "2026-11-02",
+    "lastregretmatching": "2025-04",
+    "singlecallrm": "2026-11-26"
+  },
+  "sources": {
+    "alternatingmatching": {
+      "authors": [
+        "Anh Duc Nguyen",
+        "Ioannis Anagnostides",
+        "Brian Hu Zhang",
+        "Tuomas Sandholm"
+      ],
+      "edition": "arXiv 2611.02521v1",
+      "pages": 67,
+      "sha256": "a548ec7f5eee5e0943dc542ed90631b2a4becac4239fce03889945e173231664",
+      "title": "On the Convergence of Alternating Regret Matching Algorithms",
+      "url": "https://arxiv.org/pdf/2611.02521v1",
+      "year": 2026
+    },
+    "lastregretmatching": {
+      "authors": [
+        "Yang Cai",
+        "Gabriele Farina",
+        "Julien Grand-Clément",
+        "Christian Kroer",
+        "Chung-Wei Lee",
+        "Haipeng Luo",
+        "Weiqiang Zheng"
+      ],
+      "edition": "ICLR 2025",
+      "pages": 28,
+      "sha256": "d5e7b39620b609b9490323e7fccdaf03bc5f9dffe6da9b5aca52eaaf0b0e8035",
+      "title": "Last-Iterate Convergence Properties of Regret-Matching Algorithms in Games",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/7c20cba1f6aeeb219f9f9cbdde5c7382-Paper-Conference.pdf",
+      "year": 2025
+    },
+    "singlecallrm": {
+      "authors": [
+        "Boning Li",
+        "Longbo Huang"
+      ],
+      "edition": "arXiv 2611.36410v1",
+      "pages": 49,
+      "sha256": "ac98ba97533eeac1f57de25c3fcbb9a9e1f77aa76c818d646072d97c5b1e1942",
+      "title": "Linear Last-Iterate Convergence of Single-Call Scale-Invariant Regret Matching",
+      "url": "https://arxiv.org/pdf/2611.36410v1",
+      "year": 2026
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "context": {
+    "label": "Original removal question · arXiv v2, p. 13",
+    "url": "https://arxiv.org/pdf/2105.06347v2#page=13"
+  },
+  "edition": "2026.12",
+  "posed": "2021-10-21",
+  "question": {
+    "boundary": "The target is a fixed-budget spectral-distance guarantee that depends polynomially only on the tolerance and the smallest reference stationary mass.",
+    "id": "FRL-236",
+    "lead": "A simulator and a real system may spend different fractions of time in the same states. Can a single fixed-policy trajectory detect a transition mismatch with a budget set by the simulator’s least visited state?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>m</mi><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mfrac><mn>1</mn><mrow><msup><mi>ε</mi><mn>4</mn></msup><msub><mover accent=\"true\"><mi>π</mi><mo>ˉ</mo></mover><mo>∗</mo></msub></mrow></mfrac><mo fence=\"true\">)</mo></mrow><mspace width=\"1em\"/><mtext>for </mtext><mi>P</mi><mo>=</mo><mover accent=\"true\"><mi>P</mi><mo>ˉ</mo></mover><mtext> vs. </mtext><mn>1</mn><mo>−</mo><mi>ρ</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mo stretchy=\"false\">(</mo><msqrt><mrow><msub><mi>P</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mover accent=\"true\"><mi>P</mi><mo>ˉ</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></msqrt><msub><mo stretchy=\"false\">)</mo><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo fence=\"true\">)</mo></mrow><mo>≥</mo><mi>ε</mi></mrow><annotation encoding=\"application/x-tex\">m= \\widetilde O\\!\\left(\\frac{1}{\\varepsilon^4\\bar\\pi_*}\\right)\\quad\\text{for }P=\\bar P\\ \\text{vs.}\\ 1-\\rho\\!\\left((\\sqrt{P_{ij}\\bar P_{ij}})_{ij}\\right)\\ge\\varepsilon</annotation></semantics></math>",
+    "meaning": "Fried and Wolfer ask whether the stationary-closeness assumption can be dropped. The displayed bound makes explicit an editorial reading of that question. Can a polynomial-time tester retain the sample bound of Theorem 3.1 up to logarithmic factors? Known tests without closeness can use larger budgets involving reference hitting or mixing times.",
+    "page": 9,
+    "paper": "revidentity",
+    "progress": [
+      {
+        "id": "FRL-236-E1",
+        "note": "A polynomial-time tester achieves the displayed bound when each stationary mass ratio π(i)/π̄(i) differs from one by at most ε/2.",
+        "page": 2,
+        "paper": "revidentity",
+        "where": "Theorem 3.1"
+      },
+      {
+        "id": "FRL-236-E2",
+        "note": "If both mixing times are bounded by a supplied T, thinning the path yields a tester using order Td/ε steps up to logarithmic factors, without a stationary-closeness requirement.",
+        "page": 2,
+        "paper": "revidentity",
+        "where": "Remark 3.2(3)"
+      },
+      {
+        "id": "FRL-236-E3",
+        "note": "A reduction to symmetric chains preserves the test distance with shared transition support and one common rational stationary law. The analyzed bound scales with the denominator of that law.",
+        "page": 3,
+        "paper": "geometricidentity",
+        "where": "Theorem 3.1 and assumptions (A.1)–(B.2), with the denominator dependence on p. 5"
+      },
+      {
+        "id": "FRL-236-E4",
+        "note": "For an ergodic reference, a rowwise test also handles spectral separation by a metric reduction. Its budget uses the maximum of a reference-mixing term and a term with the square root of the state count.",
+        "page": 3,
+        "paper": "identitynorm",
+        "where": "Theorem 4.1 and Remark 4.1, using Lemma 8.1 and Remark 8.1 on p. 8"
+      }
+    ],
+    "related": [
+      "FRL-009",
+      "FRL-162",
+      "FRL-180"
+    ],
+    "revision": 1,
+    "setup": "The tester knows the transition matrix P̄ of an irreducible reversible Markov chain on d states. It observes one trajectory of fixed length m from an unknown irreducible reversible P on the same states, with arbitrary initial state and without resets. Write π and π̄ for the stationary laws and π̄* for the smallest mass under π̄. For ε in (0,1), distinguish equality from a distance of at least ε with success probability at least 3/5 in each promised case. The distance is one minus the spectral radius of the matrix with entries √(Pᵢⱼ P̄ᵢⱼ). The tester receives no bound on the unknown chain’s mixing time, and π may differ arbitrarily from π̄.",
+    "status": "Open question",
+    "tex": "m= \\widetilde O\\!\\left(\\frac{1}{\\varepsilon^4\\bar\\pi_*}\\right)\\quad\\text{for }P=\\bar P\\ \\text{vs.}\\ 1-\\rho\\!\\left((\\sqrt{P_{ij}\\bar P_{ij}})_{ij}\\right)\\ge\\varepsilon",
+    "title": "Can reversible identity testing keep its sample bound when stationary laws differ?",
+    "topic": "Markov chains",
+    "where": "Section 8, final paragraph, with Theorem 3.1 on p. 2 and Definition 4.2 on p. 4",
+    "year": 2021
+  },
+  "source_versions": {
+    "geometricidentity": "2023-02-16",
+    "identitynorm": "2020-08",
+    "revidentity": "2022-05-03"
+  },
+  "sources": {
+    "geometricidentity": {
+      "authors": [
+        "Geoffrey Wolfer",
+        "Shun Watanabe"
+      ],
+      "edition": "arXiv 2302.08059v1",
+      "pages": 6,
+      "sha256": "598123702db7d5cc40bb6df5a790f351b1f1271196f02e0756c8051da1daf2a8",
+      "title": "A Geometric Reduction Approach for Identity Testing of Reversible Markov Chains",
+      "url": "https://arxiv.org/pdf/2302.08059v1",
+      "year": 2023
+    },
+    "identitynorm": {
+      "authors": [
+        "Geoffrey Wolfer",
+        "Aryeh Kontorovich"
+      ],
+      "edition": "AISTATS 2020",
+      "pages": 10,
+      "sha256": "10421859b58a619b9837ec4167ef0e6598d4ce8a53120a30cd2d385e9fb9e9b3",
+      "title": "Minimax Testing of Identity to a Reference Ergodic Markov Chain",
+      "url": "https://proceedings.mlr.press/v108/wolfer20a/wolfer20a.pdf",
+      "year": 2020
+    },
+    "revidentity": {
+      "authors": [
+        "Sela Fried",
+        "Geoffrey Wolfer"
+      ],
+      "edition": "AISTATS 2022",
+      "pages": 20,
+      "sha256": "e9edf38211fee8b4eaa1ee7654c1315b098648d9f38116c9fd8efb95f93d368d",
+      "title": "Identity Testing of Reversible Markov Chains",
+      "url": "https://proceedings.mlr.press/v151/fried22a/fried22a.pdf",
+      "year": 2022
+    }
+  }
+}

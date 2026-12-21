@@ -1,0 +1,95 @@
+{
+  "context": {
+    "label": "Original formulation · May 2025 preprint, p. 28",
+    "url": "https://arxiv.org/pdf/2505.19946v1#page=28"
+  },
+  "edition": "2026.12",
+  "posed": "2025-05-26",
+  "question": {
+    "boundary": "The target charges only for offline expert pairs and keeps complexity tied to the supplied critic class.",
+    "id": "FRL-225",
+    "lead": "An offline imitation learner can match an expert’s return by fitting action values. Can it need fewer expert examples while controlling complexity by the covering number of the original critic class?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>n</mi><mo stretchy=\"false\">(</mo><mi>ε</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msup><mi>ε</mi><mrow><mo>−</mo><mo stretchy=\"false\">(</mo><mn>4</mn><mo>−</mo><mi>α</mi><mo stretchy=\"false\">)</mo></mrow></msup><mo stretchy=\"false\">[</mo><mn>1</mn><mo>+</mo><mi>log</mi><mo>⁡</mo><msub><mi mathvariant=\"script\">N</mi><mi mathvariant=\"normal\">∞</mi></msub><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">Q</mi><mo separator=\"true\">,</mo><msub><mi>r</mi><mi>ε</mi></msub><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo><mo fence=\"true\">)</mo></mrow><mspace width=\"1em\"/><mtext>for some </mtext><mi>α</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">n(\\varepsilon)\\le\\widetilde O\\!\\left(\\varepsilon^{-(4-\\alpha)}[1+\\log\\mathcal N_\\infty(\\mathcal Q,r_\\varepsilon)]\\right)\\quad\\text{for some }\\alpha&gt;0</annotation></semantics></math>",
+    "meaning": "Can one offline learner reach expected gap at most ε uniformly under Assumption 2? The display makes a power improvement explicit and allows logarithmic factors in inverse accuracy and dependence on discount and action count. It retains the original class’s covering entropy at the radius r_ε used in Theorem 2, of order ε³ for fixed discount and action count. State count enters only through that entropy.",
+    "page": 10,
+    "paper": "inverseqlearn",
+    "progress": [
+      {
+        "id": "FRL-225-E1",
+        "note": "SPOIL uses order ε⁻⁴ expert pairs times a logarithmic covering-number factor for general bounded critic classes.",
+        "page": 7,
+        "paper": "inverseqlearn",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-225-E2",
+        "note": "The same algorithm already attains an inverse-square factor under Assumption 2 using the entropy of the convex hull, which can be much larger than that of the original class.",
+        "page": 27,
+        "paper": "inverseqlearn",
+        "where": "Appendix B.8, Corollary 1 and Remark 1"
+      },
+      {
+        "id": "FRL-225-E3",
+        "note": "For a finite critic class and at least three actions, the inverse-square guarantee has a factor linear in the class cardinality.",
+        "page": 30,
+        "paper": "inverseqlearn",
+        "where": "Appendix B.9, Theorem 4"
+      },
+      {
+        "id": "FRL-225-E4",
+        "note": "Interactive discounted Q-OVI uses an inverse-square number of queries with logarithmic class-size dependence for a finite critic class. It requires learner-occupancy samples and expert action queries at the sampled states.",
+        "page": 67,
+        "paper": "imitate",
+        "where": "Appendix I.3, Theorem I.2"
+      }
+    ],
+    "related": [
+      "FRL-021",
+      "FRL-083",
+      "FRL-163"
+    ],
+    "revision": 1,
+    "setup": "Use a finite discounted MDP with unknown transitions, hidden rewards in [0,1], discount γ below one and a fixed initial law. Observe n independent state-action pairs drawn from the normalized discounted occupancy of an arbitrary expert, who may be suboptimal or history dependent. The learner uses only those pairs and a supplied critic class Q, with sup norm at most 1/(1−γ). Assumption 2 requires Q to contain the action values of each policy obtained by applying softmax to scaled sums of critics in Q, at the paper’s iteration count and step size. Measure the expected gap in normalized discounted return. Write N∞(Q,r) for the sup-norm covering number at radius r.",
+    "status": "Open question",
+    "tex": "n(\\varepsilon)\\le\\widetilde O\\!\\left(\\varepsilon^{-(4-\\alpha)}[1+\\log\\mathcal N_\\infty(\\mathcal Q,r_\\varepsilon)]\\right)\\quad\\text{for some }\\alpha>0",
+    "title": "Can offline imitation learn faster with a nonconvex critic?",
+    "topic": "Imitation learning",
+    "where": "Section 6, Better rates in the general case",
+    "year": 2025
+  },
+  "source_versions": {
+    "imitate": "2026-11-13",
+    "inverseqlearn": "2025-12"
+  },
+  "sources": {
+    "imitate": {
+      "authors": [
+        "Luca Viano",
+        "Antoine Moulin",
+        "Audrey Huang",
+        "Volkan Cevher",
+        "Philip Amortila",
+        "Dylan J. Foster"
+      ],
+      "edition": "arXiv 2607.29617v2",
+      "pages": 78,
+      "sha256": "1d863dca0adea5e1c176fa65d079e9754079743bed0fccc136121703847165c2",
+      "title": "When Does On-Policy Interaction Help? Representational Tradeoffs in Value-Based Imitation Learning",
+      "url": "https://arxiv.org/pdf/2607.29617v2",
+      "year": 2026
+    },
+    "inverseqlearn": {
+      "authors": [
+        "Antoine Moulin",
+        "Gergely Neu",
+        "Luca Viano"
+      ],
+      "edition": "NeurIPS 2025",
+      "pages": 42,
+      "sha256": "a357f7bd8c5ac0cb1229b2b48f332d8d2e0f9e330fd1b2243f0119a3db72c065",
+      "title": "Inverse Q-Learning Done Right: Offline Imitation Learning in Qπ-Realizable MDPs",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/e8aafe8b2b771540af5ee68c531b4fa9-Paper-Conference.pdf",
+      "year": 2025
+    }
+  }
+}

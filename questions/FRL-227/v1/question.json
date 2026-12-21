@@ -1,0 +1,120 @@
+{
+  "context": {
+    "label": "Original adaptive-logging formulation · October 2024 preprint, p. 11",
+    "url": "https://arxiv.org/pdf/2408.08994v3#page=11"
+  },
+  "edition": "2026.12",
+  "posed": "2024-10-29",
+  "question": {
+    "boundary": "A finite supplied list of candidate kernels already admits a bound that depends on the list size and omits the horizon.",
+    "id": "FRL-227",
+    "lead": "Offline learning can be faster when a comparator policy's return is predictable. Can it keep that advantage as episodes grow longer without paying even a logarithmic cost in their length?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mi>V</mi><mi>π</mi></msup><mo>−</mo><msup><mi>V</mi><mover accent=\"true\"><mi>π</mi><mo stretchy=\"true\">^</mo></mover></msup><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi>S</mi><msqrt><mrow><mi>A</mi><msup><mi>C</mi><mi>π</mi></msup><msubsup><mi>σ</mi><mi>π</mi><mn>2</mn></msubsup><mi mathvariant=\"normal\">/</mi><mi>K</mi></mrow></msqrt><mo>+</mo><msup><mi>S</mi><mn>2</mn></msup><mi>A</mi><msup><mi>C</mi><mi>π</mi></msup><mi mathvariant=\"normal\">/</mi><mi>K</mi><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">V^\\pi-V^{\\widehat\\pi}\\le \\widetilde O\\!\\left(S\\sqrt{A C^\\pi\\sigma_\\pi^2/K}+S^2 A C^\\pi/K\\right)</annotation></semantics></math>",
+    "meaning": "For each comparator with this coverage guarantee, can one offline learner achieve the policy gap with probability at least 1−δ? Suppressed logarithms may involve S, A, K and 1/δ. The target retains the faster 1/K term when the comparator return is deterministic.",
+    "page": 10,
+    "paper": "offlinevariancemle",
+    "progress": [
+      {
+        "id": "FRL-227-E1",
+        "note": "Pessimistic likelihood planning proves these two terms with a log(KHS/δ) factor under the square root and in the 1/K term.",
+        "page": 10,
+        "paper": "offlinevariancemle",
+        "where": "Corollary 5 and Example 3"
+      },
+      {
+        "id": "FRL-227-E2",
+        "note": "Pessimistic value iteration adapts to conditional continuation-value variances in a stage-varying model. Even with bounded total return, the worst-case rate there retains a polynomial horizon factor.",
+        "page": 7,
+        "paper": "intrinsicoffline",
+        "where": "Proposition 4.6 and Theorem 4.1 on p. 6"
+      },
+      {
+        "id": "FRL-227-E3",
+        "note": "Online exploration achieves regret of order √(SAK) + S⁸A³ up to logs independent of the horizon. It relies on collecting fresh trajectories and controls cumulative regret.",
+        "page": 15,
+        "paper": "horizonoptimal",
+        "where": "Theorem 3"
+      },
+      {
+        "id": "FRL-227-E4",
+        "note": "Discounted planning from independent logged transitions can require a number of samples quadratic in the effective horizon. The lower bound counts single transitions and uses a different coverage and reward regime.",
+        "page": 5,
+        "paper": "discountoff",
+        "where": "Theorem 2 and episodic comparison on p. 24"
+      }
+    ],
+    "related": [
+      "FRL-003",
+      "FRL-052",
+      "FRL-141"
+    ],
+    "revision": 1,
+    "setup": "Consider an H-step tabular MDP with S states, A actions, a fixed known start and known deterministic rewards. Total return lies in [0,1]. The unknown time-homogeneous kernel belongs to the candidate class, and every candidate policy value lies in [0,1] at every state and stage. The K logged episodes may adapt actions to all preceding observations. For a deterministic stage-dependent Markov comparator π, let σ²π be its return variance. With probability at least 1−δ/2, for every stage and candidate kernel the mean squared Hellinger distance from the true kernel under comparator occupancy is at most Cπ times the logged mean for that stage.",
+    "status": "Conjecture",
+    "tex": "V^\\pi-V^{\\widehat\\pi}\\le \\widetilde O\\!\\left(S\\sqrt{A C^\\pi\\sigma_\\pi^2/K}+S^2 A C^\\pi/K\\right)",
+    "title": "Can offline policy learning keep its variance advantage without a horizon cost?",
+    "topic": "Learning theory",
+    "where": "Example 3 and Section 6",
+    "year": 2024
+  },
+  "source_versions": {
+    "discountoff": "2026-12-14",
+    "horizonoptimal": "2026-07-22",
+    "intrinsicoffline": "2021-12",
+    "offlinevariancemle": "2025-04"
+  },
+  "sources": {
+    "discountoff": {
+      "authors": [
+        "Sarina Xi",
+        "Tengyang Xie"
+      ],
+      "edition": "arXiv 2612.22753v1",
+      "pages": 67,
+      "sha256": "06df40aa0da1bcd34d5e98d478ec1f190d0a4c27ffa5199291c9238d62c3e2af",
+      "title": "Closing the Horizon Gaps in Sample-Efficient Offline Reinforcement Learning with Function Approximation",
+      "url": "https://arxiv.org/pdf/2612.22753v1",
+      "year": 2026
+    },
+    "horizonoptimal": {
+      "authors": [
+        "Runlong Zhou",
+        "Zihan Zhang",
+        "Maryam Fazel",
+        "Simon S. Du"
+      ],
+      "edition": "arXiv 2607.19854v1",
+      "pages": 78,
+      "sha256": "431004510744ff746049608f0f9ce53a4942aeabfd9ab205a32c854e9b03500f",
+      "title": "Asymptotically Optimal Regret for Reinforcement Learning without Horizon Dependence",
+      "url": "https://arxiv.org/pdf/2607.19854v1",
+      "year": 2026
+    },
+    "intrinsicoffline": {
+      "authors": [
+        "Ming Yin",
+        "Yu-Xiang Wang"
+      ],
+      "edition": "NeurIPS 2021",
+      "pages": 14,
+      "sha256": "9a1caf7ea81d0195e9ea4bc66cc50618cc33c5a9957bade1ab0adee003850ef7",
+      "title": "Towards Instance-Optimal Offline Reinforcement Learning with Pessimism",
+      "url": "https://papers.nips.cc/paper_files/paper/2021/file/212ab20dbdf4191cbcdcf015511783f4-Paper.pdf",
+      "year": 2021
+    },
+    "offlinevariancemle": {
+      "authors": [
+        "Zhiyong Wang",
+        "Dongruo Zhou",
+        "John C. S. Lui",
+        "Wen Sun"
+      ],
+      "edition": "ICLR 2025",
+      "pages": 31,
+      "sha256": "126c4f592b506b949ea186ff02e7c6bd129894aca0343c0d0dc521cf625c16c1",
+      "title": "Model-based RL as a Minimalist Approach to Horizon-Free and Second-Order Bounds",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/e440711b13548431aaa7b603a07fff55-Paper-Conference.pdf",
+      "year": 2025
+    }
+  }
+}

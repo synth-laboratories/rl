@@ -1,0 +1,98 @@
+{
+  "context": {
+    "label": "Author formulation · October 2025 v3, p. 13",
+    "url": "https://arxiv.org/pdf/2502.03762v3#page=13"
+  },
+  "edition": "2026.12",
+  "posed": "2025-10",
+  "question": {
+    "boundary": "Testing a machine with specified outputs is a different problem from deciding which transition tables can be assigned outputs consistent with the expert.",
+    "id": "FRL-230",
+    "lead": "A reward machine can remember events that the current state alone cannot reveal. How much of the expert’s history must a learner inspect to rule out every incompatible memory transition?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>d</mi><mo>∗</mo></msub><mo stretchy=\"false\">(</mo><mi>S</mi><mo separator=\"true\">,</mo><mi>u</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>min</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><mi mathvariant=\"normal\">ℓ</mi><mo>:</mo><msub><mi mathvariant=\"script\">C</mi><mi mathvariant=\"normal\">ℓ</mi></msub><mo>=</mo><msub><mi mathvariant=\"script\">C</mi><mi mathvariant=\"normal\">∞</mi></msub><mtext> for every admissible labeled MDP and expert</mtext><mo stretchy=\"false\">}</mo></mrow><annotation encoding=\"application/x-tex\">d_*(S,u)=\\min\\{\\ell:\\mathcal C_\\ell=\\mathcal C_\\infty\\ \\text{for every admissible labeled MDP and expert}\\}</annotation></semantics></math>",
+    "meaning": "Here Cℓ is the set of candidate tables that pass all the depth-ℓ constraints, with their reward and action outputs still unassigned. The authors ask whether the sufficient depth Su² can be improved. The quantity shown specifies their question through Proposition 2 by asking for the sharp depth for stabilizing the entire feasible set.",
+    "page": 13,
+    "paper": "rewardmachinepolicy",
+    "progress": [
+      {
+        "id": "FRL-230-E1",
+        "note": "Depth equal to the number of environment states times the square of the node budget stabilizes the feasible transition tables and suffices to recover the expert policy throughout the prefix tree.",
+        "page": 8,
+        "paper": "rewardmachinepolicy",
+        "where": "Proposition 2 and Theorem 1"
+      },
+      {
+        "id": "FRL-230-E2",
+        "note": "In the unknown-label model, synchronizing the candidate and true memory processes gives the same sufficient worst-case depth. Active queries can reduce the number of examples inspected.",
+        "page": 7,
+        "paper": "rewardmachineactive",
+        "where": "Proposition 1, with the learning procedure in Section 5"
+      },
+      {
+        "id": "FRL-230-E3",
+        "note": "For a specified finite-state machine with pairwise strongly separable states, the length of a shortest separating test is at most n(n−1)/2 for n states. Here candidate transitions must admit some consistent assignment of action outputs on feasible histories.",
+        "page": 17,
+        "paper": "strongseparability",
+        "where": "Proposition 11"
+      }
+    ],
+    "related": [
+      "FRL-041",
+      "FRL-045",
+      "FRL-051"
+    ],
+    "revision": 1,
+    "setup": "Take a known finite MDP with S states, a known start distribution and a proposition label at each state. The expert’s policy is maximum-entropy optimal on the product with a non-stuttering deterministic reward machine of at most u nodes. Observe its exact action distribution at each pair of feasible label prefix and reachable endpoint through depth ℓ, counting the first state’s label. A candidate is a total deterministic u-node transition table with a designated start node and the same non-stuttering condition. Once a label is read, immediately repeating it leaves the new node unchanged. Keep a candidate if any two observed prefixes with different expert action distributions at a common endpoint reach different candidate nodes.",
+    "status": "Open question",
+    "tex": "d_*(S,u)=\\min\\{\\ell:\\mathcal C_\\ell=\\mathcal C_\\infty\\ \\text{for every admissible labeled MDP and expert}\\}",
+    "title": "How far must expert histories extend to rule out incompatible reward machines?",
+    "topic": "Learning theory",
+    "where": "Section 6, sufficient depth for negative examples",
+    "year": 2025
+  },
+  "source_versions": {
+    "rewardmachineactive": "2026-04-08",
+    "rewardmachinepolicy": "2025-10-22",
+    "strongseparability": "2026-04"
+  },
+  "sources": {
+    "rewardmachineactive": {
+      "authors": [
+        "Mohamad Louai Shehab",
+        "Antoine Aspeel",
+        "Necmiye Ozay"
+      ],
+      "edition": "arXiv 2604.07480v1",
+      "pages": 17,
+      "sha256": "51b4402c7b4974aa26a5b17d6f1aa36793948463b98fc5bd85c1a9c775ac55a6",
+      "title": "Active Reward Machine Inference From Raw State Trajectories",
+      "url": "https://arxiv.org/pdf/2604.07480v1",
+      "year": 2026
+    },
+    "rewardmachinepolicy": {
+      "authors": [
+        "Mohamad Louai Shehab",
+        "Antoine Aspeel",
+        "Necmiye Ozay"
+      ],
+      "edition": "arXiv 2502.03762v3, TMLR author version",
+      "pages": 24,
+      "sha256": "f0e16d51d085dbea5e42299e5c6ca9d769bdbebf0bfa251e0f632dcb67f0ebde",
+      "title": "Learning Reward Machines from Partially Observed Policies",
+      "url": "https://arxiv.org/pdf/2502.03762v3",
+      "year": 2025
+    },
+    "strongseparability": {
+      "authors": [
+        "Robert M. Hierons",
+        "Mohammad Reza Mousavi"
+      ],
+      "edition": "FoSSaCS 2026 accepted manuscript, White Rose Research Online",
+      "pages": 22,
+      "sha256": "6363780206dafd7c114689b7f11d1115f2d4f25a0df021fafa2d6f5c35d6428f",
+      "title": "Complete FSM Testing Using Strong Separability",
+      "url": "https://eprints.whiterose.ac.uk/id/eprint/236622/1/FSM_Testing_Without_Apartness__FoSSaCS.pdf",
+      "year": 2026
+    }
+  }
+}

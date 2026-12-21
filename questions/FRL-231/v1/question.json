@@ -1,0 +1,100 @@
+{
+  "edition": "2026.12",
+  "posed": "2026-01-24",
+  "question": {
+    "boundary": "Revealing extra state coordinates only after the episode changes what the agent can use in its next control decision.",
+    "id": "FRL-231",
+    "lead": "An agent chooses which pieces of the hidden state to see directly. A noisy sensor reports on the rest. How does the number of possible sensor readings affect regret?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>β</mi><mo>∗</mo></msub><mo>=</mo><mi>inf</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><mi>β</mi><mo>≥</mo><mn>0</mn><mo>:</mo><msub><mi mathvariant=\"fraktur\">R</mi><mi>δ</mi></msub><mo stretchy=\"false\">(</mo><mi>K</mi><mo separator=\"true\">,</mo><mi>O</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><msup><mi>O</mi><mi>β</mi></msup><msqrt><mi>K</mi></msqrt><mo stretchy=\"false\">)</mo><mtext> uniformly in </mtext><mi>K</mi><mo separator=\"true\">,</mo><mi>O</mi><mo stretchy=\"false\">}</mo></mrow><annotation encoding=\"application/x-tex\">\\beta_*=\\inf\\{\\beta\\ge0:\\mathfrak R_\\delta(K,O)=\\widetilde O(O^\\beta\\sqrt K)\\text{ uniformly in }K,O\\}</annotation></semantics></math>",
+    "meaning": "What is the sharp exponent β*? Here ℜδ is the minimax high-probability bound on cumulative regret over K episodes at failure probability δ. Regret sums the expected episode-value gaps against the best history-dependent policy. Fix the other parameters, including the emission conditioning floor and δ, and vary K and feasible O. Both learner and comparator use exactly m queries per step in this specialization of the authors’ observation-side question.",
+    "page": 14,
+    "paper": "posialphabet",
+    "progress": [
+      {
+        "id": "FRL-231-E1",
+        "note": "At fixed remaining parameters, the regret bound is of order O√[K(O + 1)] up to logarithms. Theorem 3 on p. 9 gives a lower bound in terms of latent coordinate count.",
+        "page": 7,
+        "paper": "posialphabet",
+        "where": "Theorem 2 and Equation (9)"
+      },
+      {
+        "id": "FRL-231-E2",
+        "note": "For ordinary revealing POMDPs, the PAC lower bound contains a square-root alphabet term capped by an exponential-in-horizon term. Those models use ordinary observations and a different revealing condition.",
+        "page": 5,
+        "paper": "pomdp",
+        "where": "Theorems 4 and 5, and Theorem 6 on p. 6"
+      },
+      {
+        "id": "FRL-231-E3",
+        "note": "Multiple independent readings of each visited hidden state improve sample guarantees under a multi-observation rank condition. Those extra readings arrive in hindsight.",
+        "page": 6,
+        "paper": "multisensorhindsight",
+        "where": "Theorems 5 and 6"
+      }
+    ],
+    "related": [
+      "FRL-077",
+      "FRL-127",
+      "FRL-152"
+    ],
+    "revision": 1,
+    "setup": "In an H-step POMDP with unknown transitions, initial law and emissions, each hidden state has d coordinates in a finite alphabet. At each step the learner chooses exactly m coordinates, with m between 1 and d−1 inclusive, before seeing current feedback. It sees those coordinates and a symbol from an alphabet of size O, drawn from a stage- and query-dependent emission matrix on the unqueried coordinates. Each matrix has smallest column singular value at least a positive α. The learner then selects one queried coordinate and a control action. It observes the resulting reward in [0,1], a fixed stage-dependent function of that coordinate’s value and the action. The control action governs the state transition.",
+    "status": "Open question",
+    "tex": "\\beta_*=\\inf\\{\\beta\\ge0:\\mathfrak R_\\delta(K,O)=\\widetilde O(O^\\beta\\sqrt K)\\text{ uniformly in }K,O\\}",
+    "title": "How does the number of noisy sensor outcomes affect regret?",
+    "topic": "Partial observability",
+    "where": "Section VII, first open question and Subclass 1 on p. 5",
+    "year": 2026
+  },
+  "source_versions": {
+    "multisensorhindsight": "2024-05",
+    "pomdp": "2023-07",
+    "posialphabet": "2026-07"
+  },
+  "sources": {
+    "multisensorhindsight": {
+      "authors": [
+        "Jiacheng Guo",
+        "Minshuo Chen",
+        "Huan Wang",
+        "Caiming Xiong",
+        "Mengdi Wang",
+        "Yu Bai"
+      ],
+      "edition": "ICLR 2024",
+      "pages": 19,
+      "sha256": "2f49a8aa64f9c0b741d2b96e37e7b69a9c1dde28236809c0cbd4d3a7713657ee",
+      "title": "Sample-Efficient Learning of POMDPs with Multiple Observations in Hindsight",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/4958a8ad01f524de2ec5274678ffa5a4-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "pomdp": {
+      "authors": [
+        "Fan Chen",
+        "Huan Wang",
+        "Caiming Xiong",
+        "Song Mei",
+        "Yu Bai"
+      ],
+      "edition": "ICML · PMLR 202",
+      "pages": 58,
+      "sha256": "1750afaf20b09fee9e9d3715103eaf72ce4cba30869c027c57c4f5ca1cfe2ac1",
+      "title": "Lower Bounds for Learning in Revealing POMDPs",
+      "url": "https://proceedings.mlr.press/v202/chen23ae/chen23ae.pdf",
+      "year": 2023
+    },
+    "posialphabet": {
+      "authors": [
+        "Ming Shi",
+        "Yingbin Liang",
+        "Ness B. Shroff"
+      ],
+      "edition": "IEEE Transactions on Information Theory 72(7), author copy",
+      "pages": 32,
+      "sha256": "0d15a50738fc46416caeec1bb189eb241336eac7919a03577d2ceb0e9285c5b9",
+      "title": "Reinforcement Learning With Partial Online State Information in POMDPs: Regret Bounds and Limits",
+      "url": "https://mingshihomepage.com/papers/First-POMDP-POSI_TIT2026.pdf",
+      "year": 2026
+    }
+  }
+}

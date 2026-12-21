@@ -1,0 +1,88 @@
+{
+  "edition": "2026.12",
+  "posed": "2026-12-12",
+  "question": {
+    "boundary": "The bound concerns the specified summed-gain update in a deterministic model. An exact optimizer can solve the same MDP while taking a different sequence of updates.",
+    "id": "FRL-237",
+    "lead": "Howard policy iteration can try to improve every state at once. A test on the new cycles gives a worst-case bound when all actions share one discount. Does it also work when discounts vary by action?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>N</mi><msub><mrow><mi mathvariant=\"normal\">G</mi><mi mathvariant=\"normal\">H</mi></mrow><mn>1</mn></msub></msub><mo stretchy=\"false\">(</mo><mi>M</mi><mo separator=\"true\">,</mo><msub><mi>π</mi><mn>0</mn></msub><mo stretchy=\"false\">)</mo><mo>≤</mo><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>n</mi><mo separator=\"true\">,</mo><mi>m</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">N_{\\mathrm{GH}_1}(M,\\pi_0)\\le\\operatorname{poly}(n,m)</annotation></semantics></math>",
+    "meaning": "Is the number of updates uniformly polynomial in n and m over all starting policies, rational rewards and action discounts? The threshold is fixed at one, the value used in the authors’ main experiments. Exact policy evaluation and computation of each gate already take polynomial work per update.",
+    "page": 6,
+    "paper": "cyclegating",
+    "progress": [
+      {
+        "id": "FRL-237-E1",
+        "note": "With a common discount and threshold one, gated Howard needs at most order n³m² log² n iterations, independently of the discount.",
+        "page": 5,
+        "paper": "cyclegating",
+        "where": "Theorem 5.2"
+      },
+      {
+        "id": "FRL-237-E2",
+        "note": "An anchored rule requiring every new cycle to contain the largest-gain state has a strongly polynomial bound even with action-dependent discounts. Its test can reject updates the summed-gain test accepts.",
+        "page": 3,
+        "paper": "cyclegating",
+        "where": "Theorem 4.4"
+      },
+      {
+        "id": "FRL-237-E3",
+        "note": "Ordinary Howard updates can take exponentially many iterations even with a uniform discount and two actions per state. A superpolynomial lower bound persists with bounded integer rewards.",
+        "page": 3,
+        "paper": "howardlowerbound",
+        "where": "Theorems 2.1–2.3"
+      },
+      {
+        "id": "FRL-237-E4",
+        "note": "Every admissible run has an iteration bound proportional to the number of simple cycles of the full transition graph, up to polynomial factors. The graph can contain exponentially many such cycles.",
+        "page": 15,
+        "paper": "cyclegating",
+        "where": "Proposition G.2, with Corollary G.3 on p. 16"
+      }
+    ],
+    "related": [
+      "FRL-047",
+      "FRL-150",
+      "FRL-213"
+    ],
+    "revision": 1,
+    "setup": "Take a deterministic MDP with n states and m state-action pairs. Each action a at state s has a rational reward r, a successor t and a rational discount γ(a) in [0,1). From any deterministic stationary policy π, evaluate its values v exactly. Fix state and action orders for ties. The gain of a is r+γ(a)v(t)−v(s). Form the full greedy candidate by switching every improvable state to its largest-gain action. Accept if it creates no new cycle or if the gains of switched actions on new cycles sum to at least the largest single gain anywhere. Identify cycles by their action sets, even for parallel actions. Otherwise switch only the action with largest gain. Stop when no positive gain remains.",
+    "status": "Open question",
+    "tex": "N_{\\mathrm{GH}_1}(M,\\pi_0)\\le\\operatorname{poly}(n,m)",
+    "title": "Does gated Howard always finish in polynomially many updates?",
+    "topic": "Planning",
+    "where": "Table 1, gated Howard row, with Definition 5.1 on p. 5",
+    "year": 2026
+  },
+  "source_versions": {
+    "cyclegating": "2026-12-12",
+    "howardlowerbound": "2026-11-25"
+  },
+  "sources": {
+    "cyclegating": {
+      "authors": [
+        "Xinyu Qiao",
+        "Jia Xu",
+        "Xue Wang",
+        "Tao Yao"
+      ],
+      "edition": "arXiv 2612.19503v1",
+      "pages": 16,
+      "sha256": "a7595fd420eff081154079d3929c598479d450aa6ae6a3fcc3d423e0e44d820a",
+      "title": "Strongly Polynomial Multi-Switch Policy Iteration via Cycle Gating",
+      "url": "https://arxiv.org/pdf/2612.19503v1",
+      "year": 2026
+    },
+    "howardlowerbound": {
+      "authors": [
+        "Han Zhong",
+        "Yinyu Ye"
+      ],
+      "edition": "arXiv 2609.40147v3",
+      "pages": 36,
+      "sha256": "9036dce709a79fe3419e0df3b3715dfdc330be851575c311305486536aa450c7",
+      "title": "Policy Iteration Is Not Polynomial for Deterministic Markov Decision Processes: The Price of Algorithmic Anarchy",
+      "url": "https://arxiv.org/pdf/2609.40147v3",
+      "year": 2026
+    }
+  }
+}

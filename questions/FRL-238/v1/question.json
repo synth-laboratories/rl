@@ -1,0 +1,101 @@
+{
+  "edition": "2026.12",
+  "posed": "2014-06-22",
+  "question": {
+    "boundary": "The cost counts tracked fact conjunctions in the specified compilation for solvable tasks. It differs from the time to compute the exact relaxed distance.",
+    "id": "FRL-238",
+    "lead": "Delete relaxation estimates the distance to a goal by keeping facts that actions undo. Adding selected conjunctions can remove false shortcuts. How many must be tracked to recover the true plan length when that length is already short?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>min</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><mtext> </mtext><mi mathvariant=\"normal\">∣</mi><mi>C</mi><mi mathvariant=\"normal\">∣</mi><mo>:</mo><msup><mi>h</mi><mo>+</mo></msup><mo stretchy=\"false\">(</mo><msubsup><mi mathvariant=\"normal\">Π</mi><mi>n</mi><mi>C</mi></msubsup><mo stretchy=\"false\">)</mo><mo>=</mo><msup><mi>h</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><msub><mi mathvariant=\"normal\">Π</mi><mi>n</mi></msub><mo stretchy=\"false\">)</mo><mtext> </mtext><mo stretchy=\"false\">}</mo><mo>=</mo><msup><mi>n</mi><mrow><mi>ω</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo stretchy=\"false\">)</mo></mrow></msup></mrow><annotation encoding=\"application/x-tex\">\\min\\{\\,|C|:h^+(\\Pi_n^C)=h^*(\\Pi_n)\\,\\}=n^{\\omega(1)}</annotation></semantics></math>",
+    "meaning": "Do families of solvable tasks of size polynomial in n exist for which the optimal length is polynomial in n but exactness at the start requires a superpolynomial number of conjunctions? The authors also ask whether this can occur when the optimal length itself can be computed in polynomial time.",
+    "page": 33,
+    "paper": "perfectrelaxation",
+    "progress": [
+      {
+        "id": "FRL-238-E1",
+        "note": "Whenever the compiled relaxed distance is finite, its increase over ordinary delete relaxation is at most the number of tracked conjunctions. Exponentially long true plans can therefore require exponentially many.",
+        "page": 32,
+        "paper": "perfectrelaxation",
+        "where": "Propositions 1–2"
+      },
+      {
+        "id": "FRL-238-E2",
+        "note": "Taking all pairs of facts makes the relaxation exact on the paper's simple fork tasks with binary leaves, giving a polynomial-size conjunction set for that family.",
+        "page": 35,
+        "paper": "perfectrelaxation",
+        "where": "Theorem 3"
+      },
+      {
+        "id": "FRL-238-E3",
+        "note": "For STRIPS tasks, adding enough conjunctions makes the corresponding delete-relaxation heuristic exact. The theorem leaves the size of that set unspecified for short plans.",
+        "page": 16,
+        "paper": "directconjunctions",
+        "where": "Corollary 1 and Discussion on p. 46"
+      },
+      {
+        "id": "FRL-238-E4",
+        "note": "In transition normal form, a different heuristic can give exact distances below a cost threshold by using every state as a conjunction. Its feature count can be exponential even for short plans.",
+        "page": 4,
+        "paper": "lpconjunctions",
+        "where": "Theorem 5"
+      }
+    ],
+    "related": [
+      "FRL-076",
+      "FRL-135",
+      "FRL-185"
+    ],
+    "revision": 1,
+    "setup": "Use a finite-domain planning task Π with a fixed initial assignment, a conjunctive goal and unit-cost actions. Let h*(Π) be the shortest plan length from that initial assignment. For a set C of fact conjunctions, form Π^C by adding one Boolean fact per conjunction. Each action has a copy per subset of C whose members intersect, and are consistent with, the action’s effects. The copy preserves the original preconditions and effects, adds those conjunction facts, and requires the supporting facts left unchanged by the action. Annotate these augmented preconditions, the initial assignment and the goal with the conjunctions they imply. Then h⁺(Π^C) is the shortest plan length when action effects only add facts.",
+    "status": "Conjecture",
+    "tex": "\\min\\{\\,|C|:h^+(\\Pi_n^C)=h^*(\\Pi_n)\\,\\}=n^{\\omega(1)}",
+    "title": "Can short optimal plans require superpolynomially many conjunctions?",
+    "topic": "Planning",
+    "where": "Open Question 1, with Definition 1 on PDF p. 32",
+    "year": 2014
+  },
+  "source_versions": {
+    "directconjunctions": "2016-06-29",
+    "lpconjunctions": "2018-07",
+    "perfectrelaxation": "2014-06-22"
+  },
+  "sources": {
+    "directconjunctions": {
+      "authors": [
+        "Maximilian Fickert",
+        "Jörg Hoffmann",
+        "Marcel Steinmetz"
+      ],
+      "edition": "Journal of Artificial Intelligence Research 56",
+      "pages": 59,
+      "sha256": "f37934af3f5555e322c411632b966e11d499200e8cb15c72d01d6871096fe777",
+      "title": "Combining the Delete Relaxation with Critical-Path Heuristics: A Direct Characterization",
+      "url": "https://jair.org/index.php/jair/article/download/11012/26172/20516",
+      "year": 2016
+    },
+    "lpconjunctions": {
+      "authors": [
+        "Marcel Steinmetz",
+        "Jörg Hoffmann"
+      ],
+      "edition": "IJCAI 2018",
+      "pages": 7,
+      "sha256": "e75ecd232b2c4527ee6931c8de49850315c998193705109952bc000d2b81d37a",
+      "title": "LP Heuristics over Conjunctions: Compilation, Convergence, Nogood Learning",
+      "url": "https://ijcai.org/proceedings/2018/0672.pdf",
+      "year": 2018
+    },
+    "perfectrelaxation": {
+      "authors": [
+        "Jörg Hoffmann",
+        "Marcel Steinmetz",
+        "Patrik Haslum"
+      ],
+      "edition": "ICAPS 2014 Workshop on Heuristics and Search for Domain-Independent Planning",
+      "pages": 115,
+      "sha256": "da279a429476c0200aee03bf131631bfbc27e479ec4d36c9b427bd8086012634",
+      "title": "What Does it Take to Render h⁺(Π^C) Perfect?",
+      "url": "https://icaps14.icaps-conference.org/proceedings/hsdip/HSDIP_proceedings.pdf",
+      "year": 2014
+    }
+  }
+}

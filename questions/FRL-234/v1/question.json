@@ -1,0 +1,94 @@
+{
+  "edition": "2026.12",
+  "posed": "2026-07-28",
+  "question": {
+    "boundary": "Average-cost indexability additionally requires the optimal-action and performance metric conditions in Proposition 5.15.",
+    "id": "FRL-234",
+    "lead": "A sensing policy must decide when the uncertainty about a hidden state justifies another observation. Does its discounted observation index approach a continuous price for an indefinitely running filter?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>β</mi><mo>↑</mo><mn>1</mn></mrow></munder><msub><mi>m</mi><mi>β</mi></msub><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>m</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>∈</mo><mi mathvariant=\"double-struck\">R</mi><mspace width=\"2em\"/><mo stretchy=\"false\">(</mo><mi>x</mi><mo>≥</mo><mn>0</mn><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\lim_{\\beta\\uparrow1} m_\\beta(x)=m(x)\\in\\mathbb R\\qquad(x\\ge 0)</annotation></semantics></math>",
+    "meaning": "Does the regular limit extend to a finite continuous nondecreasing function of the variance that tends to infinity as the variance grows? The conjecture requires pointwise convergence at exceptional states and uniform convergence on compact subsets of regular states. At a Sturmian state with a nonperiodic action sequence, the limit must also agree with the values approached by periodic threshold intervals from both sides.",
+    "page": 30,
+    "paper": "thresholdinterval",
+    "progress": [
+      {
+        "id": "FRL-234-E1",
+        "note": "The discounted indices converge locally uniformly within regular regions. At each exceptional state the denominator is exactly 1−β and tends to zero.",
+        "page": 29,
+        "paper": "thresholdinterval",
+        "where": "Proposition 5.12, following Lemma 5.9 on p. 28"
+      },
+      {
+        "id": "FRL-234-E2",
+        "note": "At each fixed discount below one, the ratio gives the Whittle index and identifies optimal threshold policies for the single-process observation-price problem.",
+        "page": 14,
+        "paper": "observingtimeseries",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-234-E3",
+        "note": "For a related linear Gaussian scheduling problem, periodic schedules approximate the average covariance cost of any feasible schedule. This addresses the full schedule cost. The index limit concerns two marginal differences.",
+        "page": 4,
+        "paper": "infinitesensors",
+        "where": "Theorem 2"
+      }
+    ],
+    "related": [
+      "FRL-103",
+      "FRL-128",
+      "FRL-233"
+    ],
+    "revision": 1,
+    "setup": "Consider a scalar Gaussian random walk with unit process-noise variance and optional observation at any fixed precision θ positive. The known state x is the current Kalman variance. Skipping a measurement sends x to x+1. Measuring sends x to (x+1)/(1+θ(x+1)). Start two trajectories at variance x, force a measurement in one and a skip in the other at step zero, then measure exactly when the current variance exceeds x. With discount β in (0,1), define mβ(x) as the reduction in discounted variance divided by the increase in discounted measurement count. Both sums use weight βᵗ at step t from zero. Call x exceptional if its denominator is 1−β for every β, as in Lemma 5.9, and regular otherwise.",
+    "status": "Conjecture",
+    "tex": "\\lim_{\\beta\\uparrow1} m_\\beta(x)=m(x)\\in\\mathbb R\\qquad(x\\ge 0)",
+    "title": "Does the value of a Kalman observation have a continuous limit as discounting vanishes?",
+    "topic": "Partial observability",
+    "where": "Conjecture 5.13, with the scalar model on p. 24 and Lemma 5.9 on p. 28",
+    "year": 2026
+  },
+  "source_versions": {
+    "infinitesensors": "2014-03-20",
+    "observingtimeseries": "2019-03",
+    "thresholdinterval": "2026-07-28"
+  },
+  "sources": {
+    "infinitesensors": {
+      "authors": [
+        "Lin Zhao",
+        "Wei Zhang",
+        "Jianghai Hu",
+        "Alessandro Abate",
+        "Claire J. Tomlin"
+      ],
+      "edition": "arXiv 1312.0157v2",
+      "pages": 6,
+      "sha256": "17e2e629523e6c6c8aa6d6dd4aee67ce2ea45eb7bff842c0bd0bd7fb73e77f96",
+      "title": "On the Optimal Solutions of the Infinite-Horizon Linear Sensor Scheduling Problem",
+      "url": "https://arxiv.org/pdf/1312.0157v2",
+      "year": 2014
+    },
+    "observingtimeseries": {
+      "authors": [
+        "Christopher R. Dance",
+        "Tomi Silander"
+      ],
+      "edition": "JMLR 20(35), 2019",
+      "pages": 93,
+      "sha256": "11df7e3102b7eeda1c5c8f7fc4414ec181415c1999defd64b866dd1d3dc74d5e",
+      "title": "Optimal Policies for Observing Time Series and Related Restless Bandit Problems",
+      "url": "https://www.jmlr.org/papers/volume20/17-185/17-185.pdf",
+      "year": 2019
+    },
+    "thresholdinterval": {
+      "authors": [
+        "José Niño-Mora"
+      ],
+      "edition": "arXiv 2607.22557v1",
+      "pages": 33,
+      "sha256": "2525f0e3ba2755413416152a7e3bb26051701e038588df451b531164e733e266",
+      "title": "Threshold-indexability of restless bandits with real interval state spaces: a performance-metric verification framework and long-run average analysis",
+      "url": "https://arxiv.org/pdf/2607.22557v1",
+      "year": 2026
+    }
+  }
+}

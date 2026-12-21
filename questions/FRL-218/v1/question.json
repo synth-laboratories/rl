@@ -1,0 +1,89 @@
+{
+  "context": {
+    "label": "Original formulation · March 2026 preprint, p. 11",
+    "url": "https://arxiv.org/pdf/2603.10219v1#page=11"
+  },
+  "edition": "2026.12",
+  "posed": "2026-03-10",
+  "question": {
+    "boundary": "The benchmark uses a continuous Brownian reward signal. Discrete one-action-per-round updates raise a separate question.",
+    "id": "FRL-218",
+    "lead": "The current bound for a continuous-time policy gradient model requires a smaller learning rate when training lasts longer. Can the rate depend on the reward gap alone while preserving the same regret guarantee?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>η</mi><mo>≤</mo><mi>c</mi><msup><mi mathvariant=\"normal\">Δ</mi><mn>2</mn></msup><mspace width=\"1em\"/><mo>⟹</mo><mspace width=\"1em\"/><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><msub><mrow><mi mathvariant=\"normal\">Reg</mi><mo>⁡</mo></mrow><mi>n</mi></msub><mo stretchy=\"false\">]</mo><mo>≤</mo><mi>C</mi><mi>k</mi><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>k</mi><mo stretchy=\"false\">)</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>n</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mi>η</mi></mrow><annotation encoding=\"application/x-tex\">0&lt;\\eta\\le c\\Delta^2\\quad\\Longrightarrow\\quad \\mathbb E[\\operatorname{Reg}_n]\\le  Ck\\log(k)\\log(n)/\\eta</annotation></semantics></math>",
+    "meaning": "Lattimore’s bound uses the same right-hand side when η≤Δ²/(8 log(2n²)). Do universal constants c and C, both positive, give the displayed bound for all admissible instances, training times and steps? The allowed step threshold uses the true gap and is independent of both duration and arm count.",
+    "page": 11,
+    "paper": "banditdiffusion",
+    "progress": [
+      {
+        "id": "FRL-218-E1",
+        "note": "The diffusion has the stated regret order when the learning rate shrinks inversely with the logarithm of the training time.",
+        "page": 5,
+        "paper": "banditdiffusion",
+        "where": "Theorem 6"
+      },
+      {
+        "id": "FRL-218-E2",
+        "note": "For the same diffusion at unit variances, the time-independent threshold is 2Δ/k. The logarithmic regret bound also has an additive term that depends on the gaps, step and number of arms.",
+        "page": 6,
+        "paper": "banditdiffusionregret",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-218-E3",
+        "note": "For k at least a constant times log(n/Δ), a step between a large constant times Δ² and a small constant times 1/k can incur regret of order nΔ in a family with two noisy arms.",
+        "page": 7,
+        "paper": "banditdiffusion",
+        "where": "Theorem 10"
+      },
+      {
+        "id": "FRL-218-E4",
+        "note": "The two-arm result gives logarithmic regret for a time-independent step below Δ with unit variances. The remaining comparison requires uniform bounds as the number of arms grows.",
+        "page": 4,
+        "paper": "banditdiffusion",
+        "where": "Proposition 4"
+      }
+    ],
+    "related": [
+      "FRL-080",
+      "FRL-114",
+      "FRL-176"
+    ],
+    "revision": 1,
+    "setup": "Take a continuous-time bandit with k≥2 arms, means in [0,1], ordered from largest to smallest with μ₁ alone at the top and noise variances 0≤σₐ²≤1. Start the logit vector θ at zero and write π for its current softmax. A vector reward signal X has incremental mean diag(π)μ dt. Its noise increment in coordinate a is σₐ√πₐ dBₐ, with independent standard Brownian motions Bₐ. Set dθ=η(I−π1ᵀ)dX, where I is the identity matrix and 1 is the all-ones vector. Keep η positive and fixed during each run. Put Δ=μ₁−μ₂. At any time n≥max(3,k), cumulative regret Regₙ integrates μ₁−⟨π,μ⟩ over [0,n]. Its expectation is over the Brownian motions.",
+    "status": "Open question",
+    "tex": "0<\\eta\\le c\\Delta^2\\quad\\Longrightarrow\\quad \\mathbb E[\\operatorname{Reg}_n]\\le  Ck\\log(k)\\log(n)/\\eta",
+    "title": "Can a policy-gradient diffusion keep a larger step without paying more regret?",
+    "topic": "Optimization",
+    "where": "Section 5, Logarithmic factors",
+    "year": 2026
+  },
+  "source_versions": {
+    "banditdiffusion": "2026-03-10",
+    "banditdiffusionregret": "2026-07-31"
+  },
+  "sources": {
+    "banditdiffusion": {
+      "authors": [
+        "Tor Lattimore"
+      ],
+      "edition": "arXiv 2603.10219v1",
+      "pages": 17,
+      "sha256": "43fa574ea4a934a6e7b9406cf67cb6b278661d9c72ce21f523ccf1da4e59ade5",
+      "title": "A Diffusion Analysis of Policy Gradient for Stochastic Bandits",
+      "url": "https://arxiv.org/pdf/2603.10219v1",
+      "year": 2026
+    },
+    "banditdiffusionregret": {
+      "authors": [
+        "Yanwei Jia",
+        "Du Ouyang"
+      ],
+      "edition": "arXiv 2607.29593v1",
+      "pages": 32,
+      "sha256": "a0b2e536d0234ae3cad5f478359ddd1d26822d1b4027cbb42affb3c16107a51c",
+      "title": "Convergence and Regret of the Policy Gradient for Multi-Armed Bandits in Diffusion Environment",
+      "url": "https://arxiv.org/pdf/2607.29593v1",
+      "year": 2026
+    }
+  }
+}

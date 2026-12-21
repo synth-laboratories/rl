@@ -1,0 +1,99 @@
+{
+  "edition": "2026.12",
+  "posed": "2021-03",
+  "question": {
+    "boundary": "This is a repeated-visit stopping time for a single fixed transition kernel and a worst-case start.",
+    "id": "FRL-235",
+    "lead": "A learner estimating a fixed policy’s transition model needs repeated observations at each state. Is the time to collect them determined, up to constant factors, by the first cover time and the rarest state’s stationary probability?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>t</mi><mi>k</mi></msub><mo>=</mo><mi mathvariant=\"normal\">Θ</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msub><mi>t</mi><mn>1</mn></msub><mo>+</mo><mfrac><mi>k</mi><msub><mi>π</mi><mo>∗</mo></msub></mfrac><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">t_k=\\Theta\\!\\left(t_1+\\frac{k}{\\pi_*}\\right)</annotation></semantics></math>",
+    "meaning": "Do universal positive constants give this two-sided bound? The lower bound is known. An upper bound of the same order would remove the logarithmic loss in the known general estimate.",
+    "page": 17,
+    "paper": "kcovertime",
+    "progress": [
+      {
+        "id": "FRL-235-E1",
+        "note": "Every irreducible chain satisfies the proposed lower bound. The upper bound is of order log n times the sum of the worst-case hitting time and k divided by the smallest stationary mass.",
+        "page": 18,
+        "paper": "kcovertime",
+        "where": "Theorem 22 and equation (10), with Lemma 13 on p. 11"
+      },
+      {
+        "id": "FRL-235-E2",
+        "note": "The upper bound holds with a universal constant for discrete-time reversible chains, matching the lower bound.",
+        "page": 15,
+        "paper": "kcovertime",
+        "where": "Theorem 19"
+      },
+      {
+        "id": "FRL-235-E3",
+        "note": "For continuous-time simple walks on undirected graphs, the expected extra time from the first cover to the second is at most a constant times the geometric mean of the worst-case hitting and cover times.",
+        "page": 69,
+        "paper": "localtimeprocesses",
+        "where": "Theorem 3.2.1 and Corollary 3.2.2"
+      },
+      {
+        "id": "FRL-235-E4",
+        "note": "In an irreducible chain with at least two states and fixed visit quotas, increasing a common holding probability strictly increases each expected time to meet the quotas, counting the starting visit.",
+        "page": 2,
+        "paper": "multicovermonotone",
+        "where": "Theorem 1.1"
+      }
+    ],
+    "related": [
+      "FRL-046",
+      "FRL-066",
+      "FRL-067"
+    ],
+    "revision": 1,
+    "setup": "Let P be a finite irreducible discrete-time Markov chain on n states with stationary distribution π and smallest stationary mass π*. Start a single trajectory at any state X₀. For an integer k ≥ 1, let τₖ be the first time t at which each state appears at least k times among X₁ through Xₜ. The initial state at time zero is omitted and every step counts, including consecutive visits created by self-loops. Write tₖ for the largest expected τₖ over starting states. In particular, t₁ is the ordinary cover time with this counting convention. The question is uniform in the chain, n and k, and includes periodic and nonreversible chains.",
+    "status": "Conjecture",
+    "tex": "t_k=\\Theta\\!\\left(t_1+\\frac{k}{\\pi_*}\\right)",
+    "title": "Can one trajectory cover every state repeatedly without an extra logarithm?",
+    "topic": "Markov chains",
+    "where": "Section 5, first paragraph, and Section 6 on p. 21, with Definition 4 on p. 6",
+    "year": 2021
+  },
+  "source_versions": {
+    "kcovertime": "2021-03",
+    "localtimeprocesses": "2026-05-15",
+    "multicovermonotone": "2026-12-02"
+  },
+  "sources": {
+    "kcovertime": {
+      "authors": [
+        "Siu On Chan",
+        "Qinghua Ding",
+        "Sing Hei Li"
+      ],
+      "edition": "ALT 2021",
+      "pages": 23,
+      "sha256": "3acc7e881b09084ec54be1823e23b2290055c9ce8b12054f1654e89c7d19f737",
+      "title": "Learning and Testing Irreducible Markov Chains via the k-Cover Time",
+      "url": "https://proceedings.mlr.press/v132/chan21a/chan21a.pdf",
+      "year": 2021
+    },
+    "localtimeprocesses": {
+      "authors": [
+        "Qinghua (Devon) Ding"
+      ],
+      "edition": "UC Berkeley PhD thesis, 2026",
+      "pages": 232,
+      "sha256": "a6610a1e76d5111d0e1aec12e1ab902969f8900c6f0a80c66f7f344676c053f4",
+      "title": "Aspects of Local Time Processes with Applications",
+      "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2026/EECS-2026-169.pdf",
+      "year": 2026
+    },
+    "multicovermonotone": {
+      "authors": [
+        "Mark Holmes",
+        "Yuval Peres"
+      ],
+      "edition": "arXiv 2612.04666v1",
+      "pages": 10,
+      "sha256": "b74dd2fd740cf7d616af08c1e3a95891c2baf49da49d0c91b9d8015f8b81a8c8",
+      "title": "Monotonicity of multiple-cover times under uniform speed-up",
+      "url": "https://arxiv.org/pdf/2612.04666v1",
+      "year": 2026
+    }
+  }
+}

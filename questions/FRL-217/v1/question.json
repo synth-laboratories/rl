@@ -1,0 +1,104 @@
+{
+  "context": {
+    "label": "Original formulation · July 2026 preprint, p. 5",
+    "url": "https://arxiv.org/pdf/2607.22982v1#page=5"
+  },
+  "edition": "2026.12",
+  "posed": "2026-07-25",
+  "question": {
+    "boundary": "The backward-sweep algorithm updates later decisions before it evaluates earlier ones within the same iteration.",
+    "id": "FRL-217",
+    "lead": "The bound for exact natural policy gradient grows quadratically with episode length. Barua and Khodadadian ask whether this cost is necessary. Their follow-up establishes it when the step shrinks with the inverse horizon.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>T</mi><mo>≥</mo><mn>1</mn></mrow></munder><mi>T</mi><msub><mi>E</mi><mrow><mi>H</mi><mo separator=\"true\">,</mo><mi>T</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>η</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>o</mi><mo stretchy=\"false\">(</mo><msup><mi>H</mi><mn>2</mn></msup><mo stretchy=\"false\">)</mo><mspace width=\"1em\"/><mo stretchy=\"false\">(</mo><mi>H</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\sup_{T\\ge1} T E_{H,T}(\\eta)= o(H^2)\\quad(H\\to\\infty)</annotation></semantics></math>",
+    "meaning": "Can a subquadratic numerator bound the value loss at rate 1/T uniformly over update budgets? A quadratic obstruction could use a growing sequence of horizons and budgets, with a different process at each pair. Holding η and A fixed across runs specifies the regime within the authors’ question.",
+    "page": 6,
+    "paper": "finitehorizonnpg",
+    "progress": [
+      {
+        "id": "FRL-217-E1",
+        "note": "The exact update from uniform initialization has a per-state error at most the sum of H log |A|/(η T) and H²/T when evaluated at the start of the episode.",
+        "page": 6,
+        "paper": "finitehorizonnpg",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-217-E2",
+        "note": "The lower bound is a constant times min{H, H log A/(ηT)}. It matches the quadratic rate when η=1/H and leaves a factor of H for fixed η and A.",
+        "page": 7,
+        "paper": "npgiterationlower",
+        "where": "Theorem 1 and Remark 1, pp. 7–8"
+      },
+      {
+        "id": "FRL-217-E3",
+        "note": "A horizon-dependent schedule that increases the step after each update gives geometric convergence under the stated coverage condition.",
+        "page": 11,
+        "paper": "finitehorizonnpg",
+        "where": "Corollary 1"
+      },
+      {
+        "id": "FRL-217-E4",
+        "note": "For infinite-horizon discounted problems, exact natural policy gradient converges geometrically for any fixed positive step. Its rate depends on the instance and the probabilities encountered during optimization.",
+        "page": 37,
+        "paper": "elementary",
+        "where": "Theorem 15"
+      }
+    ],
+    "related": [
+      "FRL-005",
+      "FRL-042",
+      "FRL-176"
+    ],
+    "revision": 1,
+    "setup": "Fix a positive step size η and an action count A≥2 independently of H and T. Consider all finite tabular H-stage Markov decision processes with known transition laws and rewards in [0,1] per stage and undiscounted returns. Transitions and rewards may vary with the stage. Initialize each state-stage action distribution uniformly. At each iteration evaluate the exact action values Q under the current nonstationary policy. Simultaneously multiply every action probability by exp(ηQ) and renormalize within its distribution. Write E for the supremum, over those processes and starting states, of the gap between the optimal value and the value of the policy after T positive-integer updates.",
+    "status": "Open question",
+    "tex": "\\sup_{T\\ge1} T E_{H,T}(\\eta)= o(H^2)\\quad(H\\to\\infty)",
+    "title": "Can fixed-step natural policy gradient beat a quadratic horizon cost?",
+    "topic": "Optimization",
+    "where": "Section 3.1, discussion after Theorem 1",
+    "year": 2026
+  },
+  "source_versions": {
+    "elementary": "2026-11",
+    "finitehorizonnpg": "2026-08",
+    "npgiterationlower": "2026-11-21"
+  },
+  "sources": {
+    "elementary": {
+      "authors": [
+        "Jiacai Liu",
+        "Wenye Li",
+        "Ke Wei"
+      ],
+      "edition": "JMLR 27(272)",
+      "pages": 78,
+      "sha256": "7d58aa59d0c3f6b4275190de1a50bc8df5b1985e3090452dc73b285dcdb7c585",
+      "title": "Elementary Analysis of Policy Gradient Methods",
+      "url": "https://www.jmlr.org/papers/volume27/25-1626/25-1626.pdf",
+      "year": 2026
+    },
+    "finitehorizonnpg": {
+      "authors": [
+        "Asha Barua",
+        "Sajad Khodadadian"
+      ],
+      "edition": "Reinforcement Learning Journal 7 (2026)",
+      "pages": 32,
+      "sha256": "5e89f961e21937698e338a6a01ecefcfacc282c4de142e973bb00cfa1f1931f8",
+      "title": "Finite-Time Analysis of the Natural Policy Gradient in Finite-Horizon Markov Decision Processes",
+      "url": "https://rlj.cs.umass.edu/2026/papers/Paper56.pdf",
+      "year": 2026
+    },
+    "npgiterationlower": {
+      "authors": [
+        "Asha Barua",
+        "Sajad Khodadadian"
+      ],
+      "edition": "arXiv 2611.28628v1",
+      "pages": 41,
+      "sha256": "f7e4edaa5868f3f34c9bb3a6ad264eee34a797f127e737d58ca66d8c48c1c023",
+      "title": "Nearly Minimax-Optimal Sample Complexity of Natural Policy Gradient with a Matching Information-Theoretic Lower Bound",
+      "url": "https://arxiv.org/pdf/2611.28628v1",
+      "year": 2026
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "edition": "2026.12",
+  "posed": "2026-10-20",
+  "question": {
+    "boundary": "Allowing the deployed controller to see the hidden state gives a stronger feedback model.",
+    "id": "FRL-233",
+    "lead": "A controller can be designed for a model that reads its sensor at discrete times. If those reads become more frequent, does the controller approach the best long-run average cost of the continuous system?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msubsup><mi>J</mi><mrow><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">v</mi></mrow><mo separator=\"true\">,</mo><mi>h</mi></mrow><mrow><mi mathvariant=\"normal\">E</mi><mi mathvariant=\"normal\">M</mi></mrow></msubsup><mo stretchy=\"false\">(</mo><mi>x</mi><mo separator=\"true\">,</mo><msub><mi>γ</mi><mi>h</mi></msub><mo stretchy=\"false\">)</mo><mo>−</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mi>γ</mi></munder><msubsup><mi>J</mi><mrow><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">v</mi></mrow><mo separator=\"true\">,</mo><mi>h</mi></mrow><mrow><mi mathvariant=\"normal\">E</mi><mi mathvariant=\"normal\">M</mi></mrow></msubsup><mo stretchy=\"false\">(</mo><mi>x</mi><mo separator=\"true\">,</mo><mi>γ</mi><mo stretchy=\"false\">)</mo><mo>→</mo><mn>0</mn><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>J</mi><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">v</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>x</mi><mo separator=\"true\">,</mo><msub><mi>γ</mi><mi>h</mi></msub><mo stretchy=\"false\">)</mo><mo>−</mo><msubsup><mi>J</mi><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">v</mi></mrow><mo>∗</mo></msubsup><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>→</mo><mn>0</mn><mspace width=\"1em\"/><mo stretchy=\"false\">(</mo><mi>h</mi><mo>↓</mo><mn>0</mn><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">J^{\\rm EM}_{{\\rm av},h}(x,\\gamma_h)-\\inf_\\gamma J^{\\rm EM}_{{\\rm av},h}(x,\\gamma)\\to0,\\qquad J_{\\rm av}(x,\\gamma_h)-J_{\\rm av}^*(x)\\to 0\\quad(h\\downarrow0)</annotation></semantics></math>",
+    "meaning": "Can one select policies γₕ that meet both limits for every such diffusion and initial state? Average cost takes the limit superior of expected time averages. The model optimum ranges over policies using its sampled signals. The true optimum uses the paper’s continuous-observation wide-sense class, with relaxed controls and nonanticipation under the reference law. These mesh-model and optimization conventions specify one version of the authors’ question.",
+    "page": 14,
+    "paper": "sampleddiffusion",
+    "progress": [
+      {
+        "id": "FRL-233-E1",
+        "note": "A policy from the same time discretization approaches optimality for infinite-horizon discounted cost as the mesh shrinks.",
+        "page": 14,
+        "paper": "sampleddiffusion",
+        "where": "Theorem 6"
+      },
+      {
+        "id": "FRL-233-E2",
+        "note": "For fully observed diffusion control with Lyapunov stability, the authors obtain near-optimal ergodic policies through vanishing discount. Their direct average-cost finite approximation discussion distinguishes convergence of values from near-optimality of deployed policies.",
+        "page": 19,
+        "paper": "fulldiffusionergodic",
+        "where": "Theorem 9, Section 3.4.2 on p. 21 and Section 4.2 on p. 22"
+      },
+      {
+        "id": "FRL-233-E3",
+        "note": "For an already discrete-time POMDP, filter regularity lets near-optimal discounted policies yield near-optimal average cost. The time grid is fixed.",
+        "page": 16,
+        "paper": "averagebeliefapprox",
+        "where": "Theorem 3.4 and Section 3.2"
+      },
+      {
+        "id": "FRL-233-E4",
+        "note": "For a fully observed state and regime with Lyapunov stability, stationary feedback that is piecewise constant in the state can achieve near-optimal ergodic cost. The separate Euler value-convergence theorem is finite horizon.",
+        "page": 17,
+        "paper": "regimediffusion",
+        "where": "Theorem 5.3, with the discrete-time Theorem 6.3 on p. 24"
+      }
+    ],
+    "related": [
+      "FRL-128",
+      "FRL-199",
+      "FRL-232"
+    ],
+    "revision": 1,
+    "setup": "Take a known partially observed controlled diffusion on Euclidean space from state x, with compact controls. The bounded, jointly continuous drift is globally Lipschitz in state uniformly over controls. State noise has a bounded, globally Lipschitz, uniformly nondegenerate state-dependent coefficient. The sensor has bounded Lipschitz drift in the hidden state and independent Brownian noise. Running cost is bounded, continuous and uniformly Lipschitz in state. At mesh h, use Euler–Maruyama recursions (18)–(19). The stage cost is the expected running cost over one interval under constant action, starting from the model’s current state, divided by h. When deployed, the same policy observes only true sensor samples and holds each action until the next sample.",
+    "status": "Open question",
+    "tex": "J^{\\rm EM}_{{\\rm av},h}(x,\\gamma_h)-\\inf_\\gamma J^{\\rm EM}_{{\\rm av},h}(x,\\gamma)\\to0,\\qquad J_{\\rm av}(x,\\gamma_h)-J_{\\rm av}^*(x)\\to 0\\quad(h\\downarrow0)",
+    "title": "Can a controller designed from sampled sensors achieve near-optimal average cost?",
+    "topic": "Partial observability",
+    "where": "Remark 1 immediately after Theorem 6",
+    "year": 2026
+  },
+  "source_versions": {
+    "averagebeliefapprox": "2024-07-30",
+    "fulldiffusionergodic": "2026-03-13",
+    "regimediffusion": "2026-07-08",
+    "sampleddiffusion": "2026-10-20"
+  },
+  "sources": {
+    "averagebeliefapprox": {
+      "authors": [
+        "Yunus Emre Demirci",
+        "Ali Devran Kara",
+        "Serdar Yüksel"
+      ],
+      "edition": "arXiv 2312.14111v3",
+      "pages": 28,
+      "sha256": "aafc3f98cbc6e6f975c279a376d5a8106542f643ca7d04d947e07f57565a21c5",
+      "title": "Average Cost Optimality of Partially Observed MDPs: Contraction of Non-linear Filters, Optimal Solutions and Approximations",
+      "url": "https://arxiv.org/pdf/2312.14111v3",
+      "year": 2024
+    },
+    "fulldiffusionergodic": {
+      "authors": [
+        "Erhan Bayraktar",
+        "Ali D. Kara",
+        "Somnath Pradhan",
+        "Serdar Yüksel"
+      ],
+      "edition": "arXiv 2603.13155v1",
+      "pages": 29,
+      "sha256": "44072883ea14401ad9e7f4754d8453846848a1a94524df23704b4bfdca938298",
+      "title": "Reinforcement Learning for Discounted and Ergodic Control of Diffusion Processes",
+      "url": "https://arxiv.org/pdf/2603.13155v1",
+      "year": 2026
+    },
+    "regimediffusion": {
+      "authors": [
+        "Somnath Pradhan",
+        "Dinesh Rathia"
+      ],
+      "edition": "arXiv 2607.07896v1",
+      "pages": 38,
+      "sha256": "3aa459463a8c51f42b7274e89a962b2397d6c0a4fa19a3756bc995b3549d1628",
+      "title": "On the Approximation of Optimal Control in Regime-Switching Diffusions",
+      "url": "https://arxiv.org/pdf/2607.07896v1",
+      "year": 2026
+    },
+    "sampleddiffusion": {
+      "authors": [
+        "Yunus Emre Demirci",
+        "Somnath Pradhan",
+        "Serdar Yüksel"
+      ],
+      "edition": "arXiv 2610.28377v1",
+      "pages": 24,
+      "sha256": "7195d4d693c18358a65dab45d812a078c2be38f318fe50d47d285d862465e90f",
+      "title": "Near Optimal Finite Model POMDP Approximation of Controlled Diffusion with Partial Information",
+      "url": "https://arxiv.org/pdf/2610.28377v1",
+      "year": 2026
+    }
+  }
+}

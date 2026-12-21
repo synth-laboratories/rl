@@ -2,9 +2,9 @@
 
 [Research library](https://frontierrltheory.com/) · [Open questions](https://frontierrltheory.com/?scope=open#questions) · [Results](https://frontierrltheory.com/results) · [Data](https://frontierrltheory.com/data)
 
-Edition 2026.11 · Reviewed 21 Dec 2026
+Edition 2026.12 · Reviewed 21 Dec 2026
 
-The 216 questions come from the reinforcement learning literature. **200** have no listed answer, **13** have a FrontierRL Lean submission and **3** have an answer published elsewhere. The original question files preserve the literature review at the time of each revision.
+The 242 questions come from the reinforcement learning literature. **226** have no listed answer, **13** have a FrontierRL Lean submission and **3** have an answer published elsewhere. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -330,10 +330,36 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-214](questions/FRL-214/v1/) | [Can DONQ-learning keep its expected regret rate with high probability?](questions/FRL-214/v1/) | Learning theory | Open question |
 | [FRL-215](questions/FRL-215/v1/) | [Can posterior sampling keep policy regret low against an adapting opponent?](questions/FRL-215/v1/) | Partial observability | Open question |
 | [FRL-216](questions/FRL-216/v1/) | [Does visit-based exploration approach equilibrium in zero-sum games?](questions/FRL-216/v1/) | Learning theory | Open question |
+| [FRL-217](questions/FRL-217/v1/) | [Can fixed-step natural policy gradient beat a quadratic horizon cost?](questions/FRL-217/v1/) | Optimization | Open question |
+| [FRL-218](questions/FRL-218/v1/) | [Can a policy-gradient diffusion keep a larger step without paying more regret?](questions/FRL-218/v1/) | Optimization | Open question |
+| [FRL-219](questions/FRL-219/v1/) | [Can a learner use visible contexts to reach the square-root horizon bound?](questions/FRL-219/v1/) | Learning theory | Open question |
+| [FRL-220](questions/FRL-220/v1/) | [Can adaptive level sampling make the final policy nearly stationary?](questions/FRL-220/v1/) | Optimization | Open question |
+| [FRL-221](questions/FRL-221/v1/) | [Can the regret bound grow sublinearly in the number of possible dependency sets?](questions/FRL-221/v1/) | Learning theory | Open question |
+| [FRL-222](questions/FRL-222/v1/) | [Can reward-free exploration cover a Block MDP with fewer episodes?](questions/FRL-222/v1/) | Exploration | Open question |
+| [FRL-223](questions/FRL-223/v1/) | [Can one imitation rule learn quickly under either value model?](questions/FRL-223/v1/) | Imitation learning | Open question |
+| [FRL-224](questions/FRL-224/v1/) | [Can minimax imitation of an optimal expert scale linearly with horizon?](questions/FRL-224/v1/) | Imitation learning | Conjecture |
+| [FRL-225](questions/FRL-225/v1/) | [Can offline imitation learn faster with a nonconvex critic?](questions/FRL-225/v1/) | Imitation learning | Open question |
+| [FRL-226](questions/FRL-226/v1/) | [Can recursive reweighting avoid a class-size penalty under adaptive logging?](questions/FRL-226/v1/) | Learning theory | Open question |
+| [FRL-227](questions/FRL-227/v1/) | [Can offline policy learning keep its variance advantage without a horizon cost?](questions/FRL-227/v1/) | Learning theory | Conjecture |
+| [FRL-228](questions/FRL-228/v1/) | [Can a planner optimize a logged model without an extra state-count penalty?](questions/FRL-228/v1/) | Learning theory | Conjecture |
+| [FRL-229](questions/FRL-229/v1/) | [Can local policy updates match the optimal regret from statewise duels?](questions/FRL-229/v1/) | Learning theory | Open question |
+| [FRL-230](questions/FRL-230/v1/) | [How far must expert histories extend to rule out incompatible reward machines?](questions/FRL-230/v1/) | Learning theory | Open question |
+| [FRL-231](questions/FRL-231/v1/) | [How does the number of noisy sensor outcomes affect regret?](questions/FRL-231/v1/) | Partial observability | Open question |
+| [FRL-232](questions/FRL-232/v1/) | [Can a finite partition of beliefs guide near-optimal long-run control?](questions/FRL-232/v1/) | Partial observability | Open question |
+| [FRL-233](questions/FRL-233/v1/) | [Can a controller designed from sampled sensors achieve near-optimal average cost?](questions/FRL-233/v1/) | Partial observability | Open question |
+| [FRL-234](questions/FRL-234/v1/) | [Does the value of a Kalman observation have a continuous limit as discounting vanishes?](questions/FRL-234/v1/) | Partial observability | Conjecture |
+| [FRL-235](questions/FRL-235/v1/) | [Can one trajectory cover every state repeatedly without an extra logarithm?](questions/FRL-235/v1/) | Markov chains | Conjecture |
+| [FRL-236](questions/FRL-236/v1/) | [Can reversible identity testing keep its sample bound when stationary laws differ?](questions/FRL-236/v1/) | Markov chains | Open question |
+| [FRL-237](questions/FRL-237/v1/) | [Does gated Howard always finish in polynomially many updates?](questions/FRL-237/v1/) | Planning | Open question |
+| [FRL-238](questions/FRL-238/v1/) | [Can short optimal plans require superpolynomially many conjunctions?](questions/FRL-238/v1/) | Planning | Conjecture |
+| [FRL-239](questions/FRL-239/v1/) | [Can ghost-point diffusion maps recover Dirichlet eigenfunctions at a provable rate?](questions/FRL-239/v1/) | Representation learning | Open question |
+| [FRL-240](questions/FRL-240/v1/) | [Does predictive regret matching converge when the players update in turn?](questions/FRL-240/v1/) | Optimization | Open question |
+| [FRL-241](questions/FRL-241/v1/) | [Does optimistic fictitious play keep total regret bounded in every finite zero-sum game?](questions/FRL-241/v1/) | Learning theory | Open question |
+| [FRL-242](questions/FRL-242/v1/) | [Can smooth fictitious play approach exact equilibrium as exploration fades?](questions/FRL-242/v1/) | Learning theory | Open question |
 
 Open questions and conjectures reflect a dated literature search. A conjecture includes a proposed answer by the original authors. Further evidence may change either label.
 
-[Full edition ZIP](https://frontierrltheory.com/downloads/frontierrl-2026.11.zip) · [Latest complete JSON](https://frontierrltheory.com/downloads/catalogue.json) · [Question index](data/catalogue.json) · [BibTeX](data/sources.bib) · [Verification](VERIFICATION.md) · [Contributing](CONTRIBUTING.md)
+[Full edition ZIP](https://frontierrltheory.com/downloads/frontierrl-2026.12.zip) · [Latest complete JSON](https://frontierrltheory.com/downloads/catalogue.json) · [Question index](data/catalogue.json) · [BibTeX](data/sources.bib) · [Verification](VERIFICATION.md) · [Contributing](CONTRIBUTING.md)
 
 The ZIP includes the complete schema 1 catalogue. From edition 2026.7, the GitHub index uses schema 2. It lists each question’s path and SHA-256 digest alongside the digest of the complete catalogue. Every revision and its sources remain available in this repository.
 

@@ -1,0 +1,116 @@
+{
+  "edition": "2026.12",
+  "posed": "2021-04-06",
+  "question": {
+    "boundary": "A controller that computes the exact belief externally before looking up its cell has access to additional memory.",
+    "id": "FRL-232",
+    "lead": "A finite controller might store a cell of the belief space and update that cell after each signal. Can this memory architecture achieve nearly the best long-run reward in every partially observed system?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∀</mi><mi>ε</mi><mo>&gt;</mo><mn>0</mn><mtext> </mtext><mi mathvariant=\"normal\">∃</mi><mo stretchy=\"false\">(</mo><mi>q</mi><mo separator=\"true\">,</mo><mi>a</mi><mo separator=\"true\">,</mo><mi>u</mi><mo stretchy=\"false\">)</mo><mo>:</mo><mtext> </mtext><msub><mi>V</mi><mi>b</mi></msub><mo stretchy=\"false\">(</mo><mi>q</mi><mo separator=\"true\">,</mo><mi>a</mi><mo separator=\"true\">,</mo><mi>u</mi><mo stretchy=\"false\">)</mo><mo>≥</mo><msup><mi>v</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mi>b</mi><mo stretchy=\"false\">)</mo><mo>−</mo><mi>ε</mi><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi>q</mi><mo stretchy=\"false\">(</mo><msub><mi>b</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy=\"false\">)</mo><mo>=</mo><mi>u</mi><mo stretchy=\"false\">(</mo><mi>q</mi><mo stretchy=\"false\">(</mo><msub><mi>b</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><msub><mi>o</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\forall\\varepsilon&gt;0\\ \\exists(q,a,u):\\ V_b(q,a,u)\\ge v^*(b)-\\varepsilon,\\quad q(b_{t+1})=u(q(b_t),o_t)</annotation></semantics></math>",
+    "meaning": "Can such a controller always approach the full-history value? The exact update on every positive-probability history is an operational reading of Remark 4.7. The partition, action choice and update may depend on the model, b and ε.",
+    "page": 11,
+    "paper": "limsupmemory",
+    "progress": [
+      {
+        "id": "FRL-232-E1",
+        "note": "Some finite-state controller always approaches the value. A controller that remembers only a fixed number of recent steps can have a gap that persists at every window length.",
+        "page": 4,
+        "paper": "limsupmemory",
+        "where": "Theorem 2.9 and Proposition 2.12"
+      },
+      {
+        "id": "FRL-232-E2",
+        "note": "Under regularity conditions, Theorem 3.4 transfers near-optimal discounted policies to average cost. Theorem 3.5 bounds discounted error for a policy that acts on a quantization of the computed belief.",
+        "page": 17,
+        "paper": "averagebeliefapprox",
+        "where": "Theorem 3.5 with Theorem 3.4 on p. 16"
+      },
+      {
+        "id": "FRL-232-E3",
+        "note": "For discounted objectives, decision witnesses quantify the cost of finite memory. The separately analyzed predictive update reprojects a representative belief.",
+        "page": 4,
+        "paper": "budgetrecap",
+        "where": "Theorem 1 and Theorem 2 on p. 7"
+      },
+      {
+        "id": "FRL-232-E4",
+        "note": "Average values can be approximated in exponential time for revealing POMDPs. That model provides opportunities to learn the exact hidden state, and the theorem uses the limit inferior of expected averages.",
+        "page": 8,
+        "paper": "revealingmean",
+        "where": "Theorem 3.3"
+      }
+    ],
+    "related": [
+      "FRL-126",
+      "FRL-127",
+      "FRL-205"
+    ],
+    "revision": 1,
+    "setup": "Take a known finite POMDP with a joint next-state and signal law given each state and action, rewards in [0,1], and an initial belief b. The controller knows its past actions and receives model signals without a separate reward readout. A strategy’s value is the expectation of the limit inferior of its running average actual reward. Let v*(b) be the supremum over deterministic history-dependent strategies. A controller stores one cell of a finite partition of the beliefs reachable from b under its own policy. Each cell fixes its action. After any signal of positive conditional probability, the current cell and signal must determine the cell of the exact Bayesian posterior.",
+    "status": "Open question",
+    "tex": "\\forall\\varepsilon>0\\ \\exists(q,a,u):\\ V_b(q,a,u)\\ge v^*(b)-\\varepsilon,\\quad q(b_{t+1})=u(q(b_t),o_t)",
+    "title": "Can a finite partition of beliefs guide near-optimal long-run control?",
+    "topic": "Partial observability",
+    "where": "Remark 4.7",
+    "year": 2021
+  },
+  "source_versions": {
+    "averagebeliefapprox": "2024-07-30",
+    "budgetrecap": "2026-11-02",
+    "limsupmemory": "2021-04-06",
+    "revealingmean": "2026-09-07"
+  },
+  "sources": {
+    "averagebeliefapprox": {
+      "authors": [
+        "Yunus Emre Demirci",
+        "Ali Devran Kara",
+        "Serdar Yüksel"
+      ],
+      "edition": "arXiv 2312.14111v3",
+      "pages": 28,
+      "sha256": "aafc3f98cbc6e6f975c279a376d5a8106542f643ca7d04d947e07f57565a21c5",
+      "title": "Average Cost Optimality of Partially Observed MDPs: Contraction of Non-linear Filters, Optimal Solutions and Approximations",
+      "url": "https://arxiv.org/pdf/2312.14111v3",
+      "year": 2024
+    },
+    "budgetrecap": {
+      "authors": [
+        "Emrecan Kutay",
+        "Atilla Eryilmaz",
+        "Ness Shroff"
+      ],
+      "edition": "arXiv 2611.03414v1",
+      "pages": 42,
+      "sha256": "50aba911a77c4bbb066727c3e7e8fe51268cc1f0f265f3dbaf79f94334774525",
+      "title": "Finite-Memory Control of POMDPs: Fundamental Limits and Efficient Design",
+      "url": "https://arxiv.org/pdf/2611.03414v1",
+      "year": 2026
+    },
+    "limsupmemory": {
+      "authors": [
+        "Krishnendu Chatterjee",
+        "Raimundo Saona",
+        "Bruno Ziliotto"
+      ],
+      "edition": "Mathematics of Operations Research 47(1), online 2021",
+      "pages": 21,
+      "sha256": "658fc61ed3abbf591b023553e3c60a85dc05408e3904df1e6349f4ddff2d87b4",
+      "title": "Finite-Memory Strategies in POMDPs with Long-Run Average Objectives",
+      "url": "https://raw.githubusercontent.com/saona-raimundo/saona-raimundo.github.io/7310ef5cabdf7324d9d3d6c418916c77d6562763/publications/chatterjee2021FiniteMemoryStrategiesPOMDPs.pdf",
+      "year": 2021
+    },
+    "revealingmean": {
+      "authors": [
+        "Ali Asadi",
+        "Krishnendu Chatterjee",
+        "David Lurie"
+      ],
+      "edition": "arXiv 2609.01099v2",
+      "pages": 50,
+      "sha256": "ca2d0ac1fb6f49e7fa5ee02592e1cad21d1e2ffc781cfef5d62816d3ba9f541c",
+      "title": "The Complexity of Approximating the Value in Revealing POMDPs with Long-Run Average Objectives",
+      "url": "https://arxiv.org/pdf/2609.01099v2",
+      "year": 2026
+    }
+  }
+}
