@@ -187,6 +187,37 @@
   },
   {
     "authorship": "model-generated",
+    "checked_declarations": 3,
+    "claim": "No. Even with just two policies, maximum likelihood can pick the worse one with constant probability after H² expert demonstrations. The gap in expected return stays bounded away from zero.",
+    "comparison": "This rules out the proposed rate for log-loss behavior cloning under a one-sided loss bound. A learner free to choose any policy could always hit in this game.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "OpenAI (GPT-6.3 Astra, GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-21",
+    "directory": "solutions/FRL-032/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-032",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-032/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "c65ee3c3892757e6005c8755be1c33b69a0f891b46c9ff8a6571e80c2cb72cf4",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "fb6fb077da167cb2b33c12475479298e9191e62432573c9ad51e66fedc2d7619",
+    "theorem": "FrontierRL.Recover.checkedFailure",
+    "title": "A two-state lower bound for maximum likelihood imitation",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Disproof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
     "checked_declarations": 8,
     "claim": "With enough codes, every maximizer preserves all optimal action values exactly when states with matching forward and reverse predictions also match under each action.",
     "comparison": "A finite characterization combining known ideas from predictive sufficiency and control. The original research direction is broader.",
