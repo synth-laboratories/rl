@@ -4,7 +4,7 @@
 
 Edition 2026.4 · Reviewed 21 Dec 2026
 
-The 46 questions come from the reinforcement learning literature. **35** have no listed answer, **8** have a FrontierRL Lean submission and **3** have an answer published elsewhere. The original question files preserve the literature review at the time of each revision.
+The 46 questions come from the reinforcement learning literature. **34** have no listed answer, **9** have a FrontierRL Lean submission and **3** have an answer published elsewhere. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -53,6 +53,12 @@ No. Even with known dynamics, one policy learned from N full demonstrations can 
 No. Even with just two policies, maximum likelihood can pick the worse one with constant probability after H² expert demonstrations. The gap in expected return stays bounded away from zero.
 
 [One-pager](solutions/FRL-032/v1/summary.md) · [Paper](solutions/FRL-032/v1/manuscript.md) · [Lean](solutions/FRL-032/v1/lean/Solution.lean) · [Prior work](solutions/FRL-032/v1/review/literature.md)
+
+[**FRL-033 · When predicting actions preserves control**](solutions/FRL-033/v1/) · Characterization
+
+When actions are sampled independently of state, try merging each pair that responds differently to an action. Every optimum preserves control exactly when each such merger changes an action posterior. A second test covers arbitrary behavior policies.
+
+[One-pager](solutions/FRL-033/v1/summary.md) · [Paper](solutions/FRL-033/v1/manuscript.md) · [Lean](solutions/FRL-033/v1/lean/Solution.lean) · [Prior work](solutions/FRL-033/v1/review/literature.md)
 
 [**FRL-034 · An exact test for control after passive prediction**](solutions/FRL-034/v1/) · Characterization
 
@@ -116,7 +122,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-030](questions/FRL-030/v1/) | [Can a greedy update after repeated excursions ever hurt the baseline?](questions/FRL-030/v1/) | Optimization | [Lean submission](solutions/FRL-030/v1/) |
 | [FRL-031](questions/FRL-031/v1/) | [Can one policy match an expert’s visitation probabilities at every step?](questions/FRL-031/v1/) | Imitation learning | [Lean submission](solutions/FRL-031/v1/) |
 | [FRL-032](questions/FRL-032/v1/) | [Can behavior cloning learn efficiently when every mistake is cheap?](questions/FRL-032/v1/) | Imitation learning | [Lean submission](solutions/FRL-032/v1/) |
-| [FRL-033](questions/FRL-033/v1/) | [When does information about past actions preserve optimal action values?](questions/FRL-033/v1/) | Representation learning | Open question |
+| [FRL-033](questions/FRL-033/v1/) | [When does information about past actions preserve optimal action values?](questions/FRL-033/v1/) | Representation learning | [Lean submission](solutions/FRL-033/v1/) |
 | [FRL-034](questions/FRL-034/v1/) | [When can prediction without action labels preserve optimal action values?](questions/FRL-034/v1/) | Representation learning | [Lean submission](solutions/FRL-034/v1/) |
 | [FRL-035](questions/FRL-035/v1/) | [Can fine-tuning avoid the extra cost of learning where to explore?](questions/FRL-035/v1/) | Exploration | Open question |
 | [FRL-036](questions/FRL-036/v1/) | [Does checking a few possible goals require quadratic exploration?](questions/FRL-036/v1/) | Imitation learning | Conjecture |
