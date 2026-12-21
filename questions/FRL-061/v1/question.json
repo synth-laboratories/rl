@@ -1,0 +1,97 @@
+{
+  "edition": "2026.6",
+  "posed": "2026-11-15",
+  "question": {
+    "boundary": "The rarest pair has mass at most 1/d. A matching lower bound must respect that restriction and the same quantitative assumptions.",
+    "id": "FRL-061",
+    "lead": "A learner updates one state and action at a time. After averaging its estimates, how much does the accuracy of a Gaussian approximation depend on the rarest pair?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>W</mi><mn>1</mn></msub><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msqrt><mi>n</mi></msqrt><mo stretchy=\"false\">(</mo><msub><mover accent=\"true\"><mi>Q</mi><mo>ˉ</mo></mover><mi>n</mi></msub><mo>−</mo><msup><mi>Q</mi><mo>∗</mo></msup><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mi mathvariant=\"script\">N</mi><mo stretchy=\"false\">(</mo><mn>0</mn><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">Σ</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo></mrow><annotation encoding=\"application/x-tex\">W_1\\bigl(\\sqrt n(\\bar Q_n-Q^*),\\mathcal N(0,\\Sigma)\\bigr)</annotation></semantics></math>",
+    "meaning": "Find the sharp dependence on d, γ and ρ in the n⁻¹⁄⁴ rate up to logarithms. Give uniform bounds with the mixing rate, quadratic remainder, covariance conditioning, step constants and burn-in explicit. The exponent 3/4 fixes one schedule from the paper.",
+    "page": 14,
+    "paper": "gaussianq",
+    "progress": [
+      {
+        "id": "FRL-061-E1",
+        "note": "An upper bound controls the error as the sample size grows with other parameters fixed.",
+        "page": 6,
+        "paper": "gaussianq",
+        "where": "Theorem 3.1"
+      },
+      {
+        "id": "FRL-061-E2",
+        "note": "A two-state example with one action makes the sample exponent sharp.",
+        "page": 10,
+        "paper": "gaussianq",
+        "where": "Theorem 3.2"
+      },
+      {
+        "id": "FRL-061-E3",
+        "note": "An earlier bound makes the parameters explicit at a slower n⁻¹⁄⁶ rate with step exponent 2/3.",
+        "page": 4,
+        "paper": "qfirst",
+        "where": "Corollary 5"
+      },
+      {
+        "id": "FRL-061-E4",
+        "note": "A general Wasserstein bound for Markovian stochastic approximation also fixes dimension and problem parameters.",
+        "page": 10,
+        "paper": "stochmarkov",
+        "where": "Theorem 2(c)"
+      }
+    ],
+    "related": [
+      "FRL-022",
+      "FRL-040",
+      "FRL-042"
+    ],
+    "revision": 1,
+    "setup": "Take d state-action pairs, discount γ and deterministic rewards in [0,1]. A fixed behavior policy gives a geometrically mixing trajectory with least stationary pair probability ρ. Use Liu’s Assumptions 2.1, 3.1 and 3.2. Initialize entries in [0,1/(1−γ)] and update the visited entry with step c₀(t+b)⁻³⁄⁴ as in (S.3), with constants fixed in n. Average Q₁ through Qₙ. Let Σ be the limiting covariance in Theorem 3.1 and W₁ use Euclidean distance.",
+    "status": "Open question",
+    "tex": "W_1\\bigl(\\sqrt n(\\bar Q_n-Q^*),\\mathcal N(0,\\Sigma)\\bigr)",
+    "title": "When is a Gaussian approximation accurate for Q-learning?",
+    "topic": "Optimization",
+    "where": "Section 5, first direction",
+    "year": 2026
+  },
+  "source_versions": {
+    "gaussianq": "2026-11-15",
+    "qfirst": "2026-04-20",
+    "stochmarkov": "2026-10-11"
+  },
+  "sources": {
+    "gaussianq": {
+      "authors": [
+        "Xingtu Liu"
+      ],
+      "edition": "arXiv 2611.19850v1",
+      "pages": 69,
+      "sha256": "0c4587ff71feb7be42a9ce3c163679341fddd6649dadc9207e3bc92db8ad948e",
+      "title": "Sharp Gaussian Approximation for Q-Learning",
+      "url": "https://arxiv.org/pdf/2611.19850v1",
+      "year": 2026
+    },
+    "qfirst": {
+      "authors": [
+        "Xingtu Liu"
+      ],
+      "edition": "arXiv 2509.18964v3",
+      "pages": 24,
+      "sha256": "0bdbd265af3e3313268abe4ba2f6b99bbf6cd793f9197d4de732c0859279be6f",
+      "title": "Central Limit Theorems for Asynchronous Averaged Q-Learning",
+      "url": "https://arxiv.org/pdf/2509.18964v3",
+      "year": 2026
+    },
+    "stochmarkov": {
+      "authors": [
+        "Yixuan Zhang",
+        "Qiaomin Xie"
+      ],
+      "edition": "arXiv 2609.09480v2",
+      "pages": 46,
+      "sha256": "e4c29962fcc0abe98e21fc43ac0594815bf9cb33c2aec60a68baa653e528a4a8",
+      "title": "Gaussian Approximation in Wasserstein-p: Markovian Martingale Differences and Stochastic Approximation",
+      "url": "https://arxiv.org/pdf/2609.09480v2",
+      "year": 2026
+    }
+  }
+}

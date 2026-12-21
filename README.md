@@ -2,9 +2,9 @@
 
 [Research library](https://frontierrltheory.com/) · [Open questions](https://frontierrltheory.com/?scope=open#questions) · [Results](https://frontierrltheory.com/results) · [Data](https://frontierrltheory.com/data)
 
-Edition 2026.5 · Reviewed 21 Dec 2026
+Edition 2026.6 · Reviewed 21 Dec 2026
 
-The 54 questions come from the reinforcement learning literature. **38** have no listed answer, **13** have a FrontierRL Lean submission and **3** have an answer published elsewhere. The original question files preserve the literature review at the time of each revision.
+The 64 questions come from the reinforcement learning literature. **48** have no listed answer, **13** have a FrontierRL Lean submission and **3** have an answer published elsewhere. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -168,6 +168,16 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-052](questions/FRL-052/v1/) | [Can offline learning achieve a cubic horizon cost with linear features?](questions/FRL-052/v1/) | Learning theory | [Lean submission](solutions/FRL-052/v1/) |
 | [FRL-053](questions/FRL-053/v1/) | [How does the length of a preview change the cost of learning?](questions/FRL-053/v1/) | Exploration | Open question |
 | [FRL-054](questions/FRL-054/v1/) | [Is choosing the best scores beyond a planning window NP-hard?](questions/FRL-054/v1/) | Planning | [Lean submission](solutions/FRL-054/v1/) |
+| [FRL-055](questions/FRL-055/v1/) | [Can a short-memory agent beat the necklace policy?](questions/FRL-055/v1/) | Partial observability | Conjecture |
+| [FRL-056](questions/FRL-056/v1/) | [Can a controller tell when good decisions also teach it enough?](questions/FRL-056/v1/) | Exploration | Open question |
+| [FRL-057](questions/FRL-057/v1/) | [How much can changing action sets cost a shared representation?](questions/FRL-057/v1/) | Representation learning | Conjecture |
+| [FRL-058](questions/FRL-058/v1/) | [What do extra actions cost when two training runs must agree?](questions/FRL-058/v1/) | Learning theory | Open question |
+| [FRL-059](questions/FRL-059/v1/) | [How much can corrupted preferences distort an equilibrium?](questions/FRL-059/v1/) | Learning theory | Open question |
+| [FRL-060](questions/FRL-060/v1/) | [Can players learn an equilibrium by processing rewards as they arrive?](questions/FRL-060/v1/) | Optimization | Open question |
+| [FRL-061](questions/FRL-061/v1/) | [When is a Gaussian approximation accurate for Q-learning?](questions/FRL-061/v1/) | Optimization | Open question |
+| [FRL-062](questions/FRL-062/v1/) | [Can a constrained learner save a factor of the effective horizon?](questions/FRL-062/v1/) | Planning | Open question |
+| [FRL-063](questions/FRL-063/v1/) | [How much can occasional steering increase visits to a rare state?](questions/FRL-063/v1/) | Exploration | Conjecture |
+| [FRL-064](questions/FRL-064/v1/) | [Is a cycle as slow as any regular graph for parallel exploration?](questions/FRL-064/v1/) | Markov chains | Conjecture |
 
 Open questions and conjectures reflect a dated literature search. A conjecture includes a proposed answer by the original authors. Further evidence may change either label.
 

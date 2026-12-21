@@ -1,0 +1,96 @@
+{
+  "context": {
+    "label": "Original formulation · 2021 preprint, p. 8",
+    "url": "https://arxiv.org/pdf/2106.08849v1#page=8"
+  },
+  "edition": "2026.6",
+  "posed": "2021-06-16",
+  "question": {
+    "boundary": "The path need not visit every class. The comparison includes every policy with the same window and no extra memory or clock.",
+    "id": "FRL-055",
+    "lead": "An agent can use its recent actions to encode older evidence. Can any other strategy make fewer mistakes in the long run?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>q</mi><mo>∗</mo></msub><mo>=</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo>+</mo><msup><mi>α</mi><mrow><mi>m</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>n</mi><mo stretchy=\"false\">(</mo><mi>m</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo></mrow></msup><msup><mo stretchy=\"false\">)</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding=\"application/x-tex\">q_*=(1+\\alpha^{m(1-n(m))})^{-1}</annotation></semantics></math>",
+    "meaning": "Set α = (1−μ)/(1+μ). At each r take the infimum stationary probability of choosing the worse arm over all such policies. Does it tend to q* as r tends to zero?",
+    "page": 9,
+    "paper": "fifo",
+    "progress": [
+      {
+        "id": "FRL-055-E1",
+        "note": "Cover and Hellman distinguish a sliding window from a finite memory whose contents the agent can update freely. Their optimality result allows free updates.",
+        "page": 2,
+        "paper": "recallearliest",
+        "where": "Section II, equations 6–7"
+      },
+      {
+        "id": "FRL-055-E2",
+        "note": "The necklace policy approaches the displayed error as its switching probabilities and the reset rate vanish on different scales.",
+        "page": 7,
+        "paper": "fifo",
+        "where": "Theorem 4.3 and Definition 4.1, pp. 6–7"
+      },
+      {
+        "id": "FRL-055-E3",
+        "note": "A conditional result about ordering necklaces concerns which paths exist. It gives no lower bound on mistakes by other policies.",
+        "page": 1,
+        "paper": "rotations",
+        "where": "Abstract and introduction"
+      }
+    ],
+    "related": [
+      "FRL-014",
+      "FRL-048",
+      "FRL-041"
+    ],
+    "revision": 1,
+    "setup": "Each pull gives a fresh ±1 payout. One of two arms, chosen uniformly, pays +1 with probability (1+μ)/2 and the other with (1−μ)/2, for fixed μ strictly between zero and one. An independent coin resets the game each step with probability r. Redraw the assignment and refill the window from a fixed law independent of it, without a reset signal. A stationary randomized policy sees only the last m action–reward pairs. Fix m ≥ 1. Group length-m action strings by cyclic rotation. Join classes with representatives one bit apart. Let n(m) count vertices on a longest simple path between the two constant strings, including both endpoints.",
+    "status": "Conjecture",
+    "tex": "q_*=(1+\\alpha^{m(1-n(m))})^{-1}",
+    "title": "Can a short-memory agent beat the necklace policy?",
+    "topic": "Partial observability",
+    "where": "Section 6, Table 1",
+    "year": 2021
+  },
+  "source_versions": {
+    "fifo": "2021-11-18",
+    "recallearliest": "1970-03",
+    "rotations": "2026-10-17"
+  },
+  "sources": {
+    "fifo": {
+      "authors": [
+        "Mario Geiger",
+        "Christophe Eloy",
+        "Matthieu Wyart"
+      ],
+      "edition": "arXiv 2106.08849v2",
+      "pages": 16,
+      "sha256": "aa978354f9fd328016b0e330f16a7dae3886c1ffed249e34194e662057a7be0d",
+      "title": "How Memory Architecture Affects Learning in a Simple POMDP: The Two-Hypothesis Testing Problem",
+      "url": "https://arxiv.org/pdf/2106.08849v2",
+      "year": 2021
+    },
+    "recallearliest": {
+      "authors": [
+        "Thomas M. Cover",
+        "Martin E. Hellman"
+      ],
+      "edition": "IEEE Transactions on Information Theory 16(2)",
+      "pages": 11,
+      "sha256": "58bd5421cbe873e6875085e7f4f163069f32617e73c8fc79286afb0d41cd2c3f",
+      "title": "The Two-Armed-Bandit Problem with Time-Invariant Finite Memory",
+      "url": "https://isl.stanford.edu/~cover/papers/transIT/0185cove.pdf",
+      "year": 1970
+    },
+    "rotations": {
+      "authors": [
+        "Chris Dzoba"
+      ],
+      "edition": "arXiv 2610.24758v1",
+      "pages": 7,
+      "sha256": "f11ecacb7cf74df61f863c1c09383ea2744a25d01206adae75571da930d0ebe0",
+      "title": "Optimal single-track Gray codes from Gray-ordered necklaces",
+      "url": "https://arxiv.org/pdf/2610.24758v1",
+      "year": 2026
+    }
+  }
+}

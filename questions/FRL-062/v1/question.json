@@ -1,0 +1,92 @@
+{
+  "context": {
+    "label": "Original formulation · 2025 preprint, p. 8",
+    "url": "https://arxiv.org/pdf/2507.02089v1#page=8"
+  },
+  "edition": "2026.6",
+  "posed": "2025-07-02",
+  "question": {
+    "boundary": "These are upper-bound targets. Their formulation does not require a matching lower bound throughout the parameter range.",
+    "id": "FRL-062",
+    "lead": "A policy must earn a high reward and meet a second target. How many simulated transitions can the learner save if a small shortfall is allowed?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msup><mi>d</mi><mn>2</mn></msup><msup><mi>H</mi><mn>5</mn></msup><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><msup><mi>ε</mi><mn>2</mn></msup><msup><mi>ζ</mi><mn>2</mn></msup><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><msup><mi>d</mi><mn>2</mn></msup><msup><mi>H</mi><mn>3</mn></msup><mi mathvariant=\"normal\">/</mi><msup><mi>ε</mi><mn>2</mn></msup><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\widetilde O\\bigl(d^2H^5/(\\varepsilon^2\\zeta^2)\\bigr),\\quad\\widetilde O(d^2H^3/\\varepsilon^2)</annotation></semantics></math>",
+    "meaning": "Can the first budget ensure Vc ≥ b, and the second Vc ≥ b−ε? Assess the two guarantees separately at confidence 1−δ, with ε positive and at most one. Both compare against exact feasibility.",
+    "page": 12,
+    "paper": "linearsafe",
+    "progress": [
+      {
+        "id": "FRL-062-E1",
+        "note": "Tabular algorithms attain these horizon powers with a cost proportional to the number of state-action pairs.",
+        "page": 6,
+        "paper": "safetab",
+        "where": "Theorems 2–3, pp. 6–7"
+      },
+      {
+        "id": "FRL-062-E2",
+        "note": "In the linear model the reported strict and relaxed upper bounds have H⁶ and H⁴ respectively.",
+        "page": 11,
+        "paper": "linearsafe",
+        "where": "Corollary 9"
+      },
+      {
+        "id": "FRL-062-E3",
+        "note": "The conference version reports an H⁵ strict lower bound and discusses why reusing samples for changing objectives is difficult.",
+        "page": 12,
+        "paper": "linearsafe",
+        "where": "Theorem 10 and Section 4.6"
+      },
+      {
+        "id": "FRL-062-E4",
+        "note": "The displayed signal (b+ζ)(1−γ)/γ can exceed one near the upper end of the stated threshold range. The full range needs qualification.",
+        "page": 41,
+        "paper": "linearsafe",
+        "where": "Appendix E, hard instance"
+      }
+    ],
+    "related": [
+      "FRL-003",
+      "FRL-012",
+      "FRL-052"
+    ],
+    "revision": 1,
+    "setup": "Use a discounted linear MDP with known start law, known reward r and constraint signal c in [0,1], and unknown transitions. All three are linear in known d-dimensional features with compact spanning image. Query any state and action for an independent next state. Use unnormalized expected returns, H = 1/(1−γ), threshold b and known positive margin ζ = max Vc − b. Allow randomized policies and initial mixtures. Require reward within ε of the optimum subject to Vc ≥ b.",
+    "status": "Open question",
+    "tex": "\\widetilde O\\bigl(d^2H^5/(\\varepsilon^2\\zeta^2)\\bigr),\\quad\\widetilde O(d^2H^3/\\varepsilon^2)",
+    "title": "Can a constrained learner save a factor of the effective horizon?",
+    "topic": "Planning",
+    "where": "Sections 4.6 and 5, pp. 12–13",
+    "year": 2025
+  },
+  "source_versions": {
+    "linearsafe": "2026-02",
+    "safetab": "2022-11-19"
+  },
+  "sources": {
+    "linearsafe": {
+      "authors": [
+        "Xingtu Liu",
+        "Lin F. Yang",
+        "Sharan Vaswani"
+      ],
+      "edition": "ALT 2026",
+      "pages": 70,
+      "sha256": "f8d48d7ec303f6a2ab05d7103884c5a62b4755bd87b31947daf4ea758c5ba727",
+      "title": "Sample Complexity Bounds for Linear Constrained MDPs with a Generative Model",
+      "url": "https://raw.githubusercontent.com/mlresearch/v313/main/assets/liu26b/liu26b.pdf",
+      "year": 2026
+    },
+    "safetab": {
+      "authors": [
+        "Sharan Vaswani",
+        "Lin F. Yang",
+        "Csaba Szepesvári"
+      ],
+      "edition": "arXiv 2206.06270v2",
+      "pages": 33,
+      "sha256": "d2a196fd0a32d6d1150630ca13b442a4c1dc32b496a2f184a64a9b8682cbf254",
+      "title": "Near-Optimal Sample Complexity Bounds for Constrained MDPs",
+      "url": "https://arxiv.org/pdf/2206.06270v2",
+      "year": 2022
+    }
+  }
+}

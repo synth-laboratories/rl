@@ -1,0 +1,108 @@
+{
+  "context": {
+    "label": "Original formulation · 2025 preprint, p. 12",
+    "url": "https://arxiv.org/pdf/2501.10261v1#page=12"
+  },
+  "edition": "2026.6",
+  "posed": "2025-01-17",
+  "question": {
+    "boundary": "The comparison holds the starting policy assumptions fixed. The learner must adapt to the information supplied by the optimal controller in a nonlinear system.",
+    "id": "FRL-056",
+    "lead": "Sometimes the best controller naturally visits states that reveal the dynamics. Can a learner benefit from that information without knowing in advance whether it will be there?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>λ</mi><mo>=</mo><msub><mi>λ</mi><mi>min</mi><mo>⁡</mo></msub><mi mathvariant=\"double-struck\">E</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"2.4em\" maxsize=\"2.4em\">[</mo><mfrac><mn>1</mn><mi>T</mi></mfrac><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><msubsup><mi>J</mi><mi>t</mi><mi mathvariant=\"normal\">⊤</mi></msubsup><msub><mi>J</mi><mi>t</mi></msub><mo fence=\"true\" stretchy=\"true\" minsize=\"2.4em\" maxsize=\"2.4em\">]</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\lambda=\\lambda_{\\min}\\mathbb E\\biggl[\\frac{1}{T}\\sum_{t=1}^T J_t^\\top J_t\\biggr].</annotation></semantics></math>",
+    "meaning": "Can a single algorithm, given no excitation threshold, achieve expected regret at most polylogarithmic in N for positive λ and order √N up to logarithms otherwise? The fast bound may depend on λ.",
+    "page": 10,
+    "paper": "excitefinal",
+    "progress": [
+      {
+        "id": "FRL-056-E1",
+        "note": "The fast guarantee uses a supplied lower bound on excitation under the optimal policy.",
+        "page": 8,
+        "paper": "adaptexcite",
+        "where": "Theorem 3 and Corollary 4"
+      },
+      {
+        "id": "FRL-056-E2",
+        "note": "A stronger condition on the starting policy permits a square-root guarantee without assuming an informative optimum.",
+        "page": 16,
+        "paper": "adaptexcite",
+        "where": "Appendix A, Assumption 7 and Theorem 5"
+      },
+      {
+        "id": "FRL-056-E3",
+        "note": "The conference version asks for a learner that adapts its experiments to the information available.",
+        "page": 10,
+        "paper": "excitefinal",
+        "where": "Section 5"
+      },
+      {
+        "id": "FRL-056-E4",
+        "note": "Later work identifies fast rates for a linear quadratic regulator on one trajectory under an identifiability condition.",
+        "page": 7,
+        "paper": "degenerate",
+        "where": "Theorems 4–5, pp. 7–9"
+      }
+    ],
+    "related": [
+      "FRL-001",
+      "FRL-029",
+      "FRL-042"
+    ],
+    "revision": 1,
+    "setup": "Observe the state in N reset episodes of length T. Costs are known and x′ = f(x,u,φ) + w, with known f, unknown bounded parameter φ and independent isotropic Gaussian noise. Use Wang et al.’s Assumptions 1–4 on smooth dynamics, deterministic policies, cost moments and the optimum. Supply the starting policy in Assumption 7 with Łojasiewicz exponent 1/2. Regret compares cumulative cost with the best policy in their parametric class. Under that optimal policy let Jₜ be the derivative of f in φ at step t and define",
+    "status": "Open question",
+    "tex": "\\lambda=\\lambda_{\\min}\\mathbb E\\biggl[\\frac{1}{T}\\sum_{t=1}^T J_t^\\top J_t\\biggr].",
+    "title": "Can a controller tell when good decisions also teach it enough?",
+    "topic": "Exploration",
+    "where": "Section 5, final paragraph",
+    "year": 2025
+  },
+  "source_versions": {
+    "adaptexcite": "2025-04-11",
+    "degenerate": "2026-11-16",
+    "excitefinal": "2025-06"
+  },
+  "sources": {
+    "adaptexcite": {
+      "authors": [
+        "James Wang",
+        "Bruce D. Lee",
+        "Ingvar Ziemann",
+        "Nikolai Matni"
+      ],
+      "edition": "arXiv 2501.10261v2",
+      "pages": 27,
+      "sha256": "9b6809056aa9220e1f3ea4c8c351fd8ab76018d22f97ad7de90cd73702e053ef",
+      "title": "Logarithmic Regret for Nonlinear Control",
+      "url": "https://arxiv.org/pdf/2501.10261v2",
+      "year": 2025
+    },
+    "degenerate": {
+      "authors": [
+        "Luca Vignola",
+        "Melanie Zeilinger",
+        "Bruce D. Lee"
+      ],
+      "edition": "arXiv 2611.21927v1",
+      "pages": 33,
+      "sha256": "e511e7b089a7f02a7b63e30eb50f986b7102bfeac1b88aca3155bfe319fc1c75",
+      "title": "Polylogarithmic Regret via Certainty Equivalence in Degenerate LQR",
+      "url": "https://arxiv.org/pdf/2611.21927v1",
+      "year": 2026
+    },
+    "excitefinal": {
+      "authors": [
+        "James Wang",
+        "Bruce D. Lee",
+        "Ingvar Ziemann",
+        "Nikolai Matni"
+      ],
+      "edition": "L4DC 2025",
+      "pages": 14,
+      "sha256": "922736ea890ce3b0e049d2ba34d76fe0df5bc86112d4972461700330e401baec",
+      "title": "Logarithmic Regret for Nonlinear Control",
+      "url": "https://raw.githubusercontent.com/mlresearch/v283/main/assets/wang25b/wang25b.pdf",
+      "year": 2025
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "context": {
+    "label": "Original formulation · 2020 preprint, pp. 36–37",
+    "url": "https://arxiv.org/pdf/2011.07893v1#page=36"
+  },
+  "edition": "2026.6",
+  "posed": "2020-11-16",
+  "question": {
+    "boundary": "For k at least a fixed positive power of n the logarithms already agree up to a constant. The gap concerns smaller teams.",
+    "id": "FRL-064",
+    "lead": "Several walkers start at random and explore in parallel. If every vertex has the same degree, can covering the graph take longer in order of growth than covering a ring?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mi>τ</mi><mo>≤</mo><mi>C</mi><mo stretchy=\"false\">(</mo><mi>n</mi><mi mathvariant=\"normal\">/</mi><mi>k</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><msup><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msup><mi>k</mi></mrow><annotation encoding=\"application/x-tex\">\\mathbb E\\tau\\le C(n/k)^2\\log^2 k</annotation></semantics></math>",
+    "meaning": "Is there a universal C valid for every graph and team size? Count elapsed rounds, with all k walkers moving in parallel.",
+    "page": 44,
+    "paper": "regularwalks",
+    "progress": [
+      {
+        "id": "FRL-064-E1",
+        "note": "For regular graphs the general upper bound has log² n in place of log² k.",
+        "page": 7,
+        "paper": "regularwalks",
+        "where": "Theorem 3.1"
+      },
+      {
+        "id": "FRL-064-E2",
+        "note": "Cycles attain the proposed order for the full range of team sizes.",
+        "page": 29,
+        "paper": "regularwalks",
+        "where": "Theorem 5.1"
+      },
+      {
+        "id": "FRL-064-E3",
+        "note": "A later result bounds the mean by a constant times ⌈t_cov/k⌉ for worst-start single-walk cover time t_cov. The proposed bound improves on this comparison for slowly growing teams on cycles.",
+        "page": 2,
+        "paper": "walks",
+        "where": "Theorem 1.2"
+      }
+    ],
+    "related": [
+      "FRL-004",
+      "FRL-011",
+      "FRL-043"
+    ],
+    "revision": 1,
+    "setup": "On any connected simple undirected regular graph with n vertices, start k independent walkers uniformly, with 2 ≤ k ≤ n. Each waits with probability one half per round and otherwise moves to a uniform neighbor. Let τ be the first round by which their combined visits cover all vertices, counting the starting positions.",
+    "status": "Conjecture",
+    "tex": "\\mathbb E\\tau\\le C(n/k)^2\\log^2 k",
+    "title": "Is a cycle as slow as any regular graph for parallel exploration?",
+    "topic": "Markov chains",
+    "where": "Section 6",
+    "year": 2020
+  },
+  "source_versions": {
+    "regularwalks": "2022-12-29",
+    "walks": "2025-10-29"
+  },
+  "sources": {
+    "regularwalks": {
+      "authors": [
+        "Nicolás Rivera",
+        "Thomas Sauerwald",
+        "John Sylvester"
+      ],
+      "edition": "arXiv 2011.07893v3",
+      "pages": 53,
+      "sha256": "9865ff7393216fa5681d1adb60c7c645031d0b21154d0bbe1541045477a11fc1",
+      "title": "Multiple Random Walks on Graphs: Mixing Few to Cover Many",
+      "url": "https://arxiv.org/pdf/2011.07893v3",
+      "year": 2022
+    },
+    "walks": {
+      "authors": [
+        "Jonathan Hermon",
+        "Perla Sousi"
+      ],
+      "edition": "arXiv 2104.00665v3 · 2025 revision",
+      "pages": 25,
+      "sha256": "8be7b54a9fefeb2a57e056eb356f8ac3f090d4c81b58c07c94370896dd24d959",
+      "title": "Covering a graph with independent walks",
+      "url": "https://arxiv.org/pdf/2104.00665v3",
+      "year": 2021
+    }
+  }
+}

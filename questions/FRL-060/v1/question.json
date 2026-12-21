@@ -1,0 +1,99 @@
+{
+  "edition": "2026.6",
+  "posed": "2022-12-02",
+  "question": {
+    "boundary": "The tie and empty-history rules specify conventions the pseudocode leaves implicit. The target concerns the returned policy, which can differ from the final training policy.",
+    "id": "FRL-060",
+    "lead": "A late reward can make two players learn from the same visits in different orders. Does the natural update rule still lead to an equilibrium?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><mrow><mi mathvariant=\"normal\">C</mi><mi mathvariant=\"normal\">C</mi><mi mathvariant=\"normal\">E</mi><mi mathvariant=\"normal\">g</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">p</mi></mrow><mo stretchy=\"false\">(</mo><msup><mi>π</mi><mi>K</mi></msup><mo stretchy=\"false\">)</mo><mo>&gt;</mo><mi>ε</mi><mo stretchy=\"false\">}</mo><mo>→</mo><mn>0</mn><mspace width=\"1em\"/><mo stretchy=\"false\">(</mo><mi>K</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\Pr\\{\\mathrm{CCEgap}(\\pi^K)&gt;\\varepsilon\\}\\to 0\\quad(K\\to\\infty)</annotation></semantics></math>",
+    "meaning": "Does the probability of failing to reach an ε-coarse correlated equilibrium tend to zero for each such game, delay array and positive ε? Break simultaneous arrivals by visit order and use the initial policy when no earlier visit is available.",
+    "page": 6,
+    "paper": "delayfirst",
+    "progress": [
+      {
+        "id": "FRL-060-E1",
+        "note": "Players process the rewards available to them and draw their own output indices. Local updates can therefore use different histories.",
+        "page": 17,
+        "paper": "delayfull",
+        "where": "Appendix C.2, Algorithms 5–8"
+      },
+      {
+        "id": "FRL-060-E2",
+        "note": "A different algorithm waits for a complete prefix of visits and coordinates output sampling. Its gap vanishes for bounded delays.",
+        "page": 7,
+        "paper": "delaygame",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-060-E3",
+        "note": "The experiments compare the two procedures. The conclusion leaves convergence of the receipt-order method open.",
+        "page": 10,
+        "paper": "delaygame",
+        "where": "Sections 6–7"
+      }
+    ],
+    "related": [
+      "FRL-022",
+      "FRL-023",
+      "FRL-040"
+    ],
+    "revision": 1,
+    "setup": "In a finite episodic general-sum Markov game, fix the start, deterministic stage rewards in [0,1], stochastic transitions and bounded delays in episodes for each player, stage, state and visit. Players see the current state and their own tagged rewards. Run Naive-MAVL from Appendix C.2 of the full paper. A delay d on episode k gives a reward at the end of episode k+d. Each player updates in arrival order. Supply the delay bound and fix the confidence parameter as K grows. After K episodes each player samples independently in Algorithm 6, giving joint output πᴷ. The coarse correlated equilibrium gap is the largest expected gain a player could obtain by committing to a unilateral deviation.",
+    "status": "Open question",
+    "tex": "\\Pr\\{\\mathrm{CCEgap}(\\pi^K)>\\varepsilon\\}\\to 0\\quad(K\\to\\infty)",
+    "title": "Can players learn an equilibrium by processing rewards as they arrive?",
+    "topic": "Optimization",
+    "where": "Section 3.1, last paragraph",
+    "year": 2022
+  },
+  "source_versions": {
+    "delayfirst": "2022-12-02",
+    "delayfull": "2023-05-16",
+    "delaygame": "2023-06"
+  },
+  "sources": {
+    "delayfirst": {
+      "authors": [
+        "Yuyang Zhang",
+        "Runyu Zhang",
+        "Gen Li",
+        "Yuantao Gu",
+        "Na Li"
+      ],
+      "edition": "arXiv 2212.01441v1",
+      "pages": 49,
+      "sha256": "b80a46a5002cf6845808017c0e7ab524311de47b57044e1306a1f65c18e85c96",
+      "title": "Multi-Agent Reinforcement Learning with Reward Delays",
+      "url": "https://arxiv.org/pdf/2212.01441v1",
+      "year": 2022
+    },
+    "delayfull": {
+      "authors": [
+        "Yuyang Zhang",
+        "Runyu Zhang",
+        "Yuantao Gu",
+        "Na Li"
+      ],
+      "edition": "arXiv 2212.01441v2",
+      "pages": 50,
+      "sha256": "e7cad55e7daba9cd8540e6f4a90b47b79f864bba80ff89a2d0eed9430c3056f7",
+      "title": "Multi-Agent Reinforcement Learning with Reward Delays",
+      "url": "https://arxiv.org/pdf/2212.01441v2",
+      "year": 2023
+    },
+    "delaygame": {
+      "authors": [
+        "Yuyang Zhang",
+        "Runyu Zhang",
+        "Yuantao Gu",
+        "Na Li"
+      ],
+      "edition": "L4DC 2023",
+      "pages": 13,
+      "sha256": "6251f930b473f1d309f07f631d7744af5f8ef1724772b0fb00fa6b7420aae9a0",
+      "title": "Multi-Agent Reinforcement Learning with Reward Delays",
+      "url": "https://proceedings.mlr.press/v211/zhang23c/zhang23c.pdf",
+      "year": 2023
+    }
+  }
+}

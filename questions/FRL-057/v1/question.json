@@ -1,0 +1,108 @@
+{
+  "context": {
+    "label": "Original formulation · 2021 preprint, p. 9",
+    "url": "https://arxiv.org/pdf/2102.04132v1#page=9"
+  },
+  "edition": "2026.6",
+  "posed": "2021-02-08",
+  "question": {
+    "boundary": "A fixed, well-conditioned set of actions can expose every useful direction. Here each round may offer a different set of directions.",
+    "id": "FRL-057",
+    "lead": "Many tasks share a small set of useful features. If each task offers different actions at each round, must the learner pay for the full ambient dimension on every task?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mover accent=\"true\"><mi mathvariant=\"normal\">Θ</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi>M</mi><msqrt><mrow><mi>d</mi><mi>k</mi><mi>T</mi></mrow></msqrt><mo>+</mo><mi>d</mi><msqrt><mrow><mi>k</mi><mi>M</mi><mi>T</mi></mrow></msqrt><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\widetilde\\Theta\\bigl(M\\sqrt{dkT}+d\\sqrt{kMT}\\bigr)</annotation></semantics></math>",
+    "meaning": "Is this the minimax expected total regret up to logarithms? The main gap occurs with many more tasks than dimensions. Take k ≤ min(d,M), d ≤ T and T large enough to avoid the trivial order MT cap.",
+    "page": 6,
+    "paper": "menubandit",
+    "progress": [
+      {
+        "id": "FRL-057-E1",
+        "note": "A joint confidence set gives this upper rate with high probability.",
+        "page": 5,
+        "paper": "menubandit",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-057-E2",
+        "note": "The reported lower bound has Mk√T in place of M√(dkT). The authors conjecture the upper bound is tight.",
+        "page": 6,
+        "paper": "menubandit",
+        "where": "Theorem 3 and Section 4.4"
+      },
+      {
+        "id": "FRL-057-E3",
+        "note": "The smaller rate is attainable with a common unit ball and additional structure on the task vectors.",
+        "page": 6,
+        "paper": "taskball",
+        "where": "Theorem 4.1"
+      },
+      {
+        "id": "FRL-057-E4",
+        "note": "RepUCB uses a fixed action set, initial exploration and additional spectral conditions.",
+        "page": 5,
+        "paper": "taskupdate",
+        "where": "Theorem 3.2"
+      }
+    ],
+    "related": [
+      "FRL-018",
+      "FRL-019",
+      "FRL-020"
+    ],
+    "revision": 1,
+    "setup": "In each of T rounds, see all M action sets, choose one vector per task, then observe the M payoffs. Each mean is the inner product of the action with a fixed task vector in dimension d. The matrix of task vectors has rank at most k. All action and task vectors have norm at most one. For this reading of Assumption 2, use independent, centered, 1-sub-Gaussian task noises conditional on the past and current choices. Allow arbitrary menus revealed before the choices, with no diversity promise. Sum the differences from the best available mean payoff over all tasks and rounds.",
+    "status": "Conjecture",
+    "tex": "\\widetilde\\Theta\\bigl(M\\sqrt{dkT}+d\\sqrt{kMT}\\bigr)",
+    "title": "How much can changing action sets cost a shared representation?",
+    "topic": "Representation learning",
+    "where": "Section 4.4, after Theorem 3",
+    "year": 2021
+  },
+  "source_versions": {
+    "menubandit": "2021-07",
+    "taskball": "2022-03-29",
+    "taskupdate": "2026-09-22"
+  },
+  "sources": {
+    "menubandit": {
+      "authors": [
+        "Jiachen Hu",
+        "Xiaoyu Chen",
+        "Chi Jin",
+        "Lihong Li",
+        "Liwei Wang"
+      ],
+      "edition": "ICML 2021",
+      "pages": 10,
+      "sha256": "9c5fcb760d238e72cfeacfc641095a7fb38315dbfb3bba8ddd205b52a68812fb",
+      "title": "Near-Optimal Representation Learning for Linear Bandits and Linear RL",
+      "url": "https://proceedings.mlr.press/v139/hu21a/hu21a.pdf",
+      "year": 2021
+    },
+    "taskball": {
+      "authors": [
+        "Jiaqi Yang",
+        "Jason D. Lee",
+        "Qi Lei",
+        "Simon S. Du"
+      ],
+      "edition": "arXiv 2203.15664v1",
+      "pages": 19,
+      "sha256": "3769d6b9922b7e99a49e3cc9cd143de1b4df492eb7348bfb9780b2f2ea6d884f",
+      "title": "Nearly Minimax Algorithms for Linear Bandits with Shared Representation",
+      "url": "https://arxiv.org/pdf/2203.15664v1",
+      "year": 2022
+    },
+    "taskupdate": {
+      "authors": [
+        "Jiabin Lin",
+        "Shana Moothedath"
+      ],
+      "edition": "arXiv 2604.00531v2",
+      "pages": 7,
+      "sha256": "62564be436f70611065054f1b89b5a8f91edb2c81fd4877c42b0abd5347fff39",
+      "title": "RepUCB: Representation Learning-Based UCB for Heterogeneous Multi-Task Linear Bandits",
+      "url": "https://arxiv.org/pdf/2604.00531v2",
+      "year": 2026
+    }
+  }
+}
