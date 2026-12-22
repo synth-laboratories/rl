@@ -1,0 +1,120 @@
+{
+  "articles": {
+    "exercise.md": "65f16d12f0a093be6e9232b1027bc43c533db6c0c812f68b896ae6ae13bc96eb",
+    "manuscript.md": "51c7ebb80284995277d06bbd2306926b69fe21403bd310e9ea5bcde72c4194c7",
+    "review/literature.md": "9ba84403263a13f590a63e6b7a9864ccd65244cb7d153ce2fb43b3a465171a2a",
+    "review/scope.md": "db8f9264a51cab097b22f4a1f7ef26fd7c21a50a013f90516ee243cc6b850ff2",
+    "summary.md": "b3f1c3bb0a2361d1f89f06dffd92f27f951d7604d327f5cc1463a54c58421433"
+  },
+  "catalogue_sources_sha256": {
+    "manyarm": "6f27abd0f43656e22f406335c82433dc8503f272fd7bcc4654e4fef255b8ba9c",
+    "sharpbaillow": "c907fbe89db33a2b61ebeee6a0957a4de52cf20017fc2f1d0c0ec2f3f39564da"
+  },
+  "coverage": "Model-generated research on a question selected by this project. The archive asks about the specific fresh Option 2 allocation with the strengthened 2023 benchmark. Lean verifies a family of counterexamples. The result for the combined allocation is a separate written argument. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Separate AI verifier, isolated copy, pinned compiler and shared prebuilt imports. All 9 axiom reports matched.",
+      "source_sha256": "08d3348da91e471fe64a3ae70498c2cc18bca39bcb48c16e509912855a817a59"
+    },
+    "inputs": [
+      "1db676df38640056f02e0f3dde1395a5907a623afed4a381b799551dca5d77f2",
+      "18ae9d196a9a583d6b50ad8c975063e4b722e78122dc47e86308797719223a76",
+      "595c21147a06aea1fa608e262116ae35977c61f3a340eaecdb4be5981d21c31d",
+      "027899207fe3f395e01371c552d9d5aa20316b2890e8b44c4249e3c6b6c55532",
+      "fb4211cb883c9c5656a9b6f911a0dc6f45f58146bcea980844ee4bb245e539ba",
+      "2bcd9de6af10e5760af42c714628845afe6a2451891839edcc940d17b14c1785",
+      "8a3bb2b15af55ce697d1d68abbcabd157d2daf4fd1b8e0df699237f9ff72e625",
+      "0ff89beeb7ef5509615c6b9e711cab7532105e4b2da0c33e85db0ccba75b37aa",
+      "878c6d027bdcc5c35280a34fc594022ca087131e1750790821853aa1ba42488a",
+      "df14f5286e19c23a466e8ab6d925243e19c016e29371dc9686afc6f4c0599484",
+      "e36a54829616348d28c7a6ad0737f052f0d369cad31c1c970297b5c0f11454ab",
+      "1f51cc1252d4a14553f0d8a02def865923f2f9d2398d7728c476e640d3004946",
+      "cbf4875e8f85cbe512bc9f920ccaa43b6cbd4d185cd4e0b27f7d6f90c1a36244"
+    ],
+    "released_source_sha256": "08d3348da91e471fe64a3ae70498c2cc18bca39bcb48c16e509912855a817a59"
+  },
+  "models": {
+    "exposition": [
+      "gpt-6.3-astra",
+      "gpt-6.2-sol"
+    ],
+    "formalization": [
+      "gpt-6.3-astra",
+      "gpt-6.2-sol"
+    ],
+    "research": [
+      "gpt-6.3-astra",
+      "gpt-6.2-sol"
+    ],
+    "review": "gpt-6.2-sol"
+  },
+  "problem": "FRL-431",
+  "question_source_pdf_sha256": "6f27abd0f43656e22f406335c82433dc8503f272fd7bcc4654e4fef255b8ba9c",
+  "research": [
+    {
+      "commit": "ef75098133281a9b0e6e59958d04309ab685c978",
+      "file_sha256": "532435708fc2af87c2f11b8ef1f6280f6d988b08acb7b1a394e9101d0a2cde1a",
+      "recorded_utc": "2026-12-22T15:35:26+00:00",
+      "stage": "archived revision 1"
+    },
+    {
+      "stage": "last comparison",
+      "work": "Use positive scores for exactly two arms and zero scores for the others. This fixes both finalists independently of all early observations."
+    },
+    {
+      "stage": "scale separation",
+      "work": "Choose a dyadic sequence of arm counts and budgets. The fresh final count is negligible compared with the inverse squared gap, while the normalized budget exceeds every fixed logarithmic allowance."
+    },
+    {
+      "stage": "finite experiment",
+      "work": "Use fair signs and the second and fourth moments of the sign sum to prove a uniform lower bound on strict final upsets. Check the stage rule, ranking and quantified negation of the proposed bound."
+    },
+    {
+      "stage": "combined allocation",
+      "work": "In the written companion argument combine the two published schedules. Use the stage decrease estimates and a declining lower bound on the number of sufficiently good survivors to obtain the two guarantees."
+    }
+  ],
+  "review": [
+    {
+      "assessment": "The first two arms reach the last round on every earlier history. Finite fair-sign rewards and deterministic observations realize the dyadic fresh-sample experiment. Strict errors avoid any reliance on the final tie rule.",
+      "date": "2026-12-22",
+      "limitations": "The question refers to the strengthened 2023 version of Theorem 1. The 2022 version uses a different benchmark. Cumulative scores and spending the remainder are separate algorithms.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "statement"
+    },
+    {
+      "assessment": "Review traced the 2022 and 2023 questions, the two schedules, proof methods and earlier exact-identification and minimax results. The paper credits the stage tolerances, good-arm counts and group comparisons behind the companion proof.",
+      "date": "2026-12-22",
+      "limitations": "No matching resolution was located. Some discussions were inaccessible and the visible proof in one public formal listing was incomplete. Priority remains uncertain.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "earlier work"
+    },
+    {
+      "assessment": "A separate reconstruction of all 13 fragments reproduced the 40,324-byte proof. The canonical replay matched all nine target comparisons and axiom reports.",
+      "date": "2026-12-22",
+      "limitations": "The separate model verifier had reviewed the initial mathematical proposal. It used an isolated file with the same compiler and prebuilt library. The checks establish formal entailment under the recorded definitions. Human review is pending.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "independent replay"
+    },
+    {
+      "assessment": "Independent readings checked the moments, exact upset probabilities, quantifiers, worked examples, budget rounding, the two conditional concentration bounds and the moving survivor requirement. The final reading checked the added references, scope and constants.",
+      "date": "2026-12-22",
+      "limitations": "The combined allocation and its fourth-power logarithmic allowance are written results only. They leave finer logarithmic dependence open and concern powers of two.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "mathematics and teaching"
+    }
+  ],
+  "version": 1
+}

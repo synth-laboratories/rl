@@ -866,5 +866,67 @@
     "trace_coverage": "Stage records with redactions",
     "verdict": "Proof",
     "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 20,
+    "claim": "Yes. For every fixed decay 0 < β < 1, one four-state example has an unstable mean update for every positive reward-rate gain. In a second example, the online estimates can diverge even with bounded traces and nearly identical policies.",
+    "comparison": "Lean checks the mean counterexample and a separate sampled divergence theorem. The latter holds almost surely for Lebesgue-almost every initial estimate pair for each fixed deterministic schedule of sufficiently small, positive, nonincreasing steps with infinite sum. The zero pair stays fixed.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "OpenAI (GPT-6.3 Astra, GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-22",
+    "directory": "solutions/FRL-394/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-394",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-394/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "d04f1c71be222cbe6491ffe22d74d606e99814d3d9c54807113d7e7795cd8c44",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "1274fb36c05dd1484a65cfd9f2884c2e3d0bab38edbc6acde8f99f559af3aa81",
+    "theorem": "FrontierRL.Emphasis394.Certificate.checkedInstability",
+    "title": "Can every fixed emphasis decay still permit unstable average-reward TD?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Proof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 9,
+    "claim": "No. Two arms can reach the final round with certainty, yet the fresh comparison gets too few samples. The error probability stays at least 3/32 as the proposed bound tends to zero. A different allocation achieves both rates up to logarithmic factors.",
+    "comparison": "Lean checks the counterexample to the Option 2 schedule for the strengthened 2023 benchmark. The companion result for a different allocation is a written proof. It keeps the minimax rate and allows logarithmic factors in the instance-dependent bound.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "OpenAI (GPT-6.3 Astra, GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-22",
+    "directory": "solutions/FRL-431/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-431",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-431/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "532435708fc2af87c2f11b8ef1f6280f6d988b08acb7b1a394e9101d0a2cde1a",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "08d3348da91e471fe64a3ae70498c2cc18bca39bcb48c16e509912855a817a59",
+    "theorem": "FrontierRL.Halving431.Certificate.checkedAnswer",
+    "title": "Does minimax-optimal Sequential Halving retain its instance-dependent error rate?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Disproof",
+    "version": 1
   }
 ]

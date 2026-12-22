@@ -4,7 +4,7 @@
 
 Edition 2026.15 · Reviewed 22 Dec 2026
 
-The 452 questions come from the reinforcement learning literature. **414** have no listed answer, **28** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **7** have a preprint claim awaiting proof review. The original question files preserve the literature review at the time of each revision.
+The 452 questions come from the reinforcement learning literature. **412** have no listed answer, **30** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **7** have a preprint claim awaiting proof review. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -179,6 +179,18 @@ No. For any two distinct positive means, rare runs after a small reward from the
 Yes. With α = 4 and ρ = 1, clipped Gaussian scores attain the optimal worst-case rate up to initialization and the exact long-run regret coefficient. The same settings work for every number of arms and every horizon in the question.
 
 [One-pager](solutions/FRL-321/v1/summary.md) · [Paper](solutions/FRL-321/v1/manuscript.md) · [Lean](solutions/FRL-321/v1/lean/Solution.lean) · [Prior work](solutions/FRL-321/v1/review/literature.md)
+
+[**FRL-394 · Can every fixed emphasis decay still permit unstable average-reward TD?**](solutions/FRL-394/v1/) · Proof
+
+Yes. For every fixed decay 0 < β < 1, one four-state example has an unstable mean update for every positive reward-rate gain. In a second example, the online estimates can diverge even with bounded traces and nearly identical policies.
+
+[One-pager](solutions/FRL-394/v1/summary.md) · [Paper](solutions/FRL-394/v1/manuscript.md) · [Lean](solutions/FRL-394/v1/lean/Solution.lean) · [Prior work](solutions/FRL-394/v1/review/literature.md)
+
+[**FRL-431 · Does minimax-optimal Sequential Halving retain its instance-dependent error rate?**](solutions/FRL-431/v1/) · Disproof
+
+No. Two arms can reach the final round with certainty, yet the fresh comparison gets too few samples. The error probability stays at least 3/32 as the proposed bound tends to zero. A different allocation achieves both rates up to logarithmic factors.
+
+[One-pager](solutions/FRL-431/v1/summary.md) · [Paper](solutions/FRL-431/v1/manuscript.md) · [Lean](solutions/FRL-431/v1/lean/Solution.lean) · [Prior work](solutions/FRL-431/v1/review/literature.md)
 
 **Model design** · OpenAI (GPT-6.3 Astra, GPT-6.2 Sol)
 
@@ -597,7 +609,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-391](questions/FRL-391/v1/) | [Can discounted reinforcement learning attain its optimal sample rate with linear memory?](questions/FRL-391/v1/) | Learning theory | Open question |
 | [FRL-392](questions/FRL-392/v1/) | [Can a Gaussian approximate convex-set probabilities of the last Q-learning iterate?](questions/FRL-392/v1/) | Optimization | Open question |
 | [FRL-393](questions/FRL-393/v1/) | [Can one-entry average-reward Q-learning retain an inverse-linear residual rate?](questions/FRL-393/v1/) | Optimization | Open question |
-| [FRL-394](questions/FRL-394/v1/) | [Can every fixed emphasis decay still permit unstable average-reward TD?](questions/FRL-394/v1/) | Learning theory | Conjecture |
+| [FRL-394](questions/FRL-394/v1/) | [Can every fixed emphasis decay still permit unstable average-reward TD?](questions/FRL-394/v1/) | Learning theory | [Lean submission](solutions/FRL-394/v1/) |
 | [FRL-395](questions/FRL-395/v1/) | [Can Monte Carlo control learn when starting states become arbitrarily rare?](questions/FRL-395/v1/) | Optimization | Conjecture |
 | [FRL-396](questions/FRL-396/v1/) | [Can Peng’s Q-learning keep its guarantee when the behavior policy updates slowly?](questions/FRL-396/v1/) | Optimization | Conjecture |
 | [FRL-397](questions/FRL-397/v1/) | [Can one-step Q-learning converge under a nonlinear average-risk objective?](questions/FRL-397/v1/) | Optimization | Open question |
@@ -634,7 +646,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-428](questions/FRL-428/v1/) | [Can a Gaussian bandit rank arms independently and attain all three regret guarantees?](questions/FRL-428/v1/) | Exploration | Open question |
 | [FRL-429](questions/FRL-429/v1/) | [Can adversarially robust bandits attain the exact stochastic small-gap regret constant?](questions/FRL-429/v1/) | Exploration | Open question |
 | [FRL-430](questions/FRL-430/v1/) | [Can a bandit attain the exact logarithmic regret with only a kurtosis bound?](questions/FRL-430/v1/) | Exploration | Open question |
-| [FRL-431](questions/FRL-431/v1/) | [Does minimax-optimal Sequential Halving retain its instance-dependent error rate?](questions/FRL-431/v1/) | Exploration | Open question |
+| [FRL-431](questions/FRL-431/v1/) | [Does minimax-optimal Sequential Halving retain its instance-dependent error rate?](questions/FRL-431/v1/) | Exploration | [Lean submission](solutions/FRL-431/v1/) |
 | [FRL-432](questions/FRL-432/v1/) | [Can many tied best arms give logarithm-free minimax regret?](questions/FRL-432/v1/) | Exploration | Open question |
 | [FRL-433](questions/FRL-433/v1/) | [Can a learner handle changing transition steps without enumerating every block policy?](questions/FRL-433/v1/) | Exploration | Open question |
 | [FRL-434](questions/FRL-434/v1/) | [Can rewardless exploration adapt to an unknown decision gap?](questions/FRL-434/v1/) | Exploration | Open question |
