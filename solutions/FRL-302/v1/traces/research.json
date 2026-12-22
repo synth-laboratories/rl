@@ -1,0 +1,117 @@
+{
+  "articles": {
+    "exercise.md": "9865e4941df1776a0f571d8bb16b15150ba0afe3b1603ecc2d5b853544848fb2",
+    "manuscript.md": "0f49450d23ff12f2dff0f7ff0b950246259f5e52e66587c70322bddd5a84cbf0",
+    "review/literature.md": "759cc68079dfcb9f4e2a76905ae47bd56b5f3bb07eff34307b6fdd491af0c066",
+    "review/scope.md": "9263ad49488e6a25eceefb165fe76a5a0a204605e22cbb38258dc7107696683b",
+    "summary.md": "27576548fd4b7cf8597f6735ef8b4e94d89b6083dbbd34b20fc35d584681540a"
+  },
+  "catalogue_sources_sha256": {
+    "doucfilter": "a057c48a44f229bd8e625e4032a9dfdc6320e1c5417300d76cea6fea5ba9da8a",
+    "kimbackwardmap": "b173d5cd97aff048d38e4e0f8ba3dbf2482fa4d2c54c0c202d778125abcb2303",
+    "mehtaduality": "4f5b5af0dcc95722b333e462daad6c993849d5b21f955b80a28f0ce13b60601b"
+  },
+  "coverage": "Model-generated research on a question selected by this project. The formal theorem characterizes exactly when the lower envelope of the rate is zero. The quantitative envelope, examples and algorithms are written arguments. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Separate AI verifier, isolated copy, pinned compiler and shared prebuilt imports. All 8 axiom reports matched.",
+      "source_sha256": "3fb58bf312322782b5ca8ad1d75692b5e09d63e5a95f7b0fc1aec4dbefa008d6"
+    },
+    "inputs": [
+      "b447807762ab3bf159daa38ffbc1610c25037b12777fa6b6d29b931e3eadc406",
+      "c25232c79cbe8f1ab218e3424eb7470d95591c33cc4309504c5a83bb72702972",
+      "838fc11b4aa3ec08d0314f9ac61e04a7301dbb00d81980e516ba850c6987acd1",
+      "7dd1fea2d15736e4bbb66bae5758fdc1c59fa7d686be5c9c8b49222b4a2bc3c9",
+      "35fdd591e6736d81aaa1d8d706d41a2dc7bd1d2bdc074d2667f2b754899a5aa5",
+      "a6a35df004228d77814177e58c0f102e87ef7dece4632b477e9908aa422e6dc3",
+      "9ed00e52f5aba703c919b3910bc7b508b7050a32b945c2f7dbf008196b64a2e0",
+      "5fa7cdbbf3a7ba539189a57af4ef8695ec1052c3418d78b2b0a9fd39ce04091d",
+      "9f6bd2f34beadea2c03d03f69f332a0b0f61a093fd12094d13f6749ba83f61b1",
+      "a08fb605682a4ddc2287d67aa6eab241327e402ea7ecfb4b3944ed1f368260c7",
+      "b7c534ab1178a7d19a31dce81949f2b2c5d3a469e06a10dfd5ac449a0a17a2a8",
+      "894fd31b2806e35a1969b6989686e0a28745102e37db87c793347cadedcc80b4",
+      "290045a9c59ad27d5195068cd354a08bbe686aebaa9b1464da4758264cd8ed0e"
+    ],
+    "released_source_sha256": "3fb58bf312322782b5ca8ad1d75692b5e09d63e5a95f7b0fc1aec4dbefa008d6"
+  },
+  "models": {
+    "exposition": [
+      "gpt-6.3-astra",
+      "gpt-6.2-sol"
+    ],
+    "formalization": [
+      "gpt-6.3-astra",
+      "gpt-6.2-sol"
+    ],
+    "research": [
+      "gpt-6.3-astra",
+      "gpt-6.2-sol"
+    ],
+    "review": "gpt-6.2-sol"
+  },
+  "problem": "FRL-302",
+  "question_source_pdf_sha256": "4f5b5af0dcc95722b333e462daad6c993849d5b21f955b80a28f0ce13b60601b",
+  "research": [
+    {
+      "commit": "d5cf7953f44f30b429f54d3539130a74788f1ce4",
+      "file_sha256": "e880463373b952338fb64db04900de7d23f49fef03169752a51b562acd6862cc",
+      "recorded_utc": "2026-12-22T04:08:52+00:00",
+      "stage": "archived revision 1"
+    },
+    {
+      "stage": "fixed support",
+      "work": "Represent the terminal experiment as a finite channel with one centering equation for every observation word. Restrict a lossless test to the occupied overlap components."
+    },
+    {
+      "stage": "boundary of the simplex",
+      "work": "Track the normalized backward values on vanishing states. Use an uncovered word to bound the amplitude and construct nearby beliefs with two scales of small probabilities in the other case."
+    },
+    {
+      "stage": "filtering model",
+      "work": "Identify the finite channel with the full path law of the given hidden Markov model. Derive the canonical component matrix and a separate quantitative formula for the envelope."
+    }
+  ],
+  "review": [
+    {
+      "assessment": "The row products emit before transition. The extended-real relative lower limit permits constant sequences and all larger supports. The matrix and disjointness tests cover arbitrary stochastic entries and every positive block length.",
+      "date": "2026-12-22",
+      "limitations": "The singular set concerns the finite-block coefficient. A separate argument is needed to deduce a statement about actual filter trajectories.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "statement"
+    },
+    {
+      "assessment": "Mehta supplied the coefficient, question, earlier fixed-prior results and observable-space recursion. The overlap components, normalization and subset construction have classical precedents. No earlier full word-centered characterization across changes of support was located.",
+      "date": "2026-12-22",
+      "limitations": "The review included recent adjacent AI manuscripts. Unindexed and unpublished work may be missing.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "earlier work"
+    },
+    {
+      "assessment": "An independent model reconstructed all 13 fragments into the same 89,427-byte file and replayed eight target comparisons with matching axiom reports.",
+      "date": "2026-12-22",
+      "limitations": "The separate verifier shared the compiler and the pinned prebuilt imports. This replay tests the formal statements. Human review of their interpretation is pending.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "independent replay"
+    },
+    {
+      "assessment": "The review checked the uniform estimate, the two witnesses, the quantitative decomposition at different mass scales, the examples, the exercises and the algorithms. The final reading distinguished absent-state perturbations from testing individual candidate rows.",
+      "date": "2026-12-22",
+      "limitations": "The optimized value of the entire envelope and the algorithms remain written mathematics. Rank equivalence uses finite-dimensional rank-nullity.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "mathematics and teaching"
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,123 @@
+{
+  "articles": {
+    "exercise.md": "7c275287cf40c207bffcdbaafcc79f3f8512637ec62f1b96be0bd1ea58a51710",
+    "manuscript.md": "bbad975295c38dda8866fcf0d2c0a3b71bcecbf615f9fc8ddde8119ed50f5a30",
+    "review/literature.md": "11c3f44d4207b2c32f1e828e0ff378d73f73fdcda634fa3a3e1cd79abd634755",
+    "review/scope.md": "7b941935411b9ea4fe53cf38b4f1921ad4f8cc9dbe12dea9b4d92cd69b9ffb9d",
+    "summary.md": "8eb9bd803179e5a2e91a80b3ce11b01a679d49323f7cdd9378f07cd5107ef5d0"
+  },
+  "catalogue_sources_sha256": {
+    "boundedmaillard": "08e7287a523266a22f1e96bb7b26ca76b254929f2bc78d51539aeb657a514b80",
+    "expmaillard": "147197f9b366338b02e73fcb3fd4546dc9b6a39fa5a53a0455903dcbc4400f11",
+    "medrecipe": "7a620ceca9dbd9bb71f8a900193e4c1cecdb9cee77a4b64364c094718d1195a3"
+  },
+  "coverage": "Model-generated research on a question selected by this project. Lean proves a strict excess above the proposed coefficient for every two-arm instance in the question. The exact coefficient and stage limits are written results. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Separate AI verifier, isolated copy, pinned compiler and shared prebuilt imports. All 9 axiom reports matched.",
+      "source_sha256": "c282a5ff0c7523bfe698ab9f9238a94e48eb998fbc0c03307a260c7024b58ec1"
+    },
+    "inputs": [
+      "e3323b5a1077fd2ab4cb4eb94fc08a5042ad3588444f21f897d5a17e900d0d23",
+      "3ad1478b83b5d1d6d2bbde28e8dad148b1238fa82e8ccf6a434fac66a0cc58af",
+      "bccf1951b239771695999ecbb13541b9126b709d1dd3691e0e254b02aa541c62",
+      "27ba49d7a360b5e4bf64a857c401fd08f697030ac809524d6ae13dc708fa6b86",
+      "5105229d03e6a77cdd41b11a5fc864cf5545bb0c8857a55135046c1057647cb3",
+      "e091a7931686944b7f3c4d8fe425510287bda285e76a6886bb24aa49fc6c6f94",
+      "0a1df8b1d97ce9ec2f09afb746c46675375e3148f289c1c92b4ac072251e77d7",
+      "2d9081023b154a1a3f44d6f3e298b1133a23586c5a0a3f638eed04087e68bb18",
+      "4f9da265ebeece437c66261729a507896a4cae6f1467eff0cc13894e64896159",
+      "57e1735441ab05d491c1e3590d0f9fbec6475571cd32bb8c2afeb68b882c8264",
+      "551e8ed6ba8cde837a918ab5cf41c55825ba16cc3acaacd6430db7d7441f5571",
+      "06b147d3417aaac82a2809d59cf0bdfd3f4965c2d6ba3698f6e74ca8e0967ce7",
+      "bfb6c4ad8f081ee437d614d4cbe8d864ab028342fa7bfae087272a6e14c0d252",
+      "2a2556f8d59b4b7111bc6521a5acb3604b41188254b3890a4465d918accf191b",
+      "e20d43d5b899a6edd188eab0fc1b8769a3a289e6e0052f4fdbb329f4c68e5fb7",
+      "3c8dd828148bec9bfd8ac7b3bf6ce225ef1e74ecb3f20f05a49e68949c6a9063",
+      "9da49a676258f6bc147d5a99013b15f794488ec101203dd27e822cc95c95f6f0",
+      "4ce2df1104fa5d8e12b5e5d3a7107d7d7796f46ee05fd906330b3823801d148a",
+      "bdd443504330fedcd19f6a41454dfc87ddda2e459270492db259d939eb886587"
+    ],
+    "released_source_sha256": "c282a5ff0c7523bfe698ab9f9238a94e48eb998fbc0c03307a260c7024b58ec1"
+  },
+  "models": {
+    "exposition": [
+      "gpt-6.3-astra",
+      "gpt-6.2-sol"
+    ],
+    "formalization": [
+      "gpt-6.3-astra",
+      "gpt-6.2-sol"
+    ],
+    "research": [
+      "gpt-6.3-astra",
+      "gpt-6.2-sol"
+    ],
+    "review": "gpt-6.2-sol"
+  },
+  "problem": "FRL-320",
+  "question_source_pdf_sha256": "147197f9b366338b02e73fcb3fd4546dc9b6a39fa5a53a0455903dcbc4400f11",
+  "research": [
+    {
+      "commit": "d5cf7953f44f30b429f54d3539130a74788f1ce4",
+      "file_sha256": "25d4edec1c9a10ded2b31b47654caa4107f7b4859e56ecb803fedef75cab7e46",
+      "recorded_utc": "2026-12-22T04:08:52+00:00",
+      "stage": "archived revision 1"
+    },
+    {
+      "stage": "first observation",
+      "work": "Use a small first reward from the better arm and an independent lower bound on the other arm's empirical means to force long waits with inverse-linear probability."
+    },
+    {
+      "stage": "strict excess",
+      "work": "Combine an ordinary high-probability count estimate with the additional tail contribution on higher count layers. Construct the experiment on independent streams and verify the recursive policy."
+    },
+    {
+      "stage": "full coefficient",
+      "work": "Isolate each fixed count of the better arm, evaluate its truncated wait on the scale of a small gamma prefix and bound the remaining stages together."
+    }
+  ],
+  "review": [
+    {
+      "assessment": "The independent exponential streams and full-count sampling probabilities use the unrestricted mean space. Two arms suffice for the universal equality asked in revision 1. Both the lower and upper limits exceed the benchmark.",
+      "date": "2026-12-22",
+      "limitations": "The precise equality is an editorial specialization of the authors' broader conjecture. The result does not cover every one-parameter family.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "statement"
+    },
+    {
+      "assessment": "Qin proposed the full-count family extension in a survey dated 2023. Qin, Jun and Zhang identified the gamma-density cancellation and supplied estimates giving logarithmic order. No equivalent lower excess or exact coefficient was located for this policy.",
+      "date": "2026-12-22",
+      "limitations": "The preprint history was checked. Access to the publisher's file and coverage of unpublished work were incomplete.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "earlier work"
+    },
+    {
+      "assessment": "A separate verifier reconstructed 19 fragments into the identical 96,351-byte file. Nine target comparisons, compiler output and axiom reports matched.",
+      "date": "2026-12-22",
+      "limitations": "The separate verifier shared the compiler and the pinned prebuilt imports. This replay tests the formal statements. Human review of their interpretation is pending.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "independent replay"
+    },
+    {
+      "assessment": "Reviews checked the disjoint count ranges, adaptive entry, stage survival estimate, limiting gamma integral, summable remainder and the worked answers. The revisions clarify why the potential reward prefix has the unconditional gamma law.",
+      "date": "2026-12-22",
+      "limitations": "The exact coefficient calculation is a written proof. The correction of the sampling exponent and the coefficient with more than two arms are separate matters.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "mathematics and teaching"
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,20 @@
+# One policy for both guarantees
+
+The [archived question](../../../../questions/FRL-321/v1/) explicitly permits the endpoint $\rho=1$. The submission uses this value and $\alpha=4$ at every horizon. [Jin et al., Algorithm 1](https://proceedings.mlr.press/v139/jin21d/jin21d.pdf#page=3) state an open parameter interval. Their [Lemma 5](https://proceedings.mlr.press/v139/jin21d/jin21d.pdf#page=6) also analyzes the boundary. The proof gives a witness for the archived formulation. Theorem 2 in Section 8 of the [paper](../manuscript.md) also proves a result for strictly interior schedules, including $\rho=T/(T+1)$. This extension is a written argument. The formal result uses the endpoint.
+
+## What is sampled
+
+The [product law](../lean/Solution.lean#L25-L48) supplies independent Gaussian rewards with real means and variance one, and independent standard Gaussian noises for the scores. The finite arrays suffice for all decisions through horizon $T$. Rewards are indexed by arm and number of pulls of that arm. New score noise is indexed by round and arm.
+
+The [policy](../lean/Solution.lean#L50-L126) uses the observed prefixes, the known budget, and initialization and tie orders fixed by permutations. It takes one initial sample per arm. On subsequent rounds a score is the smaller of the raw Gaussian draw and its cap. This creates an atom at the cap. The policy never resamples until a draw lies below the cap. The arm means are parameters of the reward law and the regret calculation. They are unavailable to the selection rule.
+
+Expected regret is defined by the gap-weighted expected counts. Equivalence to the expected reward shortfall follows by conditioning on the observed history and the selected arm, since the next unused reward has that arm's mean. This last interpretation is a written step. Conditioning instead on the entire reward array in the proof of the score comparison serves a different purpose.
+
+## What the ten comparisons cover
+
+- [Clipping, low scores and the fractional moment](../lean/Solution.lean#L5226-L5255). The bound counts selections of any inferior arm with score at or below a common threshold. The formal inequality contains the integral of the **minimum** of the horizon and the total charge on a reward array. The $2/3$ moment applies to that total charge.
+- [Large gaps and the uniform bound](../lean/Solution.lean#L5257-L5264). An absolute constant works simultaneously for all $2\le K\le T$, all allowed orders and every real mean vector with a unique best arm. The additive sum of gaps includes the unavoidable cost of initialization. The result does not optimize the numerical constant.
+- [Individual count bounds and limits](../lean/Solution.lean#L619-L649). For positive threshold slacks whose sum is below the arm gap, the upper bound has an additive constant independent of the horizon. For each fixed instance the ratio of the expected count to $\log T$ converges to $2/\Delta_i^2$ for each inferior arm. The proof [changes measure on a finite prefix](../lean/Solution.lean#L4516-L4757), derives an [eventual lower bound](../lean/Solution.lean#L5085-L5110) and [combines the limits](../lean/Solution.lean#L5143-L5178).
+- [The combined theorem](../lean/Solution.lean#L5266-L5291) gives the exact regret limit and the uniform bound for the same policy. The two parameter values are built into the score and cap formulas. No instance-dependent tuning is needed.
+
+A separate model rebuilt the file from 41 source fragments and replayed all ten target comparisons. The reported axioms were propositional extensionality, classical choice and quotient soundness. The [paper](../manuscript.md) uses explicit constants and integral comparisons in places where the formal proof supplies existence of absolute constants or uses different estimates. The checked guarantees concern Gaussian rewards with a unique best arm, known horizon and fixed priorities. Neither a general sub-Gaussian guarantee nor a horizon-free policy is claimed. The interpretation of the statements and the [prior-work assessment](literature.md) await human review.

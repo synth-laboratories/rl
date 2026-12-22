@@ -1,0 +1,21 @@
+# From stability at one prior to nearby priors
+
+[Mehta, Section 8.2, item 2](https://arxiv.org/pdf/2610.15085v1#page=28) asks how to characterize the singular set when the support of the limiting belief can shrink. The [archived question](../../../../questions/FRL-302/v1/) uses the pre-transition observation law of [Section 2.1](https://arxiv.org/pdf/2610.15085v1#page=5) and the second-moment formulation obtained from [Proposition 3.2](https://arxiv.org/pdf/2610.15085v1#page=13), [Proposition 3.5(2)](https://arxiv.org/pdf/2610.15085v1#page=15) and [Definition 8.1](https://arxiv.org/pdf/2610.15085v1#page=25). The block length is fixed throughout.
+
+## Which set is being classified?
+
+[Proposition 8.3 and Lemma 8.4](https://arxiv.org/pdf/2610.15085v1#page=26) already describe the infinite-rate set, establish upper semicontinuity of the rate and prove continuity on each fixed support. The paper also describes how to compute the coefficient at a given prior by a generalized eigenvalue problem. One cannot infer a positive lower bound near a face from those conclusions. Some beliefs have infinite rate but zero lower envelope.
+
+[Theorem 8.6](https://arxiv.org/pdf/2610.15085v1#page=27) explains why the lower envelope matters. With equivalent initial priors, on the event of a finite sum of successive block rates, the block-time beliefs approach the singular set. Our proposed contribution gives two explicit tests for membership in that set. One is a kernel condition on the occupied components. The other characterizes exactly what can be lost when additional states disappear. A separate written result treats the value of the envelope away from zero.
+
+[Proposition 4.1](https://arxiv.org/pdf/2610.15085v1#page=17) already restricts zero dissipation at a fixed prior under positive emissions and a sufficiently long block, by matching backward values to those at reachable endpoints. [Propositions 5.2 and 5.4](https://arxiv.org/pdf/2610.15085v1#page=18) supply the subspace recursion used in the paper to compute the weighted component rank.
+
+## Earlier tools and adjacent results
+
+The occupied components are the classical Gács–Körner common-part graph restricted to the starting states. See [Salamatian, Cohen and Médard, Definition 2](https://arxiv.org/pdf/1604.03877v2#page=2) and [Ahlswede and Gács, p. 928](https://doi.org/10.1214/aop/1176995937) on decomposability and ordinary maximal correlation one. The present criterion adds the word-by-word linear constraints and a separate test for changes of support. The algorithm for checking word coverage uses the [Rabin–Scott subset construction](https://doi.org/10.1147/rd.32.0114).
+
+- [Kim and Mehta, Definition 4](https://arxiv.org/pdf/2305.12850v3#page=7) introduce a prior-dependent energy and Poincaré constant in continuous time. [Kim, Joshi and Mehta, Propositions 6–7](https://arxiv.org/pdf/2405.01127v2#page=6) connect positivity to structural properties under white-noise observations. Their time and observation models differ from the discrete finite block considered here.
+- [Douc, Fort, Moulines and Priouret, Theorem 1](https://arxiv.org/pdf/math/0703836v1#page=8) obtain exponential forgetting in total variation under mixing and observation assumptions. [Chigansky and van Handel, Theorem 2.7](https://arxiv.org/abs/0910.3603v2) characterize uniqueness of an invariant filter law. Both concern long-run behavior.
+- [Raginsky, Theorem 3.2](https://arxiv.org/pdf/1411.3575v4#page=14) relates the ordinary chi-squared contraction coefficient to squared maximal correlation. The square-root normalization of a channel is classical. Here the terminal test has mean zero for **each** word, while the backward value is a function of the initial state alone. [Yu, Theorem 3](https://arxiv.org/pdf/1811.03918v2#page=4) permits both optimizing functions to use the conditioning variable. That relaxation changes the operator being optimized.
+
+The literature search through 22 December 2026 covered the original question, later work by the authors, conditional correlation and filter-stability results, and targeted searches for preprints, AI-generated results and formal proofs. We found no earlier proof of the same two-part classification. New or poorly indexed work may have escaped these searches. Priority and the [formal scope](scope.md) await human review.

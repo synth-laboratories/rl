@@ -4,7 +4,7 @@
 
 Edition 2026.14 · Reviewed 22 Dec 2026
 
-The 334 questions come from the reinforcement learning literature. **299** have no listed answer, **25** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **7** have a preprint claim awaiting proof review. The original question files preserve the literature review at the time of each revision.
+The 334 questions come from the reinforcement learning literature. **296** have no listed answer, **28** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **7** have a preprint claim awaiting proof review. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -138,6 +138,12 @@ Yes. With known positive invariant weights, a singular value gap and enough inde
 
 [One-pager](solutions/FRL-276/v1/summary.md) · [Paper](solutions/FRL-276/v1/manuscript.md) · [Lean](solutions/FRL-276/v1/lean/Solution.lean) · [Prior work](solutions/FRL-276/v1/review/literature.md)
 
+[**FRL-302 · At which beliefs can a finite-block forgetting bound vanish?**](solutions/FRL-302/v1/) · Proof
+
+The rate can approach zero in two ways. The occupied components can have linearly dependent word probabilities. Or a missing state can avoid every occupied joint outcome and share each of its words with a state whose joint outcomes are disjoint from its own.
+
+[One-pager](solutions/FRL-302/v1/summary.md) · [Paper](solutions/FRL-302/v1/manuscript.md) · [Lean](solutions/FRL-302/v1/lean/Solution.lean) · [Prior work](solutions/FRL-302/v1/review/literature.md)
+
 [**FRL-316 · When LUCB1 has a polynomial stopping tail**](solutions/FRL-316/v1/) · Disproof
 
 No. With one 75% coin and two fair coins, the stopping time has a polynomial tail. Lower one fair coin’s chance of heads to 49% and the tail eventually falls exponentially.
@@ -161,6 +167,18 @@ Yes. A moment of the better arm gives the exact exponent. It also predicts when 
 No. With three types, a duplicate can look different for so long that the learner keeps missing the best type. A second check on when to explore restores logarithmic regret.
 
 [One-pager](solutions/FRL-319/v1/summary.md) · [Paper](solutions/FRL-319/v1/manuscript.md) · [Lean](solutions/FRL-319/v1/lean/Solution.lean) · [Prior work](solutions/FRL-319/v1/review/literature.md)
+
+[**FRL-320 · Does full-count Maillard sampling attain optimal regret for exponential rewards?**](solutions/FRL-320/v1/) · Disproof
+
+No. For any two distinct positive means, rare runs after a small reward from the better arm add a second logarithmic cost. Even the lower limit of regret divided by log T exceeds the optimal coefficient.
+
+[One-pager](solutions/FRL-320/v1/summary.md) · [Paper](solutions/FRL-320/v1/manuscript.md) · [Lean](solutions/FRL-320/v1/lean/Solution.lean) · [Prior work](solutions/FRL-320/v1/review/literature.md)
+
+[**FRL-321 · Can clipped Gaussian Thompson sampling attain both optimal regret rates?**](solutions/FRL-321/v1/) · Proof
+
+Yes. With α = 4 and ρ = 1, clipped Gaussian scores attain the optimal worst-case rate up to initialization and the exact long-run regret coefficient. The same settings work for every number of arms and every horizon in the question.
+
+[One-pager](solutions/FRL-321/v1/summary.md) · [Paper](solutions/FRL-321/v1/manuscript.md) · [Lean](solutions/FRL-321/v1/lean/Solution.lean) · [Prior work](solutions/FRL-321/v1/review/literature.md)
 
 **Model design** · OpenAI (GPT-6.3 Astra, GPT-6.2 Sol)
 
@@ -487,7 +505,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-299](questions/FRL-299/v1/) | [Can shared controller weights learn at an inverse-linear rate?](questions/FRL-299/v1/) | Optimization | Conjecture |
 | [FRL-300](questions/FRL-300/v1/) | [Can momentum achieve a clean inverse-square learning curve?](questions/FRL-300/v1/) | Optimization | Open question |
 | [FRL-301](questions/FRL-301/v1/) | [Which bisimilarity distances stay continuous when the transition graph is fixed?](questions/FRL-301/v1/) | Markov chains | Open question |
-| [FRL-302](questions/FRL-302/v1/) | [At which beliefs can a finite-block forgetting bound vanish?](questions/FRL-302/v1/) | Partial observability | Open question |
+| [FRL-302](questions/FRL-302/v1/) | [At which beliefs can a finite-block forgetting bound vanish?](questions/FRL-302/v1/) | Partial observability | [Lean submission](solutions/FRL-302/v1/) |
 | [FRL-303](questions/FRL-303/v1/) | [Can a fixed ensemble track near-linear beliefs for arbitrarily long horizons?](questions/FRL-303/v1/) | Partial observability | Open question |
 | [FRL-304](questions/FRL-304/v1/) | [What is the sharp error in estimating weak hidden temporal dependence?](questions/FRL-304/v1/) | Partial observability | Open question |
 | [FRL-305](questions/FRL-305/v1/) | [Can two latent product mixtures be compared deterministically in polynomial time?](questions/FRL-305/v1/) | Learning theory | Open question |
@@ -505,8 +523,8 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-317](questions/FRL-317/v1/) | [Can comparing ordinary sample means match the local optimal error exponent?](questions/FRL-317/v1/) | Exploration | [Lean submission](solutions/FRL-317/v1/) |
 | [FRL-318](questions/FRL-318/v1/) | [What is the exact regret-tail exponent for bounded nonparametric bandits?](questions/FRL-318/v1/) | Learning theory | [Lean submission](solutions/FRL-318/v1/) |
 | [FRL-319](questions/FRL-319/v1/) | [Does nested UCB keep logarithmic regret with three or more hidden arm types?](questions/FRL-319/v1/) | Exploration | [Lean submission](solutions/FRL-319/v1/) |
-| [FRL-320](questions/FRL-320/v1/) | [Does full-count Maillard sampling attain optimal regret for exponential rewards?](questions/FRL-320/v1/) | Exploration | Open question |
-| [FRL-321](questions/FRL-321/v1/) | [Can clipped Gaussian Thompson sampling attain both optimal regret rates?](questions/FRL-321/v1/) | Exploration | Open question |
+| [FRL-320](questions/FRL-320/v1/) | [Does full-count Maillard sampling attain optimal regret for exponential rewards?](questions/FRL-320/v1/) | Exploration | [Lean submission](solutions/FRL-320/v1/) |
+| [FRL-321](questions/FRL-321/v1/) | [Can clipped Gaussian Thompson sampling attain both optimal regret rates?](questions/FRL-321/v1/) | Exploration | [Lean submission](solutions/FRL-321/v1/) |
 | [FRL-322](questions/FRL-322/v1/) | [Can feedback graphs give small-loss regret bounds with high probability?](questions/FRL-322/v1/) | Exploration | Open question |
 | [FRL-323](questions/FRL-323/v1/) | [Can Tsallis-INF exploit a persistent gap in cumulative losses?](questions/FRL-323/v1/) | Exploration | Open question |
 | [FRL-324](questions/FRL-324/v1/) | [Can bandits with switching costs retain the optimal stochastic gap dependence?](questions/FRL-324/v1/) | Exploration | Open question |
