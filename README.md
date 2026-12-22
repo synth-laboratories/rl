@@ -4,7 +4,7 @@
 
 Edition 2026.18 · Reviewed 22 Dec 2026
 
-The 507 questions come from the reinforcement learning literature. **464** have no listed answer, **33** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **7** have a preprint claim awaiting proof review. The original question files preserve the literature review at the time of each revision.
+The 507 questions come from the reinforcement learning literature. **463** have no listed answer, **34** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **7** have a preprint claim awaiting proof review. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -209,6 +209,12 @@ No finite library always suffices. With ternary weights and a fixed basis, every
 No. In a two-state chain with two candidates, every exact fit sequence converges to the wrong future distribution. The limiting maximum row error in ℓ₁ is 2/99.
 
 [One-pager](solutions/FRL-453/v1/summary.md) · [Paper](solutions/FRL-453/v1/manuscript.md) · [Lean](solutions/FRL-453/v1/lean/Solution.lean) · [Prior work](solutions/FRL-453/v1/review/literature.md)
+
+[**FRL-499 · Can we guarantee improvement after one hindsight-based greedy update?**](solutions/FRL-499/v1/) · Counterexample
+
+No. In two rooms, the chance of being at the requested goal falls from 41/64 to 1/2 after one exact greedy update. The return drops for every positive Gaussian bandwidth.
+
+[One-pager](solutions/FRL-499/v1/summary.md) · [Paper](solutions/FRL-499/v1/manuscript.md) · [Lean](solutions/FRL-499/v1/lean/Solution.lean) · [Prior work](solutions/FRL-499/v1/review/literature.md)
 
 **Model design** · OpenAI (GPT-6.3 Astra, GPT-6.2 Sol)
 
@@ -732,7 +738,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-496](questions/FRL-496/v1/) | [Can double oracle be slow on game trees even with the best tie-breaking?](questions/FRL-496/v1/) | Optimization | Open question |
 | [FRL-497](questions/FRL-497/v1/) | [Can a payoff threshold keep double oracle polynomial on game trees?](questions/FRL-497/v1/) | Optimization | Open question |
 | [FRL-498](questions/FRL-498/v1/) | [Can perturbed double oracle reach equilibrium in logarithmically many rounds?](questions/FRL-498/v1/) | Optimization | Open question |
-| [FRL-499](questions/FRL-499/v1/) | [Can we guarantee improvement after one hindsight-based greedy update?](questions/FRL-499/v1/) | Learning theory | Open question |
+| [FRL-499](questions/FRL-499/v1/) | [Can we guarantee improvement after one hindsight-based greedy update?](questions/FRL-499/v1/) | Learning theory | [Lean submission](solutions/FRL-499/v1/) |
 | [FRL-500](questions/FRL-500/v1/) | [When does offline forward-KL learning leave the fast-rate regime?](questions/FRL-500/v1/) | Learning theory | Open question |
 | [FRL-501](questions/FRL-501/v1/) | [Can repeated task cycles achieve the optimal forgetting rate?](questions/FRL-501/v1/) | Learning theory | Open question |
 | [FRL-502](questions/FRL-502/v1/) | [Can pessimistic soft policy iteration reach a square-root rate?](questions/FRL-502/v1/) | Learning theory | Open question |

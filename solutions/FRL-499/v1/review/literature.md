@@ -1,0 +1,25 @@
+# What was known about hindsight and improvement?
+
+## Earlier adverse examples
+
+Catherine Ji, Grace Tan and Benjamin Eysenbach show how pooling offline trajectories can make a contrastive learner favor a worse route. In [Towards Adapting Contrastive RL to the Offline Setting, Section 3.1.1 and Figure 1](https://openreview.net/pdf?id=RIpm55UgKd#page=3), the best paths to two goals share a section. The less attractive paths each lead to just one goal. Seeing a move along an exclusive route can therefore predict the target better than seeing a move along the shared route. Their analysis compares point-goal rankings in an offline mixture. The experiment in Appendix B.1 uses a truncated representation and a Boltzmann actor. We checked the setup and argument in indexed passages of the ICML 2026 workshop paper. Direct PDF access was limited.
+
+On October 25, 2026, [reviewer hztU, weakness 4](https://openreview.net/forum?id=Xcu7bWY6eD&noteId=SIVhEYrER0) reported a failure involving a short route through a shared hub and a long route used only by the target. The review describes numerical iterations with an exact posterior occupancy, a delta kernel and an epsilon-greedy actor, including poor route selection with the inner-product score. It also reports suboptimal fixed points for an MMD rule. This is direct prior evidence against treating posterior averaging as a reliable guide to control.
+
+The [authors' November 16 response](https://openreview.net/forum?id=Xcu7bWY6eD&noteId=lANZwpn3B0) identifies the policy-improvement direction. We checked these notes through a [public reproduction of the discussion](https://acceptodds.com/papers/iclr2027-26040). Direct access to the official thread was restricted. We did not independently reproduce the reviewer's numerical results.
+
+Nguimatsia Tiofack, Le Hellard, Schramm and Carpentier explicitly leave improvement guarantees open in [Kerl, Section 6](https://arxiv.org/pdf/2612.31531v1#page=10). [Proposition 4.1](https://arxiv.org/pdf/2612.31531v1#page=6) describes a posterior average of command-specific action values. [Appendix D](https://arxiv.org/pdf/2612.31531v1#page=29) gives the discounted replay posterior. [Appendix B.5](https://arxiv.org/pdf/2612.31531v1#page=25) discusses consistency with a state-wise mixture.
+
+The [question archived here](../../../../questions/FRL-499/v1/) specializes the direction to a single exact greedy update, the Gaussian score and return averaged over the original independent starts and commands. Neither earlier example supplies that one-step aggregate comparison. With only two goals our Gaussian reward is an affine function of a match, so the bandwidth alone creates no new action ordering. The [two-room example](../manuscript.md) computes it exactly with full support, a unique actor and every positive bandwidth. The result concerns this precise specialization. We make no claim to the first observation of the failure.
+
+## Which policy supplies the continuation?
+
+Lawson et al. already distinguish a mixture of separate successor measures from the successor measure of a policy that mixes at each state. See [Self-Predictive Representations, Table 1 and Appendix F](https://arxiv.org/html/2506.10137v3). In [Imagining Goals, Section 5.2, Eq. (12)](https://arxiv.org/html/2610.19129v1) the posterior mixture appears explicitly. Their Theorem 1 uses exact samples from the Markov mixture's own successor measure at augmentation weight one and derives a value-weighted regression objective. Our action comparison uses the separate continuations weighted by the observed pair.
+
+Thakoor et al. give [examples of greedy failure for non-Markov policies](https://proceedings.mlr.press/v162/thakoor22a/thakoor22a.pdf#page=28) with a different choice of policy composition and rewards. Eysenbach et al. prove that [outcome-conditioned behavioral cloning can reduce return after one update](https://proceedings.neurips.cc/paper_files/paper/2022/file/284afdc2309f9667d2d4fb9290235b0c-Paper-Conference.pdf#page=5). That actor reweights behavior probabilities using outcomes. A greedy maximizer of a posterior mean has a different decision rule.
+
+## Why existing guarantees leave room for this example
+
+[Generalized policy improvement](https://proceedings.neurips.cc/paper_files/paper/2017/file/350db081a661525235354dd3e19b8c05-Paper.pdf#page=5) uses the pointwise maximum of values across policies. [C-learning, Appendix E.3](https://arxiv.org/pdf/2011.08909v2#page=17) evaluates the policy for the desired goal. [Contrastive RL, Lemma 4.2](https://arxiv.org/html/2206.07568v2) includes a trajectory-likelihood filter. Each changes a comparison used here.
+
+Our search through December 22, 2026 covered source versions and reviews, goal relabeling, successor measures, non-Markov control, related improvement theorems and publicly indexed automated and formal proofs. We found no earlier resolution matching the full statement. Recent discussions, unindexed documents and private work can escape such a search. Independent priority confirmation and human technical review remain outstanding.

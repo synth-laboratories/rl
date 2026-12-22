@@ -1,0 +1,140 @@
+{
+  "articles": {
+    "exercise.md": "74b5531e7e39ccf959571a5a548c09209c7352d3622c6ed8c8248cfc7db2a568",
+    "manuscript.md": "f2ec264b1680e526224d21e12fe8c760231af211b18877c18c46ccbf6b54a16a",
+    "review/literature.md": "6aa2982d6d8441864d5d8c36edf1fdf993bba119b994ae1ae2dd2704c56fdf1a",
+    "review/scope.md": "5cd4466c097242557b1b03db35afab5b3f58a7f30c569d02925de40a8c7d9640",
+    "summary.md": "7a926892eacc7a0afdc7f34c278f0c0a48a1fc0df20ec59b18613e85e1829b1f"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "clearning",
+      "sha256": "1d8fe1de24b7d5128ed2813bce7987f292c44454ed6611d9ab662d278a4be7eb"
+    },
+    {
+      "paper": "contrastiverl",
+      "sha256": "5e01faa569d2d6f9acd41b1b4260486d05f85ae60bd4581ccff23038246c0008"
+    },
+    {
+      "paper": "kerl",
+      "sha256": "a7a8fc1a21c1c57a4e1943b321144b4a5e91b4956f6d964594a2b4b016ea53ff"
+    },
+    {
+      "paper": "multistepquasimetric",
+      "sha256": "f0fc5dd62549f13736279b611fd987c789fa2a53535d769630a1e6f71e6b762b"
+    },
+    {
+      "paper": "outcomecloning",
+      "sha256": "d662fee07e9021d1d002bd59796c0c932a7161ec60ab2624b90a4958a9cc642e"
+    },
+    {
+      "paper": "successorfeatures",
+      "sha256": "2a8cad8ff17d33f8726c3bfa84221a8290a09b29db5265ecaeb099f3ea2a9f32"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. One exact update in a two-room system. Lean covers the fixed discount and uniform laws for all positive bandwidths. The perturbation argument, replay and horizon thresholds and sharp losses as the parameters vary are written results. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Separate AI verifier, isolated copy, pinned compiler and shared prebuilt imports. All 10 axiom reports matched.",
+      "source_sha256": "f06b14d28a4c6c5e2a3d8645bbbc80f8c075bc8d4691ec16d6de71726f5a4cd0"
+    },
+    "inputs": [
+      "db1da266cf04b5d409a613d401f2194d46f79760f17fcbfd982bbc83220cf47b",
+      "1193a151f21d04beef8ba64ca85cfd638e5ded2758feda8da073fb889666db41",
+      "ccdbd7a0948de8ffddc0b7e0d190fde531c92af44b1dc0ceb0d4e5b0f33b90fd",
+      "01931c1cd4c3d0a35168a2ef7bb57c562c94f03ef9442a33db4bb0a08b72833a",
+      "61f2a717f98a00f1894585404d6c88174d02ce63cd5bc1950534ec20b941bac0",
+      "29901ab3a4cd0ca2535182a9c52a56a8b0c9cfc130d8de717b16cda54eaeb491"
+    ],
+    "released_source_sha256": "f06b14d28a4c6c5e2a3d8645bbbc80f8c075bc8d4691ec16d6de71726f5a4cd0"
+  },
+  "models": {
+    "exposition": [
+      "gpt-6.3-astra"
+    ],
+    "formalization": [
+      "gpt-6.3-astra"
+    ],
+    "research": [
+      "gpt-6.3-astra"
+    ],
+    "review": "gpt-6.2-sol"
+  },
+  "problem": "FRL-499",
+  "question_source_pdf_sha256": "a7a8fc1a21c1c57a4e1943b321144b4a5e91b4956f6d964594a2b4b016ea53ff",
+  "research": [
+    {
+      "commit": "1b4de7eb551be8ea6482d131fe60d8b665d9c219",
+      "file_sha256": "c3b58b62524025bd17bf713f1c0906a03ca86ef86ce33025bbf45237516bce2d",
+      "recorded_utc": "2026-12-22T19:20:29+00:00",
+      "stage": "archived revision 1"
+    },
+    {
+      "stage": "selection",
+      "work": "Fix the one-step Gaussian specialization already in the catalogue. Compare the Kerl discussion with earlier numerical evidence and the closest improvement theorems."
+    },
+    {
+      "stage": "mechanism",
+      "work": "Compare two actions in a two-room system under the same continuation weights and under their separate Bayes weights. Look for opposing rankings with rational policy entries."
+    },
+    {
+      "stage": "counterexample",
+      "work": "Calculate the normalized geometric occupancies, exact replay posterior and unique new policy. Compare both objectives using the original command and start laws."
+    },
+    {
+      "stage": "formalization",
+      "work": "Derive the geometric and action-value series from the transition recursion. Prove strict choices, the comparison with common weights and the return loss for every positive bandwidth."
+    },
+    {
+      "stage": "extensions",
+      "work": "Vary the command mix and the discount separately. Bound the worst-case loss with a minimum action probability and exhibit limiting families matching the bounds."
+    },
+    {
+      "stage": "review",
+      "work": "Check the mathematics, teaching material and relationship to prior work separately. Reassemble the six Lean fragments and replay the proof in a separate directory."
+    }
+  ],
+  "review": [
+    {
+      "assessment": "Reviewers compared the two-room construction with the command law, forced-action convention, full support, replay weights and one-step greedy objective. The counterexample fits the precise specialization.",
+      "date": "2026-12-22",
+      "limitations": "The frozen question makes a broader research direction precise. A finite probability recursion represents the trajectory law and the correspondence is checked separately.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "statement"
+    },
+    {
+      "assessment": "The comparison credits Ji, Tan and Eysenbach, the earlier Kerl review and previous results on mixtures and other update rules. No matching resolution of the precise formulation was located.",
+      "date": "2026-12-22",
+      "limitations": "The official review thread restricted direct access. We used a public reproduction for the discussion and checked the December manuscript. The workshop comparison uses indexed passages. Priority is unestablished.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "earlier work"
+    },
+    {
+      "assessment": "A separate session reconstructed the 16,089-byte source and replayed all ten declared checks. The independent rational calculations and full compiler receipt agreed.",
+      "date": "2026-12-22",
+      "limitations": "The replay used the same pinned Lean compiler and prebuilt dependencies, with a separate working directory. It is not a second kernel implementation.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "independent replay"
+    },
+    {
+      "assessment": "The mathematical readings checked both threshold calculations, the upper bounds, the examples approaching the suprema, the treatment of ties and the five worked answers.",
+      "date": "2026-12-22",
+      "limitations": "The variable-parameter extensions and the perturbation observation are written arguments. Human technical review is pending.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "mathematics and teaching"
+    }
+  ],
+  "version": 1
+}
