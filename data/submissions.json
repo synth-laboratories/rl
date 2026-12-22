@@ -928,5 +928,67 @@
     "trace_coverage": "Stage records with redactions",
     "verdict": "Disproof",
     "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 10,
+    "claim": "Yes. Sampling arm labels with replacement and keeping a separate estimate for each position gives the sharp regret rate, even when almost all arms are optimal. The policy uses the known number of optimal arms.",
+    "comparison": "Lean checks a uniform upper bound for independent reward streams and a matching lower bound for Bernoulli histories. Two written arguments identify these experiments with the physical bandit. The result concerns expected regret with a known count of best arms.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "OpenAI (GPT-6.3 Astra, GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-22",
+    "directory": "solutions/FRL-432/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-432",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-432/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "525b5a6870863a4cf4d1ddac2c4730bd6aed7037a1d20a5eeff6aca50e72e174",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "af110816ab2f122690fe6eb6661db1d755f6dbc1dc436a21c78a0392b88ef230",
+    "theorem": "FrontierRL.Tied432.Certificate.checkedAnswer",
+    "title": "Can many tied best arms give logarithm-free minimax regret?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Proof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 12,
+    "claim": "No finite library always suffices. With ternary weights and a fixed basis, every library can fail at a single state. When coverage is possible, the largest minimum grows linearly with the number of states.",
+    "comparison": "Lean checks the exact minimum test, an impossible case at every discount, and a family needing exactly one entry per nonconstant direction. The broader real-weight comparison and the simple-spectrum extension are written arguments.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "OpenAI (GPT-6.3 Astra, GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-22",
+    "directory": "solutions/FRL-452/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-452",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-452/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "fc09f034e27ad5dffb703ed510f4e3a279ec6b439a35f5d57b7b6c50b56d816f",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "34d74538b2f768cb94cfa3191cc08ab8d95f2c22dfe6719c8174aede28cd66de",
+    "theorem": "FrontierRL.Keyboard452.Certificate.checkedProgram",
+    "title": "How many eigenoptions suffice to cover every state with termination sets?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Proof",
+    "version": 1
   }
 ]

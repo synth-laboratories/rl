@@ -4,7 +4,7 @@
 
 Edition 2026.15 · Reviewed 22 Dec 2026
 
-The 452 questions come from the reinforcement learning literature. **412** have no listed answer, **30** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **7** have a preprint claim awaiting proof review. The original question files preserve the literature review at the time of each revision.
+The 452 questions come from the reinforcement learning literature. **410** have no listed answer, **32** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **7** have a preprint claim awaiting proof review. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -191,6 +191,18 @@ Yes. For every fixed decay 0 < β < 1, one four-state example has an unstable me
 No. Two arms can reach the final round with certainty, yet the fresh comparison gets too few samples. The error probability stays at least 3/32 as the proposed bound tends to zero. A different allocation achieves both rates up to logarithmic factors.
 
 [One-pager](solutions/FRL-431/v1/summary.md) · [Paper](solutions/FRL-431/v1/manuscript.md) · [Lean](solutions/FRL-431/v1/lean/Solution.lean) · [Prior work](solutions/FRL-431/v1/review/literature.md)
+
+[**FRL-432 · Can many tied best arms give logarithm-free minimax regret?**](solutions/FRL-432/v1/) · Proof
+
+Yes. Sampling arm labels with replacement and keeping a separate estimate for each position gives the sharp regret rate, even when almost all arms are optimal. The policy uses the known number of optimal arms.
+
+[One-pager](solutions/FRL-432/v1/summary.md) · [Paper](solutions/FRL-432/v1/manuscript.md) · [Lean](solutions/FRL-432/v1/lean/Solution.lean) · [Prior work](solutions/FRL-432/v1/review/literature.md)
+
+[**FRL-452 · How many eigenoptions suffice to cover every state with termination sets?**](solutions/FRL-452/v1/) · Proof
+
+No finite library always suffices. With ternary weights and a fixed basis, every library can fail at a single state. When coverage is possible, the largest minimum grows linearly with the number of states.
+
+[One-pager](solutions/FRL-452/v1/summary.md) · [Paper](solutions/FRL-452/v1/manuscript.md) · [Lean](solutions/FRL-452/v1/lean/Solution.lean) · [Prior work](solutions/FRL-452/v1/review/literature.md)
 
 **Model design** · OpenAI (GPT-6.3 Astra, GPT-6.2 Sol)
 
@@ -647,7 +659,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-429](questions/FRL-429/v1/) | [Can adversarially robust bandits attain the exact stochastic small-gap regret constant?](questions/FRL-429/v1/) | Exploration | Open question |
 | [FRL-430](questions/FRL-430/v1/) | [Can a bandit attain the exact logarithmic regret with only a kurtosis bound?](questions/FRL-430/v1/) | Exploration | Open question |
 | [FRL-431](questions/FRL-431/v1/) | [Does minimax-optimal Sequential Halving retain its instance-dependent error rate?](questions/FRL-431/v1/) | Exploration | [Lean submission](solutions/FRL-431/v1/) |
-| [FRL-432](questions/FRL-432/v1/) | [Can many tied best arms give logarithm-free minimax regret?](questions/FRL-432/v1/) | Exploration | Open question |
+| [FRL-432](questions/FRL-432/v1/) | [Can many tied best arms give logarithm-free minimax regret?](questions/FRL-432/v1/) | Exploration | [Lean submission](solutions/FRL-432/v1/) |
 | [FRL-433](questions/FRL-433/v1/) | [Can a learner handle changing transition steps without enumerating every block policy?](questions/FRL-433/v1/) | Exploration | Open question |
 | [FRL-434](questions/FRL-434/v1/) | [Can rewardless exploration adapt to an unknown decision gap?](questions/FRL-434/v1/) | Exploration | Open question |
 | [FRL-435](questions/FRL-435/v1/) | [Can a goal-conditioned hierarchy attain the proposed episode rate?](questions/FRL-435/v1/) | Learning theory | Open question |
@@ -667,7 +679,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-449](questions/FRL-449/v1/) | [Is the state cost of planning through binary decisions optimal?](questions/FRL-449/v1/) | Planning | Open question |
 | [FRL-450](questions/FRL-450/v1/) | [Does exact Bayesian best-arm search learn exponentially fast at almost every Gaussian instance?](questions/FRL-450/v1/) | Exploration | Conjecture |
 | [FRL-451](questions/FRL-451/v1/) | [Which hidden transition probabilities can optimal observation-goal policies reveal?](questions/FRL-451/v1/) | Partial observability | Open question |
-| [FRL-452](questions/FRL-452/v1/) | [How many eigenoptions suffice to cover every state with termination sets?](questions/FRL-452/v1/) | Successor representations | Open question |
+| [FRL-452](questions/FRL-452/v1/) | [How many eigenoptions suffice to cover every state with termination sets?](questions/FRL-452/v1/) | Successor representations | [Lean submission](solutions/FRL-452/v1/) |
 
 Open questions and conjectures reflect a dated literature search. A conjecture includes a proposed answer by the original authors. A preprint claim means that a public manuscript reports an answer under the recorded assumptions and proof review is pending. Further evidence may change any label.
 
