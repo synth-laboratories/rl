@@ -1,0 +1,122 @@
+{
+  "edition": "2026.17",
+  "posed": "2026-11-04",
+  "question": {
+    "boundary": "The target is total mistakes under realizable labels on the supplied multiset. Agnostic regret with noisy labels, full label feedback, and games in which the adversary selects the example order have different guarantees.",
+    "id": "FRL-489",
+    "lead": "A learner can choose which example to classify next and learns its true label only when predicting 1. A randomized algorithm achieves a bound without the extra logarithmic factor when the true concept is fixed in advance. Can this bound also hold when the adversary chooses labels in response to the selected examples?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><mi>C</mi><mo>&gt;</mo><mn>0</mn><mtext>  </mtext><mi mathvariant=\"normal\">∀</mi><mi>H</mi><mtext>  </mtext><mi mathvariant=\"normal\">∀</mi><mi>n</mi><mo>≥</mo><mi>max</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><mn>2</mn><mo separator=\"true\">,</mo><mi>d</mi><mo stretchy=\"false\">}</mo><mo separator=\"true\">,</mo><mspace width=\"1em\"/><msub><mi>M</mi><mrow><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">t</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>H</mi><mo separator=\"true\">,</mo><mi>n</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>C</mi><msqrt><mrow><mi>d</mi><mi>n</mi></mrow></msqrt></mrow><annotation encoding=\"application/x-tex\">\\exists C&gt;0\\;\\forall H\\;\\forall n\\geq\\max\\{2,d\\},\\quad M_{\\mathrm{opt}}(H,n)\\leq C\\sqrt{dn}</annotation></semantics></math>",
+    "meaning": "Does the randomized learner have a uniform bound of order √(dn) against the adaptive adversary defined above? Here C is universal and d=VC(H). The authors ask more broadly whether the extra square-root logarithmic factor comes from adversary adaptivity, learner determinism, or both. This formulation selects the randomized-learner and adaptive-adversary branch, restricts attention to classes with infinite empty-set-centered star number, and takes n≥max{2,d}.",
+    "page": 20,
+    "paper": "selfdirectedapple",
+    "progress": [
+      {
+        "id": "FRL-489-E1",
+        "note": "With adversary-chosen example order, effective width determines the possible rates for realizable randomized learning. In particular the authors give an upper bound of order √(L(H)n) for finite Littlestone dimension L(H). Finite VC dimension alone need not imply finite Littlestone dimension.",
+        "page": 7,
+        "paper": "applewidth",
+        "where": "Theorem 9, Corollary 10 and Lemma 11 on pp. 7–8"
+      },
+      {
+        "id": "FRL-489-E2",
+        "note": "For adversary-chosen example order, deterministic learners can require order √(dn log n) mistakes on classes of Littlestone dimension O(d). Randomized learners have an upper bound of order √(dn) for those classes. This establishes a logarithmic separation in the model with adversary-chosen order.",
+        "page": 5,
+        "paper": "appledeterministic",
+        "where": "Theorem 1.2"
+      },
+      {
+        "id": "FRL-489-E3",
+        "note": "The deterministic self-directed algorithm gives at most 2√(dn log n)+1 mistakes against consistent adaptive adversaries. Theorems 4.11–4.12 state a square-root lower bound for infinite empty-set-centered star number. A publicly available automated review on Pith questions the justification of the strategy reductions in Theorem 4.11.",
+        "page": 8,
+        "paper": "selfdirectedapple",
+        "where": "Theorem 4.4 and Theorems 4.11–4.12 (pp. 14–16)"
+      },
+      {
+        "id": "FRL-489-E4",
+        "note": "With the true concept fixed in advance, randomized self-directed learning has at most 2√(dn)+1 expected mistakes. The authors acknowledge that Opus 5.5 produced the upper bound of Theorem 6.1. Their order-√(dn) lower-bound claim for a family of classes uses Theorem 4.11 and shares its proof-completeness caveat.",
+        "page": 18,
+        "paper": "selfdirectedapple",
+        "where": "Theorems 6.1–6.2 and Section 8 (p. 20)"
+      },
+      {
+        "id": "FRL-489-E5",
+        "note": "A December 2026 preprint claims a square-root logarithmic lower bound on excess mistakes even with a known pool and adaptive ordering, for a fixed countable class and noisy labels. Its agnostic guarantee concerns regret relative to a comparator.",
+        "page": 2,
+        "paper": "leaftesting",
+        "where": "Theorem 1"
+      }
+    ],
+    "related": [
+      "FRL-008",
+      "FRL-013",
+      "FRL-487",
+      "FRL-488"
+    ],
+    "revision": 1,
+    "setup": "Let X be a nonempty instance space and H a nonempty class of total binary functions on X. Let d=VC(H) be finite and positive. Assume H has infinite empty-set-centered star number, meaning that for every positive integer m there is an m-point subset on which H realizes the all-zero labeling and each labeling with exactly one positive point. The learner knows H and receives a finite multiset S of at most n instances from an adversary. In each round the learner samples a remaining occurrence using its observed history of selected instances and feedback, then samples a binary prediction using that history and the selected instance. The adversary samples the true label using only the previously selected instances with all their true labels, including concealed ones, and the current instance. The adversary receives no separate history of learner predictions and its label kernel has no argument for the current sampled prediction. The current label and prediction are sampled independently conditional on both parties’ histories and the selected instance. Both parties may randomize. Every possible history of true labels must be consistent with a single member of H, so repeated occurrences of a point have the same true label within that history. The learner receives the true label only on predicting 1, records a missing-label symbol otherwise, incurs one mistake for either kind of wrong prediction, and removes the selected occurrence. All occurrences must be predicted. Let M_opt(H,n) be the supremum over S of the infimum over randomized learners of the supremum over consistent adaptive adversaries of the expected total mistakes.",
+    "status": "Open question",
+    "tex": "\\exists C>0\\;\\forall H\\;\\forall n\\geq\\max\\{2,d\\},\\quad M_{\\mathrm{opt}}(H,n)\\leq C\\sqrt{dn}",
+    "title": "Can self-directed apple tasting remove the logarithmic mistake penalty?",
+    "topic": "Learning theory",
+    "where": "Section 9, second paragraph, question following the oblivious upper bound",
+    "year": 2026
+  },
+  "source_versions": {
+    "appledeterministic": "2025-06-04",
+    "applewidth": "2024-06",
+    "leaftesting": "2026-12-15",
+    "selfdirectedapple": "2026-11-04"
+  },
+  "sources": {
+    "appledeterministic": {
+      "authors": [
+        "Zachary Chase",
+        "Idan Mehalel"
+      ],
+      "edition": "arXiv 2410.10404v2, COLT 2025",
+      "pages": 33,
+      "sha256": "57fb47ff076acb4106f50e1e0180bba961768761840bcf03775f40fb82a6c58b",
+      "title": "Deterministic Apple Tasting",
+      "url": "https://arxiv.org/pdf/2410.10404v2",
+      "year": 2025
+    },
+    "applewidth": {
+      "authors": [
+        "Vinod Raman",
+        "Unique Subedi",
+        "Ananth Raman",
+        "Ambuj Tewari"
+      ],
+      "edition": "COLT 2024",
+      "pages": 23,
+      "sha256": "07b2c0688e3fbaa5876ed608ed2a908e85893b7f5645ecb83f691c0fb8c02576",
+      "title": "Apple Tasting: Combinatorial Dimensions and Minimax Rates",
+      "url": "https://proceedings.mlr.press/v247/raman24a/raman24a.pdf",
+      "year": 2024
+    },
+    "leaftesting": {
+      "authors": [
+        "Zhaoqing Wang"
+      ],
+      "edition": "Zenodo preprint",
+      "pages": 13,
+      "sha256": "71a28068840c39ae7ae8ba8748ebdeab1491e8a716dd2fa1f29ad0f2ea5944d0",
+      "title": "Leaf Testing: A Logarithmic Gap in Apple Tasting at Fixed Littlestone Dimension",
+      "url": "https://zenodo.org/records/25238900/files/Rueco-Leaf-Testing.pdf?download=1",
+      "year": 2026
+    },
+    "selfdirectedapple": {
+      "authors": [
+        "Tanmay Devale",
+        "Reed Phillips",
+        "Arvind Ramaswami"
+      ],
+      "edition": "arXiv 2611.06677v1",
+      "pages": 22,
+      "sha256": "baa1d72c4364dc4acb9a2fd1d97b09dd1cff9203f8f8fe58af7b24e12959dbe5",
+      "title": "Self-Directed Apple Tasting",
+      "url": "https://arxiv.org/pdf/2611.06677v1",
+      "year": 2026
+    }
+  }
+}

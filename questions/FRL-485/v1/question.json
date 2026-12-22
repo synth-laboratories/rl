@@ -1,0 +1,135 @@
+{
+  "edition": "2026.17",
+  "posed": "2025-02-17",
+  "question": {
+    "boundary": "Performance is evaluated on the fixed true plant, with the excess-cost exceedance event restricted to samples on which exact worst-excess synthesis succeeds. Simulated-system counts, worst-case objective values over the empirical ellipsoid and online adaptive regret are different metrics. The family condition compares the authors’ leading expressions. The full confidence bounds for nominal and domain-randomized synthesis also contain deviation terms. The question fixes a single order of limits for the asymptotic conjecture.",
+    "id": "FRL-485",
+    "lead": "A controller can be synthesized to perform well in the worst plausible model of a system estimated from experimental data. How large can the resulting controller’s excess cost on the actual system be once the model uncertainty becomes small?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi mathvariant=\"normal\">lim inf</mi><mo>⁡</mo></mrow><mrow><mi>N</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mi>Pr</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msub><mi>D</mi><mi>N</mi></msub><mo>∩</mo><mo stretchy=\"false\">{</mo><mi>N</mi><msub><mi>E</mi><mi>N</mi></msub><mo>≥</mo><mi>c</mi><mtext> </mtext><msub><mi>d</mi><mi>θ</mi></msub><mi mathvariant=\"normal\">∥</mi><mi>H</mi><msup><mi>F</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><msub><mi mathvariant=\"normal\">∥</mi><mrow><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">p</mi></mrow></msub><mo stretchy=\"false\">}</mo><mo fence=\"true\">)</mo></mrow><mo>≥</mo><mi>c</mi></mrow><annotation encoding=\"application/x-tex\">\\liminf_{N\\to\\infty}\\Pr\\!\\left(D_N\\cap\\{N E_N\\ge c\\,d_\\theta\\|HF^{-1}\\|_{\\rm op}\\}\\right)\\ge c</annotation></semantics></math>",
+    "meaning": "Does there exist a universal c in (0,1) and a sequence of fixed system instances with tr(HF⁻¹) positive and dθ∥HF⁻¹∥op/tr(HF⁻¹) tending to infinity, such that on each instance the displayed inequality holds for every sequence of measurable exact-minimizer rules? Each instance must admit such rules and measurable Dₙ with Pr(Dₙ) tending to one. Its plant, costs, exploration covariance and T are fixed as N tends to infinity. The matrix norm is the Euclidean operator norm on the literal product HF⁻¹ in the authors’ statement. The confidence level, probability lower bound, minimizer and failure conventions, instance-family condition and order of limits are editorial specifications of their conjecture about tightness of the leading term. The family condition separates the two leading expressions in their Table 1 and can reflect conditioning as well as dimension.",
+    "page": 9,
+    "paper": "fujinamisample",
+    "progress": [
+      {
+        "id": "FRL-485-E1",
+        "note": "A different robust synthesis method based on system-level synthesis gives a high-probability relative excess-cost bound of order N⁻¹ᐟ² for independent identification experiments.",
+        "page": 20,
+        "paper": "coarseidlqr",
+        "where": "Corollary 4.3 (with Theorem 4.1, p. 19)"
+      },
+      {
+        "id": "FRL-485-E2",
+        "note": "For sufficiently regular exploration and a stable true system, certainty-equivalent decision synthesis attains the local minimax task-dependent leading statistical rate, up to the stated logarithmic factor and lower-order terms.",
+        "page": 5,
+        "paper": "taskoptimaldesign",
+        "where": "Theorem 2.1"
+      },
+      {
+        "id": "FRL-485-E3",
+        "note": "Uniform domain randomization over the least-squares confidence ellipsoid has a reported trace term of order tr(HF⁻¹)/N in the authors’ bound, together with an operator-norm deviation term proportional to ∥HF⁻¹∥op log(2/δ)/N and an N⁻³ᐟ² remainder. The table lists the trace leading expression.",
+        "page": 7,
+        "paper": "fujinamisample",
+        "where": "Theorem 1 and Table 1 (p. 5)"
+      },
+      {
+        "id": "FRL-485-E4",
+        "note": "Under the stated robust stabilizability and burn-in conditions, the authors bound the true-system excess cost by 64(dθ+log(2/δ))∥HF⁻¹∥op/N plus a system-dependent remainder of order N⁻³ᐟ². They explicitly conjecture tightness of this leading term.",
+        "page": 8,
+        "paper": "fujinamisample",
+        "where": "Theorem 3 (pp. 8–9)"
+      },
+      {
+        "id": "FRL-485-E5",
+        "note": "The local minimax expected lower bound has a trace scale under its stability, neighborhood and sample-size assumptions. The certainty-equivalent upper bound contains a trace term, an operator-norm deviation term proportional to ∥HF⁻¹∥op log(2/δ)/N and a lower-order remainder. These are benchmarks for synthesis from the experimental data.",
+        "page": 24,
+        "paper": "fujinamisample",
+        "where": "Appendix D, Theorem 4, and Appendix E, Theorem 5 (p. 26)"
+      },
+      {
+        "id": "FRL-485-E6",
+        "note": "The authors later analyze optimization over sampled simulated systems, with a finite-scenario population-cost guarantee under a small-heterogeneity condition. This concerns a sample-average synthesis objective and its approximation error.",
+        "page": 6,
+        "paper": "lqrdomainrandom",
+        "where": "Theorem V.1 (with Theorems III.1, IV.1)"
+      }
+    ],
+    "related": [
+      "FRL-211",
+      "FRL-403",
+      "FRL-484",
+      "FRL-486"
+    ],
+    "revision": 1,
+    "setup": "Let the unknown discrete-time system be Xₜ₊₁=AXₜ+BUₜ+Wₜ, with positive state and input dimensions dₓ and dᵤ and independent process noise Wₜ∼N(0,I). All entries of A and B are unknown, with column-stacked parameter θ=vec[A B] of dimension dθ=dₓ(dₓ+dᵤ). The true parameter θ* is stabilizable and the known quadratic penalties satisfy Q⪰I and R=I. Observe N independent reset experiments, each with X₁=0 and T recorded transitions for a fixed T≥2. The exploratory inputs Uₜ∼N(0,Σᵤ) have positive definite covariance and are independent across steps and experiments and of all process noise. Estimate θ by least squares θ̂ as in Eq. (5). For Zₜ=(Xₜ,Uₜ) stacked as a column, let F̂ₙ be the empirical Fisher matrix formed by summing (Zₜⁿ(Zₜⁿ)ᵀ⊗I) over all N experiments and T times and dividing by N, as in Eq. (7) and F=E[F̂ₙ] its positive definite expectation from Eq. (6). Let C(K,θ) be the limsup of expected average quadratic cost under static feedback Uₜ=KXₜ, using cost +∞ if the closed loop is unstable. For stabilizable θ let K(θ) be its optimal LQR gain. Let H be the Hessian at v=θ* of the function v↦C(K(v),θ*). With δ=1/4 put Gₙ={θ | (θ−θ̂)ᵀ(NF̂ₙ)(θ−θ̂)≤16(dθ+log(2/δ))}. Let Dₙ be the event that F̂ₙ is invertible, Gₙ admits a common stabilizing static gain, and the minimum over gains K of sup over θ∈Gₙ of [C(K,θ)−C(K(θ),θ)] is finite and attained. On Dₙ select a measurable exact minimizer Kₙ using the data. Else set Kₙ=0. Define Eₙ=C(Kₙ,θ*)−C(K(θ*),θ*).",
+    "status": "Conjecture",
+    "tex": "\\liminf_{N\\to\\infty}\\Pr\\!\\left(D_N\\cap\\{N E_N\\ge c\\,d_\\theta\\|HF^{-1}\\|_{\\rm op}\\}\\right)\\ge c",
+    "title": "Is the excess cost bound for robust linear control sharp?",
+    "topic": "Learning theory",
+    "where": "Section 3.2, paragraph following Theorem 3, and Section 5",
+    "year": 2025
+  },
+  "source_versions": {
+    "coarseidlqr": "2018-12-13",
+    "fujinamisample": "2025-02-17",
+    "lqrdomainrandom": "2025-03-31",
+    "taskoptimaldesign": "2021-07"
+  },
+  "sources": {
+    "coarseidlqr": {
+      "authors": [
+        "Sarah Dean",
+        "Horia Mania",
+        "Nikolai Matni",
+        "Benjamin Recht",
+        "Stephen Tu"
+      ],
+      "edition": "arXiv 1710.01688v3",
+      "pages": 43,
+      "sha256": "f7cba222b0e95dd9d7a9015189304c082808cd8f627a7fb6042f2b8395e8dbb7",
+      "title": "On the Sample Complexity of the Linear Quadratic Regulator",
+      "url": "https://arxiv.org/pdf/1710.01688v3",
+      "year": 2018
+    },
+    "fujinamisample": {
+      "authors": [
+        "Tesshu Fujinami",
+        "Bruce D. Lee",
+        "Nikolai Matni",
+        "George J. Pappas"
+      ],
+      "edition": "arXiv 2502.12310v1",
+      "pages": 36,
+      "sha256": "95832b0b65691d0d78cfc2cac5730c3e7bf569bd3fc8da9ad837c616c4b1accc",
+      "title": "Domain Randomization is Sample Efficient for Linear Quadratic Control",
+      "url": "https://arxiv.org/pdf/2502.12310v1",
+      "year": 2025
+    },
+    "lqrdomainrandom": {
+      "authors": [
+        "Tesshu Fujinami",
+        "Bruce D. Lee",
+        "Nikolai Matni",
+        "George J. Pappas"
+      ],
+      "edition": "arXiv 2503.24371v1",
+      "pages": 14,
+      "sha256": "8b6926982b4f3b7afd4d106246e881df9ac1742e8a938fd0f615dc91393a19bf",
+      "title": "Policy Gradient for LQR with Domain Randomization",
+      "url": "https://arxiv.org/pdf/2503.24371v1",
+      "year": 2025
+    },
+    "taskoptimaldesign": {
+      "authors": [
+        "Andrew J. Wagenmaker",
+        "Max Simchowitz",
+        "Kevin Jamieson"
+      ],
+      "edition": "ICML 2021",
+      "pages": 12,
+      "sha256": "ac578c3f5437d26f995ec36f0e0d6ac0c32c1ef05c37db00db396aa58738a88a",
+      "title": "Task-Optimal Exploration in Linear Dynamical Systems",
+      "url": "https://proceedings.mlr.press/v139/wagenmaker21a/wagenmaker21a.pdf",
+      "year": 2021
+    }
+  }
+}

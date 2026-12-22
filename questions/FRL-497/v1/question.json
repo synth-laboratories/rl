@@ -1,0 +1,126 @@
+{
+  "context": {
+    "label": "Original formulation · May 2024 preprint, p. 7",
+    "url": "https://arxiv.org/pdf/2405.06797v1#page=7"
+  },
+  "edition": "2026.17",
+  "posed": "2024-05-10",
+  "question": {
+    "boundary": "This procedure admits entire pure policies on a genuine reachable game tree. Information-state-action restriction, compact state DAGs whose tree unfolding is exponential, changing inner regret-minimization schedules or perturbing the exact best responses change the scope.",
+    "id": "FRL-497",
+    "lead": "The ordinary double-oracle method may repeatedly add strategies that provide little improvement. Does requiring a meaningful payoff gain prevent exponentially slow population growth on game trees?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><mi>C</mi><mo>&gt;</mo><mn>0</mn><mo separator=\"true\">,</mo><mtext> </mtext><mi>p</mi><mo separator=\"true\">,</mo><mi>q</mi><mo>≥</mo><mn>0</mn><mspace width=\"1em\"/><msub><mi>τ</mi><mi>ε</mi></msub><mo>≤</mo><mi>C</mi><msup><mi>L</mi><mi>p</mi></msup><mo stretchy=\"false\">(</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>ε</mi><msup><mo stretchy=\"false\">)</mo><mi>q</mi></msup></mrow><annotation encoding=\"application/x-tex\">\\exists C&gt;0,\\ p,q\\ge0\\quad\\tau_\\varepsilon\\le C L^p(1/\\varepsilon)^q</annotation></semantics></math>",
+    "meaning": "Are there finite absolute constants C, p and q giving this bound for every game, starting pair, tolerance and legal selection? The threshold ε/2 and explicit game length fix a concrete case of the authors’ proposal to study α-double oracle on zero-sum tree-form games. The count concerns outer solving rounds with exact restricted equilibrium and best-response oracle access.",
+    "page": 7,
+    "paper": "stochasticoracle",
+    "progress": [
+      {
+        "id": "FRL-497-E1",
+        "note": "The local-information-state-action variant XDO has an expansion-count bound given by the sum of information-state counts. Ordinary normal-form double oracle has the pure-strategy count as a general bound.",
+        "page": 6,
+        "paper": "xdo",
+        "where": "Propositions 2–3"
+      },
+      {
+        "id": "FRL-497-E2",
+        "note": "Ordinary double oracle can take exponentially many rounds on small zero-sum fully observable game trees under adversarial selections. The source points out that adding only positive-gain strategies prevents this particular construction.",
+        "page": 6,
+        "paper": "stochasticoracle",
+        "where": "Theorem 3.5, and discussion in Section 4.2 on p. 7"
+      },
+      {
+        "id": "FRL-497-E3",
+        "note": "Adaptive Double Oracle gives polynomial sample complexity using local information-state action sets and adapted regret-minimization schedules. Its guarantee concerns a different restriction scheme and inner updates.",
+        "page": 3,
+        "paper": "sampleefficientrmdo",
+        "where": "Table 1 p. 3 and Proposition 15 p. 17"
+      },
+      {
+        "id": "FRL-497-E4",
+        "note": "An earlier sequence-form double oracle for zero-sum perfect-recall extensive-form games restricts and admits action sequences rather than full pure policies. It identifies the potential cost of normal-form policy admission.",
+        "page": 11,
+        "paper": "sequenceoracle",
+        "where": "Section 3.4.1 and Section 4"
+      }
+    ],
+    "related": [
+      "FRL-098",
+      "FRL-071",
+      "FRL-496",
+      "FRL-498"
+    ],
+    "revision": 1,
+    "setup": "In a finite two-player zero-sum stochastic game, each player observes a deterministic signal of the current nonterminal state and simultaneously chooses from a fixed finite nonempty action set. Only the terminal state pays, with opposite rational payoffs in [−1,1]. Each player maximizes expected payoff. Initial and transition laws are rational. Connect a chance root to each positive-mass initial state. For every joint action at each nonterminal state, draw one edge per positive-probability successor. Require the reachable multigraph to be a directed rooted tree, counting parallel edges separately. A pure policy maps the player’s observation history to an action, with arbitrary defaults on impossible histories. Each player independently draws one such policy from its mixture at the start. Let L be the length of the explicit finite game description, including states, action and observation maps, the initial law, transitions and terminal rewards. The pure-policy spaces are implicit. Start each player with one arbitrary pure policy. On a round compute one common exact mixed Nash equilibrium of the game restricted to the current policy populations. Compute any exact pure best response in the full game for each player and let gᵢ be its expected gain over that player’s current equilibrium payoff. For ε in (0,1), stop if max(g₁,g₂)≤ε. Otherwise simultaneously admit each player’s response if its gain is at least α=ε/2, retaining every previously admitted policy. Let τ be the first successful solving round and count the initial call as round 1. All choices of exact best responses and restricted equilibria are allowed.",
+    "status": "Open question",
+    "tex": "\\exists C>0,\\ p,q\\ge0\\quad\\tau_\\varepsilon\\le C L^p(1/\\varepsilon)^q",
+    "title": "Can a payoff threshold keep double oracle polynomial on game trees?",
+    "topic": "Optimization",
+    "where": "Section 5, second question, with thresholded double oracle in Section 4.2",
+    "year": 2024
+  },
+  "source_versions": {
+    "sampleefficientrmdo": "2026-08",
+    "sequenceoracle": "2014-12",
+    "stochasticoracle": "2024-08",
+    "xdo": "2021-12"
+  },
+  "sources": {
+    "sampleefficientrmdo": {
+      "authors": [
+        "Xiaohang Tang",
+        "Chiyuan Wang",
+        "Chengdong Ma",
+        "Ilija Bogunovic",
+        "Stephen McAleer",
+        "Yaodong Yang"
+      ],
+      "edition": "JMLR 27(238), 2026",
+      "pages": 44,
+      "sha256": "4acd4790f406986d23dd00fc3680ba4e7b11ad0c15783b21b67942a66795fea4",
+      "title": "Sample-Efficient Regret-Minimizing Double Oracle in Two-Player Zero-Sum Extensive-Form Games",
+      "url": "https://www.jmlr.org/papers/volume27/24-0652/24-0652.pdf",
+      "year": 2026
+    },
+    "sequenceoracle": {
+      "authors": [
+        "Branislav Bošanský",
+        "Christopher Kiekintveld",
+        "Viliam Lisý",
+        "Michal Pěchouček"
+      ],
+      "edition": "JAIR 51, 2014",
+      "pages": 38,
+      "sha256": "aaada19ee08d8398af0ab397c54cf3844b0c9d0abf4993cf775802a0a36ba5e9",
+      "title": "An Exact Double-Oracle Algorithm for Zero-Sum Extensive-Form Games with Imperfect Information",
+      "url": "https://www.cs.utep.edu/kiekintveld/papers/2014/bklp_double_oracle.pdf",
+      "year": 2014
+    },
+    "stochasticoracle": {
+      "authors": [
+        "Brian Hu Zhang",
+        "Tuomas Sandholm"
+      ],
+      "edition": "IJCAI 2024",
+      "pages": 8,
+      "sha256": "0bd96065c131975c30b7ce93f7b6df12495198e1c0a22b06b3dbc00eb4889563",
+      "title": "Exponential Lower Bounds on the Double Oracle Algorithm in Zero-Sum Games",
+      "url": "https://ijcai.org/proceedings/2024/0336.pdf",
+      "year": 2024
+    },
+    "xdo": {
+      "authors": [
+        "Stephen McAleer",
+        "John Lanier",
+        "Kevin A. Wang",
+        "Pierre Baldi",
+        "Roy Fox"
+      ],
+      "edition": "NeurIPS 2021",
+      "pages": 12,
+      "sha256": "c4fe558b18d8038f4dad6207357d36bfe3b78d5256347e6b881a74144d221890",
+      "title": "XDO: A Double Oracle Algorithm for Extensive-Form Games",
+      "url": "https://papers.nips.cc/paper/2021/file/c2e06e9a80370952f6ec5463c77cbace-Paper.pdf",
+      "year": 2021
+    }
+  }
+}

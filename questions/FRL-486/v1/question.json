@@ -1,0 +1,152 @@
+{
+  "context": {
+    "label": "Original formulation · March 2019 preprint, p. 12",
+    "url": "https://arxiv.org/pdf/1903.06187v1#page=12"
+  },
+  "edition": "2026.17",
+  "posed": "2019-03-14",
+  "question": {
+    "boundary": "Mixture coefficients are revealed at the beginning of each episode, and the model uses their weighted transition rows throughout that episode. The benchmark is the optimal policy for each visible mixture. The question concerns arbitrary prechosen context sequences and a statistical regret rate. A matching upper bound would settle this deterministic-context specialization. The authors also consider adaptive context choices and efficient computation. General linear-mixture RL with a known state-action feature map, hidden-context learning and stochastic-context guarantees have distinct information structures.",
+    "id": "FRL-486",
+    "lead": "Training episodes may come from environments that share a small collection of unknown base models. Can a learner achieve the worst-case size dependence that the authors target while reusing experience across arbitrary visible mixtures?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mi>R</mi><mo stretchy=\"false\">(</mo><mi>K</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi>H</mi><msqrt><mrow><mi>d</mi><mi>S</mi><mi>A</mi><mi>K</mi></mrow></msqrt><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\mathbb E R(K)\\le\\widetilde O\\!\\left(H\\sqrt{dSAK}\\right)</annotation></semantics></math>",
+    "meaning": "For every choice of d,S,A,H and K≥dSA, is there an algorithm achieving this expected pseudo-regret bound uniformly over admissible base MDPs and prechosen context sequences, with a universal multiplicative constant and fixed powers of logarithms of these size parameters only? Modi and Tewari explicitly ask to close the regret gap and single out the linear-combination model. The question here is their linear-combination case with editorial restrictions to a common known start state and prechosen context sequence. It is an information-theoretic formulation allowing arbitrary computation.",
+    "page": 9,
+    "paper": "modiglm",
+    "progress": [
+      {
+        "id": "FRL-486-E1",
+        "note": "Smooth contextual models admit a PAC bound via covering the context space. The authors give a separate KWIK-based PAC algorithm for linear mixtures, replacing dependence on a large context cover by polynomial dependence on the mixture dimension.",
+        "page": 9,
+        "paper": "modicontinuous",
+        "where": "Theorem 8 (with Theorem 4, p. 5)"
+      },
+      {
+        "id": "FRL-486-E2",
+        "note": "ORLC-SI produces cumulative policy certificates for linear side information with an upper bound on the sum of episode optimality gaps, hence on regret. Its state dependence is worse than GLM-ORL.",
+        "page": 7,
+        "paper": "danncertificates",
+        "where": "Theorem 5 and equation (3), with Proposition 2"
+      },
+      {
+        "id": "FRL-486-E3",
+        "note": "GLM-ORL has a high-probability upper bound of order dSH²√(AK), up to logarithmic factors, in the linear-combination model.",
+        "page": 5,
+        "paper": "modiglm",
+        "where": "Corollary 4.3"
+      },
+      {
+        "id": "FRL-486-E4",
+        "note": "The authors state an expected worst-case lower bound of order H√(dSAK) for the linear-combination and multinomial-logit models in the theorem's dimension regime with K≥dSA. Appendix D of the extended version uses indicator contexts and a tabular construction.",
+        "page": 7,
+        "paper": "modiglm",
+        "where": "Theorem 5.1"
+      },
+      {
+        "id": "FRL-486-E5",
+        "note": "A reduction to online square-loss and log-loss regression gives order H²⋅⁵√(KSA(Rₛq+Rₗog+H log(1/δ))) with high probability for arbitrary revealed contexts. The finite-class version depends on the logarithms of class sizes, which can encode polynomial model complexity. The horizon and complexity dependence remain different.",
+        "page": 5,
+        "paper": "contextonline",
+        "where": "Theorem 5 and Corollary 6 (with conclusion, p. 9)"
+      },
+      {
+        "id": "FRL-486-E6",
+        "note": "An offline-oracle policy optimization method for iid contexts and layered loop-free MDPs gives high-probability regret of order H⁴√(KSA log(|F||P|)), up to logarithmic factors. This uses stochastic contexts and a general function-class metric.",
+        "page": 6,
+        "paper": "contextpolicyopt",
+        "where": "Theorem 3.1"
+      }
+    ],
+    "related": [
+      "FRL-219",
+      "FRL-266",
+      "FRL-484",
+      "FRL-485"
+    ],
+    "revision": 1,
+    "setup": "Let d,S,A,H,K be positive integers. Let d unknown time-homogeneous base MDPs share S states, A actions, a known common start state s₀ and horizon H. Write Pᵢ for the base transition kernels and rᵢ for their mean rewards in [0,1]. The context sequence x₁,…,x_K is chosen deterministically in advance, possibly depending on the unknown model, independently of the learner's subsequent random observations. Each xₖ lies in the probability simplex Δᵈ⁻¹⊂ℝᵈ and is revealed only at the start of episode k. After seeing xₖ and the earlier logs, the learner chooses a possibly randomized stage-dependent Markov policy πₖ and executes it for H steps. At each step conditional on the history and current state and action, the next-state distribution has rows Pₖ(s′|s,a)=∑ᵢ xₖᵢPᵢ(s′|s,a) and the reward is in [0,1] with conditional mean rₖ(s,a)=∑ᵢ xₖᵢrᵢ(s,a). The learner observes states, actions, rewards and next states. There is no generative model or additional training episode. Define R(K)=∑ₖ[V*_{xₖ}(s₀)−V^{πₖ}_{xₖ}(s₀)], the sum of conditional episode-policy value gaps. The outer expectation is over interaction and learner randomness.",
+    "status": "Open question",
+    "tex": "\\mathbb E R(K)\\le\\widetilde O\\!\\left(H\\sqrt{dSAK}\\right)",
+    "title": "Can learning across visible mixtures of environments match the regret lower bound?",
+    "topic": "Learning theory",
+    "where": "Section 7.2, Closing the Regret Gap, specialized to Example 2.4",
+    "year": 2019
+  },
+  "source_versions": {
+    "contextonline": "2023-07",
+    "contextpolicyopt": "2026-07",
+    "danncertificates": "2019-06",
+    "modicontinuous": "2018-04",
+    "modiglm": "2020-08"
+  },
+  "sources": {
+    "contextonline": {
+      "authors": [
+        "Orin Levy",
+        "Alon Cohen",
+        "Asaf Cassel",
+        "Yishay Mansour"
+      ],
+      "edition": "ICML 2023",
+      "pages": 28,
+      "sha256": "c75c1741d09a5dc3debe8237c57f67e97b031d76e11c5e30cdf31248983d0846",
+      "title": "Efficient Rate Optimal Regret for Adversarial Contextual MDPs Using Online Function Approximation",
+      "url": "https://proceedings.mlr.press/v202/levy23a/levy23a.pdf",
+      "year": 2023
+    },
+    "contextpolicyopt": {
+      "authors": [
+        "Orin Levy",
+        "Aviv Rosenberg",
+        "Alon Cohen",
+        "Yishay Mansour"
+      ],
+      "edition": "ICML 2026",
+      "pages": 28,
+      "sha256": "196b5d78f34a7b8115d4d5aca9ffc0dc33e3cec0cc7a82617f987847de216a27",
+      "title": "Near-Optimal Regret for Policy Optimization in Contextual MDPs with General Offline Function Approximation",
+      "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/levy26b/levy26b.pdf",
+      "year": 2026
+    },
+    "danncertificates": {
+      "authors": [
+        "Christoph Dann",
+        "Lihong Li",
+        "Wei Wei",
+        "Emma Brunskill"
+      ],
+      "edition": "ICML 2019",
+      "pages": 10,
+      "sha256": "15335b44b31e2e2637d35da788046688d03bb97eea1b0434ea9a29463b51ff1c",
+      "title": "Policy Certificates: Towards Accountable Reinforcement Learning",
+      "url": "https://proceedings.mlr.press/v97/dann19a/dann19a.pdf",
+      "year": 2019
+    },
+    "modicontinuous": {
+      "authors": [
+        "Aditya Modi",
+        "Nan Jiang",
+        "Satinder Singh",
+        "Ambuj Tewari"
+      ],
+      "edition": "ALT 2018",
+      "pages": 22,
+      "sha256": "a8086a8308fc19427f60e47b945273c9bd619a86a0c2bf01e1bb5bb4745541a8",
+      "title": "Markov Decision Processes with Continuous Side Information",
+      "url": "https://proceedings.mlr.press/v83/modi18a/modi18a.pdf",
+      "year": 2018
+    },
+    "modiglm": {
+      "authors": [
+        "Aditya Modi",
+        "Ambuj Tewari"
+      ],
+      "edition": "UAI 2020",
+      "pages": 10,
+      "sha256": "65a660e519107c746ed1b3fbf004a528a5c0b052f8bbde721cd96b419b8740c6",
+      "title": "No-regret Exploration in Contextual Reinforcement Learning",
+      "url": "https://proceedings.mlr.press/v124/modi20a/modi20a.pdf",
+      "year": 2020
+    }
+  }
+}

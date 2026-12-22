@@ -1,0 +1,116 @@
+{
+  "context": {
+    "label": "Zhao, Ji, Zhao and Gu · original May 2026 transition question, p. 9",
+    "url": "https://arxiv.org/pdf/2605.09214v1#page=9"
+  },
+  "edition": "2026.17",
+  "posed": "2026-05-09",
+  "question": {
+    "boundary": "The loss uses reference-to-policy KL and the learner knows the logging policy and coverage budget. Erol and Guo’s sample-size condition is sufficient for their matching bounds. The location and rate of the transition throughout the remaining positive sample sizes are the open part.",
+    "id": "FRL-500",
+    "lead": "Regularization can make learning a good policy from a fixed log require fewer samples. How do data coverage and regularization strength jointly determine when the faster rate is possible?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi mathvariant=\"script\">R</mi><mi>n</mi></msub><mo stretchy=\"false\">(</mo><mi>S</mi><mo separator=\"true\">,</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>η</mi><mo separator=\"true\">,</mo><mi>C</mi><mo stretchy=\"false\">)</mo><mo>=</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mover accent=\"true\"><mi>π</mi><mo>^</mo></mover></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>I</mi><mo>∈</mo><mi mathvariant=\"script\">I</mi><mo stretchy=\"false\">(</mo><mi>S</mi><mo separator=\"true\">,</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>η</mi><mo separator=\"true\">,</mo><mi>C</mi><mo stretchy=\"false\">)</mo></mrow></munder><msub><mi mathvariant=\"double-struck\">E</mi><mi>I</mi></msub><mtext> ⁣</mtext><mrow><mo fence=\"true\">[</mo><msub><mi>J</mi><mi>I</mi></msub><mo stretchy=\"false\">(</mo><msubsup><mi>π</mi><mi>I</mi><mo>∗</mo></msubsup><mo stretchy=\"false\">)</mo><mo>−</mo><msub><mi>J</mi><mi>I</mi></msub><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>π</mi><mo>^</mo></mover><mo stretchy=\"false\">)</mo><mo fence=\"true\">]</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\mathcal R_n(S,A,\\eta,C)=\\inf_{\\hat\\pi}\\sup_{I\\in\\mathcal I(S,A,\\eta,C)}\\mathbb E_I\\!\\left[J_I(\\pi_I^*)-J_I(\\hat\\pi)\\right]</annotation></semantics></math>",
+    "meaning": "Determine the sharp order of this risk uniformly over all stated parameters and all positive sample sizes, allowing universal constants and factors polynomial in log(e n S A η C). Qingyue Zhao, Kaixuan Ji, Heyang Zhao and Quanquan Gu posed the transition question in May 2026. In December, Melihcan Erol and Chenghao Guo characterized n≥η²S⌊(A−1)/2⌋C³ and explicitly left smaller sample sizes open. The unknown part of the requested rate is that complementary region. The bounded-reward expected-risk formulation is an editorial specification of the transition question using the December paper’s model.",
+    "page": 25,
+    "paper": "forwardklfast",
+    "progress": [
+      {
+        "id": "FRL-500-E1",
+        "note": "Under single-optimal-policy concentrability, a tabular pessimistic algorithm has a high-probability sample complexity of order η(C*)²SA/ε up to logarithmic factors for sufficiently small target loss ε.",
+        "page": 6,
+        "paper": "forwardklfast",
+        "where": "Theorem 3.2 and the following discussion"
+      },
+      {
+        "id": "FRL-500-E2",
+        "note": "The expected lower bound has order ηSA/n for even A, n larger than max{16SA,4η²SA} and a uniform logger with coverage bounded by an absolute constant. The two-action expected lower bound with uniform logging is of order min{η/n,1/√n} for n larger than 16.",
+        "page": 7,
+        "paper": "forwardklfast",
+        "where": "Theorem 4.1 and Appendix D.2 Theorem D.3, p. 18"
+      },
+      {
+        "id": "FRL-500-E3",
+        "note": "For policy-to-reference KL, the authors obtain near-matching fast and slow regimes with linear C* dependence in sample complexity, subject to their explicit η, C* and sample-size conditions, including C*≤exp(η/4) or C*≤exp(η/2) in their respective lower bounds.",
+        "page": 7,
+        "paper": "manyoptimaloffline",
+        "where": "Theorem 4.2 and Theorems 5.1–5.2 and Remark 5.3, p. 8"
+      },
+      {
+        "id": "FRL-500-E4",
+        "note": "The same forward-KL algorithm simultaneously enjoys high-probability upper bounds of order η(C*)²SA/n and √(C*SA/n), up to logarithmic factors. The corresponding upper crossover is at η of order √(n/[(C*)³SA]). The paper identifies a gap between this general crossover and its two-action lower result.",
+        "page": 24,
+        "paper": "forwardklfast",
+        "where": "Appendix E.4 Proposition E.3 and discussion, pp. 24–25"
+      },
+      {
+        "id": "FRL-500-E5",
+        "note": "For n≥η²S⌊(A−1)/2⌋C³, the bounded-reward expected minimax risk lies between ηSAC²/(32768n) and ηSAC²/[8(n+1)]. The latter upper bound holds at all n. The appendix also gives large-sample confidence guarantees. The paper credits ChatGPT Astra with adapting earlier curvature arguments to contextual bandits and deriving appendix refinements.",
+        "page": 4,
+        "paper": "forwardcoverageprice",
+        "where": "Theorem 1 and Appendix B.C, Theorem B.3, p. 16"
+      }
+    ],
+    "related": [
+      "FRL-202",
+      "FRL-380",
+      "FRL-444",
+      "FRL-470"
+    ],
+    "revision": 1,
+    "setup": "There are S contexts and A actions, with integers S≥1 and A≥3. An unknown full-support context distribution ρ, a supplied full-support logging and reference policy b, and conditional reward laws on [0,1] generate n independent identically distributed triples (s,a,R), with s∼ρ, a∼b(·|s) and E[R|s,a]=r(s,a). Here n is a positive integer. For an instance I and a stochastic policy π set J_I(π)=∑ₛρ(s)[∑ₐπ(a|s)r(s,a)−η⁻¹ KL(b(·|s)∥π(·|s))], where η≥4 is the inverse regularization strength and KL uses natural logarithms. If the policy assigns zero mass to any action in a context, its objective is −∞. Let π*_I maximize J_I over all policies. For a real C≥4, let ℐ(S,A,η,C) consist of all such instances whose optimal policy has coverage C*=maxₛ,ₐ π*_I(a|s)/b(a|s)≤C. In the minimax risk below, the learner knows b, η and C and may use any measurable randomized policy estimator π̂. Coverage constrains only the optimal policy. The supremum includes ρ, the reward laws and the logging policy, whose realized value is supplied to the learner. The expectation includes the log and independent estimator randomness.",
+    "status": "Open question",
+    "tex": "\\mathcal R_n(S,A,\\eta,C)=\\inf_{\\hat\\pi}\\sup_{I\\in\\mathcal I(S,A,\\eta,C)}\\mathbb E_I\\!\\left[J_I(\\pi_I^*)-J_I(\\hat\\pi)\\right]",
+    "title": "When does offline forward-KL learning leave the fast-rate regime?",
+    "topic": "Learning theory",
+    "where": "Appendix E.4 after Proposition E.3, with Section 4 p. 7 and Section 6 item (ii) p. 10",
+    "year": 2026
+  },
+  "source_versions": {
+    "forwardcoverageprice": "2026-12-20",
+    "forwardklfast": "2026-11-09",
+    "manyoptimaloffline": "2026-10-26"
+  },
+  "sources": {
+    "forwardcoverageprice": {
+      "authors": [
+        "Melihcan Erol",
+        "Chenghao Guo"
+      ],
+      "edition": "arXiv 2612.33664v1",
+      "pages": 18,
+      "sha256": "e36a57d08ae6e728849713dc5860c00bc956901516dc697e5a3212923246c9bf",
+      "title": "The Quadratic Price of Coverage in Forward KL Contextual Bandits",
+      "url": "https://arxiv.org/pdf/2612.33664v1",
+      "year": 2026
+    },
+    "forwardklfast": {
+      "authors": [
+        "Qingyue Zhao",
+        "Kaixuan Ji",
+        "Heyang Zhao",
+        "Quanquan Gu"
+      ],
+      "edition": "arXiv 2605.09214v3",
+      "pages": 36,
+      "sha256": "0509f362e88ac62760b98d76325b5c114db2e9da85fabc33fc138b7bf9581d3a",
+      "title": "Fast Rates for Offline Contextual Bandits with Forward-KL Regularization under Single-Policy Concentrability",
+      "url": "https://arxiv.org/pdf/2605.09214v3",
+      "year": 2026
+    },
+    "manyoptimaloffline": {
+      "authors": [
+        "Kaixuan Ji",
+        "Qiwei Di",
+        "Heyang Zhao",
+        "Qingyue Zhao",
+        "Quanquan Gu"
+      ],
+      "edition": "arXiv 2605.02141v2",
+      "pages": 42,
+      "sha256": "488a87275c23ea5cf53d786618d204b2fe9f9360b52bfc577134b31dd36b80b4",
+      "title": "On the Optimal Sample Complexity of Offline Multi-Armed Bandits with KL Regularization",
+      "url": "https://arxiv.org/pdf/2605.02141v2",
+      "year": 2026
+    }
+  }
+}

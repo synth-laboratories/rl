@@ -1,0 +1,147 @@
+{
+  "context": {
+    "label": "Original formulation · June 2024 preprint, p. 11",
+    "url": "https://arxiv.org/pdf/2406.07253v1#page=11"
+  },
+  "edition": "2026.17",
+  "posed": "2024-06-11",
+  "question": {
+    "boundary": "A trace lower bound with exact marginals would also apply to learners who only receive samples of those marginals. Trace efficiency with exact marginals alone would leave the finite-data case open. Known positive results use discriminator-relative admissibility and completeness, or a supplied low-dimensional linear representation of all policy values.",
+    "id": "FRL-482",
+    "lead": "A dataset containing only states can reveal where a good policy goes, even if no policy could have generated the whole dataset. Can finding a good policy still require exponentially more interaction from the ordinary start of each episode than from arbitrary states?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>N</mi><mrow><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">t</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>H</mi><mo separator=\"true\">,</mo><mi>ε</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><msup><mi>H</mi><mrow><mi>O</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo stretchy=\"false\">)</mo></mrow></msup><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>N</mi><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">e</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>H</mi><mo separator=\"true\">,</mo><mi>ε</mi><mo stretchy=\"false\">)</mo><mo>≥</mo><msup><mn>2</mn><mrow><mi mathvariant=\"normal\">Ω</mi><mo stretchy=\"false\">(</mo><mi>H</mi><mo stretchy=\"false\">)</mo></mrow></msup></mrow><annotation encoding=\"application/x-tex\">N_{\\mathrm{reset}}(H,\\varepsilon)\\le H^{O(1)},\\qquad N_{\\mathrm{trace}}(H,\\varepsilon)\\ge 2^{\\Omega(H)}</annotation></semantics></math>",
+    "meaning": "Do there exist such families and a fixed positive accuracy ε for which one reset algorithm guarantees ε-optimal expected return on every member with probability at least 3/4 after polynomially many online interactions, while every trace algorithm with the same guarantee requires exponentially many online interactions in the worst case? The constant accuracy and confidence, exponential horizon dependence, finite common value classes and exact marginal laws make the authors’ information-theoretic separation question quantitative. Exact laws strengthen the information available to both learners compared with a finite dataset. The polynomial reset bound must be independent of state-space size.",
+    "page": 9,
+    "paper": "stateonlyhybrid",
+    "progress": [
+      {
+        "id": "FRL-482-E1",
+        "note": "Their examples show that reproducing inadmissible state distributions can demand exponentially many ordinary trajectories, and that a policy chosen to match them can miss valuable states. The authors identify a separation for unrestricted policy learning as a further question.",
+        "page": 5,
+        "paper": "stateonlyhybrid",
+        "where": "Propositions 5.1 and 5.2, pp. 5–6"
+      },
+      {
+        "id": "FRL-482-E2",
+        "note": "FOOBAR matches reset-based learning up to policy-class complexity under discriminator-relative admissibility and completeness, with finite all-policy value classes and a suitable policy class.",
+        "page": 7,
+        "paper": "stateonlyhybrid",
+        "where": "Theorem 5.2 and Remark 5.1"
+      },
+      {
+        "id": "FRL-482-E3",
+        "note": "Local simulator access suffices for sample-efficient learning with all-policy coverability and optimal Q-function realizability. The observation-only logged coverage condition here concerns an optimal policy.",
+        "page": 5,
+        "paper": "online",
+        "where": "Theorem 3.1"
+      },
+      {
+        "id": "FRL-482-E4",
+        "note": "Linear all-policy Q realizability permits polynomial sample complexity using ordinary online access alone. The proposed separation allows general finite value classes without a supplied low-dimensional linear representation.",
+        "page": 6,
+        "paper": "skiponline",
+        "where": "Theorem 4.1"
+      },
+      {
+        "id": "FRL-482-E5",
+        "note": "An August 2026 preprint reports exponential hardness for proper deterministic learners under policy-class realizability and reset-distribution access. The supplied representation is a policy class, and reset queries sample from given distributions. These lower bounds leave arbitrary learners supplied with all-policy value classes and arbitrary state resets outside their scope.",
+        "page": 2,
+        "paper": "muvone",
+        "where": "Theorems 1–3 and proof-scope discussion on p. 3"
+      },
+      {
+        "id": "FRL-482-E6",
+        "note": "Frozen Policy Iteration gives computationally and statistically efficient ordinary online learning with deterministic transitions and a supplied low-dimensional linear representation of policy values. Its extension to bounded eluder dimension also requires more structure than finite class cardinality alone.",
+        "page": 7,
+        "paper": "frozenpolicy",
+        "where": "Theorem 1 and Assumption 1"
+      }
+    ],
+    "related": [
+      "FRL-001",
+      "FRL-010",
+      "FRL-483",
+      "FRL-082"
+    ],
+    "revision": 1,
+    "setup": "For each horizon H consider a common family of fully observed finite episodic MDPs with a bounded number of actions, known state labels and a known common initial distribution. The transition probabilities and deterministic reward tables rₕ(s,a) ∈ [0,1] are unknown. The learner is given common finite stagewise classes Fₕ containing Qₕ^π for all deterministic Markov policies π on every model, with log |Fₕ| polynomial in H. Both learners receive the exact same stagewise state distributions μₕ for the instance being learned. These distributions may vary across models and contain no action, reward or linked transition data. Suppose some optimal deterministic Markov policy π* satisfies dₕ^π*(s) ≤ C μₕ(s) for an absolute constant C at every stage and state. The collection μ must be inadmissible, meaning there is no policy that induces all its marginals. A trace learner can start fresh episodes from the initial distribution and observe the rewards and successor states along each trajectory. A reset learner can additionally request a fresh one-step reward and successor from any queried stage, state and action. Both may use arbitrary adaptive randomization, computation and final policies. Count each observed environment transition as one online interaction.",
+    "status": "Open question",
+    "tex": "N_{\\mathrm{reset}}(H,\\varepsilon)\\le H^{O(1)},\\qquad N_{\\mathrm{trace}}(H,\\varepsilon)\\ge 2^{\\Omega(H)}",
+    "title": "Can state-only logs separate trace and reset learning exponentially?",
+    "topic": "Learning theory",
+    "where": "Section 7, first open problem, following Propositions 5.1 and 5.2 on pp. 5–6",
+    "year": 2024
+  },
+  "source_versions": {
+    "frozenpolicy": "2026-02-28",
+    "muvone": "2026-08-07",
+    "online": "2024-04-26",
+    "skiponline": "2023-12",
+    "stateonlyhybrid": "2024-07"
+  },
+  "sources": {
+    "frozenpolicy": {
+      "authors": [
+        "Yijing Ke",
+        "Zihan Zhang",
+        "Ruosong Wang"
+      ],
+      "edition": "ICLR 2026, arXiv 2603.00716v1",
+      "pages": 24,
+      "sha256": "8ae102cca9c8402353efb0c47907fc709c580771c1a2ea230d370d9441a57bfc",
+      "title": "Frozen Policy Iteration: Computationally Efficient RL under Linear Qπ Realizability for Deterministic Dynamics",
+      "url": "https://arxiv.org/pdf/2603.00716v1",
+      "year": 2026
+    },
+    "muvone": {
+      "authors": [
+        "Gene Li"
+      ],
+      "edition": "arXiv 2608.07772v1",
+      "pages": 9,
+      "sha256": "a176b2ad2626df9ebf41dee2087292f444dc992e6c8a80c75daa18896f084616",
+      "title": "The Sample Complexity of Policy Learning with µ-Resets",
+      "url": "https://arxiv.org/pdf/2608.07772v1",
+      "year": 2026
+    },
+    "online": {
+      "authors": [
+        "Zakaria Mhammedi",
+        "Dylan J. Foster",
+        "Alexander Rakhlin"
+      ],
+      "edition": "arXiv 2404.15417v2",
+      "pages": 69,
+      "sha256": "7d6f2ad7e9728acc6dbef6fd10c2935e07be83688b99d1c33c6038f5a7312f70",
+      "title": "The Power of Resets in Online Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2404.15417v2",
+      "year": 2024
+    },
+    "skiponline": {
+      "authors": [
+        "Gellért Weisz",
+        "András György",
+        "Csaba Szepesvári"
+      ],
+      "edition": "NeurIPS 2023",
+      "pages": 34,
+      "sha256": "1051a85fdcb118845841b204ad2b2257a3cfe2039a1afcef72d84576f62af578",
+      "title": "Online RL in Linearly qπ-Realizable MDPs Is as Easy as in Linear MDPs If You Learn What to Ignore",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/b973a107336177a274069cefb011244c-Paper-Conference.pdf",
+      "year": 2023
+    },
+    "stateonlyhybrid": {
+      "authors": [
+        "Yuda Song",
+        "J. Andrew Bagnell",
+        "Aarti Singh"
+      ],
+      "edition": "ICML 2024, PMLR 235",
+      "pages": 31,
+      "sha256": "c8c37fc4ccc3a5767e76a3b0259e630173f28842eac843139f44dbf85c4599ff",
+      "title": "Hybrid Reinforcement Learning from Offline Observation Alone",
+      "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/song24a/song24a.pdf",
+      "year": 2024
+    }
+  }
+}

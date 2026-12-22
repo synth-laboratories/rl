@@ -1,0 +1,119 @@
+{
+  "context": {
+    "label": "Original formulation · November 2025 preprint, p. 7",
+    "url": "https://arxiv.org/pdf/2511.12523v1#page=7"
+  },
+  "edition": "2026.17",
+  "posed": "2025-11-16",
+  "question": {
+    "boundary": "The response vectors may use utilities of every pure action. The perturbation law is fixed independently of the game and the selector uses the current restricted indexed matrix. Unperturbed best-response access, adaptive or game-dependent noise laws, empirical-average play and alternative admission rules change the question.",
+    "id": "FRL-498",
+    "lead": "A game solver grows its policy population by adding responses to the current restricted equilibrium. Can random utility perturbations make this population grow efficiently even in the worst case?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>M</mi><mo>∈</mo><mo stretchy=\"false\">[</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><msup><mo stretchy=\"false\">]</mo><mrow><mi>n</mi><mo>×</mo><mi>n</mi></mrow></msup><mo separator=\"true\">,</mo><mtext> </mtext><mrow><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">t</mi></mrow></mrow></munder><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><msub><mi>τ</mi><mi>ε</mi></msub><mo stretchy=\"false\">]</mo><mo>≤</mo><msub><mi>C</mi><mi>ε</mi></msub><mo stretchy=\"false\">(</mo><mn>1</mn><mo>+</mo><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi>n</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">\\sup_{M\\in[0,1]^{n\\times n},\\,\\mathrm{start}}\\mathbb E[\\tau_\\varepsilon]\\le C_\\varepsilon(1+\\log n),\\quad n\\ge2</annotation></semantics></math>",
+    "meaning": "For each fixed ε, do there exist a finite Cε and the families of perturbation laws and selectors described above that satisfy this bound for all n≥2? The author-posed logarithmic-iteration question leaves these uniformity and tie-selection conventions implicit. The gap is checked before the perturbation draw, so a successful round requires no further draw. This editorial specialization treats full-vector perturbed-response access and the unperturbed gap check as available each round.",
+    "page": 7,
+    "paper": "perturbedoracle",
+    "progress": [
+      {
+        "id": "FRL-498-E1",
+        "note": "Under the ordinary unperturbed best-response and value-oracle model the worst-case runtime lower bound is Ω(√n/log³ n) at accuracy 1/4. Perturbing the whole vector of utilities provides a different form of oracle access.",
+        "page": 22,
+        "paper": "hazanoracle",
+        "where": "Theorems 3–4 and Section 5 (pp. 7 and 22)"
+      },
+      {
+        "id": "FRL-498-E2",
+        "note": "The bigger-number constructions give exponential expected rounds in compact non-tree game representations from random starts. One example has unique best responses and restricted equilibria on the reached rounds.",
+        "page": 3,
+        "paper": "stochasticoracle",
+        "where": "Theorems 3.2–3.3, pp. 3–4, and Table 1"
+      },
+      {
+        "id": "FRL-498-E3",
+        "note": "The authors report logarithmic expected rounds for two specific bigger-number matrix families with differing uniform perturbations and the response and restricted-equilibrium selections analyzed there. Their Theorem 3 gives a logarithmic-in-n expected bound for restarted stochastic fictitious play using empirical averages.",
+        "page": 5,
+        "paper": "perturbedoracle",
+        "where": "Theorems 6–7, pp. 5–6, and Theorem 3 p. 3"
+      },
+      {
+        "id": "FRL-498-E4",
+        "note": "Learning strategy admission in a different matrix-game solver preserves finite termination. Its optimal full-context policy improves on classical double oracle in the stated sense and is not a logarithmic worst-case guarantee for perturbed responses.",
+        "page": 8,
+        "paper": "predictiveoracle",
+        "where": "Lemmas 3.1 and 3.3"
+      }
+    ],
+    "related": [
+      "FRL-098",
+      "FRL-097",
+      "FRL-496",
+      "FRL-497"
+    ],
+    "revision": 1,
+    "setup": "Take a square two-player zero-sum matrix game M of order n≥2 with entries in [0,1]. The row player minimizes and the column player maximizes. For each fixed ε in (0,1/4), choose a family of atomless scalar perturbation laws Dₙ,ε for n≥2, and deterministic measurable restricted-equilibrium selectors, all before the particular game or starting pair is given. Each selector uses the current indexed restricted matrix only, including the admitted strategy indices. The law is common to both players and fixed throughout a run. Start with one arbitrary pure strategy for each player. On every round compute the selected exact mixed Nash equilibrium (p,q) of the restricted matrix. Stop if the unperturbed full-game gap maxⱼ(pᵀM)ⱼ−minᵢ(Mq)ᵢ is at most ε. Otherwise draw fresh independent vectors u and v with independent coordinates having the chosen law, independently of earlier rounds. Over all rows and columns, including those already admitted, admit one row minimizing (Mq)ᵢ−uᵢ and one column maximizing (pᵀM)ⱼ+vⱼ. Retain all admitted strategies. Let τ be the first successful solving round, counting the initial call as round 1 and counting rounds even when the drawn policies were already admitted. Set τ infinite if none succeeds.",
+    "status": "Open question",
+    "tex": "\\sup_{M\\in[0,1]^{n\\times n},\\,\\mathrm{start}}\\mathbb E[\\tau_\\varepsilon]\\le C_\\varepsilon(1+\\log n),\\quad n\\ge2",
+    "title": "Can perturbed double oracle reach equilibrium in logarithmically many rounds?",
+    "topic": "Optimization",
+    "where": "Conclusions, with perturbed response definitions on p. 2 and Algorithm 2 on p. 4",
+    "year": 2025
+  },
+  "source_versions": {
+    "hazanoracle": "2016-01-27",
+    "perturbedoracle": "2026-03-14",
+    "predictiveoracle": "2026-12-03",
+    "stochasticoracle": "2024-08"
+  },
+  "sources": {
+    "hazanoracle": {
+      "authors": [
+        "Elad Hazan",
+        "Tomer Koren"
+      ],
+      "edition": "arXiv 1504.02089v4 (STOC 2016)",
+      "pages": 33,
+      "sha256": "fb803ddbe9d0f7096638ec0bc467b557fa7cd5747412aed1d8caccf99a334feb",
+      "title": "The Computational Power of Optimization in Online Learning",
+      "url": "https://arxiv.org/pdf/1504.02089v4",
+      "year": 2016
+    },
+    "perturbedoracle": {
+      "authors": [
+        "Adam Dziwoki",
+        "Rostislav Horčík"
+      ],
+      "edition": "AAAI 2026",
+      "pages": 8,
+      "sha256": "48fb621fbe5dd3040d05734c6ad41850d4e21e42474f39f04630d3bbea9cc3ec",
+      "title": "Perturbing Best Responses in Zero-Sum Games",
+      "url": "https://ojs.aaai.org/index.php/AAAI/article/download/38731/42693",
+      "year": 2026
+    },
+    "predictiveoracle": {
+      "authors": [
+        "Surya Murthy",
+        "Yue Guan",
+        "David Fridovich-Keil",
+        "Ufuk Topcu"
+      ],
+      "edition": "arXiv 2612.05665v1",
+      "pages": 22,
+      "sha256": "1d8a3db910d653ebfa6130344796f203ac813ef1cd45f1272b14e164a879d9e2",
+      "title": "Predictive Double Oracle: Learning Strategy Admission to Accelerate Equilibrium Computation",
+      "url": "https://arxiv.org/pdf/2612.05665v1",
+      "year": 2026
+    },
+    "stochasticoracle": {
+      "authors": [
+        "Brian Hu Zhang",
+        "Tuomas Sandholm"
+      ],
+      "edition": "IJCAI 2024",
+      "pages": 8,
+      "sha256": "0bd96065c131975c30b7ce93f7b6df12495198e1c0a22b06b3dbc00eb4889563",
+      "title": "Exponential Lower Bounds on the Double Oracle Algorithm in Zero-Sum Games",
+      "url": "https://ijcai.org/proceedings/2024/0336.pdf",
+      "year": 2024
+    }
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "context": {
+    "label": "First arXiv version with the hybrid conjecture · December 2025, p. 7",
+    "url": "https://arxiv.org/pdf/2412.07057v2#page=7"
+  },
+  "edition": "2026.17",
+  "posed": "2025-12-03",
+  "question": {
+    "boundary": "The guarantee concerns the specific log-loss exponential-weights WARM-STAGGER procedure with uniform state-time annotation. Ordinary behavior cloning, trajectory-wise WARM-TRAGGER and a sample-budget-dependent selection between algorithms have different output policies or feedback protocols.",
+    "id": "FRL-494",
+    "lead": "A learner with offline expert demonstrations can warm-start its policy and then collect interactive action labels. Can this fixed hybrid procedure preserve the statistical guarantee of behavior cloning without an additional factor of the horizon?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>J</mi><mo stretchy=\"false\">(</mo><msup><mi>π</mi><mi>E</mi></msup><mo stretchy=\"false\">)</mo><mo>−</mo><mi>J</mi><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>π</mi><mo stretchy=\"true\">^</mo></mover><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>C</mi><mtext> </mtext><mfrac><mrow><mi>R</mi><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>B</mi><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo></mrow><msub><mi>N</mi><mrow><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">f</mi><mi mathvariant=\"normal\">f</mi></mrow></msub></mfrac><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">J(\\pi^E)-J(\\widehat\\pi)\\le C\\,\\frac{R\\log(B/\\delta)}{N_{\\mathrm{off}}}.</annotation></semantics></math>",
+    "meaning": "Does there exist a universal C such that, for every admissible MDP and class, positive integers H, N_off and N_int, and δ∈(0,1), the displayed bound holds with probability at least 1−δ over the offline and interactive training samples and learner randomness? Theorem 6 bounds the offline term using the logarithm of the step-wise completion size, which can be H log B. The authors conjecture that this can be replaced by log B. This asks only about that term of the minimum guarantee. It uses the exponential-weights specialization of Algorithm 2, and the return cap suffices for the offline term regardless of the expert’s recoverability or optimality.",
+    "page": 7,
+    "paper": "stagger",
+    "progress": [
+      {
+        "id": "FRL-494-E1",
+        "note": "DAgger gives guarantees through online no-regret learning using the distribution of states encountered by the learner.",
+        "page": 5,
+        "paper": "dagger",
+        "where": "Theorems 4.1 and 4.2"
+      },
+      {
+        "id": "FRL-494-E2",
+        "note": "A reduction to active i.i.d. learning can reduce individual expert-label costs under suitable conditions and access to an environment simulator. Its guarantee concerns active imitation with a distinct data-access model.",
+        "page": 12,
+        "paper": "activeimitation",
+        "where": "Section 4.2, Theorem 2"
+      },
+      {
+        "id": "FRL-494-E3",
+        "note": "Their linear-expert setting exhibits an improved horizon dependence for ordinary behavior cloning when expert parameters are shared across time steps.",
+        "page": 8,
+        "paper": "valueinteraction",
+        "where": "Theorem 5 and Section 3.1"
+      },
+      {
+        "id": "FRL-494-E4",
+        "note": "Trajectory log-loss behavior cloning for a finite class with a realizable deterministic expert has a high-probability return gap at most 8R log(2B/δ)/N_off.",
+        "page": 7,
+        "paper": "recover",
+        "where": "Theorem 2.1 and Corollary 2.1 on pp. 7–8"
+      },
+      {
+        "id": "FRL-494-E5",
+        "note": "The authors show an offline term proportional to R times the logarithm of the completed class size divided by N_off. Lemmas 16–17 represent each-step mixtures by trajectory-level mixtures over stage-wise tuples and apply the offline guarantee to the completed class.",
+        "page": 7,
+        "paper": "stagger",
+        "where": "Theorem 6 and Appendix C, Lemmas 16–17 and Theorem 18, pp. 19–20"
+      }
+    ],
+    "related": [
+      "FRL-021",
+      "FRL-032",
+      "FRL-495",
+      "FRL-038"
+    ],
+    "revision": 1,
+    "setup": "Let H be a positive integer and consider an H-step MDP with finite state and action sets, a fixed initial law, stationary transitions and stationary reward distributions supported in [0,1]. Fix a positive R so that every policy has trajectory returns in [0,R] almost surely. The supplied finite class ℬ of stationary policies has cardinality B≥1 and contains a deterministic expert πᴱ. Its other members may be stochastic. The learner receives N_off independent reward-free expert state-action trajectories. Initialize WARM-STAGGER with uniform weights over members of ℬ that assign probability one to every demonstrated action at its recorded state. In each of N_int rounds execute a fresh rollout using the current mixture policy. At every time step independently sample a base-policy index according to the current weights, then sample its action at the current state. After the H-step rollout, choose one time index uniformly, query the expert action at the state visited at that time, and multiply each base-policy weight by the probability it assigns to that expert action at that state. Normalize the weights, which have positive total mass because the expert remains in the class. Each training rollout and query-index draw uses fresh randomness conditional on the past. No training rewards are observed. At the start of every deployment episode, the returned policy independently chooses one of the N_int pre-update round mixtures uniformly and executes that mixture for the whole episode, still drawing base-policy indices afresh at each step. Let J be expected undiscounted H-step return over deployment and environment randomness.",
+    "status": "Conjecture",
+    "tex": "J(\\pi^E)-J(\\widehat\\pi)\\le C\\,\\frac{R\\log(B/\\delta)}{N_{\\mathrm{off}}}.",
+    "title": "Can hybrid imitation retain the sample guarantee of behavior cloning?",
+    "topic": "Learning theory",
+    "where": "Section 4.1, paragraph following Theorem 6, Equation (3)",
+    "year": 2025
+  },
+  "source_versions": {
+    "activeimitation": "2014-12",
+    "dagger": "2011-04",
+    "recover": "2024-11-30",
+    "stagger": "2026-01-13",
+    "valueinteraction": "2021-12"
+  },
+  "sources": {
+    "activeimitation": {
+      "authors": [
+        "Kshitij Judah",
+        "Alan P. Fern",
+        "Thomas G. Dietterich",
+        "Prasad Tadepalli"
+      ],
+      "edition": "JMLR 2014, 15(120), 4105–4143",
+      "pages": 39,
+      "sha256": "bb55b1f810fff2249dc47e416278209dfa185767b20bcd39f008b6cbbdc52010",
+      "title": "Active Imitation Learning: Formal and Practical Reductions to I.I.D. Learning",
+      "url": "https://jmlr.org/papers/volume15/judah14a/judah14a.pdf",
+      "year": 2014
+    },
+    "dagger": {
+      "authors": [
+        "Stéphane Ross",
+        "Geoffrey J. Gordon",
+        "J. Andrew Bagnell"
+      ],
+      "edition": "AISTATS 2011",
+      "pages": 9,
+      "sha256": "17bdd6e049e64f09010b322f9e2d4fb5c744c33ff7ac99b4c4561e39bd9082a7",
+      "title": "A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning",
+      "url": "https://proceedings.mlr.press/v15/ross11a/ross11a.pdf",
+      "year": 2011
+    },
+    "recover": {
+      "authors": [
+        "Dylan J. Foster",
+        "Adam Block",
+        "Dipendra Misra"
+      ],
+      "edition": "arXiv 2407.15007v2",
+      "pages": 64,
+      "sha256": "ec9523a26118468fbd31b74ae0f8c6ca5670c454d7e97d8595b65ca1aee20089",
+      "title": "Is Behavior Cloning All You Need? Understanding Horizon in Imitation Learning",
+      "url": "https://arxiv.org/pdf/2407.15007v2",
+      "year": 2024
+    },
+    "stagger": {
+      "authors": [
+        "Yichen Li",
+        "Chicheng Zhang"
+      ],
+      "edition": "NeurIPS 2025, arXiv 2412.07057v3",
+      "pages": 41,
+      "sha256": "183d6f9362efc4d6732479b88db5e0bf95d1a9dee6923eac7117bb834c5e2ecc",
+      "title": "Interactive and Hybrid Imitation Learning: Provably Beating Behavior Cloning",
+      "url": "https://arxiv.org/pdf/2412.07057v3",
+      "year": 2026
+    },
+    "valueinteraction": {
+      "authors": [
+        "Nived Rajaraman",
+        "Yanjun Han",
+        "Lin F. Yang",
+        "Jingbo Liu",
+        "Jiantao Jiao",
+        "Kannan Ramchandran"
+      ],
+      "edition": "NeurIPS 2021",
+      "pages": 12,
+      "sha256": "38b8d860235b7e1f5056bbe665f6fac02df47c4528baf815de1fa7539d020110",
+      "title": "On the Value of Interaction and Function Approximation in Imitation Learning",
+      "url": "https://proceedings.neurips.cc/paper/2021/file/09dbc1177211571ef3e1ca961cc39363-Paper.pdf",
+      "year": 2021
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "edition": "2026.17",
+  "posed": "2024-09-02",
+  "question": {
+    "boundary": "This is a self-directed prediction problem with full label feedback. The learner pays for errors and may visit any remaining vertex. An active learner charged per query and an agent forced to move along edges face different costs. Requiring convexity along every induced path would also change the admissible labelings.",
+    "id": "FRL-488",
+    "lead": "A learner sees an entire graph and can decide which vertex to predict next. If both labels form convex regions, can a small maximum clique alone keep mistakes bounded, even on arbitrarily large graphs?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∀</mi><mi>G</mi><mo separator=\"true\">,</mo><mspace width=\"2em\"/><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mi>A</mi></munder><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>y</mi><mo>∈</mo><mi mathvariant=\"script\">H</mi><mo stretchy=\"false\">(</mo><mi>G</mi><mo stretchy=\"false\">)</mo></mrow></munder><mi>M</mi><mo stretchy=\"false\">(</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>y</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><mo>≤</mo><mtext> </mtext><mi>ω</mi><mo stretchy=\"false\">(</mo><mi>G</mi><mo stretchy=\"false\">)</mo><mo>+</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">\\forall G,\\qquad \\min_A\\max_{y\\in\\mathcal H(G)} M(A,y)\\ \\leq\\ \\omega(G)+1</annotation></semantics></math>",
+    "meaning": "Can the learner always meet this bound? A negative answer needs a graph for which every ordering and prediction strategy incurs more mistakes on some admissible labeling. The first preprint calls the target a conjecture. The conference paper describes an upper bound as a possibility. We ask for that guarantee across graphs, without asserting equality on each graph.",
+    "page": 10,
+    "paper": "convexorder",
+    "progress": [
+      {
+        "id": "FRL-488-E1",
+        "note": "Version-space halving gives a bound of order h(G) log n on an n-vertex graph, with h(G) the largest clique minor. The bound retains a graph-size term and uses the minor parameter.",
+        "page": 5,
+        "paper": "convexorderalt",
+        "where": "Section 3, Proposition 2"
+      },
+      {
+        "id": "FRL-488-E2",
+        "note": "GOOD4 runs in polynomial time and bounds mistakes by 3(h(G)+1)⁴ ln n. The existential lower bound in terms of h(G) concerns selected graphs. It does not establish the same difficulty for every graph with a large clique minor.",
+        "page": 8,
+        "paper": "convexorderalt",
+        "where": "Theorem 8, with Proposition 10 on p. 9"
+      },
+      {
+        "id": "FRL-488-E3",
+        "note": "For chordal and circular-arc graphs the polynomial-time bound becomes O(ω(G)⁴ ln n). On bipartite graphs two mistakes suffice, independent of size.",
+        "page": 10,
+        "paper": "convexorderalt",
+        "where": "Section 3.3, Corollary 13 and Proposition 14"
+      },
+      {
+        "id": "FRL-488-E4",
+        "note": "The authors revisit the clique target and separately raise concerns about efficient implementation. They point to weakly median graphs as a positive case.",
+        "page": 12,
+        "paper": "convexorderalt",
+        "where": "Section 5, Open problems"
+      },
+      {
+        "id": "FRL-488-E5",
+        "note": "Thiessen obtains another polynomial-time bound. Once the learner finds a cut edge, the number of vertices whose label remains ambiguous controls further mistakes. This parameter can grow even on planar graphs with bounded clique number.",
+        "page": 127,
+        "paper": "graphthesis",
+        "where": "Section 6.4, Corollary 6.12, printed p. 113"
+      }
+    ],
+    "related": [
+      "FRL-008",
+      "FRL-013",
+      "FRL-487",
+      "FRL-489"
+    ],
+    "revision": 1,
+    "setup": "Let G=(V,E) be a finite nonempty connected simple undirected graph with unit edge lengths. For a binary labeling y of V, require that every shortest path between vertices with the same label consists entirely of vertices with that label. Write H(G) for these labelings and ω(G) for the number of vertices in a largest clique. Both constant labelings are allowed, following the binary map in Section 2. The learner knows G and the promise. Each round it chooses any remaining vertex, predicts its label and sees the correct label. After every vertex has been predicted once, count its mistakes. A deterministic strategy A can use all previous feedback and has no computation limit. For fixed y let M(A,y) be this count.",
+    "status": "Conjecture",
+    "tex": "\\forall G,\\qquad \\min_A\\max_{y\\in\\mathcal H(G)} M(A,y)\\ \\leq\\ \\omega(G)+1",
+    "title": "Can clique size bound mistakes when the learner picks the next vertex?",
+    "topic": "Learning theory",
+    "where": "Section 6, Open problems, with the protocol in Section 2 on pp. 3–4",
+    "year": 2024
+  },
+  "source_versions": {
+    "convexorder": "2024-09-02",
+    "convexorderalt": "2025-02-24",
+    "graphthesis": "2026-04-07"
+  },
+  "sources": {
+    "convexorder": {
+      "authors": [
+        "Georgy Sokolov",
+        "Maximilian Thiessen",
+        "Margarita Akhmejanova",
+        "Fabio Vitale",
+        "Francesco Orabona"
+      ],
+      "edition": "arXiv 2409.01428v1",
+      "pages": 24,
+      "sha256": "2760f52bd3d408ab0e0a92742bedff6e524aca969bf541548f968147d76497ba",
+      "title": "Self-Directed Learning of Convex Labelings on Graphs",
+      "url": "https://arxiv.org/pdf/2409.01428v1",
+      "year": 2024
+    },
+    "convexorderalt": {
+      "authors": [
+        "Georgy Sokolov",
+        "Maximilian Thiessen",
+        "Margarita Akhmejanova",
+        "Fabio Vitale",
+        "Francesco Orabona"
+      ],
+      "edition": "ALT 2025",
+      "pages": 31,
+      "sha256": "9b1347ede05085c5b068fc27ac54d13a9c241bbd4b9bd3948f4bb083b55a8e69",
+      "title": "Self-Directed Node Classification on Graphs",
+      "url": "https://raw.githubusercontent.com/mlresearch/v272/main/assets/sokolov25a/sokolov25a.pdf",
+      "year": 2025
+    },
+    "graphthesis": {
+      "authors": [
+        "Maximilian Thiessen"
+      ],
+      "edition": "TU Wien dissertation",
+      "pages": 205,
+      "sha256": "03e8cb4ee6df72e3c06de027389edc2ddef10a7d40601fe1aa522838361b5ba8",
+      "title": "Learning in Graphs, Convexity Spaces, and Beyond",
+      "url": "https://repositum.tuwien.at/bitstream/20.500.12708/229810/1/Thiessen%20Maximilian%20-%202026%20-%20Learning%20in%20Graphs%20Convexity%20Spaces%20and%20Beyond.pdf",
+      "year": 2026
+    }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "context": {
+    "label": "Earlier formulation · Haghtalab, Jordan and Zhao, NeurIPS 2022, Remark 4.1",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/02917acec264a52a729b99d9bc857909-Paper-Conference.pdf#page=8"
+  },
+  "edition": "2026.17",
+  "posed": "2022-11-30",
+  "question": {
+    "boundary": "The benchmark is the best common classifier in H. Output may be improper and randomized. The deterministic proper-output and Littlestone-complexity models have different sample requirements. The target here concerns general VC classes at fixed accuracy and confidence.",
+    "id": "FRL-491",
+    "lead": "When learning one model across many data distributions, the number of examples can be almost additive in model complexity and number of sources. Does the source count impose an unavoidable logarithmic multiplier on the model complexity?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mi>m</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>k</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi mathvariant=\"normal\">Ω</mi><mo stretchy=\"false\">(</mo><mi>d</mi><mi>log</mi><mo>⁡</mo><mi>k</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">m^*(d,k)=\\Omega(d\\log k)</annotation></semantics></math>",
+    "meaning": "Does a universal positive constant lower-bound the worst-case sample complexity by d log k for all integers d,k at least two? Haghtalab, Jordan and Zhao raised the possible necessity of this logarithm at NeurIPS 2022. Awasthi, Haghtalab and Zhao stated it as Problem 2 at COLT 2023. The present question fixes accuracy and confidence as an editorial specialization. The more general question also includes the dependence on accuracy.",
+    "page": 4,
+    "paper": "awasthimdlopen",
+    "progress": [
+      {
+        "id": "FRL-491-E1",
+        "note": "The authors ask whether some general VC classes intrinsically require the multiplicative logarithm. They also report a proof error in the earlier proposed lower bound of Chen, Zhang and Zhou.",
+        "page": 8,
+        "paper": "ondemandmdlearnfirst",
+        "where": "Remark 4.1 (p. 8) and Remark 4.3 (p. 9)"
+      },
+      {
+        "id": "FRL-491-E2",
+        "note": "In the fixed-accuracy and fixed-confidence regime the lower bound on worst-case expected samples is Ω(d + k log min(d,k)). The finite-cardinality and finite-Littlestone-dimension upper bounds avoid the disputed factor when expressed using their respective complexity measures.",
+        "page": 14,
+        "paper": "ondemandmdlearn",
+        "where": "Theorems 5.1 and 5.3 (pp. 13–14) and Theorem 7.1 (p. 18)"
+      },
+      {
+        "id": "FRL-491-E3",
+        "note": "A general VC-class upper bound is near-linear in d+k up to logarithms and a subpolynomial factor.",
+        "page": 2,
+        "paper": "pengmdlearning",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-491-E4",
+        "note": "An oracle-efficient sample upper bound matches the known lower bound up to polylogarithmic factors. A separate lower bound constrains deterministic proper output. The authors report resolving Problems 1, 3 and 4 at the scales studied, and identify logarithmic sharpening as a direction for further work.",
+        "page": 5,
+        "paper": "optimalmdlearning",
+        "where": "Theorem 1 (p. 5), end of proof (p. 14), Theorem 2 (p. 19) and Section 9 (p. 23)"
+      }
+    ],
+    "related": [
+      "FRL-220",
+      "FRL-247",
+      "FRL-490",
+      "FRL-334"
+    ],
+    "revision": 1,
+    "setup": "Let H be a known nonempty binary classifier class of finite VC dimension d on an instance space X, with the usual measurability assumptions for PAC learning. There are k unknown probability distributions Dᵢ on X × {0,1}. A query to source i returns a fresh independent labeled draw from Dᵢ. The learner outputs one common prediction rule q that assigns a probability of label one to every x, without observing the source index at prediction time. The population risk Rᵢ(q) averages the zero-one loss under Dᵢ and the prediction randomness conditional on the returned rule. A deterministic classifier is allowed. The rule may be improper. The learner must attain maxᵢ Rᵢ(q) at most infimum over h in H of maxᵢ Rᵢ(h), plus ε, with probability at least 0.9 over its training data and training randomness. The distributions may have positive optimal error. Training samples may be allocated adaptively after each individual observation. Fix ε=1/20. Define m*(d,k) as the supremum over admissible classes of VC dimension exactly d of the smallest fixed total sample budget sufficient for the risk guarantee on every k-tuple of distributions, where the learner may depend on the known class.",
+    "status": "Open question",
+    "tex": "m^*(d,k)=\\Omega(d\\log k)",
+    "title": "Must multi-distribution learning pay a logarithmic VC-dimension penalty?",
+    "topic": "Learning theory",
+    "where": "Section 3, Problem 2",
+    "year": 2022
+  },
+  "source_versions": {
+    "awasthimdlopen": "2023-07-12",
+    "ondemandmdlearn": "2024-04-02",
+    "ondemandmdlearnfirst": "2022-11-30",
+    "optimalmdlearning": "2025-08-11",
+    "pengmdlearning": "2024-06-30"
+  },
+  "sources": {
+    "awasthimdlopen": {
+      "authors": [
+        "Pranjal Awasthi",
+        "Nika Haghtalab",
+        "Eric Zhao"
+      ],
+      "edition": "COLT 2023",
+      "pages": 7,
+      "sha256": "be51e94bbc8ef306b7d30d592ee7938385ffd2bca7a8734b78f66f008a8a30d6",
+      "title": "Open Problem: The Sample Complexity of Multi-Distribution Learning for VC Classes",
+      "url": "https://proceedings.mlr.press/v195/awasthi23a/awasthi23a.pdf",
+      "year": 2023
+    },
+    "ondemandmdlearn": {
+      "authors": [
+        "Nika Haghtalab",
+        "Michael I. Jordan",
+        "Eric Zhao"
+      ],
+      "edition": "arXiv 2210.12529v3",
+      "pages": 28,
+      "sha256": "89bbd1a9035b5eb54571b667ed8d1c3d0fb7d4eda0a262a8b8cc3ffd9da81b70",
+      "title": "On-Demand Sampling: Learning Optimally from Multiple Distributions",
+      "url": "https://arxiv.org/pdf/2210.12529v3",
+      "year": 2024
+    },
+    "ondemandmdlearnfirst": {
+      "authors": [
+        "Nika Haghtalab",
+        "Michael I. Jordan",
+        "Eric Zhao"
+      ],
+      "edition": "NeurIPS 2022",
+      "pages": 14,
+      "sha256": "ae867d501c2256fb10fda749582b37be5c9c6bc5aa5afb76133d125aa05ccc1a",
+      "title": "On-Demand Sampling: Learning Optimally from Multiple Distributions",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/02917acec264a52a729b99d9bc857909-Paper-Conference.pdf",
+      "year": 2022
+    },
+    "optimalmdlearning": {
+      "authors": [
+        "Zihan Zhang",
+        "Wenhao Zhan",
+        "Yuxin Chen",
+        "Simon S. Du",
+        "Jason D. Lee"
+      ],
+      "edition": "arXiv 2312.05134v5",
+      "pages": 68,
+      "sha256": "d94ad1ee94b0f1600b33ab8b758d3b829df409226227fcf12ba8d01419302b5e",
+      "title": "Optimal Multi-Distribution Learning",
+      "url": "https://arxiv.org/pdf/2312.05134v5",
+      "year": 2025
+    },
+    "pengmdlearning": {
+      "authors": [
+        "Binghui Peng"
+      ],
+      "edition": "COLT 2024",
+      "pages": 20,
+      "sha256": "d45f878a5ca2a8916695a51837913541470a260bac4a4c101e36479d15016cd1",
+      "title": "The Sample Complexity of Multi-Distribution Learning",
+      "url": "https://proceedings.mlr.press/v247/peng24b/peng24b.pdf",
+      "year": 2024
+    }
+  }
+}

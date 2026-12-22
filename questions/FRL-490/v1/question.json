@@ -1,0 +1,121 @@
+{
+  "context": {
+    "label": "Initial preprint · November 2025, p. 12",
+    "url": "https://arxiv.org/pdf/2511.15507v1#page=12"
+  },
+  "edition": "2026.17",
+  "posed": "2025-11-19",
+  "question": {
+    "boundary": "Realizable learning has a separate sample-versus-round tradeoff. The optimization-via-on-demand-sampling lower bounds apply to restricted box and ellipsoid oracle access. The present question concerns the unrestricted agnostic learning protocol.",
+    "id": "FRL-490",
+    "lead": "Directing data collection toward the most useful sources can reduce the total number of examples required for learning. How often must the data collection rule react to the results of previous collections?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>N</mi><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mfrac><mrow><mi>d</mi><mo>+</mo><mi>k</mi></mrow><msup><mi>ε</mi><mn>2</mn></msup></mfrac><mo fence=\"true\">)</mo></mrow><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi>r</mi><mo>=</mo><mi mathvariant=\"normal\">polylog</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>k</mi><mi mathvariant=\"normal\">/</mi><mi>ε</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">N=\\widetilde O\\!\\left(\\frac{d+k}{\\varepsilon^2}\\right),\\qquad r=\\operatorname{polylog}(k/\\varepsilon).</annotation></semantics></math>",
+    "meaning": "Is there a learning rule satisfying both bounds uniformly over all admissible finite-VC classes and all collections of k distributions, for k at least two and ε between zero and one? The sample bound hides only polylogarithms in d, k and inverse ε. The round bound hides only polylogarithms in k and inverse ε. In both bounds the constants and exponents are universal. Fixing confidence at 0.9 and using fixed resource budgets are editorial conventions. The guarantee permits randomized prediction.",
+    "page": 10,
+    "paper": "mdlroundtradeoff",
+    "progress": [
+      {
+        "id": "FRL-490-E1",
+        "note": "For finite classes the authors give a sample upper bound O((log |H| + k log(k/δ))/ε²) and an expected sample lower bound Ω((d + k log(min(d,k)/δ))/ε²) on a class of VC dimension d, in the stated accuracy and confidence range.",
+        "page": 14,
+        "paper": "ondemandmdlearn",
+        "where": "Theorem 5.1 and Theorem 5.3 (pp. 13–14)"
+      },
+      {
+        "id": "FRL-490-E2",
+        "note": "A general VC-class upper bound matches the lower bound up to logarithms and an additional subpolynomial factor in k/ε. The number of adaptive rounds in this approach is not jointly polylogarithmic in k and inverse ε.",
+        "page": 2,
+        "paper": "pengmdlearning",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-490-E3",
+        "note": "General VC classes admit near-optimal total sample complexity. A straightforward implementation uses a number of sampling rounds of order log(k)/ε², as discussed in the 2025 source.",
+        "page": 5,
+        "paper": "optimalmdlearning",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-490-E4",
+        "note": "A sampler attains near-optimal total sample complexity using the better of roughly √k rounds up to logarithms and O(k log k) rounds. A polynomial round barrier at small ε is proved for a restricted optimization oracle abstraction.",
+        "page": 6,
+        "paper": "mdlroundtradeoff",
+        "where": "Proposition 1 and Section 5.3, Theorem 9 (p. 9)"
+      }
+    ],
+    "related": [
+      "FRL-220",
+      "FRL-247",
+      "FRL-491",
+      "FRL-334"
+    ],
+    "revision": 1,
+    "setup": "Let H be a known nonempty binary classifier class of finite VC dimension d on an instance space X, with the usual measurability assumptions for PAC learning. There are k unknown probability distributions Dᵢ on X × {0,1}. A query to source i returns a fresh independent labeled draw from Dᵢ. The learner outputs one common prediction rule q that assigns a probability of label one to every x, without observing the source index at prediction time. The population risk Rᵢ(q) averages the zero-one loss under Dᵢ and the prediction randomness conditional on the returned rule. A deterministic classifier is allowed. The rule may be improper. The learner must attain maxᵢ Rᵢ(q) at most infimum over h in H of maxᵢ Rᵢ(h), plus ε, with probability at least 0.9 over its training data and training randomness. The distributions may have positive optimal error. At each sampling round the learner chooses all k source sample counts before receiving any data from that round. Later counts can depend on all previous observations. Let N be the total sample budget and r the round budget, both fixed in advance and valid on all runs. Computation and use of the data are unrestricted.",
+    "status": "Open question",
+    "tex": "N=\\widetilde O\\!\\left(\\frac{d+k}{\\varepsilon^2}\\right),\\qquad r=\\operatorname{polylog}(k/\\varepsilon).",
+    "title": "Can optimal multi-source learning use only polylogarithmically many sampling rounds?",
+    "topic": "Learning theory",
+    "where": "Section 6, Open Question 1",
+    "year": 2025
+  },
+  "source_versions": {
+    "mdlroundtradeoff": "2025-12",
+    "ondemandmdlearn": "2024-04-02",
+    "optimalmdlearning": "2025-08-11",
+    "pengmdlearning": "2024-06-30"
+  },
+  "sources": {
+    "mdlroundtradeoff": {
+      "authors": [
+        "Nika Haghtalab",
+        "Omar Montasser",
+        "Mingda Qiao"
+      ],
+      "edition": "NeurIPS 2025",
+      "pages": 47,
+      "sha256": "dfdca367e56a353c94ebcb5d7802590a7ef2513396651115d75f85c30451566b",
+      "title": "Sample-Adaptivity Tradeoff in On-Demand Sampling",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/f28bcb455746d2219c833d86e9443584-Paper-Conference.pdf",
+      "year": 2025
+    },
+    "ondemandmdlearn": {
+      "authors": [
+        "Nika Haghtalab",
+        "Michael I. Jordan",
+        "Eric Zhao"
+      ],
+      "edition": "arXiv 2210.12529v3",
+      "pages": 28,
+      "sha256": "89bbd1a9035b5eb54571b667ed8d1c3d0fb7d4eda0a262a8b8cc3ffd9da81b70",
+      "title": "On-Demand Sampling: Learning Optimally from Multiple Distributions",
+      "url": "https://arxiv.org/pdf/2210.12529v3",
+      "year": 2024
+    },
+    "optimalmdlearning": {
+      "authors": [
+        "Zihan Zhang",
+        "Wenhao Zhan",
+        "Yuxin Chen",
+        "Simon S. Du",
+        "Jason D. Lee"
+      ],
+      "edition": "arXiv 2312.05134v5",
+      "pages": 68,
+      "sha256": "d94ad1ee94b0f1600b33ab8b758d3b829df409226227fcf12ba8d01419302b5e",
+      "title": "Optimal Multi-Distribution Learning",
+      "url": "https://arxiv.org/pdf/2312.05134v5",
+      "year": 2025
+    },
+    "pengmdlearning": {
+      "authors": [
+        "Binghui Peng"
+      ],
+      "edition": "COLT 2024",
+      "pages": 20,
+      "sha256": "d45f878a5ca2a8916695a51837913541470a260bac4a4c101e36479d15016cd1",
+      "title": "The Sample Complexity of Multi-Distribution Learning",
+      "url": "https://proceedings.mlr.press/v247/peng24b/peng24b.pdf",
+      "year": 2024
+    }
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "edition": "2026.17",
+  "posed": "2021-12-08",
+  "question": {
+    "boundary": "Every replay round uses the current Q-table and resamples from growing per-pair histories without eviction. The threshold concerns the last iterate at a specified complete block. All-later-iterate guarantees, constant steps, arbitrary fresh/replay intervals, asynchronous trajectories, frozen targets, model-based full expectation backups and finite buffers are separate cases.",
+    "id": "FRL-481",
+    "lead": "Rescaled-linear step sizes can give substantially better horizon dependence in fresh-sample convergence bounds than reciprocal-update steps. What are the fresh-sample and total-update costs when each fresh round is followed by uniform replay?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>T</mi><mo>∗</mo></msub><mo stretchy=\"false\">(</mo><mi>S</mi><mo separator=\"true\">,</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>γ</mi><mo separator=\"true\">,</mo><mi>M</mi><mo separator=\"true\">,</mo><mi>ε</mi><mo separator=\"true\">,</mo><mi>δ</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>inf</mi><mo>⁡</mo><mrow><mo fence=\"true\">{</mo><mi>T</mi><mo>∈</mo><mo stretchy=\"false\">(</mo><mi>M</mi><mo>+</mo><mn>1</mn><mo stretchy=\"false\">)</mo><msub><mi mathvariant=\"double-struck\">N</mi><mrow><mo>&gt;</mo><mn>0</mn></mrow></msub><mo>:</mo><mi mathvariant=\"normal\">∃</mi><msub><mi>c</mi><mi>η</mi></msub><mo>&gt;</mo><mn>0</mn><mo separator=\"true\">,</mo><mtext> </mtext><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>P</mi><mo separator=\"true\">,</mo><mi>r</mi></mrow></munder><munder><mrow><mi>Pr</mi><mo>⁡</mo></mrow><mrow><mi>P</mi><mo separator=\"true\">,</mo><mi>r</mi><mo separator=\"true\">,</mo><msub><mi>c</mi><mi>η</mi></msub></mrow></munder><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi mathvariant=\"normal\">∥</mi><msub><mi>Q</mi><mi>T</mi></msub><mo>−</mo><msup><mi>Q</mi><mo>∗</mo></msup><msub><mi mathvariant=\"normal\">∥</mi><mi mathvariant=\"normal\">∞</mi></msub><mo>&gt;</mo><mi>ε</mi><mo fence=\"true\">)</mo></mrow><mo>≤</mo><mi>δ</mi><mo fence=\"true\">}</mo></mrow></mrow><annotation encoding=\"application/x-tex\">T_*(S,A,\\gamma,M,\\varepsilon,\\delta)=\\inf\\left\\{T\\in(M+1)\\mathbb N_{&gt;0}:\\exists c_\\eta&gt;0,\\ \\sup_{P,r}\\Pr_{P,r,c_\\eta}\\!\\left(\\|Q_T-Q^*\\|_\\infty&gt;\\varepsilon\\right)\\le\\delta\\right\\}</annotation></semantics></math>",
+    "meaning": "Determine the sharp order of T* uniformly up to universal constants and fixed powers of logarithms of S, A, 1/(1−γ), M+1, 1/ε and 1/δ. Use integers S≥4 and A≥2, ε in (0,1] and δ in (0,1/4). The supremum ranges over all fixed MDPs in the setup. One scalar c_η may depend on S,A,γ,M,ε,δ,T and is chosen before the run independently of P,r and all observed data. The probability includes both fresh and replay randomness. Evaluation is at the end of a complete block, and the infimum of the empty set is +∞. At any finite feasible T the fresh sample count is SA T/(M+1) and the sampled coordinate-update count is SA T. M=0 is the fresh-only benchmark. Szlak and Shamir explicitly conjecture similar replay effects for alternative step sizes, including rescaled-linear and constant steps. This version specializes their synchronous Algorithm 2 (p. 16) to a replay interval of one, the stated dimensions, deterministic rewards and zero initialization, and asks for a sharp quantitative last-iterate threshold across the listed public parameters with a single shared, tuned rescaled-linear coefficient. These choices specify the editorial version of their question.",
+    "page": 6,
+    "paper": "szlakreplay",
+    "progress": [
+      {
+        "id": "FRL-481-E1",
+        "note": "For ordinary synchronous Q-learning, the displayed high-probability sufficient bounds have exponential dependence on the effective horizon with reciprocal-update steps and polynomial dependence with slower power decay.",
+        "page": 5,
+        "paper": "evendarsteps",
+        "where": "Theorems 2–3, Section 4"
+      },
+      {
+        "id": "FRL-481-E2",
+        "note": "An early analysis uses the shifted rescaled schedule 1/(1+(1−γ)t) for synchronous Q-learning with fresh samples. The expected sup-norm Q-error guarantee yields a sufficient worst-case iteration bound of order (1−γ)⁻⁵ ε⁻² up to logs for bounded rewards.",
+        "page": 9,
+        "paper": "wainwrightrescale",
+        "where": "Corollary 3, Section 3.3.3 and Eq. (30) on p. 11"
+      },
+      {
+        "id": "FRL-481-E3",
+        "note": "The earlier ICML analysis supplies a quartic effective-horizon high-probability sufficient sample bound for fresh synchronous Q-learning and includes appropriately rescaled-linear steps.",
+        "page": 5,
+        "paper": "tightqlearning",
+        "where": "Theorem 1 and learning-rate discussion on pp. 5–6"
+      },
+      {
+        "id": "FRL-481-E4",
+        "note": "For synchronous Q-learning with reciprocal-update steps and growing history, the authors give an all-later-iterates sufficient threshold depending on their covering parameter. Their assumption bounds that parameter in terms of the fresh and replay counts. This is a bound for a different step family.",
+        "page": 4,
+        "paper": "szlakreplay",
+        "where": "Theorem 1 and discussion on pp. 4–6"
+      },
+      {
+        "id": "FRL-481-E5",
+        "note": "Theorem 2 gives a fresh-sample high-probability sup-norm Q-error upper bound of order SA/((1−γ)⁴ε²) samples up to logs using appropriately tuned rescaled-linear or constant steps. For γ≥3/4 and T≥C/(1−γ)² with a sufficiently large constant C, Theorem 3 supplies a lower bound for these two step families on the maximum statewise mean-square value error.",
+        "page": 9,
+        "paper": "qfinal",
+        "where": "Theorems 2–3 on pp. 9–11"
+      },
+      {
+        "id": "FRL-481-E6",
+        "note": "Target Q-learning with reverse replay and data reuse attains improved horizon dependence in fresh sample complexity under the paper’s Markovian coverage and transition-support conditions. The method freezes targets and uses a different replay schedule.",
+        "page": 9,
+        "paper": "qrexreverse",
+        "where": "Theorem 3 and Assumption 5"
+      },
+      {
+        "id": "FRL-481-E7",
+        "note": "The contemporary synthesis distinguishes the fresh-sample high-probability Q-error upper bound from the mean-square lower bound for the restricted step-size families. The distinction matters even for the M=0 benchmark.",
+        "page": 79,
+        "paper": "monograph",
+        "where": "Section 4.3.3, Theorems 4.6–4.7"
+      }
+    ],
+    "related": [
+      "FRL-023",
+      "FRL-174",
+      "FRL-480",
+      "FRL-193"
+    ],
+    "revision": 1,
+    "setup": "Use a finite discounted tabular MDP with S states, a common set of A actions, deterministic rewards r(s,a) in [0,1], discount γ in [3/4,1), and Q₀=0. Start with an empty list for every state-action pair. Each block has one fresh round followed by M replay rounds, for a nonnegative integer M. In every fresh round draw a successor from the true transition law for each pair, independently across pairs and all fresh rounds and independently of the replay randomization. Append each fresh observation to that pair’s list. Each fresh observation also reveals r(s,a). In replay the stored reward has the same deterministic value. In a replay round, conditional on the previous algorithm history and current lists, independently select one index uniformly from each pair’s entire list, with replacement across draws and including the most recent observation. Repeated successor values are retained at their separate indices. No observation is appended in replay. Write Yₜ(s,a) for the successor selected in either type of round. Simultaneously update every pair from the previous table by Qₜ(s,a)=(1−ηₜ)Qₜ₋₁(s,a)+ηₜ[r(s,a)+γ max_b Qₜ₋₁(Yₜ(s,a),b)], with ηₜ=1/(1+c_η(1−γ)t), where t counts all rounds starting at one. The positive deterministic constant c_η is fixed for the run.",
+    "status": "Open question",
+    "tex": "T_*(S,A,\\gamma,M,\\varepsilon,\\delta)=\\inf\\left\\{T\\in(M+1)\\mathbb N_{>0}:\\exists c_\\eta>0,\\ \\sup_{P,r}\\Pr_{P,r,c_\\eta}\\!\\left(\\|Q_T-Q^*\\|_\\infty>\\varepsilon\\right)\\le\\delta\\right\\}",
+    "title": "How does replay change the data and update costs of rescaled Q-learning?",
+    "topic": "Learning theory",
+    "where": "Section 3, final paragraph immediately before Section 3.1",
+    "year": 2021
+  },
+  "source_versions": {
+    "evendarsteps": "2003-12",
+    "monograph": "2026-10-30",
+    "qfinal": "2023-03-17",
+    "qrexreverse": "2021-10-19",
+    "szlakreplay": "2021-12-08",
+    "tightqlearning": "2021-07",
+    "wainwrightrescale": "2019-06-24"
+  },
+  "sources": {
+    "evendarsteps": {
+      "authors": [
+        "Eyal Even-Dar",
+        "Yishay Mansour"
+      ],
+      "edition": "JMLR 5",
+      "pages": 25,
+      "sha256": "f3fb31d08087d896a3ab8a8ed8cc354aabcd04124c7ab9fdf6e88c3095f8da84",
+      "title": "Learning Rates for Q-learning",
+      "url": "https://www.jmlr.org/papers/volume5/evendar03a/evendar03a.pdf",
+      "year": 2003
+    },
+    "monograph": {
+      "authors": [
+        "Yuxin Chen",
+        "Yuejie Chi",
+        "Jianqing Fan",
+        "Gen Li",
+        "Yuting Wei",
+        "Yuling Yan"
+      ],
+      "edition": "arXiv 2610.41903v1",
+      "pages": 326,
+      "sha256": "053f01ec12d03483612f204acf1bc6375f74f4141b59bff35babf3f90b7fd71a",
+      "title": "Statistical Foundations of Reinforcement Learning: A Non-Asymptotic Perspective",
+      "url": "https://arxiv.org/pdf/2610.41903v1",
+      "year": 2026
+    },
+    "qfinal": {
+      "authors": [
+        "Gen Li",
+        "Changxiao Cai",
+        "Yuxin Chen",
+        "Yuting Wei",
+        "Yuejie Chi"
+      ],
+      "edition": "arXiv 2102.06548v4",
+      "pages": 72,
+      "sha256": "b56adf779ee7cb60c766906cb4e861ffcae8a3ed5415dc64088704e41153cf70",
+      "title": "Is Q-Learning Minimax Optimal? A Tight Sample Complexity Analysis",
+      "url": "https://arxiv.org/pdf/2102.06548v4",
+      "year": 2021
+    },
+    "qrexreverse": {
+      "authors": [
+        "Naman Agarwal",
+        "Syomantak Chaudhuri",
+        "Prateek Jain",
+        "Dheeraj Nagaraj",
+        "Praneeth Netrapalli"
+      ],
+      "edition": "ICLR 2022, arXiv 2110.08440v2",
+      "pages": 35,
+      "sha256": "fda244979de733ec18d32a3ce2b05e1aa4a3f5dfebe0f3d5bb217e8c58290ea4",
+      "title": "Online Target Q-learning with Reverse Experience Replay: Efficiently finding the Optimal Policy for Linear MDPs",
+      "url": "https://arxiv.org/pdf/2110.08440v2",
+      "year": 2021
+    },
+    "szlakreplay": {
+      "authors": [
+        "Liran Szlak",
+        "Ohad Shamir"
+      ],
+      "edition": "arXiv 2112.04213v1",
+      "pages": 47,
+      "sha256": "dfd5ff6f45682c0f1d0da747db765bab3fbdd872859e1135353d68cf0fcab91f",
+      "title": "Convergence Results For Q-Learning With Experience Replay",
+      "url": "https://arxiv.org/pdf/2112.04213v1",
+      "year": 2021
+    },
+    "tightqlearning": {
+      "authors": [
+        "Gen Li",
+        "Changxiao Cai",
+        "Yuxin Chen",
+        "Yuantao Gu",
+        "Yuting Wei",
+        "Yuejie Chi"
+      ],
+      "edition": "ICML 2021",
+      "pages": 11,
+      "sha256": "3f7e620c3f0f4b56fadb67159d4a3fc0b0a9559bc3361e99f824dfc896bf2887",
+      "title": "Tightening the Dependence on Horizon in the Sample Complexity of Q-Learning",
+      "url": "https://proceedings.mlr.press/v139/li21b/li21b.pdf",
+      "year": 2021
+    },
+    "wainwrightrescale": {
+      "authors": [
+        "Martin J. Wainwright"
+      ],
+      "edition": "arXiv 1905.06265v2",
+      "pages": 23,
+      "sha256": "26a3871e9725f72f27d1e43f15891e063ba9dd9245c116145fc22572ad6956a3",
+      "title": "Stochastic approximation with cone-contractive operators: Sharper ℓ∞-bounds for Q-learning",
+      "url": "https://arxiv.org/pdf/1905.06265v2",
+      "year": 2019
+    }
+  }
+}

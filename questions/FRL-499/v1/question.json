@@ -1,0 +1,171 @@
+{
+  "context": {
+    "label": "Author response · 16 November 2026 · Discussion reproduced publicly",
+    "url": "https://openreview.net/forum?id=Xcu7bWY6eD&noteId=lANZwpn3B0"
+  },
+  "edition": "2026.17",
+  "posed": "2026-11-16",
+  "question": {
+    "boundary": "The guarantee concerns the original mean discounted kernel reward after one inner-product actor update. The actor can choose greedily even at a state–goal pair absent from the relabeled training support. Separate guarantees would be needed for MMD, entropy regularization, sampled critics, parametric optimization and repeated updates.",
+    "id": "FRL-499",
+    "lead": "A robot learns about goals it passed on the way to a different destination. If it chooses actions using that hindsight, must its average return across the original goals stay at least as high?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>J</mi><mo stretchy=\"false\">(</mo><msup><mi>π</mi><mo>+</mo></msup><mo stretchy=\"false\">)</mo><mo>≥</mo><mi>J</mi><mo stretchy=\"false\">(</mo><mi>π</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">J(\\pi^+)\\ge J(\\pi)</annotation></semantics></math>",
+    "meaning": "Does the inequality hold for every admissible instance and every maximizing policy π⁺? Nguimatsia Tiofack, Le Hellard, Schramm and Carpentier identified the broader policy-improvement direction in their November 16, 2026 response, documented by a public reproduction of the OpenReview discussion, and in Section 6 of their December manuscript. We make this direction precise here. It combines the score from Eq. (9) and Proposition 4.1 with the discounted replay distribution used in Appendix D and specializes to a finite model, a single Gaussian bandwidth, full support for the collector and one unregularized, exact greedy update at every state–goal pair. On October 25, reviewer hztU had reported numerical evidence of poor route selection in delta-kernel epsilon-greedy iterations and suboptimal fixed points for the MMD score. The one-step aggregate-return comparison under the specified Gaussian score is a distinct exact question.",
+    "page": 10,
+    "paper": "kerl",
+    "progress": [
+      {
+        "id": "FRL-499-E1",
+        "note": "Greedy action selection using the maximum of a family of exact value functions improves on every policy in that family. The hindsight critic instead takes an action-dependent posterior average.",
+        "page": 5,
+        "paper": "successorfeatures",
+        "where": "Theorem 1, generalized policy improvement"
+      },
+      {
+        "id": "FRL-499-E2",
+        "note": "Recursive C-learning gives a tabular policy-improvement result when the estimated future-state density is the correct density for the goal-conditioned policy.",
+        "page": 17,
+        "paper": "clearning",
+        "where": "Appendix E.3, Lemma 5"
+      },
+      {
+        "id": "FRL-499-E3",
+        "note": "Outcome-conditioned behavioral cloning can lower returns after one update and during repeated updates. Its new policy reweights the behavioral action probabilities by an outcome score. The present question uses greedy action maximization and a Gaussian state reward.",
+        "page": 5,
+        "paper": "outcomecloning",
+        "where": "Section 3.2, Eq. (4) p. 4, and Section 3.3, Propositions 3.3–3.5"
+      },
+      {
+        "id": "FRL-499-E4",
+        "note": "Contrastive RL already used a posterior average of future-state occupancies for point goals. Lemma 4.2 gives approximate policy improvement for tabular Bayes-optimal critics with explicit trajectory-likelihood filtering. Kerl challenges the state-wise average policy correspondence used in Lemma 4.1.",
+        "page": 6,
+        "paper": "contrastiverl",
+        "where": "Sections 3 and 4.2–4.5, Lemmas 4.1 and 4.2 (pp. 4–6)"
+      },
+      {
+        "id": "FRL-499-E5",
+        "note": "The tabular multistep quasimetric method establishes policy improvement for its own goal-reaching critic and extraction procedure under full behavior support.",
+        "page": 6,
+        "paper": "multistepquasimetric",
+        "where": "Section 4.5, Theorem 1"
+      },
+      {
+        "id": "FRL-499-E6",
+        "note": "For a nonzero population ranking margin, the finite-feature approximation has a quantified pairwise misranking probability. Proposition 4.1 relates the exact score to posterior-averaged values. Appendix B.5 gives the Bellman consistency condition for the state-wise average policy, and Appendix D specifies the discounted replay posterior.",
+        "page": 6,
+        "paper": "kerl",
+        "where": "Theorem 3.1 and Proposition 3.1 p. 6, Proposition 4.1 pp. 6–7, Appendix B.5 p. 25 and Appendix D p. 29"
+      }
+    ],
+    "related": [
+      "FRL-030",
+      "FRL-275",
+      "FRL-436",
+      "FRL-453"
+    ],
+    "revision": 1,
+    "setup": "Consider a finite continuing MDP with nonempty state and action spaces S and A, goal-independent transition probabilities P and discount γ∈(0,1). Let G be a nonempty finite subset of Euclidean space and φ:S→G be onto. Use a Gaussian kernel k(x,y)=exp(−‖x−y‖²/(2σ²)) with positive σ. Choose independent initial state S₀∼p₀ and command C∼p_g, where p₀ has full support on S and p_g has full support on G. Collect trajectories under a stationary policy π_C(a|s)=π(a|s,C), keeping the command fixed throughout each trajectory and assuming strictly positive π_c(a|s) everywhere. Select a replay pair (S_I,A_I) at an independent time I with Pr(I=i)=(1−γ)γⁱ for nonnegative integers i. Let wπ(c|s,a)=Pr(C=c|S_I=s,A_I=a). For each desired goal g use the normalized current-state reward r_g(s)=(1−γ)k(φ(s),g). Let Q^{π_c}_{r_g}(s,a) denote the expected discounted sum of r_g from time zero given initial state s and first action a, following π_c thereafter. The exact inner-product critic is Kπ(s,a,g)=∑_c wπ(c|s,a)Q^{π_c}_{r_g}(s,a). Define π⁺ to be a new stationary goal-conditioned policy whose action distribution at every (s,g) is supported on the maximizers of Kπ(s,·,g), with any mixing at ties. Define J(η)=∑_{s,g}p₀(s)p_g(g)V^{η_g}_{r_g}(s), where V is the expected discounted sum of the same reward from time zero under η_g.",
+    "status": "Open question",
+    "tex": "J(\\pi^+)\\ge J(\\pi)",
+    "title": "Can we guarantee improvement after one hindsight-based greedy update?",
+    "topic": "Learning theory",
+    "where": "Section 6, limitations, and November 16 author response on OpenReview",
+    "year": 2026
+  },
+  "source_versions": {
+    "clearning": "2021-04-19",
+    "contrastiverl": "2022-12",
+    "kerl": "2026-12-18",
+    "multistepquasimetric": "2026-04",
+    "outcomecloning": "2022-12",
+    "successorfeatures": "2017-12"
+  },
+  "sources": {
+    "clearning": {
+      "authors": [
+        "Benjamin Eysenbach",
+        "Ruslan Salakhutdinov",
+        "Sergey Levine"
+      ],
+      "edition": "arXiv 2011.08909v2, ICLR 2021",
+      "pages": 26,
+      "sha256": "1d8fe1de24b7d5128ed2813bce7987f292c44454ed6611d9ab662d278a4be7eb",
+      "title": "C-Learning: Learning to Achieve Goals via Recursive Classification",
+      "url": "https://arxiv.org/pdf/2011.08909v2",
+      "year": 2021
+    },
+    "contrastiverl": {
+      "authors": [
+        "Benjamin Eysenbach",
+        "Tianjun Zhang",
+        "Sergey Levine",
+        "Ruslan Salakhutdinov"
+      ],
+      "edition": "NeurIPS 2022",
+      "pages": 18,
+      "sha256": "5e01faa569d2d6f9acd41b1b4260486d05f85ae60bd4581ccff23038246c0008",
+      "title": "Contrastive Learning as Goal-Conditioned Reinforcement Learning",
+      "url": "https://proceedings.neurips.cc/paper/2022/file/e7663e974c4ee7a2b475a4775201ce1f-Paper-Conference.pdf",
+      "year": 2022
+    },
+    "kerl": {
+      "authors": [
+        "Franki Nguimatsia Tiofack",
+        "Theotime Le Hellard",
+        "Fabian Schramm",
+        "Justin Carpentier"
+      ],
+      "edition": "arXiv 2612.31531v1, accepted at ICLR 2027",
+      "pages": 39,
+      "sha256": "a7a8fc1a21c1c57a4e1943b321144b4a5e91b4956f6d964594a2b4b016ea53ff",
+      "title": "What goals are ahead? Kerl: Kernel Mean Embedding to scale RL",
+      "url": "https://arxiv.org/pdf/2612.31531v1",
+      "year": 2026
+    },
+    "multistepquasimetric": {
+      "authors": [
+        "Bill Chunyuan Zheng",
+        "Vivek Myers",
+        "Benjamin Eysenbach",
+        "Sergey Levine"
+      ],
+      "edition": "ICLR 2026",
+      "pages": 19,
+      "sha256": "f0fc5dd62549f13736279b611fd987c789fa2a53535d769630a1e6f71e6b762b",
+      "title": "Multistep Quasimetric Learning for Scalable Goal-Conditioned Reinforcement Learning",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/eddc0fab5a42f8d8de6eb5566cd9f1d3-Paper-Conference.pdf",
+      "year": 2026
+    },
+    "outcomecloning": {
+      "authors": [
+        "Benjamin Eysenbach",
+        "Soumith Udatha",
+        "Sergey Levine",
+        "Ruslan Salakhutdinov"
+      ],
+      "edition": "NeurIPS 2022",
+      "pages": 13,
+      "sha256": "d662fee07e9021d1d002bd59796c0c932a7161ec60ab2624b90a4958a9cc642e",
+      "title": "Imitating Past Successes can be Very Suboptimal",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/284afdc2309f9667d2d4fb9290235b0c-Paper-Conference.pdf",
+      "year": 2022
+    },
+    "successorfeatures": {
+      "authors": [
+        "André Barreto",
+        "Will Dabney",
+        "Rémi Munos",
+        "Jonathan J. Hunt",
+        "Tom Schaul",
+        "Hado van Hasselt",
+        "David Silver"
+      ],
+      "edition": "NeurIPS 2017",
+      "pages": 11,
+      "sha256": "2a8cad8ff17d33f8726c3bfa84221a8290a09b29db5265ecaeb099f3ea2a9f32",
+      "title": "Successor Features for Transfer in Reinforcement Learning",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2017/file/350db081a661525235354dd3e19b8c05-Paper.pdf",
+      "year": 2017
+    }
+  }
+}

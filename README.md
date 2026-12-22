@@ -2,9 +2,9 @@
 
 [Research library](https://frontierrltheory.com/) · [Open questions](https://frontierrltheory.com/?scope=open#questions) · [Bandits](https://frontierrltheory.com/?topic=Bandits#questions) · [Results](https://frontierrltheory.com/results) · [Data](https://frontierrltheory.com/data)
 
-Edition 2026.16 · Reviewed 22 Dec 2026
+Edition 2026.17 · Reviewed 22 Dec 2026
 
-The 479 questions come from the reinforcement learning literature. **436** have no listed answer, **33** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **7** have a preprint claim awaiting proof review. The original question files preserve the literature review at the time of each revision.
+The 501 questions come from the reinforcement learning literature. **458** have no listed answer, **33** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **7** have a preprint claim awaiting proof review. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -453,7 +453,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-217](questions/FRL-217/v1/) | [Can fixed-step natural policy gradient beat a quadratic horizon cost?](questions/FRL-217/v1/) | Optimization | Open question |
 | [FRL-218](questions/FRL-218/v1/) | [Can a policy-gradient diffusion keep a larger step without paying more regret?](questions/FRL-218/v1/) | Optimization | Open question |
 | [FRL-219](questions/FRL-219/v1/) | [Can a learner use visible contexts to reach the square-root horizon bound?](questions/FRL-219/v1/) | Learning theory | Open question |
-| [FRL-220](questions/FRL-220/v1/) | [Can adaptive level sampling make the final policy nearly stationary?](questions/FRL-220/v1/) | Optimization | Open question |
+| [FRL-220](questions/FRL-220/v2/) | [Can adaptive level sampling make the final policy nearly stationary?](questions/FRL-220/v2/) | Optimization | Open question |
 | [FRL-221](questions/FRL-221/v1/) | [Can the regret bound grow sublinearly in the number of possible dependency sets?](questions/FRL-221/v1/) | Learning theory | Open question |
 | [FRL-222](questions/FRL-222/v1/) | [Can reward-free exploration cover a Block MDP with fewer episodes?](questions/FRL-222/v1/) | Exploration | Open question |
 | [FRL-223](questions/FRL-223/v1/) | [Can one imitation rule learn quickly under either value model?](questions/FRL-223/v1/) | Imitation learning | Open question |
@@ -713,10 +713,32 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-477](questions/FRL-477/v1/) | [Can an adaptive bandit-feedback adversary multiply realizable mistakes by the label count?](questions/FRL-477/v1/) | Learning theory | Open question |
 | [FRL-478](questions/FRL-478/v1/) | [Can randomization halve worst-case expert mistakes to within a square-root error?](questions/FRL-478/v1/) | Learning theory | Open question |
 | [FRL-479](questions/FRL-479/v1/) | [Can weak consistency queries make transductive prediction efficient in the VC dimension?](questions/FRL-479/v1/) | Learning theory | Open question |
+| [FRL-480](questions/FRL-480/v1/) | [Can bigger buffers and batches make fixed-step linear TD arbitrarily accurate?](questions/FRL-480/v1/) | Learning theory | Open question |
+| [FRL-481](questions/FRL-481/v1/) | [How does replay change the data and update costs of rescaled Q-learning?](questions/FRL-481/v1/) | Learning theory | Open question |
+| [FRL-482](questions/FRL-482/v1/) | [Can state-only logs separate trace and reset learning exponentially?](questions/FRL-482/v1/) | Learning theory | Open question |
+| [FRL-483](questions/FRL-483/v1/) | [Can reward-agnostic hybrid RL eliminate its sample burn-in?](questions/FRL-483/v1/) | Exploration | Open question |
+| [FRL-484](questions/FRL-484/v1/) | [Does the Bayesian regret game have a value for Dirichlet-product priors?](questions/FRL-484/v1/) | Learning theory | Open question |
+| [FRL-485](questions/FRL-485/v1/) | [Is the excess cost bound for robust linear control sharp?](questions/FRL-485/v1/) | Learning theory | Conjecture |
+| [FRL-486](questions/FRL-486/v1/) | [Can learning across visible mixtures of environments match the regret lower bound?](questions/FRL-486/v1/) | Learning theory | Open question |
+| [FRL-487](questions/FRL-487/v1/) | [Can adaptive example ordering save arbitrarily many binary mistakes?](questions/FRL-487/v1/) | Learning theory | Open question |
+| [FRL-488](questions/FRL-488/v1/) | [Can clique size bound mistakes when the learner picks the next vertex?](questions/FRL-488/v1/) | Learning theory | Conjecture |
+| [FRL-489](questions/FRL-489/v1/) | [Can self-directed apple tasting remove the logarithmic mistake penalty?](questions/FRL-489/v1/) | Learning theory | Open question |
+| [FRL-490](questions/FRL-490/v1/) | [Can optimal multi-source learning use only polylogarithmically many sampling rounds?](questions/FRL-490/v1/) | Learning theory | Open question |
+| [FRL-491](questions/FRL-491/v1/) | [Must multi-distribution learning pay a logarithmic VC-dimension penalty?](questions/FRL-491/v1/) | Learning theory | Open question |
+| [FRL-492](questions/FRL-492/v1/) | [Can a continuous curriculum make Hamming mixtures easy to learn?](questions/FRL-492/v1/) | Learning theory | Open question |
+| [FRL-493](questions/FRL-493/v1/) | [Can intelligent data ordering accelerate SGD without a dimension penalty?](questions/FRL-493/v1/) | Learning theory | Open question |
+| [FRL-494](questions/FRL-494/v1/) | [Can hybrid imitation retain the sample guarantee of behavior cloning?](questions/FRL-494/v1/) | Learning theory | Conjecture |
+| [FRL-495](questions/FRL-495/v1/) | [What is the optimal number of single-state expert labels for imitation?](questions/FRL-495/v1/) | Learning theory | Open question |
+| [FRL-496](questions/FRL-496/v1/) | [Can double oracle be slow on game trees even with the best tie-breaking?](questions/FRL-496/v1/) | Optimization | Open question |
+| [FRL-497](questions/FRL-497/v1/) | [Can a payoff threshold keep double oracle polynomial on game trees?](questions/FRL-497/v1/) | Optimization | Open question |
+| [FRL-498](questions/FRL-498/v1/) | [Can perturbed double oracle reach equilibrium in logarithmically many rounds?](questions/FRL-498/v1/) | Optimization | Open question |
+| [FRL-499](questions/FRL-499/v1/) | [Can we guarantee improvement after one hindsight-based greedy update?](questions/FRL-499/v1/) | Learning theory | Open question |
+| [FRL-500](questions/FRL-500/v1/) | [When does offline forward-KL learning leave the fast-rate regime?](questions/FRL-500/v1/) | Learning theory | Open question |
+| [FRL-501](questions/FRL-501/v1/) | [Can repeated task cycles achieve the optimal forgetting rate?](questions/FRL-501/v1/) | Learning theory | Open question |
 
 Open questions and conjectures reflect a dated literature search. A conjecture includes a proposed answer by the original authors. A preprint claim means that a public manuscript reports an answer under the recorded assumptions and proof review is pending. Further evidence may change any label.
 
-[Full edition ZIP](https://frontierrltheory.com/downloads/frontierrl-2026.16.zip) · [Latest complete JSON](https://frontierrltheory.com/downloads/catalogue.json) · [Question index](data/catalogue.json) · [Complete BibTeX](https://frontierrltheory.com/downloads/sources.bib) · [Part 1](data/sources.bib) · [Part 2](data/sources-02.bib) · [Verification](VERIFICATION.md) · [Contributing](CONTRIBUTING.md)
+[Full edition ZIP](https://frontierrltheory.com/downloads/frontierrl-2026.17.zip) · [Latest complete JSON](https://frontierrltheory.com/downloads/catalogue.json) · [Question index](data/catalogue.json) · [Complete BibTeX](https://frontierrltheory.com/downloads/sources.bib) · [Part 1](data/sources.bib) · [Part 2](data/sources-02.bib) · [Verification](VERIFICATION.md) · [Contributing](CONTRIBUTING.md)
 
 Joining the two BibTeX parts in order with one blank line between them reproduces the complete download. The ZIP includes the complete schema 1 catalogue. From edition 2026.7, the GitHub index uses schema 2. It lists each question’s path and SHA-256 digest alongside the digest of the complete catalogue. Every revision and its sources remain available in this repository.
 

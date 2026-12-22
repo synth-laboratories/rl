@@ -1,0 +1,145 @@
+{
+  "context": {
+    "label": "Original formulation · May 2025 preprint, p. 11",
+    "url": "https://arxiv.org/pdf/2505.20659v1#page=11"
+  },
+  "edition": "2026.17",
+  "posed": "2025-05-27",
+  "question": {
+    "boundary": "An average bound can certify a good index that depends on the unknown instance. A random stopping time, hindsight selection or a budget fitted to that instance would change the question. Repeating full level and trajectory draws differs from increasing the number of rollouts conditional on each sampled level. A moving level buffer or an estimated learning-progress score also changes the game.",
+    "id": "FRL-220",
+    "lead": "A teacher adjusts how often the learner trains on each level, using low returns to identify where the learner struggles. Can the policy at a predetermined final update be approximately stationary for the resulting training objective?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mtext> </mtext><mi mathvariant=\"normal\">∥</mi><mi mathvariant=\"normal\">∇</mi><mi mathvariant=\"normal\">Φ</mi><mo stretchy=\"false\">(</mo><msub><mi>x</mi><mi>K</mi></msub><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">∥</mi><mo>≤</mo><mi>ε</mi></mrow><annotation encoding=\"application/x-tex\">\\mathbb E\\,\\|\\nabla\\Phi(x_K)\\|\\le \\varepsilon</annotation></semantics></math>",
+    "meaning": "For every choice of public bounds and ε in (0,1), do there exist positive constant student and teacher step sizes, positive integers bₓ and bᵧ and a positive deterministic K, chosen using only those bounds and ε, such that the displayed guarantee holds for every compatible instance and initialization? The public inputs are N, H, d, the discount in (0,1), α, ξ, ζ, the space sizes, a bound on absolute rewards, the two Lipschitz bounds and an upper bound on Φ(x₀) minus its infimum. The expectation is over the training draws. The policy after exactly K updates must qualify. Monette and coauthors pose last-iterate convergence. Finite spaces, uniform finite budgets, the reward-to-go estimator and independent repetitions of their single-rollout batches specify this editorial version.",
+    "page": 11,
+    "paper": "uedoptimisation",
+    "progress": [
+      {
+        "id": "FRL-220-E1",
+        "note": "For the entropy-regularized game the authors give a best-iterate bound under their stochastic-gradient assumptions. Their Eq. (9) on p. 7 allows repeated rollouts within a sampled level. The present benchmark specifies independent level draws for each trajectory.",
+        "page": 8,
+        "paper": "uedoptimisation",
+        "where": "Theorem 5.1"
+      },
+      {
+        "id": "FRL-220-E2",
+        "note": "The proof on p. 33 bounds the time average of expected squared gradient norms for simultaneous stochastic descent and ascent with independent oracle samples. This supports a good deterministic index for each fixed instance. The bound alone does not select a common terminal index for the entire class.",
+        "page": 11,
+        "paper": "timescaleminimax",
+        "where": "Theorem 17 and Remark 18"
+      },
+      {
+        "id": "FRL-220-E3",
+        "note": "A single-loop stochastic extragradient method achieves optimization stationarity for smooth nonconvex–strongly concave games. It evaluates the Moreau gradient at a randomly selected iterate.",
+        "page": 24,
+        "paper": "dampedextragradient",
+        "where": "Section 5.1, Theorem 6"
+      },
+      {
+        "id": "FRL-220-E4",
+        "note": "Perturbed stochastic extragradient and optimistic updates yield a prescribed-final-iterate bound for smooth convex–concave games. The policy parameters here can enter nonconvexly.",
+        "page": 9,
+        "paper": "perturbedminimax",
+        "where": "Theorem 4.1"
+      },
+      {
+        "id": "FRL-220-E5",
+        "note": "At each fixed finite budget Drori and Shamir rule out a uniformly good output for a broad class of continuous deterministic first-order methods on smooth nonconvex objectives, even in one noiseless dimension. Their oracle construction does not supply the bounded-reward, on-policy trajectory estimator specified here.",
+        "page": 3,
+        "paper": "lastdrori",
+        "where": "Theorem 1, pp. 3–4"
+      }
+    ],
+    "related": [
+      "FRL-088",
+      "FRL-158",
+      "FRL-175"
+    ],
+    "revision": 2,
+    "setup": "Fix N training levels and a horizon H. Each level has finite states, observations and actions, one initial law and bounded rewards. The student starts at x₀ in ℝᵈ. Its differentiable policy gives every action probability at least a fixed positive ζ for every observation and x. For each observation and action the probability and its gradient have uniform Euclidean Lipschitz bounds. The teacher starts uniform on the N levels and stays on the simplex with all masses at least ξ, where ξ lies in (0,1/N]. Let Jᵢ(x) be the expected discounted return on level i. Let Φ(x) be the maximum over allowed y of −∑ᵢ yᵢJᵢ(x) plus α times the Shannon entropy of y, for fixed positive α. Use the simultaneous Algorithm 1 updates. From the old pair (x,y), draw N bₓ independent level and trajectory pairs with level law y and policy πₓ. Ascend in x by the mean of the trajectory score estimates. Each estimate sums over times t the product of ∇ₓ log πₓ(aₜ|oₜ) and the reward-to-go from t, with discount powers measured from the start of the rollout. Independently, take bᵧ fresh rollouts of the same policy on each level. Ascend in y by the negative sample means of returns plus α times the entropy gradient, then project in Euclidean distance onto the truncated simplex. Use fresh randomness each update.",
+    "status": "Open question",
+    "tex": "\\mathbb E\\,\\|\\nabla\\Phi(x_K)\\|\\le \\varepsilon",
+    "title": "Can adaptive level sampling make the final policy nearly stationary?",
+    "topic": "Optimization",
+    "where": "Section 8, first paragraph",
+    "year": 2025
+  },
+  "source_versions": {
+    "dampedextragradient": "2026-10-12",
+    "lastdrori": "2020-07-13",
+    "perturbedminimax": "2026-07-13",
+    "timescaleminimax": "2025-01",
+    "uedoptimisation": "2025-08"
+  },
+  "sources": {
+    "dampedextragradient": {
+      "authors": [
+        "Huiling Zhang",
+        "Minhao Zhang",
+        "Zi Xu",
+        "Yuhong Dai"
+      ],
+      "edition": "arXiv 2609.21747v2",
+      "pages": 28,
+      "sha256": "813dd12b487b2a8012dc20acb83f4b033eb99c61bd8ce01ae435646f9c75c0ba",
+      "title": "Single-Loop Stochastic Projected Damped Extragradient Methods for Nonconvex–(Strongly) Concave Minimax Optimization",
+      "url": "https://arxiv.org/pdf/2609.21747v2",
+      "year": 2026
+    },
+    "lastdrori": {
+      "authors": [
+        "Yoel Drori",
+        "Ohad Shamir"
+      ],
+      "edition": "ICML 2020",
+      "pages": 10,
+      "sha256": "ed0dd4fd844cc63f40e4572859698cc867ffe50fe808366ed071d1d26a2708d8",
+      "title": "The Complexity of Finding Stationary Points with Stochastic Gradient Descent",
+      "url": "https://proceedings.mlr.press/v119/drori20a/drori20a.pdf",
+      "year": 2020
+    },
+    "perturbedminimax": {
+      "authors": [
+        "Taoli Zheng",
+        "Jiajin Li",
+        "Anthony Man-Cho So"
+      ],
+      "edition": "arXiv 2607.11056v1",
+      "pages": 40,
+      "sha256": "bb4345ab57ecccd8c603c835e8a2fedd74c80c5639e55fd570f4e1469b1193a6",
+      "title": "Last-Iterate Convergence of Single-Loop Stochastic Methods for Constrained Convex-Concave Minimax Problems",
+      "url": "https://arxiv.org/pdf/2607.11056v1",
+      "year": 2026
+    },
+    "timescaleminimax": {
+      "authors": [
+        "Tianyi Lin",
+        "Chi Jin",
+        "Michael I. Jordan"
+      ],
+      "edition": "Journal of Machine Learning Research 26",
+      "pages": 45,
+      "sha256": "4cb0a5801693323af203178cdf0d62e3c5b0f98abfe33fc2f16019d8b1f71c9b",
+      "title": "Two-Timescale Gradient Descent Ascent Algorithms for Nonconvex Minimax Optimization",
+      "url": "https://jmlr.org/papers/volume26/22-0863/22-0863.pdf",
+      "year": 2025
+    },
+    "uedoptimisation": {
+      "authors": [
+        "Nathan Monette",
+        "Alistair Letcher",
+        "Michael Beukman",
+        "Matthew T. Jackson",
+        "Alexander Rutherford",
+        "Alexander D. Goldie",
+        "Jakob N. Foerster"
+      ],
+      "edition": "Reinforcement Learning Journal 2025",
+      "pages": 24,
+      "sha256": "23e1d8673fb1ba28f1374b53de44985aea650ed9e8eb4411c94fa63b94d2795b",
+      "title": "An Optimisation Framework for Unsupervised Environment Design",
+      "url": "https://rlj.cs.umass.edu/2025/papers/RLJ_RLC_2025_238.pdf",
+      "year": 2025
+    }
+  }
+}

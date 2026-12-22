@@ -1,0 +1,184 @@
+{
+  "edition": "2026.17",
+  "posed": "2023-12",
+  "question": {
+    "boundary": "For each fixed finite family of subspaces, cyclic projections already have geometric or finite convergence, with rates that can depend on the geometry. The question concerns one uniform worst-case bound over all such families for the final exact-fit iterate in the prescribed order.",
+    "id": "FRL-501",
+    "lead": "A continual learner can revisit every task in a fixed cycle. Even when all tasks admit a shared linear predictor, each new fit can partially erase earlier fits. How much forgetting can remain after many complete cycles?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><mi>C</mi><mo>&gt;</mo><mn>0</mn><mspace width=\"1em\"/><mi mathvariant=\"normal\">∀</mi><mi>T</mi><mo separator=\"true\">,</mo><mi>m</mi><mo separator=\"true\">,</mo><mi>d</mi><mo separator=\"true\">,</mo><msub><mi>X</mi><mn>1</mn></msub><mo separator=\"true\">,</mo><mo>…</mo><mo separator=\"true\">,</mo><msub><mi>X</mi><mi>T</mi></msub><mo separator=\"true\">,</mo><msub><mi>w</mi><mn>0</mn></msub><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mfrac><mn>1</mn><mi>T</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><mi mathvariant=\"normal\">∥</mi><msub><mi>X</mi><mi>i</mi></msub><msub><mi>w</mi><mrow><mi>m</mi><mi>T</mi></mrow></msub><msubsup><mi mathvariant=\"normal\">∥</mi><mn>2</mn><mn>2</mn></msubsup><mo>≤</mo><mi>C</mi><mtext> </mtext><mfrac><mi>T</mi><mi>m</mi></mfrac><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\exists C&gt;0\\quad \\forall T,m,d, X_1,\\ldots,X_T,w_0,\\qquad \\frac{1}{T}\\sum_{i=1}^{T}\\|X_i w_{mT}\\|_2^2\\le C\\,\\frac{T}{m}.</annotation></semantics></math>",
+    "meaning": "Does one universal constant C work for every admissible task sequence, dimension, starting parameter and cycle count? The rate would improve the dimension-independent upper bound from quadratic to linear dependence on the number of tasks at a fixed number of cycles. Here m counts full cycles, so k=mT counts individual fits. The 2022 worst-case lower bound has order T/m for m≥T≥3.",
+    "page": 9,
+    "paper": "cyclicforgetting",
+    "progress": [
+      {
+        "id": "FRL-501-E1",
+        "note": "With k=mT individual fits and m≥T≥3, the worst-case forgetting is at least T²/(24ek). Upper bounds depend on dimension or the square root of the cycle count. For symmetric cycle products the worst-case rate is already of order T/m.",
+        "page": 10,
+        "paper": "linearforgetting",
+        "where": "Theorem 11 (and Theorem 10 on p. 9)"
+      },
+      {
+        "id": "FRL-501-E2",
+        "note": "For each fixed collection of subspaces and initialization, the root mean squared distance to individual subspaces is o(1/√m) after m cycles. The asymptotic result does not quantify the uniform dependence on the number of tasks.",
+        "page": 15,
+        "paper": "projectionpolynomial",
+        "where": "Theorem 4.3, (4.29), and Remark 4.8 (p. 20)"
+      },
+      {
+        "id": "FRL-501-E3",
+        "note": "The authors prove a dimension-independent O(T²/m) bound for forgetting. Their separate O(T/m) estimate controls the difference between successive powers of the cycle product. They ask whether the latter rate also holds for forgetting.",
+        "page": 4,
+        "paper": "cyclicforgetting",
+        "where": "Theorem 1 and Lemma 2 (p. 5)"
+      },
+      {
+        "id": "FRL-501-E4",
+        "note": "The paper establishes dimension-independent expected forgetting rates for random orderings, including sampling without replacement. Its comparison table records the existing deterministic cyclic upper bound T³/k and lower bound T²/k, with k the number of individual fits.",
+        "page": 6,
+        "paper": "continualrandomrates",
+        "where": "Table 1 and Theorems 7–10 (pp. 7–8)"
+      },
+      {
+        "id": "FRL-501-E5",
+        "note": "An AI-assisted positive-contraction theorem gives the optimal inverse-iteration expected residual rate for randomized Kaczmarz and independent quadratic interpolation SGD.",
+        "page": 8,
+        "paper": "kaczmarzai",
+        "where": "Theorem 3.1 and Corollaries 3.2–3.3 (pp. 8–9)"
+      },
+      {
+        "id": "FRL-501-E6",
+        "note": "Geometry-dependent last-iterate residual bounds for classical cyclic single-row projections use matrix rank and normalized row correlations. General block projections and a uniform linear dependence on the number of tasks remain separate issues.",
+        "page": 3,
+        "paper": "classicalkaczmarz",
+        "where": "Theorem 1 and Section 1.2"
+      },
+      {
+        "id": "FRL-501-E7",
+        "note": "For independent random task draws the expected final forgetting in unregularized linear regression is O(1/k) after k individual fits, including loss on the actual observed tasks.",
+        "page": 19,
+        "paper": "interpolationforgetting",
+        "where": "Appendix A.2, Corollary 3 (pp. 19–20)"
+      }
+    ],
+    "related": [
+      "FRL-175",
+      "FRL-193",
+      "FRL-220",
+      "FRL-493"
+    ],
+    "revision": 1,
+    "setup": "Let T≥2, m≥1 and d≥1 be integers. Take T real matrices X_i with d columns, arbitrary positive row counts and Euclidean operator norm at most one. Use zero target labels for every task and a unit initial parameter w₀ in ℝᵈ. This is the normalized linear setting in which the shared solution has been translated to the origin. Fitting task i to convergence from parameter w replaces w by its orthogonal projection P_i w onto the kernel of X_i. Train in the fixed order 1,2,…,T for m complete cycles. Put w_{mT}=(P_T⋯P₁)^m w₀. Forgetting is the mean of the squared training residuals of this final parameter over the T tasks.",
+    "status": "Open question",
+    "tex": "\\exists C>0\\quad \\forall T,m,d, X_1,\\ldots,X_T,w_0,\\qquad \\frac{1}{T}\\sum_{i=1}^{T}\\|X_i w_{mT}\\|_2^2\\le C\\,\\frac{T}{m}.",
+    "title": "Can repeated task cycles achieve the optimal forgetting rate?",
+    "topic": "Learning theory",
+    "where": "Section 5, first question in Future Work",
+    "year": 2023
+  },
+  "source_versions": {
+    "classicalkaczmarz": "2026-09-25",
+    "continualrandomrates": "2026-01-01",
+    "cyclicforgetting": "2023-12",
+    "interpolationforgetting": "2026-10-18",
+    "kaczmarzai": "2026-06-28",
+    "linearforgetting": "2022-07",
+    "projectionpolynomial": "2023-04-17"
+  },
+  "sources": {
+    "classicalkaczmarz": {
+      "authors": [
+        "Runbo Yu",
+        "Jelena Diakonikolas"
+      ],
+      "edition": "arXiv 2609.32034v1",
+      "pages": 17,
+      "sha256": "b437d736858f341c32038c335a9c9045b474a2fa14a4fc776da1e240d6f1124a",
+      "title": "Tight Convergence Bounds for the Classical Kaczmarz Method",
+      "url": "https://arxiv.org/pdf/2609.32034v1",
+      "year": 2026
+    },
+    "continualrandomrates": {
+      "authors": [
+        "Itay Evron",
+        "Ran Levinstein",
+        "Matan Schliserman",
+        "Uri Sherman",
+        "Tomer Koren",
+        "Daniel Soudry",
+        "Nathan Srebro"
+      ],
+      "edition": "ALT 2026 · arXiv 2504.04579v3",
+      "pages": 50,
+      "sha256": "c699857fa35bff22f3c818b713ffddd52221ca651a571f74c6fed4cf1a38e30c",
+      "title": "From Continual Learning to SGD and Back: Better Rates for Continual Linear Models",
+      "url": "https://arxiv.org/pdf/2504.04579v3",
+      "year": 2026
+    },
+    "cyclicforgetting": {
+      "authors": [
+        "Halyun Jeong",
+        "Mark Kong",
+        "Deanna Needell",
+        "William Swartworth",
+        "Rachel Ward"
+      ],
+      "edition": "NeurIPS 2023",
+      "pages": 10,
+      "sha256": "5175a93e5319a4b4c098f00b9f58d646588aef1dda03e6af58932ea6971e2ecf",
+      "title": "Nearly Optimal Bounds for Cyclic Forgetting",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/d72ae75abaa70a3b19c5d4f436c680d1-Paper-Conference.pdf",
+      "year": 2023
+    },
+    "interpolationforgetting": {
+      "authors": [
+        "Matan Schliserman",
+        "Tomer Koren"
+      ],
+      "edition": "arXiv 2610.25469v1",
+      "pages": 23,
+      "sha256": "bba0d508171721b76738d6fb9ed4f5a4eedce665567fac3849d394706379f0b0",
+      "title": "Near-Optimal Last-Iterate Convergence of SGD in the Smooth Interpolation Regime",
+      "url": "https://arxiv.org/pdf/2610.25469v1",
+      "year": 2026
+    },
+    "kaczmarzai": {
+      "authors": [
+        "Michał Dereziński",
+        "Xiaoyu Dong"
+      ],
+      "edition": "arXiv 2606.29593v1",
+      "pages": 21,
+      "sha256": "9decd0b30f6ae45f37d01f9308ee27fc9fc931cc8e76476fed54e04163b8fa7f",
+      "title": "How AI settled the complexity of the oldest SGD algorithm",
+      "url": "https://arxiv.org/pdf/2606.29593v1",
+      "year": 2026
+    },
+    "linearforgetting": {
+      "authors": [
+        "Itay Evron",
+        "Edward Moroshko",
+        "Rachel Ward",
+        "Nathan Srebro",
+        "Daniel Soudry"
+      ],
+      "edition": "COLT 2022",
+      "pages": 52,
+      "sha256": "4cf08a11ae40b1422cf22143a774f0bb09a98360855b8ff275c151200984799a",
+      "title": "How catastrophic can catastrophic forgetting be in linear regression?",
+      "url": "https://proceedings.mlr.press/v178/evron22a/evron22a.pdf",
+      "year": 2022
+    },
+    "projectionpolynomial": {
+      "authors": [
+        "Simeon Reich",
+        "Rafał Zalas"
+      ],
+      "edition": "Numerical Algorithms 2023 · arXiv 2205.13843v2",
+      "pages": 24,
+      "sha256": "27a19d3ba529097c4e76683b304b5c66c28a85122cadbb7dc7721b45b7e2e867",
+      "title": "Polynomial Estimates for the Method of Cyclic Projections in Hilbert Spaces",
+      "url": "https://arxiv.org/pdf/2205.13843v2",
+      "year": 2023
+    }
+  }
+}

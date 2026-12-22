@@ -1,0 +1,145 @@
+{
+  "context": {
+    "label": "Earlier broad state-wise lower-bound question · December 2024 preprint, p. 7",
+    "url": "https://arxiv.org/pdf/2412.07057v1#page=7"
+  },
+  "edition": "2026.17",
+  "posed": "2024-12-09",
+  "question": {
+    "boundary": "This is a one-rollout-per-label benchmark with reward-free trajectory access. The broader query-only problem with free additional interaction, trajectory annotations, noisy expert labels and a value-based expert oracle have different information budgets.",
+    "id": "FRL-495",
+    "lead": "Online imitation learners can query an expert on selected visited states. How many individual action labels are necessary when each episode provides only one label and the return lost from one mistaken action is bounded by μ?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"script\">R</mi><mo stretchy=\"false\">(</mo><mi>N</mi><mo separator=\"true\">,</mo><mi>H</mi><mo separator=\"true\">,</mo><mi>B</mi><mo separator=\"true\">,</mo><mi>μ</mi><mo stretchy=\"false\">)</mo><mo>=</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi mathvariant=\"normal\">A</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">g</mi></mrow></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>M</mi><mo separator=\"true\">,</mo><mtext> </mtext><mi mathvariant=\"script\">B</mi><mo separator=\"true\">,</mo><mtext> </mtext><msup><mi>π</mi><mi>E</mi></msup></mrow></munder><mi mathvariant=\"double-struck\">E</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">[</mo><mi>J</mi><mo stretchy=\"false\">(</mo><msup><mi>π</mi><mi>E</mi></msup><mo stretchy=\"false\">)</mo><mo>−</mo><mi>J</mi><mo stretchy=\"false\">(</mo><msub><mover accent=\"true\"><mi>π</mi><mo stretchy=\"true\">^</mo></mover><mrow><mi mathvariant=\"normal\">A</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">g</mi></mrow></msub><mo stretchy=\"false\">)</mo><mo fence=\"true\">]</mo></mrow><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathcal R(N,H,B,\\mu)=\\inf_{\\mathrm{Alg}}\\sup_{M,\\,\\mathcal B,\\,\\pi^E}\\mathbb E\\!\\left[J(\\pi^E)-J(\\widehat\\pi_{\\mathrm{Alg}})\\right].</annotation></semantics></math>",
+    "meaning": "Determine the sharp minimax rate of the displayed risk, up to logarithmic factors, as a joint function of N, H, B and μ. The supremum ranges over the admissible models and experts, with the class supplied to each learner, and the expectation averages all training randomness and new-episode deployment randomness in the value. The authors initially asked for general state-wise lower bounds in 2024 and explicitly included general recoverability constants in their revised paper. The reward convention V−Q≤μ is the conventional expert-loss inequality used here to clarify the reversed sign printed in their later definition. The protocol and minimax functional are editorial specializations. One annotation after one fresh rollout is the unit of sample cost as in STAGGER, while the choice of the visited state is unrestricted. The case μ=1 and B=2 already has sharp horizon dependence. The unresolved target includes the general dependence on μ, class size and saturation across parameter regimes.",
+    "page": 16,
+    "paper": "stagger",
+    "progress": [
+      {
+        "id": "FRL-495-E1",
+        "note": "No-regret interactive imitation can control the cost of the policy by the expert's recovery cost and on-policy disagreement.",
+        "page": 5,
+        "paper": "dagger",
+        "where": "Theorems 4.1 and 4.2"
+      },
+      {
+        "id": "FRL-495-E2",
+        "note": "Active imitation learning can reduce the number of expert labels by using a simulator and reductions to active i.i.d. learning. That model permits additional unlabeled samples, and its guarantees depend on the active learner’s classification complexity.",
+        "page": 12,
+        "paper": "activeimitation",
+        "where": "Section 4.2, Theorem 2 and label-complexity discussion"
+      },
+      {
+        "id": "FRL-495-E3",
+        "note": "For active tabular learners with N≥|S|H and recoverability μ, the expected imitation-gap lower bound is of order min(μ, μ|S|H/N). The model permits complete trajectory feedback and uses a tabular policy class.",
+        "page": 6,
+        "paper": "valueinteraction",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-495-E4",
+        "note": "Theorem 2.2 proves the expected-gap lower bound Ω(H/N) for B=2 and μ=1, with known dynamics and feedback along whole trajectories. Theorem G.1 gives a related lower bound Ω(H/m) for a class of order m, μ=1 and expected budget of order m episodes containing expert queries, permitting extra unlabeled interaction.",
+        "page": 8,
+        "paper": "recover",
+        "where": "Theorem 2.2 on pp. 8–9 and Appendix G.1, Theorem G.1 on p. 58"
+      },
+      {
+        "id": "FRL-495-E5",
+        "note": "Under the intended reward recoverability sign, STAGGER achieves μH(log B + 2 log(1/δ))/N with probability at least 1−δ using one uniform state-time label per rollout. This yields an expected-gap upper benchmark O(min(H, μH(log B+1)/N)). The authors also identify the known μ=1 absorbing-state lower bound.",
+        "page": 5,
+        "paper": "stagger",
+        "where": "Theorem 3, pp. 4–5, and Appendix A lower-bound discussion, p. 16"
+      }
+    ],
+    "related": [
+      "FRL-021",
+      "FRL-032",
+      "FRL-494",
+      "FRL-038"
+    ],
+    "revision": 1,
+    "setup": "Let N,H≥1 and B≥2 be integers and let μ∈[1,H]. Consider finite H-step MDPs with unknown fixed initial and stationary transition laws and unknown deterministic stationary rewards in [0,1]. The learner knows H, B, μ, the finite state and action sets and a supplied class ℬ of B stationary deterministic policies containing the unknown expert πᴱ. Let J be expected undiscounted H-step return. For every state s, action a and time h, impose reward recoverability V_h^E(s)−Q_h^E(s,a)≤μ, where V^E is the remaining expected return of the expert and Q^E uses action a once before following the expert. In each of N rounds, choose any randomized behavior policy using all past observations, which may also depend on the current within-episode state-action history. Execute one fresh H-step rollout conditional on the chosen policy and past training history. After the rollout, select any one visited time index and receive the expert action at that state. Only learner actions affect the transitions. The learner observes no rewards, receives no expert actions before the end of each rollout and has no offline expert dataset or additional unlabeled rollouts. The final output may be a randomized time-dependent Markov policy or an episode-start mixture of Markov policies. Computation is unrestricted.",
+    "status": "Open question",
+    "tex": "\\mathcal R(N,H,B,\\mu)=\\inf_{\\mathrm{Alg}}\\sup_{M,\\,\\mathcal B,\\,\\pi^E}\\mathbb E\\!\\left[J(\\pi^E)-J(\\widehat\\pi_{\\mathrm{Alg}})\\right].",
+    "title": "What is the optimal number of single-state expert labels for imitation?",
+    "topic": "Learning theory",
+    "where": "Appendix A, Information-theoretic lower bounds, final paragraph",
+    "year": 2024
+  },
+  "source_versions": {
+    "activeimitation": "2014-12",
+    "dagger": "2011-04",
+    "recover": "2024-11-30",
+    "stagger": "2026-01-13",
+    "valueinteraction": "2021-12"
+  },
+  "sources": {
+    "activeimitation": {
+      "authors": [
+        "Kshitij Judah",
+        "Alan P. Fern",
+        "Thomas G. Dietterich",
+        "Prasad Tadepalli"
+      ],
+      "edition": "JMLR 2014, 15(120), 4105–4143",
+      "pages": 39,
+      "sha256": "bb55b1f810fff2249dc47e416278209dfa185767b20bcd39f008b6cbbdc52010",
+      "title": "Active Imitation Learning: Formal and Practical Reductions to I.I.D. Learning",
+      "url": "https://jmlr.org/papers/volume15/judah14a/judah14a.pdf",
+      "year": 2014
+    },
+    "dagger": {
+      "authors": [
+        "Stéphane Ross",
+        "Geoffrey J. Gordon",
+        "J. Andrew Bagnell"
+      ],
+      "edition": "AISTATS 2011",
+      "pages": 9,
+      "sha256": "17bdd6e049e64f09010b322f9e2d4fb5c744c33ff7ac99b4c4561e39bd9082a7",
+      "title": "A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning",
+      "url": "https://proceedings.mlr.press/v15/ross11a/ross11a.pdf",
+      "year": 2011
+    },
+    "recover": {
+      "authors": [
+        "Dylan J. Foster",
+        "Adam Block",
+        "Dipendra Misra"
+      ],
+      "edition": "arXiv 2407.15007v2",
+      "pages": 64,
+      "sha256": "ec9523a26118468fbd31b74ae0f8c6ca5670c454d7e97d8595b65ca1aee20089",
+      "title": "Is Behavior Cloning All You Need? Understanding Horizon in Imitation Learning",
+      "url": "https://arxiv.org/pdf/2407.15007v2",
+      "year": 2024
+    },
+    "stagger": {
+      "authors": [
+        "Yichen Li",
+        "Chicheng Zhang"
+      ],
+      "edition": "NeurIPS 2025, arXiv 2412.07057v3",
+      "pages": 41,
+      "sha256": "183d6f9362efc4d6732479b88db5e0bf95d1a9dee6923eac7117bb834c5e2ecc",
+      "title": "Interactive and Hybrid Imitation Learning: Provably Beating Behavior Cloning",
+      "url": "https://arxiv.org/pdf/2412.07057v3",
+      "year": 2026
+    },
+    "valueinteraction": {
+      "authors": [
+        "Nived Rajaraman",
+        "Yanjun Han",
+        "Lin F. Yang",
+        "Jingbo Liu",
+        "Jiantao Jiao",
+        "Kannan Ramchandran"
+      ],
+      "edition": "NeurIPS 2021",
+      "pages": 12,
+      "sha256": "38b8d860235b7e1f5056bbe665f6fac02df47c4528baf815de1fa7539d020110",
+      "title": "On the Value of Interaction and Function Approximation in Imitation Learning",
+      "url": "https://proceedings.neurips.cc/paper/2021/file/09dbc1177211571ef3e1ca961cc39363-Paper.pdf",
+      "year": 2021
+    }
+  }
+}

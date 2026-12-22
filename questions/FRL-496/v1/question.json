@@ -1,0 +1,107 @@
+{
+  "context": {
+    "label": "Original formulation · May 2024 preprint, p. 7",
+    "url": "https://arxiv.org/pdf/2405.06797v1#page=7"
+  },
+  "edition": "2026.17",
+  "posed": "2024-05-10",
+  "question": {
+    "boundary": "The reachable multigraph with its initial chance root is a genuine tree. Arbitrary state-graph merges, exponentially large unfoldings of compact DAGs, approximate responses, random utility perturbations and information-state-action expansion change the model. A related question concerns a randomized ordinary solver on fully observable games which need not be trees.",
+    "id": "FRL-496",
+    "lead": "Even if each player needs just two pure policies at equilibrium, could adding a best response each round take exponentially many rounds for every way of breaking ties?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><mi>c</mi><mo separator=\"true\">,</mo><msup><mi>c</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mo>&gt;</mo><mn>0</mn><mo separator=\"true\">,</mo><mtext> </mtext><mo stretchy=\"false\">(</mo><msub><mi>G</mi><mi>k</mi></msub><mo separator=\"true\">,</mo><msubsup><mi>π</mi><mrow><mn>1</mn><mo separator=\"true\">,</mo><mi>k</mi></mrow><mn>0</mn></msubsup><mo separator=\"true\">,</mo><msubsup><mi>π</mi><mrow><mn>2</mn><mo separator=\"true\">,</mo><mi>k</mi></mrow><mn>0</mn></msubsup><msub><mo stretchy=\"false\">)</mo><mrow><mi>k</mi><mo>≥</mo><mn>1</mn></mrow></msub><mspace width=\"1em\"/><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">g</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">l</mi><mtext> </mtext><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">h</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">s</mi></mrow></munder><msub><mi>τ</mi><mrow><msup><mi>c</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mi mathvariant=\"normal\">/</mi><mi>k</mi></mrow></msub><mo stretchy=\"false\">(</mo><msub><mi>G</mi><mi>k</mi></msub><mo separator=\"true\">;</mo><msubsup><mi>π</mi><mrow><mn>1</mn><mo separator=\"true\">,</mo><mi>k</mi></mrow><mn>0</mn></msubsup><mo separator=\"true\">,</mo><msubsup><mi>π</mi><mrow><mn>2</mn><mo separator=\"true\">,</mo><mi>k</mi></mrow><mn>0</mn></msubsup><mo stretchy=\"false\">)</mo><mo>≥</mo><msup><mn>2</mn><mrow><mi>c</mi><mi>k</mi></mrow></msup><mspace width=\"1em\"/><mtext>for all sufficiently large </mtext><mi>k</mi></mrow><annotation encoding=\"application/x-tex\">\\exists c,c&#x27;&gt;0,\\ (G_k,\\pi^0_{1,k},\\pi^0_{2,k})_{k\\ge1}\\quad\\inf_{\\mathrm{legal\\ choices}}\\tau_{c&#x27;/k}(G_k;\\pi^0_{1,k},\\pi^0_{2,k})\\ge 2^{ck}\\quad\\text{for all sufficiently large }k</annotation></semantics></math>",
+    "meaning": "Does such a family and choice of starting policies exist? The same starting pair in each game must work for every legal restricted-equilibrium and best-response selection, including selections that help the solver. This takes the tree-form branch of the authors’ question. The compactness, support, accuracy and action-count restrictions are editorial choices matched to their Theorem 3.5, and the initial policies are chosen by the lower-bound construction.",
+    "page": 7,
+    "paper": "stochasticoracle",
+    "progress": [
+      {
+        "id": "FRL-496-E1",
+        "note": "At inverse-linear accuracy, a zero-sum fully observable tree-form game with O(k) states and equilibrium support two can take exponentially many rounds when initial strategies and tie selections are adversarial.",
+        "page": 6,
+        "paper": "stochasticoracle",
+        "where": "Theorem 3.5"
+      },
+      {
+        "id": "FRL-496-E2",
+        "note": "For uniformly random starting policies, the authors establish exponential expected rounds in compact non-tree games with a pure equilibrium. The partially observed example has unique restricted equilibria and best responses along the run. The fully observed example requires adversarial best-response selection.",
+        "page": 3,
+        "paper": "stochasticoracle",
+        "where": "Theorems 3.2–3.3, pp. 3–4, and Table 1"
+      },
+      {
+        "id": "FRL-496-E3",
+        "note": "Adding information-state actions in an extensive-form restricted game can avoid the large worst-case iteration count of normal-form double oracle. This changes the population expansion rule.",
+        "page": 6,
+        "paper": "xdo",
+        "where": "Propositions 2–3"
+      },
+      {
+        "id": "FRL-496-E4",
+        "note": "The authors report logarithmic expected rounds for perturbed responses on two specific bigger-number matrix families, with the response and restricted-equilibrium selections analyzed there. These perturbations alter the algorithm.",
+        "page": 5,
+        "paper": "perturbedoracle",
+        "where": "Theorems 6–7, pp. 5–6"
+      }
+    ],
+    "related": [
+      "FRL-098",
+      "FRL-071",
+      "FRL-497",
+      "FRL-498"
+    ],
+    "revision": 1,
+    "setup": "In a finite two-player zero-sum stochastic game, each player observes a deterministic signal of the current nonterminal state and simultaneously chooses from a fixed finite nonempty action set. Only the terminal state pays, with opposite rational payoffs in [−1,1]. Each player maximizes expected payoff. Initial and transition laws are rational. Connect a chance root to each positive-mass initial state. For every joint action at each nonterminal state, draw one edge per positive-probability successor. Require the reachable multigraph to be a directed rooted tree, counting parallel edges separately. A pure policy maps the player’s observation history to an action, with arbitrary defaults on impossible histories. Each player independently draws one such policy from its mixture at the start. For each k require a game Gₖ with O(k) states, uniformly bounded action-set sizes, explicit rational game description of length bounded by a fixed polynomial in k, and an exact Nash equilibrium supported on at most two pure policies per player. Choose one specified pure initial policy for each player in each game. At every round of ordinary double oracle, select any exact mixed equilibrium of the normal form restricted to the current populations, then calculate an arbitrary exact pure best response in the full game for each player. Stop if neither player's unilateral improvement over its current equilibrium payoff exceeds ε. Otherwise admit both response policies and retain all previously admitted policies. Let τ be the first successful solving round, counting the initial call as round 1. All legal selections may use the entire game and past choices.",
+    "status": "Open question",
+    "tex": "\\exists c,c'>0,\\ (G_k,\\pi^0_{1,k},\\pi^0_{2,k})_{k\\ge1}\\quad\\inf_{\\mathrm{legal\\ choices}}\\tau_{c'/k}(G_k;\\pi^0_{1,k},\\pi^0_{2,k})\\ge 2^{ck}\\quad\\text{for all sufficiently large }k",
+    "title": "Can double oracle be slow on game trees even with the best tie-breaking?",
+    "topic": "Optimization",
+    "where": "Section 5, first question, tree-form case, with Table 1 p. 4 and Theorem 3.5 p. 6",
+    "year": 2024
+  },
+  "source_versions": {
+    "perturbedoracle": "2026-03-14",
+    "stochasticoracle": "2024-08",
+    "xdo": "2021-12"
+  },
+  "sources": {
+    "perturbedoracle": {
+      "authors": [
+        "Adam Dziwoki",
+        "Rostislav Horčík"
+      ],
+      "edition": "AAAI 2026",
+      "pages": 8,
+      "sha256": "48fb621fbe5dd3040d05734c6ad41850d4e21e42474f39f04630d3bbea9cc3ec",
+      "title": "Perturbing Best Responses in Zero-Sum Games",
+      "url": "https://ojs.aaai.org/index.php/AAAI/article/download/38731/42693",
+      "year": 2026
+    },
+    "stochasticoracle": {
+      "authors": [
+        "Brian Hu Zhang",
+        "Tuomas Sandholm"
+      ],
+      "edition": "IJCAI 2024",
+      "pages": 8,
+      "sha256": "0bd96065c131975c30b7ce93f7b6df12495198e1c0a22b06b3dbc00eb4889563",
+      "title": "Exponential Lower Bounds on the Double Oracle Algorithm in Zero-Sum Games",
+      "url": "https://ijcai.org/proceedings/2024/0336.pdf",
+      "year": 2024
+    },
+    "xdo": {
+      "authors": [
+        "Stephen McAleer",
+        "John Lanier",
+        "Kevin A. Wang",
+        "Pierre Baldi",
+        "Roy Fox"
+      ],
+      "edition": "NeurIPS 2021",
+      "pages": 12,
+      "sha256": "c4fe558b18d8038f4dad6207357d36bfe3b78d5256347e6b881a74144d221890",
+      "title": "XDO: A Double Oracle Algorithm for Extensive-Form Games",
+      "url": "https://papers.nips.cc/paper/2021/file/c2e06e9a80370952f6ec5463c77cbace-Paper.pdf",
+      "year": 2021
+    }
+  }
+}

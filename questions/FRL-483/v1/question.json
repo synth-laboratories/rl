@@ -1,0 +1,166 @@
+{
+  "context": {
+    "label": "Original formulation · May 2023 preprint, p. 22",
+    "url": "https://arxiv.org/pdf/2305.10282v1#page=22"
+  },
+  "edition": "2026.17",
+  "posed": "2023-05-17",
+  "question": {
+    "boundary": "The target removes the separate polynomial requirements on episode counts from the authors’ established upper bound. At σ=1 the coverage sets may be empty and only the fresh-episode requirement remains, which resembles reward-agnostic collection from scratch when the historical data carry little information. The distinctive cases have partial coverage of an optimal policy and unequal offline and fresh episode budgets.",
+    "id": "FRL-483",
+    "lead": "A dataset may already cover much of the behavior needed by an optimal policy. Can a learner use this data and collect additional episodes before seeing the reward, achieving the leading hybrid sample bounds even at small budgets?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>K</mi><mo>≥</mo><mi>C</mi><msup><mi>H</mi><mn>3</mn></msup><mi>S</mi><msubsup><mi>C</mi><mi>σ</mi><mo>∗</mo></msubsup><mo stretchy=\"false\">(</mo><msup><mi>π</mi><mo>∗</mo></msup><mo stretchy=\"false\">)</mo><msup><mi>ϵ</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup><msup><mi>L</mi><mi>p</mi></msup><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>K</mi><mrow><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">n</mi></mrow></msub><mo>≥</mo><mi>C</mi><msup><mi>H</mi><mn>3</mn></msup><mi>S</mi><mi>A</mi><mi>min</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><mi>H</mi><mi>σ</mi><mo separator=\"true\">,</mo><mn>1</mn><mo stretchy=\"false\">}</mo><msup><mi>ϵ</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup><msup><mi>L</mi><mi>p</mi></msup></mrow><annotation encoding=\"application/x-tex\">K\\ge C H^3S C_\\sigma^*(\\pi^*)\\epsilon^{-2}L^p,\\qquad K_{\\rm on}\\ge C H^3SA\\min\\{H\\sigma,1\\}\\epsilon^{-2}L^p</annotation></semantics></math>",
+    "meaning": "Is there one algorithm and universal constants C and p for which the output policy has expected return within ε of optimal from ρ with probability at least 1−δ on every instance, for every ε ∈ (0,H] and δ ∈ (0,1/2), whenever some Bellman-optimal π* and some σ with finite partial concentrability satisfy the two bounds? The learner is given S, A, H, the two episode budgets, ε and δ. It need not know the optimal policy, σ or the partial concentrability. Both collection budgets may be as small as the displayed bounds and positivity allow. The target is the leading two episode requirements of the authors’ Theorem 1 up to logarithmic factors, across the entire accuracy range. Fixing the reward independently of collection, allowing universal logarithmic powers, positive episode counts and unrestricted computation are editorial conventions.",
+    "page": 10,
+    "paper": "hybridrewardagnostic",
+    "progress": [
+      {
+        "id": "FRL-483-E1",
+        "note": "A hybrid method establishes the two leading episode requirements in the question with additional ε-independent polynomial thresholds on both episode counts.",
+        "page": 8,
+        "paper": "hybridrewardagnostic",
+        "where": "Theorem 1, equations (24a–b)"
+      },
+      {
+        "id": "FRL-483-E2",
+        "note": "In pure offline tabular learning, optimal full-range sample dependence is achievable under finite clipped single-policy concentrability. The available offline data must provide adequate coverage, with rewards available for policy planning.",
+        "page": 19,
+        "paper": "settleofflinevi",
+        "where": "Theorem 3"
+      },
+      {
+        "id": "FRL-483-E3",
+        "note": "In online tabular learning where rewards are available during exploration, the minimax episode dependence up to logarithms is attainable over the full accuracy range.",
+        "page": 5,
+        "paper": "onlinefullrange",
+        "where": "Theorem 1, equation (9)"
+      },
+      {
+        "id": "FRL-483-E4",
+        "note": "A reward-agnostic hybrid method for linear MDPs and its tabular special case use a partition-based coverage criterion and require a separate burn-in threshold. The stated partial single-policy coverage tradeoff is different.",
+        "page": 8,
+        "paper": "fineexcept",
+        "where": "Corollary 1 and following discussion"
+      },
+      {
+        "id": "FRL-483-E5",
+        "note": "For pure online reward-agnostic exploration with a reward class of polynomial cardinality, the leading H³SA/ε² upper bound still has an additional H⁴S²A/ε term, up to logarithms. This substantially improves the previous burn-in.",
+        "page": 4,
+        "paper": "improvedrewardagnostic",
+        "where": "Proposition 3.1 and Table 1 on p. 3"
+      },
+      {
+        "id": "FRL-483-E6",
+        "note": "Multi-reward RL with the finite reward list supplied before collection achieves a full-range rate without burn-in. The authors explicitly identify elimination of the reward-agnostic burn-in as a remaining question. Their theorem uses no offline coverage term.",
+        "page": 6,
+        "paper": "multirewardchen",
+        "where": "Theorem 1 and Section 6 on p. 10"
+      }
+    ],
+    "related": [
+      "FRL-035",
+      "FRL-160",
+      "FRL-482",
+      "FRL-434"
+    ],
+    "revision": 1,
+    "setup": "Consider an unknown finite tabular H-stage MDP with S states, A actions, stage-dependent transitions and an unknown initial law ρ. The learner receives K_off independent length-H state-action trajectories (s₁,a₁,…,s_H,a_H) generated by an unknown fixed mixture of deterministic Markov policies, with one logging policy sampled independently per episode. The learner may then adaptively collect K_on full online episodes from ρ. Both episode counts are positive integers. Only states and actions are observed during data collection. The learner may choose policies using the preceding episodes. A deterministic reward table r_h(s,a) ∈ [0,1], fixed independently of the sampling randomness, is revealed in full afterwards. The learner returns a policy without further data collection. For a deterministic policy π* that is optimal simultaneously at every state and stage, let d_h^{π*}(s,a) and d_h^{off}(s,a) be its population occupancy and the population occupancy under the offline mixture, respectively. For σ ∈ [0,1] define C_σ*(π*) by minimizing, over sets G_h of stage-h state-action pairs with (1/H)∑_h∑_{(s,a)∉G_h} d_h^{π*}(s,a) ≤ σ, the maximum ratio d_h^{π*}(s,a)/d_h^{off}(s,a) across all h and (s,a) ∈ G_h. Take 0/0 = 0, a positive numerator over zero as infinity, and the maximum of an empty set as zero. Write K = K_off + K_on and L = log(2SAHK/δ).",
+    "status": "Open question",
+    "tex": "K\\ge C H^3S C_\\sigma^*(\\pi^*)\\epsilon^{-2}L^p,\\qquad K_{\\rm on}\\ge C H^3SA\\min\\{H\\sigma,1\\}\\epsilon^{-2}L^p",
+    "title": "Can reward-agnostic hybrid RL eliminate its sample burn-in?",
+    "topic": "Exploration",
+    "where": "Section 5, discussion of the first limitation",
+    "year": 2023
+  },
+  "source_versions": {
+    "fineexcept": "2024-08-08",
+    "hybridrewardagnostic": "2023-12",
+    "improvedrewardagnostic": "2026-05-15",
+    "multirewardchen": "2026-09-29",
+    "onlinefullrange": "2025-04-29",
+    "settleofflinevi": "2024-03-08"
+  },
+  "sources": {
+    "fineexcept": {
+      "authors": [
+        "Kevin Tan",
+        "Wei Fan",
+        "Yuting Wei"
+      ],
+      "edition": "arXiv 2408.04526v1",
+      "pages": 37,
+      "sha256": "6805a4495fd67666b2d2d4f3778f13111f0a546107fd3bf050391775cd7f32f4",
+      "title": "Hybrid Reinforcement Learning Breaks Sample Size Barriers in Linear MDPs",
+      "url": "https://arxiv.org/pdf/2408.04526v1",
+      "year": 2024
+    },
+    "hybridrewardagnostic": {
+      "authors": [
+        "Gen Li",
+        "Wenhao Zhan",
+        "Jason D. Lee",
+        "Yuejie Chi",
+        "Yuxin Chen"
+      ],
+      "edition": "NeurIPS 2023",
+      "pages": 34,
+      "sha256": "ce695798e452b6edcba2477d9583f2b3197594d1e33b2fa0b7877f4a0106df29",
+      "title": "Reward-agnostic Fine-tuning: Provable Statistical Benefits of Hybrid Reinforcement Learning",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/ade04fd4f26263f86b47ffb535c4cafb-Paper-Conference.pdf",
+      "year": 2023
+    },
+    "improvedrewardagnostic": {
+      "authors": [
+        "Oran Ridel",
+        "Alon Cohen"
+      ],
+      "edition": "arXiv 2602.16363v2",
+      "pages": 28,
+      "sha256": "0994b8121f558c7f337afc07075677d7216b51cf32f1fb8710b63578e7a8a11f",
+      "title": "Improved Bounds for Reward-Agnostic and Reward-Free Exploration",
+      "url": "https://arxiv.org/pdf/2602.16363v2",
+      "year": 2026
+    },
+    "multirewardchen": {
+      "authors": [
+        "Zijun Chen",
+        "Zihan Zhang"
+      ],
+      "edition": "arXiv 2609.36486v1",
+      "pages": 42,
+      "sha256": "0e692571cba066c8c8e4202b952612ae8b60edd8783f2c724728f579a3d6c59d",
+      "title": "Optimal Multi-Reward Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2609.36486v1",
+      "year": 2026
+    },
+    "onlinefullrange": {
+      "authors": [
+        "Zihan Zhang",
+        "Yuxin Chen",
+        "Jason D. Lee",
+        "Simon S. Du"
+      ],
+      "edition": "arXiv 2307.13586v4",
+      "pages": 60,
+      "sha256": "e7bfd6e0f3c0bfc8b7f92bb6f148b663bbc43484db271465e2d69a08b96c0d36",
+      "title": "Settling the Sample Complexity of Online Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2307.13586v4",
+      "year": 2025
+    },
+    "settleofflinevi": {
+      "authors": [
+        "Gen Li",
+        "Laixi Shi",
+        "Yuxin Chen",
+        "Yuejie Chi",
+        "Yuting Wei"
+      ],
+      "edition": "arXiv 2204.05275v4",
+      "pages": 73,
+      "sha256": "8ec4c00cc1f8720f76ec8b0a67f1087a2931540ca823a4ffb9895e474db2efa5",
+      "title": "Settling the Sample Complexity of Model-Based Offline Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2204.05275v4",
+      "year": 2024
+    }
+  }
+}

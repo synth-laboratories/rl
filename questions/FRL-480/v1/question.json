@@ -1,0 +1,162 @@
+{
+  "context": {
+    "label": "Original formulation · June 2023 preprint, p. 25",
+    "url": "https://arxiv.org/pdf/2306.09746v1#page=25"
+  },
+  "edition": "2026.17",
+  "posed": "2023-06-16",
+  "question": {
+    "boundary": "The target concerns simultaneous batch updates from a continuously refreshed FIFO buffer and the last parameter iterate. The gain is held fixed as both replay sizes increase. Fresh-observation, fixed-dataset, reverse-order, diminishing-step and averaged-iterate results address other procedures. The off-policy and Q-learning extensions named by Lim and Lee are separate.",
+    "id": "FRL-480",
+    "lead": "A tabular temporal-difference learner can reduce its long-run prediction error by training on larger random batches from a larger replay buffer, even at a fixed learning rate. Can this also be guaranteed when the value function is represented by linear features?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi mathvariant=\"double-struck\">E</mi><mi mathvariant=\"normal\">∥</mi><msub><mi>θ</mi><mi>k</mi></msub><mo>−</mo><msub><mi>θ</mi><mo>∗</mo></msub><msubsup><mi mathvariant=\"normal\">∥</mi><mn>2</mn><mn>2</mn></msubsup><msup><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mrow><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mo>≤</mo><mi>C</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msup><mi>q</mi><mi>k</mi></msup><mi mathvariant=\"normal\">∥</mi><msub><mi>θ</mi><mn>0</mn></msub><mo>−</mo><msub><mi>θ</mi><mo>∗</mo></msub><msub><mi mathvariant=\"normal\">∥</mi><mn>2</mn></msub><mo>+</mo><msup><mi>B</mi><mrow><mo>−</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>4</mn></mrow></msup><mo>+</mo><msup><mi>L</mi><mrow><mo>−</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>4</mn></mrow></msup><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\bigl(\\mathbb E\\|\\theta_k-\\theta_*\\|_2^2\\bigr)^{1/2}\\le C\\bigl(q^k\\|\\theta_0-\\theta_*\\|_2+B^{-1/4}+L^{-1/4}\\bigr).</annotation></semantics></math>",
+    "meaning": "For every fixed admissible model and deterministic initial parameter, is there a positive step size threshold α₀ such that for every fixed α in (0,α₀] there are a positive C, q in (0,1) and positive integer thresholds B₀,L₀ for which the bound holds for all B≥B₀, L₀≤L≤B and k≥0? The threshold α₀ is independent of B,L. The constants C,q,B₀,L₀ may depend on the fixed model, initialization and step size and must be uniform in B,L,k. Lim and Lee explicitly ask to extend their tabular analysis to linear approximation. The displayed last-iterate root mean square bound is an editorial quantitative analogue of their Theorem 3.6(1), restricted to stationary on-policy data and formulated with arbitrary deterministic parameter initialization and a sufficiently small fixed gain chosen independently of buffer and batch sizes.",
+    "page": 13,
+    "paper": "limtdreplay",
+    "progress": [
+      {
+        "id": "FRL-480-E1",
+        "note": "Unprojected constant-step linear TD admits geometric mean-square convergence up to a remainder proportional to ατ, where τ is a mixing horizon for coefficient expectations. The theorem requires κ₁ατ+αγₘₐₓ≤0.05 and leaves the dependence on the replay process open.",
+        "page": 8,
+        "paper": "markovlsasrikant",
+        "where": "Theorem 7, equation (12), and Corollary 11, p. 12"
+      },
+      {
+        "id": "FRL-480-E2",
+        "note": "A rolling buffer has an augmented Markov representation that permits almost-sure critic and actor convergence under diminishing step-size and function-approximation assumptions in an average-reward setting.",
+        "page": 7,
+        "paper": "castrobuffer",
+        "where": "Theorems 2–3, Section 4"
+      },
+      {
+        "id": "FRL-480-E3",
+        "note": "Patil and coauthors identified analysis of linear TD with different replay strategies as future work before the Lim–Lee preprint. Their fixed-step tail-averaged linear TD theorem under independent observations has squared error with geometric initial decay and inverse-linear sampling error.",
+        "page": 2,
+        "paper": "patiltailtd",
+        "where": "Introduction, p. 2, and Theorem 1, equations (14)–(15), p. 5"
+      },
+      {
+        "id": "FRL-480-E4",
+        "note": "For Markov linear stochastic approximation, a sufficiently small product ατ_α ensures geometric Wasserstein convergence to a unique stationary law with variance of order ατ_α. This bound depends on the input mixing horizon and leaves uniform control at fixed gain under growing replay windows unresolved.",
+        "page": 8,
+        "paper": "markovlsabias",
+        "where": "Theorem 4.1, equations (4.2)–(4.4)"
+      },
+      {
+        "id": "FRL-480-E5",
+        "note": "For tabular on-policy TD, a stationary chain and bounded initial value table yield a squared last-iterate error bound with geometric decay and remainder terms of orders B⁻¹ᐟ², L⁻¹ᐟ², α/B and α/L at fixed model parameters. Its square root gives the displayed benchmark.",
+        "page": 10,
+        "paper": "limtdreplay",
+        "where": "Theorem 3.6(1), equation (15), pp. 10–11"
+      },
+      {
+        "id": "FRL-480-E6",
+        "note": "Multiscale replay gives finite-time projected Bellman solution guarantees for linear policy evaluation using deterministic spacing of active samples in a fixed buffer, epoch restarts and constrained iterates.",
+        "page": 15,
+        "paper": "nakulmultiscale",
+        "where": "Section 5.2, Corollary 3 and Algorithm 1"
+      }
+    ],
+    "related": [
+      "FRL-193",
+      "FRL-172",
+      "FRL-481",
+      "FRL-439"
+    ],
+    "revision": 1,
+    "setup": "Let (Sₖ) be a finite irreducible aperiodic Markov chain started in its stationary law, with bounded deterministic transition reward R(s,s′), discount γ in (0,1), and features φ(s) ∈ ℝᵈ of Euclidean norm at most one. Assume E[φ(S)φ(S)ᵀ] under the stationary law is positive definite. Let θ* be the unique solution of E[φ(S)(R(S,S′)+γφ(S′)ᵀθ*−φ(S)ᵀθ*)]=0, where (S,S′) is a stationary transition. Fix a deterministic initial θ₀ independent of the chain and replay randomness. Prefill the buffer with B consecutive transitions. At each subsequent step k, advance the chain once, replace the oldest transition by the new one, and draw L indices uniformly with replacement from the B entries. These indices use fresh independent randomness across iterations, independent of the environmental trajectory. With a constant step size α update θₖ₊₁=θₖ+(α/L)∑ⱼ φ(sⱼ)[R(sⱼ,s′ⱼ)+γφ(s′ⱼ)ᵀθₖ−φ(sⱼ)ᵀθₖ], using the L sampled entries simultaneously and no projection or iterate averaging.",
+    "status": "Open question",
+    "tex": "\\bigl(\\mathbb E\\|\\theta_k-\\theta_*\\|_2^2\\bigr)^{1/2}\\le C\\bigl(q^k\\|\\theta_0-\\theta_*\\|_2+B^{-1/4}+L^{-1/4}\\bigr).",
+    "title": "Can bigger buffers and batches make fixed-step linear TD arbitrarily accurate?",
+    "topic": "Learning theory",
+    "where": "Section 4, Conclusion, final sentence",
+    "year": 2023
+  },
+  "source_versions": {
+    "castrobuffer": "2022-07",
+    "limtdreplay": "2025-04-15",
+    "markovlsabias": "2023-08-21",
+    "markovlsasrikant": "2019-06",
+    "nakulmultiscale": "2026-01-04",
+    "patiltailtd": "2023-04"
+  },
+  "sources": {
+    "castrobuffer": {
+      "authors": [
+        "Shirli Di Castro Shashua",
+        "Shie Mannor",
+        "Dotan Di Castro"
+      ],
+      "edition": "ICML 2022",
+      "pages": 22,
+      "sha256": "e04dd2509e28e5ea3754e58f6e27d713f7d3c0d6d864ac77c5d223e599e6007d",
+      "title": "Analysis of Stochastic Processes through Replay Buffers",
+      "url": "https://proceedings.mlr.press/v162/di-castro22a/di-castro22a.pdf",
+      "year": 2022
+    },
+    "limtdreplay": {
+      "authors": [
+        "Han-Dong Lim",
+        "Donghwan Lee"
+      ],
+      "edition": "TMLR 2024, arXiv 2306.09746v2",
+      "pages": 27,
+      "sha256": "04395def389021dab41c3687cee2bbee7d932bcfd8ede33c295a293021dbc4d8",
+      "title": "Finite-Time Analysis of Temporal Difference Learning with Experience Replay",
+      "url": "https://arxiv.org/pdf/2306.09746v2",
+      "year": 2025
+    },
+    "markovlsabias": {
+      "authors": [
+        "Dongyan Huo",
+        "Yudong Chen",
+        "Qiaomin Xie"
+      ],
+      "edition": "arXiv 2210.00953v3 (first posted October 2022)",
+      "pages": 52,
+      "sha256": "9d386288315aeb81d617e2a8f935231ce47c45a0ceac9fd89506099b0d6104f2",
+      "title": "Bias and Extrapolation in Markovian Linear Stochastic Approximation with Constant Stepsizes",
+      "url": "https://arxiv.org/pdf/2210.00953v3",
+      "year": 2023
+    },
+    "markovlsasrikant": {
+      "authors": [
+        "R. Srikant",
+        "Lei Ying"
+      ],
+      "edition": "COLT 2019",
+      "pages": 28,
+      "sha256": "a05a314dcb8523745846be8d383945109c45816922fffc15a9758b43ece3c308",
+      "title": "Finite-Time Error Bounds for Linear Stochastic Approximation and TD Learning",
+      "url": "https://proceedings.mlr.press/v99/srikant19a/srikant19a.pdf",
+      "year": 2019
+    },
+    "nakulmultiscale": {
+      "authors": [
+        "Milind Nakul",
+        "Tianjiao Li",
+        "Ashwin Pananjady"
+      ],
+      "edition": "arXiv 2601.01502v1",
+      "pages": 45,
+      "sha256": "d488d15583e16c854b8643cc8d60830aad9bf53bd6da3de7478e8cccc1a1c047",
+      "title": "Multiscale replay: A robust algorithm for stochastic variational inequalities with a Markovian buffer",
+      "url": "https://arxiv.org/pdf/2601.01502v1",
+      "year": 2026
+    },
+    "patiltailtd": {
+      "authors": [
+        "Gandharv Patil",
+        "L.A. Prashanth",
+        "Dheeraj Nagaraj",
+        "Doina Precup"
+      ],
+      "edition": "AISTATS 2023",
+      "pages": 11,
+      "sha256": "0f77735a59a200fe82c610a65fb2294928beae6d8a4a6c7269b7703f34ff9de3",
+      "title": "Finite time analysis of temporal difference learning with linear function approximation: Tail averaging and regularisation",
+      "url": "https://proceedings.mlr.press/v206/patil23a/patil23a.pdf",
+      "year": 2023
+    }
+  }
+}
