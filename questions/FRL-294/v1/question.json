@@ -1,0 +1,125 @@
+{
+  "context": {
+    "label": "Original formulation · May 2024 arXiv v1, p. 9",
+    "url": "https://arxiv.org/pdf/2405.16668v1#page=9"
+  },
+  "edition": "2026.14",
+  "posed": "2024-05-26",
+  "question": {
+    "boundary": "Replacing the projected reward step with regularized optimization over the entire history changes the update.",
+    "id": "FRL-294",
+    "lead": "An imitation learner can use older rollouts to train its reward. Will using every batch at each reward step still make the learner match the expert on average?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mi>K</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>μ</mi><mo>∈</mo><mi mathvariant=\"script\">R</mi></mrow></munder><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>K</mi></munderover><mo stretchy=\"false\">[</mo><mi>J</mi><mo stretchy=\"false\">(</mo><msub><mi>π</mi><mi>E</mi></msub><mo separator=\"true\">,</mo><msub><mi>r</mi><mi>μ</mi></msub><mo stretchy=\"false\">)</mo><mo>−</mo><mi>J</mi><mo stretchy=\"false\">(</mo><msub><mi>π</mi><mi>k</mi></msub><mo separator=\"true\">,</mo><msub><mi>r</mi><mi>μ</mi></msub><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo><mo>→</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">K^{-1}\\sup_{\\mu\\in\\mathcal R}\\sum_{k=1}^K[J(\\pi_E,r_\\mu)-J(\\pi_k,r_\\mu)]\\to 0</annotation></semantics></math>",
+    "meaning": "Does the displayed convergence in probability hold for every fixed instance and B as the known number K of rounds increases? Here J is expected total reward from the reset law, with r_μ given by the stage-indexed table μ. A single reward table is used throughout the sum. The full reward box, initialization and count timing are editorial conventions. At a stage-wise state-action count n, fix the bonus from Shani et al., p. 13, by substituting KB total trajectories and failure probability 1/(K+1). The resulting bonus is √(4H²S log(3H²SABK(K+1))/max(1,n)). This substitution is an editorial convention for the batch setting.",
+    "page": 11,
+    "paper": "allpolicyreplay",
+    "progress": [
+      {
+        "id": "FRL-294-E1",
+        "note": "The paper reports sublinear regret for a window of recent policies growing more slowly than √K. Its stated bound leaves a gap when the window includes the entire history.",
+        "page": 8,
+        "paper": "allpolicyreplay",
+        "where": "Proposition 4.7 and Theorems 4.4–4.5 on p. 7"
+      },
+      {
+        "id": "FRL-294-E2",
+        "note": "Online apprenticeship learning gives square-root regret plus a demonstration error term. Its reward step uses estimated occupancy of the current policy under the fitted model.",
+        "page": 4,
+        "paper": "onlineapprentice",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-294-E3",
+        "note": "OPT-AIL trains the reward on every past loss by solving a regularized cumulative optimization and uses a different policy update.",
+        "page": 10,
+        "paper": "optail",
+        "where": "Section 5.1, Eq. (4)"
+      },
+      {
+        "id": "FRL-294-E4",
+        "note": "The optimistic policy update has sublinear policy regret for adversarial costs with full information. The proof controls the policy side of the game.",
+        "page": 13,
+        "paper": "onlineapprenticeproof",
+        "where": "Appendix A.3, count bonus and Lemma 4"
+      }
+    ],
+    "related": [
+      "FRL-083",
+      "FRL-081",
+      "FRL-295",
+      "FRL-192"
+    ],
+    "revision": 1,
+    "setup": "Use a finite H-stage Markov decision process with S states, A actions, a fixed reset law, unknown stage-dependent transitions and exact expert stage-wise state-action probabilities. Fix the known number K of rounds and a positive integer B of fresh episodes per round. All occupancies and reward tables have HSA stage-indexed coordinates. Start with a uniform policy π₀ and zero rewards. At round k collect B episodes under πₖ₋₁. Add η times the difference between expert occupancy and the mean stage-wise empirical occupancy of batches 1 through k to the previous reward table, then project onto ℛ=[0,1]^(HSA). Use the empirical transitions from all visits through round k, with uniform rows for unvisited pairs. Evaluate the action values of πₖ₋₁ using the updated reward, the count bonus and the capped recursion on p. 5. Update the policy by multiplying πₖ₋₁ by exp(σ times these action values) and normalizing at each stage and state, as in Eq. (4). Set η=√(SA/K) and σ=√(2 log A/(H²K)).",
+    "status": "Open question",
+    "tex": "K^{-1}\\sup_{\\mu\\in\\mathcal R}\\sum_{k=1}^K[J(\\pi_E,r_\\mu)-J(\\pi_k,r_\\mu)]\\to 0",
+    "title": "Can adversarial imitation reuse every past policy and still have vanishing regret?",
+    "topic": "Imitation learning",
+    "where": "Section 6, first full-history question. Definition 3.1 on p. 4 and Eqs. (3)–(5) on pp. 5–6 specify the regret and updates.",
+    "year": 2024
+  },
+  "source_versions": {
+    "allpolicyreplay": "2026-07-08",
+    "onlineapprentice": "2022-06",
+    "onlineapprenticeproof": "2021-12-29",
+    "optail": "2026-05-03"
+  },
+  "sources": {
+    "allpolicyreplay": {
+      "authors": [
+        "Yilei Chen",
+        "Vittorio Giammarino",
+        "James Queeney",
+        "Ioannis Ch. Paschalidis"
+      ],
+      "edition": "TMLR 2026, arXiv 2405.16668v2",
+      "pages": 24,
+      "sha256": "f110e6d21b82efdd5a9b8536616f070cf8cad8cdd4e0ad12e2652fbe08c8d380",
+      "title": "Provably Efficient Off-Policy Adversarial Imitation Learning with Convergence Guarantees",
+      "url": "https://arxiv.org/pdf/2405.16668v2",
+      "year": 2026
+    },
+    "onlineapprentice": {
+      "authors": [
+        "Lior Shani",
+        "Tom Zahavy",
+        "Shie Mannor"
+      ],
+      "edition": "AAAI 2022",
+      "pages": 9,
+      "sha256": "ea9dbaabd5038e4d68ff37175e1a07a0022d90854f0f695de40cf940893169c6",
+      "title": "Online Apprenticeship Learning",
+      "url": "https://cdn.aaai.org/ojs/20798/20798-13-24811-1-2-20220628.pdf",
+      "year": 2022
+    },
+    "onlineapprenticeproof": {
+      "authors": [
+        "Lior Shani",
+        "Tom Zahavy",
+        "Shie Mannor"
+      ],
+      "edition": "arXiv 2102.06924v2",
+      "pages": 25,
+      "sha256": "19a7f55f68a521d8a09ffb79ccdc06a87c2d0bf12d047f7e8ace006cee54d4c4",
+      "title": "Online Apprenticeship Learning",
+      "url": "https://arxiv.org/pdf/2102.06924v2",
+      "year": 2021
+    },
+    "optail": {
+      "authors": [
+        "Tian Xu",
+        "Zhilong Zhang",
+        "Zexuan Chen",
+        "Ruishuo Chen",
+        "Yihao Sun",
+        "Yang Yu"
+      ],
+      "edition": "arXiv 2605.01778v1",
+      "pages": 46,
+      "sha256": "4f4adb43ce8fe3aecf227c43ec1daad79ed594838e12a7cf63f88565df45cb2b",
+      "title": "Adversarial Imitation Learning with General Function Approximation: Theoretical Analysis and Practical Algorithms",
+      "url": "https://arxiv.org/pdf/2605.01778v1",
+      "year": 2026
+    }
+  }
+}

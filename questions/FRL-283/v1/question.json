@@ -1,0 +1,125 @@
+{
+  "context": {
+    "label": "Original formulation · June 2022, p. 12",
+    "url": "https://arxiv.org/pdf/2206.04282v1#page=12"
+  },
+  "edition": "2026.14",
+  "posed": "2022-06-09",
+  "question": {
+    "boundary": "Providing the true controllable coordinate set, intermediate resets or a small Bellman-complete function class would change the statistical problem.",
+    "id": "FRL-283",
+    "lead": "A game may contain many changing details that have no effect on the score or on the variables a player can control. Can an agent attain the usual square-root cumulative regret rate without being told which information matters?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">[</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><mo stretchy=\"false\">(</mo><msup><mi>J</mi><mo>∗</mo></msup><mo>−</mo><mi>J</mi><mo stretchy=\"false\">(</mo><msub><mi>π</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo fence=\"true\">]</mo></mrow><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><msup><mi>S</mi><mi>k</mi></msup><mo separator=\"true\">,</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>H</mi><mo separator=\"true\">,</mo><mi>k</mi><mo separator=\"true\">,</mo><msup><mi>η</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>d</mi><mo>+</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><msqrt><mi>T</mi></msqrt><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\mathbb E\\!\\left[\\sum_{t=1}^T(J^*-J(\\pi_t))\\right]\\le\\widetilde O\\!\\left(\\operatorname{poly}(S^k,A,H,k,\\eta^{-1},\\log(d+1))\\sqrt T\\right)</annotation></semantics></math>",
+    "meaning": "Does one algorithm satisfy this bound for every such model and training length T, with fixed polynomial powers? The source asks for square-root regret. Expected pseudo-regret with the same supplied reachability bound and polynomial parameter dependence gives an explicit reading. The learner may randomize its choice of stage-dependent policies acting on the full observed state. Every episode counts, computation is unrestricted and recovering an exact coordinate set is unnecessary.",
+    "page": 14,
+    "paper": "exogenousinformation",
+    "progress": [
+      {
+        "id": "FRL-283-E1",
+        "note": "ExoRL learns an ε-optimal policy with high probability using O(AS^(3k)H²(S^k+H²)k³ log(dSAH/δ)(ε⁻²+η⁻²)) episodes. The authors identify the T^(2/3) regret regime obtained by a naive conversion as the baseline to improve.",
+        "page": 12,
+        "paper": "exogenousinformation",
+        "where": "Theorem 4.1, Section 6, p. 14"
+      },
+      {
+        "id": "FRL-283-E2",
+        "note": "With a supplied Bellman-complete class, GOLF gets square-root high-probability regret with the controllable state count and logarithmic dependence on class size in the bound. The authors leave construction of a suitable complete class for the general exogenous block model open.",
+        "page": 11,
+        "paper": "coverage",
+        "where": "Corollary 6 and Proposition 5 on p. 10"
+      },
+      {
+        "id": "FRL-283-E3",
+        "note": "SimGolf yields polynomial PAC sample complexity for general stochastic exogenous block MDPs using only decoder realizability, but it relies on access to intermediate resets and establishes a final-policy guarantee.",
+        "page": 7,
+        "paper": "online",
+        "where": "Corollary 3.1"
+      },
+      {
+        "id": "FRL-283-E4",
+        "note": "EXAQ provides square-root high-probability regret in a model with a known controllable transition kernel and factorization. The bound depends on the number of exogenous states, which may be enormous in the question.",
+        "page": 5,
+        "paper": "partiallycontrollable",
+        "where": "Theorem 3 and Algorithm 2, Definition 1 on p. 3"
+      }
+    ],
+    "related": [
+      "FRL-155",
+      "FRL-221",
+      "FRL-284",
+      "FRL-285"
+    ],
+    "revision": 1,
+    "setup": "Consider an H-stage MDP with observed state in [S]^d and A actions. Its time-homogeneous dynamics factor across an unknown set I of at most k coordinates and its complement. The controllable part has an unknown stochastic kernel depending on its current state and the action, and an unknown deterministic reward in [0,1] depending only on its state and action. The remaining coordinates jointly follow an arbitrary unknown Markov kernel independent of the controllable state and action. The initial law factors across the two parts. The learner knows 1≤k≤d and η in (0,1] such that every positive maximal reach probability of a controllable state at any stage is at least η, with the maximum over stage-dependent Markov policies. The learner chooses a policy before drawing each fresh initial state, and observes states, actions and rewards. Write J(π) for expected total episode reward and J* for its maximum.",
+    "status": "Open question",
+    "tex": "\\mathbb E\\!\\left[\\sum_{t=1}^T(J^*-J(\\pi_t))\\right]\\le\\widetilde O\\!\\left(\\operatorname{poly}(S^k,A,H,k,\\eta^{-1},\\log(d+1))\\sqrt T\\right)",
+    "title": "Can a learner achieve square-root regret with unknown relevant state variables?",
+    "topic": "Exploration",
+    "where": "Section 6, Regret",
+    "year": 2022
+  },
+  "source_versions": {
+    "coverage": "2022-10-09",
+    "exogenousinformation": "2022-07",
+    "online": "2024-04-26",
+    "partiallycontrollable": "2026-03-03"
+  },
+  "sources": {
+    "coverage": {
+      "authors": [
+        "Tengyang Xie",
+        "Dylan J. Foster",
+        "Yu Bai",
+        "Nan Jiang",
+        "Sham M. Kakade"
+      ],
+      "edition": "arXiv 2210.04157v1",
+      "pages": 44,
+      "sha256": "c0c2963d61cff608d5564a1587fefe7bfa46c0e45746113f70d453318d9056d2",
+      "title": "The Role of Coverage in Online Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2210.04157v1",
+      "year": 2022
+    },
+    "exogenousinformation": {
+      "authors": [
+        "Yonathan Efroni",
+        "Dylan J. Foster",
+        "Dipendra Misra",
+        "Akshay Krishnamurthy",
+        "John Langford"
+      ],
+      "edition": "COLT 2022",
+      "pages": 66,
+      "sha256": "478ef6b20ff352702dbd0cfd7f10c9f82a68984277ae1876a8f41447b98cba33",
+      "title": "Sample-Efficient Reinforcement Learning in the Presence of Exogenous Information",
+      "url": "https://proceedings.mlr.press/v178/efroni22a/efroni22a.pdf",
+      "year": 2022
+    },
+    "online": {
+      "authors": [
+        "Zakaria Mhammedi",
+        "Dylan J. Foster",
+        "Alexander Rakhlin"
+      ],
+      "edition": "arXiv 2404.15417v2",
+      "pages": 69,
+      "sha256": "7d6f2ad7e9728acc6dbef6fd10c2935e07be83688b99d1c33c6038f5a7312f70",
+      "title": "The Power of Resets in Online Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2404.15417v2",
+      "year": 2024
+    },
+    "partiallycontrollable": {
+      "authors": [
+        "Davide Maran",
+        "Davide Salaorni",
+        "Marcello Restelli"
+      ],
+      "edition": "arXiv 2603.02862v1",
+      "pages": 29,
+      "sha256": "1ad2aa49b08d566734624e636e4490417e46f2f5871af08c7a576cf92bbb2351",
+      "title": "Learning in Markov Decision Processes with Exogenous Dynamics",
+      "url": "https://arxiv.org/pdf/2603.02862v1",
+      "year": 2026
+    }
+  }
+}

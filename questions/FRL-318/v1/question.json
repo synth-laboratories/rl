@@ -1,0 +1,87 @@
+{
+  "edition": "2026.14",
+  "posed": "2026-04-16",
+  "question": {
+    "boundary": "The learner uses the entire bounded-support class in the index, even when the particular true reward law has a finite support.",
+    "id": "FRL-318",
+    "lead": "An algorithm can have optimal mean regret while rare runs incur much more. A recent paper determines exact tail exponents for known finite reward alphabets but leaves a gap for arbitrary bounded distributions.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>T</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>∈</mo><msub><mi>D</mi><mi>γ</mi></msub><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo></mrow></munder><mfrac><mrow><mi>log</mi><mo>⁡</mo><mi>Pr</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><msub><mi>N</mi><mn>2</mn></msub><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo>&gt;</mo><mi>x</mi><mo stretchy=\"false\">)</mo></mrow><mrow><mi>log</mi><mo>⁡</mo><mi>x</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mi>c</mi></mrow><annotation encoding=\"application/x-tex\">\\lim_{T\\to\\infty}\\inf_{x\\in D_\\gamma(T)}\\frac{\\log\\Pr(N_2(T)&gt;x)}{\\log x}=-c</annotation></semantics></math>",
+    "meaning": "Does the formula hold for every such pair of laws and every γ∈(0,1)? Probability is over rewards and the prescribed learning rule. The two-arm restriction, fixed tie order and choice of the bounded-class lower-bound endpoint specify a precise reading of the authors’ open gap, with their order of infimum and limit. The exponent may be minus infinity, with log zero interpreted as minus infinity.",
+    "page": 7,
+    "paper": "regrettailgeneric",
+    "progress": [
+      {
+        "id": "FRL-318-E1",
+        "note": "For algorithms that attain the expected logarithmic regret coefficient over the given model class, the paper establishes a lower bound on the log-tail ratio in terms of the displayed KL ratio.",
+        "page": 5,
+        "paper": "regrettailgeneric",
+        "where": "Theorem 4.1, equation (5)"
+      },
+      {
+        "id": "FRL-318-E2",
+        "note": "KLinf-UCB for bounded support has a general upper bound with exponent −1 for the second-best arm, which need not equal the instance-specific lower-bound exponent.",
+        "page": 7,
+        "paper": "regrettailgeneric",
+        "where": "Theorem 4.5 and Corollary 4.7"
+      },
+      {
+        "id": "FRL-318-E3",
+        "note": "When the learner knows a finite reward alphabet, the corresponding KLinf-UCB rule exactly matches the model-specific exponent.",
+        "page": 8,
+        "paper": "regrettailgeneric",
+        "where": "Theorem 5.1"
+      },
+      {
+        "id": "FRL-318-E4",
+        "note": "Classical KL-UCB with a specified one-parameter exponential-family model attains a matching exponent, uniformly over thresholds in this deviation window.",
+        "page": 16,
+        "paper": "optimizedfragility",
+        "where": "Theorem 2, equation (18)"
+      }
+    ],
+    "related": [
+      "FRL-114",
+      "FRL-176",
+      "FRL-320",
+      "FRL-323"
+    ],
+    "revision": 1,
+    "setup": "Take two arms with independent sequences of independent, identically distributed rewards whose unknown laws ν₁ and ν₂ belong to L, the class of all probability laws on [0,1]. Their means μ₁ and μ₂ lie strictly between zero and one, with μ₁ larger. The learner knows L and pulls each arm once. After t total pulls it selects the arm with largest index, the supremum of x satisfying KLinf(ν̂ₐ,x) at most (log t+log log t)/Nₐ(t), using a fixed tie order. Here ν̂ₐ is its empirical law and Nₐ(t) its pull count. Define KLinf(q,x) as the infimum of KL(q,v) over v∈L with mean at least x. For γ∈(0,1), let Dγ(T)=[(log T)^(1+γ),(1−γ)T]. Let c be the infimum of KL(q,ν₁)/KLinf(q,μ₂) over q∈L with mean strictly below μ₂. Use natural logarithms.",
+    "status": "Open question",
+    "tex": "\\lim_{T\\to\\infty}\\inf_{x\\in D_\\gamma(T)}\\frac{\\log\\Pr(N_2(T)>x)}{\\log x}=-c",
+    "title": "What is the exact regret-tail exponent for bounded nonparametric bandits?",
+    "topic": "Learning theory",
+    "where": "Section 4.3 after Corollary 4.8 and Section 6, p. 8",
+    "year": 2026
+  },
+  "source_versions": {
+    "optimizedfragility": "2024-11-12",
+    "regrettailgeneric": "2026-04-16"
+  },
+  "sources": {
+    "optimizedfragility": {
+      "authors": [
+        "Lin Fan",
+        "Peter W. Glynn"
+      ],
+      "edition": "arXiv 2109.13595v8",
+      "pages": 68,
+      "sha256": "2516d7202407f16553e31bd7f5ae911c1817bbf1d23f160ce8501c11ce87ed64",
+      "title": "The Fragility of Optimized Bandit Algorithms",
+      "url": "https://arxiv.org/pdf/2109.13595v8",
+      "year": 2024
+    },
+    "regrettailgeneric": {
+      "authors": [
+        "Subhodip Panda",
+        "Shubhada Agrawal"
+      ],
+      "edition": "arXiv 2604.14876v1",
+      "pages": 21,
+      "sha256": "3b262836b676937189bf16d9d1c9e8c366b93e16c65eeb4c73f20d2bdfb8db6b",
+      "title": "Regret Tail Characterization of Optimal Bandit Algorithms with Generic Rewards",
+      "url": "https://arxiv.org/pdf/2604.14876v1",
+      "year": 2026
+    }
+  }
+}

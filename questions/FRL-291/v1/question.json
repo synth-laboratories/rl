@@ -1,0 +1,94 @@
+{
+  "edition": "2026.14",
+  "posed": "2026-12-12",
+  "question": {
+    "boundary": "Removing access to the simulator would also require finding informative states along the agent's own trajectory.",
+    "id": "FRL-291",
+    "lead": "An agent can learn optimal long-run control from simulated transitions by retaining multiple value estimates at different scales. The authors ask whether the same sample efficiency is possible with only a constant number of value tables.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>N</mi><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><mi>S</mi><mi>A</mi><mi>B</mi><mi mathvariant=\"normal\">/</mi><msup><mi>ε</mi><mn>2</mn></msup><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi>M</mi><mo>=</mo><mi>O</mi><mo stretchy=\"false\">(</mo><mi>S</mi><mi>A</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">N=\\widetilde O(SAB/\\varepsilon^2),\\qquad M=O(SA)</annotation></semantics></math>",
+    "meaning": "Can a single algorithm satisfy the policy and query guarantees with probability at least 1−δ and use O(SA) space throughout learning? N counts simulator queries and M counts stored scalar values, as in the paper’s storage model. The guarantee must hold uniformly for every stated model and every choice of optimal Bellman bias h* with span B≥1. The query bound permits logarithmic factors in S, A, B, 1/ε and 1/δ. Space permits only a universal constant factor. The source defines model-free learning by near-linear space in SA, so the linear-space target applies to this memory-based notion.",
+    "page": 17,
+    "paper": "luzhangmodelmemory",
+    "progress": [
+      {
+        "id": "FRL-291-E1",
+        "note": "A model-free algorithm uses the target sample rate for every accuracy without knowing the bias span. It retains a logarithmic number of value snapshots, raising the memory to order SA log(2B/ε).",
+        "page": 2,
+        "paper": "luzhangmodelmemory",
+        "where": "Theorem 2 and Table 2 on p. 4"
+      },
+      {
+        "id": "FRL-291-E2",
+        "note": "An adaptive model-free algorithm uses O(SA) space and achieves a leading sample term of order SA(B+1)/ε² times log(eSA/δ), plus a term of order SAκ²/ε up to logarithms. The Bellman condition number κ can be arbitrarily large at bounded bias span, leaving a gap for uniform sample bounds.",
+        "page": 10,
+        "paper": "sharpmodelaverage",
+        "where": "Theorem 6.1 and continuation on p. 11"
+      },
+      {
+        "id": "FRL-291-E3",
+        "note": "Empirical-model planning attains the optimal span-based sample rate up to logs without prior span knowledge. The fixed-accuracy guarantee is Theorem 2. Its empirical transition table can require order S²A storage.",
+        "page": 5,
+        "paper": "zurekspanagnostic",
+        "where": "Theorem 1 and Algorithm 1, with Theorem 2 on pp. 6–7"
+      }
+    ],
+    "related": [
+      "FRL-113",
+      "FRL-196",
+      "FRL-287",
+      "FRL-288"
+    ],
+    "revision": 1,
+    "setup": "Consider a finite time-homogeneous MDP with S states, A actions, known deterministic rewards in [0,1] and unknown transitions. The MDP is weakly communicating, with a communicating set and a possibly empty set transient under every stationary policy. Its optimal average reward ρ* is constant across states. Fix an optimal bias h* solving the average-reward Bellman equation and let B=max h*−min h*≥1. The learner receives ε,δ in (0,1), but has no bound on B. An adaptively chosen simulator query returns a fresh independent successor from the specified state and action. The learner must return a deterministic stationary policy whose long-run expected average reward is at least ρ*−ε from every initial state.",
+    "status": "Open question",
+    "tex": "N=\\widetilde O(SAB/\\varepsilon^2),\\qquad M=O(SA)",
+    "title": "Can average-reward learning attain the optimal sample rate with linear memory?",
+    "topic": "Learning theory",
+    "where": "Section 6, first open question, average-reward case, with Theorem 2 on p. 2 and model on pp. 4–5",
+    "year": 2026
+  },
+  "source_versions": {
+    "luzhangmodelmemory": "2026-12-12",
+    "sharpmodelaverage": "2026-12-01",
+    "zurekspanagnostic": "2025-07"
+  },
+  "sources": {
+    "luzhangmodelmemory": {
+      "authors": [
+        "Chenyu Lu",
+        "Zijun Chen",
+        "Zihan Zhang"
+      ],
+      "edition": "arXiv 2612.20059v1",
+      "pages": 24,
+      "sha256": "ee86d319ae67c0e1a72f457c4c10d3f47fc96ebb6ab7f85ffafe6cc25dfd1a58",
+      "title": "Optimal Model-Free Sample Complexity for Time-Homogeneous MDPs",
+      "url": "https://arxiv.org/pdf/2612.20059v1",
+      "year": 2026
+    },
+    "sharpmodelaverage": {
+      "authors": [
+        "Matthew Zurek",
+        "Yudong Chen"
+      ],
+      "edition": "arXiv 2612.02786v1",
+      "pages": 48,
+      "sha256": "2b5971d15de97eefb919ab1cad52c6448b3ef355d01a72231d5ee4f3f6dbf998",
+      "title": "Optimal Model-Free Learning in Average-Reward MDPs via Bellman Sharpness",
+      "url": "https://arxiv.org/pdf/2612.02786v1",
+      "year": 2026
+    },
+    "zurekspanagnostic": {
+      "authors": [
+        "Matthew Zurek",
+        "Yudong Chen"
+      ],
+      "edition": "COLT 2025 · PMLR 291",
+      "pages": 54,
+      "sha256": "b9b59faab135d207f1685c605276795a9282670fec6fae960e34db0e0113b92d",
+      "title": "Span-Agnostic Optimal Sample Complexity and Oracle Inequalities for Average-Reward RL",
+      "url": "https://raw.githubusercontent.com/mlresearch/v291/main/assets/zurek25a/zurek25a.pdf",
+      "year": 2025
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "edition": "2026.14",
+  "posed": "2026-12-17",
+  "question": {
+    "boundary": "Observing each visited loss separately permits the linear block estimator analyzed in Theorem 6.2. The target uses episode totals and allows changes to the estimator and the blocks.",
+    "id": "FRL-293",
+    "lead": "An efficient linear-bandit method learns from episode totals with a square-root regret rate in expectation. Can a method that accumulates observations in local blocks and directly updates the policy obtain a high-probability guarantee at the same episode rate?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence=\"true\">[</mo><msub><mi>R</mi><mi>K</mi></msub><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>H</mi><mo stretchy=\"false\">)</mo><msqrt><mi>K</mi></msqrt><mo stretchy=\"false\">)</mo><mo fence=\"true\">]</mo></mrow><mo>≥</mo><mn>1</mn><mo>−</mo><mi>δ</mi></mrow><annotation encoding=\"application/x-tex\">\\Pr\\!\\left[R_K\\le\\widetilde O(\\operatorname{poly}(d,H)\\sqrt K)\\right]\\ge1-\\delta</annotation></semantics></math>",
+    "meaning": "For every δ in (0,1), can block policy optimization give the displayed high-probability regret bound with a polynomial independent of state count? As an operational interpretation of Algorithm 2, feature regions at each layer are chosen from past data. For each region, episodes are processed in disjoint blocks. A region estimate contributes to policy scores only after its block ends. The estimator and block lengths may be chosen, and policies are evaluated at observed states using the scores. The explicit computational conventions are unit-cost feature evaluation and real arithmetic, with time polynomial in d,H,A,K and log(1/δ). The regret bound permits logarithmic confidence dependence.",
+    "page": 8,
+    "paper": "aggregatelevy",
+    "progress": [
+      {
+        "id": "FRL-293-E1",
+        "note": "A polynomial-time reduction to linear bandits gets expected regret of order d⁵H^(9/2)√K up to logarithms using only the trajectory and aggregate loss.",
+        "page": 3,
+        "paper": "linearrateregret",
+        "where": "Theorem 2.1"
+      },
+      {
+        "id": "FRL-293-E2",
+        "note": "Block policy optimization attains a high-probability square-root episode bound for tabular aggregate feedback. It also attains a high-probability square-root episode bound for linear models with individual losses observed at each visited state-action pair.",
+        "page": 8,
+        "paper": "aggregatelevy",
+        "where": "Theorems 6.1–6.2"
+      },
+      {
+        "id": "FRL-293-E3",
+        "note": "In a small linear model, the expected loss incurred before a state is reached can fall outside the feature span. Layerwise least squares on episode totals then reverses an action gap even in the population limit with well-conditioned features.",
+        "page": 63,
+        "paper": "aggregatelevy",
+        "where": "Proposition I.13"
+      }
+    ],
+    "related": [
+      "FRL-084",
+      "FRL-111",
+      "FRL-292",
+      "FRL-247"
+    ],
+    "revision": 1,
+    "setup": "An episodic linear Markov decision process has H disjoint standard Borel state layers, a fixed start and A finite actions. Known measurable features φ(s,a) in ℝᵈ have Euclidean norm at most one. At each layer h before H, the unknown transition kernel is φ(s,a)ᵀψₕ(ds′), where the vector of coordinatewise total variations has Euclidean norm at most √d. Episode k has losses φ(s,a)ᵀζₖ,ₕ in [0,1] with ‖ζₖ,ₕ‖₂≤√d. Transition measures are fixed and an oblivious adversary fixes all loss coefficients before play. The learner observes each state-action trajectory and its total loss. At any observed state it can evaluate the features for all actions. Regret R_K sums the expected losses of deployed Markov policies minus those of the best fixed Markov policy over K episodes.",
+    "status": "Open question",
+    "tex": "\\Pr\\!\\left[R_K\\le\\widetilde O(\\operatorname{poly}(d,H)\\sqrt K)\\right]\\ge1-\\delta",
+    "title": "Can block policy updates learn from one loss per episode with high probability?",
+    "topic": "Learning theory",
+    "where": "Section 7, Open problems, with Definition I.1 and Algorithm 2 on pp. 52–53",
+    "year": 2026
+  },
+  "source_versions": {
+    "aggregatelevy": "2026-12-17",
+    "linearrateregret": "2026-10-22"
+  },
+  "sources": {
+    "aggregatelevy": {
+      "authors": [
+        "Orin Levy",
+        "Aviv Rosenberg",
+        "Alon Cohen",
+        "Yishay Mansour"
+      ],
+      "edition": "arXiv 2611.36067v2",
+      "pages": 64,
+      "sha256": "f2ff1b10c69f477831a68b99927765dd749d034f964480acc22352300f566ac3",
+      "title": "Improved Regret in Adversarial MDPs via Model-Free Self-Normalized Policy Optimization",
+      "url": "https://arxiv.org/pdf/2611.36067v2",
+      "year": 2026
+    },
+    "linearrateregret": {
+      "authors": [
+        "Haolin Liu",
+        "Chen-Yu Wei",
+        "Hanbin Zhou"
+      ],
+      "edition": "arXiv 2610.30801v1",
+      "pages": 31,
+      "sha256": "c2c9f1ce7d68198197857bdc1c16e02bcbd1d2916722a2a1f474a1e4abb55e05",
+      "title": "A Computationally Efficient and Rate-Optimal Algorithm for Adversarial Linear MDPs with (Aggregate) Bandit Feedback",
+      "url": "https://arxiv.org/pdf/2610.30801v1",
+      "year": 2026
+    }
+  }
+}

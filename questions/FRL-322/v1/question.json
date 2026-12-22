@@ -1,0 +1,123 @@
+{
+  "context": {
+    "label": "Original formulation · October 2022 preprint, p. 12",
+    "url": "https://arxiv.org/pdf/2210.01376v1#page=12"
+  },
+  "edition": "2026.14",
+  "posed": "2022-10-04",
+  "question": {
+    "boundary": "Weakly observable graphs and losses chosen after seeing the current action change the model.",
+    "id": "FRL-322",
+    "lead": "Side observations let a bandit learner infer the losses of several actions each round. Can the learner exploit a low-loss best action with a reliable guarantee even against an adversary that reacts to earlier decisions?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><msub><mi>R</mi><mi>T</mi></msub><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><msqrt><mrow><mo stretchy=\"false\">(</mo><mi>κ</mi><mo>+</mo><mn>1</mn><mo stretchy=\"false\">)</mo><msub><mi>L</mi><mo>∗</mo></msub></mrow></msqrt><mo>+</mo><mo stretchy=\"false\">(</mo><mi>κ</mi><mo>+</mo><mi>m</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">}</mo><mo>≥</mo><mn>1</mn><mo>−</mo><mi>δ</mi></mrow><annotation encoding=\"application/x-tex\">\\Pr\\{R_T\\le\\widetilde O(\\sqrt{(\\kappa+1)L_*}+(\\kappa+m)^2)\\}\\ge 1-\\delta</annotation></semantics></math>",
+    "meaning": "Can one algorithm satisfy the bound for every such graph, supplied partition, horizon, δ and adaptive adversary without knowing L_*? Both L_* and R_T can be random. The constants are universal and the hidden factors are logarithmic in K, T and 1/δ. This version takes the authors’ proposed high-probability extension and retains the additive term and horizon convention of the earlier expected-regret theorem.",
+    "page": 12,
+    "paper": "graphprob",
+    "progress": [
+      {
+        "id": "FRL-322-E1",
+        "note": "For fixed undirected graphs where each action reveals its own loss, a high-probability small-loss guarantee is known against adaptive losses.",
+        "page": 19,
+        "paper": "graphsmallloss",
+        "where": "Theorem 4.6"
+      },
+      {
+        "id": "FRL-322-E2",
+        "note": "For strongly observable directed graphs and oblivious losses, an expected-regret bound has the displayed dependence on κ, m and best-arm loss, with an adaptive variant for unknown best-arm loss.",
+        "page": 9,
+        "paper": "smalllossgraphlee",
+        "where": "Theorem 4 and following paragraph on p. 10"
+      },
+      {
+        "id": "FRL-322-E3",
+        "note": "For general strongly observable graphs, the authors attain a high-probability worst-case rate depending on the independence number and horizon.",
+        "page": 10,
+        "paper": "graphprob",
+        "where": "Theorem 3"
+      },
+      {
+        "id": "FRL-322-E4",
+        "note": "An October 2026 AI-assisted preprint claims an expected-regret bound for oblivious losses of order √(αL_*)+α up to logarithmic factors, where α is the independence number. The claim uses neither advance knowledge of α nor of best-arm loss.",
+        "page": 14,
+        "paper": "firstordergraphs",
+        "where": "Theorem 4.3"
+      }
+    ],
+    "related": [
+      "FRL-109",
+      "FRL-167",
+      "FRL-179",
+      "FRL-323"
+    ],
+    "revision": 1,
+    "setup": "Take K≥2 arms, T≥2K rounds and a fixed known directed graph. Playing Iₜ incurs its loss and reveals exactly the losses at vertices j with edges Iₜ→j. Every vertex has a self-loop or receives an edge from every other vertex. The adversary chooses ℓₜ∈[0,1]^K before the current draw and may depend on previous actions. Let κ be the number of cliques in a supplied partition of the vertices with self-loops, with edges in both directions between each pair in a clique. The empty partition has κ=0. Let m count vertices without self-loops. Write L_* = min_i ∑ₜ ℓₜ,i and R_T = ∑ₜ ℓₜ,Iₜ − L_* for realized best-arm loss and regret. The learner knows T and δ∈(0,1).",
+    "status": "Open question",
+    "tex": "\\Pr\\{R_T\\le\\widetilde O(\\sqrt{(\\kappa+1)L_*}+(\\kappa+m)^2)\\}\\ge 1-\\delta",
+    "title": "Can feedback graphs give small-loss regret bounds with high probability?",
+    "topic": "Exploration",
+    "where": "Section 5, Conclusions and Open Problems",
+    "year": 2022
+  },
+  "source_versions": {
+    "firstordergraphs": "2026-10-29",
+    "graphprob": "2023-02",
+    "graphsmallloss": "2021-07-26",
+    "smalllossgraphlee": "2020-07"
+  },
+  "sources": {
+    "firstordergraphs": {
+      "authors": [
+        "Mengxiao Zhang",
+        "Yuheng Zhang",
+        "Haipeng Luo",
+        "Paul Mineiro"
+      ],
+      "edition": "arXiv 2610.40861v1",
+      "pages": 42,
+      "sha256": "04dfb42b6e6ef8cd0e4faca1e621bb848e9e3236c8d6d84244a232e368aa7677",
+      "title": "Near-Optimal First-Order Regret for Bandits with Feedback Graphs",
+      "url": "https://arxiv.org/pdf/2610.40861v1",
+      "year": 2026
+    },
+    "graphprob": {
+      "authors": [
+        "Haipeng Luo",
+        "Hanghang Tong",
+        "Mengxiao Zhang",
+        "Yuheng Zhang"
+      ],
+      "edition": "ALT 2023",
+      "pages": 27,
+      "sha256": "01ba37a45f6f95d06dcfbd274bcfa6198c5daa81c642200f6183533bfbc1f31d",
+      "title": "Improved High-Probability Regret for Adversarial Bandits with Time-Varying Feedback Graphs",
+      "url": "https://proceedings.mlr.press/v201/luo23a/luo23a.pdf",
+      "year": 2023
+    },
+    "graphsmallloss": {
+      "authors": [
+        "Thodoris Lykouris",
+        "Karthik Sridharan",
+        "Éva Tardos"
+      ],
+      "edition": "arXiv 1711.03639v5",
+      "pages": 46,
+      "sha256": "5933dab27c531eab2d88d4ddb155f2f56b02f7cb756fa5cfe65bb5bc27783d80",
+      "title": "Small-loss bounds for online learning with partial information",
+      "url": "https://arxiv.org/pdf/1711.03639v5",
+      "year": 2021
+    },
+    "smalllossgraphlee": {
+      "authors": [
+        "Chung-Wei Lee",
+        "Haipeng Luo",
+        "Mengxiao Zhang"
+      ],
+      "edition": "COLT 2020",
+      "pages": 49,
+      "sha256": "23f79a3d3bc02821acfaf33c6cc20bc1b2ab00f6c042afd87db4bd132904d528",
+      "title": "A Closer Look at Small-loss Bounds for Bandits with Graph Feedback",
+      "url": "https://proceedings.mlr.press/v125/lee20a/lee20a.pdf",
+      "year": 2020
+    }
+  }
+}

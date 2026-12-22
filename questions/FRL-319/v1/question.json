@@ -1,0 +1,91 @@
+{
+  "context": {
+    "label": "Earlier explicit formulation · NeurIPS 2022, supplement p. 28, Remark 1",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/82d3258eb58ceac31744a88005b7ddef-Supplemental-Conference.pdf#page=28"
+  },
+  "edition": "2026.14",
+  "posed": "2022-11",
+  "question": {
+    "boundary": "The algorithm draws fresh arms from a stationary reservoir and discards its whole current group upon a failed pairwise separation test.",
+    "id": "FRL-319",
+    "lead": "A learner keeps a group of arms from an unlimited supply and discards the group if it detects duplicate types. With two possible types this rule learns efficiently, but with more types rarely sampled inferior arms can delay detection.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>R</mi><mo stretchy=\"false\">(</mo><mi>n</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msub><mi>O</mi><mrow><mi>K</mi><mo separator=\"true\">,</mo><mi>α</mi><mo separator=\"true\">,</mo><mi>μ</mi><mo separator=\"true\">,</mo><mi>ν</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">R(n)=O_{K,\\alpha,\\mu,\\nu}(\\log n)</annotation></semantics></math>",
+    "meaning": "Let R(n) be the expected cumulative reward deficit across the first n total pulls relative to always obtaining mean μ₁. For every fixed allowed instance, does the displayed logarithmic bound hold for this horizon-free algorithm? Constants may depend on the reward laws ν, proportions, means and K. The fixed order for initialization and ties gives an operational convention. The authors ask both about discarding unsuitable groups within logarithmically many pulls and the full logarithmic regret rate.",
+    "page": 13,
+    "paper": "countablearms",
+    "progress": [
+      {
+        "id": "FRL-319-E1",
+        "note": "The exact nested-UCB algorithm for general K is guaranteed sublinear regret, with a leading logarithmic term plus a potentially larger o(n) remainder.",
+        "page": 18,
+        "paper": "countablearms",
+        "where": "Appendix B, Theorem 9"
+      },
+      {
+        "id": "FRL-319-E2",
+        "note": "The two-type version of nested UCB achieves logarithmic expected regret for arbitrary positive reservoir proportions and the stated reward assumptions.",
+        "page": 12,
+        "paper": "countablearms",
+        "where": "Theorem 8"
+      },
+      {
+        "id": "FRL-319-E3",
+        "note": "An explore-then-commit algorithm using the horizon achieves logarithmic fixed-instance regret with any finite number of types.",
+        "page": 11,
+        "paper": "countablearms",
+        "where": "Theorem 7"
+      },
+      {
+        "id": "FRL-319-E4",
+        "note": "With two arms of equal mean, UCB1 has a concentration bound for the fraction of pulls devoted to either arm, and this fraction converges in probability to one half. This property underlies analysis of the two-type reservoir learner.",
+        "page": 8,
+        "paper": "countablearmpre",
+        "where": "Theorem 4(i)–(ii), Section 4"
+      }
+    ],
+    "related": [
+      "FRL-050",
+      "FRL-144",
+      "FRL-318",
+      "FRL-321"
+    ],
+    "revision": 1,
+    "setup": "There are K hidden arm types, where K is at least three, with distinct unknown means μ₁,…,μ_K in descending order in [0,1] and unknown fixed positive type proportions αᵢ summing to one. The learner knows only K. Each new arm independently receives a hidden type from α. Conditional on types, the reward laws ν may vary across arms and pulls, with independent rewards in [0,1] and a fixed mean for each type. Run Algorithm 4. Each epoch queries K fresh arms, pulls each once, draws independent standard normals Z_ab for each unordered pair, and resets its local clock t. Put m equal to the lowest local pull count N_a. Discard all arms and restart if any pair has absolute difference |Z_ab+Σ_{j≤m}(X_aj−X_bj)| strictly below 4√(m log m). Otherwise pull the arm of highest sample mean plus √(2 log(t−1)/N_a), using a fixed tie order.",
+    "status": "Open question",
+    "tex": "R(n)=O_{K,\\alpha,\\mu,\\nu}(\\log n)",
+    "title": "Does nested UCB keep logarithmic regret with three or more hidden arm types?",
+    "topic": "Exploration",
+    "where": "Section 4.3, Technical issues with generalizing ALG3 to K types; Appendix B, Algorithm 4",
+    "year": 2022
+  },
+  "source_versions": {
+    "countablearmpre": "2020-12",
+    "countablearms": "2023-02"
+  },
+  "sources": {
+    "countablearmpre": {
+      "authors": [
+        "Anand Kalvit",
+        "Assaf Zeevi"
+      ],
+      "edition": "NeurIPS 2020",
+      "pages": 11,
+      "sha256": "a5a6c3c8e8c63a1bfdb3b7053010decd020ae3185aa790c4173a9ac4724bb92d",
+      "title": "From Finite to Countable-Armed Bandits",
+      "url": "https://papers.neurips.cc/paper_files/paper/2020/file/5dbc8390f17e019d300d5a162c3ce3bc-Paper.pdf",
+      "year": 2020
+    },
+    "countablearms": {
+      "authors": [
+        "Anand Kalvit",
+        "Assaf Zeevi"
+      ],
+      "edition": "ALT 2023",
+      "pages": 41,
+      "sha256": "2ff0ff8aeaaeed2b86d24eb185d3599357eb1a455b0964bd470a30fea7d9b958",
+      "title": "Complexity Analysis of a Countable-armed Bandit Problem",
+      "url": "https://proceedings.mlr.press/v201/kalvit23a/kalvit23a.pdf",
+      "year": 2023
+    }
+  }
+}

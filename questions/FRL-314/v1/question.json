@@ -1,0 +1,119 @@
+{
+  "context": {
+    "label": "Earlier explicit strict-improvement formulation · August 2023 preprint, p. 5",
+    "url": "https://arxiv.org/pdf/2308.12000v1#page=5"
+  },
+  "edition": "2026.14",
+  "posed": "2023-08-23",
+  "question": {
+    "boundary": "A stronger comparator can optimize its static allocation using the true means, posing a different optimality question.",
+    "id": "FRL-314",
+    "lead": "With two Bernoulli actions, no adaptive experiment can asymptotically improve upon equal allocation everywhere. The analogous answer for three or more Gaussian actions is different. Can adaptive allocation deliver a universal improvement for more than two Bernoulli actions?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∀</mi><mi>μ</mi><mtext>  </mtext><msub><mi>E</mi><mi>A</mi></msub><mo stretchy=\"false\">(</mo><mi>μ</mi><mo stretchy=\"false\">)</mo><mo>≥</mo><msub><mi>E</mi><mi>U</mi></msub><mo stretchy=\"false\">(</mo><mi>μ</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi mathvariant=\"normal\">∃</mi><msup><mi>μ</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mtext>  </mtext><msub><mi>E</mi><mi>A</mi></msub><mo stretchy=\"false\">(</mo><msup><mi>μ</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mo stretchy=\"false\">)</mo><mo>&gt;</mo><msub><mi>E</mi><mi>U</mi></msub><mo stretchy=\"false\">(</mo><msup><mi>μ</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\forall\\mu\\;E_A(\\mu)\\ge E_U(\\mu),\\qquad\\exists\\mu&#x27;\\;E_A(\\mu&#x27;)&gt;E_U(\\mu&#x27;)</annotation></semantics></math>",
+    "meaning": "For every fixed K of at least three, does some algorithm sequence A whose rules are independent of the unknown μ satisfy both inequalities? The exponent uses a lower limit over budgets, equivalent to an upper limit of reciprocal error complexity for positive rates. The original two-arm impossibility leaves this question for larger K.",
+    "page": 2,
+    "paper": "wanguniform",
+    "progress": [
+      {
+        "id": "FRL-314-E1",
+        "note": "With exactly two Bernoulli arms, no sampling and decision algorithm is at least as good as equal allocation everywhere and better somewhere.",
+        "page": 3,
+        "paper": "wanguniform",
+        "where": "Theorem 2.2 and Definition 2.1"
+      },
+      {
+        "id": "FRL-314-E2",
+        "note": "A December 2026 preprint rules out improvement over uniform allocation throughout the Bernoulli class for nonuniform fixed-weight permanent elimination schedules. It leaves unrestricted adaptive policies open.",
+        "page": 43,
+        "paper": "pengwudominance",
+        "where": "Theorem 7.3 and Section 7.5 on p. 45"
+      },
+      {
+        "id": "FRL-314-E3",
+        "note": "A preprint shows strict improvement of the exponent on every unique-best Gaussian instance of common known variance for K≥3 by batched elimination.",
+        "page": 8,
+        "paper": "imbensdominance",
+        "where": "Theorem 5 and Example 1"
+      },
+      {
+        "id": "FRL-314-E4",
+        "note": "For each configuration in a common natural exponential family, including Bernoulli, equal allocation mixed with a sufficiently small tracking fraction strictly improves the rate for K≥3. The admissible tracking fraction depends on the unknown instance.",
+        "page": 29,
+        "paper": "liwantracking",
+        "where": "Theorem 6 and its discussion"
+      }
+    ],
+    "related": [
+      "FRL-050",
+      "FRL-315",
+      "FRL-316",
+      "FRL-317"
+    ],
+    "revision": 1,
+    "setup": "Fix an integer K of at least three and K independent Bernoulli arms with unknown means μ∈(0,1)ᴷ and a unique best arm. For each integer budget T of at least K, a learner A_T knows K and T and adaptively chooses arms for T pulls, then recommends one arm. Let p_A(T,μ) be its error probability over rewards and learner randomness. For the algorithm sequence A, write E_A(μ)=liminf as T→∞ of −log p_A(T,μ)/T, with a zero error probability having infinite exponent. Uniform allocation U pulls the arms equally up to integer rounding and recommends an empirical best arm using a fixed label rule for ties.",
+    "status": "Open question",
+    "tex": "\\forall\\mu\\;E_A(\\mu)\\ge E_U(\\mu),\\qquad\\exists\\mu'\\;E_A(\\mu')>E_U(\\mu')",
+    "title": "Can adaptive sampling universally beat equal allocation with three or more Bernoulli arms?",
+    "topic": "Exploration",
+    "where": "Introduction, Open problem 1 and contribution (c)",
+    "year": 2023
+  },
+  "source_versions": {
+    "imbensdominance": "2025-06-05",
+    "liwantracking": "2026-12-01",
+    "pengwudominance": "2026-12-12",
+    "wanguniform": "2024-07"
+  },
+  "sources": {
+    "imbensdominance": {
+      "authors": [
+        "Guido Imbens",
+        "Chao Qin",
+        "Stefan Wager"
+      ],
+      "edition": "arXiv 2506.05329v1",
+      "pages": 15,
+      "sha256": "5895a2db8a684f597d6bd420a610a0bcd879c8acdabb2beb52f22d19f00cb7e4",
+      "title": "Admissibility of Completely Randomized Trials: A Large-Deviation Approach",
+      "url": "https://arxiv.org/pdf/2506.05329v1",
+      "year": 2025
+    },
+    "liwantracking": {
+      "authors": [
+        "Zaile Li",
+        "Yuchen Wan"
+      ],
+      "edition": "arXiv 2611.41669v2",
+      "pages": 63,
+      "sha256": "e1628a19c1a73735191ebfecdff6102bdc43b39138ac8261724951fb74cb07b5",
+      "title": "Large Deviations in Ranking and Selection: Limits and Value of Targeting Rate-Optimal Sample Allocations",
+      "url": "https://arxiv.org/pdf/2611.41669v2",
+      "year": 2026
+    },
+    "pengwudominance": {
+      "authors": [
+        "Qian Peng",
+        "Peiwei Wu"
+      ],
+      "edition": "Public preprint v1.0.0, Zenodo 25107168",
+      "pages": 51,
+      "sha256": "1971af6c0a7e1085307acbac631049799f6a534ce86e70953f1de4d82cc6b09c",
+      "title": "Universal Prices in Fixed-Budget Best-Arm Identification: Gaussian, Hyperbolic-Secant, and Tweedie Natural Exponential Families",
+      "url": "https://raw.githubusercontent.com/zxcipo753/fixed-budget-bai-universal-prices-nef/v1.0.0/main.pdf",
+      "year": 2026
+    },
+    "wanguniform": {
+      "authors": [
+        "Po-An Wang",
+        "Kaito Ariu",
+        "Alexandre Proutiere"
+      ],
+      "edition": "ICML 2024, PMLR 235",
+      "pages": 27,
+      "sha256": "1184d348d9d666307b466deab58ff1146bc3af98371ca7df5b9910a2b8a26d7d",
+      "title": "On Universally Optimal Algorithms for A/B Testing",
+      "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/wang24c/wang24c.pdf",
+      "year": 2024
+    }
+  }
+}

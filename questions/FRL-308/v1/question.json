@@ -1,0 +1,87 @@
+{
+  "context": {
+    "label": "Original formulation · October 2022 preprint, p. 2",
+    "url": "https://arxiv.org/pdf/2210.05982v1#page=2"
+  },
+  "edition": "2026.14",
+  "posed": "2022-10-12",
+  "question": {
+    "boundary": "Allowing the walker to query arbitrary nodes without traversing edges gives the ordinary random-access heap-selection problem.",
+    "id": "FRL-308",
+    "lead": "In a heap, few nodes may need inspection but moving between them can be costly. The authors ask whether the walker must sometimes travel farther than a constant times the requested rank, even with unrestricted memory.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><mi>A</mi><mspace width=\"1em\"/><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mi>T</mi></munder><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><msub><mi>C</mi><mi>A</mi></msub><mo stretchy=\"false\">(</mo><mi>T</mi><mo separator=\"true\">,</mo><mi>n</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo><mo>=</mo><mi>O</mi><mo stretchy=\"false\">(</mo><mi>n</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\exists A\\quad \\sup_T \\mathbb E[C_A(T,n)]=O(n)</annotation></semantics></math>",
+    "meaning": "This is the linear-travel version of the authors’ question about a superlinear lower bound without a space limit. Is there a single algorithm whose expected travel is bounded by one constant times n on every admissible heap and positive rank n? The expectation is over the walker’s own randomness.",
+    "page": 3,
+    "paper": "borstheap",
+    "progress": [
+      {
+        "id": "FRL-308-E1",
+        "note": "The authors give a randomized algorithm with expected travel O(n log³ n) and O(log n) memory for keys fixed in advance.",
+        "page": 7,
+        "paper": "borstheap",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-308-E2",
+        "note": "With at most g storage units, expected worst-case travel is at least a constant times n times the logarithm of n to base g+1. Storing one key or an O(log n)-bit integer costs one unit and the current position is free. This gives superlinear lower bounds under tight storage caps.",
+        "page": 21,
+        "paper": "borstheap",
+        "where": "Theorem 6"
+      },
+      {
+        "id": "FRL-308-E3",
+        "note": "The original search model on integer-key heaps had a Las Vegas algorithm with expected travel n exp(O(√log n)) and O(√log n) memory.",
+        "page": 2,
+        "paper": "karpbranchheap",
+        "where": "Section 1, Algorithm B guarantee"
+      }
+    ],
+    "related": [
+      "FRL-094",
+      "FRL-183",
+      "FRL-306",
+      "FRL-307"
+    ],
+    "revision": 1,
+    "setup": "A walker starts at the root of an infinite binary tree with a left and a right child at each node, and receives a positive integer n. The nodes carry distinct real keys, each child having a larger key than its parent. A node’s key is revealed on a visit. The walker can traverse one edge to a child or to its parent if it has one. The heap is fixed before the walker’s random draws. The walker may keep unrestricted memory and must terminate and return the exact nth smallest key with probability one on every input. Let C_A(T,n) count all edge traversals of algorithm A on heap T, including repetitions. Only travel is charged.",
+    "status": "Open question",
+    "tex": "\\exists A\\quad \\sup_T \\mathbb E[C_A(T,n)]=O(n)",
+    "title": "Can a walker find the nth smallest heap key with linear travel?",
+    "topic": "Exploration",
+    "where": "Section 1, paragraph before Motivation",
+    "year": 2022
+  },
+  "source_versions": {
+    "borstheap": "2024-11-05",
+    "karpbranchheap": "1986-10"
+  },
+  "sources": {
+    "borstheap": {
+      "authors": [
+        "Sander Borst",
+        "Daniel Dadush",
+        "Sophie Huiberts",
+        "Danish Kashaev"
+      ],
+      "edition": "Mathematical Programming 210 (2025)",
+      "pages": 22,
+      "sha256": "727e463549907bc47b08b504120b62b245c56fe5d1b1417e9dc713b19cc30c39",
+      "title": "A nearly optimal randomized algorithm for explorable heap selection",
+      "url": "https://link.springer.com/content/pdf/10.1007/s10107-024-02145-5.pdf",
+      "year": 2024
+    },
+    "karpbranchheap": {
+      "authors": [
+        "Richard M. Karp",
+        "Michael E. Saks",
+        "Avi Wigderson"
+      ],
+      "edition": "FOCS 1986",
+      "pages": 10,
+      "sha256": "3654b8f5b1eff9908c0a8caed0b87830e2df01f9a2cfd1ed8c66fe5a5374421e",
+      "title": "On a Search Problem Related to Branch-and-Bound Procedures",
+      "url": "https://www.math.ias.edu/~avi/PUBLICATIONS/MYPAPERS/KSW86/KSW86.pdf",
+      "year": 1986
+    }
+  }
+}

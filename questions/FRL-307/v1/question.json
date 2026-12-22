@@ -1,0 +1,87 @@
+{
+  "context": {
+    "label": "Original conjecture · December 2022 preprint, p. 3",
+    "url": "https://arxiv.org/pdf/2212.14220v1#page=3"
+  },
+  "edition": "2026.14",
+  "posed": "2022-12-29",
+  "question": {
+    "boundary": "A walker receiving incident edges and nearby predictions as it discovers vertices faces the paper’s separate online exploration problem.",
+    "id": "FRL-307",
+    "lead": "A route planner knows the map and receives a predicted distance to the goal at every vertex. The authors conjecture that the number of wrong predictions and the geometry of the map are enough to bound the additional travel.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">cost</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>G</mi><mo separator=\"true\">,</mo><mi>r</mi><mo separator=\"true\">,</mo><mi>g</mi><mo separator=\"true\">,</mo><mi>f</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>d</mi><mo stretchy=\"false\">(</mo><mi>r</mi><mo separator=\"true\">,</mo><mi>g</mi><mo stretchy=\"false\">)</mo><mo>+</mo><msup><mn>2</mn><mrow><mi>O</mi><mo stretchy=\"false\">(</mo><mi>α</mi><mo stretchy=\"false\">)</mo></mrow></msup><mi>e</mi></mrow><annotation encoding=\"application/x-tex\">\\operatorname{cost}(G,r,g,f)\\le d(r,g)+2^{O(\\alpha)}e</annotation></semantics></math>",
+    "meaning": "Can a deterministic planner, as in the preceding results, satisfy the bound for every graph, start, goal and prediction function with absolute constants in the exponent? The coefficient on d(r,g) is one. For fixed doubling dimension the extra travel would be linear in the number of wrong hints, independent of their magnitudes.",
+    "page": 4,
+    "paper": "banerjeegraphhint",
+    "progress": [
+      {
+        "id": "FRL-307-E1",
+        "note": "The full-map planner pays at most shortest-path distance plus a term quadratic in the number of wrong hints, times a factor exponential in the doubling dimension. Its tree bound is linear in that count times the maximum degree.",
+        "page": 18,
+        "paper": "banerjeegraphhint",
+        "where": "Theorem 4"
+      },
+      {
+        "id": "FRL-307-E2",
+        "note": "The planner on graphs with positive integer edge lengths pays shortest-path distance plus a term linear in the sum of absolute prediction errors, with a factor exponential in the doubling dimension. This sum can be much larger than the number of wrong hints even with unit edges.",
+        "page": 20,
+        "paper": "banerjeegraphhint",
+        "where": "Theorem 32"
+      },
+      {
+        "id": "FRL-307-E3",
+        "note": "If an unweighted graph embeds into a path with metric distortion ρ, the planner pays at most d(r,g)+O(ρe). Bounded doubling dimension alone allows the path-embedding distortion to grow with graph size.",
+        "page": 7,
+        "paper": "graphsearchlearning",
+        "where": "Lemma 10 and Appendix C, Lemma 24 on PDF page 28"
+      }
+    ],
+    "related": [
+      "FRL-092",
+      "FRL-093",
+      "FRL-306",
+      "FRL-308"
+    ],
+    "revision": 1,
+    "setup": "A finite connected undirected graph G has unit-length edges and shortest-path distance d. Its doubling dimension α is the least number such that each metric ball can be covered by at most 2^α balls of half its radius. A walker starts at r, knows G and receives an integer distance prediction f(v) for every vertex v. The goal g is hidden and recognized on a visit. Let e count the vertices v with f(v) unequal to d(v,g). The planner receives only the map, start and predictions. It pays one per edge traversal, including repeat traversals, until it reaches g. Computation time is unrestricted.",
+    "status": "Conjecture",
+    "tex": "\\operatorname{cost}(G,r,g,f)\\le d(r,g)+2^{O(\\alpha)}e",
+    "title": "Can each wrong distance hint add only a constant to goal-search travel?",
+    "topic": "Planning",
+    "where": "Section 1.1, paragraph after Theorem 4",
+    "year": 2022
+  },
+  "source_versions": {
+    "banerjeegraphhint": "2023-01",
+    "graphsearchlearning": "2024-02-27"
+  },
+  "sources": {
+    "banerjeegraphhint": {
+      "authors": [
+        "Siddhartha Banerjee",
+        "Vincent Cohen-Addad",
+        "Anupam Gupta",
+        "Zhouzi Li"
+      ],
+      "edition": "ITCS 2023",
+      "pages": 24,
+      "sha256": "16f952858baf7710b5136ebc6a99c03c4a7022796407c143ed7b0f517bd718e9",
+      "title": "Graph Searching with Predictions",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol251-itcs2023/LIPIcs.ITCS.2023.12/LIPIcs.ITCS.2023.12.pdf",
+      "year": 2023
+    },
+    "graphsearchlearning": {
+      "authors": [
+        "Adela Frances DePavia",
+        "Erasmo Tani",
+        "Ali Vakilian"
+      ],
+      "edition": "AISTATS 2024, PMLR 238",
+      "pages": 32,
+      "sha256": "08c01efa5008a369108d076d6631a23dea07eb42f9837cbc3715a5097a267589",
+      "title": "Learning-Based Algorithms for Graph Searching Problems",
+      "url": "https://proceedings.mlr.press/v238/depavia24a/depavia24a.pdf",
+      "year": 2024
+    }
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "edition": "2026.14",
+  "posed": "2017-07",
+  "question": {
+    "boundary": "Supplying a well-specified loss-prediction class and an online logarithmic-loss regression oracle changes the information and computational resources available to the learner.",
+    "id": "FRL-326",
+    "lead": "When a good decision policy almost always avoids losses, statistical learning can be much faster. Can an efficient contextual bandit learner exploit that property using an ordinary policy optimization oracle?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>T</mi></msub><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><mo stretchy=\"false\">(</mo><msubsup><mi>L</mi><mo>⋆</mo><mrow><mn>2</mn><mi mathvariant=\"normal\">/</mi><mn>3</mn></mrow></msubsup><mo>+</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>K</mi><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>N</mi><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">R_T=\\widetilde O((L_\\star^{2/3}+1)\\operatorname{poly}(K,\\log(N/\\delta)))</annotation></semantics></math>",
+    "meaning": "Can one algorithm guarantee this bound with probability at least 1 minus δ for every joint data distribution and finite policy class, subject to the specified oracle-efficiency condition? The tilde follows the source and hides logarithms in T, K and log(N/δ).",
+    "page": 2,
+    "paper": "firstorderquestion",
+    "progress": [
+      {
+        "id": "FRL-326-E1",
+        "note": "A classification oracle already suffices for statistically optimal stochastic contextual-bandit regret measured in the total number of rounds.",
+        "page": 2,
+        "paper": "monsterpolicyoracle",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-326-E2",
+        "note": "MYGA obtains a square-root small-loss expected regret bound with an explicit expert class. Its algorithm maintains policy weights and does not give the requested oracle efficiency.",
+        "page": 1,
+        "paper": "minorityfirstorder",
+        "where": "Theorem 1.1"
+      },
+      {
+        "id": "FRL-326-E3",
+        "note": "FastCB obtains first-order regret under realizability using online log-loss regression. The authors explicitly identify the remaining difference from Problem (Q2), which supplies only a policy optimization oracle.",
+        "page": 4,
+        "paper": "fastcbfirstorder",
+        "where": "Theorem 1, and oracle model discussion on page 2"
+      }
+    ],
+    "related": [
+      "FRL-084",
+      "FRL-108",
+      "FRL-327",
+      "FRL-328"
+    ],
+    "revision": 1,
+    "setup": "Let X be a context space, [K] a set of actions and Π a finite class of N policies from X to [K]. Each of T rounds draws (x_t, ℓ_t) independently from the same unknown distribution, with ℓ_t in [0,1]^K. The learner sees x_t, chooses a_t and sees only ℓ_t(a_t). Define π* to minimize expected loss over Π, L* = T E[ℓ(π*(x))] and R_T = Σ_t(ℓ_t(a_t) − ℓ_t(π*(x_t))). Supply L* in advance, as in the original question, and let δ∈(0,1) be the confidence parameter. An oracle returns a policy minimizing total loss on any supplied context and loss-vector dataset. The runtime, including oracle calls but excluding time spent inside the oracle, must be polynomial in T, K and log N. The learner is given no realizable loss-prediction class.",
+    "status": "Open question",
+    "tex": "R_T=\\widetilde O((L_\\star^{2/3}+1)\\operatorname{poly}(K,\\log(N/\\delta)))",
+    "title": "Can a classification oracle exploit small losses in contextual bandits?",
+    "topic": "Learning theory",
+    "where": "Section 2, Problem (Q2) and footnote 2",
+    "year": 2017
+  },
+  "source_versions": {
+    "fastcbfirstorder": "2021-12",
+    "firstorderquestion": "2017-07",
+    "minorityfirstorder": "2018-07",
+    "monsterpolicyoracle": "2014-06"
+  },
+  "sources": {
+    "fastcbfirstorder": {
+      "authors": [
+        "Dylan J. Foster",
+        "Akshay Krishnamurthy"
+      ],
+      "edition": "NeurIPS 2021",
+      "pages": 13,
+      "sha256": "cf50bb5bd1644f75c7e7420b0507c0c8f8560b5f3534351d4f26a5d798299789",
+      "title": "Efficient First-Order Contextual Bandits: Prediction, Allocation, and Triangular Discrimination",
+      "url": "https://proceedings.neurips.cc/paper/2021/file/9d684c589d67031a627ad33d59db65e5-Paper.pdf",
+      "year": 2021
+    },
+    "firstorderquestion": {
+      "authors": [
+        "Alekh Agarwal",
+        "Akshay Krishnamurthy",
+        "John Langford",
+        "Haipeng Luo",
+        "Robert E. Schapire"
+      ],
+      "edition": "COLT 2017 · PMLR 65",
+      "pages": 4,
+      "sha256": "bc46e6be474a2ff6a20b37bfabb7d41beea14eea2dfe249a7b93a62bea0009ee",
+      "title": "Open Problem: First-Order Regret Bounds for Contextual Bandits",
+      "url": "https://proceedings.mlr.press/v65/agarwal17a/agarwal17a.pdf",
+      "year": 2017
+    },
+    "minorityfirstorder": {
+      "authors": [
+        "Zeyuan Allen-Zhu",
+        "Sébastien Bubeck",
+        "Yuanzhi Li"
+      ],
+      "edition": "ICML 2018 · PMLR 80",
+      "pages": 9,
+      "sha256": "958abeb7618f6f37e812ede5c486fea39dd37183dbfa3d924159c1ce9ee63b0f",
+      "title": "Make the Minority Great Again: First-Order Regret Bound for Contextual Bandits",
+      "url": "https://proceedings.mlr.press/v80/allen-zhu18b/allen-zhu18b.pdf",
+      "year": 2018
+    },
+    "monsterpolicyoracle": {
+      "authors": [
+        "Alekh Agarwal",
+        "Daniel Hsu",
+        "Satyen Kale",
+        "John Langford",
+        "Lihong Li",
+        "Robert E. Schapire"
+      ],
+      "edition": "ICML 2014 · PMLR 32",
+      "pages": 9,
+      "sha256": "0cc30e9aa6d5696943952535d6ae69bf25ed45dfae08299796a9cd6479a9d87b",
+      "title": "Taming the Monster: A Fast and Simple Algorithm for Contextual Bandits",
+      "url": "https://proceedings.mlr.press/v32/agarwalb14.pdf",
+      "year": 2014
+    }
+  }
+}

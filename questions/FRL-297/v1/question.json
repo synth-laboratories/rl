@@ -1,0 +1,103 @@
+{
+  "edition": "2026.14",
+  "posed": "2026-10-14",
+  "question": {
+    "boundary": "Agreement on the final winning arm allows earlier comparison choices to differ.",
+    "id": "FRL-297",
+    "lead": "A preference learner may repeatedly choose which two candidate policies to compare. Even with the same seed, different judgments can change which policies it compares next.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><msub><mi>R</mi><mi>T</mi></msub><mo stretchy=\"false\">]</mo><mo>≤</mo><msub><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mi>γ</mi></msub><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mfrac><mrow><msup><mi>K</mi><mn>2</mn></msup><msub><mi>H</mi><mi mathvariant=\"normal\">p</mi></msub></mrow><msup><mi>ρ</mi><mn>2</mn></msup></mfrac><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\mathbb E[R_T]\\le \\widetilde O_{\\gamma}\\!\\left(\\frac{K^2 H_{\\mathrm p}}{\\rho^2}\\right)</annotation></semantics></math>",
+    "meaning": "For each known γ greater than one, can a single algorithm obtain this bound uniformly for all admissible matrices, K ≥ 2, T ≥ K and ρ in [1/(2T),1)? The rate uses the authors’ gap complexity and the parameter range of Theorem 3.2. Constants may depend on γ, and the bound suppresses polylogarithmic factors in K, T and 1/ρ.",
+    "page": 8,
+    "paper": "replicableduels",
+    "progress": [
+      {
+        "id": "FRL-297-E1",
+        "note": "RepBTM eliminates one arm at a time under relaxed transitivity. Its expected regret is bounded by γ⁸K⁴H_p/ρ² up to logarithms, with the full agreement guarantee.",
+        "page": 5,
+        "paper": "replicableduels",
+        "where": "Theorem 3.2"
+      },
+      {
+        "id": "FRL-297-E2",
+        "note": "Simultaneous elimination achieves K²H_p/ρ² up to logarithms under strong transitivity and the triangle inequality on triples containing the best arm.",
+        "page": 6,
+        "paper": "replicableduels",
+        "where": "Theorem 3.4"
+      },
+      {
+        "id": "FRL-297-E3",
+        "note": "With fixed numerical reward distributions and a unique best arm, joint elimination bounds expected regret by K times inverse-gap complexity divided by ρ², up to logarithms.",
+        "page": 9,
+        "paper": "replicationcost",
+        "where": "Theorem 7"
+      },
+      {
+        "id": "FRL-297-E4",
+        "note": "When the transitivity and triangle conditions hold for triples containing the best arm, the original Beat the Mean analysis gives a gap-dependent logarithmic regret bound on mistake-free runs. Its guarantee concerns regret and winner identification.",
+        "page": 4,
+        "paper": "beatthemean",
+        "where": "Theorem 1 and Corollary 1"
+      }
+    ],
+    "related": [
+      "FRL-118",
+      "FRL-229",
+      "FRL-296",
+      "FRL-256"
+    ],
+    "revision": 1,
+    "setup": "There are K arms with an unknown strict preference order. Label them by rank for analysis and set Δᵢⱼ=Pᵢⱼ−1/2, where the win probabilities are in (0,1), better-ranked arms win with probability above 1/2, and opposite probabilities sum to one. For every rank-ordered triple i,j,k, require max(Δᵢⱼ,Δⱼₖ) ≤ γΔᵢₖ and Δᵢₖ ≤ Δᵢⱼ+Δⱼₖ. At each round up to the known horizon T, choose an ordered pair and receive an independent Bernoulli outcome conditional on the chosen pair of distinct arms. Self-duels have known win probability 1/2 and carry no information about the order. Two runs with the same random seed and independent feedback must select identical ordered pairs throughout with probability at least 1−ρ. Regret R_T sums (Δ₁ᵢ+Δ₁ⱼ)/2 over the chosen pairs. Let H_p=∑_{i=2}^K 1/Δ₁ᵢ.",
+    "status": "Open question",
+    "tex": "\\mathbb E[R_T]\\le \\widetilde O_{\\gamma}\\!\\left(\\frac{K^2 H_{\\mathrm p}}{\\rho^2}\\right)",
+    "title": "Can weaker preference transitivity keep the cost of replicable duels quadratic?",
+    "topic": "Learning theory",
+    "where": "Section 6, first open question. See the Open Problem on p. 3 and Remark 3.3 on p. 7.",
+    "year": 2026
+  },
+  "source_versions": {
+    "beatthemean": "2011-06",
+    "replicableduels": "2026-10-14",
+    "replicationcost": "2026-12-01"
+  },
+  "sources": {
+    "beatthemean": {
+      "authors": [
+        "Yisong Yue",
+        "Thorsten Joachims"
+      ],
+      "edition": "ICML 2011",
+      "pages": 8,
+      "sha256": "76fd58c4bc8090b122692c7cb30ded40dcb963feb26f773b111648c3758d37b3",
+      "title": "Beat the Mean Bandit",
+      "url": "https://icml.cc/2011/papers/200_icmlpaper.pdf",
+      "year": 2011
+    },
+    "replicableduels": {
+      "authors": [
+        "Rohan Deb",
+        "Aadirupa Saha",
+        "Udaya Ghai",
+        "Karan Singh",
+        "Arindam Banerjee"
+      ],
+      "edition": "arXiv 2610.20908v1",
+      "pages": 40,
+      "sha256": "a2d2ea1d5ad7408e00d4c73ce67171999a72bfebf15242c9e51ba818410e3021",
+      "title": "Replicable Dueling Bandits",
+      "url": "https://arxiv.org/pdf/2610.20908v1",
+      "year": 2026
+    },
+    "replicationcost": {
+      "authors": [
+        "Rohan Deb",
+        "Arindam Banerjee"
+      ],
+      "edition": "arXiv 2612.00944v1",
+      "pages": 28,
+      "sha256": "d85e01ba5b726e30fd8a4e1b94d1df4e95ba38702e6fca0f05e164ffe50cdd5c",
+      "title": "The Cost of Replicability in Stochastic Bandits",
+      "url": "https://arxiv.org/pdf/2612.00944v1",
+      "year": 2026
+    }
+  }
+}

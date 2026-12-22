@@ -1,0 +1,116 @@
+{
+  "edition": "2026.14",
+  "posed": "2026-10-29",
+  "question": {
+    "boundary": "When total episode reward is capped at one, a newer lower bound rules out uniform O(√SAK) regret even beyond any burn-in depending only on the model dimensions. Here individual rewards are bounded by one and an episode can pay up to H.",
+    "id": "FRL-287",
+    "lead": "When a transition law is shared across the stages of an episode, samples from one stage can inform decisions at other stages. The remaining question is whether this sharing yields the exact minimax leading regret rate.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mi>M</mi></munder><msub><mi mathvariant=\"double-struck\">E</mi><mi>M</mi></msub><msub><mi>R</mi><mi>K</mi></msub><mo>=</mo><mi>O</mi><mo stretchy=\"false\">(</mo><mi>H</mi><msqrt><mrow><mi>S</mi><mi>A</mi><mi>K</mi></mrow></msqrt><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\sup_M\\mathbb E_M R_K=O(H\\sqrt{SAK})</annotation></semantics></math>",
+    "meaning": "Does there exist an algorithm, a universal constant C and a polynomial threshold p(S,A,H) such that the displayed expected-regret bound holds uniformly over these MDPs whenever K≥p(S,A,H)? The source calls for extending its log-free result to homogeneous dynamics. Using the stationary-transition lower bound and allowing a polynomial burn-in are the editorial formulation of that extension. No logarithmic factors multiply the leading term.",
+    "page": 12,
+    "paper": "closeepisodicloggap",
+    "progress": [
+      {
+        "id": "FRL-287-E1",
+        "note": "Adapts the stage-dependent lower-bound proof to homogeneous transitions and rewards, establishing Ω(H√SAK) in the stated regimes of sufficiently large horizon and episode count.",
+        "page": 18,
+        "paper": "episodicminimax",
+        "where": "Appendix C, adaptation of Theorem 9"
+      },
+      {
+        "id": "FRL-287-E2",
+        "note": "For the homogeneous transition and mean-reward model with value bound H, gives a worst-case expected leading term O(H√(SAK log(KH) log(HSA))) when K is known.",
+        "page": 10,
+        "paper": "distributionalregret",
+        "where": "Corollary 11"
+      },
+      {
+        "id": "FRL-287-E3",
+        "note": "For stage-dependent transitions, obtains expected regret O(√(H³SAK)+H³S²A(log K)²), removing logarithmic factors from the leading term in that model.",
+        "page": 7,
+        "paper": "closeepisodicloggap",
+        "where": "Theorem 6.1"
+      },
+      {
+        "id": "FRL-287-E4",
+        "note": "Disproves the log-free √SAK leading rate when total episode reward is bounded by one, even beyond a parameter-dependent burn-in for sufficiently large K. The discussion identifies the per-step-normalized homogeneous-transition problem as a separate open question.",
+        "page": 20,
+        "paper": "contextualseparation",
+        "where": "Section 8, Discussion"
+      }
+    ],
+    "related": [
+      "FRL-003",
+      "FRL-141",
+      "FRL-288",
+      "FRL-289"
+    ],
+    "revision": 1,
+    "setup": "Consider online learning in a finite H-step episodic MDP with S states and A actions. The same unknown transition kernel P governs every stage. Known deterministic rewards rₕ(s,a) lie in [0,1] and may depend on the stage. Each episode starts with an independent draw from an unknown fixed distribution μ. The learner knows S, A, H, K and all reward tables. Based on past interaction it chooses a time-dependent Markov policy for each episode and observes states, actions and rewards while executing it. Let R_K sum the differences between optimal and played-policy values from the observed initial states over K episodes.",
+    "status": "Open question",
+    "tex": "\\sup_M\\mathbb E_M R_K=O(H\\sqrt{SAK})",
+    "title": "Can stationary transitions give log-free minimax episodic regret?",
+    "topic": "Learning theory",
+    "where": "Section 8, Conclusion",
+    "year": 2026
+  },
+  "source_versions": {
+    "closeepisodicloggap": "2026-10-29",
+    "contextualseparation": "2026-12-15",
+    "distributionalregret": "2026-06-19",
+    "episodicminimax": "2021-03"
+  },
+  "sources": {
+    "closeepisodicloggap": {
+      "authors": [
+        "Guy Zamir",
+        "Victor Boone",
+        "Matthew Zurek",
+        "Yudong Chen"
+      ],
+      "edition": "arXiv 2610.40165v1",
+      "pages": 40,
+      "sha256": "9a0a0bff936db62c66b4ee7b8931a3376f453ae9e4275069a26ee5721c94f29b",
+      "title": "Closing the Log Gap: Minimax-Optimal Regret for Episodic RL",
+      "url": "https://arxiv.org/pdf/2610.40165v1",
+      "year": 2026
+    },
+    "contextualseparation": {
+      "authors": [
+        "Yuanlong Chen"
+      ],
+      "edition": "arXiv 2612.21737v2",
+      "pages": 23,
+      "sha256": "4ef6950a0d3481988064ba484ea921f51a4e6f7bec3183cfcffa3412c7b8afc4",
+      "title": "Horizon-free tabular reinforcement learning is harder than contextual bandits",
+      "url": "https://arxiv.org/pdf/2612.21737v2",
+      "year": 2026
+    },
+    "distributionalregret": {
+      "authors": [
+        "Harin Lee",
+        "Min-hwan Oh"
+      ],
+      "edition": "arXiv 2605.05102v3",
+      "pages": 65,
+      "sha256": "c8dad5ac7f6e78a01f61dd789c897a1bc3455e44b0b779b0c6ce7ca416ae8bcb",
+      "title": "Unified Framework of Distributional Regret in Multi-Armed Bandits and Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2605.05102v3",
+      "year": 2026
+    },
+    "episodicminimax": {
+      "authors": [
+        "Omar Darwiche Domingues",
+        "Pierre Ménard",
+        "Emilie Kaufmann",
+        "Michal Valko"
+      ],
+      "edition": "ALT 2021 · PMLR 132",
+      "pages": 21,
+      "sha256": "4726b26823cc1b858a15cc6d3d9833b9b51d3984d8dac2b5a15f79c5905a3026",
+      "title": "Episodic Reinforcement Learning in Finite MDPs: Minimax Lower Bounds Revisited",
+      "url": "https://proceedings.mlr.press/v132/domingues21a/domingues21a.pdf",
+      "year": 2021
+    }
+  }
+}

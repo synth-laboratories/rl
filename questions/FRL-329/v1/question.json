@@ -1,0 +1,99 @@
+{
+  "context": {
+    "label": "Original formulation · February 2025 preprint, p. 11",
+    "url": "https://arxiv.org/pdf/2502.08870v1#page=11"
+  },
+  "edition": "2026.14",
+  "posed": "2025-02-13",
+  "question": {
+    "boundary": "Inflating the sampled covariance or changing the action set during play changes the exploration rule or the underlying problem.",
+    "id": "FRL-329",
+    "lead": "The geometry of an action set affects how parameter uncertainty translates into exploration. For which action-set families does ordinary Gaussian Thompson sampling attain the optimal worst-case dependence on dimension?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><msub><mi>R</mi><mi>T</mi></msub><mo>≤</mo><mi>C</mi><mi>d</mi><msqrt><mi>T</mi></msqrt><mo stretchy=\"false\">[</mo><mn>1</mn><mo>+</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>d</mi><mi>T</mi><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo><msup><mo stretchy=\"false\">]</mo><mi>k</mi></msup><mo stretchy=\"false\">}</mo><mo>≥</mo><mn>1</mn><mo>−</mo><mi>δ</mi></mrow><annotation encoding=\"application/x-tex\">\\Pr\\{R_T\\le C d\\sqrt T[1+\\log(dT/\\delta)]^k\\}\\ge1-\\delta</annotation></semantics></math>",
+    "meaning": "Find a necessary and sufficient geometric characterization of families (X_d) admitting positive C and nonnegative k independent of d, T, δ and θ such that this guarantee holds for every positive integer d and T, every allowable parameter θ and every δ in (0,1). The family may determine C and k. The norm bounds, Gaussian observation law, unit regularization and uniform-in-d family convention specify a version of the authors' broader geometric question.",
+    "page": 12,
+    "paper": "randombandits",
+    "progress": [
+      {
+        "id": "FRL-329-E1",
+        "note": "The revised Theorem 4.1 states a sufficient condition for absorbing action sets whose squared support functions have a uniformly bounded smoothness-to-strong-convexity ratio. With unit Gaussian noise and regularization, the stated bound consists of terms of order d√T and d² up to logarithms.",
+        "page": 6,
+        "paper": "randombandits",
+        "where": "Theorem 4.1, Assumptions 4.1–4.2, p. 4–5"
+      },
+      {
+        "id": "FRL-329-E2",
+        "note": "Three fixed actions can yield linear regret for exponentially many rounds under a mismatched Gaussian prior. The true parameter norm and action normalization in this counterexample differ from the present unit bounds.",
+        "page": 10,
+        "paper": "hamidits",
+        "where": "Proposition 3.2 and Corollary 3.2"
+      },
+      {
+        "id": "FRL-329-E3",
+        "note": "A sequential exploration and commitment policy attains the centered-ellipsoid local minimax expected regret bound O(min(σd√T+d‖θ‖_A,T‖θ‖_A)) with independent subgaussian noise.",
+        "page": 8,
+        "paper": "ellipsoidminimax",
+        "where": "Corollary 3.1"
+      }
+    ],
+    "related": [
+      "FRL-153",
+      "FRL-267",
+      "FRL-321",
+      "FRL-330"
+    ],
+    "revision": 1,
+    "setup": "For each dimension d, fix a known nonempty compact action set X_d in the Euclidean unit ball. An unknown fixed parameter θ has Euclidean norm at most one. At round t the learner chooses x_t in X_d and observes y_t=x_t·θ+ε_t, with independent standard Gaussian noise. Set V_t=I+Σ_{s≤t}x_s x_sᵀ and θ̂_t=V_t⁻¹Σ_{s≤t}x_s y_s. The learner draws independent standard d-dimensional Gaussian g_t and plays a maximizer of x·(θ̂_{t-1}+V_{t-1}⁻¹/²g_t) over X_d, using a fixed measurable tie rule. Its cumulative pseudo-regret R_T sums the mean reward gap to the best action over T rounds.",
+    "status": "Open question",
+    "tex": "\\Pr\\{R_T\\le C d\\sqrt T[1+\\log(dT/\\delta)]^k\\}\\ge1-\\delta",
+    "title": "Which action-set geometries allow Thompson sampling to explore efficiently?",
+    "topic": "Exploration",
+    "where": "Section 6, conclusion",
+    "year": 2025
+  },
+  "source_versions": {
+    "ellipsoidminimax": "2026-11-06",
+    "hamidits": "2023-04-20",
+    "randombandits": "2026-06-03"
+  },
+  "sources": {
+    "ellipsoidminimax": {
+      "authors": [
+        "Raymond Zhang",
+        "Hédi Hadiji",
+        "Richard Combes"
+      ],
+      "edition": "arXiv 2502.17175v2",
+      "pages": 21,
+      "sha256": "8b2660951504fd4c3e21e9455e6e8889a3ca0eddb95fb922b5be7dd1608174d3",
+      "title": "Linear Bandits on Ellipsoids: Minimax Optimal Algorithms",
+      "url": "https://arxiv.org/pdf/2502.17175v2",
+      "year": 2026
+    },
+    "hamidits": {
+      "authors": [
+        "Nima Hamidi",
+        "Mohsen Bayati"
+      ],
+      "edition": "arXiv 2006.06790v3",
+      "pages": 34,
+      "sha256": "21f93efd9770c58facc4e8e8b6ac29899fdccf45b7cb309153e337f94f98a19c",
+      "title": "On Frequentist Regret of Linear Thompson Sampling",
+      "url": "https://arxiv.org/pdf/2006.06790v3",
+      "year": 2023
+    },
+    "randombandits": {
+      "authors": [
+        "Marc Abeille",
+        "David Janz",
+        "Ciara Pike-Burke"
+      ],
+      "edition": "arXiv 2502.08870v2",
+      "pages": 20,
+      "sha256": "e7b483b3eb71f0ed472f768abe81751a3af5bc8bc72191fd08879ebfa524c91f",
+      "title": "When and why randomised exploration works (in linear bandits)",
+      "url": "https://arxiv.org/pdf/2502.08870v2",
+      "year": 2026
+    }
+  }
+}

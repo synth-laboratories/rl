@@ -1,0 +1,109 @@
+{
+  "context": {
+    "label": "Original formulation · February 2025 preprint, p. 13",
+    "url": "https://arxiv.org/pdf/2502.04004v1#page=13"
+  },
+  "edition": "2026.14",
+  "posed": "2025-02-06",
+  "question": {
+    "boundary": "Reporting each visited loss separately changes the observation model, and fixing a single stochastic reward law changes the adversary.",
+    "id": "FRL-292",
+    "lead": "When losses can change every episode, the total reveals little about which actions contributed to it. Can the learner attain the same regret upper bound available when its transition model is given?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mi mathvariant=\"script\">A</mi></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>P</mi><mo separator=\"true\">,</mo><msub><mi mathvariant=\"normal\">ℓ</mi><mrow><mn>1</mn><mo>:</mo><mi>K</mi></mrow></msub></mrow></munder><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><msub><mi>R</mi><mi>K</mi></msub><mo stretchy=\"false\">]</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><msup><mi>H</mi><mn>2</mn></msup><msqrt><mrow><mi>S</mi><mi>A</mi><mi>K</mi></mrow></msqrt><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\inf_{\\mathcal A}\\sup_{P,\\ell_{1:K}}\\mathbb E[R_K]\\le \\widetilde O(H^2\\sqrt{SAK})</annotation></semantics></math>",
+    "meaning": "The authors ask for the optimal unknown-dynamics rate. Can this known-dynamics upper bound be attained uniformly when SA≥H², up to logarithmic factors? As an editorial benchmark for the leading term, require the displayed bound once K exceeds some fixed polynomial in S,A,H. Expectation is over the sampled trajectories and learner randomization. There is no computational restriction.",
+    "page": 8,
+    "paper": "lancewickitotal",
+    "progress": [
+      {
+        "id": "FRL-292-E1",
+        "note": "With known dynamics, a high-probability algorithm has regret of order H²√(SAK) plus H³√K up to logs. The first term dominates if SA≥H².",
+        "page": 5,
+        "paper": "lancewickitotal",
+        "where": "Theorem 4.1"
+      },
+      {
+        "id": "FRL-292-E2",
+        "note": "With unknown dynamics, the original policy optimization algorithm gives H³S√(AK) plus H⁴S³A, up to logs, with high probability.",
+        "page": 7,
+        "paper": "lancewickitotal",
+        "where": "Theorem 5.1"
+      },
+      {
+        "id": "FRL-292-E3",
+        "note": "A later high-probability algorithm gives H^(5/2) times the square root of action count, episode count and total state-layer count. That count is at most HS here, giving H³√(SAK) up to logs.",
+        "page": 8,
+        "paper": "aggregatelevy",
+        "where": "Theorem 6.1"
+      },
+      {
+        "id": "FRL-292-E4",
+        "note": "A method that adapts to both stochastic and adversarial losses gives worst-case expected regret up to logarithms of order H S_T√(AK)+S_T A√(HK)+H² S_T³A², where S_T is the total number of states across layers. The source caps the whole episode loss at one. Scaling its guarantee to unit-bounded individual losses introduces an extra factor H.",
+        "page": 9,
+        "paper": "adaptiveaggregateloss",
+        "where": "Theorem 3, with the normalization in Section 2.1 on pp. 4–5"
+      }
+    ],
+    "related": [
+      "FRL-084",
+      "FRL-139",
+      "FRL-293",
+      "FRL-111"
+    ],
+    "revision": 1,
+    "setup": "A tabular episodic MDP has S states available at each of H stages, A actions and a fixed initial state, with S,A,H≥2. Its stage-dependent transition kernels are fixed across K episodes and unknown. An oblivious adversary chooses one loss in [0,1] for every episode, stage, state and action. At the start of an episode the learner uses previous observations to choose a possibly randomized Markov policy. It observes the state-action trajectory and the sum of its losses. Regret is the sum of the expected losses of the deployed policies minus the loss of the best single stage-dependent Markov policy in hindsight. Write R_K for this random regret.",
+    "status": "Open question",
+    "tex": "\\inf_{\\mathcal A}\\sup_{P,\\ell_{1:K}}\\mathbb E[R_K]\\le \\widetilde O(H^2\\sqrt{SAK})",
+    "title": "Can a learner with only episode totals match the known-dynamics regret guarantee?",
+    "topic": "Learning theory",
+    "where": "Section 6, discussion after Theorem 6.2",
+    "year": 2025
+  },
+  "source_versions": {
+    "adaptiveaggregateloss": "2025-10-27",
+    "aggregatelevy": "2026-12-17",
+    "lancewickitotal": "2025-07"
+  },
+  "sources": {
+    "adaptiveaggregateloss": {
+      "authors": [
+        "Shinji Ito",
+        "Kevin Jamieson",
+        "Haipeng Luo",
+        "Arnab Maiti",
+        "Taira Tsuchiya"
+      ],
+      "edition": "arXiv 2510.17103v2",
+      "pages": 49,
+      "sha256": "3299642da8af16454bbd806c97c113f1ee902dc63845eaa215a527b5b5eada13",
+      "title": "Adapting to Stochastic and Adversarial Losses in Episodic MDPs with Aggregate Bandit Feedback",
+      "url": "https://arxiv.org/pdf/2510.17103v2",
+      "year": 2025
+    },
+    "aggregatelevy": {
+      "authors": [
+        "Orin Levy",
+        "Aviv Rosenberg",
+        "Alon Cohen",
+        "Yishay Mansour"
+      ],
+      "edition": "arXiv 2611.36067v2",
+      "pages": 64,
+      "sha256": "f2ff1b10c69f477831a68b99927765dd749d034f964480acc22352300f566ac3",
+      "title": "Improved Regret in Adversarial MDPs via Model-Free Self-Normalized Policy Optimization",
+      "url": "https://arxiv.org/pdf/2611.36067v2",
+      "year": 2026
+    },
+    "lancewickitotal": {
+      "authors": [
+        "Tal Lancewicki",
+        "Yishay Mansour"
+      ],
+      "edition": "ICML 2025",
+      "pages": 25,
+      "sha256": "74411a2573f986f5369cdc6061fcb0e74d3d4e6685ce63f8d9863cc426a264fe",
+      "title": "Near-optimal Regret Using Policy Optimization in Online MDPs with Aggregate Bandit Feedback",
+      "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/lancewicki25a/lancewicki25a.pdf",
+      "year": 2025
+    }
+  }
+}

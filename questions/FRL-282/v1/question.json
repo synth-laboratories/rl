@@ -1,0 +1,122 @@
+{
+  "context": {
+    "label": "Original conjecture · September 2024 preprint, Section 6, PDF page 12",
+    "url": "https://arxiv.org/pdf/2409.20521v1#page=12"
+  },
+  "edition": "2026.14",
+  "posed": "2024-09-30",
+  "question": {
+    "boundary": "Access to the unknown deployment environment or independently resetting to arbitrary nominal states would change the available learning information.",
+    "id": "FRL-282",
+    "lead": "A policy trained in a simulator may need to perform well when its deployment dynamics differ. For small transition uncertainties, the known upper bound under the stated coverage assumption has quadratic horizon dependence.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mrow><mi mathvariant=\"normal\">A</mi><mi mathvariant=\"normal\">v</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">u</mi><mi mathvariant=\"normal\">b</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">t</mi></mrow><mo stretchy=\"false\">(</mo><mi>K</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mfrac><mrow><mi>d</mi><msup><mi>H</mi><mrow><mn>3</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup></mrow><msqrt><mi>K</mi></msqrt></mfrac><mo>+</mo><mfrac><mrow><msup><mi>d</mi><mn>15</mn></msup><msup><mi>H</mi><mn>13</mn></msup></mrow><mi>K</mi></mfrac><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\mathrm{AveSubopt}(K)\\le\\widetilde O\\!\\left(\\frac{dH^{3/2}}{\\sqrt K}+\\frac{d^{15}H^{13}}K\\right)</annotation></semantics></math>",
+    "meaning": "Can an algorithm guarantee the displayed bound uniformly over this covered class with probability at least 1−δ for every δ in (0,1), with constants allowed to depend on the fixed c₀? Average suboptimality is the mean over the K episodes of the optimal robust value minus the executed policy’s robust value at that episode’s initial state. Robust values take the infimum over the stated deployment kernels, and optimality is over stage-dependent Markov policies. The authors conjecture the leading horizon rate H³ᐟ² for small uncertainty. The finite model, independent-start convention and retained d¹⁵H¹³/K transient are editorial specifications.",
+    "page": 12,
+    "paper": "robustlineartransfer",
+    "progress": [
+      {
+        "id": "FRL-282-E1",
+        "note": "Under uniform lower covariance coverage, the earlier algorithm gives average suboptimality of order d²H²/√K up to logs.",
+        "page": 7,
+        "paper": "robustlinearfirst",
+        "where": "Corollary 5.3"
+      },
+      {
+        "id": "FRL-282-E2",
+        "note": "For the same all-policy covariance condition, variance-weighted regression gives a leading rate dH min(1/ρ,H)/√K up to logs when d≥H, with a transient term of order d¹⁵H¹³/K. Thus the leading bound has H² dependence for small shifts.",
+        "page": 10,
+        "paper": "robustlineartransfer",
+        "where": "Theorem 5.2 and Remark 5.3"
+      },
+      {
+        "id": "FRL-282-E3",
+        "note": "For ordinary linear MDPs, the variance-aware LSVI-UCB++ achieves average regret of order dH³ᐟ²/√K up to logs and a lower-order term.",
+        "page": 6,
+        "paper": "ordinarylinearregret",
+        "where": "Theorem 5.1 and Remark 5.2"
+      },
+      {
+        "id": "FRL-282-E4",
+        "note": "For the tabular state-action rectangular model under the vanishing minimal value assumption, the authors give a bound with leading H³ᐟ² dependence for small total variation radius and tabular state-action complexity.",
+        "page": 10,
+        "paper": "robusttabulartransfer",
+        "where": "Theorem 4.3"
+      }
+    ],
+    "related": [
+      "FRL-001",
+      "FRL-035",
+      "FRL-280",
+      "FRL-281"
+    ],
+    "revision": 1,
+    "setup": "Take a finite-state, finite-action H-stage MDP with known simplex-valued features φ(s,a)∈ℝᵈ and known rewards rₕ=φᵀθₕ in [0,1], with ‖θₕ‖₂≤√d. The unknown nominal transition is Σᵢφᵢ(s,a)μₕ,ᵢ for probability laws μₕ,ᵢ. For each stage and state-action pair independently, a deployment kernel may replace each factor law with any probability law within total variation distance ρ, defined as half the one-norm distance. This permits new support. A known fail state is absorbing with zero reward in the nominal MDP. The learner knows ρ and uses K episodes only in the nominal MDP. It chooses each stage-dependent Markov policy from prior data, then observes an independent draw from a fixed common initial-state law and executes the policy. Under this law, every nominal Markov policy at every stage has uncentered feature second moment at least c₀I/d in the positive semidefinite order, for a fixed absolute c₀ positive throughout the class. Take d≥H≥6 and ρ in (0,1/H].",
+    "status": "Conjecture",
+    "tex": "\\mathrm{AveSubopt}(K)\\le\\widetilde O\\!\\left(\\frac{dH^{3/2}}{\\sqrt K}+\\frac{d^{15}H^{13}}K\\right)",
+    "title": "Can learning a policy robust to small dynamics shifts avoid an extra horizon factor?",
+    "topic": "Learning theory",
+    "where": "Remark 6.2, discussion of the conjectured upper bound for small uncertainty",
+    "year": 2024
+  },
+  "source_versions": {
+    "ordinarylinearregret": "2023-07",
+    "robustlinearfirst": "2024-05",
+    "robustlineartransfer": "2026-08",
+    "robusttabulartransfer": "2024-12"
+  },
+  "sources": {
+    "ordinarylinearregret": {
+      "authors": [
+        "Jiafan He",
+        "Heyang Zhao",
+        "Dongruo Zhou",
+        "Quanquan Gu"
+      ],
+      "edition": "ICML 2023",
+      "pages": 33,
+      "sha256": "ea08b9adddd715f34cbe0232c47094cb0f76d93e0597d3884775de9df0548d96",
+      "title": "Nearly Minimax Optimal Reinforcement Learning for Linear Markov Decision Processes",
+      "url": "https://proceedings.mlr.press/v202/he23d/he23d.pdf",
+      "year": 2023
+    },
+    "robustlinearfirst": {
+      "authors": [
+        "Zhishuai Liu",
+        "Pan Xu"
+      ],
+      "edition": "AISTATS 2024, PMLR 238",
+      "pages": 30,
+      "sha256": "bb559ad75c13970562b89b518dba18f95d90a5440d1f82d712a2685ae51cd14c",
+      "title": "Distributionally Robust Off-Dynamics Reinforcement Learning: Provable Efficiency with Linear Function Approximation",
+      "url": "https://proceedings.mlr.press/v238/liu24d/liu24d.pdf",
+      "year": 2024
+    },
+    "robustlineartransfer": {
+      "authors": [
+        "Zhishuai Liu",
+        "Weixin Wang",
+        "Pan Xu"
+      ],
+      "edition": "Reinforcement Learning Journal 7, 2026",
+      "pages": 47,
+      "sha256": "baec24b6142508e843f7e95f5dceab0fdea081f3339674fc59c34cf211c76e67",
+      "title": "Near-Optimal Reinforcement Learning for Linear Distributionally Robust Markov Decision Processes",
+      "url": "https://rlj.cs.umass.edu/2026/papers/Paper40.pdf",
+      "year": 2026
+    },
+    "robusttabulartransfer": {
+      "authors": [
+        "Miao Lu",
+        "Han Zhong",
+        "Tong Zhang",
+        "Jose Blanchet"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 53,
+      "sha256": "8fd0daa7a01bc01b2e4751234327a36d61c7018dfdc0dcea9d228f8a6f991a84",
+      "title": "Distributionally Robust Reinforcement Learning with Interactive Data Collection: Fundamental Hardness and Near-Optimal Algorithms",
+      "url": "https://papers.neurips.cc/paper_files/paper/2024/file/170dc3e41f2d03e327e04dbab0fccbfb-Paper-Conference.pdf",
+      "year": 2024
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "context": {
+    "label": "Original formulation · March 2026 preprint, p. 10",
+    "url": "https://arxiv.org/pdf/2603.23926v1#page=10"
+  },
+  "edition": "2026.14",
+  "posed": "2026-03-25",
+  "question": {
+    "boundary": "Removing the supplied bias span or adding the ability to reset to arbitrary states changes the early exploration problem.",
+    "id": "FRL-290",
+    "lead": "An agent in a continuing environment must explore from wherever its past decisions have taken it. The authors conjecture that the smallest initial exploration cost for optimal regret grows linearly in the number of state-action pairs.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>T</mi></msub><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msqrt><mrow><mi>B</mi><mi>S</mi><mi>A</mi><mi>T</mi></mrow></msqrt><mo>+</mo><mi>B</mi><mi>S</mi><mi>A</mi><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">R_T\\le\\widetilde O\\!\\left(\\sqrt{BSAT}+BSA\\right)</annotation></semantics></math>",
+    "meaning": "Does a single algorithm, with the supplied span as input, achieve this regret bound with probability at least 1−δ for all stated MDPs, initial distributions, T≥1 and δ in (0,1)? The notation permits universal constants and logarithms in S, A, T and 1/δ. The stated B≥1 regime is the usual nontrivial span regime.",
+    "page": 11,
+    "paper": "zamirregretburn",
+    "progress": [
+      {
+        "id": "FRL-290-E1",
+        "note": "With the true span supplied, the authors attain the leading square-root term and additive cost BS²A up to logs, with probability at least 1−2δ. For deterministic transitions their sharper variance-dependent form already gives order BSA regret up to logs.",
+        "page": 9,
+        "paper": "zamirregretburn",
+        "where": "Corollary 6"
+      },
+      {
+        "id": "FRL-290-E2",
+        "note": "For S,A≥2 and D≥4 times the ceiling of log base A of S, there exist communicating hard instances of diameter at most D and span comparable to D. For run lengths T≤DSA/32, every horizon-aware learner has worst-case expected regret at least T/4, even when the span is known.",
+        "page": 11,
+        "paper": "zamirregretburn",
+        "where": "Theorem 9"
+      },
+      {
+        "id": "FRL-290-E3",
+        "note": "For an unknown span, each exponent α in [1,2) admits communicating hard instances with different spans. Under the stated large-T condition these prevent a uniform expected-regret guarantee with the optimal leading term and an additive B^α SA term, up to the specified logarithmic factors.",
+        "page": 10,
+        "paper": "zamirregretburn",
+        "where": "Theorem 8 and discussion on p. 11"
+      },
+      {
+        "id": "FRL-290-E4",
+        "note": "PMEVI-DT obtains the leading square-root regret rate for span bounded by c and T≥c⁵ under its confidence-region assumptions, with an added term of order c S^(5/2) A^(3/2) T^(9/20) up to logs.",
+        "page": 8,
+        "paper": "boonezhangbias",
+        "where": "Theorem 5"
+      }
+    ],
+    "related": [
+      "FRL-141",
+      "FRL-199",
+      "FRL-287",
+      "FRL-288"
+    ],
+    "revision": 1,
+    "setup": "Consider a finite weakly communicating MDP with S≥2 states and A≥2 actions, known deterministic rewards in [0,1] and unknown fixed transitions. The communicating component has possibly empty transient complement under every stationary policy. The optimal average reward ρ* is constant across states. The learner is given the span B=max h*−min h*≥1 of the bias h* of a Blackwell-optimal policy, together with T and a failure probability δ. From any initial distribution it selects actions and observes successors for T consecutive steps without resets. Regret R_T equals Tρ* minus the cumulative realized reward.",
+    "status": "Conjecture",
+    "tex": "R_T\\le\\widetilde O\\!\\left(\\sqrt{BSAT}+BSA\\right)",
+    "title": "Can average-reward learning avoid an extra state factor in early regret?",
+    "topic": "Learning theory",
+    "where": "Section 3.5, paragraph after Theorem 9, with Corollary 6 on p. 9 and burn-in definition on p. 5",
+    "year": 2026
+  },
+  "source_versions": {
+    "boonezhangbias": "2024-12",
+    "zamirregretburn": "2026-06"
+  },
+  "sources": {
+    "boonezhangbias": {
+      "authors": [
+        "Victor Boone",
+        "Zihan Zhang"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 42,
+      "sha256": "03a71c6ec9cd9d58daa14c633bfc61ac464ad9db3cec991596da6747609e8966",
+      "title": "Achieving Tractable Minimax Optimal Regret in Average Reward MDPs",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/2f0bb736ccc8551ef5bcc9165c2a4d9e-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "zamirregretburn": {
+      "authors": [
+        "Guy Zamir",
+        "Matthew Zurek",
+        "Yudong Chen"
+      ],
+      "edition": "COLT 2026 · PMLR 336",
+      "pages": 46,
+      "sha256": "95d25845f2c6454bbceaa3313e7ecea02492d29c5496109b8919a65f029037b4",
+      "title": "Optimal Variance-Dependent Regret Bounds for Infinite-Horizon MDPs",
+      "url": "https://raw.githubusercontent.com/mlresearch/v336/main/assets/zamir26a/zamir26a.pdf",
+      "year": 2026
+    }
+  }
+}

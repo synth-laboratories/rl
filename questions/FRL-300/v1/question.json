@@ -1,0 +1,132 @@
+{
+  "context": {
+    "label": "Original general-MDP formulation · October 2023 arXiv v1, p. 10",
+    "url": "https://arxiv.org/pdf/2310.11897v1#page=10"
+  },
+  "edition": "2026.14",
+  "posed": "2023-10-18",
+  "question": {
+    "boundary": "A different momentum rule, a growing gradient step or estimates of the gradient from trajectories change the iteration being analyzed.",
+    "id": "FRL-300",
+    "lead": "Nesterov momentum can speed up exact policy gradient. Can the same update reach the optimum at an inverse-square rate without a logarithmic penalty?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mi>V</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mi>ρ</mi><mo stretchy=\"false\">)</mo><mo>−</mo><msup><mi>V</mi><msub><mi>π</mi><msub><mi>θ</mi><mi>t</mi></msub></msub></msup><mo stretchy=\"false\">(</mo><mi>ρ</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>O</mi><mo stretchy=\"false\">(</mo><msup><mi>t</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup><mo stretchy=\"false\">)</mo><mspace width=\"1em\"/><mo stretchy=\"false\">(</mo><mi>t</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">V^*(\\rho)-V^{\\pi_{\\theta_t}}(\\rho)=O(t^{-2})\\quad(t\\to\\infty)</annotation></semantics></math>",
+    "meaning": "Does this bound hold for every such MDP, training start law μ and finite initialization, evaluated from any start law ρ? The constant may depend on the instance, the two start laws and the initialization. The gap is for the policy just after the gradient step.",
+    "page": 10,
+    "paper": "acceleratedpolicyfirst",
+    "progress": [
+      {
+        "id": "FRL-300-E1",
+        "note": "For this schedule the bound gives a last-iterate gap of order (log t)²/t² after an instance-dependent time.",
+        "page": 8,
+        "paper": "acceleratedpolicyfirst",
+        "where": "Theorem 2, Eqs. (12)–(13), and Remark 9"
+      },
+      {
+        "id": "FRL-300-E2",
+        "note": "The ICML version retains the same update, the specified step sizes and the squared logarithm. It states the guarantee almost surely for a training start law drawn uniformly from the simplex.",
+        "page": 7,
+        "paper": "acceleratedpolicy",
+        "where": "Theorem 2 and Remark 9"
+      },
+      {
+        "id": "FRL-300-E3",
+        "note": "Ordinary exact softmax policy gradient with a fixed small step reaches an inverse-linear value gap in discounted tabular MDPs under a positive training start law.",
+        "page": 6,
+        "paper": "gradient",
+        "where": "Theorem 4"
+      },
+      {
+        "id": "FRL-300-E4",
+        "note": "For a bandit with a Kullback–Leibler penalty, an exponential moving average of exact natural gradients can strictly improve return at a fixed iteration. The result concerns that momentum rule and regularized objective.",
+        "page": 5,
+        "paper": "rlvrmomentum",
+        "where": "Lemma 4.1 and Theorem 4.2"
+      },
+      {
+        "id": "FRL-300-E5",
+        "note": "The same paper obtains geometric convergence with a modified accelerated policy gradient update. Its gradient step sizes grow exponentially and the step is clipped coordinate by coordinate. The theorem requires specific growth and clipping parameters and holds almost surely for a uniformly drawn training start law.",
+        "page": 7,
+        "paper": "acceleratedpolicy",
+        "where": "Theorem 3, pp. 7–8"
+      }
+    ],
+    "related": [
+      "FRL-005",
+      "FRL-049",
+      "FRL-298",
+      "FRL-299"
+    ],
+    "revision": 1,
+    "setup": "Take a finite discounted MDP with γ in [0,1), rewards in [0,1] and a unique optimal action at every state. Use tabular softmax and any finite logits θ₀ = ω₀. Fix a training start law μ with full support that gives different returns to any two deterministic policies with different state-value vectors. At iteration t, take an exact Euclidean gradient step on the unregularized return from μ, starting at ωₜ₋₁, with step size t(1−γ)³/[16(t+1)] to obtain θₜ. Extrapolate from θₜ by adding (t−1)/(t+2) times (θₜ−θₜ₋₁). Set ωₜ to the extrapolated logits if their exact return from μ is at least the return at θₜ. Otherwise set ωₜ = θₜ.",
+    "status": "Open question",
+    "tex": "V^*(\\rho)-V^{\\pi_{\\theta_t}}(\\rho)=O(t^{-2})\\quad(t\\to\\infty)",
+    "title": "Can momentum achieve a clean inverse-square learning curve?",
+    "topic": "Optimization",
+    "where": "Section 7, question (i), with Algorithm 2 on p. 5 and Theorem 2 on pp. 7–8.",
+    "year": 2023
+  },
+  "source_versions": {
+    "acceleratedpolicy": "2024-07",
+    "acceleratedpolicyfirst": "2023-10-18",
+    "gradient": "2022-06-02",
+    "rlvrmomentum": "2026-10-14"
+  },
+  "sources": {
+    "acceleratedpolicy": {
+      "authors": [
+        "Yen-Ju Chen",
+        "Nai-Chieh Huang",
+        "Ching-Pei Lee",
+        "Ping-Chun Hsieh"
+      ],
+      "edition": "ICML 2024",
+      "pages": 69,
+      "sha256": "8ef91de92bc47746e4ae26783561b8dd4f4ee03a0bc055c86aa7637e59d1fc66",
+      "title": "Accelerated Policy Gradient: On the Convergence Rates of the Nesterov Momentum for Reinforcement Learning",
+      "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/chen24t/chen24t.pdf",
+      "year": 2024
+    },
+    "acceleratedpolicyfirst": {
+      "authors": [
+        "Yen-Ju Chen",
+        "Nai-Chieh Huang",
+        "Ping-Chun Hsieh"
+      ],
+      "edition": "arXiv 2310.11897v1",
+      "pages": 51,
+      "sha256": "a573f239302572348dcd1974efbffc674642708bbe4aae1415eb9de0d5a7def6",
+      "title": "Accelerated Policy Gradient: On the Nesterov Momentum for Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2310.11897v1",
+      "year": 2023
+    },
+    "gradient": {
+      "authors": [
+        "Jincheng Mei",
+        "Chenjun Xiao",
+        "Csaba Szepesvári",
+        "Dale Schuurmans"
+      ],
+      "edition": "arXiv 2005.06392v3",
+      "pages": 65,
+      "sha256": "5afa9725299089f7aa087d0c7448d67249ae55a4195154c9d0211a128fcd6f54",
+      "title": "On the Global Convergence Rates of Softmax Policy Gradient Methods",
+      "url": "https://arxiv.org/pdf/2005.06392v3",
+      "year": 2020
+    },
+    "rlvrmomentum": {
+      "authors": [
+        "Kaifei Wang",
+        "Zikang Shan",
+        "Liwei Wang",
+        "Yinyu Ye",
+        "Han Zhong"
+      ],
+      "edition": "arXiv 2610.20413v1",
+      "pages": 34,
+      "sha256": "4d1cee35070a461cbb98d7ca581caa78370f3f8d600fd9d71d454f2042d0c304",
+      "title": "When Does Momentum Help in Reinforcement Learning with Verifiable Rewards?",
+      "url": "https://arxiv.org/pdf/2610.20413v1",
+      "year": 2026
+    }
+  }
+}

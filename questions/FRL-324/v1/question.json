@@ -1,0 +1,121 @@
+{
+  "context": {
+    "label": "Original sharper-gap question · June 2022 preprint, p. 13",
+    "url": "https://arxiv.org/pdf/2206.03098v1#page=13"
+  },
+  "edition": "2026.14",
+  "posed": "2022-06-07",
+  "question": {
+    "boundary": "Allowing dependence across rounds while maintaining expected gaps changes the stochastic side to the constrained regime, where temporally correlated lower-bound constructions are available.",
+    "id": "FRL-324",
+    "lead": "Batching exploration can reduce the cost of changing actions under independent losses. Can one learner exploit this setting while remaining robust to arbitrary loss sequences?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msubsup><mi>C</mi><mi>T</mi><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">d</mi><mi mathvariant=\"normal\">v</mi></mrow></msubsup><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><msup><mi>K</mi><mrow><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>3</mn></mrow></msup><msup><mi>T</mi><mrow><mn>2</mn><mi mathvariant=\"normal\">/</mi><mn>3</mn></mrow></msup><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msubsup><mi>C</mi><mi>T</mi><mrow><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">d</mi></mrow></msubsup><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo mathvariant=\"normal\">≠</mo><msup><mi>i</mi><mo>∗</mo></msup></mrow></munder><msubsup><mi mathvariant=\"normal\">Δ</mi><mi>i</mi><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">C_T^{\\rm adv}=\\widetilde O(K^{1/3}T^{2/3}),\\qquad C_T^{\\rm iid}=\\widetilde O\\!\\left(\\sum_{i\\ne i^*}\\Delta_i^{-1}\\right)</annotation></semantics></math>",
+    "meaning": "Can one algorithm satisfy both expected cost-regret bounds uniformly over K, T and eligible loss laws? The authors ask for the best simultaneous rate and highlight the stochastic-only inverse-gap expression as a benchmark. We fix unit switch cost and a free initial choice, and allow logarithmic factors in K and T.",
+    "page": 9,
+    "paper": "switchingbothworlds",
+    "progress": [
+      {
+        "id": "FRL-324-E1",
+        "note": "The first simultaneous switching-cost algorithm preserves the adversarial rate but incurs a polynomial horizon factor in its constrained gap-dependent bound.",
+        "page": 3,
+        "paper": "tsallisswitch",
+        "where": "Theorem 1 and discussion on p. 8"
+      },
+      {
+        "id": "FRL-324-E2",
+        "note": "With independent and identically distributed losses, batched successive elimination attains the ordinary inverse-gap loss bound with logarithmically many batches. Observations from each arm can be collected consecutively within a batch.",
+        "page": 4,
+        "paper": "batchedstochswitch",
+        "where": "Theorem 1 and Algorithm 1"
+      },
+      {
+        "id": "FRL-324-E3",
+        "note": "With unit switching cost, the simultaneous bound for general K has an extra inverse minimum-gap factor multiplying the usual inverse-gap sum, and is capped by the adversarial rate. For two arms this is inverse-square in the gap up to logarithms. The matching two-arm lower bound assumes an adversarial bound without extra logarithmic factors and uses the more general temporally correlated constrained regime.",
+        "page": 3,
+        "paper": "switchingbothworlds",
+        "where": "Theorem 1, Theorem 2 on p. 4"
+      },
+      {
+        "id": "FRL-324-E4",
+        "note": "A November 2026 AI-assisted preprint claims an improved adversarial minimax rate of order K to the one-third times (T divided by log(2+T/K)) to the two-thirds, capped by T, under unit switching cost and an arbitrary fixed loss table.",
+        "page": 2,
+        "paper": "sharpadverswitch",
+        "where": "Theorem 1"
+      }
+    ],
+    "related": [
+      "FRL-168",
+      "FRL-179",
+      "FRL-323",
+      "FRL-325"
+    ],
+    "revision": 1,
+    "setup": "There are K arms, with 2 ≤ K and K smaller than the known horizon T. At each round t the learner chooses I_t and observes only ℓ_t(I_t), for a loss vector ℓ_t in [0,1]^K. Each change of arm after the first round costs one. Let S_T be the switch count and C_T=E[Σ_t ℓ_t(I_t)+S_T]−min_i Σ_t E[ℓ_t(i)]. In the adversarial regime a deterministic loss table is fixed before play. In the stochastic regime the vectors are independent and identically distributed from an unknown joint law on [0,1]^K with a unique best mean-loss arm i* and positive gaps Δ_i=E[ℓ_t(i)−ℓ_t(i*)] for i ≠ i*. The same algorithm receives no advance information about the regime or the gaps.",
+    "status": "Open question",
+    "tex": "C_T^{\\rm adv}=\\widetilde O(K^{1/3}T^{2/3}),\\qquad C_T^{\\rm iid}=\\widetilde O\\!\\left(\\sum_{i\\ne i^*}\\Delta_i^{-1}\\right)",
+    "title": "Can bandits with switching costs retain the optimal stochastic gap dependence?",
+    "topic": "Exploration",
+    "where": "Section 6, Open Question 3 and following stochastic benchmark",
+    "year": 2022
+  },
+  "source_versions": {
+    "batchedstochswitch": "2021-05",
+    "sharpadverswitch": "2026-11-22",
+    "switchingbothworlds": "2022-12",
+    "tsallisswitch": "2021-07"
+  },
+  "sources": {
+    "batchedstochswitch": {
+      "authors": [
+        "Hossein Esfandiari",
+        "Amin Karbasi",
+        "Abbas Mehrabian",
+        "Vahab Mirrokni"
+      ],
+      "edition": "AAAI 2021",
+      "pages": 9,
+      "sha256": "bb21fbf267bf8be6ff9bbc1b25c85c5f246207298874c6d3630a2d69179e4261",
+      "title": "Regret Bounds for Batched Bandits",
+      "url": "https://cdn.aaai.org/ojs/16901/16901-13-20395-1-2-20210518.pdf",
+      "year": 2021
+    },
+    "sharpadverswitch": {
+      "authors": [
+        "Chenyu Gan"
+      ],
+      "edition": "arXiv 2611.29438v1",
+      "pages": 22,
+      "sha256": "5d288b50868e09ac05e07df43c23ea2fbfd430c1d85ac2bd7c1904488be741a4",
+      "title": "Optimal Bandits with Switching Costs: $(T/\\log(T))^{2/3}$ Regret",
+      "url": "https://arxiv.org/pdf/2611.29438v1",
+      "year": 2026
+    },
+    "switchingbothworlds": {
+      "authors": [
+        "Idan Amir",
+        "Guy Azov",
+        "Tomer Koren",
+        "Roi Livni"
+      ],
+      "edition": "NeurIPS 2022",
+      "pages": 11,
+      "sha256": "97d623b9dbff9cc215f27899c457abbea151f0b9fd3b26df1a56a033ae19d88f",
+      "title": "Better Best of Both Worlds Bounds for Bandits with Switching Costs",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/6590cb829f5ffef50050f3e5845fbb4c-Paper-Conference.pdf",
+      "year": 2022
+    },
+    "tsallisswitch": {
+      "authors": [
+        "Chloé Rouyer",
+        "Yevgeny Seldin",
+        "Nicolò Cesa-Bianchi"
+      ],
+      "edition": "ICML 2021 · PMLR 139",
+      "pages": 9,
+      "sha256": "7611f7107e00deb72075f99032e6411ffcf24ee6fee22b760f0f22b1e3b64f8a",
+      "title": "An Algorithm for Stochastic and Adversarial Bandits with Switching Costs",
+      "url": "https://proceedings.mlr.press/v139/rouyer21a/rouyer21a.pdf",
+      "year": 2021
+    }
+  }
+}

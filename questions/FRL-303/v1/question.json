@@ -1,0 +1,122 @@
+{
+  "context": {
+    "label": "Earlier direction · Calvello et al. research note, p. 6",
+    "url": "https://arxiv.org/pdf/2503.16154v1#page=6"
+  },
+  "edition": "2026.14",
+  "posed": "2026-03-17",
+  "question": {
+    "boundary": "The source separately asks how to remove the uniform bound on the conditioned observations. The formula uses the supremum of the time-indexed mean-square errors.",
+    "id": "FRL-303",
+    "lead": "An ensemble Kalman filter uses a fixed number of simulated states to estimate what sensors imply about a hidden state. The available near-linear error bound grows with the number of updates.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow></munder><msup><mrow><mo fence=\"true\">(</mo><mi mathvariant=\"double-struck\">E</mi><msup><mrow><mo fence=\"true\">∣</mo><msubsup><mi>μ</mi><mi>t</mi><mi>N</mi></msubsup><mo stretchy=\"false\">[</mo><mi>ϕ</mi><mo stretchy=\"false\">]</mo><mo>−</mo><msub><mi>μ</mi><mi>t</mi></msub><mo stretchy=\"false\">[</mo><mi>ϕ</mi><mo stretchy=\"false\">]</mo><mo fence=\"true\">∣</mo></mrow><mn>2</mn></msup><mo fence=\"true\">)</mo></mrow><mrow><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mo>≤</mo><msub><mi>C</mi><mi>ϕ</mi></msub><mo stretchy=\"false\">(</mo><mi>ε</mi><mo>+</mo><msup><mi>N</mi><mrow><mo>−</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\sup_{t\\ge 0}\\left(\\mathbb{E}\\left|\\mu_t^N[\\phi]-\\mu_t[\\phi]\\right|^2\\right)^{1/2}\\le C_\\phi(\\varepsilon+N^{-1/2})</annotation></semantics></math>",
+    "meaning": "Which additional verifiable model or true-filter stability conditions on a family containing genuinely nonlinear models imply the displayed error bound uniformly over time, ensemble size, perturbation size and every admissible bounded observation path? The constant may depend on the fixed prior, common model and observation bounds, the test function and the specified stability conditions. This extends the metric of Theorem 2.4 to infinite time as an editorial quantitative formulation of the authors' open direction.",
+    "page": 15,
+    "paper": "calvellonearlinear",
+    "progress": [
+      {
+        "id": "FRL-303-E1",
+        "note": "Bounds the root-mean-square test-function error by a term linear in the model perturbation plus an inverse-square-root ensemble term at a fixed time. The constant grows with the horizon in the available analysis.",
+        "page": 13,
+        "paper": "calvellonearlinear",
+        "where": "Theorem 2.4"
+      },
+      {
+        "id": "FRL-303-E2",
+        "note": "Gives inverse-square-root time-uniform errors in covariance and gain for multivariate linear-Gaussian models, and in the ensemble mean under an additional contraction condition.",
+        "page": 8,
+        "paper": "delmoralnasri",
+        "where": "Corollary 2.2 and Theorem 6.7, pp. 8 and 30"
+      },
+      {
+        "id": "FRL-303-E3",
+        "note": "Bounds mean and covariance errors uniformly in time with high probability for a deterministic square-root update in the perfect-model linear-Gaussian setting.",
+        "page": 8,
+        "paper": "chenglocfilter",
+        "where": "Theorems 2.3 and 2.6, pp. 8–9"
+      },
+      {
+        "id": "FRL-303-E4",
+        "note": "Shows almost-sure exponential convergence in 2-Wasserstein distance to the true filter for a continuous-time linear detectable process with an infinite ensemble and possibly non-Gaussian initial laws.",
+        "page": 33,
+        "paper": "hoffmannparkstuart",
+        "where": "Corollary 3.21"
+      }
+    ],
+    "related": [
+      "FRL-205",
+      "FRL-232",
+      "FRL-301",
+      "FRL-302"
+    ],
+    "revision": 1,
+    "setup": "In discrete time, fix an affine state map, a Gaussian prior, a linear sensor, positive-definite Gaussian process and observation noise covariances and an observation-magnitude bound. Each nonlinear state map in the model family lies within ε of the fixed affine map in sup norm and satisfies a common global Lipschitz bound, with ε in [0,1]. The true Bayesian filter μ_t and the perturbed-observation ensemble update (2.5) use the same prior and any common observation path satisfying the bound. Initialize the ensemble by N independent prior draws and write μ_t^N for its empirical law. Test functions φ have at most quadratic growth and satisfy |φ(x)−φ(y)| ≤ L|x−y|(1+|x|+|y|) for some L. The expectation is over the ensemble initialization and update noises, with the observation path fixed.",
+    "status": "Open question",
+    "tex": "\\sup_{t\\ge 0}\\left(\\mathbb{E}\\left|\\mu_t^N[\\phi]-\\mu_t[\\phi]\\right|^2\\right)^{1/2}\\le C_\\phi(\\varepsilon+N^{-1/2})",
+    "title": "Can a fixed ensemble track near-linear beliefs for arbitrarily long horizons?",
+    "topic": "Partial observability",
+    "where": "Section 3, future direction 6",
+    "year": 2026
+  },
+  "source_versions": {
+    "calvellonearlinear": "2026-03-17",
+    "chenglocfilter": "2026-09-20",
+    "delmoralnasri": "2026-01-27",
+    "hoffmannparkstuart": "2026-11-24"
+  },
+  "sources": {
+    "calvellonearlinear": {
+      "authors": [
+        "Edoardo Calvello",
+        "Pierre Monmarché",
+        "Andrew M. Stuart",
+        "Urbain Vaes"
+      ],
+      "edition": "SIAM Journal on Numerical Analysis 64(2)",
+      "pages": 39,
+      "sha256": "aea0b838506672ce401e591c046db709ec4a7153b989be430d81329ef1654b1b",
+      "title": "Accuracy of the Ensemble Kalman Filter in the Near-Linear Setting",
+      "url": "https://epubs.siam.org/doi/pdf/10.1137/25M1732544?download=true",
+      "year": 2026
+    },
+    "chenglocfilter": {
+      "authors": [
+        "Xiaoou Cheng",
+        "Daniel Sanz-Alonso",
+        "Nathan Waniorek"
+      ],
+      "edition": "arXiv 2609.23927v1",
+      "pages": 62,
+      "sha256": "2f19fb3f7febf25c71bbaf68aa9bdd376288cf695feacd9230d971d0d7075737",
+      "title": "Time-uniform accuracy of ensemble Kalman filters with localization",
+      "url": "https://arxiv.org/pdf/2609.23927v1",
+      "year": 2026
+    },
+    "delmoralnasri": {
+      "authors": [
+        "Pierre Del Moral",
+        "Bouchra Nasri",
+        "Bruno Rémillard"
+      ],
+      "edition": "arXiv 2601.17392v2",
+      "pages": 43,
+      "sha256": "96d6f161d78ac2376fec8576a6eaa35163dbb4ae90a35e30af6536699a25c1ad",
+      "title": "Fluctuations and Long-Time Stability of Multivariate Ensemble Kalman Filters",
+      "url": "https://arxiv.org/pdf/2601.17392v2",
+      "year": 2026
+    },
+    "hoffmannparkstuart": {
+      "authors": [
+        "Franca Hoffmann",
+        "Sangmin Park",
+        "Andrew M. Stuart"
+      ],
+      "edition": "arXiv 2606.07729v2",
+      "pages": 40,
+      "sha256": "832879457e22ecc32a9e479b951af56fba4adbb34d61483ba03cf9faf831b88a",
+      "title": "Large-time behavior and accuracy of the Mean-Field Ensemble Kalman Filter in the Linear Detectable Setting",
+      "url": "https://arxiv.org/pdf/2606.07729v2",
+      "year": 2026
+    }
+  }
+}

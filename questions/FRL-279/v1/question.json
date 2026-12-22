@@ -1,0 +1,105 @@
+{
+  "context": {
+    "label": "Original question · June 2025 arXiv v1, p. 37",
+    "url": "https://arxiv.org/pdf/2506.14045v1#page=37"
+  },
+  "edition": "2026.14",
+  "posed": "2025-06-16",
+  "question": {
+    "boundary": "The objective counts full sweeps for one MDP. Per-sweep cost, primitive execution time, average planning across goal tasks and learning the option models are separate objectives.",
+    "id": "FRL-279",
+    "lead": "An option can make one planning update account for a whole sequence of actions. How well can an efficient algorithm choose a limited number of options when each one may have many starting and stopping states?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>L</mi><mi>ε</mi></msub><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi mathvariant=\"script\">O</mi><mo stretchy=\"true\">^</mo></mover><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>ρ</mi><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mi mathvariant=\"script\">O</mi><mo>⊆</mo><msup><mi mathvariant=\"script\">O</mi><mo mathvariant=\"normal\">′</mo></msup><mo separator=\"true\">,</mo><mtext> </mtext><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"script\">O</mi><mi mathvariant=\"normal\">∣</mi><mo>≤</mo><mi>k</mi></mrow></munder><msub><mi>L</mi><mi>ε</mi></msub><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">O</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">L_{\\varepsilon}(\\widehat{\\mathcal O})\\le\\rho\\min_{\\mathcal O\\subseteq\\mathcal O^\\prime,\\ |\\mathcal O|\\le k}L_{\\varepsilon}(\\mathcal O)</annotation></semantics></math>",
+    "meaning": "What worst-case approximation factor ρ can a deterministic algorithm guarantee in polynomial time in the full encoded input length? The factor may depend on the number of states, library size, option budget and encoded input length. A zero-sweep optimum requires zero sweeps from the selected options. The survey asks for guarantees beyond point options. This formulation uses Jinnai et al.’s library, original budget and strict tolerance, with explicit rational inputs and zero initialization.",
+    "page": 64,
+    "paper": "temporalstructure",
+    "progress": [
+      {
+        "id": "FRL-279-E1",
+        "note": "Exact selection under a fixed budget from a supplied library of general options is NP-hard. Theorem 4 addresses approximation for minimizing the option count at a fixed sweep limit.",
+        "page": 4,
+        "paper": "optionplanning",
+        "where": "Section 3.1, Theorem 2"
+      },
+      {
+        "id": "FRL-279-E2",
+        "note": "For deterministic goal MDPs, the authors report an O(log* k) sweep factor for A-MIMO when it can construct point options with one start and one stop state.",
+        "page": 7,
+        "paper": "optionplanning",
+        "where": "Theorem 6, part 2"
+      },
+      {
+        "id": "FRL-279-E3",
+        "note": "Average Options bounds the average pairwise planning distance with bidirectional point options. In the reversible deterministic setting it achieves a 4α factor with at most twice the option budget, where α is the k-medians-with-penalties approximation ratio.",
+        "page": 4,
+        "paper": "averageoptions",
+        "where": "Sections 3.2–3.4"
+      }
+    ],
+    "related": [
+      "FRL-039",
+      "FRL-157",
+      "FRL-276",
+      "FRL-277"
+    ],
+    "revision": 1,
+    "setup": "Take a finite tabular MDP with n states, rational data, nonnegative rewards and a rational discount γ∈[0,1]. Assume primitive value iteration from zero converges to the finite optimal value V*, including when γ=1. The input gives a finite library O′ of q options with valid models for this MDP, explicit initiation sets, expected discounted rewards and discounted stopping kernels, all encoded with rational data. Each option executes at least one primitive action and may have several start and stop states. Add the selected options to the primitive actions. Let Lε(O) be the first sweep, possibly zero, of synchronous value iteration from zero after which the uniform error from V* stays strictly below ε. Given positive rational tolerance ε and integer budget k≥0, select at most k library options to minimize Lε(O).",
+    "status": "Open question",
+    "tex": "L_{\\varepsilon}(\\widehat{\\mathcal O})\\le\\rho\\min_{\\mathcal O\\subseteq\\mathcal O^\\prime,\\ |\\mathcal O|\\le k}L_{\\varepsilon}(\\mathcal O)",
+    "title": "How closely can a planner match the best choice of general options?",
+    "topic": "Planning",
+    "where": "Section 4.9.1, Opportunities for Research, with the fixed-budget objective in Eq. (73) on p. 62.",
+    "year": 2025
+  },
+  "source_versions": {
+    "averageoptions": "2025-04-11",
+    "optionplanning": "2019-06",
+    "temporalstructure": "2026-09-09"
+  },
+  "sources": {
+    "averageoptions": {
+      "authors": [
+        "Alexander Ivanov",
+        "Akhil Bagaria",
+        "George Konidaris"
+      ],
+      "edition": "AAAI 2025, author-hosted PDF",
+      "pages": 9,
+      "sha256": "b7b6eb1dd8a6c55989382938e9ef26d157bac3bb9a0d19b30ce07e80aaaf94f3",
+      "title": "Discovering Options That Minimize Average Planning Time",
+      "url": "https://cs.brown.edu/people/gdk/pubs/ave_dist_opts.pdf",
+      "year": 2025
+    },
+    "optionplanning": {
+      "authors": [
+        "Yuu Jinnai",
+        "David Abel",
+        "D Ellis Hershkowitz",
+        "Michael L. Littman",
+        "George Konidaris"
+      ],
+      "edition": "ICML 2019",
+      "pages": 10,
+      "sha256": "134a489b3c1b8f82de2e0876ddd01820a8773c9c3c9894f3000a5ac8b593beb9",
+      "title": "Finding Options that Minimize Planning Time",
+      "url": "https://proceedings.mlr.press/v97/jinnai19a/jinnai19a.pdf",
+      "year": 2019
+    },
+    "temporalstructure": {
+      "authors": [
+        "Martin Klissarov",
+        "Akhil Bagaria",
+        "Ziyan Luo",
+        "George Konidaris",
+        "Doina Precup",
+        "Marlos C. Machado"
+      ],
+      "edition": "arXiv 2506.14045v2",
+      "pages": 143,
+      "sha256": "70463ca1b717e55535b7d0faa19662bf2d80e61f1716f11086671d2316058d2d",
+      "title": "Discovering Temporal Structure: An Overview of Hierarchical Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2506.14045v2",
+      "year": 2026
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "context": {
+    "label": "Original formulation · Minimum-regret question, July 2024 talk, p. 47",
+    "url": "https://yuchen-he00.github.io/slides/2024-faw-best-arm-retention.pdf#page=47"
+  },
+  "edition": "2026.14",
+  "posed": "2024-12-29",
+  "question": {
+    "boundary": "The learner may access all n arms while deciding which m arms to retain.",
+    "id": "FRL-313",
+    "lead": "A learner wants to preserve most of its uncertain actions and discard only a few while keeping a good option for future use. Identifying which actions to keep has both a sample cost and a cumulative reward cost.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>C</mi><mo stretchy=\"false\">(</mo><mi>n</mi><mo separator=\"true\">,</mo><mi>m</mi><mo separator=\"true\">,</mo><mi>r</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi mathvariant=\"normal\">Θ</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mfrac><mrow><mo stretchy=\"false\">(</mo><mi>n</mi><mo>−</mo><mi>m</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow><mrow><mi>n</mi><mi>r</mi></mrow></mfrac><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">C(n,m,r)=\\Theta\\!\\left(\\frac{(n-m)^2}{nr}\\right)</annotation></semantics></math>",
+    "meaning": "Is this the sharp minimax cumulative regret, with absolute constants uniformly in n, m and r? The conjecture is especially unresolved when the number n−m of removed arms is a small fraction of n.",
+    "page": 21,
+    "paper": "bestarmretention",
+    "progress": [
+      {
+        "id": "FRL-313-E1",
+        "note": "The minimax expected sample count for the same output-quality requirement scales as (n−m)³ divided by (nr)² in the stated tolerance regime.",
+        "page": 3,
+        "paper": "bestarmretention",
+        "where": "Theorem 3"
+      },
+      {
+        "id": "FRL-313-E2",
+        "note": "The conjectured lower bound is known. The existing upper bound is larger by a factor of one plus the square root of the ratio m/(n−m).",
+        "page": 4,
+        "paper": "bestarmretention",
+        "where": "Theorem 4"
+      },
+      {
+        "id": "FRL-313-E3",
+        "note": "The paper identifies a limit of fixed-length sampling. Using the worst-case sample size on every instance leads to the larger regret scale.",
+        "page": 20,
+        "paper": "bestarmretention",
+        "where": "Section 4.3, fixed-round regret comparison"
+      },
+      {
+        "id": "FRL-313-E4",
+        "note": "The multi-pass streaming application uses best-arm retention to control regret in the large-memory regime. Its objective concerns a fixed total pull budget over the stream.",
+        "page": 4,
+        "paper": "streammemoryregret",
+        "where": "Section 1.2, large-memory case"
+      }
+    ],
+    "related": [
+      "FRL-179",
+      "FRL-168",
+      "FRL-311",
+      "FRL-312"
+    ],
+    "revision": 1,
+    "setup": "There are n≥2 arms with unknown reward laws on [0,1]. The learner can pull any arm and receives an independent fresh reward. It knows n, an output size m between 1 and n−1 and a tolerance r. It chooses arms until a stopping time τ and returns a set Sτ of exactly m arms. For every instance, E[μ*−maxᵢ∈Sτ μᵢ] must be strictly below r, where μ* is the largest mean and μᵢ is the mean of arm i. Let C(n,m,r) be the infimum over qualifying algorithms of their worst-case expected sum of the pulled arms’ mean gaps μ*−μᵢ up to τ. For this formulation, restrict to almost surely finite stopping times and r in (0,(n−m)/(16n)], the regime of the source’s finite-stopping lower-bound proof.",
+    "status": "Conjecture",
+    "tex": "C(n,m,r)=\\Theta\\!\\left(\\frac{(n-m)^2}{nr}\\right)",
+    "title": "Can a learner eliminate a few actions with optimal cumulative regret?",
+    "topic": "Exploration",
+    "where": "Section 4.3, Conjecture 17 in the April 2025 expanded version",
+    "year": 2024
+  },
+  "source_versions": {
+    "bestarmretention": "2025-04-16",
+    "streammemoryregret": "2024-07-06"
+  },
+  "sources": {
+    "bestarmretention": {
+      "authors": [
+        "Houshuang Chen",
+        "Yuchen He",
+        "Chihao Zhang"
+      ],
+      "edition": "arXiv:2504.11866v1",
+      "pages": 24,
+      "sha256": "70cbd65b17910ade343ecd38c0da5f561779dd6c12edd9e500144db1c1e71ad4",
+      "title": "On the Problem of Best Arm Retention",
+      "url": "https://arxiv.org/pdf/2504.11866v1",
+      "year": 2025
+    },
+    "streammemoryregret": {
+      "authors": [
+        "Yuchen He",
+        "Zichun Ye",
+        "Chihao Zhang"
+      ],
+      "edition": "arXiv:2405.19752v2",
+      "pages": 39,
+      "sha256": "0581012ba1d16960fc5af59618029c627486298de41b7a98e0815a8e6f81e7c2",
+      "title": "Understanding Memory-Regret Trade-Off for Streaming Stochastic Multi-Armed Bandits",
+      "url": "https://arxiv.org/pdf/2405.19752v2",
+      "year": 2024
+    }
+  }
+}

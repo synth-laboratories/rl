@@ -1,0 +1,109 @@
+{
+  "context": {
+    "label": "Broader formulation · February 2023 preprint, p. 9",
+    "url": "https://arxiv.org/pdf/2302.03789v1#page=9"
+  },
+  "edition": "2026.14",
+  "posed": "2023-06-21",
+  "question": {
+    "boundary": "There is already a bound without a branching multiplier when every goal outside the next exact layer takes more than L(1+ε) expected steps under policies restricted to the previous layer.",
+    "id": "FRL-284",
+    "lead": "An explorer has to find nearby goals while learning how to reach them. A stochastic transition can reveal several possible next states, including goals whose travel times are hard to distinguish from the discovery cutoff.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>τ</mi><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mfrac><mrow><mi>L</mi><mi>N</mi><mi>A</mi></mrow><msup><mi>ϵ</mi><mn>2</mn></msup></mfrac><mo>+</mo><msup><mi>L</mi><mn>3</mn></msup><msup><mi>N</mi><mn>3</mn></msup><mi>A</mi><mo fence=\"true\">)</mo></mrow><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\tau\\le\\widetilde O\\!\\left(\\frac{LNA}{\\epsilon^2}+L^3N^3A\\right).</annotation></semantics></math>",
+    "meaning": "Can the leading inverse-square term for the full discovery and policy guarantee scale without the explicit branching multiplier when the discovery layers need not be identifiable? The displayed upper bound is an editorial rendering of the authors’ proposed linear dependence on N in the leading term, retaining the cubic term from Corollary 5.",
+    "page": 13,
+    "paper": "layereddiscovery",
+    "progress": [
+      {
+        "id": "FRL-284-E1",
+        "note": "LAE gives the full output guarantee with a branching multiplier in the inverse-square term. This multiplier is the largest support size inside the expanded discovery set among rows starting in that set. Identifiable layers suffice to remove it from the rate.",
+        "page": 8,
+        "paper": "layereddiscovery",
+        "where": "Corollary 5"
+      },
+      {
+        "id": "FRL-284-E2",
+        "note": "For the weaker guarantee of reaching each mandatory goal within L(1+ε) expected steps, the expected learning cost has a worst-case lower bound proportional to L times the smaller discovery-set size times A, divided by ε² and multiplied by log(1/δ).",
+        "page": 8,
+        "paper": "autonomousssp",
+        "where": "Theorem 4.2"
+      },
+      {
+        "id": "FRL-284-E3",
+        "note": "DisCo learns goal policies with additive hitting-time error. Its leading bound depends on the branching factor among states near the discovery threshold.",
+        "page": 6,
+        "paper": "incrementaldisco",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-284-E4",
+        "note": "VALAE has a leading bound linear in the size of the discovery set at radius 2L, and gives an additive hitting-cost error. The set at 2L can be exponentially larger than the set at L(1+ε).",
+        "page": 7,
+        "paper": "autonomousssp",
+        "where": "Theorem 3.1"
+      }
+    ],
+    "related": [
+      "FRL-012",
+      "FRL-063",
+      "FRL-283",
+      "FRL-285"
+    ],
+    "revision": 1,
+    "setup": "A reward-free MDP has countably many possible states, an unknown transition kernel, and A actions including a known one-step reset to s0. The learner starts at s0 and observes each successor state. Let V*(X,g) be the least expected number of steps from s0 to hit g under a deterministic stationary policy that resets outside X, with infinite expectation allowed. For r≥1, define S(r) by starting at X={s0} and repeatedly adding every goal satisfying V*(X,g)≤r. Set N=|S(L(1+ε))|, assume N is finite and leave it unknown to the learner. Given L≥1, ε in (0,1] and δ in (0,1), with probability at least 1−δ the learner must stop at transition count τ within the claimed budget and return S(L) ⊆ K ⊆ S(L(1+ε)). It must give a deterministic stationary policy for each g in K that resets outside K and reaches g from s0 in expected time at most (1+ε)V*(K,g).",
+    "status": "Open question",
+    "tex": "\\tau\\le\\widetilde O\\!\\left(\\frac{LNA}{\\epsilon^2}+L^3N^3A\\right).",
+    "title": "Can autonomous exploration avoid paying for branching near the discovery threshold?",
+    "topic": "Exploration",
+    "where": "Appendix A.3, pp. 13–14, and Section 5",
+    "year": 2023
+  },
+  "source_versions": {
+    "autonomousssp": "2022-07",
+    "incrementaldisco": "2020-12",
+    "layereddiscovery": "2023-07"
+  },
+  "sources": {
+    "autonomousssp": {
+      "authors": [
+        "Haoyuan Cai",
+        "Tengyu Ma",
+        "Simon Du"
+      ],
+      "edition": "ICML 2022",
+      "pages": 23,
+      "sha256": "d24ace81a14a15c03ac78c7152279e6c0faebbd005d95e178a37f5f3c8623b58",
+      "title": "Near-Optimal Algorithms for Autonomous Exploration and Multi-Goal Stochastic Shortest Path",
+      "url": "https://proceedings.mlr.press/v162/cai22a/cai22a.pdf",
+      "year": 2022
+    },
+    "incrementaldisco": {
+      "authors": [
+        "Jean Tarbouriech",
+        "Matteo Pirotta",
+        "Michal Valko",
+        "Alessandro Lazaric"
+      ],
+      "edition": "NeurIPS 2020",
+      "pages": 12,
+      "sha256": "780f3491bf1882bdd932a0455d74280f8cbae0d0a73b4e3110a3082499a284f5",
+      "title": "Improved Sample Complexity for Incremental Autonomous Exploration in MDPs",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2020/file/81e793dc8317a3dbc3534ed3f242c418-Paper.pdf",
+      "year": 2020
+    },
+    "layereddiscovery": {
+      "authors": [
+        "Liyu Chen",
+        "Andrea Tirinzoni",
+        "Alessandro Lazaric",
+        "Matteo Pirotta"
+      ],
+      "edition": "ICML 2023",
+      "pages": 49,
+      "sha256": "7cd340256f009d7734bbc40ff033fd080dfa764ad6f57d7d3e1c677a59bef530",
+      "title": "Layered State Discovery for Incremental Autonomous Exploration",
+      "url": "https://proceedings.mlr.press/v202/chen23z/chen23z.pdf",
+      "year": 2023
+    }
+  }
+}

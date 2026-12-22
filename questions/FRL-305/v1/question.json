@@ -1,0 +1,124 @@
+{
+  "context": {
+    "label": "Original formulation · May 2026 preprint, p. 4",
+    "url": "https://arxiv.org/pdf/2605.03839v1#page=4"
+  },
+  "edition": "2026.14",
+  "posed": "2026-05-05",
+  "question": {
+    "boundary": "This comparison uses known product-mixture laws with a fixed latent context for each vector. It does not quantify sample complexity of identifying unknown models or the distance between adaptive controlled trajectory distributions.",
+    "id": "FRL-305",
+    "lead": "Two models can predict nearly identical observation sequences despite very different hidden mixture components. An efficient comparison would allow these predictions to be checked directly from the compact models.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>ε</mi><mo stretchy=\"false\">)</mo><mi>D</mi><mo>≤</mo><mover accent=\"true\"><mi>D</mi><mo stretchy=\"true\">^</mo></mover><mo>≤</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo>+</mo><mi>ε</mi><mo stretchy=\"false\">)</mo><mi>D</mi><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi>D</mi><mo>=</mo><mstyle displaystyle=\"false\" scriptlevel=\"0\"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><munder><mo>∑</mo><mi>x</mi></munder><mi mathvariant=\"normal\">∣</mi><mi>P</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>−</mo><mi>Q</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">∣</mi></mrow><annotation encoding=\"application/x-tex\">(1-\\varepsilon)D\\le\\widehat D\\le(1+\\varepsilon)D,\\qquad D=\\tfrac12\\sum_x|P(x)-Q(x)|</annotation></semantics></math>",
+    "meaning": "Can this relative accuracy be achieved deterministically for every input, including zero distance and arbitrarily small positive distances, with polynomial dependence on all four parameters? The original paper asks about deterministic approximation and polynomial component dependence. Fu later poses the joint target in the stated arithmetic model.",
+    "page": 4,
+    "paper": "tvproductmixtures",
+    "progress": [
+      {
+        "id": "FRL-305-E1",
+        "note": "Exact equality of two mixtures can be checked deterministically in polynomial time. When they differ, the algorithm finds a prefix whose marginal probabilities differ.",
+        "page": 2,
+        "paper": "tvmixtureequivalence",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-305-E2",
+        "note": "A randomized relative approximation has polynomial dependence on vector length and alphabet size for a fixed number of components.",
+        "page": 3,
+        "paper": "tvproductmixtures",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-305-E3",
+        "note": "A randomized relative approximation now has polynomial arithmetic cost in all parameters including component count, with success probability at least 1−η for arbitrary prescribed η in (0,1).",
+        "page": 8,
+        "paper": "tvdomreduce",
+        "where": "Theorem 3.1, Theorem 1.1 on PDF page 2"
+      },
+      {
+        "id": "FRL-305-E4",
+        "note": "For fixed K, a deterministic relative approximation is known with time Õ(nq(n/ε)^{2K}), where the notation suppresses logarithmic and K-dependent factors. The author asks whether a polynomial bound can also accommodate variable K.",
+        "page": 3,
+        "paper": "tvzonotope",
+        "where": "Theorem 1.2, open problems on PDF page 6"
+      }
+    ],
+    "related": [
+      "FRL-016",
+      "FRL-162",
+      "FRL-301",
+      "FRL-302"
+    ],
+    "revision": 1,
+    "setup": "Take two explicitly specified distributions P and Q over observation vectors in [q]ⁿ. Each is a finite mixture of product distributions. The input gives the k₁ nonnegative mixing weights summing to one and all n coordinate probability vectors for each component of P, and analogously k₂ components for Q. A latent component is fixed for the whole vector and the coordinates are independent conditional on it. Let K=k₁+k₂, with n, q, k₁ and k₂ positive and variable. For ε in (0,1), seek a deterministic algorithm with arithmetic cost polynomial jointly in n, q, K and 1/ε. Use Fu’s extended real-arithmetic model on PDF page 2, which allows unit-cost comparisons, addition, subtraction, multiplication, division, square root and exponentiation, and exact symmetric inverse square root of a positive-definite m×m matrix at cost O(m³).",
+    "status": "Open question",
+    "tex": "(1-\\varepsilon)D\\le\\widehat D\\le(1+\\varepsilon)D,\\qquad D=\\tfrac12\\sum_x|P(x)-Q(x)|",
+    "title": "Can two latent product mixtures be compared deterministically in polynomial time?",
+    "topic": "Learning theory",
+    "where": "Section 1, Open problems, and Problem 1 on PDF page 2",
+    "year": 2026
+  },
+  "source_versions": {
+    "tvdomreduce": "2026-10-01",
+    "tvmixtureequivalence": "2025-04",
+    "tvproductmixtures": "2026-09-09",
+    "tvzonotope": "2026-09-21"
+  },
+  "sources": {
+    "tvdomreduce": {
+      "authors": [
+        "Arnab Bhattacharyya",
+        "Graham Cormode",
+        "Yucheng Fu",
+        "Kuldeep S. Meel"
+      ],
+      "edition": "arXiv:2609.18707v2",
+      "pages": 16,
+      "sha256": "4de3289396a4b9f277b24c8762820f9a2fce569073ee26750ba584fe00d9d35b",
+      "title": "Total Variation Distance Estimation through Domain Reduction",
+      "url": "https://arxiv.org/pdf/2609.18707v2",
+      "year": 2026
+    },
+    "tvmixtureequivalence": {
+      "authors": [
+        "Arnab Bhattacharyya",
+        "Sutanu Gayen",
+        "Kuldeep S. Meel",
+        "Dimitrios Myrisiotis",
+        "A. Pavan",
+        "N. V. Vinodchandran"
+      ],
+      "edition": "ICLR 2025",
+      "pages": 14,
+      "sha256": "38f3485750d04f3922e09e0772e51f592f1b9d2ced0aa947875ab1e73801cc7c",
+      "title": "Computational Explorations of Total Variation Distance",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/af9c083d5d6bf8b860dbe57051c65984-Paper-Conference.pdf",
+      "year": 2025
+    },
+    "tvproductmixtures": {
+      "authors": [
+        "Weiming Feng",
+        "Yucheng Fu",
+        "Minji Yang",
+        "Anqi Zhang"
+      ],
+      "edition": "APPROX/RANDOM 2026, LIPIcs 392",
+      "pages": 21,
+      "sha256": "9d9e05b8ab79c458800a73e156c649caa4febbac3867edfc586b3a71e6c77ce9",
+      "title": "On Computing Total Variation Distance Between Mixtures of Product Distributions",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol392-approx-random2026/LIPIcs.APPROX-RANDOM.2026.51/LIPIcs.APPROX-RANDOM.2026.51.pdf",
+      "year": 2026
+    },
+    "tvzonotope": {
+      "authors": [
+        "Yucheng Fu"
+      ],
+      "edition": "arXiv:2609.24235v1",
+      "pages": 29,
+      "sha256": "d2fd7eead9b2b0fd4835242e3b6b46c1eab4ed54964701d94c6a85c348cb290e",
+      "title": "On Deterministically Computing Total Variation Distance via Zonotope Compression",
+      "url": "https://arxiv.org/pdf/2609.24235v1",
+      "year": 2026
+    }
+  }
+}

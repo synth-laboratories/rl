@@ -1,0 +1,104 @@
+{
+  "edition": "2026.14",
+  "posed": "2014-06",
+  "question": {
+    "boundary": "The cost is an explicit proxy for a learning bound, with accuracy and logarithmic factors omitted. Actual learning time, approximation of the particular 2014 greedy heuristic, planning iterations and random-walk cover time are separate targets.",
+    "id": "FRL-278",
+    "lead": "A library of reusable skills must cover useful decisions in previous tasks and provide a way to continue when a skill ends. How well can an efficient algorithm approximate the best eligible library under a published learning-cost proxy?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>B</mi><mo stretchy=\"false\">(</mo><mi>F</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>ρ</mi><mo stretchy=\"false\">(</mo><mi>n</mi><mo separator=\"true\">,</mo><mi>m</mi><mo separator=\"true\">,</mo><mi>q</mi><mo separator=\"true\">,</mo><mi>γ</mi><mo stretchy=\"false\">)</mo><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><msup><mi>F</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mtext> </mtext><mrow><mi mathvariant=\"normal\">f</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">b</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">e</mi></mrow></mrow></munder><mi>B</mi><mo stretchy=\"false\">(</mo><msup><mi>F</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">B(F)\\le\\rho(n,m,q,\\gamma)\\min_{F^{\\prime}\\,\\mathrm{feasible}}B(F^{\\prime})</annotation></semantics></math>",
+    "meaning": "Let Fₛ be the selected options starting at s and L their maximum duration over all starts. Define ℓₛ as the minimum duration in Fₛ when Fₛ is nonempty. The cost B(F) is (2+L+1/(1−γ)) times the sum of |Fₛ|/(1−γ^ℓₛ)² over those states. The question asks for the best worst-case factor ρ attainable by a deterministic algorithm that always returns a feasible library in time polynomial in the input bit length. The shared deterministic dynamics, exact optimality, explicit menu and fixed cost inspired by the probably approximately correct (PAC) bound in Equation 1 are editorial choices within the original approximation question.",
+    "page": 6,
+    "paper": "pacoptiontransfer",
+    "progress": [
+      {
+        "id": "FRL-278-E1",
+        "note": "The reported learning bound for a given option set depends on effective discounts, transition support sizes and waiting times. Equation 1 motivates the deterministic cost proxy.",
+        "page": 3,
+        "paper": "pacoptiontransfer",
+        "where": "Theorem 2, Equation 1"
+      },
+      {
+        "id": "FRL-278-E2",
+        "note": "The authors grow options greedily and compare learning-cost estimates for covered state-task pairs. The algorithm has no stated approximation factor for the best eligible option library.",
+        "page": 6,
+        "paper": "pacoptiontransfer",
+        "where": "Section 5, Algorithm 1"
+      },
+      {
+        "id": "FRL-278-E3",
+        "note": "The 2025 survey and its September 2026 revision renew the question by calling for performance guarantees for the 2014 greedy method.",
+        "page": 64,
+        "paper": "temporalstructure",
+        "where": "Section 4.9.1, Opportunities for Research"
+      },
+      {
+        "id": "FRL-278-E4",
+        "note": "For a supplied option set, UCRL-SMDP has a regret bound in the underlying average-reward MDP with a comparator gap for the restricted policy class. The paper also explains how sample complexity differs between semi-Markov decisions and primitive MDP steps.",
+        "page": 6,
+        "paper": "fruitlazoptions",
+        "where": "Corollary 1 and Section 5"
+      }
+    ],
+    "related": [
+      "FRL-039",
+      "FRL-122",
+      "FRL-276",
+      "FRL-277"
+    ],
+    "revision": 1,
+    "setup": "Consider m≥1 known discounted MDPs with n≥1 shared states, common finite primitive actions, a common deterministic transition table, task-specific rational rewards in [0,1] and rational discount γ∈(0,1). Every state has an action. The optimal primitive actions in each task and state are supplied. A menu of q options contains every one-step primitive option at each state and terminating single-start deterministic Markov options with explicit paths, positive durations ℓₒ and endpoints. An option is compatible with a task if every action along its path is optimal in that task. A library F is feasible if every state-task pair is visited before termination by a compatible selected option, every selected option ends at a selected initiation state, and for each task compatible with a selected option there is a compatible selected option starting where it ends. The induced semi-Markov MDP starts at selected initiation states.",
+    "status": "Open question",
+    "tex": "B(F)\\le\\rho(n,m,q,\\gamma)\\min_{F^{\\prime}\\,\\mathrm{feasible}}B(F^{\\prime})",
+    "title": "How well can a reusable skill library approximate the smallest PAC cost bound?",
+    "topic": "Learning theory",
+    "where": "Section 5, footnote 6 and Algorithm 1, renewed in the 2025 survey, Section 4.9.1",
+    "year": 2014
+  },
+  "source_versions": {
+    "fruitlazoptions": "2017-04",
+    "pacoptiontransfer": "2014-06",
+    "temporalstructure": "2026-09-09"
+  },
+  "sources": {
+    "fruitlazoptions": {
+      "authors": [
+        "Ronan Fruit",
+        "Alessandro Lazaric"
+      ],
+      "edition": "AISTATS 2017",
+      "pages": 9,
+      "sha256": "7b2eda8345284fa830d18127806cf077b77ac3a551369ec50b30e52aed30672f",
+      "title": "Exploration–Exploitation in MDPs with Options",
+      "url": "https://proceedings.mlr.press/v54/fruit17a/fruit17a.pdf",
+      "year": 2017
+    },
+    "pacoptiontransfer": {
+      "authors": [
+        "Emma Brunskill",
+        "Lihong Li"
+      ],
+      "edition": "ICML 2014",
+      "pages": 9,
+      "sha256": "d38a60638d9bee92e14c071ac660c140932149c36609c65438d50a57f94ba27f",
+      "title": "PAC-inspired Option Discovery in Lifelong Reinforcement Learning",
+      "url": "https://proceedings.mlr.press/v32/brunskill14.pdf",
+      "year": 2014
+    },
+    "temporalstructure": {
+      "authors": [
+        "Martin Klissarov",
+        "Akhil Bagaria",
+        "Ziyan Luo",
+        "George Konidaris",
+        "Doina Precup",
+        "Marlos C. Machado"
+      ],
+      "edition": "arXiv 2506.14045v2",
+      "pages": 143,
+      "sha256": "70463ca1b717e55535b7d0faa19662bf2d80e61f1716f11086671d2316058d2d",
+      "title": "Discovering Temporal Structure: An Overview of Hierarchical Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2506.14045v2",
+      "year": 2026
+    }
+  }
+}

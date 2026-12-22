@@ -1,0 +1,99 @@
+{
+  "context": {
+    "label": "Original formulation · June 2022 preprint, section 5, pp. 9–10",
+    "url": "https://arxiv.org/pdf/2206.04646v1#page=10"
+  },
+  "edition": "2026.14",
+  "posed": "2022-06-09",
+  "question": {
+    "boundary": "The target is equality of optimal rates for each fixed K with H as defined above. An estimate of their order as K grows addresses a separate question.",
+    "id": "FRL-315",
+    "lead": "A sampling rule may have an excellent asymptotic error bound for each individual bandit. The guarantee could become weaker when difficult bandits are allowed to vary with the sampling budget.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mi>A</mi></munder><munder><mrow><mi mathvariant=\"normal\">lim inf</mi><mo>⁡</mo></mrow><mrow><mi>T</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mi>μ</mi></munder><msub><mi>g</mi><mi>A</mi></msub><mo stretchy=\"false\">(</mo><mi>T</mi><mo separator=\"true\">,</mo><mi>μ</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msup><mi>R</mi><mo>∗</mo></msup></mrow><annotation encoding=\"application/x-tex\">\\sup_A\\liminf_{T\\to\\infty}\\inf_\\mu g_A(T,\\mu)=R^*</annotation></semantics></math>",
+    "meaning": "Does taking the worst instance before the budget limit preserve the optimal normalized exponent? The authors characterize R* by a limit of multibatch allocation games. Both suprema use the same algorithm class, and the inner infimum on the left permits a different mean vector at every budget. The question selects the unit-variance Gaussian model and the standard inverse-squared-gap complexity H₁ in their framework.",
+    "page": 10,
+    "paper": "komiyamaminimax",
+    "progress": [
+      {
+        "id": "FRL-315-E1",
+        "note": "Delayed optimal tracking achieves arbitrarily close to the exact pointwise minimax normalized exponent, expressed as a limit of multibatch allocation games.",
+        "page": 7,
+        "paper": "komiyamaminimax",
+        "where": "Theorem 7 and Remark 4"
+      },
+      {
+        "id": "FRL-315-E2",
+        "note": "The one-shot game upper bound is achievable to within a factor of two, in the pointwise rate setting.",
+        "page": 6,
+        "paper": "komiyamaanytime",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-315-E3",
+        "note": "H₁-balanced Successive Rejects has a finite-budget exponential error bound and achieves at least eleven twelfths of the optimal Gaussian pointwise minimax rate for every fixed number of arms. Its finite-budget prefactor remains when the instance can change with T.",
+        "page": 7,
+        "paper": "khairsr",
+        "where": "Theorem 3 and Corollary 5 on pp. 7–8"
+      }
+    ],
+    "related": [
+      "FRL-050",
+      "FRL-202",
+      "FRL-314",
+      "FRL-317"
+    ],
+    "revision": 1,
+    "setup": "Consider an integer K of at least three and K independent Gaussian arms of known common variance one and unknown mean vector μ∈ℝᴷ with a unique best arm. Let H(μ) be the sum of inverse squared gaps from the best arm to each suboptimal arm. For each integer budget T of at least K, an algorithm A_T adaptively takes T observations and recommends one arm. Its error probability p_A(T,μ) includes rewards and any learner randomness. A is a single sequence of such budget-dependent algorithms, independent of μ. Define g_A(T,μ)=(H(μ)/T)log(1/p_A(T,μ)), treating zero error as infinite exponent, and R*=sup_A inf_μ liminf as T→∞ of g_A(T,μ).",
+    "status": "Open question",
+    "tex": "\\sup_A\\liminf_{T\\to\\infty}\\inf_\\mu g_A(T,\\mu)=R^*",
+    "title": "Can a fixed-budget best-arm learner match its optimal rate uniformly across instances?",
+    "topic": "Exploration",
+    "where": "Section 5, fourth discussion item (interchange of the worst case and sample-size limit)",
+    "year": 2022
+  },
+  "source_versions": {
+    "khairsr": "2026-10-15",
+    "komiyamaanytime": "2026-05-04",
+    "komiyamaminimax": "2022-11"
+  },
+  "sources": {
+    "khairsr": {
+      "authors": [
+        "Mohamed Khair",
+        "Junpei Komiyama"
+      ],
+      "edition": "arXiv 2610.22051v1",
+      "pages": 22,
+      "sha256": "777e9b9997ffb2e4b09aebf3df46fad636bbbd07c10dc0acb0a46b7cf9c3f210",
+      "title": "Rethinking Successive Rejects Algorithms",
+      "url": "https://arxiv.org/pdf/2610.22051v1",
+      "year": 2026
+    },
+    "komiyamaanytime": {
+      "authors": [
+        "Junpei Komiyama",
+        "Kyoungseok Jang",
+        "Junya Honda"
+      ],
+      "edition": "arXiv 2510.23199v3",
+      "pages": 58,
+      "sha256": "dc0479a7a8b8002c412c9a3e5f004c45599200286b0ea486881e43aafbffda47",
+      "title": "Rate-optimal Design for Anytime Best Arm Identification",
+      "url": "https://arxiv.org/pdf/2510.23199v3",
+      "year": 2026
+    },
+    "komiyamaminimax": {
+      "authors": [
+        "Junpei Komiyama",
+        "Taira Tsuchiya",
+        "Junya Honda"
+      ],
+      "edition": "NeurIPS 2022",
+      "pages": 12,
+      "sha256": "2d74e5e1574318e342a9e38d698bae9286fc66ed0d507376804b74ec488cf6fa",
+      "title": "Minimax Optimal Algorithms for Fixed-Budget Best Arm Identification",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/43c18853329c7504996b255252b6cb1f-Paper-Conference.pdf",
+      "year": 2022
+    }
+  }
+}

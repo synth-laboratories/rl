@@ -1,0 +1,124 @@
+{
+  "edition": "2026.14",
+  "posed": "2026-09-27",
+  "question": {
+    "boundary": "The bound concerns a single exact posterior draw and exact planning under the same prior used to draw the environment. A fixed-environment frequentist guarantee is a separate target.",
+    "id": "FRL-331",
+    "lead": "A recent analysis gives the leading minimax Bayesian regret rate for sampling one posterior model per episode, even under an arbitrary correlated prior. A polynomial additive term may still matter during training.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mrow><mi mathvariant=\"normal\">BReg</mi><mo>⁡</mo></mrow><mi>ρ</mi></msub><mo stretchy=\"false\">(</mo><mi>K</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi>min</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><mi>H</mi><mi>K</mi><mo separator=\"true\">,</mo><msqrt><mrow><mi>S</mi><mi>A</mi><msup><mi>H</mi><mn>3</mn></msup><mi>K</mi></mrow></msqrt><mo stretchy=\"false\">}</mo><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\operatorname{BReg}_{\\rho}(K)\\le\\widetilde O\\!\\left(\\min\\{HK,\\sqrt{SAH^3K}\\}\\right)</annotation></semantics></math>",
+    "meaning": "Can the displayed upper bound hold uniformly over all such priors and all positive integer S, A, H and K? The notation conceals only logarithms of these dimensions and the episode count, with constants independent of the prior. The authors ask whether their tabular Bayesian bound can be sharpened by removing the polynomial correction.",
+    "page": 5,
+    "paper": "exactposterior",
+    "progress": [
+      {
+        "id": "FRL-331-E1",
+        "note": "The September 2026 preprint gives a leading term of order √(SAH³K) with an additive term of order S²AH², both up to logarithms, for arbitrary joint priors.",
+        "page": 5,
+        "paper": "exactposterior",
+        "where": "Theorem 3.1"
+      },
+      {
+        "id": "FRL-331-E2",
+        "note": "Theorem 9 gives the worst-case expected regret lower rate √(SAH³K) under its state, action and horizon assumptions for K at least HSA. Theorem 12 relaxes the tree assumptions and covers a wider parameter range.",
+        "page": 12,
+        "paper": "episodicminimax",
+        "where": "Theorem 9, and Theorem 12 on p. 20"
+      },
+      {
+        "id": "FRL-331-E3",
+        "note": "Monotonic value propagation attains the full-range rate with high probability using optimistic updates to a learned transition model. Its setting has independently sampled initial states and conditionally independent reward and next-state observations.",
+        "page": 5,
+        "paper": "onlinefullrange",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-331-E4",
+        "note": "Optimistic posterior sampling obtains a high-probability minimax leading term with several samples from inflated posteriors and a polynomial correction.",
+        "page": 5,
+        "paper": "optimisticposterior",
+        "where": "Theorem 3.1 and p. 6 discussion"
+      }
+    ],
+    "related": [
+      "FRL-141",
+      "FRL-143",
+      "FRL-332",
+      "FRL-333"
+    ],
+    "revision": 1,
+    "setup": "Consider a finite MDP with S states, A actions, H stages per episode and a fixed known initial state s₁. For each stage and state-action pair the model specifies a joint law of the reward in [0,1] and the next state. Draw the model M from a known arbitrary joint prior ρ over these laws, with dependence across all rows and stages allowed. Conditional on M, interaction produces fresh draws from its fixed row laws. At episode k, ordinary posterior sampling draws one entire model exactly from the posterior given the complete preceding history, with fresh independent sampling randomness. It executes a deterministic time-dependent Markov policy πₖ optimal in the sampled model, with a fixed tie rule. BRegρ(K) is the expectation of the sum of the optimal expected return minus the expected return of πₖ in M from s₁, averaging over the true model, posterior draws and trajectories.",
+    "status": "Open question",
+    "tex": "\\operatorname{BReg}_{\\rho}(K)\\le\\widetilde O\\!\\left(\\min\\{HK,\\sqrt{SAH^3K}\\}\\right)",
+    "title": "Can ordinary posterior sampling attain minimax Bayesian regret from the first episode?",
+    "topic": "Exploration",
+    "where": "Section 3.1, All-K comparison after Theorem 3.1, and Section 7 on p. 13",
+    "year": 2026
+  },
+  "source_versions": {
+    "episodicminimax": "2021-03",
+    "exactposterior": "2026-09-27",
+    "onlinefullrange": "2025-04-29",
+    "optimisticposterior": "2022-12"
+  },
+  "sources": {
+    "episodicminimax": {
+      "authors": [
+        "Omar Darwiche Domingues",
+        "Pierre Ménard",
+        "Emilie Kaufmann",
+        "Michal Valko"
+      ],
+      "edition": "ALT 2021 · PMLR 132",
+      "pages": 21,
+      "sha256": "4726b26823cc1b858a15cc6d3d9833b9b51d3984d8dac2b5a15f79c5905a3026",
+      "title": "Episodic Reinforcement Learning in Finite MDPs: Minimax Lower Bounds Revisited",
+      "url": "https://proceedings.mlr.press/v132/domingues21a/domingues21a.pdf",
+      "year": 2021
+    },
+    "exactposterior": {
+      "authors": [
+        "Taewon Goo",
+        "Kihyuk Hong"
+      ],
+      "edition": "arXiv 2609.33246v1",
+      "pages": 44,
+      "sha256": "838c80b8e968147caa6462c05ef542f2e1056f01acec36e55ca24d333fda5397",
+      "title": "Minimax-Optimality of Posterior Sampling for Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2609.33246v1",
+      "year": 2026
+    },
+    "onlinefullrange": {
+      "authors": [
+        "Zihan Zhang",
+        "Yuxin Chen",
+        "Jason D. Lee",
+        "Simon S. Du"
+      ],
+      "edition": "arXiv 2307.13586v4",
+      "pages": 60,
+      "sha256": "e7bfd6e0f3c0bfc8b7f92bb6f148b663bbc43484db271465e2d69a08b96c0d36",
+      "title": "Settling the Sample Complexity of Online Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2307.13586v4",
+      "year": 2025
+    },
+    "optimisticposterior": {
+      "authors": [
+        "Daniil Tiapkin",
+        "Denis Belomestny",
+        "Daniele Calandriello",
+        "Éric Moulines",
+        "Rémi Munos",
+        "Alexey Naumov",
+        "Mark Rowland",
+        "Michal Valko",
+        "Pierre Ménard"
+      ],
+      "edition": "NeurIPS 2022",
+      "pages": 15,
+      "sha256": "873bfae09b2657eb09ab88c045ec5131b21a59fd3351b9e927541ced78f99eeb",
+      "title": "Optimistic Posterior Sampling for Reinforcement Learning with Few Samples and Tight Guarantees",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/45e15bae91a6f213d45e203b8a29be48-Paper-Conference.pdf",
+      "year": 2022
+    }
+  }
+}

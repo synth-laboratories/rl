@@ -1,0 +1,110 @@
+{
+  "context": {
+    "label": "Original formulation · June 2020 preprint, p. 6",
+    "url": "https://arxiv.org/pdf/2006.02119v1#page=6"
+  },
+  "edition": "2026.14",
+  "posed": "2020-06-03",
+  "question": {
+    "boundary": "If the reward law can change arbitrarily even given the signal, the delayed outcomes may convey little information about the current regime.",
+    "id": "FRL-325",
+    "lead": "An action can give an immediate intermediate signal whose link to eventual reward remains stable even when the popularity of that signal changes. Can the learner adapt at the optimal switching-bandit rate while paying the cost of delay only once?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">[</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><mo stretchy=\"false\">(</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>a</mi></munder><msub><mi>ρ</mi><mi>t</mi></msub><mo stretchy=\"false\">(</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mo>−</mo><msub><mi>ρ</mi><mi>t</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>A</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo fence=\"true\">]</mo></mrow><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mrow><mo fence=\"true\">(</mo><msqrt><mrow><mo stretchy=\"false\">(</mo><msub><mi mathvariant=\"normal\">Γ</mi><mi>T</mi></msub><mo>+</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mi>K</mi><mi>S</mi><mi>T</mi></mrow></msqrt><mo>+</mo><mi>D</mi><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\mathbb E\\!\\left[\\sum_{t=1}^T(\\max_a\\rho_t(a)-\\rho_t(A_t))\\right]\\le\\widetilde O\\left(\\sqrt{(\\Gamma_T+1)KST}+D\\right)</annotation></semantics></math>",
+    "meaning": "Can one learner attain the displayed expected dynamic pseudo-regret bound uniformly over these environments even when the number and locations of the changes are unknown? The expectation is over the learner and all sampled data. As in the paper, take S fixed, so constants may depend on it. The expectation convention and explicit unknown change count specify a fully adaptive reading of the authors’ conjecture.",
+    "page": 6,
+    "paper": "delayedmediators",
+    "progress": [
+      {
+        "id": "FRL-325-E1",
+        "note": "ADSWITCH achieves optimal expected regret up to logarithms without knowing the number of distribution changes in a standard switching bandit with immediate rewards.",
+        "page": 3,
+        "paper": "adaptswitchbandit",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-325-E2",
+        "note": "With a window tuned from the positive switch count, sliding-window signal estimation and global reward estimation give a high-probability bound of order T to the two-thirds times (Γ_TKS) to the one-third, plus SD and a square-root term, up to logarithms.",
+        "page": 5,
+        "paper": "delayedmediators",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-325-E3",
+        "note": "For learners ignoring the intermediate signals, an instance can force a penalty proportional to delay times the number of stationary segments, in addition to the usual switching-bandit regret, capped by the horizon.",
+        "page": 5,
+        "paper": "delayedmediators",
+        "where": "Proposition 1"
+      },
+      {
+        "id": "FRL-325-E4",
+        "note": "For oblivious action-to-state mappings and fixed stochastic state-to-loss laws, MetaAdaBIO has high-probability static regret of order √(KT)+min{√S(√T+D),√(DT)} up to logarithms when every feedback delay is D. The switching comparator is an explicit subsequent direction.",
+        "page": 5,
+        "paper": "intermediatelosses",
+        "where": "Theorem 4.4 and fixed-delay specialization on p. 6, Section 7 on p. 9"
+      }
+    ],
+    "related": [
+      "FRL-168",
+      "FRL-231",
+      "FRL-324",
+      "FRL-328"
+    ],
+    "revision": 1,
+    "setup": "For T rounds the learner chooses an arm Aₜ among K≥2 and immediately observes a signal Sₜ among S≥2 categories, drawn from pₜ(·|Aₜ) conditional on the prior history and choice. The unknown joint action-to-signal kernel is fixed in advance and changes at Γ_T instants over the horizon. A reward Yₜ in [0,1] is generated from a fixed unknown signal-dependent law with mean θₛ, conditional on that signal and independently of the past and action. The reward for pull t is revealed at the end of round t+D, for known positive integer D. Let ρₜ(a)=∑ₛpₜ(s|a)θₛ, with a unique maximizer at each round. The learner knows K, S, T and D and sees only the chosen signals and arrived rewards.",
+    "status": "Conjecture",
+    "tex": "\\mathbb E\\!\\left[\\sum_{t=1}^T(\\max_a\\rho_t(a)-\\rho_t(A_t))\\right]\\le\\widetilde O\\left(\\sqrt{(\\Gamma_T+1)KST}+D\\right)",
+    "title": "Can immediate signals neutralize reward delay while the best arm changes?",
+    "topic": "Learning theory",
+    "where": "Section 4.3, conjecture before Section 5",
+    "year": 2020
+  },
+  "source_versions": {
+    "adaptswitchbandit": "2019-06",
+    "delayedmediators": "2020-07",
+    "intermediatelosses": "2023-07"
+  },
+  "sources": {
+    "adaptswitchbandit": {
+      "authors": [
+        "Peter Auer",
+        "Pratik Gajane",
+        "Ronald Ortner"
+      ],
+      "edition": "COLT 2019",
+      "pages": 21,
+      "sha256": "f74c48ca8c85ef51daeace1cde1db70e9c8a827cc37dd0ee2e8c7f26e0df0e60",
+      "title": "Adaptively Tracking the Best Bandit Arm with an Unknown Number of Distribution Changes",
+      "url": "https://proceedings.mlr.press/v99/auer19a/auer19a.pdf",
+      "year": 2019
+    },
+    "delayedmediators": {
+      "authors": [
+        "Claire Vernade",
+        "András György",
+        "Timothy A. Mann"
+      ],
+      "edition": "ICML 2020",
+      "pages": 11,
+      "sha256": "3110e46cd1b8635148561879ed969c5c8f39ad1d6cba3533b1fd936b92f6a750",
+      "title": "Non-Stationary Delayed Bandits with Intermediate Observations",
+      "url": "https://proceedings.mlr.press/v119/vernade20b/vernade20b.pdf",
+      "year": 2020
+    },
+    "intermediatelosses": {
+      "authors": [
+        "Emmanuel Esposito",
+        "Saeed Masoudian",
+        "Hao Qiu",
+        "Dirk van der Hoeven",
+        "Nicolò Cesa-Bianchi",
+        "Yevgeny Seldin"
+      ],
+      "edition": "ICML 2023",
+      "pages": 22,
+      "sha256": "13e5cddad0db508399f7bdfbe4cd358307220f5b55c8728175f4803511e92b25",
+      "title": "Delayed Bandits: When Do Intermediate Observations Help?",
+      "url": "https://proceedings.mlr.press/v202/esposito23a/esposito23a.pdf",
+      "year": 2023
+    }
+  }
+}

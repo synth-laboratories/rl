@@ -1,0 +1,82 @@
+{
+  "edition": "2026.14",
+  "posed": "2022-10-24",
+  "question": {
+    "boundary": "The deterministic transition graph is known and the original maximum-diameter sampling and elimination rules are fixed.",
+    "id": "FRL-334",
+    "lead": "When the transition graph is known, an agent can explore the trajectory with the widest return-confidence interval. Deliberately covering under-sampled edges has a stronger statistical guarantee in general deterministic environments, while greedy uncertainty sampling has performed well in experiments.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>τ</mi><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><msup><mi>ϕ</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mi>g</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"1em\"/><msub><mi>g</mi><mi>e</mi></msub><mo>=</mo><mn>1</mn><mo>+</mo><msup><mi>H</mi><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><mi>max</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><msub><mover accent=\"true\"><mi mathvariant=\"normal\">Δ</mi><mo>ˉ</mo></mover><mi>e</mi></msub><mo separator=\"true\">,</mo><msub><mover accent=\"true\"><mi mathvariant=\"normal\">Δ</mi><mo>ˉ</mo></mover><mi>min</mi><mo>⁡</mo></msub><mo separator=\"true\">,</mo><mi>ε</mi><msup><mo stretchy=\"false\">}</mo><mn>2</mn></msup></mrow><annotation encoding=\"application/x-tex\">\\tau\\le \\widetilde O(\\phi^*(g)),\\quad g_e=1+H^2/\\max\\{\\bar\\Delta_e,\\bar\\Delta_{\\min},\\varepsilon\\}^2</annotation></semantics></math>",
+    "meaning": "For each reachable edge e, let Δ̄_e be the optimal expected return minus the best expected return among policies traversing e. If there is a unique optimal trajectory and any positive edge gap, let Δ̄_min be the smallest positive edge gap. Otherwise set it to zero. Let φ*(g) be the minimum total nonnegative real flow leaving the start in the layered graph of reachable edges, conserved at every later decision vertex, with at least g_e units of flow on edge e. Is the sampler almost surely terminating, with the displayed bound and an ε-optimal recommendation from the start on one event of probability at least 1−δ, for all instances and ε and δ in (0,1/2)? The bound hides universal constants and logarithms of S, A, H, 1/ε and 1/δ. Theorem 3’s flow benchmark and the initialization and tie conventions specify one reading of the authors’ near-instance-optimality question.",
+    "page": 10,
+    "paper": "deterministicpac",
+    "progress": [
+      {
+        "id": "FRL-334-E1",
+        "note": "Alternating maximum coverage and maximum diameter achieves the minimum-flow bound. Theorem 13 gives a worst-case stopping bound and a sum of inverse-gap requirements over edges for maximum-diameter-only sampling.",
+        "page": 7,
+        "paper": "deterministicpac",
+        "where": "Theorems 2–3, Remark 4, and Theorem 13 (pp. 37–39)"
+      },
+      {
+        "id": "FRL-334-E2",
+        "note": "For tree-shaped MDPs, where every reachable state beyond the start has a unique incoming edge, pure maximum-diameter sampling enjoys a sharper maximum-over-stage bound, with the same gap requirements.",
+        "page": 43,
+        "paper": "deterministicpac",
+        "where": "Appendix E.2, Theorem 15"
+      },
+      {
+        "id": "FRL-334-E3",
+        "note": "With known deterministic dynamics and bounded rewards, the optimistic BPI-UCRL variant attains a sum of inverse squared return gaps, floored at ε. It also lacks the unique-optimum minimum-gap refinement and the flow dependence of EPRL’s coverage bound.",
+        "page": 8,
+        "paper": "optimisticpac",
+        "where": "Deterministic MDPs, comparison to EPRL"
+      }
+    ],
+    "related": [
+      "FRL-142",
+      "FRL-200",
+      "FRL-235",
+      "FRL-332"
+    ],
+    "revision": 1,
+    "setup": "Consider a finite episodic MDP with S states, A possible actions, horizon H, a fixed start, known deterministic stage-dependent transitions and legal actions, and independent Gaussian rewards with unknown means and known unit variance. Observe each reward when its state-action-stage edge is traversed. Use EPRL (Algorithm 1) with confidence intervals (5), action elimination, stopping and optimistic recommendation. A policy is active if it uses an active action at each state and stage with at least one active action. An empty active-action set there permits arbitrary legal actions. In every episode use the policy maximizing the sum of its trajectory’s confidence bonuses as in line 18. Give each unvisited edge reward estimate zero and infinite confidence radius, use a fixed ordering of policies to break ties and take the maximum over an empty policy set to be minus infinity. Let τ be the episodes until stopping.",
+    "status": "Open question",
+    "tex": "\\tau\\le \\widetilde O(\\phi^*(g)),\\quad g_e=1+H^2/\\max\\{\\bar\\Delta_e,\\bar\\Delta_{\\min},\\varepsilon\\}^2",
+    "title": "Can exploring the most uncertain trajectory match deliberate coverage?",
+    "topic": "Exploration",
+    "where": "Section 7, Max-coverage vs max-diameter",
+    "year": 2022
+  },
+  "source_versions": {
+    "deterministicpac": "2022-10-24",
+    "optimisticpac": "2023-02"
+  },
+  "sources": {
+    "deterministicpac": {
+      "authors": [
+        "Andrea Tirinzoni",
+        "Aymen Al-Marjani",
+        "Emilie Kaufmann"
+      ],
+      "edition": "arXiv 2203.09251v3",
+      "pages": 45,
+      "sha256": "ee2bb836c46550433073689a03f0b1744815de91242b95f775f17070cbbe233d",
+      "title": "Near Instance-Optimal PAC Reinforcement Learning for Deterministic MDPs",
+      "url": "https://arxiv.org/pdf/2203.09251v3",
+      "year": 2022
+    },
+    "optimisticpac": {
+      "authors": [
+        "Andrea Tirinzoni",
+        "Aymen Al-Marjani",
+        "Emilie Kaufmann"
+      ],
+      "edition": "ALT 2023 · PMLR 201",
+      "pages": 21,
+      "sha256": "9bf09c90323c2190f16468570339f12e37c0bc862ebedd85e066f00a24683275",
+      "title": "Optimistic PAC Reinforcement Learning: the Instance-Dependent View",
+      "url": "https://proceedings.mlr.press/v201/tirinzoni23a/tirinzoni23a.pdf",
+      "year": 2023
+    }
+  }
+}

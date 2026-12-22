@@ -1,0 +1,97 @@
+{
+  "context": {
+    "label": "Original open formulation · September 2019 preprint, p. 12",
+    "url": "https://arxiv.org/pdf/1807.07623v3#page=12"
+  },
+  "edition": "2026.14",
+  "posed": "2019-09-13",
+  "question": {
+    "boundary": "A positive conditional expected loss gap in each individual round is covered by the stochastic self-bounding analysis.",
+    "id": "FRL-323",
+    "lead": "One bandit algorithm learns quickly when there is a best arm in expectation. Can the same algorithm learn quickly when the advantage exists only in cumulative losses over time?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><msub><mi>R</mi><mi>T</mi></msub><mo>=</mo><msub><mi>O</mi><mrow><mi>K</mi><mo separator=\"true\">,</mo><mi>τ</mi><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">Δ</mi></mrow></msub><mo stretchy=\"false\">(</mo><msup><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>3</mn></msup><mo stretchy=\"false\">(</mo><mi>e</mi><mi>T</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\mathbb E R_T=O_{K,\\tau,\\Delta}(\\log^3(eT))</annotation></semantics></math>",
+    "meaning": "For every fixed K, τ and positive gap vector, does the expected regret obey this rate uniformly over horizons T≥τ and eligible tables? The authors ask whether Tsallis-INF can attain logarithmic-type regret. The cubic-logarithm benchmark is specified here from the earlier EXP3++ theorem, using the importance-weighted Tsallis-INF variant of Theorem 1.",
+    "page": 16,
+    "paper": "tsallisgap",
+    "progress": [
+      {
+        "id": "FRL-323-E1",
+        "note": "The EXP3++ algorithm with extra arm-specific exploration has a cubic-logarithm expected regret guarantee when prefix gaps persist.",
+        "page": 4,
+        "paper": "expthreeplus",
+        "where": "Theorem 6"
+      },
+      {
+        "id": "FRL-323-E2",
+        "note": "Tsallis-INF with the displayed learning rate has square-root worst-case expected regret and logarithmic regret when its regret lower bounds the expected gap-weighted pull count, up to a fixed slack. Section 5.2 explicitly corrects the earlier 2019 analysis of cumulative-gap environments.",
+        "page": 9,
+        "paper": "tsallisgap",
+        "where": "Theorem 1 (continues on p. 10)"
+      },
+      {
+        "id": "FRL-323-E3",
+        "note": "A different INF algorithm with forced exploration attains an asymptotic squared-logarithm times log-logarithm expected regret rate under linear separation along infinite loss sequences.",
+        "page": 9,
+        "paper": "pogodingap",
+        "where": "Theorem 6.3"
+      }
+    ],
+    "related": [
+      "FRL-179",
+      "FRL-318",
+      "FRL-322",
+      "FRL-324"
+    ],
+    "revision": 1,
+    "setup": "An oblivious adversary fixes T vectors ℓₜ∈[0,1]^K for K≥2 arms. There is a fixed arm i_* and an unknown integer τ≥1 and unknown positive gaps Δᵢ such that ∑ₛ₌₁ᵗ(ℓₛ,i−ℓₛ,i_*) ≥ tΔᵢ for every prefix τ≤t≤T and each i≠i_*. Run symmetric half-order Tsallis-INF from zero cumulative loss estimates. At round t, pₜ minimizes the probability-weighted estimated cumulative loss up to t−1 minus (4/ηₜ)∑ᵢ√pᵢ over the probability simplex, with ηₜ=2/√t. Draw Iₜ from pₜ, observe ℓₜ,Iₜ and increase the estimate of Iₜ by ℓₜ,Iₜ/pₜ,Iₜ. Other estimates stay fixed. Measure regret R_T=∑ₜ(ℓₜ,Iₜ−ℓₜ,i_*).",
+    "status": "Open question",
+    "tex": "\\mathbb E R_T=O_{K,\\tau,\\Delta}(\\log^3(eT))",
+    "title": "Can Tsallis-INF exploit a persistent gap in cumulative losses?",
+    "topic": "Exploration",
+    "where": "Section 5.2, Open Problem: The Performance in Seldin and Slivkins’ Environments",
+    "year": 2019
+  },
+  "source_versions": {
+    "expthreeplus": "2014-06",
+    "pogodingap": "2020-07",
+    "tsallisgap": "2022-03-02"
+  },
+  "sources": {
+    "expthreeplus": {
+      "authors": [
+        "Yevgeny Seldin",
+        "Aleksandrs Slivkins"
+      ],
+      "edition": "ICML 2014",
+      "pages": 9,
+      "sha256": "ccd03eab3636d6f97acb4454c92f9121728e4549f87cbee9e5943e4abb3dd8b9",
+      "title": "One Practical Algorithm for Both Stochastic and Adversarial Bandits",
+      "url": "https://proceedings.mlr.press/v32/seldinb14.pdf",
+      "year": 2014
+    },
+    "pogodingap": {
+      "authors": [
+        "Roman Pogodin",
+        "Tor Lattimore"
+      ],
+      "edition": "UAI 2019 proceedings (PMLR 115, 2020)",
+      "pages": 11,
+      "sha256": "60be8e97280c49790ebca09b59f138d257064c24927a38c3c6697f5fdb84872f",
+      "title": "On First-Order Bounds, Variance and Gap-Dependent Bounds for Adversarial Bandits",
+      "url": "https://proceedings.mlr.press/v115/pogodin20a/pogodin20a.pdf",
+      "year": 2020
+    },
+    "tsallisgap": {
+      "authors": [
+        "Julian Zimmert",
+        "Yevgeny Seldin"
+      ],
+      "edition": "arXiv 1807.07623v6",
+      "pages": 49,
+      "sha256": "63fa13330668fcde54cb074ca5db83514b42a05f29f16cef40383f8e80486a5b",
+      "title": "Tsallis-INF: An Optimal Algorithm for Stochastic and Adversarial Bandits",
+      "url": "https://arxiv.org/pdf/1807.07623v6",
+      "year": 2022
+    }
+  }
+}

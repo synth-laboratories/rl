@@ -1,0 +1,99 @@
+{
+  "context": {
+    "label": "Original formulation · ICLR 2022, p. 32",
+    "url": "https://openreview.net/pdf?id=y0VvIg25yk#page=32"
+  },
+  "edition": "2026.14",
+  "posed": "2022-04",
+  "question": {
+    "boundary": "Training on consecutive trajectory observations, or imposing a quasimetric head on separate representations of the two states, changes the learning class or data model.",
+    "id": "FRL-277",
+    "lead": "Distances to goals are often asymmetric. The authors prove that ordinary regressors can severely violate the triangle inequality or fit observed distances poorly, and ask about extending their lower bound to linear-sized training sets.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>m</mi><mo>=</mo><mi>n</mi><mo separator=\"true\">,</mo><mspace width=\"2em\"/><munder><mrow><mi>Pr</mi><mo>⁡</mo></mrow><mi>S</mi></munder><mo stretchy=\"false\">[</mo><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo separator=\"true\">,</mo><mi>y</mi></mrow></munder><mover accent=\"true\"><mi>d</mi><mo stretchy=\"true\">^</mo></mover><mo stretchy=\"false\">(</mo><mi>x</mi><mo separator=\"true\">,</mo><mi>y</mi><mo stretchy=\"false\">)</mo><mo>&lt;</mo><mn>0</mn><mtext>  </mtext><mo>∨</mo><mtext>  </mtext><mi>max</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><msub><mrow><mi mathvariant=\"normal\">dis</mi><mo>⁡</mo></mrow><mi>S</mi></msub><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>d</mi><mo stretchy=\"true\">^</mo></mover><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">vio</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>d</mi><mo stretchy=\"true\">^</mo></mover><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo>≥</mo><msub><mi>f</mi><mi>n</mi></msub><mo stretchy=\"false\">]</mo><mo>≥</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn><mo>−</mo><mi>o</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">m=n,\\qquad \\Pr_S[\\min_{x,y}\\widehat d(x,y)&lt;0\\;\\lor\\;\\max(\\operatorname{dis}_S(\\widehat d),\\operatorname{vio}(\\widehat d))\\ge f_n]\\ge 1/2-o(1)</annotation></semantics></math>",
+    "meaning": "For every sequence fₙ tending to infinity, do there exist a sequence of spaces and a probability error o(1), independent of the chosen equivariant learner, with the displayed guarantee? For nonnegative predictions, dis is the ratio of the largest to smallest prediction-to-truth ratio over sampled distinct pairs. The editorial convention makes dis infinite if any distinct sampled pair has zero prediction and gives dis=1 if the sample contains no off-diagonal pair. The quantity vio is the largest predicted direct distance divided by the sum through any intermediate element, using 0/0=1 and infinity for a positive number divided by zero. The exact size m=n is one test of the authors’ requested improvement to linear-sized training sets.",
+    "page": 32,
+    "paper": "quasimetricfailure",
+    "progress": [
+      {
+        "id": "FRL-277-E1",
+        "note": "Theorem 4.6 states the lower bound when m grows faster than n^(3/2) and the omitted pair count grows faster than n^(5/3). Its range excludes linear-sized data.",
+        "page": 5,
+        "paper": "quasimetricfailure",
+        "where": "Theorem 4.6, with Appendix B.3 on pp. 23–32"
+      },
+      {
+        "id": "FRL-277-E2",
+        "note": "With a suitable encoder, an explicitly quasimetric model can represent any finite quasimetric exactly in the maxmean formulation. This is an expressivity result for a different model class.",
+        "page": 5,
+        "paper": "intervalquasimetric",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-277-E3",
+        "note": "The negative optimal values for the specified undiscounted goal-reaching cost model form exactly the class of quasimetrics in the paper’s nonseparating convention. This links the geometric question to optimal control.",
+        "page": 3,
+        "paper": "goalquasimetricrl",
+        "where": "Theorem 1"
+      }
+    ],
+    "related": [
+      "FRL-026",
+      "FRL-156",
+      "FRL-276",
+      "FRL-278"
+    ],
+    "revision": 1,
+    "setup": "For n≥2, let Xₙ be an n-element subset of Euclidean n-space with a finite quasimetric dₙ, positive between distinct elements, zero on the diagonal and satisfying the triangle inequality. The training set S comprises exactly n ordered pairs drawn uniformly without replacement from Xₙ × Xₙ, including possible diagonal pairs, labeled by their true distances. A deterministic learner takes only the labeled concatenated vectors as training data and predicts a real scalar for each concatenated test input. It is orthogonally equivariant if applying any orthogonal transform on the full concatenated space to the training and test inputs leaves the predicted scalar unchanged. The class includes squared-loss neural tangent kernel regression and Euclidean nearest-neighbor regression with invariant tie-breaking.",
+    "status": "Open question",
+    "tex": "m=n,\\qquad \\Pr_S[\\min_{x,y}\\widehat d(x,y)<0\\;\\lor\\;\\max(\\operatorname{dis}_S(\\widehat d),\\operatorname{vio}(\\widehat d))\\ge f_n]\\ge 1/2-o(1)",
+    "title": "Must ordinary equivariant learners mislearn sparsely labeled distances?",
+    "topic": "Representation learning",
+    "where": "Appendix B.3.2, Training set size dependency, extending Theorem 4.6 on p. 5",
+    "year": 2022
+  },
+  "source_versions": {
+    "goalquasimetricrl": "2023-07",
+    "intervalquasimetric": "2024-01-05",
+    "quasimetricfailure": "2022-10-04"
+  },
+  "sources": {
+    "goalquasimetricrl": {
+      "authors": [
+        "Tongzhou Wang",
+        "Antonio Torralba",
+        "Phillip Isola",
+        "Amy Zhang"
+      ],
+      "edition": "ICML 2023 · PMLR 202",
+      "pages": 20,
+      "sha256": "36e02e444c6d4e462984c7b5bc6375a1d436084e5370f395b8f25bcd8c5a835f",
+      "title": "Optimal Goal-Reaching Reinforcement Learning via Quasimetric Learning",
+      "url": "https://proceedings.mlr.press/v202/wang23al/wang23al.pdf",
+      "year": 2023
+    },
+    "intervalquasimetric": {
+      "authors": [
+        "Tongzhou Wang",
+        "Phillip Isola"
+      ],
+      "edition": "NeurReps 2022 · arXiv 2211.15120v2",
+      "pages": 18,
+      "sha256": "8c7fdae746e03a59558806d7cc751a994f0a3f2d94c1985f967df336d633407a",
+      "title": "Improved Representation of Asymmetrical Distances with Interval Quasimetric Embeddings",
+      "url": "https://arxiv.org/pdf/2211.15120v2",
+      "year": 2024
+    },
+    "quasimetricfailure": {
+      "authors": [
+        "Tongzhou Wang",
+        "Phillip Isola"
+      ],
+      "edition": "ICLR 2022 · arXiv 2206.15478v4",
+      "pages": 57,
+      "sha256": "7a5d3441b97b2cb35a77843386599ef8e0381098e58b87062dcc9068c2b6b7fb",
+      "title": "On the Learning and Learnability of Quasimetrics",
+      "url": "https://arxiv.org/pdf/2206.15478v4",
+      "year": 2022
+    }
+  }
+}

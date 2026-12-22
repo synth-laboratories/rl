@@ -1,0 +1,104 @@
+{
+  "context": {
+    "label": "Earlier version of the recommendation conjecture · January 2022 preprint, p. 10 (RS-SA)",
+    "url": "https://arxiv.org/pdf/2201.04469v1#page=10"
+  },
+  "edition": "2026.14",
+  "posed": "2022-01-12",
+  "question": {
+    "boundary": "A changing variance bound, altered sampling policy, or a limit in which the gap shrinks with the budget changes the question.",
+    "id": "FRL-317",
+    "lead": "When comparing two noisy actions, learning how often to try each action can matter as much as estimating its reward. Does that advantage survive a final recommendation based just on the two ordinary sample means?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi mathvariant=\"normal\">lim inf</mi><mo>⁡</mo></mrow><mrow><mi mathvariant=\"normal\">Δ</mi><mo>↓</mo><mn>0</mn></mrow></munder><mfrac><mn>1</mn><msup><mi mathvariant=\"normal\">Δ</mi><mn>2</mn></msup></mfrac><munder><mrow><mi mathvariant=\"normal\">lim inf</mi><mo>⁡</mo></mrow><mrow><mi>T</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mfrac><mrow><mo>−</mo><mi>log</mi><mo>⁡</mo><mi>p</mi><mo stretchy=\"false\">(</mo><mi>T</mi><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">Δ</mi><mo stretchy=\"false\">)</mo></mrow><mi>T</mi></mfrac><mo>≥</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mo stretchy=\"false\">(</mo><msub><mi>σ</mi><mn>1</mn></msub><mo>+</mo><msub><mi>σ</mi><mn>2</mn></msub><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding=\"application/x-tex\">\\liminf_{\\Delta\\downarrow0}\\frac{1}{\\Delta^2}\\liminf_{T\\to\\infty}\\frac{-\\log p(T,\\Delta)}{T}\\geq\\frac{1}{2(\\sigma_1+\\sigma_2)^2}</annotation></semantics></math>",
+    "meaning": "Does the lower bound hold for both possible best-arm labels, every fixed pair of admissible variances and every such mean path? Take the budget limit first. Here σ₁ and σ₂ are the true standard deviations. The setup follows the published NA-SA algorithm, including its four initial pulls and clipping of empirical variances. The fixed bounds, mean path and label tie rule specify the local-limit convention.",
+    "page": 7,
+    "paper": "katoneymanfinal",
+    "progress": [
+      {
+        "id": "FRL-317-E1",
+        "note": "With variances known, static sampling in proportion to their square roots and ordinary sample means attains the Gaussian error exponent.",
+        "page": 18,
+        "paper": "kaufmanncomplexity",
+        "where": "Theorem 12 and Gaussian distributions"
+      },
+      {
+        "id": "FRL-317-E2",
+        "note": "Theorem 1 reports the matching local rate bound for the augmented inverse-probability weighted recommendation under adaptive Neyman assignment.",
+        "page": 3,
+        "paper": "katoneymanfinal",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-317-E3",
+        "note": "The local bound for a final inverse-probability weighted estimator without augmentation depends on the second moments of the rewards.",
+        "page": 7,
+        "paper": "katoneymanfinal",
+        "where": "Corollary 7"
+      },
+      {
+        "id": "FRL-317-E4",
+        "note": "The study shows zero exponent for consistent procedures tracking a static optimum throughout the unrestricted unknown-variance Gaussian class. Its proof uses alternative variances approaching zero, outside the fixed bounded class here.",
+        "page": 11,
+        "paper": "liwantracking",
+        "where": "Theorem 1"
+      }
+    ],
+    "related": [
+      "FRL-202",
+      "FRL-314",
+      "FRL-315",
+      "FRL-316"
+    ],
+    "revision": 1,
+    "setup": "Two arms give independent Gaussian rewards with unknown means and variances. Fix known positive M and c in (0,1), with means in (−M,M) and variances in (c,1/c). Take two initial observations per arm, in label order. Afterward estimate each arm’s variance from all its observations as the empirical second moment minus the squared sample mean, clip the variance to [c,1/c] and take its square root. Sample one arm with probability proportional to these estimated standard deviations. After T pulls recommend the arm with larger ordinary sample mean. Hold the variances fixed and let the means converge to a common interior value with positive gap Δ. For each configuration along the mean path, write p(T,Δ) for the error probability over rewards and allocation randomness.",
+    "status": "Conjecture",
+    "tex": "\\liminf_{\\Delta\\downarrow0}\\frac{1}{\\Delta^2}\\liminf_{T\\to\\infty}\\frac{-\\log p(T,\\Delta)}{T}\\geq\\frac{1}{2(\\sigma_1+\\sigma_2)^2}",
+    "title": "Can comparing ordinary sample means match the local optimal error exponent?",
+    "topic": "Exploration",
+    "where": "Appendix B, conjecture and definition of NA-SA on pp. 7–8 (printed pp. 741–742); Section II.A on p. 2",
+    "year": 2022
+  },
+  "source_versions": {
+    "katoneymanfinal": "2025-07",
+    "kaufmanncomplexity": "2016-01",
+    "liwantracking": "2026-12-01"
+  },
+  "sources": {
+    "katoneymanfinal": {
+      "authors": [
+        "Masahiro Kato"
+      ],
+      "edition": "IIAI-AAI 2025",
+      "pages": 8,
+      "sha256": "65a89ba79651ab0852030ecd23e0c3acb6b4db265e1a6e493fa76fe1c4e30410",
+      "title": "Neyman Allocation for Two-Armed Gaussian Best-Arm Identification with Unknown Variances",
+      "url": "https://iaiai.org/conference/aai2025-proc/pdfs/IIAI-AAI2025-6mCqpKXTrYfFEjgyyyOyrf/993700a735/993700a735.pdf",
+      "year": 2025
+    },
+    "kaufmanncomplexity": {
+      "authors": [
+        "Emilie Kaufmann",
+        "Olivier Cappé",
+        "Aurélien Garivier"
+      ],
+      "edition": "JMLR 17(1)",
+      "pages": 42,
+      "sha256": "034fbca521666f7eea11a77f7f169f962de7f80a3f731b110d07eb1e6b6e4a4a",
+      "title": "On the Complexity of Best-Arm Identification in Multi-Armed Bandit Models",
+      "url": "https://www.jmlr.org/papers/volume17/kaufman16a/kaufman16a.pdf",
+      "year": 2016
+    },
+    "liwantracking": {
+      "authors": [
+        "Zaile Li",
+        "Yuchen Wan"
+      ],
+      "edition": "arXiv 2611.41669v2",
+      "pages": 63,
+      "sha256": "e1628a19c1a73735191ebfecdff6102bdc43b39138ac8261724951fb74cb07b5",
+      "title": "Large Deviations in Ranking and Selection: Limits and Value of Targeting Rate-Optimal Sample Allocations",
+      "url": "https://arxiv.org/pdf/2611.41669v2",
+      "year": 2026
+    }
+  }
+}

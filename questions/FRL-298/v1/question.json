@@ -1,0 +1,102 @@
+{
+  "edition": "2026.14",
+  "posed": "2026-02-11",
+  "question": {
+    "boundary": "Each TD update uses exact expectations under the specified occupancy law. The same stability question for sampled trajectories concerns a different iteration.",
+    "id": "FRL-298",
+    "lead": "Each policy update can follow several value updates. Can the actor use the same number of critic updates throughout training and keep both iterates stable?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>n</mi><mo>≥</mo><mn>0</mn></mrow></munder><mrow><mo fence=\"true\">(</mo><mi mathvariant=\"normal\">∥</mi><msub><mi>θ</mi><mi>n</mi></msub><msub><mi mathvariant=\"normal\">∥</mi><mn>2</mn></msub><mo>+</mo><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>s</mi><mo>∈</mo><mi mathvariant=\"script\">S</mi></mrow></munder><mrow><mi mathvariant=\"normal\">K</mi><mi mathvariant=\"normal\">L</mi></mrow><mo stretchy=\"false\">(</mo><msub><mi>π</mi><mi>n</mi></msub><mo stretchy=\"false\">(</mo><mo>⋅</mo><mo>∣</mo><mi>s</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">∥</mi><mi>μ</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\">)</mo></mrow><mo>&lt;</mo><mi mathvariant=\"normal\">∞</mi></mrow><annotation encoding=\"application/x-tex\">\\sup_{n\\ge0}\\left(\\|\\theta_n\\|_2+\\sup_{s\\in\\mathcal S}\\mathrm{KL}(\\pi_n(\\cdot\\mid s)\\|\\mu)\\right)&lt;\\infty</annotation></semantics></math>",
+    "meaning": "For every such instance with γ in (0,1), eligible initialization and pair of step sizes, can one integer m ≥ 1 chosen before training make M(n) = m satisfy the displayed bound? Both m and the bound may depend on the instance and initialization. This isolates the constant-schedule case of the authors’ minimum-budget question and uses the critic step range of the supporting stability lemma.",
+    "page": 6,
+    "paper": "mirrortd",
+    "progress": [
+      {
+        "id": "FRL-298-E1",
+        "note": "The critic contracts toward the current policy’s value for a fixed actor. A schedule that grows logarithmically with the number of policy updates guarantees stability for every discount.",
+        "page": 6,
+        "paper": "mirrortd",
+        "where": "Theorems 4.2 and 4.4"
+      },
+      {
+        "id": "FRL-298-E2",
+        "note": "A single critic step guarantees stability in the small-discount regime subject to the theorem’s step-size conditions. It also suffices with finitely many actions and a full-support reference law.",
+        "page": 5,
+        "paper": "mirrortd",
+        "where": "Theorem 3.4 and Corollary 3.2 on p. 4"
+      },
+      {
+        "id": "FRL-298-E3",
+        "note": "The continuous-time dynamics avoid finite-time blow-up under a timescale condition. An exponentially increasing critic timescale gives an exponential bound on the best value along the flow.",
+        "page": 6,
+        "paper": "actorcriticflow",
+        "where": "Corollaries 5.1 and 5.2 and Theorem 6.3 on p. 7"
+      },
+      {
+        "id": "FRL-298-E4",
+        "note": "A projected Gaussian actor can track mirror-descent targets with one actor gradient step under curvature conditions and a uniformly accurate critic oracle.",
+        "page": 6,
+        "paper": "sactracking",
+        "where": "Assumption 1 and Theorem 1 on p. 7"
+      }
+    ],
+    "related": [
+      "FRL-115",
+      "FRL-125",
+      "FRL-299",
+      "FRL-300"
+    ],
+    "revision": 1,
+    "setup": "Take a discounted Markov decision process on Polish state and action spaces with bounded cost c and a positive Kullback–Leibler (KL) penalty weight τ relative to an action law μ. Unit-bounded features ϕ represent each regularized action-value function for policies whose log densities relative to μ are uniformly bounded across states and actions. Let b be the positive smallest eigenvalue of E_β[ϕϕᵀ] for a fixed state-action law β, and Γ=(1−γ)(1−√γ)b. Start from any such policy and a finite critic vector θ. Algorithm 2 takes M(n) exact temporal-difference steps θ←θ−hE[(Q−T_πQ)ϕ], with Q=θᵀϕ, T_π the regularized Bellman operator and expectation under the current policy's discounted state-action occupancy initialized at β. It then minimizes the candidate action law's expected updated soft advantage plus λ⁻¹ times KL to the current law, separately at each state. Use fixed h in (0, Γ/[6(1+γ)²]] and τλ in (0,1).",
+    "status": "Open question",
+    "tex": "\\sup_{n\\ge0}\\left(\\|\\theta_n\\|_2+\\sup_{s\\in\\mathcal S}\\mathrm{KL}(\\pi_n(\\cdot\\mid s)\\|\\mu)\\right)<\\infty",
+    "title": "Can a fixed critic budget keep policy mirror descent stable?",
+    "topic": "Optimization",
+    "where": "Section 4, February 2026 preprint, question following Algorithm 2",
+    "year": 2026
+  },
+  "source_versions": {
+    "actorcriticflow": "2026-06-01",
+    "mirrortd": "2026-02-11",
+    "sactracking": "2026-09-28"
+  },
+  "sources": {
+    "actorcriticflow": {
+      "authors": [
+        "Denis Zorba",
+        "David Šiška",
+        "Lukasz Szpruch"
+      ],
+      "edition": "arXiv 2510.14898v2",
+      "pages": 23,
+      "sha256": "74050d0299882704ac1d3ca84b9d33f22595a5c7f7dc4f1d2a731023be0579a8",
+      "title": "Convergence of an actor-critic gradient flow for entropy regularised MDPs in general spaces",
+      "url": "https://arxiv.org/pdf/2510.14898v2",
+      "year": 2026
+    },
+    "mirrortd": {
+      "authors": [
+        "Denis Zorba",
+        "David Šiška",
+        "Lukasz Szpruch"
+      ],
+      "edition": "arXiv 2602.10838v1",
+      "pages": 27,
+      "sha256": "2eeedf1d237ef66ef95dc5e7df6e707582858562b6d6160f1df6704968cf9514",
+      "title": "Mirror descent actor-critic methods for entropy regularised MDPs in general spaces: stability and convergence",
+      "url": "https://arxiv.org/pdf/2602.10838v1",
+      "year": 2026
+    },
+    "sactracking": {
+      "authors": [
+        "Denis Zorba",
+        "Michal Valko"
+      ],
+      "edition": "arXiv 2609.35466v1",
+      "pages": 36,
+      "sha256": "42643454608c9c8fedfe586351ec25fe763208d1a39d087195c62b29eb99210e",
+      "title": "An analysis of Mirror-Descent Soft Actor-Critic",
+      "url": "https://arxiv.org/pdf/2609.35466v1",
+      "year": 2026
+    }
+  }
+}

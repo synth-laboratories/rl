@@ -1,0 +1,108 @@
+{
+  "context": {
+    "label": "Original formulation · June 2021 preprint, PDF page 9",
+    "url": "https://arxiv.org/pdf/2106.12936v1#page=9"
+  },
+  "edition": "2026.14",
+  "posed": "2021-06-24",
+  "question": {
+    "boundary": "Estimating the hidden eigenvalue from observed hidden states, or estimating the prediction law rather than the hidden parameter, changes the task.",
+    "id": "FRL-304",
+    "lead": "A hidden state can change almost independently from one observation to the next. With weakly informative emissions, it is difficult to tell how much temporal dependence the hidden process retains.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>n</mi></msub><mo>=</mo><msub><mi mathvariant=\"normal\">Θ</mi><mrow><mi>K</mi><mo separator=\"true\">,</mo><mi>L</mi></mrow></msub><mrow><mo fence=\"true\">(</mo><mfrac><mn>1</mn><mrow><msqrt><mi>n</mi></msqrt><mtext> </mtext><mi>δ</mi><mi>ε</mi><msup><mi>ζ</mi><mn>2</mn></msup></mrow></mfrac><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">R_n=\\Theta_{K,L}\\left(\\frac{1}{\\sqrt n\\,\\delta\\varepsilon\\zeta^2}\\right)</annotation></semantics></math>",
+    "meaning": "Does the existing upper error bound remain sharp throughout this intermediate sample-size regime, or can the signed second eigenvalue λ of the hidden transition matrix be estimated at a better rate there? Constants are uniform in n, δ, ε and ζ. The fixed 90% confidence and lower threshold 3 specify an editorial slice of the gap identified by the authors.",
+    "page": 6,
+    "paper": "hmmlearningfrontier",
+    "progress": [
+      {
+        "id": "FRL-304-E1",
+        "note": "A minimum-distance estimator achieves the displayed absolute error scale whenever nδ²ε²ζ⁴≥log(10), for the fixed confidence used here.",
+        "page": 5,
+        "paper": "hmmlearningfrontier",
+        "where": "Theorem 2, item 2"
+      },
+      {
+        "id": "FRL-304-E2",
+        "note": "A matching absolute-error lower bound with failure probability at least 1/4 holds when nδ²ε⁴ζ⁴≥1. This requires a larger sample for small ε.",
+        "page": 6,
+        "paper": "hmmlearningfrontier",
+        "where": "Theorem 3, item 2"
+      },
+      {
+        "id": "FRL-304-E3",
+        "note": "The authors obtain matched asymptotic rates for estimating the entire hidden transition matrix with continuous, smooth emission densities. Their lower-bound regime is nδ²ε⁴ζ⁶≥1, outside the gap here for small ζ.",
+        "page": 11,
+        "paper": "hmmnonparametric",
+        "where": "Theorem 5, after Theorem 2 on PDF page 6"
+      },
+      {
+        "id": "FRL-304-E4",
+        "note": "A Gaussian-emission HMM analysis controls latent recovery by emission separation. It assumes known common covariance and independent trajectories of fixed length, with a different target and sampling regime.",
+        "page": 15,
+        "paper": "gaussianhiddenrecovery",
+        "where": "Proposition 3.2, Theorem 3.1 on page 14 and Section 2.1 on page 7"
+      }
+    ],
+    "related": [
+      "FRL-009",
+      "FRL-162",
+      "FRL-301",
+      "FRL-302"
+    ],
+    "revision": 1,
+    "setup": "Observe n successive symbols from a stationary two-state hidden Markov model. The transition probabilities are p from 0 to 1 and q from 1 to 0, with p,q∈[δ,1]. Conditional on the hidden chain, the symbols are independent and have unknown emission probability vectors f₀,f₁ on an alphabet of size K≥2. The parameter class Θ consists of models with |λ|≥ε, 1−|λ|≥L and ||f₀−f₁||₂≥ζ, where λ=1−p−q. Fix L in (0,1/3], let δ lie in (0,1/6], and take ε in (0,ε₀] and ζ in (0,ζ₀] for sufficiently small fixed bounds. Let Rₙ be the infimum over measurable observation-only estimators and radii r≥0 such that sup_{Θ} Pr(|λ̂−λ| exceeds r)≤1/10. Consider 3≤nδ²ε²ζ⁴ and nδ²ε⁴ζ⁴ below one.",
+    "status": "Open question",
+    "tex": "R_n=\\Theta_{K,L}\\left(\\frac{1}{\\sqrt n\\,\\delta\\varepsilon\\zeta^2}\\right)",
+    "title": "What is the sharp error in estimating weak hidden temporal dependence?",
+    "topic": "Partial observability",
+    "where": "Section VII, first parameter-gap discussion, Theorem 2 item 2 on p. 5 and Theorem 3 item 2 on p. 6",
+    "year": 2021
+  },
+  "source_versions": {
+    "gaussianhiddenrecovery": "2026-10-31",
+    "hmmlearningfrontier": "2022-10-24",
+    "hmmnonparametric": "2025-07"
+  },
+  "sources": {
+    "gaussianhiddenrecovery": {
+      "authors": [
+        "Trang Pham",
+        "Dung Le",
+        "Alessandro Rinaldo",
+        "Nhat Ho"
+      ],
+      "edition": "arXiv 2611.00680v1",
+      "pages": 130,
+      "sha256": "39e36976e92edc76e32fc5c918cf64c7a9d5b07bf19ba5b0a5f7440846255359",
+      "title": "The Statistical Geometry of Latent Recovery in Hidden Markov Models",
+      "url": "https://arxiv.org/pdf/2611.00680v1",
+      "year": 2026
+    },
+    "hmmlearningfrontier": {
+      "authors": [
+        "Kweku Abraham",
+        "Elisabeth Gassiat",
+        "Zacharie Naulet"
+      ],
+      "edition": "arXiv:2106.12936v3",
+      "pages": 19,
+      "sha256": "73ec6654868cfdb7815494111581061048ef442909f70d4d64cfcf393cef6920",
+      "title": "Fundamental limits for learning hidden Markov model parameters",
+      "url": "https://arxiv.org/pdf/2106.12936v3",
+      "year": 2022
+    },
+    "hmmnonparametric": {
+      "authors": [
+        "Kweku Abraham",
+        "Elisabeth Gassiat",
+        "Zacharie Naulet"
+      ],
+      "edition": "JMLR 26(155), 2025",
+      "pages": 75,
+      "sha256": "daf6a798dcff295dd15c1a3cca729d766e8d8f5de253ec6ba83ad685e48a37b4",
+      "title": "Frontiers to the learning of nonparametric hidden Markov models",
+      "url": "https://jmlr.org/papers/volume26/24-2230/24-2230.pdf",
+      "year": 2025
+    }
+  }
+}

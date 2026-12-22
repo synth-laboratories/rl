@@ -1,0 +1,104 @@
+{
+  "context": {
+    "label": "Earlier anonymous NeurIPS submission, PDF page 9",
+    "url": "https://openreview.net/references/pdf?id=VoGfcBOsBp#page=9"
+  },
+  "edition": "2026.14",
+  "posed": "2022-11",
+  "question": {
+    "boundary": "Supplying the best mean or allowing unlimited passes over all arms changes the information and access assumptions.",
+    "id": "FRL-311",
+    "lead": "When actions must be considered one by one, finding the truly best action can be much harder than unrestricted exploration. With a random presentation order and helpful information about the instance, an existing algorithm nearly recovers the usual sample count.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>N</mi><mo>≤</mo><mi>C</mi><msubsup><mi>H</mi><mn>2</mn><mi>δ</mi></msubsup><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msubsup><mi>H</mi><mn>2</mn><mi>δ</mi></msubsup><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>2</mn></mrow><mi>n</mi></munderover><mfrac><mrow><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><msup><mi>δ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><msub><mi mathvariant=\"normal\">Δ</mi><mrow><mo stretchy=\"false\">(</mo><mi>i</mi><mo stretchy=\"false\">)</mo></mrow></msub><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo></mrow><msubsup><mi mathvariant=\"normal\">Δ</mi><mrow><mo stretchy=\"false\">(</mo><mi>i</mi><mo stretchy=\"false\">)</mo></mrow><mn>2</mn></msubsup></mfrac></mrow><annotation encoding=\"application/x-tex\">N\\le C H_2^\\delta,\\qquad H_2^\\delta=\\sum_{i=2}^n\\frac{\\log(\\delta^{-1}\\log(1/\\Delta_{(i)}))}{\\Delta_{(i)}^2}</annotation></semantics></math>",
+    "meaning": "Let N be the total number of pulls. Is there a universal constant C and a single-pass algorithm with this memory limit such that N satisfies the bound on every execution and the output meets the required confidence for every instance and δ? This is the authors’ question of removing the additive sample cost.",
+    "page": 10,
+    "paper": "streaminstance",
+    "progress": [
+      {
+        "id": "FRL-311-E1",
+        "note": "In the original reward model, lower bounds hold for random arrival when only the smallest gap is known, and for arbitrary arrival when all gaps are supplied. The open question allows the combination of random order and known instance complexity.",
+        "page": 7,
+        "paper": "streaminstance",
+        "where": "Theorems 3 and 4"
+      },
+      {
+        "id": "FRL-311-E2",
+        "note": "With random arrival, the instance complexity and the smallest gap supplied, a one-past-arm algorithm achieves the desired confidence using the target sample scale plus an additive term proportional to the inverse seventh power of the smallest gap times logarithmic factors.",
+        "page": 8,
+        "paper": "streaminstance",
+        "where": "Theorem 5"
+      },
+      {
+        "id": "FRL-311-E3",
+        "note": "With only the smallest gap supplied, expected pulls of order log(n) times the sum of inverse squared gaps and success probability at least 1999/2000 can require order log(n)/log log(n) passes for memory o(n/log³ n) on general ordered streams.",
+        "page": 18,
+        "paper": "knownoptimalitygap",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-311-E4",
+        "note": "The analysis gives a deterministic upper bound on total arm pulls that includes the additive overhead. It separately guarantees successful best-arm identification with probability at least 1−δ.",
+        "page": 9,
+        "paper": "streaminstancesupp",
+        "where": "Section D.2, Lemma D.1 and Lemma D.2 on PDF page 10"
+      }
+    ],
+    "related": [
+      "FRL-179",
+      "FRL-168",
+      "FRL-312",
+      "FRL-313"
+    ],
+    "revision": 1,
+    "setup": "There are n≥2 stochastic arms with independent fresh rewards and a unique best mean μ*. The arms arrive in a uniformly random permutation. A learner can pull the arriving arm and keep at most one earlier arm available for future sampling. Advancing past an unretained arm loses access forever. Write Δ₍ᵢ₎ for the positive mean gap of the i-th best arm from μ*, i=2,…,n. For confidence δ in (0,1), the learner knows n, δ, Δ₍₂₎ and H₂^δ defined below. Specialize the source’s sub-Gaussian model to rewards supported on [0,1/4] using natural logarithms in H₂^δ. This support convention keeps the logarithmic factors positive. After one pass the learner returns its retained arm, which must be the true best with probability at least 1−δ over the arrival order, reward draws and its own randomness.",
+    "status": "Open question",
+    "tex": "N\\le C H_2^\\delta,\\qquad H_2^\\delta=\\sum_{i=2}^n\\frac{\\log(\\delta^{-1}\\log(1/\\Delta_{(i)}))}{\\Delta_{(i)}^2}",
+    "title": "Can a one-pass learner identify the best arm at the instance-sensitive sample rate?",
+    "topic": "Exploration",
+    "where": "Section 6, Discussion and Conclusion, question on removing the additive term from Theorem 5",
+    "year": 2022
+  },
+  "source_versions": {
+    "knownoptimalitygap": "2025-02-03",
+    "streaminstance": "2022-11",
+    "streaminstancesupp": "2022-11"
+  },
+  "sources": {
+    "knownoptimalitygap": {
+      "authors": [
+        "Nikolai Karpov",
+        "Chen Wang"
+      ],
+      "edition": "arXiv:2502.01067v1",
+      "pages": 37,
+      "sha256": "9adfcb301c0135de4f68918ebe146ae8066bf7f128a4035c060e274c3689d692",
+      "title": "Nearly Tight Bounds for Exploration in Streaming Multi-armed Bandits with Known Optimality Gap",
+      "url": "https://arxiv.org/pdf/2502.01067v1",
+      "year": 2025
+    },
+    "streaminstance": {
+      "authors": [
+        "Sepehr Assadi",
+        "Chen Wang"
+      ],
+      "edition": "NeurIPS 2022",
+      "pages": 14,
+      "sha256": "08219cee03b224ce06843643b0daad06324869eac90236d3cbe02fd4d717b79c",
+      "title": "Single-pass Streaming Lower Bounds for Multi-armed Bandits Exploration with Instance-sensitive Sample Complexity",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/d5e9cf50dc182447a916bc56d4d42942-Paper-Conference.pdf",
+      "year": 2022
+    },
+    "streaminstancesupp": {
+      "authors": [
+        "Sepehr Assadi",
+        "Chen Wang"
+      ],
+      "edition": "NeurIPS 2022 supplement",
+      "pages": 13,
+      "sha256": "7ae3169057369856a2d992dd51bb15ce47cc742594be00e36d4f752417e1cdef",
+      "title": "Single-pass Streaming Lower Bounds for Multi-armed Bandits Exploration with Instance-sensitive Sample Complexity",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/d5e9cf50dc182447a916bc56d4d42942-Supplemental-Conference.pdf",
+      "year": 2022
+    }
+  }
+}

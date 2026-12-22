@@ -1,0 +1,103 @@
+{
+  "context": {
+    "label": "Original full formulation · June 2026 preprint, p. 16",
+    "url": "https://arxiv.org/pdf/2606.27209v1#page=16"
+  },
+  "edition": "2026.14",
+  "posed": "2026-06-25",
+  "question": {
+    "boundary": "The distance counts the event of ever seeing different labels, and the transition graph refers to the original labelled chain.",
+    "id": "FRL-301",
+    "lead": "An estimate of transition probabilities can change how different two states appear, even when all possible moves stay the same. Which pairs have a stable undiscounted distance?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Q</mi><mo>→</mo><mi>P</mi><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi mathvariant=\"normal\">supp</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>Q</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi mathvariant=\"normal\">supp</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>P</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><mo>⟹</mo><mtext> </mtext><msub><mi>d</mi><mi>Q</mi></msub><mo stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mo>→</mo><msub><mi>d</mi><mi>P</mi></msub><mo stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">Q\\to P,\\quad \\operatorname{supp}(Q)=\\operatorname{supp}(P)\\ \\Longrightarrow\\ d_Q(s,t)\\to d_P(s,t)</annotation></semantics></math>",
+    "meaning": "Which reference chains and pairs satisfy the displayed continuity condition? Seek a structural criterion in terms of the reference chain and its admissible couplings, in the spirit of the paper’s criterion for unrestricted perturbations. The pair may have any distance, including zero.",
+    "page": 16,
+    "paper": "bisimcontinuity",
+    "progress": [
+      {
+        "id": "FRL-301-E1",
+        "note": "For unrestricted perturbations, continuity is equivalent to the existence of a coupling policy that reaches the diagonal with probability one minus the reference distance. The condition is also sufficient when perturbations preserve support.",
+        "page": 8,
+        "paper": "bisimcontinuity",
+        "where": "Section 5, Theorem 17"
+      },
+      {
+        "id": "FRL-301-E2",
+        "note": "Two repeated coin-flip processes have distance zero at a fair reference law and distance one after a perturbation that preserves their transition graph.",
+        "page": 5,
+        "paper": "robustbisimilarity",
+        "where": "Example 5, pp. 5–7, Figure 1c on p. 6"
+      },
+      {
+        "id": "FRL-301-E3",
+        "note": "It is NL-complete to decide whether two states stay exactly bisimilar under every reassignment that adds no new edges. The theorem permits deleted edges and concerns pairs whose distance stays zero throughout the perturbation class.",
+        "page": 9,
+        "paper": "perturbmarkov",
+        "where": "Definition 2 on p. 6, Theorem 9 on p. 9 and Appendix A.1 on p. 16"
+      }
+    ],
+    "related": [
+      "FRL-151",
+      "FRL-209",
+      "FRL-302",
+      "FRL-303"
+    ],
+    "revision": 1,
+    "setup": "Take a finite Markov chain with a fixed set of state labels and transition matrix P, and choose two states s and t. A stationary coupling policy chooses a joint successor law at each ordered pair of states, with the two corresponding transition rows as marginals. Write dₚ(s,t) for the minimum, over such policies started at (s,t), of the probability of ever encountering a pair with different labels. Perturb P to another stochastic matrix Q on the same states. Keep the labels fixed and require each row of Q to be positive in exactly the same positions as the corresponding row of P. Measure changes by the maximum rowwise one-norm difference.",
+    "status": "Open question",
+    "tex": "Q\\to P,\\quad \\operatorname{supp}(Q)=\\operatorname{supp}(P)\\ \\Longrightarrow\\ d_Q(s,t)\\to d_P(s,t)",
+    "title": "Which bisimilarity distances stay continuous when the transition graph is fixed?",
+    "topic": "Markov chains",
+    "where": "Section 8, graph-preserving continuity",
+    "year": 2026
+  },
+  "source_versions": {
+    "bisimcontinuity": "2026-08-24",
+    "perturbmarkov": "2026-09-11",
+    "robustbisimilarity": "2025-05-21"
+  },
+  "sources": {
+    "bisimcontinuity": {
+      "authors": [
+        "Syyeda Zainab Fatmi",
+        "Stefan Kiefer",
+        "David Parker",
+        "Franck van Breugel"
+      ],
+      "edition": "CONCUR 2026",
+      "pages": 18,
+      "sha256": "2f1d670d667aca2b977021fb182355b7ddd6cb390ad3ec7d6d1ec72fb304553f",
+      "title": "On the Continuity of the Probabilistic Bisimilarity Distance",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol391-concur2026/LIPIcs.CONCUR.2026.34/LIPIcs.CONCUR.2026.34.pdf",
+      "year": 2026
+    },
+    "perturbmarkov": {
+      "authors": [
+        "Syyeda Zainab Fatmi",
+        "Stefan Kiefer",
+        "James C. A. Main",
+        "David Parker"
+      ],
+      "edition": "arXiv 2609.13401v1",
+      "pages": 53,
+      "sha256": "0c1c70be1f79d31b54cb4837878f9b66d85f66a598875c2110461633c57d4338",
+      "title": "Perturbation equivalence in labelled Markov chains",
+      "url": "https://arxiv.org/pdf/2609.13401v1",
+      "year": 2026
+    },
+    "robustbisimilarity": {
+      "authors": [
+        "Syyeda Zainab Fatmi",
+        "Stefan Kiefer",
+        "David Parker",
+        "Franck van Breugel"
+      ],
+      "edition": "arXiv 2505.15290v1",
+      "pages": 45,
+      "sha256": "7700423ee822030d49371a4036141294d3f0753eb9584146a262dfcc5036b746",
+      "title": "Robust Probabilistic Bisimilarity for Labelled Markov Chains",
+      "url": "https://arxiv.org/pdf/2505.15290v1",
+      "year": 2025
+    }
+  }
+}

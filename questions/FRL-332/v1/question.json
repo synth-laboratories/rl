@@ -1,0 +1,126 @@
+{
+  "context": {
+    "label": "Original formulation · October 2021 preprint, p. 18",
+    "url": "https://arxiv.org/pdf/2110.04645v1#page=18"
+  },
+  "edition": "2026.14",
+  "posed": "2021-10-09",
+  "question": {
+    "boundary": "The quantitative storage budget is stronger than the source’s general definition of model-free learning, which uses sublinear space relative to storing a full S²AH-entry model. The question concerns online trajectories and permits no external storage or simulator queries.",
+    "id": "FRL-332",
+    "lead": "A model-based algorithm can achieve a minimax regret rate throughout the training range. Existing learning algorithms using memory proportional to the number of tabular state-action-time entries require many more samples before their guarantees become optimal.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>K</mi></msub><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi>min</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><mi>H</mi><mi>K</mi><mo separator=\"true\">,</mo><msqrt><mrow><msup><mi>H</mi><mn>3</mn></msup><mi>S</mi><mi>A</mi><mi>K</mi></mrow></msqrt><mo stretchy=\"false\">}</mo><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">R_K\\le \\widetilde O\\!\\left(\\min\\{HK,\\sqrt{H^3SAK}\\}\\right)</annotation></semantics></math>",
+    "meaning": "Can one algorithm guarantee the displayed bound with probability at least 1−δ for every instance, allowed initial-state sequence and positive integer K? Only logarithmic factors in S, A, H, K and the reciprocal confidence are concealed. The full-range rate and storage budget specify the authors’ desired reduction in burn-in. The conventional tabular word count includes all working memory, retained observations and the current policy. A reward or value, a count and an index each occupy one word. The word count is uniform in K, and it permits compressed models. Using one arbitrary-precision scalar as an encoded history falls outside this storage convention.",
+    "page": 18,
+    "paper": "episodiclowburn",
+    "progress": [
+      {
+        "id": "FRL-332-E1",
+        "note": "A memory-efficient Q-learning algorithm achieves the optimal square-root term plus an additive term of order SAH⁶, up to logarithms. Its leading rate is guaranteed when the episode count exceeds order SAH⁹.",
+        "page": 11,
+        "paper": "episodiclowburn",
+        "where": "Theorem 2 and equation (15)"
+      },
+      {
+        "id": "FRL-332-E2",
+        "note": "Monotonic value propagation achieves the displayed statistical rate throughout the sample range for independently sampled initial states. It maintains an empirical transition model whose storage can be quadratic in S.",
+        "page": 5,
+        "paper": "onlinefullrange",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-332-E3",
+        "note": "A later model-free algorithm lowers logarithmic and policy-switching costs. Its optimal-regret regime still has a horizon-dependent burn-in of order SAH⁹ episodes.",
+        "page": 8,
+        "paper": "federatedlowcost",
+        "where": "Theorem 4.1"
+      },
+      {
+        "id": "FRL-332-E4",
+        "note": "The October 2026 synthesis identifies full-range minimax regret for model-based online episodic learning and a remaining polynomial horizon cost in state-of-the-art model-free guarantees.",
+        "page": 191,
+        "paper": "monograph",
+        "where": "Section 5.11, Notes, p. 187 in printed numbering"
+      }
+    ],
+    "related": [
+      "FRL-023",
+      "FRL-179",
+      "FRL-331",
+      "FRL-333"
+    ],
+    "revision": 1,
+    "setup": "Consider an unknown tabular Markov decision process with S states, A actions and H steps per episode. The transition kernel and deterministic rewards in [0,1] may depend on the step but are fixed across episodes. The start of each episode may be chosen adversarially from the earlier interaction history. From previous episodes the agent learns a deterministic time-dependent Markov policy, then executes it from the assigned initial state, observing rewards and successor states along its own trajectory. Write R_K for the sum, over K episodes, of the optimal expected return minus the chosen policy’s expected return from that episode’s initial state. The agent may know S, A, H, K and a confidence parameter δ. Use at most O(SAH) tabular memory words.",
+    "status": "Open question",
+    "tex": "R_K\\le \\widetilde O\\!\\left(\\min\\{HK,\\sqrt{H^3SAK}\\}\\right)",
+    "title": "Can linear-memory episodic learning attain optimal regret from the first episode?",
+    "topic": "Exploration",
+    "where": "Section 5, first future direction",
+    "year": 2021
+  },
+  "source_versions": {
+    "episodiclowburn": "2022-10-17",
+    "federatedlowcost": "2026-03-10",
+    "monograph": "2026-10-30",
+    "onlinefullrange": "2025-04-29"
+  },
+  "sources": {
+    "episodiclowburn": {
+      "authors": [
+        "Gen Li",
+        "Laixi Shi",
+        "Yuxin Chen",
+        "Yuejie Chi"
+      ],
+      "edition": "arXiv 2110.04645v2",
+      "pages": 61,
+      "sha256": "ecf9ef67df4788f1c64360389bca9f09abc54a4205f2aaf98aefefd4d4e7ee1f",
+      "title": "Breaking the Sample Complexity Barrier to Regret-Optimal Model-Free Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2110.04645v2",
+      "year": 2022
+    },
+    "federatedlowcost": {
+      "authors": [
+        "Haochen Zhang",
+        "Zhong Zheng",
+        "Lingzhou Xue"
+      ],
+      "edition": "arXiv 2506.04626v2",
+      "pages": 82,
+      "sha256": "d76af8e426eb4796f760883bdae16d7393ac8298dcd25daa851d1c4686e87b2b",
+      "title": "Regret-Optimal Q-Learning with Low Cost for Single-Agent and Federated Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2506.04626v2",
+      "year": 2026
+    },
+    "monograph": {
+      "authors": [
+        "Yuxin Chen",
+        "Yuejie Chi",
+        "Jianqing Fan",
+        "Gen Li",
+        "Yuting Wei",
+        "Yuling Yan"
+      ],
+      "edition": "arXiv 2610.41903v1",
+      "pages": 326,
+      "sha256": "053f01ec12d03483612f204acf1bc6375f74f4141b59bff35babf3f90b7fd71a",
+      "title": "Statistical Foundations of Reinforcement Learning: A Non-Asymptotic Perspective",
+      "url": "https://arxiv.org/pdf/2610.41903v1",
+      "year": 2026
+    },
+    "onlinefullrange": {
+      "authors": [
+        "Zihan Zhang",
+        "Yuxin Chen",
+        "Jason D. Lee",
+        "Simon S. Du"
+      ],
+      "edition": "arXiv 2307.13586v4",
+      "pages": 60,
+      "sha256": "e7bfd6e0f3c0bfc8b7f92bb6f148b663bbc43484db271465e2d69a08b96c0d36",
+      "title": "Settling the Sample Complexity of Online Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2307.13586v4",
+      "year": 2025
+    }
+  }
+}

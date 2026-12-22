@@ -1,0 +1,80 @@
+{
+  "edition": "2026.14",
+  "posed": "2026-11-27",
+  "question": {
+    "boundary": "Recognizable vertices or visit marks give the walker additional information and can support a strategy that adapts its choices to observations.",
+    "id": "FRL-310",
+    "lead": "On these anonymous graphs, a walker’s arrival port is determined by the port it just chose. The author identifies short predetermined sequences that guarantee traversal of every edge as a prerequisite for faster rendezvous.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>E</mi><mi>π</mi></msub><mo stretchy=\"false\">(</mo><mi>n</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>O</mi><mo stretchy=\"false\">(</mo><msup><mi>n</mi><mn>4</mn></msup><mo stretchy=\"false\">)</mo><mspace width=\"2em\"/><mo stretchy=\"false\">(</mo><mi>d</mi><mo>=</mo><mi mathvariant=\"normal\">Θ</mi><mo stretchy=\"false\">(</mo><mi>n</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">E_\\pi(n)=O(n^4)\\qquad(d=\\Theta(n))</annotation></semantics></math>",
+    "meaning": "For each fixed c in (0,1), does a constant C(c) bound E_π(n) by C(c)n⁴ for every n, every degree d at least cn and every involution with a nonempty graph class? Such words are a necessary ingredient for a quartic worst-case rendezvous guarantee in the author’s model.",
+    "page": 34,
+    "paper": "pattanayakports",
+    "progress": [
+      {
+        "id": "FRL-310-E1",
+        "note": "The known upper bound is O(d n³ log n). In the special family with n=2q, d=q−1 and π(p)=q−p for integers q≥3, the paper proves a lower bound of order n⁴.",
+        "page": 33,
+        "paper": "pattanayakports",
+        "where": "Section 6.2, bounds after Proposition 6.2 and Lemma 3.1"
+      },
+      {
+        "id": "FRL-310-E2",
+        "note": "For ordinary vertex-universal words with arbitrary port labels, the lower bound has order d²n² when 3 ≤ d ≤ n/3−2, including degrees proportional to n. The present question restricts the port assignments and requires traversing every edge.",
+        "page": 3,
+        "paper": "borodintraversal",
+        "where": "Section 2, Theorem 2 and edge-universal definition"
+      },
+      {
+        "id": "FRL-310-E3",
+        "note": "When both agents know the base graph and the number of sheets in its connected cover, they can rendezvous within O(n⁴+n²b) rounds after the later agent starts. Here b is the bit length of the shorter agent label. The universal coverage problem ranges over an unknown graph family.",
+        "page": 32,
+        "paper": "pattanayakports",
+        "where": "Section 6.1, Proposition 6.1"
+      }
+    ],
+    "related": [
+      "FRL-044",
+      "FRL-064",
+      "FRL-306",
+      "FRL-307"
+    ],
+    "revision": 1,
+    "setup": "Fix positive integers n and d and an involution π of the labels 1 through d. Consider connected, bridgeless, simple undirected d-regular graphs with n anonymous vertices. Each vertex labels its incident edges with the d distinct port labels. If an edge has port p at one end, it has port π(p) at the other. A predetermined word of absolute outgoing port labels specifies one action at each step, independent of observations. Let E_π(n) be the shortest length of a word whose walk traverses every undirected edge from every starting vertex in every graph of this class. The word may depend on n, d and π. Its construction time is unrestricted.",
+    "status": "Open question",
+    "tex": "E_\\pi(n)=O(n^4)\\qquad(d=\\Theta(n))",
+    "title": "Can a fixed sequence cover every edge of a dense port-symmetric graph in quartic time?",
+    "topic": "Exploration",
+    "where": "Section 7, open problem 1 and Section 6.2",
+    "year": 2026
+  },
+  "source_versions": {
+    "borodintraversal": "1989-05",
+    "pattanayakports": "2026-11-27"
+  },
+  "sources": {
+    "borodintraversal": {
+      "authors": [
+        "Allan Borodin",
+        "Walter L. Ruzzo",
+        "Martin Tompa"
+      ],
+      "edition": "STOC 1989",
+      "pages": 12,
+      "sha256": "bfaacd384ade1a98bb5c17539b6c7a7f416fabcce8ffbdd3decf7af93dcf6394",
+      "title": "Lower Bounds on the Length of Universal Traversal Sequences (Detailed Abstract)",
+      "url": "https://www.cs.toronto.edu/~bor/Papers/lower-bounds-on-length-of-universal-traversal-sequences.pdf",
+      "year": 1989
+    },
+    "pattanayakports": {
+      "authors": [
+        "Debasish Pattanayak"
+      ],
+      "edition": "arXiv 2611.37095v1",
+      "pages": 36,
+      "sha256": "f240a5233f7b211d5acff7d32410e5d3dfdb295dfe33843216456c9a156d4c4a",
+      "title": "Almost Optimal Deterministic Rendezvous in Anonymous Graphs",
+      "url": "https://arxiv.org/pdf/2611.37095v1",
+      "year": 2026
+    }
+  }
+}

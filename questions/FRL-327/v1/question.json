@@ -1,0 +1,99 @@
+{
+  "context": {
+    "label": "Original formulation in the adaptive model · October 2023 preprint, p. 10",
+    "url": "https://arxiv.org/pdf/2310.19025v1#page=10"
+  },
+  "edition": "2026.14",
+  "posed": "2023-10-29",
+  "question": {
+    "boundary": "If all rounds’ context-dependent loss functions are fixed before play, the November 2026 theorem gives the square-root rate up to logarithmic factors.",
+    "id": "FRL-327",
+    "lead": "A contextual bandit may face losses that adapt to its decisions. Can offline policy-value optimization yield the statistically optimal regret rate against such an opponent?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><msub><mi>R</mi><mi>T</mi></msub><mo stretchy=\"false\">]</mo><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><msqrt><mrow><mi>T</mi><mi>K</mi><mi>log</mi><mo>⁡</mo><mi>N</mi></mrow></msqrt><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\mathbb E[R_T]=\\widetilde O(\\sqrt{TK\\log N})</annotation></semantics></math>",
+    "meaning": "Can an algorithm meet the displayed expected regret bound uniformly over policy classes, context distributions and the specified adaptive adversary? The target allows logarithmic factors, matching the precision of the November 2026 advance. The exact-real resource-counting convention is adopted from that advance.",
+    "page": 10,
+    "paper": "adaptiveoraclebandit",
+    "progress": [
+      {
+        "id": "FRL-327-E1",
+        "note": "The source obtains the horizon exponent two-thirds and action-count exponent one-third using at most K plus one oracle calls per round.",
+        "page": 7,
+        "paper": "adaptiveoraclebandit",
+        "where": "Theorem 7"
+      },
+      {
+        "id": "FRL-327-E2",
+        "note": "The authors obtain expected regret of order K to the two-thirds times T to the two-thirds up to logarithmic factors with K value-oracle calls per round, even without auxiliary context samples and against a nonanticipating adversary that knows the conditional action distribution.",
+        "page": 6,
+        "paper": "samplelessadversarial",
+        "where": "Theorem 3"
+      },
+      {
+        "id": "FRL-327-E3",
+        "note": "A November 2026 AI-assisted preprint claims expected regret of order √(KT log(2N)) times log(2KT) using a value oracle and auxiliary samples. The loss functions are fixed before play. Its publicly linked Lean main theorem likewise takes a fixed array of context-dependent losses.",
+        "page": 2,
+        "paper": "optimaloblivious",
+        "where": "Theorem 1, and Lemma 4 on pages 4–5"
+      }
+    ],
+    "related": [
+      "FRL-084",
+      "FRL-215",
+      "FRL-326",
+      "FRL-328"
+    ],
+    "revision": 1,
+    "setup": "Fix T rounds, K≥2 actions and a finite class Π of N≥2 measurable policies mapping contexts to actions. Each context x_t is drawn independently from D, which the learner can also sample. After seeing x_t the learner selects a distribution q_t. The adversary chooses c_t in [0,1]^K knowing the past, x_t and q_t, before the learner samples A_t from q_t. Only c_t(A_t) is observed. The value oracle returns min_{π∈Π} Σ_i v_i(π(y_i)) on any finite dataset of contexts and real cost vectors. Put R_T = Σ_t q_t·c_t − min_{π∈Π} Σ_t c_t(π(x_t)). Supply log(2N) to the learner. Require polynomially many exact real-arithmetic operations, elementary random draws, oracle calls, query lengths, storage and auxiliary context draws in T, K and log(2N).",
+    "status": "Open question",
+    "tex": "\\mathbb E[R_T]=\\widetilde O(\\sqrt{TK\\log N})",
+    "title": "Can a value oracle keep square-root regret against adaptive contextual losses?",
+    "topic": "Learning theory",
+    "where": "Section 5, concluding open problem, with the protocol in Section 2.1",
+    "year": 2023
+  },
+  "source_versions": {
+    "adaptiveoraclebandit": "2023-12",
+    "optimaloblivious": "2026-11-12",
+    "samplelessadversarial": "2026-10-05"
+  },
+  "sources": {
+    "adaptiveoraclebandit": {
+      "authors": [
+        "Kiarash Banihashem",
+        "MohammadTaghi Hajiaghayi",
+        "Suho Shin",
+        "Max Springer"
+      ],
+      "edition": "NeurIPS 2023",
+      "pages": 16,
+      "sha256": "ca9044504b08b7a6be1e9472b5316e936901c45b2633a994a3320a5bde2a00f7",
+      "title": "An Improved Relaxation for Oracle-Efficient Adversarial Contextual Bandits",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/d54e440c92affd396117e161bbab5e78-Paper-Conference.pdf",
+      "year": 2023
+    },
+    "optimaloblivious": {
+      "authors": [
+        "Kiarash Banihashem",
+        "MohammadTaghi Hajiaghayi"
+      ],
+      "edition": "arXiv 2611.17109v1",
+      "pages": 23,
+      "sha256": "cb909ba022bd79eb934f396b121c6a2f09ab3f46f7d7d0ecc2a0677fa522239f",
+      "title": "Near-Optimal Regret for Oracle-Efficient Adversarial Contextual Bandits",
+      "url": "https://arxiv.org/pdf/2611.17109v1",
+      "year": 2026
+    },
+    "samplelessadversarial": {
+      "authors": [
+        "Gon Buzaglo",
+        "Elad Hazan"
+      ],
+      "edition": "arXiv 2609.33760v2",
+      "pages": 28,
+      "sha256": "2579ac5790200a89cc955d79428e362ddee5aae4605d262fd4a53002acdf3f83",
+      "title": "Oracle-Efficient Online Classification with Stochastic Inputs and Adversarial Outputs",
+      "url": "https://arxiv.org/pdf/2609.33760v2",
+      "year": 2026
+    }
+  }
+}

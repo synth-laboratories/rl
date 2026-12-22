@@ -1,0 +1,80 @@
+{
+  "edition": "2026.14",
+  "posed": "2026-11-14",
+  "question": {
+    "boundary": "Providing the learner a tight upper bound on B would permit the sharp rate using the calibrated discount of Theorem 4.2.",
+    "id": "FRL-289",
+    "lead": "A discount factor can make learning long-run average rewards easier when the spread of optimal continuation values is known. The authors ask whether the extra logarithmic cost of automatic discount calibration can be improved.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>s</mi></munder><mo stretchy=\"false\">(</mo><msup><mi>ρ</mi><mo>∗</mo></msup><mo>−</mo><msup><mi>ρ</mi><mover accent=\"true\"><mi>π</mi><mo stretchy=\"true\">^</mo></mover></msup><mo stretchy=\"false\">(</mo><mi>s</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>C</mi><msqrt><mfrac><mrow><mi>B</mi><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>8</mn><mi>S</mi><mi>A</mi><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo></mrow><mi>n</mi></mfrac></msqrt><mo fence=\"true\">)</mo></mrow><mo>≥</mo><mn>1</mn><mo>−</mo><mi>δ</mi></mrow><annotation encoding=\"application/x-tex\">\\Pr\\!\\left(\\max_s(\\rho^*-\\rho^{\\widehat\\pi}(s))\\le C\\sqrt{\\frac{B\\log(8SA/\\delta)}{n}}\\right)\\ge 1-\\delta</annotation></semantics></math>",
+    "meaning": "Can a single learner achieve the displayed probability bound with a universal C, uniformly over the stated class, sample sizes and confidence levels? The authors ask whether the additional log log n calibration cost can be improved. Complete removal of that overhead is the sharp editorial endpoint. Every stationary policy meets an error tolerance of one or more, since rewards are bounded by one. The restriction B≥1 follows the minimax regime of Theorem 4.4.",
+    "page": 7,
+    "paper": "residualbracketing",
+    "progress": [
+      {
+        "id": "FRL-289-E1",
+        "note": "Using a known upper bound H on B and the stated discount in (0,1), an approximately optimal discounted empirical policy has average-reward loss at most 802 times the square root of H log(8SA/δ)/n. The authors anticipate an extra log log n term from calibrating the discount over a grid.",
+        "page": 7,
+        "paper": "residualbracketing",
+        "where": "Theorem 4.2"
+      },
+      {
+        "id": "FRL-289-E2",
+        "note": "A method for calibrating the discount from a fixed dataset achieves the desired polynomial dependence on bias span and sample size without prior span knowledge. Its policy-error bound includes additional logarithmic factors in n.",
+        "page": 5,
+        "paper": "zurekspanagnostic",
+        "where": "Theorem 1 and Algorithm 1"
+      },
+      {
+        "id": "FRL-289-E3",
+        "note": "When the true MDP is communicating, direct planning in the empirical model achieves error at most 54 times the square root of D log(24S³A/δ)/n without needing D as input. The diameter D can be much larger than the optimal bias span.",
+        "page": 7,
+        "paper": "residualbracketing",
+        "where": "Theorem 4.3 and discussion on p. 8"
+      }
+    ],
+    "related": [
+      "FRL-113",
+      "FRL-141",
+      "FRL-287",
+      "FRL-288"
+    ],
+    "revision": 1,
+    "setup": "Consider a finite weakly communicating time-homogeneous Markov decision process with S≥2 states, A actions, known deterministic rewards in [0,1] and unknown transitions. Its optimal average reward ρ* is constant. Let h* be the limit of the optimal discounted value vector after subtracting the constant ρ*/(1−γ) from each coordinate as γ approaches one. Set B=max h*−min h*≥1. The given dataset has n≥1 independent successor samples from each state-action pair, independent also across pairs. The learner receives δ in (0,1) without a bound on B and returns a stationary policy π̂, which may be randomized. Let ρ^π(s) be the long-run expected average reward of π from s.",
+    "status": "Open question",
+    "tex": "\\Pr\\!\\left(\\max_s(\\rho^*-\\rho^{\\widehat\\pi}(s))\\le C\\sqrt{\\frac{B\\log(8SA/\\delta)}{n}}\\right)\\ge 1-\\delta",
+    "title": "Can a learner match the exact average-reward sample rate without knowing the bias span?",
+    "topic": "Learning theory",
+    "where": "Section 4.2, paragraph following Theorem 4.2, with the discount-limit bias definition on p. 3",
+    "year": 2026
+  },
+  "source_versions": {
+    "residualbracketing": "2026-11-14",
+    "zurekspanagnostic": "2025-07"
+  },
+  "sources": {
+    "residualbracketing": {
+      "authors": [
+        "Matthew Zurek",
+        "Yudong Chen"
+      ],
+      "edition": "arXiv 2611.19566v1",
+      "pages": 70,
+      "sha256": "6becc01045d0c8114e18dcfec4c7c5e8407795df26ec601635b68b5fea47028a",
+      "title": "Bellman Residual Bracketing: Resolving the Sample Complexity of Discounted and Average-Reward RL",
+      "url": "https://arxiv.org/pdf/2611.19566v1",
+      "year": 2026
+    },
+    "zurekspanagnostic": {
+      "authors": [
+        "Matthew Zurek",
+        "Yudong Chen"
+      ],
+      "edition": "COLT 2025 · PMLR 291",
+      "pages": 54,
+      "sha256": "b9b59faab135d207f1685c605276795a9282670fec6fae960e34db0e0113b92d",
+      "title": "Span-Agnostic Optimal Sample Complexity and Oracle Inequalities for Average-Reward RL",
+      "url": "https://raw.githubusercontent.com/mlresearch/v291/main/assets/zurek25a/zurek25a.pdf",
+      "year": 2025
+    }
+  }
+}

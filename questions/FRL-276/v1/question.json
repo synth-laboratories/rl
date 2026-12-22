@@ -1,0 +1,86 @@
+{
+  "context": {
+    "label": "Original formulation · September 2025 preprint, p. 31",
+    "url": "https://arxiv.org/pdf/2509.05193v1#page=31"
+  },
+  "edition": "2026.14",
+  "posed": "2025-09-05",
+  "question": {
+    "boundary": "The weighted spectral norm alone, unknown SVD weights, and direct noisy samples of the successor matrix are different settings.",
+    "id": "FRL-276",
+    "lead": "A learner may visit neighboring states at similar frequencies even if the rarest and most frequently visited states are far apart. Can a bound on its estimated low-rank future-occupancy representation use just those local visitation ratios?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∥</mi><mo stretchy=\"false\">[</mo><mover accent=\"true\"><mi>M</mi><mo stretchy=\"true\">^</mo></mover><msub><mo stretchy=\"false\">]</mo><mi>r</mi></msub><mo>−</mo><mo stretchy=\"false\">[</mo><mi>M</mi><msub><mo stretchy=\"false\">]</mo><mi>r</mi></msub><msub><mi mathvariant=\"normal\">∥</mi><mrow><mn>2</mn><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">∞</mi></mrow></msub><mo>≤</mo><mi>C</mi><msub><mi>C</mi><mi>r</mi></msub><msub><mi mathvariant=\"normal\">Γ</mi><mi>δ</mi></msub><mo separator=\"true\">,</mo><mspace width=\"1em\"/><msub><mi mathvariant=\"normal\">Γ</mi><mi>δ</mi></msub><mo>=</mo><mi>max</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><mi>k</mi><mo separator=\"true\">,</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>γ</mi><msup><mo stretchy=\"false\">)</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><msup><mo stretchy=\"false\">}</mo><mn>2</mn></msup><msqrt><mrow><msub><mi>L</mi><mrow><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">d</mi><mi mathvariant=\"normal\">g</mi><mi mathvariant=\"normal\">e</mi></mrow></msub><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mo stretchy=\"false\">(</mo><mi>k</mi><mo>+</mo><mn>2</mn><mo stretchy=\"false\">)</mo><mi>r</mi><mi>n</mi><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo></mrow></msqrt></mrow><annotation encoding=\"application/x-tex\">\\|[\\widehat M]_r-[M]_r\\|_{2,\\infty}\\le CC_r\\Gamma_\\delta,\\quad\\Gamma_\\delta=\\max\\{k,(1-\\gamma)^{-1}\\}^2\\sqrt{L_{\\rm edge}\\log((k+2)rn/\\delta)}</annotation></semantics></math>",
+    "meaning": "Do positive universal constants C and c exist such that for every such chain, counts and δ in (0,1), this bound holds with probability at least 1−δ whenever Γδ≤c min(1,Δᵣ)? This tests the authors’ local-ratio suggestion in the single-action setting with supplied invariant weights. The population gap follows the proof in Appendix C. The small-perturbation regime, tie rule and logarithm involving k are explicit editorial choices.",
+    "page": 25,
+    "paper": "shiftthree",
+    "progress": [
+      {
+        "id": "FRL-276-E1",
+        "note": "The paper reports a rank-truncated error bound whose sampling factor uses all pairs of states. The derivation separates estimation and approximation errors and uses the population singular gap. The introductory sentence on p.5 describes the singular values as empirical.",
+        "page": 5,
+        "paper": "shiftthree",
+        "where": "Theorem 1, Eq. (2), and Appendix C.3, PDF pp.27–29"
+      },
+      {
+        "id": "FRL-276-E2",
+        "note": "The paper reports that the untruncated successor estimate concentrates in weighted spectral norm using just the sampling and visitation ratios between neighboring states.",
+        "page": 26,
+        "paper": "shiftthree",
+        "where": "Theorem 7"
+      },
+      {
+        "id": "FRL-276-E3",
+        "note": "For a low-rank transition matrix, a spectral estimator of a directly observed transition-frequency matrix has rowwise error guarantees. Its transition error estimate contains an inverse minimum sampling probability.",
+        "page": 4,
+        "paper": "spectralentryrl",
+        "where": "Theorem 3, Model II(a) in PDF p.3"
+      }
+    ],
+    "related": [
+      "FRL-025",
+      "FRL-026",
+      "FRL-277",
+      "FRL-278"
+    ],
+    "revision": 1,
+    "setup": "Let P be an unknown n-state row-stochastic matrix with supplied strictly positive invariant probability ν. Fix γ in (0,1), integer k≥0 and integer rank r from 1 through n−1. Draw Zₓ≥1 independent next states from each row x, independently across rows, keeping Zₓ fixed. Let P̂ be the matrix of empirical row frequencies. Define M=P^k(I−γP)⁻¹ and M̂=P̂^k(I−γP̂)⁻¹. Use L²(ν) singular values and rank-r singular value decomposition truncations [·]ᵣ, with a fixed rule for ties in the empirical truncation. The weighted adjoint is A†=D⁻¹AᵀD for D=diag(ν). Let σᵢ be the singular values of M in decreasing order. Assume a positive gap Δᵣ=σᵣ−σᵣ₊₁ and define Cᵣ=σ₁ max(‖M‖₂,∞,‖M†‖₂,∞)/(σᵣΔᵣ), where ‖A‖₂,∞ is the operator norm from L²(ν) to the maximum norm. Let L_edge be the maximum over pairs (x,y) with P(x,y) positive of (ν(x)+ν(y))/(Zₓν(y)).",
+    "status": "Open question",
+    "tex": "\\|[\\widehat M]_r-[M]_r\\|_{2,\\infty}\\le CC_r\\Gamma_\\delta,\\quad\\Gamma_\\delta=\\max\\{k,(1-\\gamma)^{-1}\\}^2\\sqrt{L_{\\rm edge}\\log((k+2)rn/\\delta)}",
+    "title": "Can local visitation imbalances control low-rank successor-measure error?",
+    "topic": "Successor representations",
+    "where": "Appendix C.1, Dependence on the uniformity of the measure",
+    "year": 2025
+  },
+  "source_versions": {
+    "shiftthree": "2026-08-28",
+    "spectralentryrl": "2023-12"
+  },
+  "sources": {
+    "shiftthree": {
+      "authors": [
+        "Bastien Dubail",
+        "Stefan Stojanovic",
+        "Alexandre Proutière"
+      ],
+      "edition": "arXiv 2509.05193v3",
+      "pages": 54,
+      "sha256": "73b02bb91e91b55d92088227bb48b16f086f7bb07935fabb9c4f809addae53f1",
+      "title": "Shift Before You Learn: Enabling Low-Rank Representations in Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2509.05193v3",
+      "year": 2026
+    },
+    "spectralentryrl": {
+      "authors": [
+        "Stefan Stojanovic",
+        "Yassir Jedra",
+        "Alexandre Proutiere"
+      ],
+      "edition": "NeurIPS 2023",
+      "pages": 15,
+      "sha256": "eb6d550a18ac77cf65ab189dedaa3b975b1e5c1a005311ad11cf5d7a60c258f6",
+      "title": "Spectral Entry-wise Matrix Estimation for Low-Rank Reinforcement Learning",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/f334c3375bd3744e98a0ca8eaa2403b0-Paper-Conference.pdf",
+      "year": 2023
+    }
+  }
+}

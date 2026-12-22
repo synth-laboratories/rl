@@ -1,0 +1,113 @@
+{
+  "context": {
+    "label": "Original explicit question · June 2025 preprint, p. 42",
+    "url": "https://arxiv.org/pdf/2411.01808v2#page=42"
+  },
+  "edition": "2026.14",
+  "posed": "2025-06-14",
+  "question": {
+    "boundary": "Restarting or wrapping LUCB1, changing its confidence radius, or permitting a known positive recommendation slack defines a different algorithm.",
+    "id": "FRL-316",
+    "lead": "A reliable best-arm algorithm can still take surprisingly long to decide. The shape of its stopping-time distribution matters when costly decisions must be made quickly.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>τ</mi><mo>≥</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>exp</mi><mo>⁡</mo><mrow><mo fence=\"true\">(</mo><mo>−</mo><mfrac><mi>t</mi><mrow><msub><mi>C</mi><mi>I</mi></msub><mo stretchy=\"false\">(</mo><mn>1</mn><mo>+</mo><mi>log</mi><mo>⁡</mo><mi>t</mi><msup><mo stretchy=\"false\">)</mo><mi>b</mi></msup></mrow></mfrac><mo fence=\"true\">)</mo></mrow><mspace width=\"2em\"/><mo stretchy=\"false\">(</mo><mi>t</mi><mo>≥</mo><msub><mi>t</mi><mn>0</mn></msub><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\Pr(\\tau\\ge t)\\le\\exp\\left(-\\frac{t}{C_I(1+\\log t)^b}\\right)\\qquad(t\\ge t_0)</annotation></semantics></math>",
+    "meaning": "Does there exist a universal finite nonnegative b such that the inequality holds on every fixed instance I and at every confidence level δ? The positive constant C_I may depend on the instance but is independent of δ and t. The initial round t₀ may depend on the instance and δ. This is the source’s exponential stopping-tail property up to powers of logarithms in time. Fixed label tie-breaking is an editorial convention.",
+    "page": 42,
+    "paper": "loosebrake",
+    "progress": [
+      {
+        "id": "FRL-316-E1",
+        "note": "The original analysis provides a polynomial upper tail in the round count beyond an instance-dependent threshold and a finite expected stopping time.",
+        "page": 5,
+        "paper": "lucboriginal",
+        "where": "Section 3.3, Lemma 5, Theorem 6 on p. 6"
+      },
+      {
+        "id": "FRL-316-E2",
+        "note": "A different method based on doubling sequential halving has an exponential stopping tail.",
+        "page": 5,
+        "paper": "loosebrake",
+        "where": "Theorem 3.2, explicit version on p. 15"
+      },
+      {
+        "id": "FRL-316-E3",
+        "note": "A restart and voting wrapper converts a suitable fixed-confidence algorithm into one with an exponential stopping tail up to a logarithm.",
+        "page": 7,
+        "paper": "loosebrake",
+        "where": "Theorem 4.2"
+      },
+      {
+        "id": "FRL-316-E4",
+        "note": "The 2026 follow-up still states that an exponential stopping-tail guarantee for unmodified LUCB1 is unknown.",
+        "page": 20,
+        "paper": "confidencebudget",
+        "where": "Appendix E, LUCB1 and Property 6"
+      }
+    ],
+    "related": [
+      "FRL-050",
+      "FRL-314",
+      "FRL-315",
+      "FRL-317"
+    ],
+    "revision": 1,
+    "setup": "Take K independent Bernoulli reward streams, where K is at least two, with unknown means and a unique best arm. Choose a confidence level δ∈(0,1). Run LUCB1 for exact best-arm identification. In the first K rounds, sample the arms once each in label order. Starting at round t=K+1 let h be the empirical best arm and let l maximize the upper confidence bound among its competitors. For an arm observed u times use radius β(u,t)=√(log(5Kt⁴/(4δ))/(2u)). Stop and recommend h if its lower confidence bound strictly exceeds the upper bound of l. Otherwise pull both once and advance t. Use a fixed label rule for ties. Let τ count the stopping round.",
+    "status": "Open question",
+    "tex": "\\Pr(\\tau\\ge t)\\le\\exp\\left(-\\frac{t}{C_I(1+\\log t)^b}\\right)\\qquad(t\\ge t_0)",
+    "title": "Does the original LUCB1 stopping time have an exponential tail?",
+    "topic": "Exploration",
+    "where": "Appendix E, additional experiment observations; Table 1 on p. 3 and Definition 2.8 on p. 4",
+    "year": 2025
+  },
+  "source_versions": {
+    "confidencebudget": "2026-07",
+    "loosebrake": "2025-07",
+    "lucboriginal": "2012-06"
+  },
+  "sources": {
+    "confidencebudget": {
+      "authors": [
+        "Kapilan Balagopalan",
+        "Yinan Li",
+        "Yao Zhao",
+        "Tuan Ngo Nguyen",
+        "Anton Daitche",
+        "Houssam Nassif",
+        "Kwang-Sung Jun"
+      ],
+      "edition": "ICML 2026, PMLR 306",
+      "pages": 31,
+      "sha256": "1d083d52192aa6e3ba862c04d75d9f69b9bbb98ce8f87d720268b0085e6b5e58",
+      "title": "Fixed Budget is No Harder Than Fixed Confidence in Best-Arm Identification up to Logarithmic Factors",
+      "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/balagopalan26a/balagopalan26a.pdf",
+      "year": 2026
+    },
+    "loosebrake": {
+      "authors": [
+        "Kapilan Balagopalan",
+        "Tuan Ngo Nguyen",
+        "Yao Zhao",
+        "Kwang-Sung Jun"
+      ],
+      "edition": "ICML 2025, PMLR 267",
+      "pages": 43,
+      "sha256": "3d0bfed97b2cba9e70c6f9dd2d18835248ef61b8cc01d45277daae1107a159d5",
+      "title": "Fixing the Loose Brake: Exponential-Tailed Stopping Time in Best Arm Identification",
+      "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/balagopalan25a/balagopalan25a.pdf",
+      "year": 2025
+    },
+    "lucboriginal": {
+      "authors": [
+        "Shivaram Kalyanakrishnan",
+        "Ambuj Tewari",
+        "Peter Auer",
+        "Peter Stone"
+      ],
+      "edition": "ICML 2012",
+      "pages": 8,
+      "sha256": "bf010c2b3236fe9c1903d6963e27cbaf9a2fc876cde14303a3137c707ec3cb03",
+      "title": "PAC Subset Selection in Stochastic Multi-Armed Bandits",
+      "url": "https://www.cse.iitb.ac.in/~shivaram/papers/ktas_icml_2012.pdf",
+      "year": 2012
+    }
+  }
+}

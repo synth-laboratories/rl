@@ -1,0 +1,102 @@
+{
+  "edition": "2026.14",
+  "posed": "2026-10-10",
+  "question": {
+    "boundary": "The singular set concerns a particular finite-block certificate. The actual long-run distance between two posteriors is a separate quantity.",
+    "id": "FRL-302",
+    "lead": "A hidden Markov filter can forget a mistake in its starting belief. A positive certificate for the forgetting rate at one belief may become arbitrarily weak at nearby beliefs.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi mathvariant=\"script\">D</mi><mo>∗</mo></msub><mo>=</mo><mo stretchy=\"false\">{</mo><mi>ρ</mi><mo>:</mo><munder><mrow><mi mathvariant=\"normal\">lim inf</mi><mo>⁡</mo></mrow><mrow><msup><mi>ρ</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mo>→</mo><mi>ρ</mi></mrow></munder><mi>κ</mi><mo stretchy=\"false\">(</mo><msup><mi>ρ</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mo stretchy=\"false\">)</mo><mo>=</mo><mn>0</mn><mo stretchy=\"false\">}</mo></mrow><annotation encoding=\"application/x-tex\">\\mathcal D_* = \\{\\rho : \\liminf_{\\rho&#x27;\\to\\rho}\\kappa(\\rho&#x27;)=0\\}</annotation></semantics></math>",
+    "meaning": "What properties of A, H and the limiting belief characterize membership in this singular set, including when approaching beliefs have support strictly larger than the limit? For detectable models with positive emission probabilities and sufficiently long blocks, Lemmas 3.3 and 8.4 give a positive κ at every fixed prior. The question concerns the lower-semicontinuous envelope across priors. The ratio is the second-moment form of Definition 8.1 and the variance identity in Proposition 3.2.",
+    "page": 28,
+    "paper": "mehtaduality",
+    "progress": [
+      {
+        "id": "FRL-302-E1",
+        "note": "Lemma 8.4 proves continuity within each fixed-support stratum and positivity under the hypotheses of Lemma 3.3. Under Assumption 1 of equivalent initial priors, Theorem 8.6 gives convergence of the block-time beliefs to the singular set almost surely on the event that the sum of the successive rate constants κ is finite.",
+        "page": 26,
+        "paper": "mehtaduality",
+        "where": "Lemma 8.4 and Theorem 8.6, pp. 26–27"
+      },
+      {
+        "id": "FRL-302-E2",
+        "note": "For a positive emission matrix and sufficiently long block, zero dissipation forces the initial backward value to agree on the prior support with a function in the peripheral eigenspace of A. The terminal value must agree with the corresponding initial value along each specified reachable endpoint.",
+        "page": 17,
+        "paper": "mehtaduality",
+        "where": "Proposition 4.1"
+      },
+      {
+        "id": "FRL-302-E3",
+        "note": "Under local Doeblin and integrability conditions, actual discrete-time filters forget the initial distribution exponentially along observation paths in total variation.",
+        "page": 8,
+        "paper": "doucfilter",
+        "where": "Theorem 1, pp. 8–9"
+      },
+      {
+        "id": "FRL-302-E4",
+        "note": "Shows positivity of a fixed-prior constant from ergodicity, observability or detectability in finite-state continuous time with white-noise observations, with a detectability converse for positivity at all eligible priors.",
+        "page": 6,
+        "paper": "kimbackwardmap",
+        "where": "Propositions 6–7"
+      }
+    ],
+    "related": [
+      "FRL-205",
+      "FRL-089",
+      "FRL-301",
+      "FRL-303"
+    ],
+    "revision": 1,
+    "setup": "Fix a discrete-time hidden Markov model with finite state and observation spaces, transition matrix A and emission matrix H. Given the state X_t, the next state X_{t+1} and observation Z_{t+1} are conditionally independent with laws given by A and H, respectively. Fix an integer block length τ ≥ 1 and let ρ be the law of X₀. For each real test F of the terminal state X_τ and full observation block Z₁,…,Z_τ, require conditional mean zero given the block. Take the supremum, over tests with positive second moment, of the second moment of E[F | X₀] divided by that of F, both under ρ. This ratio equals exp(−τκ(ρ)), with value zero and κ(ρ)=∞ when there are no eligible tests. Limits range over all priors ρ′ in the simplex approaching ρ.",
+    "status": "Open question",
+    "tex": "\\mathcal D_* = \\{\\rho : \\liminf_{\\rho'\\to\\rho}\\kappa(\\rho')=0\\}",
+    "title": "At which beliefs can a finite-block forgetting bound vanish?",
+    "topic": "Partial observability",
+    "where": "Section 8.2, future-work item 2",
+    "year": 2026
+  },
+  "source_versions": {
+    "doucfilter": "2007-03-28",
+    "kimbackwardmap": "2024-10-08",
+    "mehtaduality": "2026-10-10"
+  },
+  "sources": {
+    "doucfilter": {
+      "authors": [
+        "Randal Douc",
+        "Gersende Fort",
+        "Eric Moulines",
+        "Pierre Priouret"
+      ],
+      "edition": "arXiv math/0703836v1",
+      "pages": 34,
+      "sha256": "a057c48a44f229bd8e625e4032a9dfdc6320e1c5417300d76cea6fea5ba9da8a",
+      "title": "Forgetting of the initial distribution for Hidden Markov Models",
+      "url": "https://arxiv.org/pdf/math/0703836v1",
+      "year": 2007
+    },
+    "kimbackwardmap": {
+      "authors": [
+        "Jin Won Kim",
+        "Anant A. Joshi",
+        "Prashant G. Mehta"
+      ],
+      "edition": "arXiv 2405.01127v2",
+      "pages": 8,
+      "sha256": "b173d5cd97aff048d38e4e0f8ba3dbf2482fa4d2c54c0c202d778125abcb2303",
+      "title": "Backward Map for Filter Stability Analysis",
+      "url": "https://arxiv.org/pdf/2405.01127v2",
+      "year": 2024
+    },
+    "mehtaduality": {
+      "authors": [
+        "Prashant G. Mehta"
+      ],
+      "edition": "arXiv 2610.15085v1",
+      "pages": 56,
+      "sha256": "4f5b5af0dcc95722b333e462daad6c993849d5b21f955b80a28f0ce13b60601b",
+      "title": "Duality Theory for Filter Stability in Hidden Markov Models",
+      "url": "https://arxiv.org/pdf/2610.15085v1",
+      "year": 2026
+    }
+  }
+}

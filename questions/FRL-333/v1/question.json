@@ -1,0 +1,125 @@
+{
+  "context": {
+    "label": "Original formulation · May 2023 preprint, p. 15",
+    "url": "https://arxiv.org/pdf/2305.15546v1#page=15"
+  },
+  "edition": "2026.14",
+  "posed": "2023-05-24",
+  "question": {
+    "boundary": "The storage constraint concerns peak working memory, including retained data. A generative model or a regret metric evaluating the changing future algorithm changes the question.",
+    "id": "FRL-333",
+    "lead": "Discounted Q-learning can achieve the minimax square-root regret rate for its sequence of stationary policies, using linear tabular memory. Its current guarantee needs many steps before that rate applies as the discount factor approaches one.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>T</mi></msub><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi>min</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><mi>B</mi><mi>T</mi><mo separator=\"true\">,</mo><msqrt><mrow><mi>S</mi><mi>A</mi><msup><mi>B</mi><mn>3</mn></msup><mi>T</mi></mrow></msqrt><mo stretchy=\"false\">}</mo><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">R_T\\le \\widetilde O\\!\\left(\\min\\{BT,\\sqrt{SAB^3T}\\}\\right)</annotation></semantics></math>",
+    "meaning": "Can one algorithm guarantee this bound with probability at least 1−δ for every model, starting state and positive integer T? Only logarithmic factors in S, A, B, T and the reciprocal confidence are concealed. This full-range rate specifies the authors’ desired reduction in effective-horizon burn-in. The conventional tabular word count includes all working memory, retained observations and the current policy. A reward or value, a count and an index each occupy one word. The word count is uniform in T, and it permits compressed models. Using one arbitrary-precision scalar as an encoded history falls outside this storage convention.",
+    "page": 15,
+    "paper": "discountedlowburn",
+    "progress": [
+      {
+        "id": "FRL-333-E1",
+        "note": "A model-based algorithm achieves the square-root rate for a related regret that evaluates the changing future algorithm. Its threshold is of order S³A²B⁴ steps, up to logarithms, when SA is at least of order B. The lower benchmark there also uses this alternative regret definition.",
+        "page": 6,
+        "paper": "discountedminimax",
+        "where": "Theorems 4.3, 4.5 and Remarks 4.4, 4.6"
+      },
+      {
+        "id": "FRL-333-E2",
+        "note": "A model-free, linear-memory algorithm attains the desired square-root term for the displayed policy regret plus an additive term of order SAB⁸, up to logarithms. The leading term dominates after order SAB¹³ steps.",
+        "page": 11,
+        "paper": "discountedlowburn",
+        "where": "Theorem 1 and equations (9)–(11)"
+      },
+      {
+        "id": "FRL-333-E3",
+        "note": "Under recurrence assumptions, Boltzmann Q-learning and smoothed ε-greedy Q-learning have finite-time analyses for normalized regret based on the changing future algorithm. The former has nearly linear gap-dependent bounds for small gaps. The latter’s exponent can approach 9/10.",
+        "page": 9,
+        "paper": "ordinaryqregret",
+        "where": "Theorems 4.2 and 4.4 (PDF pp. 9–10), Appendix F.3 (p. 35)"
+      },
+      {
+        "id": "FRL-333-E4",
+        "note": "The October 2026 monograph identifies full-range minimax regret for general online discounted learning as an open problem. The present question further imposes the linear-memory and stationary-policy regret requirements.",
+        "page": 147,
+        "paper": "monograph",
+        "where": "Section 5.4.3, final paragraph, p. 143 in printed numbering"
+      }
+    ],
+    "related": [
+      "FRL-023",
+      "FRL-160",
+      "FRL-179",
+      "FRL-332"
+    ],
+    "revision": 1,
+    "setup": "Consider an unknown discounted Markov decision process with S states, A actions, fixed transition kernel, deterministic rewards in [0,1] and known discount γ in (0,1). Set B=1/(1−γ). Starting at an arbitrary state, a learner interacts along one trajectory for T steps without resets or arbitrary simulator queries. At each step t it selects a stationary Markov policy π_t using observations to date, samples the action from that policy at the current state s_t, and observes the reward and successor. Write R_T for the sum of V*(s_t)−V^{π_t}(s_t), where each V is the expected infinite discounted return. Use O(SA) ordinary tabular memory words. The learner may know T and confidence δ.",
+    "status": "Open question",
+    "tex": "R_T\\le \\widetilde O\\!\\left(\\min\\{BT,\\sqrt{SAB^3T}\\}\\right)",
+    "title": "Can linear-memory continuing learning attain optimal discounted regret from the first step?",
+    "topic": "Exploration",
+    "where": "Section 6, Discussion",
+    "year": 2023
+  },
+  "source_versions": {
+    "discountedlowburn": "2023-12-12",
+    "discountedminimax": "2022-01-03",
+    "monograph": "2026-10-30",
+    "ordinaryqregret": "2026-05-15"
+  },
+  "sources": {
+    "discountedlowburn": {
+      "authors": [
+        "Xiang Ji",
+        "Gen Li"
+      ],
+      "edition": "arXiv 2305.15546v2",
+      "pages": 81,
+      "sha256": "45bdd01e2662727e4a18cb993d9395d29c64a32b1909e8d137599c2113bd1d3d",
+      "title": "Regret-Optimal Model-Free Reinforcement Learning for Discounted MDPs with Short Burn-In Time",
+      "url": "https://arxiv.org/pdf/2305.15546v2",
+      "year": 2023
+    },
+    "discountedminimax": {
+      "authors": [
+        "Jiafan He",
+        "Dongruo Zhou",
+        "Quanquan Gu"
+      ],
+      "edition": "arXiv 2010.00587v3",
+      "pages": 33,
+      "sha256": "917897b23ff24522606aa0cbd4b48f12ce55fdc45a31d87535c6fcad78a54675",
+      "title": "Nearly Minimax Optimal Reinforcement Learning for Discounted MDPs",
+      "url": "https://arxiv.org/pdf/2010.00587v3",
+      "year": 2022
+    },
+    "monograph": {
+      "authors": [
+        "Yuxin Chen",
+        "Yuejie Chi",
+        "Jianqing Fan",
+        "Gen Li",
+        "Yuting Wei",
+        "Yuling Yan"
+      ],
+      "edition": "arXiv 2610.41903v1",
+      "pages": 326,
+      "sha256": "053f01ec12d03483612f204acf1bc6375f74f4141b59bff35babf3f90b7fd71a",
+      "title": "Statistical Foundations of Reinforcement Learning: A Non-Asymptotic Perspective",
+      "url": "https://arxiv.org/pdf/2610.41903v1",
+      "year": 2026
+    },
+    "ordinaryqregret": {
+      "authors": [
+        "Rahul Singh",
+        "Siddharth Chandak",
+        "Eric Moulines",
+        "Vivek S. Borkar",
+        "Nicholas Bambos"
+      ],
+      "edition": "arXiv 2602.16274v2",
+      "pages": 55,
+      "sha256": "d56edaa39d7ec8873905c85326d6ca84409355d72601f82a8b35568effb2f59e",
+      "title": "Regret and Sample Complexity of Online Q-Learning via Concentration of Stochastic Approximation with Time-Inhomogeneous Markov Chains",
+      "url": "https://arxiv.org/pdf/2602.16274v2",
+      "year": 2026
+    }
+  }
+}

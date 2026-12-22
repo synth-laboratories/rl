@@ -1,0 +1,92 @@
+{
+  "context": {
+    "label": "Earlier dated author manuscript · May 2024, p. 8",
+    "url": "https://procaccia.info/wp-content/uploads/2024/05/policyaggregation.pdf#page=8"
+  },
+  "edition": "2026.14",
+  "posed": "2024-05",
+  "question": {
+    "boundary": "The average-reward formulation concerns the stationary-flow polytope itself. Specifying occupancies achievable from a prescribed initial state in a multichain environment or voting over a supplied finite list would change the feasible alternatives.",
+    "id": "FRL-296",
+    "lead": "Several people can rank policies differently even within a shared environment. The volumetric Borda rule selects a policy by adding up how highly each person's reward ranks it among all feasible occupancy vectors.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>∈</mo><mi>O</mi></mrow></munder><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>F</mi><mi>i</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>J</mi><mi>i</mi></msub><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo>≥</mo><mi>b</mi></mrow><annotation encoding=\"application/x-tex\">\\max_{x\\in O}\\sum_{i=1}^{n}F_i(J_i(x))\\ge b</annotation></semantics></math>",
+    "meaning": "The authors conjecture that maximizing the Borda objective is computationally hard. As an editorial decision formulation, the input consists of the explicit rational data and a rational threshold b. Is deciding the displayed inequality NP-hard? The separate question of optimization with access to exact volume values uses a stronger computational model, which the source adopts for some algorithms.",
+    "page": 8,
+    "paper": "policyaggregation",
+    "progress": [
+      {
+        "id": "FRL-296-E1",
+        "note": "The adjacent approval-rule optimization is NP-hard when the required agent quantile exceeds 7/8, even with binary rewards and closed-form return distributions.",
+        "page": 8,
+        "paper": "policyaggregation",
+        "where": "Theorem 5"
+      },
+      {
+        "id": "FRL-296-E2",
+        "note": "A policy satisfying every agent's q-quantile condition is a q-approximation of the Borda optimum. The authors obtain a (1/e−ε) multiplicative approximation using their volume-oracle formulation.",
+        "page": 9,
+        "paper": "policyaggregation",
+        "where": "Theorem 6, with Theorem 2 (p. 7)"
+      },
+      {
+        "id": "FRL-296-E3",
+        "note": "A condition that an optimum lies on the concave part of every rank function permits convex optimization. A mixed-integer program separately optimizes ranks at rounded return levels.",
+        "page": 9,
+        "paper": "policyaggregation",
+        "where": "Section 6, Borda count"
+      },
+      {
+        "id": "FRL-296-E4",
+        "note": "General maximization of sums of sigmoidal functions over convex sets is NP-hard. Here all rank functions arise from linear returns on one occupancy polytope, adding a shared geometric restriction.",
+        "page": 12,
+        "paper": "sigmoidprogramming",
+        "where": "Section 5, Theorem 1 and Appendix B"
+      }
+    ],
+    "related": [
+      "FRL-059",
+      "FRL-203",
+      "FRL-297",
+      "FRL-229"
+    ],
+    "revision": 1,
+    "setup": "Take finite state and action sets, a known rational transition kernel P and n agents with bounded rational rewards R_i(s,a). Let O be the polytope in Definition 2 or 7. In the discounted case, the discount γ in (0,1) and initial law μ are rational. Nonnegative x satisfies ∑_a x(s,a) = (1−γ)μ(s)+γ∑_{u,a}P(s|u,a)x(u,a). In the average-reward case, O is the stationary-flow polytope of Definition 2, defined by these equations at γ=1 together with ∑_{s,a}x(s,a)=1. Write J_i(x)=∑_{s,a}x(s,a)R_i(s,a). Let F_i(v) be the volume of {y in O with J_i(y) ≤ v} divided by the volume of O, measured relative to the affine hull of O.",
+    "status": "Conjecture",
+    "tex": "\\max_{x\\in O}\\sum_{i=1}^{n}F_i(J_i(x))\\ge b",
+    "title": "Is exact volumetric Borda policy selection NP-hard?",
+    "topic": "Planning",
+    "where": "Section 6, Borda count, footnote 5",
+    "year": 2024
+  },
+  "source_versions": {
+    "policyaggregation": "2024-12",
+    "sigmoidprogramming": "2015-05-15"
+  },
+  "sources": {
+    "policyaggregation": {
+      "authors": [
+        "Parand A. Alamdari",
+        "Soroush Ebadian",
+        "Ariel D. Procaccia"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 22,
+      "sha256": "d5b390a988fda1d2743d0a10030fc707f3a68ba894c78f13198248bb75342945",
+      "title": "Policy Aggregation",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/7e670825a578392891ad40e93931b1e3-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "sigmoidprogramming": {
+      "authors": [
+        "Madeleine Udell",
+        "Stephen Boyd"
+      ],
+      "edition": "May 2015 author manuscript",
+      "pages": 33,
+      "sha256": "252a89218d8e3d0ad10329a9757447f5a38cfe0623293d05e7571b4374cc8bce",
+      "title": "Maximizing a Sum of Sigmoids",
+      "url": "https://web.stanford.edu/~udell/doc/max_sum_sigmoids.pdf",
+      "year": 2015
+    }
+  }
+}

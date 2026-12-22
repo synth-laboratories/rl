@@ -1,0 +1,102 @@
+{
+  "edition": "2026.14",
+  "posed": "2026-11-17",
+  "question": {
+    "boundary": "The linear-mixture model exposes transition features indexed by the successor state and uses a single shared unknown parameter. In a linear MDP the transition measures themselves are unknown.",
+    "id": "FRL-288",
+    "lead": "Shared dynamics across the stages of an episode can yield regret guarantees with only logarithmic dependence on episode length. The known guarantee for general linear MDPs uses a computationally costly elimination procedure.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>K</mi></msub><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><msup><mi>d</mi><msub><mi>c</mi><mn>1</mn></msub></msup><msqrt><mi>K</mi></msqrt><mo>+</mo><msup><mi>d</mi><msub><mi>c</mi><mn>2</mn></msub></msup><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>c</mi><mn>1</mn></msub><mo separator=\"true\">,</mo><msub><mi>c</mi><mn>2</mn></msub><mtext> universal constants</mtext></mrow><annotation encoding=\"application/x-tex\">R_K\\le \\widetilde O(d^{c_1}\\sqrt K+d^{c_2}),\\qquad c_1,c_2\\text{ universal constants}</annotation></semantics></math>",
+    "meaning": "Does a learner attain this bound with probability at least 1−δ, uniformly over the stated models, revealed starting-state sequences, K, and δ in (0,1)? Logarithmic factors may involve d, H, K and 1/δ. The regret bound is independent of S and A. The source asks for a computationally efficient horizon-free guarantee. As explicit conventions, specialize to known deterministic time-independent rewards and require polynomial arithmetic time in S, A, d, H, K and log(1/δ) for finite explicitly given features.",
+    "page": 33,
+    "paper": "varlinearhorizon",
+    "progress": [
+      {
+        "id": "FRL-288-E1",
+        "note": "For the homogeneous linear MDP, including unknown stochastic rewards with linear mean and bounded return, proves high-probability regret Õ(d⁵·⁵√K+d⁶·⁵) using computationally inefficient elimination.",
+        "page": 2,
+        "paper": "linearmdphorizon",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-288-E2",
+        "note": "Provides computationally efficient variance-adaptive regret Õ(d√Var*+d²), where Var* sums episode variance bounds, yielding worst-case Õ(d√K+d²) via Corollary 3.4. This assumes a linear-mixture transition model.",
+        "page": 12,
+        "paper": "varianceadaptivemixture",
+        "where": "Theorem 3.3"
+      },
+      {
+        "id": "FRL-288-E3",
+        "note": "An efficient variance-aware algorithm for time-inhomogeneous linear MDPs achieves worst-case regret Õ(d√(H³K)+d⁵H⁴) when per-step rewards are bounded by one.",
+        "page": 11,
+        "paper": "varlinearhorizon",
+        "where": "Theorem 5.1 and Remark 5.2"
+      }
+    ],
+    "related": [
+      "FRL-003",
+      "FRL-141",
+      "FRL-287",
+      "FRL-289"
+    ],
+    "revision": 1,
+    "setup": "Consider an online finite MDP with S states, A actions, H steps per episode and known feature vectors φ(s,a) in the d-dimensional Euclidean unit ball. The same unknown transition kernel P(·|s,a)=Mφ(s,a) is used at all stages, with ‖Mᵀv‖₂≤√d for every ‖v‖∞≤1. The learner knows a time-independent deterministic nonnegative reward r(s,a)=⟨θ,φ(s,a)⟩ with ‖θ‖₂≤√d. Total reward from any starting state under every policy is at most one almost surely. At each episode k, an initial state s₁ᵏ is selected possibly using previous history and revealed to the learner. The learner chooses a policy using its observations and sees the successive states, actions and rewards, with no generative simulator. Regret R_K sums the differences between optimal and played-policy values from the K initial states.",
+    "status": "Open question",
+    "tex": "R_K\\le \\widetilde O(d^{c_1}\\sqrt K+d^{c_2}),\\qquad c_1,c_2\\text{ universal constants}",
+    "title": "Can a linear MDP learner avoid a horizon penalty in polynomial time?",
+    "topic": "Learning theory",
+    "where": "Appendix D, last paragraph",
+    "year": 2026
+  },
+  "source_versions": {
+    "linearmdphorizon": "2024-05",
+    "varianceadaptivemixture": "2023-07",
+    "varlinearhorizon": "2026-11-17"
+  },
+  "sources": {
+    "linearmdphorizon": {
+      "authors": [
+        "Zihan Zhang",
+        "Jason D. Lee",
+        "Yuxin Chen",
+        "Simon S. Du"
+      ],
+      "edition": "ICLR 2024",
+      "pages": 12,
+      "sha256": "95178f283f2eca7c3eb35e23a6a4d09827bb53c3d81fea6abe931042af7aba88",
+      "title": "Horizon-Free Regret for Linear Markov Decision Processes",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/ee1e549d6fb7c58ed06557bfc264335c-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "varianceadaptivemixture": {
+      "authors": [
+        "Heyang Zhao",
+        "Jiafan He",
+        "Dongruo Zhou",
+        "Tong Zhang",
+        "Quanquan Gu"
+      ],
+      "edition": "COLT 2023",
+      "pages": 44,
+      "sha256": "d2352c85555cff9151670b40f91f51c84d63fa8ff0953c966e8d22a66e1f6795",
+      "title": "Variance-Dependent Regret Bounds for Linear Bandits and Reinforcement Learning: Adaptivity and Computational Efficiency",
+      "url": "https://proceedings.mlr.press/v195/zhao23a/zhao23a.pdf",
+      "year": 2023
+    },
+    "varlinearhorizon": {
+      "authors": [
+        "Qingyue Zhao",
+        "Qiwei Di",
+        "Jiafan He",
+        "Heyang Zhao",
+        "Kaixuan Ji",
+        "Quanquan Gu"
+      ],
+      "edition": "arXiv 2611.23596v1",
+      "pages": 38,
+      "sha256": "fc4b2639a7f09bb13985a0dc5dcbcce2d0030ef909a2f4bc7cef19d80968d06e",
+      "title": "Efficient Variance-Aware Reinforcement Learning in Time-Inhomogeneous Linear MDPs",
+      "url": "https://arxiv.org/pdf/2611.23596v1",
+      "year": 2026
+    }
+  }
+}

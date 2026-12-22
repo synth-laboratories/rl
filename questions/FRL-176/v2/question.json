@@ -1,0 +1,113 @@
+{
+  "edition": "2026.14",
+  "posed": "2025-09",
+  "question": {
+    "boundary": "The update uses one observed reward per round, a zero baseline, and a step size fixed independently of the horizon.",
+    "id": "FRL-176",
+    "lead": "One action always pays zero. Every other action pays either plus or minus one and has the same negative mean. How far can the fixed learning rate rise while expected regret keeps its predicted leading coefficient?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><msub><mi>η</mi><mn>0</mn></msub><mo>&gt;</mo><mn>2</mn><mi mathvariant=\"normal\">Δ</mi><mi mathvariant=\"normal\">/</mi><mi>K</mi><mtext>  </mtext><mi mathvariant=\"normal\">∀</mi><mi>η</mi><mo>∈</mo><mo stretchy=\"false\">(</mo><mn>0</mn><mo separator=\"true\">,</mo><msub><mi>η</mi><mn>0</mn></msub><mo stretchy=\"false\">)</mo><mo>:</mo><mspace width=\"1em\"/><munder><mrow><mi mathvariant=\"normal\">lim sup</mi><mo>⁡</mo></mrow><mrow><mi>T</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mfrac><mrow><mi>η</mi><msub><mi>R</mi><mi>T</mi></msub></mrow><mrow><mi>log</mi><mo>⁡</mo><mi>T</mi></mrow></mfrac><mo>≤</mo><mfrac><mrow><mi>K</mi><mo>−</mo><mn>1</mn></mrow><mi>K</mi></mfrac></mrow><annotation encoding=\"application/x-tex\">\\exists\\eta_0&gt;2\\Delta/K\\ \\ \\forall\\eta\\in(0,\\eta_0):\\quad \\limsup_{T\\to\\infty}\\frac{\\eta R_T}{\\log T}\\le\\frac{K-1}{K}</annotation></semantics></math>",
+    "meaning": "For each fixed K and Δ, must there be an interval of fixed learning rates extending strictly past 2Δ/K on this instance, throughout which the leading coefficient of expected regret is at most (K−1)/(Kη)? The upper limit permits a sublogarithmic remainder depending on the fixed instance and learning rate.",
+    "page": 45,
+    "paper": "banditstepsizes",
+    "progress": [
+      {
+        "id": "FRL-176-E1",
+        "note": "With identical suboptimal gaps, a stricter learning-rate condition gives logarithmic expected regret with leading upper bound 2(K−1)/η.",
+        "page": 9,
+        "paper": "banditstepsizes",
+        "where": "Theorem 4"
+      },
+      {
+        "id": "FRL-176-E2",
+        "note": "For the discrete update, a small fixed step gives logarithmic expected regret with leading upper bound (K−1)/η. The step must satisfy an exponential reward-moment condition.",
+        "page": 17,
+        "paper": "banditdiffusionregret",
+        "where": "Theorem 3"
+      },
+      {
+        "id": "FRL-176-E3",
+        "note": "For this reward law the note proves the exact expected coefficient when ηK exp(ηK) is strictly below 2Δ. This step interval ends below the conjectured threshold.",
+        "page": 17,
+        "paper": "improvedgradientbandits",
+        "where": "Lemma 3.1, using the condition (2.1) on p. 4"
+      },
+      {
+        "id": "FRL-176-E4",
+        "note": "Yes. Agrawal reports the exact leading coefficient (K−1)/(Kη) for every positive step below log((1+Δ)/(1−Δ))/K. This range extends beyond 2Δ/K. The accompanying Lean files cover auxiliary results.",
+        "page": 5,
+        "paper": "agrawalstarvation",
+        "where": "Theorem 3, part 1 and Proposition F.2 on p. 35"
+      }
+    ],
+    "related": [
+      "FRL-005",
+      "FRL-049",
+      "FRL-114"
+    ],
+    "revision": 2,
+    "setup": "Fix K≥3 actions and a gap Δ in (0,1). Arm 1 always returns zero. Each of the other K−1 arms returns +1 with probability (1−Δ)/2 and −1 otherwise, independently on each pull. Start all logits at zero. In round t write pₜ for their softmax, draw Aₜ from pₜ, observe the chosen reward Yₜ, and update the logits by adding ηYₜ(e_{Aₜ}−pₜ), where e_a is the coordinate vector for arm a. Use the same positive step η at all times and a zero baseline. Write R_T for expected cumulative pseudo-regret, the gap Δ times the expected number of pulls of the noisy arms through round T.",
+    "status": "Preprint claim",
+    "tex": "\\exists\\eta_0>2\\Delta/K\\ \\ \\forall\\eta\\in(0,\\eta_0):\\quad \\limsup_{T\\to\\infty}\\frac{\\eta R_T}{\\log T}\\le\\frac{K-1}{K}",
+    "title": "Can softmax policy gradient keep its regret coefficient at larger steps?",
+    "topic": "Optimization",
+    "where": "Appendix D.3, Conjecture 1, equation (20)",
+    "year": 2025
+  },
+  "source_versions": {
+    "agrawalstarvation": "2026-12-14",
+    "banditdiffusionregret": "2026-07-31",
+    "banditstepsizes": "2025-12",
+    "improvedgradientbandits": "2026-11-16"
+  },
+  "sources": {
+    "agrawalstarvation": {
+      "authors": [
+        "Siddharth Agrawal"
+      ],
+      "edition": "Preprint v2.8, Zenodo 25217284",
+      "pages": 84,
+      "sha256": "8647a916efc352d6e68c24b76076712135374803d3185b22f9b3c60d1d85f682",
+      "title": "The Starvation Law for Softmax Stochastic Gradient Bandits",
+      "url": "https://zenodo.org/records/25217284/files/bandit_sgb_28.pdf",
+      "year": 2026
+    },
+    "banditdiffusionregret": {
+      "authors": [
+        "Yanwei Jia",
+        "Du Ouyang"
+      ],
+      "edition": "arXiv 2607.29593v1",
+      "pages": 32,
+      "sha256": "a0b2e536d0234ae3cad5f478359ddd1d26822d1b4027cbb42affb3c16107a51c",
+      "title": "Convergence and Regret of the Policy Gradient for Multi-Armed Bandits in Diffusion Environment",
+      "url": "https://arxiv.org/pdf/2607.29593v1",
+      "year": 2026
+    },
+    "banditstepsizes": {
+      "authors": [
+        "Dorian Baudry",
+        "Emmeran Johnson",
+        "Simon Vary",
+        "Ciara Pike-Burke",
+        "Patrick Rebeschini"
+      ],
+      "edition": "NeurIPS 2025",
+      "pages": 68,
+      "sha256": "a3aff97fe2179c47fff61cc51453b84a082332e2a205f7fa2268cc68cba73b3d",
+      "title": "Does Stochastic Gradient really succeed for Bandits?",
+      "url": "https://papers.neurips.cc/paper_files/paper/2025/file/a4e683f0ce6b91e7fbdae9d32642d88f-Paper-Conference.pdf",
+      "year": 2025
+    },
+    "improvedgradientbandits": {
+      "authors": [
+        "Dorian Baudry"
+      ],
+      "edition": "Research note · v1",
+      "pages": 23,
+      "sha256": "8918d1e6eeb86a5f6a52ad441ce09378433ecbd3590639d926f0f8e709002ab4",
+      "title": "Improved regret for Stochastic Gradient Bandits",
+      "url": "https://dbaudry.github.io/files/research/sgb-regret.pdf",
+      "year": 2026
+    }
+  }
+}

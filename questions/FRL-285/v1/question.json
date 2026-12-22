@@ -1,0 +1,104 @@
+{
+  "context": {
+    "label": "Broader original question · May 2024 preprint, p. 10",
+    "url": "https://arxiv.org/pdf/2405.17108v1#page=10"
+  },
+  "edition": "2026.14",
+  "posed": "2026-10-14",
+  "question": {
+    "boundary": "The budget counts every transition, and a continuing learner receives no transition support or mixing information.",
+    "id": "FRL-285",
+    "lead": "A simulator can sample directly from any state and action. A continuing learner has to navigate to each place it wants to sample, and the best known bound can spend extra time on that setup when actions have many possible outcomes.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>τ</mi><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mfrac><mrow><mi>S</mi><mi>A</mi><mi>D</mi></mrow><msup><mi>ϵ</mi><mn>2</mn></msup></mfrac><mo fence=\"true\">)</mo></mrow><mspace width=\"2em\"/><mrow><mo fence=\"true\">(</mo><msup><mi>ϵ</mi><mn>2</mn></msup><mi>min</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><mi>S</mi><mo separator=\"true\">,</mo><mi>D</mi><mo stretchy=\"false\">}</mo><mo>&gt;</mo><mn>1</mn><mo fence=\"true\">)</mo></mrow><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\tau\\le\\widetilde O\\!\\left(\\frac{SAD}{\\epsilon^2}\\right)\\qquad\\left(\\epsilon^2\\min\\{S,D\\}&gt;1\\right).</annotation></semantics></math>",
+    "meaning": "Can the displayed step budget hold for unrestricted transition support in the accuracy regime left open by Corollary 2? Require S ≥ 12, A ≥ 3, ε in (0,1/32], δ in (0,1/16] and D ≥ max{32,8(h+1)}, where h is the ceiling of the base-(A−1) logarithm of ⌊S/3⌋. The budget is uniform over all such instances, including all supplied reward tables.",
+    "page": 4,
+    "paper": "continuingpolicy",
+    "progress": [
+      {
+        "id": "FRL-285-E1",
+        "note": "Continuing access achieves the simulator rate when each state-action pair has at most two possible successors, or when ε² min{S,D} ≤ 1 even with unrestricted support. The unrestricted upper bound includes an initial learning cost that can dominate outside this accuracy regime.",
+        "page": 4,
+        "paper": "continuingpolicy",
+        "where": "Corollary 2, with Theorem 1 on p. 3"
+      },
+      {
+        "id": "FRL-285-E2",
+        "note": "A lower bound at the target scale holds for a class of communicating models even with adaptive independent queries to any state and action. All members of the hard family share a single known reward table and each pair has at most two possible successors.",
+        "page": 34,
+        "paper": "continuingpolicy",
+        "where": "Theorem D.1"
+      },
+      {
+        "id": "FRL-285-E3",
+        "note": "Online-DFE works without a diameter input. Its leading inverse-square accuracy term is quadratic in diameter, and it has a separate preparation cost.",
+        "page": 8,
+        "paper": "diameterfreedfe",
+        "where": "Theorem 4"
+      },
+      {
+        "id": "FRL-285-E4",
+        "note": "A planner that solves the empirical average-reward MDP attains the linear-diameter rate from independent samples, equally many at each state and action. It needs no diameter input for planning at a supplied sample size.",
+        "page": 7,
+        "paper": "residualbracketing",
+        "where": "Theorem 4.3"
+      }
+    ],
+    "related": [
+      "FRL-063",
+      "FRL-142",
+      "FRL-283",
+      "FRL-284"
+    ],
+    "revision": 1,
+    "setup": "Consider a finite communicating Markov decision process with at most S states and A actions per state. The learner knows the state and action labels, the instance’s rational reward table in [0,1], and rational accuracy ε and failure probability δ. It observes states and chooses actions adaptively on one trajectory from any initial state. It has no resets or simulator. Transitions are unknown. The controlled diameter is the maximum, over ordered state pairs, of the minimum expected hitting time. Its upper bound D is only used in analysis. The learner stops at time τ and returns a deterministic stationary policy. On every instance, with probability at least 1−δ, it must stop within a common deterministic budget and achieve expected long-run average reward within ε of optimal from every starting state.",
+    "status": "Open question",
+    "tex": "\\tau\\le\\widetilde O\\!\\left(\\frac{SAD}{\\epsilon^2}\\right)\\qquad\\left(\\epsilon^2\\min\\{S,D\\}>1\\right).",
+    "title": "Can one continuing trajectory match simulator sample complexity with unrestricted transitions?",
+    "topic": "Exploration",
+    "where": "Section 3.2, immediately after Corollary 2",
+    "year": 2026
+  },
+  "source_versions": {
+    "continuingpolicy": "2026-10-14",
+    "diameterfreedfe": "2024-12",
+    "residualbracketing": "2026-11-14"
+  },
+  "sources": {
+    "continuingpolicy": {
+      "authors": [
+        "Tongxi Wang"
+      ],
+      "edition": "arXiv 2610.20486v1",
+      "pages": 39,
+      "sha256": "3be36afc186f1a8d1861782814baf25c27c91d46eefcd3a1feb549350b7c69de",
+      "title": "Average-Reward Policy Identification from a Single Continuing Trajectory",
+      "url": "https://arxiv.org/pdf/2610.20486v1",
+      "year": 2026
+    },
+    "diameterfreedfe": {
+      "authors": [
+        "Adrienne Tuynman",
+        "Rémy Degenne",
+        "Emilie Kaufmann"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 32,
+      "sha256": "9e45c54daac7d737bfa5ea24655bd26e8952076100d07f5238fb739c4e280230",
+      "title": "Finding good policies in average-reward Markov Decision Processes without prior knowledge",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/c6b2921f24f82dc05cda53bbe50bab90-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "residualbracketing": {
+      "authors": [
+        "Matthew Zurek",
+        "Yudong Chen"
+      ],
+      "edition": "arXiv 2611.19566v1",
+      "pages": 70,
+      "sha256": "6becc01045d0c8114e18dcfec4c7c5e8407795df26ec601635b68b5fea47028a",
+      "title": "Bellman Residual Bracketing: Resolving the Sample Complexity of Discounted and Average-Reward RL",
+      "url": "https://arxiv.org/pdf/2611.19566v1",
+      "year": 2026
+    }
+  }
+}

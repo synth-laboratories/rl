@@ -1,0 +1,121 @@
+{
+  "context": {
+    "label": "Original formulation · February 2023 preprint, conclusion p. 13",
+    "url": "https://arxiv.org/pdf/2302.05534v1#page=13"
+  },
+  "edition": "2026.14",
+  "posed": "2023-02-10",
+  "question": {
+    "boundary": "The target uses concurrent trajectories and local optimal-value comparisons. A priori guarantees on all reward and transition differences or access to a supplied source policy define separate transfer models.",
+    "id": "FRL-281",
+    "lead": "When two tasks have the same best action at a state, practice on the source can save costly trials on the target. Does the value difference they can tolerate have to shrink as episodes get longer?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msubsup><mi>V</mi><mrow><mrow><mi mathvariant=\"normal\">L</mi><mi mathvariant=\"normal\">o</mi></mrow><mo separator=\"true\">,</mo><mi>h</mi></mrow><mo>∗</mo></msubsup><mo stretchy=\"false\">(</mo><mi>s</mi><mo stretchy=\"false\">)</mo><mo>−</mo><msubsup><mi>V</mi><mrow><mrow><mi mathvariant=\"normal\">H</mi><mi mathvariant=\"normal\">i</mi></mrow><mo separator=\"true\">,</mo><mi>h</mi></mrow><mo>∗</mo></msubsup><mo stretchy=\"false\">(</mo><mi>s</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>c</mi><msub><mover accent=\"true\"><mi mathvariant=\"normal\">Δ</mi><mo stretchy=\"true\">~</mo></mover><mi>min</mi><mo>⁡</mo></msub><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mn>0</mn><mo>&lt;</mo><mi>c</mi><mo>&lt;</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">V^*_{\\mathrm{Lo},h}(s)-V^*_{\\mathrm{Hi},h}(s)\\le c\\widetilde\\Delta_{\\min},\\qquad 0&lt;c&lt;1/2</annotation></semantics></math>",
+    "meaning": "Do a universal c and one target learning rule work for every allowed task pair and supplied gap lower bound? The expected cumulative target action gap at every qualifying stage-state pair must stay bounded as the episode count K grows, and total expected target pseudo-regret must be O(log K) on every allowed pair. Condition D.1 requires deterministic source policies and cumulative source pseudo-regret at round j≥2 bounded by C₁+αC₂ log j with probability at least 1−j^(−α), for fixed α greater than two and constants C₁,C₂ depending only on the state count, action count, H and Δmin. The displayed tolerance isolates the conjectured removal of the horizon factor in Definition 2.2 while retaining unique optima and the original dominance assumption.",
+    "page": 16,
+    "paper": "tieredtransfersupp",
+    "progress": [
+      {
+        "id": "FRL-281-E1",
+        "note": "At the supplied gap divided by 4(H+1), the target chooses the optimal action at a qualifying state after a fixed number of rounds on events with summable failure probabilities. Overall expected target pseudo-regret grows at most logarithmically.",
+        "page": 33,
+        "paper": "tieredtransfersupp",
+        "where": "Lemma D.15 and Theorem D.16"
+      },
+      {
+        "id": "FRL-281-E2",
+        "note": "With two Bernoulli arms per task, a tolerance between half and all of the true minimum gap can make bounded target regret on close pairs incompatible with sublinear target regret on every allowed pair.",
+        "page": 5,
+        "paper": "tieredtransfer",
+        "where": "Theorem 3.2"
+      },
+      {
+        "id": "FRL-281-E3",
+        "note": "When the two tiers share the same MDP, the target has bounded cumulative regret even with multiple optimal deterministic policies. The result uses trajectories from the tier that explores.",
+        "page": 9,
+        "paper": "tieredsame",
+        "where": "Theorem 4.9"
+      },
+      {
+        "id": "FRL-281-E4",
+        "note": "Known uniform bounds on differences in rewards and transitions allow agents to share samples and improve the gap-dependent collective regret bound.",
+        "page": 8,
+        "paper": "multitaskeuler",
+        "where": "Theorem 6"
+      }
+    ],
+    "related": [
+      "FRL-266",
+      "FRL-267",
+      "FRL-280",
+      "FRL-282"
+    ],
+    "revision": 1,
+    "setup": "Two finite H-step MDPs share the state and action sets and a fixed start. Their transition tables are unknown and stage dependent, and deterministic rewards in [0,1] are supplied. Each round produces one episode in each task. The source uses its own past data and satisfies Condition D.1. The target sees both past histories and receives no list of qualifying states. Every state and stage has a unique optimal action in each task. Let Δmin be the least positive action gap across both tasks. Give the learner a lower bound Δ̃min in (0,Δmin]. At each stage-state pair reached with positive probability under the source optimum, the source optimal value is at least the target optimal value minus Δmin/[2(H+1)]. For a fixed occupancy threshold λ in (0,1), a stage-state pair qualifies if source optimal occupancy exceeds λ, the optimal actions agree and the displayed bound holds.",
+    "status": "Conjecture",
+    "tex": "V^*_{\\mathrm{Lo},h}(s)-V^*_{\\mathrm{Hi},h}(s)\\le c\\widetilde\\Delta_{\\min},\\qquad 0<c<1/2",
+    "title": "Can robust transfer tolerate a value gap that stays fixed as episodes get longer?",
+    "topic": "Learning theory",
+    "where": "Appendix A.4, first conjecture and Definition 2.2 on p. 4",
+    "year": 2023
+  },
+  "source_versions": {
+    "multitaskeuler": "2021-12",
+    "tieredsame": "2022-11",
+    "tieredtransfer": "2023-12",
+    "tieredtransfersupp": "2023-12"
+  },
+  "sources": {
+    "multitaskeuler": {
+      "authors": [
+        "Chicheng Zhang",
+        "Zhi Wang"
+      ],
+      "edition": "NeurIPS 2021",
+      "pages": 13,
+      "sha256": "91253db04b7650cbc27d235f17b91f535c0fe48d2f66cb95dc88e418ded87d86",
+      "title": "Provably Efficient Multi-Task Reinforcement Learning with Model Transfer",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2021/file/a440a3d316c5614c7a9310e902f4a43e-Paper.pdf",
+      "year": 2021
+    },
+    "tieredsame": {
+      "authors": [
+        "Jiawei Huang",
+        "Li Zhao",
+        "Tao Qin",
+        "Wei Chen",
+        "Nan Jiang",
+        "Tie-Yan Liu"
+      ],
+      "edition": "NeurIPS 2022 proceedings",
+      "pages": 12,
+      "sha256": "7603c26e25628ab2c4e1f7a12c6ed9f75eeacc09c479269940322fb061ed379d",
+      "title": "Tiered Reinforcement Learning: Pessimism in the Face of Uncertainty and Constant Regret",
+      "url": "https://papers.neurips.cc/paper_files/paper/2022/file/0463ec87d0ac1e98a6cbe3d95d4e3e35-Paper-Conference.pdf",
+      "year": 2022
+    },
+    "tieredtransfer": {
+      "authors": [
+        "Jiawei Huang",
+        "Niao He"
+      ],
+      "edition": "NeurIPS 2023 proceedings",
+      "pages": 13,
+      "sha256": "ecd98324a0599bb123972bb5dd05c51acccb8b53dda76a543a7cc2a5e5a8e75e",
+      "title": "Robust Knowledge Transfer in Tiered RL",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/a39ab46bf619ada0e90ceed846648a81-Paper-Conference.pdf",
+      "year": 2023
+    },
+    "tieredtransfersupp": {
+      "authors": [
+        "Jiawei Huang",
+        "Niao He"
+      ],
+      "edition": "NeurIPS 2023 supplemental PDF",
+      "pages": 47,
+      "sha256": "3625862e8b9e14b1846b57011cde5c0b124495a7889dd35a9fac11e4fa7e636d",
+      "title": "Robust Knowledge Transfer in Tiered RL",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/a39ab46bf619ada0e90ceed846648a81-Supplemental-Conference.pdf",
+      "year": 2023
+    }
+  }
+}

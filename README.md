@@ -1,10 +1,10 @@
 # FrontierRL
 
-[Research library](https://frontierrltheory.com/) · [Open questions](https://frontierrltheory.com/?scope=open#questions) · [Results](https://frontierrltheory.com/results) · [Data](https://frontierrltheory.com/data)
+[Research library](https://frontierrltheory.com/) · [Open questions](https://frontierrltheory.com/?scope=open#questions) · [Bandits](https://frontierrltheory.com/?topic=Bandits#questions) · [Results](https://frontierrltheory.com/results) · [Data](https://frontierrltheory.com/data)
 
-Edition 2026.13 · Reviewed 21 Dec 2026
+Edition 2026.14 · Reviewed 22 Dec 2026
 
-The 275 questions come from the reinforcement learning literature. **253** have no listed answer, **19** have a FrontierRL Lean submission and **3** have an answer published elsewhere. The original question files preserve the literature review at the time of each revision.
+The 334 questions come from the reinforcement learning literature. **305** have no listed answer, **19** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **7** have a preprint claim awaiting proof review. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -150,7 +150,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 
 | ID | Question | Topic | Status |
 |---|---|---|---|
-| [FRL-001](questions/FRL-001/v2/) | [Do realizability and coverage suffice for online exploration?](questions/FRL-001/v2/) | Exploration | Conjecture |
+| [FRL-001](questions/FRL-001/v3/) | [Do realizability and coverage suffice for online exploration?](questions/FRL-001/v3/) | Exploration | Preprint claim |
 | [FRL-002](questions/FRL-002/v2/) | [What does partial observability cost in episodes?](questions/FRL-002/v2/) | Partial observability | Open question |
 | [FRL-003](questions/FRL-003/v2/) | [Must longer horizons cost more episodes?](questions/FRL-003/v2/) | Planning | Published elsewhere |
 | [FRL-004](questions/FRL-004/v2/) | [How much faster can a larger team of walks cover a chain?](questions/FRL-004/v2/) | Markov chains | Conjecture |
@@ -187,7 +187,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-035](questions/FRL-035/v1/) | [Can fine-tuning avoid the extra cost of learning where to explore?](questions/FRL-035/v1/) | Exploration | Open question |
 | [FRL-036](questions/FRL-036/v1/) | [Does checking a few possible goals require quadratic exploration?](questions/FRL-036/v1/) | Imitation learning | Conjecture |
 | [FRL-037](questions/FRL-037/v1/) | [Can a planner handle randomness with just a few actions?](questions/FRL-037/v1/) | Planning | Open question |
-| [FRL-038](questions/FRL-038/v1/) | [How often must a learner ask an expert what to do?](questions/FRL-038/v1/) | Imitation learning | Open question |
+| [FRL-038](questions/FRL-038/v2/) | [How often must a learner ask an expert what to do?](questions/FRL-038/v2/) | Imitation learning | Preprint claim |
 | [FRL-039](questions/FRL-039/v2/) | [How many episodes certify a good hierarchy of skills?](questions/FRL-039/v2/) | Exploration | Open question |
 | [FRL-040](questions/FRL-040/v1/) | [How fast do skill values converge when updates are uneven?](questions/FRL-040/v1/) | Optimization | Open question |
 | [FRL-041](questions/FRL-041/v1/) | [When is a fading memory enough to predict future rewards?](questions/FRL-041/v1/) | Partial observability | Open question |
@@ -258,7 +258,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-106](questions/FRL-106/v1/) | [Can efficient fine-tuning work with poorly conditioned features?](questions/FRL-106/v1/) | Learning theory | Open question |
 | [FRL-107](questions/FRL-107/v1/) | [Can a nonlinear learner explore in a number of deployments linear in the horizon?](questions/FRL-107/v1/) | Exploration | Open question |
 | [FRL-108](questions/FRL-108/v1/) | [Can low V-type Bellman eluder dimension give square-root regret?](questions/FRL-108/v1/) | Exploration | Open question |
-| [FRL-109](questions/FRL-109/v1/) | [Which feedback graphs keep early exploration costs low?](questions/FRL-109/v1/) | Exploration | Open question |
+| [FRL-109](questions/FRL-109/v2/) | [Which feedback graphs keep early exploration costs low?](questions/FRL-109/v2/) | Exploration | Preprint claim |
 | [FRL-110](questions/FRL-110/v1/) | [Can one agent learn periodic control without resets?](questions/FRL-110/v1/) | Exploration | Open question |
 | [FRL-111](questions/FRL-111/v1/) | [Can an agent learn its own features and keep square-root regret?](questions/FRL-111/v1/) | Representation learning | Open question |
 | [FRL-112](questions/FRL-112/v1/) | [Can average-reward TD diverge almost surely with a global clock?](questions/FRL-112/v1/) | Optimization | Open question |
@@ -290,7 +290,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-138](questions/FRL-138/v1/) | [Do two reset points minimize mean Brownian search time?](questions/FRL-138/v1/) | Planning | Conjecture |
 | [FRL-139](questions/FRL-139/v1/) | [What does a learner lose when it sees only the exact episode total?](questions/FRL-139/v1/) | Learning theory | Open question |
 | [FRL-140](questions/FRL-140/v1/) | [Can a learner predict a long computation from polylogarithmically many state labels?](questions/FRL-140/v1/) | Learning theory | Open question |
-| [FRL-141](questions/FRL-141/v1/) | [Can horizon-free regret avoid a polynomial cost in the early episodes?](questions/FRL-141/v1/) | Learning theory | Open question |
+| [FRL-141](questions/FRL-141/v2/) | [Can horizon-free regret avoid a polynomial cost in the early episodes?](questions/FRL-141/v2/) | Learning theory | Preprint claim |
 | [FRL-142](questions/FRL-142/v1/) | [Can an efficient learner save samples by comparing policies?](questions/FRL-142/v1/) | Exploration | Open question |
 | [FRL-143](questions/FRL-143/v1/) | [Can a posterior test replace scheduled exploration?](questions/FRL-143/v1/) | Exploration | Conjecture |
 | [FRL-144](questions/FRL-144/v1/) | [Does satisficing Thompson sampling attain square-root regret?](questions/FRL-144/v1/) | Exploration | Conjecture |
@@ -304,7 +304,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-152](questions/FRL-152/v1/) | [Can short observation tests make hidden-state learning quasipolynomial?](questions/FRL-152/v1/) | Partial observability | Open question |
 | [FRL-153](questions/FRL-153/v1/) | [How many Gaussian perturbations let an ensemble match linear UCB?](questions/FRL-153/v1/) | Exploration | Open question |
 | [FRL-154](questions/FRL-154/v1/) | [Can a safe learner match the square-root dependence on the state count?](questions/FRL-154/v1/) | Exploration | Open question |
-| [FRL-155](questions/FRL-155/v1/) | [Can a learner ignore distractions that persist across steps?](questions/FRL-155/v1/) | Representation learning | Open question |
+| [FRL-155](questions/FRL-155/v2/) | [Can a learner ignore distractions that persist across steps?](questions/FRL-155/v2/) | Representation learning | Open question |
 | [FRL-156](questions/FRL-156/v1/) | [Can values for different goals reveal the transition law?](questions/FRL-156/v1/) | Representation learning | Conjecture |
 | [FRL-157](questions/FRL-157/v1/) | [Is choosing shortcuts that minimize cover time NP-hard?](questions/FRL-157/v1/) | Exploration | Conjecture |
 | [FRL-158](questions/FRL-158/v1/) | [Can the same local shortcut help on one map and hurt on another?](questions/FRL-158/v1/) | Markov chains | Open question |
@@ -325,7 +325,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-173](questions/FRL-173/v1/) | [Do online gated eligibility traces converge?](questions/FRL-173/v1/) | Optimization | Open question |
 | [FRL-174](questions/FRL-174/v1/) | [Can Q-learning certify when to refresh its frozen target?](questions/FRL-174/v1/) | Optimization | Open question |
 | [FRL-175](questions/FRL-175/v1/) | [Can easy examples teach long paths in a mixed curriculum?](questions/FRL-175/v1/) | Optimization | Conjecture |
-| [FRL-176](questions/FRL-176/v1/) | [Can softmax policy gradient keep its regret coefficient at larger steps?](questions/FRL-176/v1/) | Optimization | Conjecture |
+| [FRL-176](questions/FRL-176/v2/) | [Can softmax policy gradient keep its regret coefficient at larger steps?](questions/FRL-176/v2/) | Optimization | Preprint claim |
 | [FRL-177](questions/FRL-177/v1/) | [Which finite return statistics have exact Bellman recursions?](questions/FRL-177/v1/) | Representation learning | Open question |
 | [FRL-178](questions/FRL-178/v1/) | [Does the cost of learning rewards grow quadratically with the state count?](questions/FRL-178/v1/) | Imitation learning | Open question |
 | [FRL-179](questions/FRL-179/v1/) | [Can a low-memory bandit get square-root regret with high probability?](questions/FRL-179/v1/) | Learning theory | Open question |
@@ -340,7 +340,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-188](questions/FRL-188/v1/) | [Must players take turns changing their top action in a stable cycle?](questions/FRL-188/v1/) | Optimization | Conjecture |
 | [FRL-189](questions/FRL-189/v1/) | [When can learning rules anticipate each other exactly?](questions/FRL-189/v1/) | Optimization | Open question |
 | [FRL-190](questions/FRL-190/v1/) | [Can independent learners match coordinated learning under a shared budget?](questions/FRL-190/v1/) | Learning theory | Open question |
-| [FRL-191](questions/FRL-191/v1/) | [Can online RL learn efficiently when every policy has linear action values?](questions/FRL-191/v1/) | Learning theory | Open question |
+| [FRL-191](questions/FRL-191/v2/) | [Can online RL learn efficiently when every policy has linear action values?](questions/FRL-191/v2/) | Learning theory | Preprint claim |
 | [FRL-192](questions/FRL-192/v1/) | [Can value iteration tolerate signed Bellman errors without replaying policies?](questions/FRL-192/v1/) | Exploration | Open question |
 | [FRL-193](questions/FRL-193/v1/) | [How does capping the replay buffer change Q-learning’s convergence rate?](questions/FRL-193/v1/) | Learning theory | Open question |
 | [FRL-194](questions/FRL-194/v1/) | [Does the ordinary cross-entropy update reach optimal action values?](questions/FRL-194/v1/) | Optimization | [Lean submission](solutions/FRL-194/v1/) |
@@ -420,16 +420,75 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-268](questions/FRL-268/v1/) | [Must the cost of sharing a policy grow linearly with the horizon?](questions/FRL-268/v1/) | Learning theory | Conjecture |
 | [FRL-269](questions/FRL-269/v1/) | [Can a learner efficiently match return distributions without knowing the reward?](questions/FRL-269/v1/) | Imitation learning | Open question |
 | [FRL-270](questions/FRL-270/v1/) | [How many outcome queries does fully on-policy language-model fine-tuning need?](questions/FRL-270/v1/) | Optimization | Open question |
-| [FRL-271](questions/FRL-271/v1/) | [Do extra bad arms force smaller steps for logarithmic policy-gradient regret?](questions/FRL-271/v1/) | Optimization | Conjecture |
+| [FRL-271](questions/FRL-271/v2/) | [Do extra bad arms force smaller steps for logarithmic policy-gradient regret?](questions/FRL-271/v2/) | Optimization | Preprint claim |
 | [FRL-272](questions/FRL-272/v1/) | [Can entropy-regularized policy identification pay only a quadratic horizon cost?](questions/FRL-272/v1/) | Exploration | Conjecture |
 | [FRL-273](questions/FRL-273/v1/) | [Can maximum trajectory entropy be learned at a cubic horizon rate?](questions/FRL-273/v1/) | Exploration | Conjecture |
 | [FRL-274](questions/FRL-274/v1/) | [Can visitation entropy be learned with an inverse-linear accuracy cost?](questions/FRL-274/v1/) | Exploration | Conjecture |
 | [FRL-275](questions/FRL-275/v1/) | [Can hindsight training stay near optimal when deterministic moves become slightly noisy?](questions/FRL-275/v1/) | Optimization | [Lean submission](solutions/FRL-275/v1/) |
+| [FRL-276](questions/FRL-276/v1/) | [Can local visitation imbalances control low-rank successor-measure error?](questions/FRL-276/v1/) | Successor representations | Open question |
+| [FRL-277](questions/FRL-277/v1/) | [Must ordinary equivariant learners mislearn sparsely labeled distances?](questions/FRL-277/v1/) | Representation learning | Open question |
+| [FRL-278](questions/FRL-278/v1/) | [How well can a reusable skill library approximate the smallest PAC cost bound?](questions/FRL-278/v1/) | Learning theory | Open question |
+| [FRL-279](questions/FRL-279/v1/) | [How closely can a planner match the best choice of general options?](questions/FRL-279/v1/) | Planning | Open question |
+| [FRL-280](questions/FRL-280/v1/) | [Can efficient multitask RL retain the regret advantage of shared Bellman representations?](questions/FRL-280/v1/) | Representation learning | Open question |
+| [FRL-281](questions/FRL-281/v1/) | [Can robust transfer tolerate a value gap that stays fixed as episodes get longer?](questions/FRL-281/v1/) | Learning theory | Conjecture |
+| [FRL-282](questions/FRL-282/v1/) | [Can learning a policy robust to small dynamics shifts avoid an extra horizon factor?](questions/FRL-282/v1/) | Learning theory | Conjecture |
+| [FRL-283](questions/FRL-283/v1/) | [Can a learner achieve square-root regret with unknown relevant state variables?](questions/FRL-283/v1/) | Exploration | Open question |
+| [FRL-284](questions/FRL-284/v1/) | [Can autonomous exploration avoid paying for branching near the discovery threshold?](questions/FRL-284/v1/) | Exploration | Open question |
+| [FRL-285](questions/FRL-285/v1/) | [Can one continuing trajectory match simulator sample complexity with unrestricted transitions?](questions/FRL-285/v1/) | Exploration | Open question |
+| [FRL-286](questions/FRL-286/v1/) | [How many moves are necessary to estimate every local reward?](questions/FRL-286/v1/) | Exploration | Open question |
+| [FRL-287](questions/FRL-287/v1/) | [Can stationary transitions give log-free minimax episodic regret?](questions/FRL-287/v1/) | Learning theory | Open question |
+| [FRL-288](questions/FRL-288/v1/) | [Can a linear MDP learner avoid a horizon penalty in polynomial time?](questions/FRL-288/v1/) | Learning theory | Open question |
+| [FRL-289](questions/FRL-289/v1/) | [Can a learner match the exact average-reward sample rate without knowing the bias span?](questions/FRL-289/v1/) | Learning theory | Open question |
+| [FRL-290](questions/FRL-290/v1/) | [Can average-reward learning avoid an extra state factor in early regret?](questions/FRL-290/v1/) | Learning theory | Conjecture |
+| [FRL-291](questions/FRL-291/v1/) | [Can average-reward learning attain the optimal sample rate with linear memory?](questions/FRL-291/v1/) | Learning theory | Open question |
+| [FRL-292](questions/FRL-292/v1/) | [Can a learner with only episode totals match the known-dynamics regret guarantee?](questions/FRL-292/v1/) | Learning theory | Open question |
+| [FRL-293](questions/FRL-293/v1/) | [Can block policy updates learn from one loss per episode with high probability?](questions/FRL-293/v1/) | Learning theory | Open question |
+| [FRL-294](questions/FRL-294/v1/) | [Can adversarial imitation reuse every past policy and still have vanishing regret?](questions/FRL-294/v1/) | Imitation learning | Open question |
+| [FRL-295](questions/FRL-295/v1/) | [Can linear coverage inequalities characterize safety under KL-regularized planning?](questions/FRL-295/v1/) | Learning theory | Open question |
+| [FRL-296](questions/FRL-296/v1/) | [Is exact volumetric Borda policy selection NP-hard?](questions/FRL-296/v1/) | Planning | Conjecture |
+| [FRL-297](questions/FRL-297/v1/) | [Can weaker preference transitivity keep the cost of replicable duels quadratic?](questions/FRL-297/v1/) | Learning theory | Open question |
+| [FRL-298](questions/FRL-298/v1/) | [Can a fixed critic budget keep policy mirror descent stable?](questions/FRL-298/v1/) | Optimization | Open question |
+| [FRL-299](questions/FRL-299/v1/) | [Can shared controller weights learn at an inverse-linear rate?](questions/FRL-299/v1/) | Optimization | Conjecture |
+| [FRL-300](questions/FRL-300/v1/) | [Can momentum achieve a clean inverse-square learning curve?](questions/FRL-300/v1/) | Optimization | Open question |
+| [FRL-301](questions/FRL-301/v1/) | [Which bisimilarity distances stay continuous when the transition graph is fixed?](questions/FRL-301/v1/) | Markov chains | Open question |
+| [FRL-302](questions/FRL-302/v1/) | [At which beliefs can a finite-block forgetting bound vanish?](questions/FRL-302/v1/) | Partial observability | Open question |
+| [FRL-303](questions/FRL-303/v1/) | [Can a fixed ensemble track near-linear beliefs for arbitrarily long horizons?](questions/FRL-303/v1/) | Partial observability | Open question |
+| [FRL-304](questions/FRL-304/v1/) | [What is the sharp error in estimating weak hidden temporal dependence?](questions/FRL-304/v1/) | Partial observability | Open question |
+| [FRL-305](questions/FRL-305/v1/) | [Can two latent product mixtures be compared deterministically in polynomial time?](questions/FRL-305/v1/) | Learning theory | Open question |
+| [FRL-306](questions/FRL-306/v1/) | [How large is the statistical capacity of A* search performance?](questions/FRL-306/v1/) | Planning | Open question |
+| [FRL-307](questions/FRL-307/v1/) | [Can each wrong distance hint add only a constant to goal-search travel?](questions/FRL-307/v1/) | Planning | Conjecture |
+| [FRL-308](questions/FRL-308/v1/) | [Can a walker find the nth smallest heap key with linear travel?](questions/FRL-308/v1/) | Exploration | Open question |
+| [FRL-309](questions/FRL-309/v1/) | [What is the best randomized guarantee for exploring a weighted cycle?](questions/FRL-309/v1/) | Exploration | Open question |
+| [FRL-310](questions/FRL-310/v1/) | [Can a fixed sequence cover every edge of a dense port-symmetric graph in quartic time?](questions/FRL-310/v1/) | Exploration | Open question |
+| [FRL-311](questions/FRL-311/v1/) | [Can a one-pass learner identify the best arm at the instance-sensitive sample rate?](questions/FRL-311/v1/) | Exploration | Open question |
+| [FRL-312](questions/FRL-312/v1/) | [Can a one-pass bandit keep just one past arm and attain optimal expected regret?](questions/FRL-312/v1/) | Exploration | Open question |
+| [FRL-313](questions/FRL-313/v1/) | [Can a learner eliminate a few actions with optimal cumulative regret?](questions/FRL-313/v1/) | Exploration | Conjecture |
+| [FRL-314](questions/FRL-314/v1/) | [Can adaptive sampling universally beat equal allocation with three or more Bernoulli arms?](questions/FRL-314/v1/) | Exploration | Open question |
+| [FRL-315](questions/FRL-315/v1/) | [Can a fixed-budget best-arm learner match its optimal rate uniformly across instances?](questions/FRL-315/v1/) | Exploration | Open question |
+| [FRL-316](questions/FRL-316/v1/) | [Does the original LUCB1 stopping time have an exponential tail?](questions/FRL-316/v1/) | Exploration | Open question |
+| [FRL-317](questions/FRL-317/v1/) | [Can comparing ordinary sample means match the local optimal error exponent?](questions/FRL-317/v1/) | Exploration | Conjecture |
+| [FRL-318](questions/FRL-318/v1/) | [What is the exact regret-tail exponent for bounded nonparametric bandits?](questions/FRL-318/v1/) | Learning theory | Open question |
+| [FRL-319](questions/FRL-319/v1/) | [Does nested UCB keep logarithmic regret with three or more hidden arm types?](questions/FRL-319/v1/) | Exploration | Open question |
+| [FRL-320](questions/FRL-320/v1/) | [Does full-count Maillard sampling attain optimal regret for exponential rewards?](questions/FRL-320/v1/) | Exploration | Open question |
+| [FRL-321](questions/FRL-321/v1/) | [Can clipped Gaussian Thompson sampling attain both optimal regret rates?](questions/FRL-321/v1/) | Exploration | Open question |
+| [FRL-322](questions/FRL-322/v1/) | [Can feedback graphs give small-loss regret bounds with high probability?](questions/FRL-322/v1/) | Exploration | Open question |
+| [FRL-323](questions/FRL-323/v1/) | [Can Tsallis-INF exploit a persistent gap in cumulative losses?](questions/FRL-323/v1/) | Exploration | Open question |
+| [FRL-324](questions/FRL-324/v1/) | [Can bandits with switching costs retain the optimal stochastic gap dependence?](questions/FRL-324/v1/) | Exploration | Open question |
+| [FRL-325](questions/FRL-325/v1/) | [Can immediate signals neutralize reward delay while the best arm changes?](questions/FRL-325/v1/) | Learning theory | Conjecture |
+| [FRL-326](questions/FRL-326/v1/) | [Can a classification oracle exploit small losses in contextual bandits?](questions/FRL-326/v1/) | Learning theory | Open question |
+| [FRL-327](questions/FRL-327/v1/) | [Can a value oracle keep square-root regret against adaptive contextual losses?](questions/FRL-327/v1/) | Learning theory | Open question |
+| [FRL-328](questions/FRL-328/v1/) | [Can a contextual bandit exploit noise variance revealed after choosing?](questions/FRL-328/v1/) | Learning theory | Open question |
+| [FRL-329](questions/FRL-329/v1/) | [Which action-set geometries allow Thompson sampling to explore efficiently?](questions/FRL-329/v1/) | Exploration | Open question |
+| [FRL-330](questions/FRL-330/v1/) | [How does minimax regret depend on the number of structured arms?](questions/FRL-330/v1/) | Exploration | Open question |
+| [FRL-331](questions/FRL-331/v1/) | [Can ordinary posterior sampling attain minimax Bayesian regret from the first episode?](questions/FRL-331/v1/) | Exploration | Open question |
+| [FRL-332](questions/FRL-332/v1/) | [Can linear-memory episodic learning attain optimal regret from the first episode?](questions/FRL-332/v1/) | Exploration | Open question |
+| [FRL-333](questions/FRL-333/v1/) | [Can linear-memory continuing learning attain optimal discounted regret from the first step?](questions/FRL-333/v1/) | Exploration | Open question |
+| [FRL-334](questions/FRL-334/v1/) | [Can exploring the most uncertain trajectory match deliberate coverage?](questions/FRL-334/v1/) | Exploration | Open question |
 
-Open questions and conjectures reflect a dated literature search. A conjecture includes a proposed answer by the original authors. Further evidence may change either label.
+Open questions and conjectures reflect a dated literature search. A conjecture includes a proposed answer by the original authors. A preprint claim means that a public manuscript reports an answer under the recorded assumptions and proof review is pending. Further evidence may change any label.
 
-[Full edition ZIP](https://frontierrltheory.com/downloads/frontierrl-2026.13.zip) · [Latest complete JSON](https://frontierrltheory.com/downloads/catalogue.json) · [Question index](data/catalogue.json) · [BibTeX](data/sources.bib) · [Verification](VERIFICATION.md) · [Contributing](CONTRIBUTING.md)
+[Full edition ZIP](https://frontierrltheory.com/downloads/frontierrl-2026.14.zip) · [Latest complete JSON](https://frontierrltheory.com/downloads/catalogue.json) · [Question index](data/catalogue.json) · [Complete BibTeX](https://frontierrltheory.com/downloads/sources.bib) · [Part 1](data/sources.bib) · [Part 2](data/sources-02.bib) · [Verification](VERIFICATION.md) · [Contributing](CONTRIBUTING.md)
 
-The ZIP includes the complete schema 1 catalogue. From edition 2026.7, the GitHub index uses schema 2. It lists each question’s path and SHA-256 digest alongside the digest of the complete catalogue. Every revision and its sources remain available in this repository.
+Joining the two BibTeX parts in order with one blank line between them reproduces the complete download. The ZIP includes the complete schema 1 catalogue. From edition 2026.7, the GitHub index uses schema 2. It lists each question’s path and SHA-256 digest alongside the digest of the complete catalogue. Every revision and its sources remain available in this repository.
 
 To reconstruct the complete JSON offline, read the indexed files in order, collect each `question` into `questions` and merge their `sources` by key into `papers`. Use `schema` 1 with the index’s `edition` and `as_of`. Serialize as compact UTF-8 JSON with sorted object keys, unescaped Unicode and one final newline.

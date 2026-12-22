@@ -1,0 +1,95 @@
+{
+  "context": {
+    "label": "Earliest dated arXiv formulation verified · March 2025, p. 38",
+    "url": "https://arxiv.org/pdf/2406.15753v2#page=38"
+  },
+  "edition": "2026.14",
+  "posed": "2025-03-04",
+  "question": {
+    "boundary": "The result concerns exact population reward error and exact regularized policy optimization under a fixed reference. Data from the reference policy are only one possible distribution.",
+    "id": "FRL-295",
+    "lead": "A learned reward can predict its training distribution accurately while optimization discovers poorly covered, undesirable policies. Can a finite system of coverage inequalities identify exactly when a KL penalty prevents this failure?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>D</mi><mo>∈</mo><mrow><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">f</mi><mi mathvariant=\"normal\">e</mi></mrow><mo stretchy=\"false\">(</mo><mi>R</mi><mo separator=\"true\">,</mo><mi>ϵ</mi><mo separator=\"true\">,</mo><mi>L</mi><mo separator=\"true\">,</mo><mi>λ</mi><mo separator=\"true\">,</mo><mi>ω</mi><mo stretchy=\"false\">)</mo><mtext>  </mtext><mo>⟺</mo><mtext>  </mtext><mi>M</mi><mi>D</mi><mo>&gt;</mo><mi>ϵ</mi><mtext> </mtext><mrow><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">g</mi><mi mathvariant=\"normal\">e</mi></mrow><mo stretchy=\"false\">(</mo><mi>R</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><mn mathvariant=\"bold\">1</mn></mrow><annotation encoding=\"application/x-tex\">D\\in\\mathrm{safe}(R,\\epsilon,L,\\lambda,\\omega)\\iff MD&gt;\\epsilon\\,\\mathrm{range}(R)\\,\\mathbf{1}</annotation></semantics></math>",
+    "meaning": "For every such environment, λ, L and reference policy, does a matrix M with finitely many rows and nonnegative entries exist so that the displayed coordinatewise strict inequalities characterize safety for every positive ε and every data distribution D? This is an editorial specialization of the requested regularized extension, using the occupancy penalty of Corollary C.40 and the nonnegative matrix form of the unregularized theorem.",
+    "page": 39,
+    "paper": "rewardsafedistribution",
+    "progress": [
+      {
+        "id": "FRL-295-E1",
+        "note": "For unregularized optimization, the authors establish the same finite linear characterization with a single M independent of the error tolerance and data distribution.",
+        "page": 6,
+        "paper": "rewardsafedistribution",
+        "where": "Theorem 3.5"
+      },
+      {
+        "id": "FRL-295-E2",
+        "note": "For any continuous nonnegative regularization with a minimizing reference policy, a full-support data distribution is safe for sufficiently small error at that reference’s regret threshold, if the reference is suboptimal for the true regularized objective.",
+        "page": 7,
+        "paper": "rewardsafedistribution",
+        "where": "Proposition 4.1"
+      },
+      {
+        "id": "FRL-295-E3",
+        "note": "A sufficient condition for unsafety uses low mass on a deterministic worst-return policy’s support. The KL-specific corollary considers data drawn from the reference occupancy and bounds the imbalance of those probabilities.",
+        "page": 7,
+        "paper": "rewardsafedistribution",
+        "where": "Theorem 4.2 and Corollary C.40 (p. 59)"
+      },
+      {
+        "id": "FRL-295-E4",
+        "note": "For convex occupancy regularization, the rewards making a prescribed occupancy optimal are characterized by a regularizer subgradient plus the normal cone of the feasible polytope. This describes individual optima and leaves the shape of the safety region in data-distribution space undetermined.",
+        "page": 5,
+        "paper": "schlaglocal",
+        "where": "Theorem 4.5"
+      }
+    ],
+    "related": [
+      "FRL-059",
+      "FRL-148",
+      "FRL-294",
+      "FRL-272"
+    ],
+    "revision": 1,
+    "setup": "Fix a finite Markov decision process with reachable states, initial law μ, discount γ in (0,1), and true state-action reward R. For stationary randomized policies π write J_R(π)=E_μ[Σ_{t≥0} γᵗR(s_t,a_t)] and assume its range across policies is positive. Fix a positive λ, L in (0,1), and a reference policy positive on all actions. Let ω(π) be the Kullback–Leibler (KL) divergence from the normalized discounted occupancy of π to that of the reference. Write range(R)=max R−min R. For positive ε, a state-action distribution D is safe if every real reward table R̂ with E_D|R̂−R| ≤ ε range(R) has the following property. Every maximizer π̂ of J_R̂(π)−λω(π) has normalized true regret (max_π J_R(π)−J_R(π̂))/(max_π J_R(π)−min_π J_R(π)) strictly below L.",
+    "status": "Open question",
+    "tex": "D\\in\\mathrm{safe}(R,\\epsilon,L,\\lambda,\\omega)\\iff MD>\\epsilon\\,\\mathrm{range}(R)\\,\\mathbf{1}",
+    "title": "Can linear coverage inequalities characterize safety under KL-regularized planning?",
+    "topic": "Learning theory",
+    "where": "Appendix C.3.5, extending Theorem 3.5 to regularized optimization",
+    "year": 2025
+  },
+  "source_versions": {
+    "rewardsafedistribution": "2025-07",
+    "schlaglocal": "2023-07"
+  },
+  "sources": {
+    "rewardsafedistribution": {
+      "authors": [
+        "Lukas Fluri",
+        "Leon Lang",
+        "Alessandro Abate",
+        "Patrick Forré",
+        "David Krueger",
+        "Joar Skalse"
+      ],
+      "edition": "ICML 2025",
+      "pages": 72,
+      "sha256": "3fba95402b6dd377a4cfffdf56db1a1ed06d791a2dd54f6636f9477ffad23c49",
+      "title": "The Perils of Optimizing Learned Reward Functions: Low Training Error Does Not Guarantee Low Regret",
+      "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/fluri25a/fluri25a.pdf",
+      "year": 2025
+    },
+    "schlaglocal": {
+      "authors": [
+        "Andreas Schlaginhaufen",
+        "Maryam Kamgarpour"
+      ],
+      "edition": "ICML 2023",
+      "pages": 28,
+      "sha256": "76881ac1f1ec48ec8fc7ee2cd45a1d3cbb220d9cfbfb912246400df19496779e",
+      "title": "Identifiability and Generalizability in Constrained Inverse Reinforcement Learning",
+      "url": "https://proceedings.mlr.press/v202/schlaginhaufen23a/schlaginhaufen23a.pdf",
+      "year": 2023
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "edition": "2026.14",
+  "posed": "2024-12",
+  "question": {
+    "boundary": "Allowing the arm features to vary with the round introduces contextual linear bandits, where the minimax rate can differ.",
+    "id": "FRL-330",
+    "lead": "A set of K linear bandit arms can share information through d unknown loss coordinates. What is the sharp cost of this structure when the action set size lies between d and 2 to the power d?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi mathvariant=\"normal\">lim inf</mi><mo>⁡</mo></mrow><mrow><mi>T</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mfrac><mrow><mi mathvariant=\"script\">R</mi><mo stretchy=\"false\">(</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>K</mi><mo separator=\"true\">,</mo><mi>T</mi><mo stretchy=\"false\">)</mo></mrow><msqrt><mi>T</mi></msqrt></mfrac><mo>≥</mo><mi>c</mi><msqrt><mrow><mi>d</mi><mi>max</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><mn>1</mn><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>K</mi><mi mathvariant=\"normal\">/</mi><mi>d</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">}</mo></mrow></msqrt></mrow><annotation encoding=\"application/x-tex\">\\liminf_{T\\to\\infty}\\frac{\\mathcal R(d,K,T)}{\\sqrt T}\\ge c\\sqrt{d\\max\\{1,\\log(K/d)\\}}</annotation></semantics></math>",
+    "meaning": "Does this lower bound hold for a positive universal c and all d and K in the stated range? Corollary 1 gives the corresponding asymptotic upper bound for one fixed context. The large-horizon minimax convention and distinct full-rank action vectors specify the authors’ question and isolate its dependence on d and K. Losses may be randomized within the stated bounded observation model.",
+    "page": 2,
+    "paper": "itocardinality",
+    "progress": [
+      {
+        "id": "FRL-330-E1",
+        "note": "With a singleton context, Corollary 1 gives O(√(dT log₊(K/d)) + λ₀ T^((1−β)/2)), where log₊(x)=max(1,log x), β is of order 1/log₊(K/d) and λ₀ is bounded by d.",
+        "page": 7,
+        "paper": "itocardinality",
+        "where": "Corollary 1, first bound"
+      },
+      {
+        "id": "FRL-330-E2",
+        "note": "A matching contextual lower bound in the parameter range K≤2ᵈ≤KS uses S independently presented contexts. At S=1 the range forces K=2ᵈ.",
+        "page": 10,
+        "paper": "itocardinality",
+        "where": "Theorem 4 and Corollary 2"
+      },
+      {
+        "id": "FRL-330-E3",
+        "note": "Exponential weights with exploration from John's ellipsoid gives regret of order the square root of dT log K for finite fixed action sets with exact bounded losses.",
+        "page": 6,
+        "paper": "johnexploration",
+        "where": "Theorem 4"
+      },
+      {
+        "id": "FRL-330-E4",
+        "note": "The unit binary hypercube gives a bounded-loss linear bandit lower bound of order d√T for sufficiently large T, establishing the exponential-cardinality endpoint.",
+        "page": 8,
+        "paper": "banditprice",
+        "where": "Theorem 4.3"
+      }
+    ],
+    "related": [
+      "FRL-153",
+      "FRL-267",
+      "FRL-329",
+      "FRL-057"
+    ],
+    "revision": 1,
+    "setup": "Let d≥2 and let K be an integer with d≤K≤2ᵈ. A learner knows the fixed set X of K distinct action vectors spanning ℝᵈ. At each of T rounds the environment selects θ_t in ℝᵈ before the learner chooses x_t in X, with |x·θ_t|≤1 for all x in X. The only feedback is a scalar in [−1,1] with conditional mean x_t·θ_t given the past, loss vector and selected action, also allowing exact scalar losses. The environment may depend on the past. Regret is the maximum over fixed x in X of the expected sum of (x_t−x)·θ_t. Let ℛ(d,K,T) be the supremum over such sets of the minimax regret, with the infimum over policies knowing X and T and the supremum over these loss environments.",
+    "status": "Open question",
+    "tex": "\\liminf_{T\\to\\infty}\\frac{\\mathcal R(d,K,T)}{\\sqrt T}\\ge c\\sqrt{d\\max\\{1,\\log(K/d)\\}}",
+    "title": "How does minimax regret depend on the number of structured arms?",
+    "topic": "Exploration",
+    "where": "Section 1, discussion following Table 1",
+    "year": 2024
+  },
+  "source_versions": {
+    "banditprice": "2007-12",
+    "itocardinality": "2024-12",
+    "johnexploration": "2012-06"
+  },
+  "sources": {
+    "banditprice": {
+      "authors": [
+        "Varsha Dani",
+        "Thomas P. Hayes",
+        "Sham M. Kakade"
+      ],
+      "edition": "NeurIPS 2007",
+      "pages": 8,
+      "sha256": "1cbe44fce19737cf14ef9f1a72bf46fa8f551afa6aac440e91d8c095550a6c25",
+      "title": "The Price of Bandit Information for Online Optimization",
+      "url": "https://papers.neurips.cc/paper_files/paper/2007/file/bf62768ca46b6c3b5bea9515d1a1fc45-Paper.pdf",
+      "year": 2007
+    },
+    "itocardinality": {
+      "authors": [
+        "Shinji Ito"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 20,
+      "sha256": "4058790900cf6637834fa554d55b4c6c393b1db29db2231c64290dfe9d75599f",
+      "title": "On the Minimax Regret for Contextual Linear Bandits and Multi-Armed Bandits with Expert Advice",
+      "url": "https://papers.neurips.cc/paper_files/paper/2024/file/7169e48889a07662f4168e3911c4a69e-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "johnexploration": {
+      "authors": [
+        "Sébastien Bubeck",
+        "Nicolò Cesa-Bianchi",
+        "Sham M. Kakade"
+      ],
+      "edition": "COLT 2012",
+      "pages": 14,
+      "sha256": "b14b8409b8e18bdd6cc7b95ce4fba5a18b6cd25dfa83192b5975af21fccf3389",
+      "title": "Towards Minimax Policies for Online Linear Optimization with Bandit Feedback",
+      "url": "https://proceedings.mlr.press/v23/bubeck12a/bubeck12a.pdf",
+      "year": 2012
+    }
+  }
+}
