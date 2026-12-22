@@ -1,0 +1,131 @@
+{
+  "context": {
+    "label": "Original formulation · March 2020 preprint, p. 3",
+    "url": "https://arxiv.org/pdf/2003.14089v1#page=3"
+  },
+  "edition": "2026.15",
+  "posed": "2020-03-31",
+  "question": {
+    "boundary": "Ordinary Bellman evaluation omits the KL penalty in the evaluation operator. Taking individual error norms also loses the signed cancellation in the proposed bound.",
+    "id": "FRL-443",
+    "lead": "A KL penalty that discourages changes of policy can make one-step value iteration cancel estimation errors across training rounds. Does the same advantage survive when every policy receives several evaluation steps?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∥</mi><msup><mi>q</mi><mo>∗</mo></msup><mo>−</mo><msup><mi>q</mi><msub><mi>π</mi><mi>k</mi></msub></msup><msub><mi mathvariant=\"normal\">∥</mi><mi mathvariant=\"normal\">∞</mi></msub><mo>≤</mo><mfrac><msub><mi>C</mi><mi>m</mi></msub><mrow><mn>1</mn><mo>−</mo><mi>γ</mi></mrow></mfrac><mrow><mo fence=\"true\">(</mo><msub><mrow><mo fence=\"true\">∥</mo><mfrac><mn>1</mn><mi>k</mi></mfrac><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><msub><mi>ϵ</mi><mi>j</mi></msub><mo fence=\"true\">∥</mo></mrow><mi mathvariant=\"normal\">∞</mi></msub><mo>+</mo><mfrac><msub><mi>B</mi><mi>λ</mi></msub><mi>k</mi></mfrac><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\|q^*-q^{\\pi_k}\\|_\\infty\\le\\frac{C_m}{1-\\gamma}\\left(\\left\\|\\frac1k\\sum_{j=1}^k\\epsilon_j\\right\\|_\\infty+\\frac{B_\\lambda}{k}\\right)</annotation></semantics></math>",
+    "meaning": "For each fixed finite m≥2, can a constant C_m depending only on m make this inequality hold for every such instance, k≥1 and admissible error sequence? This is a quantitative formulation of the authors’ multi-step extension question, specializing to the KL-only scheme and the norm corollary of Theorem 1. The sum of signed errors is taken before the norm.",
+    "page": 4,
+    "paper": "vieillardaverage",
+    "progress": [
+      {
+        "id": "FRL-443-E1",
+        "note": "General mirror-descent modified policy iteration has bounds on cumulative policy loss, including in the exact case. This controls the best policy seen but does not give the same signed-error bound on the final policy.",
+        "page": 7,
+        "paper": "geistregmdp",
+        "where": "Corollaries 2 and 3 and Proposition 4"
+      },
+      {
+        "id": "FRL-443-E2",
+        "note": "For m=1 in the KL-only scheme, the authors give the displayed type of bound with constants 2 and 4 for its two terms.",
+        "page": 4,
+        "paper": "vieillardaverage",
+        "where": "Theorem 1 and following norm bound"
+      },
+      {
+        "id": "FRL-443-E3",
+        "note": "In the one-step scheme the KL weight can change in time, giving a bound that depends on the norm of a weighted sum of errors. The multi-step case remains outside that result.",
+        "page": 5,
+        "paper": "kitamurageometric",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-443-E4",
+        "note": "Exact policy mirror descent with ordinary, unregularized TD evaluation attains a sublinear last-policy bound. The authors also state a multi-step TD(n) extension. Their bound does not address arbitrary signed errors in the KL-regularized evaluation scheme.",
+        "page": 9,
+        "paper": "tdpmdeval",
+        "where": "Theorem 3.6 and Remark 3.4"
+      },
+      {
+        "id": "FRL-443-E5",
+        "note": "The action-value version also gives a last-policy sublinear bound for its exact ordinary one-step evaluation. Its inexact adaptive-rate theorem instead uses a uniform error level with a quadratic horizon factor.",
+        "page": 40,
+        "paper": "tdpmdeval",
+        "where": "Algorithm 3 and Theorem G.5; see also Theorem G.15 (p. 46)"
+      }
+    ],
+    "related": [
+      "FRL-192",
+      "FRL-298",
+      "FRL-396",
+      "FRL-444"
+    ],
+    "revision": 1,
+    "setup": "In a finite discounted MDP with common finite action set A, transition kernel P, expected rewards r bounded in absolute value by R and γ in (0,1), fix λ strictly positive and an integer m≥2. Start with uniform π_0. Choose π_{j+1}(a|s) proportional to π_j(a|s) exp(q_j(s,a)/λ). Define T^λ_{π|μ}q=r+γP(E_πq−λ KL(π||μ)), where expectation and divergence give state functions and P maps these to state-action functions. Set q_{j+1}=(T^λ_{π_{j+1}|π_j})^m q_j+ε_{j+1}. Assume ||q_j||∞≤R/(1−γ) for 0≤j≤k, with arbitrary additive errors ε_j subject to this bound. Let B_λ=(R+λ log|A|)/(1−γ); q^π and q* are the usual unregularized action values.",
+    "status": "Open question",
+    "tex": "\\|q^*-q^{\\pi_k}\\|_\\infty\\le\\frac{C_m}{1-\\gamma}\\left(\\left\\|\\frac1k\\sum_{j=1}^k\\epsilon_j\\right\\|_\\infty+\\frac{B_\\lambda}{k}\\right)",
+    "title": "Can regularized policy iteration preserve signed error cancellation after multiple evaluation steps?",
+    "topic": "Optimization",
+    "where": "Section 4, opening paragraph and Theorem 1",
+    "year": 2020
+  },
+  "source_versions": {
+    "geistregmdp": "2019-06",
+    "kitamurageometric": "2021-11",
+    "tdpmdeval": "2025-09-23",
+    "vieillardaverage": "2021-01-06"
+  },
+  "sources": {
+    "geistregmdp": {
+      "authors": [
+        "Matthieu Geist",
+        "Bruno Scherrer",
+        "Olivier Pietquin"
+      ],
+      "edition": "ICML 2019, PMLR 97",
+      "pages": 10,
+      "sha256": "e8da991faaa26722d68a71f3facf09a4bb4a69cf839b32529783885fe41caaeb",
+      "title": "A Theory of Regularized Markov Decision Processes",
+      "url": "https://proceedings.mlr.press/v97/geist19a/geist19a.pdf",
+      "year": 2019
+    },
+    "kitamurageometric": {
+      "authors": [
+        "Toshinori Kitamura",
+        "Lingwei Zhu",
+        "Takamitsu Matsubara"
+      ],
+      "edition": "ACML 2021, PMLR 157",
+      "pages": 14,
+      "sha256": "55025deea270b235d03480af1c0d2dc594c68cf05a285ca24219bc85f19afb92",
+      "title": "Geometric Value Iteration: Dynamic Error-Aware KL Regularization for Reinforcement Learning",
+      "url": "https://proceedings.mlr.press/v157/kitamura21a/kitamura21a.pdf",
+      "year": 2021
+    },
+    "tdpmdeval": {
+      "authors": [
+        "Jiacai Liu",
+        "Wenye Li",
+        "Ke Wei"
+      ],
+      "edition": "arXiv 2509.18822v1",
+      "pages": 48,
+      "sha256": "63794ba20497cbcc8ce5b9cf86725aa19f619f8a50be684e67f8f59c01a4c9c7",
+      "title": "On the Convergence of Policy Mirror Descent with Temporal Difference Evaluation",
+      "url": "https://arxiv.org/pdf/2509.18822v1",
+      "year": 2025
+    },
+    "vieillardaverage": {
+      "authors": [
+        "Nino Vieillard",
+        "Tadashi Kozuno",
+        "Bruno Scherrer",
+        "Olivier Pietquin",
+        "Rémi Munos",
+        "Matthieu Geist"
+      ],
+      "edition": "arXiv 2003.14089v5 (NeurIPS 2020 version)",
+      "pages": 41,
+      "sha256": "9dff299cb2dfa60dbeaa0719f061ddb5de49cb1f93682f2df69945832230a8d9",
+      "title": "Leverage the Average: an Analysis of KL Regularization in Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2003.14089v5",
+      "year": 2021
+    }
+  }
+}

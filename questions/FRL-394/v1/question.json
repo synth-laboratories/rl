@@ -1,0 +1,128 @@
+{
+  "context": {
+    "label": "OpenReview anonymous workshop submission, p. 7",
+    "url": "https://openreview.net/references/pdf?id=xY8QI5Gtx#page=7"
+  },
+  "edition": "2026.15",
+  "posed": "2022-12",
+  "question": {
+    "boundary": "The conjecture concerns the exact fixed-decay differential emphatic update in Equation (6), with a simultaneously estimated reward rate. Changing the objective to discounted prediction or replacing the trace or recursion gives a distinct problem.",
+    "id": "FRL-394",
+    "lead": "Importance-weighted traces can stabilize temporal-difference prediction from another policy’s experience. He, Wan and Mahmood conjecture that each fixed trace decay admits a continuing-task instance with unstable mean dynamics.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∀</mi><mi>β</mi><mo>∈</mo><mo stretchy=\"false\">(</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mtext>  </mtext><mi mathvariant=\"normal\">∃</mi><mtext> </mtext><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">M</mi><mo separator=\"true\">,</mo><mi>π</mi><mo separator=\"true\">,</mo><mi>μ</mi><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">Φ</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mtext> </mtext><mi>η</mi><mo>&gt;</mo><mn>0</mn><mo>:</mo><mtext>  </mtext><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mi>z</mi><mo>∈</mo><mi>σ</mi><mo stretchy=\"false\">(</mo><msub><mi>B</mi><mi>β</mi></msub><mo stretchy=\"false\">)</mo></mrow></munder><mi mathvariant=\"normal\">Re</mi><mo>⁡</mo><mi>z</mi><mo>≤</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">\\forall\\beta\\in(0,1)\\;\\exists\\,(\\mathcal M,\\pi,\\mu,\\Phi),\\,\\eta&gt;0:\\;\\min_{z\\in\\sigma(B_\\beta)}\\operatorname{Re}z\\leq0</annotation></semantics></math>",
+    "meaning": "For every fixed β strictly between zero and one, is there an admissible MDP, policy pair, feature matrix and relative reward-rate gain η for which the limiting mean-update matrix has an eigenvalue with nonpositive real part? The existential choice of gain specifies one reading of the authors’ conjecture, and stationary behavior initialization specifies the mean drift. Stability here refers to that matrix. The sampled recursion requires a separate convergence analysis.",
+    "page": 7,
+    "paper": "hedifferentialemphasis",
+    "progress": [
+      {
+        "id": "FRL-394-E1",
+        "note": "For discounted one-step generalized emphatic TD, the projected Bellman operator is a contraction when β exceeds γ²(1−κ), where κ measures the discrepancy between behavior and emphatic state weights.",
+        "page": 3,
+        "paper": "hallakemphasis",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-394-E2",
+        "note": "The authors’ derivation identifies the normalized average trace’s limiting mean-update matrix with on-policy differential TD and argues for stability. They leave convergence of the sampled recursion for future work.",
+        "page": 6,
+        "paper": "hedifferentialemphasis",
+        "where": "Section 4, “Average emphatic TD”, Proposition 2 (Informal)"
+      },
+      {
+        "id": "FRL-394-E3",
+        "note": "For discounted TD, a class of time-varying normalized traces produces the on-policy mean update if the limiting conditional trace and eligibility means exist.",
+        "page": 5,
+        "paper": "helooselyconsistent",
+        "where": "Theorem 3.2"
+      },
+      {
+        "id": "FRL-394-E4",
+        "note": "A 2026 preprint gives a discounted two-state example where the emphatic mean map contracts but the constant-step sampled error grows almost surely. It addresses sample-path instability with a fixed discount.",
+        "page": 6,
+        "paper": "chenemphaticconstant",
+        "where": "Section 2.7, Equations (2) and (6)"
+      }
+    ],
+    "related": [
+      "FRL-112",
+      "FRL-125",
+      "FRL-392",
+      "FRL-393"
+    ],
+    "revision": 1,
+    "setup": "Consider a finite average-reward MDP with deterministic rewards and a trajectory under behavior policy μ. Both μ and target policy π induce irreducible chains, and μ covers π. Let Φ be a full-column-rank state-feature matrix excluding the constant vector from its column space. Write ρₜ=π(Aₜ|Sₜ)/μ(Aₜ|Sₜ), δₜ=Rₜ₊₁−j+φ(Sₜ₊₁)ᵀθ−φ(Sₜ)ᵀθ and Fₜ₊₁=1+βρₜFₜ with F₀=1. Update u=(j,θ) by αρₜFₜδₜ(η,φ(Sₜ)ᵀ)ᵀ for positive gains α and η. Initialize the state chain in its behavior stationary law. Define the limiting mean drift hᵦ(u)=limₜ Eμ[ρₜFₜδₜ(η,φ(Sₜ)ᵀ)ᵀ] with u held fixed, and write it as bᵦ−Bᵦu.",
+    "status": "Conjecture",
+    "tex": "\\forall\\beta\\in(0,1)\\;\\exists\\,(\\mathcal M,\\pi,\\mu,\\Phi),\\,\\eta>0:\\;\\min_{z\\in\\sigma(B_\\beta)}\\operatorname{Re}z\\leq0",
+    "title": "Can every fixed emphasis decay still permit unstable average-reward TD?",
+    "topic": "Learning theory",
+    "where": "Section 4, AETD as an extension of generalized ETD, following Eq. (6)",
+    "year": 2022
+  },
+  "source_versions": {
+    "chenemphaticconstant": "2026-09-14",
+    "hallakemphasis": "2016-02",
+    "hedifferentialemphasis": "2022-12",
+    "helooselyconsistent": "2023-08"
+  },
+  "sources": {
+    "chenemphaticconstant": {
+      "authors": [
+        "Xingguo Chen",
+        "Zhaohui Wu",
+        "Jinguo Ye",
+        "Chao Li",
+        "Shangdong Yang",
+        "Guang Yang",
+        "Skylar Liang",
+        "Wenhao Wang"
+      ],
+      "edition": "arXiv 2609.19170v1",
+      "pages": 34,
+      "sha256": "04282b3eed9d5a15cf245f8596cb85db0035e4b826ce40f2206e5708e1fe2f62",
+      "title": "Regularized Emphatic Temporal-Difference Learning: Stability under Constant Stepsizes",
+      "url": "https://arxiv.org/pdf/2609.19170v1",
+      "year": 2026
+    },
+    "hallakemphasis": {
+      "authors": [
+        "Assaf Hallak",
+        "Aviv Tamar",
+        "Remi Munos",
+        "Shie Mannor"
+      ],
+      "edition": "AAAI 2016",
+      "pages": 7,
+      "sha256": "2dfe95c91f7de7f9934ee6b33ccb3c8892165f1b3a4d0174d39af058a128af97",
+      "title": "Generalized Emphatic Temporal Difference Learning: Bias-Variance Analysis",
+      "url": "https://cdn.aaai.org/ojs/10227/10227-13-13755-1-2-20201228.pdf",
+      "year": 2016
+    },
+    "hedifferentialemphasis": {
+      "authors": [
+        "Jiamin He",
+        "Yi Wan",
+        "A. Rupam Mahmood"
+      ],
+      "edition": "NeurIPS 2022 Deep RL Workshop, earlier anonymous submission version",
+      "pages": 10,
+      "sha256": "58c8a9332f05b5a02e51b9db163098412902f1430e2cad6eee2781d4e8822b28",
+      "title": "The Emphatic Approach to Average-Reward Policy Evaluation",
+      "url": "https://openreview.net/references/pdf?id=xY8QI5Gtx",
+      "year": 2022
+    },
+    "helooselyconsistent": {
+      "authors": [
+        "Jiamin He",
+        "Fengdi Che",
+        "Yi Wan",
+        "A. Rupam Mahmood"
+      ],
+      "edition": "UAI 2023",
+      "pages": 11,
+      "sha256": "1ca148ec539376c1a147d2b33254e97935b75d42fce21a8c4cf248f910717be3",
+      "title": "Loosely Consistent Emphatic Temporal-Difference Learning",
+      "url": "https://proceedings.mlr.press/v216/he23a/he23a.pdf",
+      "year": 2023
+    }
+  }
+}

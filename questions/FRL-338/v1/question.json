@@ -1,0 +1,124 @@
+{
+  "context": {
+    "label": "Original formulation · 2022 preprint, p. 13",
+    "url": "https://arxiv.org/pdf/2206.03520v1#page=13"
+  },
+  "edition": "2026.15",
+  "posed": "2022-06-07",
+  "question": {
+    "boundary": "A Gaussian-only guarantee or coupled confidence rule would impose a different scope.",
+    "id": "FRL-338",
+    "lead": "Sampling-based bandit policies can achieve exact large-horizon regret constants and minimax rates. Can one sampling rule also match the logarithmic finite-time guarantee of UCB on every instance?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>μ</mi></msub><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>O</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><munder><mo>∑</mo><mrow><msub><mi mathvariant=\"normal\">Δ</mi><mi>i</mi></msub><mo>&gt;</mo><mn>0</mn></mrow></munder><msub><mi mathvariant=\"normal\">Δ</mi><mi>i</mi></msub><mo>+</mo><mi>min</mi><mo>⁡</mo><mrow><mo fence=\"true\">{</mo><msqrt><mrow><mi>V</mi><mi>K</mi><mi>T</mi></mrow></msqrt><mo separator=\"true\">,</mo><munder><mo>∑</mo><mrow><msub><mi mathvariant=\"normal\">Δ</mi><mi>i</mi></msub><mo>&gt;</mo><mn>0</mn></mrow></munder><mi>V</mi><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><msub><mi mathvariant=\"normal\">Δ</mi><mi>i</mi></msub><mo fence=\"true\">}</mo></mrow><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">R_\\mu(T)=O\\!\\left(\\sum_{\\Delta_i&gt;0}\\Delta_i+\\min\\left\\{\\sqrt{VKT},\\sum_{\\Delta_i&gt;0}V\\log(T)/\\Delta_i\\right\\}\\right)</annotation></semantics></math>",
+    "meaning": "For each family, does one horizon-independent rule obey the stated bound for all instances and T≥K, with a constant independent of K, T and the means, while also satisfying lim as T→∞ of Rμ(T)/log T = Σ_{i:Δᵢ≠0} Δᵢ/kl(μᵢ,μ*) on every fixed instance? The variance normalization and score-law structure follow the authors’ Theorems 4.2 and 5.1 and Algorithm 1. The fixed score tie rule is editorial.",
+    "page": 13,
+    "paper": "exptsfirst",
+    "progress": [
+      {
+        "id": "FRL-338-E1",
+        "note": "ExpTS meets the sub-UCB and asymptotic criteria. Its proven worst-case guarantee has an extra square root of log K.",
+        "page": 8,
+        "paper": "exptsneurips",
+        "where": "Theorem 4.2; Table 1, p. 3"
+      },
+      {
+        "id": "FRL-338-E2",
+        "note": "ExpTS+ removes the logarithmic factor from minimax regret while keeping the asymptotic constant. The final paper’s Table 1 and Theorem 5.1 still leave sub-UCB unestablished for this rule. The preprint asks for a sampling distribution satisfying all three criteria.",
+        "page": 10,
+        "paper": "exptsneurips",
+        "where": "Theorem 5.1"
+      },
+      {
+        "id": "FRL-338-E3",
+        "note": "The ε-TS policy gives minimax and asymptotically optimal expected regret for Gaussian, Bernoulli, Poisson and Gamma rewards at ε=1/K. Its theorem leaves the simultaneous sub-UCB bound at this parameter unestablished.",
+        "page": 4,
+        "paper": "lessexploration",
+        "where": "Theorem 2.1 and Remark 2.3"
+      },
+      {
+        "id": "FRL-338-E4",
+        "note": "Exp-KL-MS in the November 2026 revision achieves asymptotic and sub-UCB guarantees with an extra square root of log K in its proven minimax ratio. The authors explicitly leave a constant minimax ratio alongside sub-UCB open for this rule.",
+        "page": 9,
+        "paper": "expmaillard",
+        "where": "Corollaries 3–4, Corollary 2 on p. 8, and discussion"
+      }
+    ],
+    "related": [
+      "FRL-320",
+      "FRL-321",
+      "FRL-335",
+      "FRL-336"
+    ],
+    "revision": 1,
+    "setup": "Consider K ≥ 2 stochastic arms, each a fixed distribution from the same known one-dimensional canonical exponential family, with independent IID reward streams. Its density is pθ(x)=exp(xθ−b(θ)+c(x)), with a twice continuously differentiable log-partition function b and variance b″(θ) in (0,V] for a known finite V throughout the parameter domain. Arm i has unknown mean μᵢ and gap Δᵢ=μ*−μᵢ. Write kl(u,v) for the family’s KL divergence in mean coordinates and Rμ(T) for expected regret. After pulling each arm once, a rule draws independent scores from the same designed law P(m,s,K) using the respective empirical mean m and count s. Play a maximizing arm using a fixed tie rule.",
+    "status": "Open question",
+    "tex": "R_\\mu(T)=O\\!\\left(\\sum_{\\Delta_i>0}\\Delta_i+\\min\\left\\{\\sqrt{VKT},\\sum_{\\Delta_i>0}V\\log(T)/\\Delta_i\\right\\}\\right)",
+    "title": "Can Thompson-style sampling achieve all three regret criteria for exponential-family bandits?",
+    "topic": "Exploration",
+    "where": "Section 6, Conclusions",
+    "year": 2022
+  },
+  "source_versions": {
+    "expmaillard": "2026-11-04",
+    "exptsfirst": "2022-06-07",
+    "exptsneurips": "2022-11",
+    "lessexploration": "2023-07"
+  },
+  "sources": {
+    "expmaillard": {
+      "authors": [
+        "Hao Qin",
+        "Kwang-Sung Jun",
+        "Chicheng Zhang"
+      ],
+      "edition": "arXiv 2502.14379v3, accepted at TMLR",
+      "pages": 52,
+      "sha256": "147197f9b366338b02e73fcb3fd4546dc9b6a39fa5a53a0455903dcbc4400f11",
+      "title": "Achieving Adaptivity and Optimality for Multi-armed Bandits using Exponential Kullback-Leibler Maillard Sampling",
+      "url": "https://arxiv.org/pdf/2502.14379v3",
+      "year": 2026
+    },
+    "exptsfirst": {
+      "authors": [
+        "Tianyuan Jin",
+        "Pan Xu",
+        "Xiaokui Xiao",
+        "Anima Anandkumar"
+      ],
+      "edition": "arXiv 2206.03520v1",
+      "pages": 49,
+      "sha256": "1dcea7a14bd7413bb42c1fb7cdcc00cfd7d2236899267294c592227b70553f87",
+      "title": "Finite-Time Regret of Thompson Sampling Algorithms for Exponential Family Multi-Armed Bandits",
+      "url": "https://arxiv.org/pdf/2206.03520v1",
+      "year": 2022
+    },
+    "exptsneurips": {
+      "authors": [
+        "Tianyuan Jin",
+        "Pan Xu",
+        "Xiaokui Xiao",
+        "Anima Anandkumar"
+      ],
+      "edition": "NeurIPS 2022",
+      "pages": 13,
+      "sha256": "dd731dae1083639b6cce5d94d1b8c20d674db1d0196f904571d1e5174430c214",
+      "title": "Finite-Time Regret of Thompson Sampling Algorithms for Exponential Family Multi-Armed Bandits",
+      "url": "https://papers.neurips.cc/paper_files/paper/2022/file/fb23cf87a9e04d7677b73c47acd060ef-Paper-Conference.pdf",
+      "year": 2022
+    },
+    "lessexploration": {
+      "authors": [
+        "Tianyuan Jin",
+        "Xianglin Yang",
+        "Xiaokui Xiao",
+        "Pan Xu"
+      ],
+      "edition": "ICML 2023, PMLR 202",
+      "pages": 23,
+      "sha256": "d7251bf673e04222ce9ea4bb2b8d98828db522c33bfffd5a9e99e522be6c4901",
+      "title": "Thompson Sampling with Less Exploration is Fast and Optimal",
+      "url": "https://proceedings.mlr.press/v202/jin23b/jin23b.pdf",
+      "year": 2023
+    }
+  }
+}

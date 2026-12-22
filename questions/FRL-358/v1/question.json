@@ -1,0 +1,120 @@
+{
+  "context": {
+    "label": "Original formulation · April 2025 preprint, p. 39",
+    "url": "https://arxiv.org/pdf/2504.00461v1#page=39"
+  },
+  "edition": "2026.15",
+  "posed": "2025-04-01",
+  "question": {
+    "boundary": "A different loss vector at each position in a walk would remove the sharing of edge weights across positions.",
+    "id": "FRL-358",
+    "lead": "A learner repeatedly chooses a walk in a known directed network and sees its total loss. Can it match the regret of an algorithm that enumerates all walks while using time polynomial in the graph size?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><msub><mi>R</mi><mi>T</mi></msub><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><msqrt><mrow><mi>K</mi><mi mathvariant=\"normal\">∣</mi><mi>E</mi><mi mathvariant=\"normal\">∣</mi><mi>T</mi></mrow></msqrt><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">}</mo><mo>≥</mo><mn>1</mn><mo>−</mo><mi>δ</mi></mrow><annotation encoding=\"application/x-tex\">\\Pr\\{R_T\\le \\widetilde O(\\sqrt{K|E|T})\\}\\ge1-\\delta</annotation></semantics></math>",
+    "meaning": "Is there an algorithm with arithmetic time polynomial in |V|, |E|, K, T and log(1/δ) satisfying the displayed probability bound for every admissible graph, adaptive adversary, integer T≥1 and δ∈(0,1)? The logarithmic factors may depend only on these size and confidence parameters. The whole-walk loss normalization follows the source linear-bandit model. Loopless graphs and the arithmetic model are explicit conventions.",
+    "page": 42,
+    "paper": "maitidagwalk",
+    "progress": [
+      {
+        "id": "FRL-358-E1",
+        "note": "The authors obtain a polynomial-time high-probability regret bound of order K√(|E|T), up to logarithms, by treating walks as paths in a layered acyclic graph.",
+        "page": 42,
+        "paper": "maitidagwalk",
+        "where": "Appendix E.4"
+      },
+      {
+        "id": "FRL-358-E2",
+        "note": "The finite-action exponential-weights method with Kiefer–Wolfowitz exploration attains high-probability regret of order √(dT log(N/δ)) for N actions in d dimensions. Its direct implementation enumerates all actions.",
+        "page": 6,
+        "paper": "adaptbiasbandit",
+        "where": "Theorem 6, Algorithm 3"
+      },
+      {
+        "id": "FRL-358-E3",
+        "note": "For uniform fixed-size subsets of d items, a newer algorithm attains the same finite-action statistical rate in polynomial time. This resolves a sibling question of Maiti et al. for uniform subsets.",
+        "page": 12,
+        "paper": "minimaxmset",
+        "where": "Theorem 1 and Proposition 1, PDF p. 14"
+      },
+      {
+        "id": "FRL-358-E4",
+        "note": "For general linear-bandit action sets an oracle-based Follow-the-Perturbed-Leader algorithm achieves square-root-in-T expected regret to a fixed comparator. Its high-probability guarantee remains unresolved in the same paper.",
+        "page": 13,
+        "paper": "ftplgeneral",
+        "where": "Theorem 13 and Section 9"
+      }
+    ],
+    "related": [
+      "FRL-330",
+      "FRL-179",
+      "FRL-356",
+      "FRL-357"
+    ],
+    "revision": 1,
+    "setup": "Fix an explicitly given finite loopless directed graph G=(V,E), distinct source and sink vertices, and integer K with 1≤K≤|E|. Let W be the nonempty family of directed source-to-sink walks of length at most K, allowing repeated vertices and edges. In round t, an adaptive non-anticipating adversary chooses edge weights w_t(e)∈ℝ before the learner draws W_t∈W. The total loss w_t(W) is the sum of those edge weights along the walk, counting repetitions, and satisfies |w_t(W)|≤1 for every feasible walk. The learner knows G,K,T and δ∈(0,1) and observes only w_t(W_t). Define R_T=Σ_{t=1}^T w_t(W_t)−min_{W∈W}Σ_{t=1}^T w_t(W).",
+    "status": "Open question",
+    "tex": "\\Pr\\{R_T\\le \\widetilde O(\\sqrt{K|E|T})\\}\\ge1-\\delta",
+    "title": "Can a shortest-walk bandit avoid the extra square-root walk-length factor?",
+    "topic": "Exploration",
+    "where": "Appendix E.4, Shortest Walk in Directed Graphs, final question",
+    "year": 2025
+  },
+  "source_versions": {
+    "adaptbiasbandit": "2022-06-28",
+    "ftplgeneral": "2026-10-16",
+    "maitidagwalk": "2025-07-02",
+    "minimaxmset": "2026-11-03"
+  },
+  "sources": {
+    "adaptbiasbandit": {
+      "authors": [
+        "Julian Zimmert",
+        "Tor Lattimore"
+      ],
+      "edition": "COLT 2022 · PMLR 178",
+      "pages": 28,
+      "sha256": "b8ee1266c632cb775b7e2df3fe5a0a908b6ffd75f24353c1eb681c0c6919ddd1",
+      "title": "Return of the bias: Almost minimax optimal high probability bounds for adversarial linear bandits",
+      "url": "https://proceedings.mlr.press/v178/zimmert22b/zimmert22b.pdf",
+      "year": 2022
+    },
+    "ftplgeneral": {
+      "authors": [
+        "Chen-Yu Wei"
+      ],
+      "edition": "arXiv 2610.17818v3",
+      "pages": 50,
+      "sha256": "3fa643eb51755d9591ebfa444c3d44e2a94b5c0ef85b5444cd16b5d80fb69245",
+      "title": "Follow the Perturbed Leader for Linear Bandits: √T Regret over General Action Sets",
+      "url": "https://arxiv.org/pdf/2610.17818v3",
+      "year": 2026
+    },
+    "maitidagwalk": {
+      "authors": [
+        "Arnab Maiti",
+        "Zhiyuan Fan",
+        "Kevin Jamieson",
+        "Lillian J. Ratliff",
+        "Gabriele Farina"
+      ],
+      "edition": "COLT 2025 · PMLR 291",
+      "pages": 52,
+      "sha256": "bf4dc0eff46e407ec3ffd9e4c07e3c10d2831cfdfc5ef9b0aee248a52e5b40d1",
+      "title": "Efficient Near-Optimal Algorithm for Online Shortest Paths in Directed Acyclic Graphs with Bandit Feedback Against Adaptive Adversaries",
+      "url": "https://raw.githubusercontent.com/mlresearch/v291/main/assets/maiti25a/maiti25a.pdf",
+      "year": 2025
+    },
+    "minimaxmset": {
+      "authors": [
+        "Francesco Bacchiocchi",
+        "Tommaso Cesari",
+        "Roberto Colomboni"
+      ],
+      "edition": "arXiv 2608.12231v3",
+      "pages": 61,
+      "sha256": "9c1caa493d99fc214e56e4dbef752f723cff4655c8a1cd8f90e2d64c3b058222",
+      "title": "An Efficient Minimax-Optimal Algorithm for Adversarial m-Set Bandits",
+      "url": "https://arxiv.org/pdf/2608.12231v3",
+      "year": 2026
+    }
+  }
+}

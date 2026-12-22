@@ -1,0 +1,101 @@
+{
+  "context": {
+    "label": "Explicit conjecture · December 2021 preprint, p. 11",
+    "url": "https://arxiv.org/pdf/2112.06363v1#page=11"
+  },
+  "edition": "2026.15",
+  "posed": "2021-12-13",
+  "question": {
+    "boundary": "The known outside option is available at each step of an undiscounted finite-horizon experiment, with cumulative regret evaluated on the local scale. This differs from discounted infinite-horizon bandits and sequential identification with a cost of sampling.",
+    "id": "FRL-336",
+    "lead": "A learner can stop experimenting and take a known reward. Independent numerical studies suggest that a distribution over only two possible unknown reward means maximizes the minimal Bayes risk.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mi>m</mi></munder><msup><mi>V</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mn>0</mn><mo separator=\"true\">;</mo><mi>m</mi><mo stretchy=\"false\">)</mo><mo>=</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>u</mi><mo>&lt;</mo><mn>0</mn><mo>&lt;</mo><mi>v</mi><mo separator=\"true\">,</mo><mtext> </mtext><mn>0</mn><mo>&lt;</mo><mi>p</mi><mo>&lt;</mo><mn>1</mn></mrow></munder><msup><mi>V</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mn>0</mn><mo separator=\"true\">;</mo><mi>p</mi><msub><mi>δ</mi><mi>u</mi></msub><mo>+</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy=\"false\">)</mo><msub><mi>δ</mi><mi>v</mi></msub><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\sup_m V^*(0;m)= \\max_{u&lt;0&lt;v,\\,0&lt;p&lt;1}V^*(0;p\\delta_u+(1-p)\\delta_v)</annotation></semantics></math>",
+    "meaning": "Do numbers u and v of opposite signs and a mixing probability p strictly between zero and one exist for which the two-point prior attains the supremum over all compactly supported priors? The target is the least-favorable prior of the local diffusion experiment.",
+    "page": 14,
+    "paper": "localbanditbayes",
+    "progress": [
+      {
+        "id": "FRL-336-E1",
+        "note": "The one-armed Gaussian Bayes optimum has a PDE characterization. Its discrete finite-horizon analogue converges to the unique viscosity solution under the stated regularity assumptions.",
+        "page": 10,
+        "paper": "localbanditbayes",
+        "where": "Section 2.2.3, equation (2.8), Theorems 1–2 on pp. 15–16"
+      },
+      {
+        "id": "FRL-336-E2",
+        "note": "Numerical minimax computation proposes a prior concentrated at approximately −2.5 and 1.7, with mass about 0.415 on the positive mean and normalized risk near 0.373 for unit variance.",
+        "page": 14,
+        "paper": "localbanditbayes",
+        "where": "Section 2.4"
+      },
+      {
+        "id": "FRL-336-E3",
+        "note": "In 2015 Kolnogorov assumed two support points, then numerically optimized their locations and mixing probability. The candidate means are approximately −2.52 and 1.65, with mass 0.38 on the positive mean. Numerical maxima of the candidate rule gave risk near 0.37.",
+        "page": 12,
+        "paper": "onearmedminimaxpre",
+        "where": "Section 4, pp. 12–13 (printed 110–111)"
+      },
+      {
+        "id": "FRL-336-E4",
+        "note": "The subsequent analysis of the Gaussian one-armed bandit also assumes two-point support and gives numerical optimization and risk curves with similar support locations and maximal risk near 0.37.",
+        "page": 19,
+        "paper": "batchgaussbandit",
+        "where": "Section 4, pp. 19–20"
+      }
+    ],
+    "related": [
+      "FRL-144",
+      "FRL-218",
+      "FRL-335",
+      "FRL-337"
+    ],
+    "revision": 1,
+    "setup": "Use a Gaussian one-armed bandit with two choices over n rounds. The known arm always returns zero, and the unknown arm gives independent N(μ/√n,1) rewards conditional on a fixed local mean μ. For each compactly supported probability law m on the real line, draw μ from m at the start. A policy knows the prior m, horizon and variance, and may randomize using only past actions and observed rewards. Let V*(0;m) be the limiting minimal Bayes risk given by the viscosity solution in equation (2.8) at the initial state. Equivalently it is the limit as n grows of the infimum over policies of expected cumulative regret against the arm with the greater true mean, divided by √n. Nature ranges over all compactly supported priors as in (5.8).",
+    "status": "Conjecture",
+    "tex": "\\sup_m V^*(0;m)= \\max_{u<0<v,\\,0<p<1}V^*(0;p\\delta_u+(1-p)\\delta_v)",
+    "title": "Can two possible reward means attain the worst Gaussian bandit risk?",
+    "topic": "Exploration",
+    "where": "Section 2.4, equations (2.9)–(2.10) and following conjecture",
+    "year": 2021
+  },
+  "source_versions": {
+    "batchgaussbandit": "2019-01-25",
+    "localbanditbayes": "2025-05-03",
+    "onearmedminimaxpre": "2015-04"
+  },
+  "sources": {
+    "batchgaussbandit": {
+      "authors": [
+        "Alexander Kolnogorov"
+      ],
+      "edition": "arXiv 1901.08845v1",
+      "pages": 32,
+      "sha256": "e21074aff3803d85100826b566ef777e9ac870216c38d3ef7d4e5f5534daae8e",
+      "title": "Gaussian One-Armed Bandit and Optimization of Batch Data Processing",
+      "url": "https://arxiv.org/pdf/1901.08845v1",
+      "year": 2019
+    },
+    "localbanditbayes": {
+      "authors": [
+        "Karun Adusumilli"
+      ],
+      "edition": "arXiv 2112.06363v16",
+      "pages": 70,
+      "sha256": "252777baea43aa0e2de1a1b8e79254b16c07e809d7ddb469de2016b55bad3eb1",
+      "title": "Risk and Optimal Policies in Bandit Experiments",
+      "url": "https://arxiv.org/pdf/2112.06363v16",
+      "year": 2025
+    },
+    "onearmedminimaxpre": {
+      "authors": [
+        "Alexander V. Kolnogorov"
+      ],
+      "edition": "Problemy Peredachi Informatsii 51(2), Russian original",
+      "pages": 15,
+      "sha256": "b32f796822382f3758d6f8947fe9449e76d5e4517774cf1af5626d3819bba106",
+      "title": "One-armed bandit problem for parallel data processing systems",
+      "url": "https://m.mathnet.ru/php/getFT.phtml?jrnid=ppi&paperid=2173&what=fullt&option_lang=rus",
+      "year": 2015
+    }
+  }
+}

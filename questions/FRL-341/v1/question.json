@@ -1,0 +1,106 @@
+{
+  "context": {
+    "label": "Original formulation · September 2026 preprint, p. 18",
+    "url": "https://arxiv.org/pdf/2608.01069v2#page=18"
+  },
+  "edition": "2026.15",
+  "posed": "2026-09-22",
+  "question": {
+    "boundary": "An estimated reward variance, non-Gaussian reward distribution or data-dependent stopping time changes the inferential model.",
+    "id": "FRL-341",
+    "lead": "Upper-confidence-bound exploration distorts the usual Gaussian test on a tied-optimal arm. Its first-order errors in the two tails have opposite signs, leaving the precision of ordinary symmetric confidence intervals unresolved.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><mi mathvariant=\"normal\">∣</mi><msub><mi>Z</mi><mrow><mi>i</mi><mo separator=\"true\">,</mo><mi>T</mi></mrow></msub><mi mathvariant=\"normal\">∣</mi><mo>&gt;</mo><msub><mi>z</mi><mrow><mi>α</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msub><mo stretchy=\"false\">}</mo><mo>−</mo><mi>α</mi></mrow><annotation encoding=\"application/x-tex\">\\Pr\\{|Z_{i,T}|&gt;z_{\\alpha/2}\\}-\\alpha</annotation></semantics></math>",
+    "meaning": "For each fixed instance, significance level and admissible bonus schedule, characterize the signed rejection error beyond its first-order cancellation, including the leading nonzero asymptotic term when it exists. The current first-order expansion gives error o(1/f_T), and the remaining rate may depend on the bonus schedule. A fixed tie order is an editorial convention.",
+    "page": 18,
+    "paper": "wangbias",
+    "progress": [
+      {
+        "id": "FRL-341-E1",
+        "note": "For a horizon-tuned UCB family with common Gaussian variance, the authors provide quantitative bounds on normal approximation error and coverage error.",
+        "page": 13,
+        "paper": "hankhamaru",
+        "where": "Theorem 4.2 and Corollary 4.3"
+      },
+      {
+        "id": "FRL-341-E2",
+        "note": "For generalized UCB with two arms, a joint central limit theorem describes the dependence between pull counts and sample-mean fluctuations, including the small-gap regime. It gives an asymptotic distribution at the leading scale.",
+        "page": 10,
+        "paper": "chensampleadaptivity",
+        "where": "Theorem 3.1"
+      },
+      {
+        "id": "FRL-341-E3",
+        "note": "For a tied-optimal arm under UCB-f, the September revision gives expected z-statistic bias −σ_i(1−1/|O|)/f_T to leading order.",
+        "page": 12,
+        "paper": "wangbias",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-341-E4",
+        "note": "The first-order distributional expansion for Gaussian UCB-f identifies opposite signed changes in the one-sided rejection probabilities. The symmetric test has error o(1/f_T).",
+        "page": 17,
+        "paper": "wangbias",
+        "where": "Theorem 3 and Corollaries 2–3 (discussion continues on p. 18)"
+      }
+    ],
+    "related": [
+      "FRL-179",
+      "FRL-226",
+      "FRL-340",
+      "FRL-342"
+    ],
+    "revision": 1,
+    "setup": "Take K≥2 fixed stochastic bandit arms, each with an independent, identically distributed Gaussian reward stream of mean μₐ and variance σₐ² strictly positive, with independence across arms. Initialize every arm once. At each later round t, UCB-f maximizes the sample mean plus fₜ/√Nₐ(t−1), where Nₐ counts past pulls. The positive exploration function f is fixed in advance, eventually continuously differentiable and nondecreasing, with limsup t f′ₜ/fₜ strictly below 1/2 and liminf fₜ²/(2ν² log t) strictly above 1 for ν=maxₐ σₐ. Assume the best-arm set O has at least two members. Fix i∈O and α∈(0,1). Write Z_{i,T}=√Nᵢ(T)(μ̂ᵢ(T)−μᵢ)/σᵢ and z_{α/2}=Φ⁻¹(1−α/2), with Φ the standard normal CDF, known variance and deterministic horizon T.",
+    "status": "Open question",
+    "tex": "\\Pr\\{|Z_{i,T}|>z_{\\alpha/2}\\}-\\alpha",
+    "title": "What is the leading coverage error of symmetric inference after UCB?",
+    "topic": "Learning theory",
+    "where": "Section 5.2, paragraph following Corollary 3",
+    "year": 2026
+  },
+  "source_versions": {
+    "chensampleadaptivity": "2025-03-06",
+    "hankhamaru": "2024-12-09",
+    "wangbias": "2026-09-22"
+  },
+  "sources": {
+    "chensampleadaptivity": {
+      "authors": [
+        "Yilun Chen",
+        "Jiaqi Lu"
+      ],
+      "edition": "arXiv 2503.04855v1",
+      "pages": 41,
+      "sha256": "c504b12936c045c445e0900b1eef2ad027c72ad7a1e90b17b94c8335e1ecb0e0",
+      "title": "A characterization of sample adaptivity in UCB data",
+      "url": "https://arxiv.org/pdf/2503.04855v1",
+      "year": 2025
+    },
+    "hankhamaru": {
+      "authors": [
+        "Qiyang Han",
+        "Koulik Khamaru",
+        "Cun-Hui Zhang"
+      ],
+      "edition": "arXiv 2412.06126v1",
+      "pages": 37,
+      "sha256": "a41bba338765ec22a63140e7023af8c41994bacc664845a9d0c9ed36bf841071",
+      "title": "UCB algorithms for multi-armed bandits: Precise regret and adaptive inference",
+      "url": "https://arxiv.org/pdf/2412.06126v1",
+      "year": 2024
+    },
+    "wangbias": {
+      "authors": [
+        "Lisu Wang",
+        "Yilun Chen",
+        "Jiaqi Lu"
+      ],
+      "edition": "arXiv 2608.01069v2",
+      "pages": 62,
+      "sha256": "46ca588724ba2d4b81fb73456476b5e817df3aec1aaca0ece19e71ee363dafd4",
+      "title": "Sharp Characterization of Bias in Post-Bandit Inference",
+      "url": "https://arxiv.org/pdf/2608.01069v2",
+      "year": 2026
+    }
+  }
+}

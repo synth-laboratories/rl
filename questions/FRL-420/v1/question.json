@@ -1,0 +1,88 @@
+{
+  "context": {
+    "label": "Earlier ordinary-game question · survey, p. 13",
+    "url": "https://research-explorer.ista.ac.at/download/3128/4882/IST-2014-303-v1%2B1_Survey_Partial-Observation_Stochastic_Parity_Games.pdf#page=13"
+  },
+  "edition": "2026.15",
+  "posed": "2026-09-29",
+  "question": {
+    "boundary": "Giving the adversary complete state information, recalling one's sampled actions, or fixing the uncertain transition assignment across time are different decision problems.",
+    "id": "FRL-420",
+    "lead": "A controller and an adversarial environment may each see only part of the state. Can one decide whether the controller has a strategy that reaches a goal with probability one against every permitted environment?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><mi>σ</mi><mtext> </mtext><mi mathvariant=\"normal\">∀</mi><mi>π</mi><mo>:</mo><mspace width=\"1em\"/><munderover><mrow><mi>Pr</mi><mo>⁡</mo></mrow><msub><mi>s</mi><mn>0</mn></msub><mrow><mi>σ</mi><mo separator=\"true\">,</mo><mi>π</mi></mrow></munderover><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">∃</mi><mi>t</mi><mo>≥</mo><mn>0</mn><mo>:</mo><msub><mi>s</mi><mi>t</mi></msub><mo>∈</mo><mi>G</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">\\exists\\sigma\\ \\forall\\pi:\\quad\\Pr^{\\sigma,\\pi}_{s_0}(\\exists t\\ge0:s_t\\in G)=1</annotation></semantics></math>",
+    "meaning": "Is there a terminating algorithm deciding whether a single agent strategy reaches G with probability one against every environment strategy, for every finite rational instance? This uses the paper’s almost-sure quantifier order and specializes the general parity objective to reachability. The rational vertex input convention makes the computational problem explicit.",
+    "page": 3,
+    "paper": "robustomega",
+    "progress": [
+      {
+        "id": "FRL-420-E1",
+        "note": "The authors prove polynomial-time reductions between the dynamic rectangular robust model and alternating-control partially observable stochastic games with state-indexed minimizing prescriptions. Their Appendix A, Lemma A.3, also gives a polynomial-time reduction from prescription games to ordinary observation-based games.",
+        "page": 9,
+        "paper": "robustomega",
+        "where": "Theorem 3.4 and complexity discussion"
+      },
+      {
+        "id": "FRL-420-E2",
+        "note": "For randomized strategies using observation histories alone, almost-sure reachability is EXPTIME-complete when the adversary has full state information. In ordinary two-sided games winning strategies can use finite memory, while non-elementary memory may be necessary.",
+        "page": 13,
+        "paper": "partialobsafety",
+        "where": "Theorem 3 and Table 3"
+      },
+      {
+        "id": "FRL-420-E3",
+        "note": "The weaker limit-sure reachability decision, in which a family of strategies can approach success probability one, is undecidable even when only the agent has partial observation.",
+        "page": 3,
+        "paper": "robustomega",
+        "where": "Table 1"
+      }
+    ],
+    "related": [
+      "FRL-127",
+      "FRL-207",
+      "FRL-417",
+      "FRL-418"
+    ],
+    "revision": 1,
+    "setup": "The input is a finite robust POMDP with states S, actions A, initial state s₀ and goal set G⊆S. Each state-action pair has a convex uncertainty set P(s,a) of next-state distributions specified by a list of rational vertices. The agent and environment have their own finite observation alphabets and deterministic observation maps. At each step the agent samples an action from a distribution depending only on its observation history. After seeing that action, the environment picks one complete transition assignment in the product of all uncertainty sets using its own observation history and the current action. A fresh assignment is allowed at every step. The actual next state is sampled from the corresponding component. Both strategies may use unbounded observation-history length; previous actions are available only insofar as encoded by those observations.",
+    "status": "Open question",
+    "tex": "\\exists\\sigma\\ \\forall\\pi:\\quad\\Pr^{\\sigma,\\pi}_{s_0}(\\exists t\\ge0:s_t\\in G)=1",
+    "title": "Can a planner decide almost-sure reachability under two-sided hidden-state control?",
+    "topic": "Partial observability",
+    "where": "Table 1, almost-sure reachability, two-sided RPOMDP; revised strategy definitions on PDF p. 4",
+    "year": 2026
+  },
+  "source_versions": {
+    "partialobsafety": "2013-10",
+    "robustomega": "2026-09-29"
+  },
+  "sources": {
+    "partialobsafety": {
+      "authors": [
+        "Krishnendu Chatterjee",
+        "Laurent Doyen",
+        "Thomas A. Henzinger"
+      ],
+      "edition": "Formal Methods in System Design 43(2) · author manuscript",
+      "pages": 17,
+      "sha256": "b7d50492fa09911d087483afc55d5a346cf3234cfefba4f8deab0f5b10899d9e",
+      "title": "A Survey of Partial-Observation Stochastic Parity Games",
+      "url": "https://research-explorer.ista.ac.at/download/3128/4882/IST-2014-303-v1%2B1_Survey_Partial-Observation_Stochastic_Parity_Games.pdf",
+      "year": 2013
+    },
+    "robustomega": {
+      "authors": [
+        "Durgam Latha",
+        "Dion Reji",
+        "S. Akshay",
+        "Đorđe Žikelić",
+        "Shankaranarayanan Krishna"
+      ],
+      "edition": "arXiv 2608.24986v2",
+      "pages": 46,
+      "sha256": "1a1ec7cbd0b9a4004751b03a141b9eb394fee0bcc84e534844f4a7ec90ca796e",
+      "title": "Solving Robust POMDPs with Omega-regular Objectives via Partially Observable Stochastic Games",
+      "url": "https://arxiv.org/pdf/2608.24986v2",
+      "year": 2026
+    }
+  }
+}

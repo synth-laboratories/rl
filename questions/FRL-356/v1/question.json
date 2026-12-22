@@ -1,0 +1,88 @@
+{
+  "context": {
+    "label": "Original sampling covariance question · July 2024 preprint, p. 7",
+    "url": "https://arxiv.org/pdf/2402.15171v2#page=7"
+  },
+  "edition": "2026.15",
+  "posed": "2024-07-03",
+  "question": {
+    "boundary": "An algorithm using a stronger nonlinear optimization oracle over the feasible subsets would leave the score-sampling question unanswered.",
+    "id": "FRL-356",
+    "lead": "Choosing a subset of items reveals the reward of each selected item. Efficient sampling methods adapt to individual reward variances. Confidence-bound methods can exploit how the item rewards fluctuate together.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><msub><mi>R</mi><mi>T</mi></msub><mo stretchy=\"false\">]</mo><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mrow><mo fence=\"true\">(</mo><msqrt><mrow><mi>T</mi><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>d</mi></munderover><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>a</mi><mo>∈</mo><mi mathvariant=\"script\">A</mi><mo>:</mo><mi>i</mi><mo>∈</mo><mi>a</mi></mrow></munder><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><mi>a</mi></mrow></munder><mo stretchy=\"false\">(</mo><msub><mi mathvariant=\"normal\">Σ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mo stretchy=\"false\">)</mo><mo>+</mo></msub></mrow></msqrt><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\mathbb E[R_T]=\\widetilde O\\left(\\sqrt{T\\sum_{i=1}^d\\max_{a\\in\\mathcal A:i\\in a}\\sum_{j\\in a}(\\Sigma_{ij})_+}\\right)</annotation></semantics></math>",
+    "meaning": "Can this sampling-based method attain the leading gap-free covariance-dependent rate of OLS-UCB-C for all unknown admissible reward laws? Here (z)_+ is max(z,0). The displayed benchmark and linear-oracle restriction are editorial. Logarithms in d, m and T are suppressed. The leading constant is universal. Any additive remainder must be bounded by a universal polynomial in d, m and max_i B_i times a common o(√T) function of T, uniformly over feasible families, gaps and unknown reward laws.",
+    "page": 7,
+    "paper": "covadaptsemi",
+    "progress": [
+      {
+        "id": "FRL-356-E1",
+        "note": "OLS-UCB-C achieves the displayed leading asymptotic covariance-dependent rate with deterministic nonlinear confidence-bound maximization over feasible subsets.",
+        "page": 5,
+        "paper": "covadaptsemi",
+        "where": "Theorem 1 and Appendix E.4, p. 35"
+      },
+      {
+        "id": "FRL-356-E2",
+        "note": "COS-V maximizes a vector of sampled scores and obtains gap-free regret proportional, up to logarithmic factors, to the square root of m times T times the sum of the item variances.",
+        "page": 7,
+        "paper": "covadaptsemi",
+        "where": "Theorem 3"
+      },
+      {
+        "id": "FRL-356-E3",
+        "note": "In the 2026 revised preprint, the covariance-dependent asymptotic rate is preserved with fewer oracle calls. The oracle still maximizes a nonlinear confidence-bound index.",
+        "page": 7,
+        "paper": "oraclecovariance",
+        "where": "Theorem 3 and Algorithm 3"
+      }
+    ],
+    "related": [
+      "FRL-109",
+      "FRL-144",
+      "FRL-357",
+      "FRL-358"
+    ],
+    "revision": 1,
+    "setup": "There are d base items and a fixed family A of feasible subsets of size at most m≥5, with each item appearing in some subset. At round t a reward vector Y_t is drawn independently of past play and the current decision, with common unknown mean μ and covariance Σ, and known bounds |Y_t,i|≤B_i/2. The learner receives the sum of rewards of its chosen subset and observes those item coordinates. Write R_T for the cumulative mean-reward shortfall. Access to A is through a linear maximization oracle. After at most O(d²) initialization rounds, each round draws a score vector from a history-dependent distribution using polynomial work in d and T, and plays the subset returned by a single oracle call on that vector.",
+    "status": "Open question",
+    "tex": "\\mathbb E[R_T]=\\widetilde O\\left(\\sqrt{T\\sum_{i=1}^d\\max_{a\\in\\mathcal A:i\\in a}\\sum_{j\\in a}(\\Sigma_{ij})_+}\\right)",
+    "title": "Can a sampling-based semi-bandit exploit correlations in the reward noise?",
+    "topic": "Exploration",
+    "where": "Section 3.2, Novel variance-dependent bound",
+    "year": 2024
+  },
+  "source_versions": {
+    "covadaptsemi": "2024-12",
+    "oraclecovariance": "2026-07-11"
+  },
+  "sources": {
+    "covadaptsemi": {
+      "authors": [
+        "Julien Zhou",
+        "Pierre Gaillard",
+        "Thibaud Rahier",
+        "Houssam Zenati",
+        "Julyan Arbel"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 48,
+      "sha256": "ff4119e4df18c789dfbc4293d9ac5e716f2d87ac05a4390b2c684f59025597f4",
+      "title": "Towards Efficient and Optimal Covariance-Adaptive Algorithms for Combinatorial Semi-Bandits",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/3640a1997a4c9571cea9db2c82e1fc35-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "oraclecovariance": {
+      "authors": [
+        "Jung-hun Kim",
+        "Milan Vojnović",
+        "Min-hwan Oh"
+      ],
+      "edition": "arXiv 2510.21431v2",
+      "pages": 36,
+      "sha256": "5455b146e876e715321c0bf16d53b3fb4517698f22501e97858859711b88ca34",
+      "title": "Oracle-Efficient Combinatorial Semi-Bandits",
+      "url": "https://arxiv.org/pdf/2510.21431v2",
+      "year": 2026
+    }
+  }
+}

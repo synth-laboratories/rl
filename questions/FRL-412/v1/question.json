@@ -1,0 +1,92 @@
+{
+  "context": {
+    "label": "Original formulation · 2024 preprint, p. 10",
+    "url": "https://arxiv.org/pdf/2402.18591v1#page=10"
+  },
+  "edition": "2026.15",
+  "posed": "2024-02-12",
+  "question": {
+    "boundary": "The context order can be arbitrary and future contexts are unknown. Independently drawn contexts have a different regret guarantee.",
+    "id": "FRL-412",
+    "lead": "An action may reveal counterfactual reward information about several actions and contexts. The order in which a learner revisits contexts could create extra exploration costs when the feedback is directional.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mi>π</mi></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><msub><mi>c</mi><mrow><mn>1</mn><mo>:</mo><mi>T</mi></mrow></msub><mo separator=\"true\">,</mo><mi>P</mi></mrow></munder><msub><mi mathvariant=\"double-struck\">E</mi><mrow><mi>π</mi><mo separator=\"true\">,</mo><mi>P</mi></mrow></msub><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><mo stretchy=\"false\">(</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>a</mi></munder><msub><mi>μ</mi><mrow><msub><mi>c</mi><mi>t</mi></msub><mo separator=\"true\">,</mo><mi>a</mi></mrow></msub><mo>−</mo><msub><mi>μ</mi><mrow><msub><mi>c</mi><mi>t</mi></msub><mo separator=\"true\">,</mo><msub><mi>a</mi><mi>t</mi></msub></mrow></msub><mo stretchy=\"false\">)</mo><mo>=</mo><mover accent=\"true\"><mi mathvariant=\"normal\">Θ</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msqrt><mrow><msub><mi>β</mi><mi>M</mi></msub><mo stretchy=\"false\">(</mo><mi>G</mi><mo stretchy=\"false\">)</mo><mi>T</mi></mrow></msqrt><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\inf_\\pi\\sup_{c_{1:T},P}\\mathbb E_{\\pi,P}\\sum_{t=1}^T(\\max_a\\mu_{c_t,a}-\\mu_{c_t,a_t})= \\widetilde\\Theta\\!\\left(\\sqrt{\\beta_M(G)T}\\right)</annotation></semantics></math>",
+    "meaning": "For every known strongly observable graph and T≥β_M(G)^3, can a learner attain this rate, with only logarithmic factors in T, M and K, when visits to a context can be arbitrarily interleaved and the reward means are unknown? The supremum is over deterministic context sequences and all reward-table laws. Independence across rounds is an explicit convention for the stochastic model, with arbitrary within-table dependence. Computational cost is unrestricted. The displayed equality is an editorial formulation of the authors' upper–lower bound gap.",
+    "page": 9,
+    "paper": "contextgraphmas",
+    "progress": [
+      {
+        "id": "FRL-412-E1",
+        "note": "The lower bound scales as the square root of β_M(G)T. An efficient algorithm matches that rate up to logs when every context appears in a single contiguous block.",
+        "page": 3,
+        "paper": "contextgraphmas",
+        "where": "Theorems 1.1 and 1.3"
+      },
+      {
+        "id": "FRL-412-E2",
+        "note": "For unrestricted context sequences, the known upper bound replaces β_M(G) by the minimum of the graph's maximum acyclic subgraph size and the largest union of M disjoint independent sets ignoring between-set directions.",
+        "page": 3,
+        "paper": "contextgraphmas",
+        "where": "Theorem 1.4"
+      },
+      {
+        "id": "FRL-412-E3",
+        "note": "The original lower bound is met up to logs for undirected graphs or transitively closed directed graphs even with returning contexts.",
+        "page": 4,
+        "paper": "contextgraphmas",
+        "where": "Corollary 1.5"
+      },
+      {
+        "id": "FRL-412-E4",
+        "note": "Under independent identically distributed contexts of unknown law, a new algorithm obtains expected regret of order √(α(G)T) up to logarithms, including obliviously adversarial losses. The authors provide a Lean development for their theorem.",
+        "page": 10,
+        "paper": "crossgraphiid",
+        "where": "Theorem 1 (Formal), stochastic-context model"
+      }
+    ],
+    "related": [
+      "FRL-109",
+      "FRL-322",
+      "FRL-410",
+      "FRL-411"
+    ],
+    "revision": 1,
+    "setup": "There are K≥2 actions, M≥1 contexts and T rounds. The learner knows a directed graph G on the actions. Each vertex either has a self-loop or receives edges from every other vertex. An arbitrary context sequence c₁,…,c_T is fixed in advance and revealed one at a time. Rewards are independent identically distributed [0,1]^{M×K} tables with unknown mean μ. After seeing c_t the learner chooses a_t, earns its reward at context c_t. Its feedback consists of all entries of the current table for every context and every action to which a_t has an edge. Let β_M(G) be the maximum Σ_c |I_c| over M pairwise disjoint independent vertex sets, possibly empty, with no directed edge from I_i to I_j for i strictly below j. Independence means no edge between distinct vertices in either direction.",
+    "status": "Open question",
+    "tex": "\\inf_\\pi\\sup_{c_{1:T},P}\\mathbb E_{\\pi,P}\\sum_{t=1}^T(\\max_a\\mu_{c_t,a}-\\mu_{c_t,a_t})= \\widetilde\\Theta\\!\\left(\\sqrt{\\beta_M(G)T}\\right)",
+    "title": "Can cross-learning attain the same graph-dependent rate when contexts return?",
+    "topic": "Exploration",
+    "where": "Section 4.3, gap between upper and lower bounds",
+    "year": 2024
+  },
+  "source_versions": {
+    "contextgraphmas": "2024-12",
+    "crossgraphiid": "2026-07-27"
+  },
+  "sources": {
+    "contextgraphmas": {
+      "authors": [
+        "Yuxiao Wen",
+        "Yanjun Han",
+        "Zhengyuan Zhou"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 24,
+      "sha256": "c129093ee0da05333916fdd1ee96b266c209b37dd057a6fa146ae51b189c56e9",
+      "title": "Stochastic contextual bandits with graph feedback: from independence number to MAS number",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/7659d52f74f46dabf53f221a92bc97ab-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "crossgraphiid": {
+      "authors": [
+        "Ruiyuan Huang",
+        "Zengfeng Huang"
+      ],
+      "edition": "arXiv 2502.04678v2",
+      "pages": 24,
+      "sha256": "84a8205a5f7fb0fc5ecc21c172d36cf9b0cdfa37483561f7c59814d4a047c2f5",
+      "title": "Nearly Tight Bounds for Cross-Learning Contextual Bandits with Graphical Feedback",
+      "url": "https://arxiv.org/pdf/2502.04678v2",
+      "year": 2026
+    }
+  }
+}

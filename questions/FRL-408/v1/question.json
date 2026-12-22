@@ -1,0 +1,107 @@
+{
+  "context": {
+    "label": "Original quantitative formulation · November 2022 preprint, p. 6",
+    "url": "https://arxiv.org/pdf/2211.08997v1#page=6"
+  },
+  "edition": "2026.15",
+  "posed": "2022-11-16",
+  "question": {
+    "boundary": "Observing the hidden state, supplying the memory dynamics, or competing against a horizon-specific optimum changes the model or comparator.",
+    "id": "FRL-408",
+    "lead": "A decision may affect rewards for many subsequent rounds through an unobserved dynamical state. How much harder does learning become as those effects take longer to decay?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><msub><mi>R</mi><mi>T</mi></msub><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mrow><mo fence=\"true\">(</mo><mfrac><mrow><mi>d</mi><msqrt><mi>T</mi></msqrt></mrow><msqrt><mrow><mn>1</mn><mo>−</mo><mover accent=\"true\"><mi>ρ</mi><mo>ˉ</mo></mover></mrow></msqrt></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mover accent=\"true\"><mi>ρ</mi><mo>ˉ</mo></mover><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow></mfrac><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\mathbb E R_T\\le\\widetilde O\\left(\\frac{d\\sqrt T}{\\sqrt{1-\\bar\\rho}}+\\frac{1}{(1-\\bar\\rho)^2}\\right)</annotation></semantics></math>",
+    "meaning": "Can a learner given T and these bounds attain the displayed expected-regret rate uniformly in T, d, undisclosed hidden order n and ρ̄, with the other bounds held fixed? Only logarithmic factors in T, d and the reciprocal spectral gap may be suppressed. The source defines the learner’s policy to be deterministic and observation-based. The exponent one half is the quantitative target suggested by Remark 3.1, with the published transient allowance retained. The state cap follows Assumption 2.2. Holding all other constants fixed as d, n and ρ̄ vary is an editorial uniformity convention. The authors’ lower-bound construction has Gaussian state noise and dimension-dependent action and reward-vector norm bounds, making sharpness in this normalized class a separate question.",
+    "page": 6,
+    "paper": "mussidynamicbandits",
+    "progress": [
+      {
+        "id": "FRL-408-E1",
+        "note": "DynLin-UCB persists with a chosen action until approximately steady reward. The stated expected-regret upper bound has leading terms dσ√T/(1−ρ̄) and √(dT)/(1−ρ̄)^(3/2) up to logs, plus a transient of order (1−ρ(M))⁻².",
+        "page": 5,
+        "paper": "mussidynamicbandits",
+        "where": "Theorem 3.2"
+      },
+      {
+        "id": "FRL-408-E2",
+        "note": "The authors state a lower bound of order d√(T/(1−ρ(M))) for sufficiently large T, even with state observation. The construction uses Gaussian state noise and norm bounds growing with dimension. It motivates the target exponent without establishing a lower bound in the fixed-cap class.",
+        "page": 4,
+        "paper": "mussidynamicbandits",
+        "where": "Theorem 2.2; proof, pp. 13–16; state-bound caveat, p. 3 n. 4"
+      },
+      {
+        "id": "FRL-408-E3",
+        "note": "Block optimism gives expected square-root-time regret in a related hidden linear dynamical system with bilinear rewards and a finite-horizon open-loop comparator. Its stated stability and dimension factors are larger than the target here.",
+        "page": 7,
+        "paper": "hwangblockoptimism",
+        "where": "Theorem 1; model comparison, p. 3"
+      },
+      {
+        "id": "FRL-408-E4",
+        "note": "For linear bandits with a known bounded finite-memory map, the reported high-probability regret is Õ(dRS(M+1)+σd√T), with R and S norm bounds and M the known memory length. The memory dynamics are a supplied function of the last M actions.",
+        "page": 8,
+        "paper": "liubellmancentric",
+        "where": "Theorem 1 and model on p. 4, with Theorem 2 on p. 9"
+      }
+    ],
+    "related": [
+      "FRL-167",
+      "FRL-168",
+      "FRL-407",
+      "FRL-409"
+    ],
+    "revision": 1,
+    "setup": "A dynamical linear bandit has hidden xₜ∈ℝⁿ and actions uₜ in a supplied nonempty compact subset U of ℝᵈ. A deterministic policy chooses uₜ using past inputs and outputs, sees yₜ=ωᵀxₜ+θᵀuₜ+ηₜ, then xₜ₊₁=Mxₜ+Buₜ+εₜ. The matrices, reward coefficients, state and n are unknown. Conditional on the full past and current action, the two noises are independent, centered and σ²-subgaussian in every unit direction. The state norm is almost surely bounded for all policies. The learner receives fixed upper bounds on the state, action, B, ω and θ norms and on the noise scale σ. It also receives C≥1 and ρ̄ in [0,1) with ‖Mʲ‖₂≤Cρ(M)ʲ for every integer j≥0 and ρ(M)≤ρ̄. Put h=θ+Bᵀ(I−M)⁻ᵀω and assume |hᵀu|≤1 for all u∈U. With J*=maxᵤ hᵀu, regret is R_T=TJ*−Σ_{t=1}^T yₜ over T rounds.",
+    "status": "Open question",
+    "tex": "\\mathbb E R_T\\le\\widetilde O\\left(\\frac{d\\sqrt T}{\\sqrt{1-\\bar\\rho}}+\\frac{1}{(1-\\bar\\rho)^2}\\right)",
+    "title": "Can a learner handle slow hidden reward dynamics with only square-root stability cost?",
+    "topic": "Partial observability",
+    "where": "Remark 3.1 following Theorem 3.2",
+    "year": 2022
+  },
+  "source_versions": {
+    "hwangblockoptimism": "2026-10-01",
+    "liubellmancentric": "2026-10-05",
+    "mussidynamicbandits": "2023-07"
+  },
+  "sources": {
+    "hwangblockoptimism": {
+      "authors": [
+        "Taehyun Hwang",
+        "Hyunjun Choi",
+        "Heesang Ann",
+        "Min-hwan Oh"
+      ],
+      "edition": "arXiv 2610.00911v1",
+      "pages": 31,
+      "sha256": "f28b96addd59ed88f9c0c8dce0de80e0c29e2aef148756b261ebca99ebca2bd5",
+      "title": "Block Optimism for Nonstationary Bandits with Latent Linear Dynamics",
+      "url": "https://arxiv.org/pdf/2610.00911v1",
+      "year": 2026
+    },
+    "liubellmancentric": {
+      "authors": [
+        "Jingyuan Liu",
+        "Huiwen Jia"
+      ],
+      "edition": "arXiv 2610.05659v1",
+      "pages": 51,
+      "sha256": "095f01e5f587dd050e252a88b56c047dafe5c4890116d05cb03995d345e8f831",
+      "title": "Bellman-Centric Learning: Near-Optimal Regret for Linear Bandits with Memory",
+      "url": "https://arxiv.org/pdf/2610.05659v1",
+      "year": 2026
+    },
+    "mussidynamicbandits": {
+      "authors": [
+        "Marco Mussi",
+        "Alberto Maria Metelli",
+        "Marcello Restelli"
+      ],
+      "edition": "ICML 2023",
+      "pages": 25,
+      "sha256": "938d50c2fe147190bdd5943bd284b830cf8600d5457ac191250d6b46122544b7",
+      "title": "Dynamical Linear Bandits",
+      "url": "https://proceedings.mlr.press/v202/mussi23a/mussi23a.pdf",
+      "year": 2023
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "edition": "2026.15",
+  "posed": "2024-02",
+  "question": {
+    "boundary": "The target concerns changing comparator policies, fixed transition dynamics and full loss feedback. Other questions concern changing transition kernels or losses observed only along the trajectory.",
+    "id": "FRL-386",
+    "lead": "A learner can observe its trajectory and see the full loss table after each episode, even though it has to estimate the dynamics. Can its regret keep the optimal state dependence while tracking an arbitrary sequence of comparator policies?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>D</mi><mi>K</mi></msub><mtext> </mtext><mo>≤</mo><mtext> </mtext><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msqrt><mrow><mi>H</mi><mi>S</mi><mi>A</mi><mi>T</mi></mrow></msqrt><mo>+</mo><msqrt><mrow><mi>T</mi><mo stretchy=\"false\">(</mo><mi>H</mi><mo>+</mo><mi>V</mi><mo stretchy=\"false\">)</mo></mrow></msqrt><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">D_K\\ \\le\\ \\widetilde O\\!\\left(\\sqrt{HSAT}+\\sqrt{T(H+V)}\\right)</annotation></semantics></math>",
+    "meaning": "For every failure probability δ in (0,1), can a single algorithm achieve the displayed upper bound with probability at least 1−δ for arbitrary loss tables and comparator sequences, without knowing V? The authors identify an extra square-root factor in S in the first term of the upper bound relative to their lower bound. The tilde permits logarithmic factors in the model parameters and 1/δ.",
+    "page": 5,
+    "paper": "dynamictabular",
+    "progress": [
+      {
+        "id": "FRL-386-E1",
+        "note": "The reported high-probability upper bound has first term S times the square root of HAT. The lower bound has first term the square root of HSAT. Their second term has the desired dependence on comparator occupancy variation.",
+        "page": 5,
+        "paper": "dynamictabular",
+        "where": "Theorems 2 and 3"
+      },
+      {
+        "id": "FRL-386-E2",
+        "note": "With known transitions and full loss information, a comparator-adaptive algorithm achieves the square root of T(H+V) up to logarithms, with corresponding lower bounds.",
+        "page": 4,
+        "paper": "dynamicmdps",
+        "where": "Theorems 1 and 2"
+      },
+      {
+        "id": "FRL-386-E3",
+        "note": "The later linear-mixture result eliminates the extra state factor in its feature-dependent dynamic regret bound. Its leading term scales linearly with the feature dimension, which can be large for arbitrary tabular kernels.",
+        "page": 10,
+        "paper": "dynamicmixture",
+        "where": "Theorem 1 and Remark 5"
+      },
+      {
+        "id": "FRL-386-E4",
+        "note": "This bandit-feedback preprint gives a leading term H√(SAK), up to logs, where K is the episode count, and a large additive term polynomial in the model dimensions. It competes with one fixed policy.",
+        "page": 9,
+        "paper": "liordinarybandit",
+        "where": "Theorem 5.1"
+      }
+    ],
+    "related": [
+      "FRL-169",
+      "FRL-287",
+      "FRL-384",
+      "FRL-385"
+    ],
+    "revision": 1,
+    "setup": "Consider K episodes of a loop-free tabular MDP with H transitions per episode, S states in H+1 disjoint layers, A actions and fixed, unique initial and terminal states. The unknown transition kernel is fixed across episodes. At the start of episode k the environment chooses a loss table ℓ_k in [0,1] simultaneously with the learner's selection of a randomized Markov policy π_k. The learner samples a trajectory and observes the entire loss table at the end. Write q_k^c(s,a) for the visitation probability of each state-action pair under a comparator policy π_k^c and the true kernel. Let V=Σ_{k=2}^K ||q_k^c−q_{k−1}^c||_1 and T=KH. Define D_K as the cumulative difference between the expected episode losses under the learner's policies and under this comparator sequence. The comparator sequence may be chosen in hindsight.",
+    "status": "Open question",
+    "tex": "D_K\\ \\le\\ \\widetilde O\\!\\left(\\sqrt{HSAT}+\\sqrt{T(H+V)}\\right)",
+    "title": "Can a tabular learner track a changing policy at the optimal state-count rate?",
+    "topic": "Learning theory",
+    "where": "Remark 4 in The Tabular MDP Case (printed p. 13576)",
+    "year": 2024
+  },
+  "source_versions": {
+    "dynamicmdps": "2022-07",
+    "dynamicmixture": "2024-12",
+    "dynamictabular": "2024-02",
+    "liordinarybandit": "2026-11-26"
+  },
+  "sources": {
+    "dynamicmdps": {
+      "authors": [
+        "Peng Zhao",
+        "Long-Fei Li",
+        "Zhi-Hua Zhou"
+      ],
+      "edition": "ICML 2022",
+      "pages": 30,
+      "sha256": "39914466505b0fc64856c0354c8dbba7ddc9fb228b64fd9bb399627ed30800f5",
+      "title": "Dynamic Regret of Online Markov Decision Processes",
+      "url": "https://proceedings.mlr.press/v162/zhao22c/zhao22c.pdf",
+      "year": 2022
+    },
+    "dynamicmixture": {
+      "authors": [
+        "Long-Fei Li",
+        "Peng Zhao",
+        "Zhi-Hua Zhou"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 26,
+      "sha256": "fbbb10114e19ae55d31d7c2ab7f6bde565ee340903e3d06433051ef10121690d",
+      "title": "Near-Optimal Dynamic Regret for Adversarial Linear Mixture MDPs",
+      "url": "https://papers.neurips.cc/paper_files/paper/2024/file/656678aa961a99a6a3d59bfbf88daf77-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "dynamictabular": {
+      "authors": [
+        "Long-Fei Li",
+        "Peng Zhao",
+        "Zhi-Hua Zhou"
+      ],
+      "edition": "AAAI 2024",
+      "pages": 9,
+      "sha256": "dfa7d4715e5e23b48158b69cda792638815c6877d145fc5ae2774655f1e1e05e",
+      "title": "Dynamic Regret of Adversarial MDPs with Unknown Transition and Linear Function Approximation",
+      "url": "https://www.pengzhao-ml.com/publication/AAAI%2724_linearMixture.pdf",
+      "year": 2024
+    },
+    "liordinarybandit": {
+      "authors": [
+        "Mingyi Li",
+        "Taira Tsuchiya"
+      ],
+      "edition": "arXiv 2611.36511v1",
+      "pages": 55,
+      "sha256": "63f855711ab7d5caaa133b006daeef223bff97b01283cf4789958c967a378611",
+      "title": "Minimax Optimal Regret Bound for Adversarial MDPs with Unknown Transitions",
+      "url": "https://arxiv.org/pdf/2611.36511v1",
+      "year": 2026
+    }
+  }
+}

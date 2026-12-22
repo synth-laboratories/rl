@@ -1,0 +1,118 @@
+{
+  "context": {
+    "label": "Original formulation · 2021 preprint, p. 2",
+    "url": "https://arxiv.org/pdf/2109.14429v1#page=2"
+  },
+  "edition": "2026.15",
+  "posed": "2021-09-29",
+  "question": {
+    "boundary": "Degenerate optimal feedback, an unknown state matrix, or a neighborhood shrinking with T gives a different regret question.",
+    "id": "FRL-405",
+    "lead": "If the state matrix is known and the optimal feedback naturally excites every control direction, regret can grow logarithmically in time. Jedra and Proutiere conjecture sharp scaling in the state and input dimensions as well.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi mathvariant=\"normal\">lim inf</mi><mo>⁡</mo></mrow><mrow><mi>T</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mfrac><mrow><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mi>π</mi></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mo stretchy=\"false\">(</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>B</mi><mo separator=\"true\">,</mo><msub><mi>K</mi><mn>0</mn></msub><mo stretchy=\"false\">)</mo><mo>∈</mo><msub><mi mathvariant=\"script\">C</mi><mrow><mi>d</mi><mo separator=\"true\">,</mo><mi>m</mi></mrow></msub></mrow></munder><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><msub><mi>R</mi><mi>T</mi></msub><mo stretchy=\"false\">(</mo><mi>π</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo></mrow><mrow><mi>log</mi><mo>⁡</mo><mi>T</mi></mrow></mfrac><mo>≥</mo><mfrac><mrow><mi>c</mi><mtext> </mtext><mi>d</mi><mo stretchy=\"false\">(</mo><mi>d</mi><mo>+</mo><mi>m</mi><mo stretchy=\"false\">)</mo></mrow><mrow><mo stretchy=\"false\">[</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>e</mi><mi>d</mi><mi>m</mi><mo stretchy=\"false\">)</mo><msup><mo stretchy=\"false\">]</mo><mi>q</mi></msup></mrow></mfrac></mrow><annotation encoding=\"application/x-tex\">\\liminf_{T\\to\\infty}\\frac{\\inf_\\pi\\sup_{(A,B,K_0)\\in\\mathcal C_{d,m}}\\mathbb E[R_T(\\pi)]}{\\log T}\\ge\\frac{c\\,d(d+m)}{[\\log(edm)]^q}</annotation></semantics></math>",
+    "meaning": "Do some absolute positive constants C, μ and c and q≥0 give the inequality for all sufficiently large d and every 1≤m≤d? This asks about the conjectured dimension dependence in the asymptotic minimax logarithmic coefficient. The noise law, cost normalization, uniform condition bounds, and taking T to infinity first are editorial choices. The infimum is over causal policies which may use T, A and K0.",
+    "page": 2,
+    "paper": "jedraminimal",
+    "progress": [
+      {
+        "id": "FRL-405-E1",
+        "note": "When A is given and K*K*ᵀ is uniformly positive definite, expected regret grows at most as log²(T), with a polynomial system- and dimension-dependent coefficient.",
+        "page": 2,
+        "paper": "cassellogcontrol",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-405-E2",
+        "note": "The certainty-equivalent learner improves this to a leading term of order d(d+m) log(T) up to dimension logarithms and fixed system factors, plus a horizon-independent term.",
+        "page": 5,
+        "paper": "jedraminimal",
+        "where": "Theorem 3"
+      },
+      {
+        "id": "FRL-405-E3",
+        "note": "Under controller identifiability, nonsingular A and a nonzero optimal-gain derivative, sufficiently small fixed neighborhoods about a known nominal model have matching logarithmic local minimax regret. The comparison constants depend on that model.",
+        "page": 9,
+        "paper": "liuidentcontrol",
+        "where": "Corollary 3"
+      },
+      {
+        "id": "FRL-405-E4",
+        "note": "A structured certainty-equivalent learner with a supplied dynamics basis and excitation condition gives logarithm-squared expected regret at zero misspecification, with polynomial dimension and system factors.",
+        "page": 7,
+        "paper": "leestructuredcontrol",
+        "where": "Theorem 3"
+      }
+    ],
+    "related": [
+      "FRL-056",
+      "FRL-104",
+      "FRL-403",
+      "FRL-404"
+    ],
+    "revision": 1,
+    "setup": "Observe one trajectory x(t+1)=Ax(t)+Bu(t)+w(t), starting from x(0)=0, with d state coordinates, m control coordinates, 1≤m≤d, and iid N(0,I_d) noise. A is revealed and B is unknown. The cost is ||x(t)||²+||u(t)||². For each instance give the learner a stabilizing gain K0. Let K* and P* be the optimal stationary feedback gain and Riccati matrix. Fix dimension-independent constants C≥1 and μ in (0,1] and require ||A||, ||B||, ||K0||, ||P*||, and Σ_{j≥0}||(A+BK0)^j|| ≤ C, with λ_min(K*K*ᵀ)≥μ². Call this class C_(d,m). The learner chooses controls causally, knows the fixed bounds C and μ, and is given the actual A and K0. Define R_T as the cumulative cost over t=0,…,T−1 minus T times the true optimal infinite-horizon average cost.",
+    "status": "Conjecture",
+    "tex": "\\liminf_{T\\to\\infty}\\frac{\\inf_\\pi\\sup_{(A,B,K_0)\\in\\mathcal C_{d,m}}\\mathbb E[R_T(\\pi)]}{\\log T}\\ge\\frac{c\\,d(d+m)}{[\\log(edm)]^q}",
+    "title": "Does logarithmic control regret need a quadratic dimension factor when the state matrix is known?",
+    "topic": "Learning theory",
+    "where": "Introduction, Scenario III",
+    "year": 2021
+  },
+  "source_versions": {
+    "cassellogcontrol": "2020-07",
+    "jedraminimal": "2022-03",
+    "leestructuredcontrol": "2024-07",
+    "liuidentcontrol": "2026-09-29"
+  },
+  "sources": {
+    "cassellogcontrol": {
+      "authors": [
+        "Asaf Cassel",
+        "Alon Cohen",
+        "Tomer Koren"
+      ],
+      "edition": "ICML 2020",
+      "pages": 10,
+      "sha256": "d6c37fb99641491c198bc3d243a9ab03c9f230582bf44ee7c264854b5358a404",
+      "title": "Logarithmic Regret for Learning Linear Quadratic Regulators Efficiently",
+      "url": "https://proceedings.mlr.press/v119/cassel20a/cassel20a.pdf",
+      "year": 2020
+    },
+    "jedraminimal": {
+      "authors": [
+        "Yassir Jedra",
+        "Alexandre Proutiere"
+      ],
+      "edition": "AISTATS 2022",
+      "pages": 88,
+      "sha256": "a52b76e253bf2e7bfabee7a061afc00b7b23d177fe32beb6bda54a144579a7d0",
+      "title": "Minimal Expected Regret in Linear Quadratic Control",
+      "url": "https://proceedings.mlr.press/v151/jedra22a/jedra22a.pdf",
+      "year": 2022
+    },
+    "leestructuredcontrol": {
+      "authors": [
+        "Bruce D. Lee",
+        "Anders Rantzer",
+        "Nikolai Matni"
+      ],
+      "edition": "L4DC 2024",
+      "pages": 13,
+      "sha256": "693aea46aa6fc66898ec79b5dda03889c3d5ae521057cbc0df22e8621089042a",
+      "title": "Nonasymptotic Regret Analysis of Adaptive Linear Quadratic Control with Model Misspecification",
+      "url": "https://proceedings.mlr.press/v242/lee24a/lee24a.pdf",
+      "year": 2024
+    },
+    "liuidentcontrol": {
+      "authors": [
+        "Zhaobo Liu"
+      ],
+      "edition": "arXiv 2609.37063v1",
+      "pages": 35,
+      "sha256": "443ce907cef920b7856634cf88fe15c19f5ee9a2a28af6a8afbf9a6b653c04e7",
+      "title": "Controller Identifiability: The Boundary Between Logarithmic and Square-Root Local Minimax Regret in Structured Adaptive LQR",
+      "url": "https://arxiv.org/pdf/2609.37063v1",
+      "year": 2026
+    }
+  }
+}

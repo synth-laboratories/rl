@@ -1,0 +1,105 @@
+{
+  "context": {
+    "label": "Original formulation · November 2025 preprint, p. 9",
+    "url": "https://arxiv.org/pdf/2511.08097v1#page=9"
+  },
+  "edition": "2026.15",
+  "posed": "2025-11-11",
+  "question": {
+    "boundary": "The fixed rolling horizon and the stationary LP terminal potential define the policy studied here. The proven block schedule permits the horizon to decrease within each block.",
+    "id": "FRL-378",
+    "lead": "Repeatedly solving a short planning problem can allocate effort among many heterogeneous processes. How long must the planner look ahead as the system grows?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><mtext> </mtext><mi>τ</mi><mo stretchy=\"false\">(</mo><mi>ϵ</mi><mo separator=\"true\">,</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>α</mi><mo separator=\"true\">,</mo><mi>k</mi><mo separator=\"true\">,</mo><mi>ρ</mi><mo stretchy=\"false\">)</mo><mo>≥</mo><mn>1</mn><mo>:</mo><mspace width=\"1em\"/><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mi>x</mi></munder><mtext> </mtext><mi mathvariant=\"normal\">∣</mi><msub><mi>C</mi><mrow><mi>τ</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>−</mo><msub><mi>C</mi><mi>τ</mi></msub><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">∣</mi><mo>≤</mo><mi>ϵ</mi></mrow><annotation encoding=\"application/x-tex\">\\exists\\ \\tau(\\epsilon,d,\\alpha,k,\\rho)\\ge1:\\quad\\sup_x\\,|C_{\\tau+1}(x)-C_\\tau(x)|\\le\\epsilon</annotation></semantics></math>",
+    "meaning": "For every ε greater than zero, can the same integer τ be chosen uniformly over all arm counts and models with these parameter bounds? For each model allow any fixed normalized flow multiplier satisfying the bound and dual inequality in the setup. This uniformity over multiplier choices is an editorial convention. The increment is the sufficient horizon criterion of Lemma 15 used to prove the fixed-horizon LP-update guarantee, with the planning horizon taken one step later. The authors conjecture that the required planning horizon depends only on the displayed parameters.",
+    "page": 14,
+    "paper": "narasimhagast",
+    "progress": [
+      {
+        "id": "FRL-378-E1",
+        "note": "For each system and tolerance ε, a fixed horizon τ yields a per-arm loss of at most ε plus O(τ/√N) and rounding error. The proof uses Dini’s theorem for uniform convergence over starting distributions within that system.",
+        "page": 13,
+        "paper": "narasimhagast",
+        "where": "Theorem 5"
+      },
+      {
+        "id": "FRL-378-E2",
+        "note": "Restarting a finite planning block of length B/ε and reducing the horizon within that block gives an explicit ε plus O(1/(ε√N)) guarantee, up to rounding. This is a time-varying horizon.",
+        "page": 18,
+        "paper": "narasimhagast",
+        "where": "Theorem 9"
+      },
+      {
+        "id": "FRL-378-E3",
+        "note": "For statistically identical arms, the rolling LP-update policy has a per-arm gap of order ε plus N^{-1/2}, up to rounding, after selecting a sufficiently long planner in the fixed-dimensional mean-field system.",
+        "page": 7,
+        "paper": "gastmpc",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-378-E4",
+        "note": "A policy based on arm-ID reassignment attains O(N^{-1/2}) average-reward loss in fully heterogeneous weakly coupled MDPs with uniformly bounded mixing times for relaxed optimal single-arm policies. This gives a separate algorithmic benchmark.",
+        "page": 8,
+        "paper": "zhangprojection",
+        "where": "Theorem 1"
+      }
+    ],
+    "related": [
+      "FRL-054",
+      "FRL-170",
+      "FRL-377",
+      "FRL-279"
+    ],
+    "revision": 1,
+    "setup": "There are N arms with independent controlled transitions, each of at most d states, known kernels P^n_0,P^n_1 and rewards in [0,1]. At most ⌊αN⌋ arms may be active per round, α∈(0,1). For fixed k≥1 and ρ strictly positive, every row of each k-step action product overlaps every row of the same arm’s all-passive product by at least ρ (sum of entrywise minima). For marginal distributions x and active masses 0≤u≤x with Σ_n||u_n||₁≤αN, set Φ_n(x,u)=(x_n−u_n)P^n_0+u_nP^n_1. Let R be mean stage reward, g* its maximum under Φ(x,u)=x, and ψ(x)=N⁻¹Σ_n μ_n·x_n, using a flow multiplier μ with min μ=0 and ||μ||∞≤(k/ρ)(1+αk/ρ). The multiplier obeys the stationary LP dual inequality g*−R(x,u)+ψ(x)−ψ(Φ(x,u))≥0 for all feasible x,u. Let C_t(x) be the minimum t-step sum of this nonnegative stage cost.",
+    "status": "Conjecture",
+    "tex": "\\exists\\ \\tau(\\epsilon,d,\\alpha,k,\\rho)\\ge1:\\quad\\sup_x\\,|C_{\\tau+1}(x)-C_\\tau(x)|\\le\\epsilon",
+    "title": "Can restless bandit planning use a horizon independent of the number of different arms?",
+    "topic": "Planning",
+    "where": "Section 4.1, Conjecture 1",
+    "year": 2025
+  },
+  "source_versions": {
+    "gastmpc": "2025-07-02",
+    "narasimhagast": "2026-09-01",
+    "zhangprojection": "2025-12"
+  },
+  "sources": {
+    "gastmpc": {
+      "authors": [
+        "Nicolas Gast",
+        "Dheeraj Narasimha"
+      ],
+      "edition": "COLT 2025",
+      "pages": 36,
+      "sha256": "cd817dbeec89c68d107dbe816ea7afd940bed16585b05f0120e8bca49b7bd90b",
+      "title": "Model predictive control is almost optimal for restless bandits",
+      "url": "https://raw.githubusercontent.com/mlresearch/v291/main/assets/gast25a/gast25a.pdf",
+      "year": 2025
+    },
+    "narasimhagast": {
+      "authors": [
+        "Dheeraj Narasimha",
+        "Nicolas Gast"
+      ],
+      "edition": "arXiv 2511.08097v2",
+      "pages": 55,
+      "sha256": "dca21923b8854e6364f67b0358837b6a30ec6e66bb9743b61506a13edc842c06",
+      "title": "Model Predictive Control is almost Optimal for Heterogeneous Restless Multi-armed Bandits",
+      "url": "https://arxiv.org/pdf/2511.08097v2",
+      "year": 2026
+    },
+    "zhangprojection": {
+      "authors": [
+        "Xiangcheng Zhang",
+        "Yige Hong",
+        "Weina Wang"
+      ],
+      "edition": "NeurIPS 2025",
+      "pages": 23,
+      "sha256": "d09a0eb42331cc4f1dadcc9307364349b040ec74d87c26ed080f90009aefcac4",
+      "title": "Projection-based Lyapunov method for fully heterogeneous weakly-coupled MDPs",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/832c9b595f2db0b6c1f4def491a877f8-Paper-Conference.pdf",
+      "year": 2025
+    }
+  }
+}

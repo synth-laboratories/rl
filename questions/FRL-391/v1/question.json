@@ -1,0 +1,96 @@
+{
+  "edition": "2026.15",
+  "posed": "2026-12-12",
+  "question": {
+    "boundary": "The storage measure counts scalar numerical values in the source’s convention, with finite-precision implementation discussed in Remark 4. Learning through ordinary online trajectories adds an exploration requirement.",
+    "id": "FRL-391",
+    "lead": "Learning a near-optimal discounted policy can require storing several value estimates at different scales. Can a learner retain the sample efficiency while using only a constant number of value tables, even for a coarse target accuracy?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∥</mi><msup><mi>V</mi><mo>∗</mo></msup><mo>−</mo><msup><mi>V</mi><mover accent=\"true\"><mi>π</mi><mo stretchy=\"true\">^</mo></mover></msup><msub><mi mathvariant=\"normal\">∥</mi><mi mathvariant=\"normal\">∞</mi></msub><mo>≤</mo><mi>ε</mi><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi>N</mi><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><mi>S</mi><mi>A</mi><msup><mi>H</mi><mn>3</mn></msup><mi mathvariant=\"normal\">/</mi><msup><mi>ε</mi><mn>2</mn></msup><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi>M</mi><mo>=</mo><mi>O</mi><mo stretchy=\"false\">(</mo><mi>S</mi><mi>A</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\|V^*-V^{\\widehat\\pi}\\|_\\infty\\le\\varepsilon,\\qquad N=\\widetilde O(SAH^3/\\varepsilon^2),\\qquad M=O(SA)</annotation></semantics></math>",
+    "meaning": "Can a single model-free algorithm achieve the displayed policy accuracy and query count N with peak storage M? The sample bound may hide logarithms of the problem and confidence parameters. Count ordinary stored values and working scalars throughout learning, including counts, indices and policy data. The universal storage constant must be independent of S, A, ε, δ and H. Encoding an arbitrarily long history in one scalar is outside this storage convention. The unresolved regime includes coarse errors above order √H.",
+    "page": 17,
+    "paper": "luzhangmodelmemory",
+    "progress": [
+      {
+        "id": "FRL-391-E1",
+        "note": "Theorem 1 reports a dyadic value-iteration schedule attaining the desired sample bound throughout the accuracy range with O(SA log(2H)) stored values.",
+        "page": 2,
+        "paper": "luzhangmodelmemory",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-391-E2",
+        "note": "Truncated variance-reduced value iteration uses O(SA) storage and Õ(SA(H³/ε² + H²)) samples and time. It attains the desired sample order when ε is at most of order √H. Its conclusion asks whether the additive H² term in both sample count and runtime can be reduced to H.",
+        "page": 3,
+        "paper": "truncatedvariance",
+        "where": "Theorem 1.1, with the remaining gap discussed in Section 4 on p. 10"
+      },
+      {
+        "id": "FRL-391-E3",
+        "note": "Empirical-model planning attains O(SAH³ log(SA/δ)/ε²) samples throughout the accuracy range using estimated transition probabilities.",
+        "page": 6,
+        "paper": "residualbracketing",
+        "where": "Theorem 4.1"
+      }
+    ],
+    "related": [
+      "FRL-003",
+      "FRL-141",
+      "FRL-389",
+      "FRL-390"
+    ],
+    "revision": 1,
+    "setup": "Consider a finite time-homogeneous MDP with S states, A actions, known deterministic rewards r(s,a) in [0,1], unknown transitions and discount factor γ in (0,1). Let H=1/(1−γ). A generative oracle returns a fresh independent successor sample at any adaptively chosen state-action pair. For every ε in (0,H) and δ in (0,1), the learner must return a deterministic stationary policy whose expected discounted return is within ε of optimal simultaneously from every initial state, with probability at least 1−δ. Use the paper’s stored-scalar workspace convention throughout learning.",
+    "status": "Open question",
+    "tex": "\\|V^*-V^{\\widehat\\pi}\\|_\\infty\\le\\varepsilon,\\qquad N=\\widetilde O(SAH^3/\\varepsilon^2),\\qquad M=O(SA)",
+    "title": "Can discounted reinforcement learning attain its optimal sample rate with linear memory?",
+    "topic": "Learning theory",
+    "where": "Section 6, first open question, discounted case, with Theorem 1 on p. 2 and Section 2 on pp. 4–5",
+    "year": 2026
+  },
+  "source_versions": {
+    "luzhangmodelmemory": "2026-12-12",
+    "residualbracketing": "2026-11-14",
+    "truncatedvariance": "2024-12"
+  },
+  "sources": {
+    "luzhangmodelmemory": {
+      "authors": [
+        "Chenyu Lu",
+        "Zijun Chen",
+        "Zihan Zhang"
+      ],
+      "edition": "arXiv 2612.20059v1",
+      "pages": 24,
+      "sha256": "ee86d319ae67c0e1a72f457c4c10d3f47fc96ebb6ab7f85ffafe6cc25dfd1a58",
+      "title": "Optimal Model-Free Sample Complexity for Time-Homogeneous MDPs",
+      "url": "https://arxiv.org/pdf/2612.20059v1",
+      "year": 2026
+    },
+    "residualbracketing": {
+      "authors": [
+        "Matthew Zurek",
+        "Yudong Chen"
+      ],
+      "edition": "arXiv 2611.19566v1",
+      "pages": 70,
+      "sha256": "6becc01045d0c8114e18dcfec4c7c5e8407795df26ec601635b68b5fea47028a",
+      "title": "Bellman Residual Bracketing: Resolving the Sample Complexity of Discounted and Average-Reward RL",
+      "url": "https://arxiv.org/pdf/2611.19566v1",
+      "year": 2026
+    },
+    "truncatedvariance": {
+      "authors": [
+        "Yujia Jin",
+        "Ishani Karmarkar",
+        "Aaron Sidford",
+        "Jiayi Wang"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 28,
+      "sha256": "e8f4b1779fff1f2ed5eb0af0415706c6f94bcbf4b7e1b417b8e144705ee2b860",
+      "title": "Truncated Variance-Reduced Value Iteration",
+      "url": "https://papers.neurips.cc/paper_files/paper/2024/file/d529b943af3dba734f8a7d49efcb6d09-Paper-Conference.pdf",
+      "year": 2024
+    }
+  }
+}

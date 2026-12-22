@@ -1,0 +1,98 @@
+{
+  "edition": "2026.15",
+  "posed": "2026-03-16",
+  "question": {
+    "boundary": "A rule that changes the gradient estimate, adds forced exploration, or resets the logits between epochs changes the specified learning dynamics.",
+    "id": "FRL-446",
+    "lead": "A log-barrier discourages the policy from neglecting actions. The proven regret rate requires its strength and the learning rate to be set using the training horizon.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><msub><mi>R</mi><mi>T</mi></msub><mo>=</mo><mi>O</mi><mo stretchy=\"false\">(</mo><msup><mi>K</mi><mrow><mn>11</mn><mi mathvariant=\"normal\">/</mi><mn>10</mn></mrow></msup><msup><mi mathvariant=\"normal\">Δ</mi><mrow><mo>−</mo><mn>2</mn><mi mathvariant=\"normal\">/</mi><mn>5</mn></mrow></msup><msup><mi>T</mi><mrow><mn>4</mn><mi mathvariant=\"normal\">/</mi><mn>5</mn></mrow></msup><mo stretchy=\"false\">)</mo><mspace width=\"1em\"/><mtext>for every </mtext><mi>T</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">\\mathbb E R_T=O(K^{11/10}\\Delta^{-2/5}T^{4/5})\\quad\\text{for every }T\\geq1</annotation></semantics></math>",
+    "meaning": "Can one schedule of learning rates and barrier parameters maintain the displayed expected regret bound with a universal implied constant on every eligible bandit, at every deterministic horizon T, without reinitializing the policy? Retaining the fixed-horizon rate of Corollary C.10 from the revised paper is an editorial benchmark for the original v1 anytime question. The predictable schedules, supplied lower gap certificate Δ and uninterrupted recursion specify the interpretation.",
+    "page": 8,
+    "paper": "logbarrierfirst",
+    "progress": [
+      {
+        "id": "FRL-446-E1",
+        "note": "The revised log-barrier recursion attains expected regret of order K^(11/10) Δ^(−2/5) T^(4/5) for supplied horizon T. Both hyperparameters depend on T. The revised conclusion (p. 9) still proposes dynamically tuning the barrier, although it no longer explicitly uses the term anytime.",
+        "page": 33,
+        "paper": "logbarrierrevised",
+        "where": "Corollary C.10"
+      },
+      {
+        "id": "FRL-446-E2",
+        "note": "The worst-case average-iterate sample bound is proportional to ε^(−5). The faster last-iterate rate in Theorem 6.2 requires control of an inverse moment of the probability of the best arm.",
+        "page": 8,
+        "paper": "logbarrierrevised",
+        "where": "Theorem 6.3"
+      },
+      {
+        "id": "FRL-446-E3",
+        "note": "Without the log-barrier, some bandit instances incur polynomial expected regret when a fixed learning rate exceeds a gap-dependent threshold. This lower bound allows tied suboptimal means.",
+        "page": 6,
+        "paper": "banditstepsizes",
+        "where": "Theorem 2"
+      }
+    ],
+    "related": [
+      "FRL-114",
+      "FRL-176",
+      "FRL-271",
+      "FRL-445"
+    ],
+    "revision": 1,
+    "setup": "Consider K≥2 arms with unknown pairwise distinct means r(a). Each round has a fresh reward vector with a fixed joint law on [−1,1]ᴷ, and only the selected reward is observed. Let Δ be a supplied positive lower bound on the smallest pairwise mean difference. Start θ₁=0, draw Aₜ from πₜ=softmax(θₜ), observe Xₜ and update θₜ₊₁=θₜ+αₜ[Xₜ(e_{Aₜ}−πₜ)+ηₜ⁻¹(1−Kπₜ)], where e_a is a coordinate vector. The positive αₜ and ηₜ may be selected using K, Δ, the round number and observations before the round. No terminal round is supplied. Define expected cumulative regret against always selecting the arm of greatest mean.",
+    "status": "Open question",
+    "tex": "\\mathbb E R_T=O(K^{11/10}\\Delta^{-2/5}T^{4/5})\\quad\\text{for every }T\\geq1",
+    "title": "Can log-barrier policy gradient retain its regret bound without a known horizon?",
+    "topic": "Exploration",
+    "where": "§8, conclusion",
+    "year": 2026
+  },
+  "source_versions": {
+    "banditstepsizes": "2025-12",
+    "logbarrierfirst": "2026-03-16",
+    "logbarrierrevised": "2026-05-08"
+  },
+  "sources": {
+    "banditstepsizes": {
+      "authors": [
+        "Dorian Baudry",
+        "Emmeran Johnson",
+        "Simon Vary",
+        "Ciara Pike-Burke",
+        "Patrick Rebeschini"
+      ],
+      "edition": "NeurIPS 2025",
+      "pages": 68,
+      "sha256": "a3aff97fe2179c47fff61cc51453b84a082332e2a205f7fa2268cc68cba73b3d",
+      "title": "Does Stochastic Gradient really succeed for Bandits?",
+      "url": "https://papers.neurips.cc/paper_files/paper/2025/file/a4e683f0ce6b91e7fbdae9d32642d88f-Paper-Conference.pdf",
+      "year": 2025
+    },
+    "logbarrierfirst": {
+      "authors": [
+        "Leonardo Cesani",
+        "Matteo Papini",
+        "Marcello Restelli"
+      ],
+      "edition": "arXiv 2603.15001v1",
+      "pages": 37,
+      "sha256": "7d51f54eb36a9e747e9aae5ff7608033ccdcb56f6e33c1a5d58bb25109a41d66",
+      "title": "How Log-Barrier Helps Exploration in Policy Optimization",
+      "url": "https://arxiv.org/pdf/2603.15001v1",
+      "year": 2026
+    },
+    "logbarrierrevised": {
+      "authors": [
+        "Leonardo Cesani",
+        "Matteo Papini",
+        "Marcello Restelli"
+      ],
+      "edition": "arXiv 2603.15001v2",
+      "pages": 40,
+      "sha256": "790def574da1d81386b518b03766cd2dd3b84535c9a5b71c019605f6b21a3e0c",
+      "title": "How Log-Barrier Helps Exploration in Policy Optimization",
+      "url": "https://arxiv.org/pdf/2603.15001v2",
+      "year": 2026
+    }
+  }
+}

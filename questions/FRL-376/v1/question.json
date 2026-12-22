@@ -1,0 +1,122 @@
+{
+  "context": {
+    "label": "Original formulation · February 2021 preprint, p. 9",
+    "url": "https://arxiv.org/pdf/2102.03400v1#page=9"
+  },
+  "edition": "2026.15",
+  "posed": "2021-02-05",
+  "question": {
+    "boundary": "Observing a total trajectory return, receiving all step rewards, or having a lower bound on positive mean rewards changes the feedback or adaptivity problem.",
+    "id": "FRL-376",
+    "lead": "A learner sees its entire trajectory but has a limited budget for asking what reward it earned at individual steps. Can it exploit sparse rewards even when it does not know how many state-action-stage triples can yield a positive reward?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>T</mi></msub><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msqrt><mrow><mi>S</mi><mi>A</mi><msup><mi>H</mi><mn>3</mn></msup><mi>T</mi></mrow></msqrt><mo>+</mo><msup><mi>H</mi><mn>3</mn></msup><msup><mi>S</mi><mn>2</mn></msup><mi>A</mi><mo>+</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><mrow><mo fence=\"true\">[</mo><mi>H</mi><msqrt><mrow><mi>m</mi><mi mathvariant=\"normal\">/</mi><mi>B</mi><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></msqrt><mo>+</mo><mi>S</mi><mi>A</mi><msup><mi>H</mi><mn>2</mn></msup><mi mathvariant=\"normal\">/</mi><mi>B</mi><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\">]</mo></mrow><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">R_T=\\widetilde O\\!\\left(\\sqrt{SAH^3T}+H^3S^2A+\\sum_{t=1}^T\\left[H\\sqrt{m/B(t)}+SAH^2/B(t)\\right]\\right)</annotation></semantics></math>",
+    "meaning": "Can one anytime learner, knowing S, A, H and δ, satisfy this bound on a single event of probability at least 1−δ for every T ≥ 1, and satisfy the query budget almost surely for every T? The displayed benchmark is the sparsity-sensitive rate in the published Theorem 5. The authors ask for adaptation without the sparsity bound used there. The count m includes all positive-mean triples regardless of magnitude, and logarithmic factors are suppressed.",
+    "page": 9,
+    "paper": "budgetmatching",
+    "progress": [
+      {
+        "id": "FRL-376-E1",
+        "note": "Confidence-budget matching achieves the displayed guarantee when supplied an upper bound on the support size of positive mean rewards. The reward-query threshold depends on this bound. Lemma 22 in arXiv v2 gives the almost-sure cumulative budget property.",
+        "page": 7,
+        "paper": "budgetmatching",
+        "where": "Theorem 5 and Section 5.3 (arXiv v2 pp. 45, 49, 51)"
+      },
+      {
+        "id": "FRL-376-E2",
+        "note": "With every step reward observed, an optimistic model-based algorithm obtains the minimax square-root regret rate up to logarithms without a burn-in term. Its model uses an independently drawn initial state in each episode and has no query constraint.",
+        "page": 5,
+        "paper": "onlinefullrange",
+        "where": "Theorem 1, equation (8)"
+      },
+      {
+        "id": "FRL-376-E3",
+        "note": "A learner that explores first and then queries an expert can produce a near-optimal policy using a number of feedback queries controlled by the reward-class complexity and expert margin. That PAC setting permits an exploration phase before querying and has a margin assumption.",
+        "page": 8,
+        "paper": "activefeedbackkong",
+        "where": "Theorem 2 (continued)"
+      },
+      {
+        "id": "FRL-376-E4",
+        "note": "For a fixed offline pool with retained labels, a greedy reward design reduces a reference-distribution uncertainty potential as the label budget increases. The pool and its coverage are fixed before querying.",
+        "page": 22,
+        "paper": "surelabels",
+        "where": "Appendix D.2, Corollary 1"
+      }
+    ],
+    "related": [
+      "FRL-121",
+      "FRL-139",
+      "FRL-374",
+      "FRL-375"
+    ],
+    "revision": 1,
+    "setup": "Consider an unknown H-stage tabular MDP with S states, A actions, fixed stage-dependent transitions and reward laws on [0,1]. Reward draws are independent of transitions given the visited stage, state and action. At episode t an adversary selects the initial state using the previous history, and the learner observes it and chooses a time-dependent Markov policy. After observing its trajectory, the learner may request the actual individual reward for each visited triple once at unit cost. By query time it learns the nondecreasing positive integer cumulative budget B(t), chosen adaptively without the current hidden reward draws. Through t it may never exceed B(t). Let m count stage-state-action triples with strictly positive mean reward. Neither m nor its support is supplied. Regret R_T sums the policy value gaps at the observed starts.",
+    "status": "Open question",
+    "tex": "R_T=\\widetilde O\\!\\left(\\sqrt{SAH^3T}+H^3S^2A+\\sum_{t=1}^T\\left[H\\sqrt{m/B(t)}+SAH^2/B(t)\\right]\\right)",
+    "title": "Can a learner ration reward queries without knowing reward sparsity?",
+    "topic": "Learning theory",
+    "where": "Section 7, Adaptivity to structure",
+    "year": 2021
+  },
+  "source_versions": {
+    "activefeedbackkong": "2022-11",
+    "budgetmatching": "2021-07",
+    "onlinefullrange": "2025-04-29",
+    "surelabels": "2026-11-08"
+  },
+  "sources": {
+    "activefeedbackkong": {
+      "authors": [
+        "Dingwen Kong",
+        "Lin F. Yang"
+      ],
+      "edition": "NeurIPS 2022",
+      "pages": 16,
+      "sha256": "26066e1544c5c541bcbae2cc23d28bb9599a127cd8c4c90c402ff5a8f3b6d587",
+      "title": "Provably Feedback-Efficient Reinforcement Learning via Active Reward Learning",
+      "url": "https://papers.neurips.cc/paper_files/paper/2022/file/476c289f685e27936aa089e9d53a4213-Paper-Conference.pdf",
+      "year": 2022
+    },
+    "budgetmatching": {
+      "authors": [
+        "Yonathan Efroni",
+        "Nadav Merlis",
+        "Aadirupa Saha",
+        "Shie Mannor"
+      ],
+      "edition": "ICML 2021",
+      "pages": 11,
+      "sha256": "6ff80b2ed5997a929dc0d7e4a9fd87fcf5b3cbd5f47d2e15dfc446f2632d6aa9",
+      "title": "Confidence-Budget Matching for Sequential Budgeted Learning",
+      "url": "https://proceedings.mlr.press/v139/efroni21a/efroni21a.pdf",
+      "year": 2021
+    },
+    "onlinefullrange": {
+      "authors": [
+        "Zihan Zhang",
+        "Yuxin Chen",
+        "Jason D. Lee",
+        "Simon S. Du"
+      ],
+      "edition": "arXiv 2307.13586v4",
+      "pages": 60,
+      "sha256": "e7bfd6e0f3c0bfc8b7f92bb6f148b663bbc43484db271465e2d69a08b96c0d36",
+      "title": "Settling the Sample Complexity of Online Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2307.13586v4",
+      "year": 2025
+    },
+    "surelabels": {
+      "authors": [
+        "Renhao Zhang",
+        "Shreyas Chaudhari",
+        "Bruno Castro da Silva"
+      ],
+      "edition": "arXiv 2611.11091v1",
+      "pages": 27,
+      "sha256": "dc4302aa7171f18fb5977c500f353b640bcdec9e131783880b5ab5cb8d504925",
+      "title": "Uncertainty-Guided Reward Labeling for Reinforcement Learning under Limited Feedback",
+      "url": "https://arxiv.org/pdf/2611.11091v1",
+      "year": 2026
+    }
+  }
+}

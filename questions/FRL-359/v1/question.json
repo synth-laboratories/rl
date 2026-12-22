@@ -1,0 +1,100 @@
+{
+  "edition": "2026.15",
+  "posed": "2026-11-09",
+  "question": {
+    "boundary": "The approximation factor is exactly 1−1/e and the reward feedback is a single selected feasible set per round. Extra evaluations of feasible or infeasible sets change the feedback model.",
+    "id": "FRL-359",
+    "lead": "A learner repeatedly chooses compatible items whose combined benefit has diminishing returns. It only sees the total value each time. Can it learn at a square-root rate when compatibility follows an arbitrary matroid?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msubsup><mi>R</mi><mi>T</mi><mrow><mn>1</mn><mo>−</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>e</mi></mrow></msubsup><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>n</mi><mo separator=\"true\">,</mo><mi>k</mi><mo stretchy=\"false\">)</mo><msqrt><mi>T</mi></msqrt><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">R_T^{1-1/e}\\le \\widetilde O(\\mathrm{poly}(n,k)\\sqrt T)</annotation></semantics></math>",
+    "meaning": "Can the square-root horizon dependence established under a cardinality constraint be attained for every matroid at the same approximation factor, uniformly over all admissible reward sequences, with polynomial dependence on n and k and polylogarithmic factors in T? The source asks for the general-matroid extension. The polynomial dimension dependence is an explicit computational convention because no precise n,k rate is specified in that question.",
+    "page": 12,
+    "paper": "submodsqrt",
+    "progress": [
+      {
+        "id": "FRL-359-E1",
+        "note": "For the uniform cardinality constraint, an exponential-weights algorithm attains order k√(nT log(n/k)) expected approximation regret for arbitrary normalized monotone submodular rewards.",
+        "page": 11,
+        "paper": "submodsqrt",
+        "where": "Theorem 5"
+      },
+      {
+        "id": "FRL-359-E2",
+        "note": "For uniform matroids and monotone rewards, the December preprint gives the smaller of a T^(2/3) bound and a bound independent of T at factor 1−1/e. The same paper’s general-matroid theorem retains the T^(2/3) bound at this factor.",
+        "page": 26,
+        "paper": "feasiblelinear",
+        "where": "Theorem 5.4, part 2"
+      },
+      {
+        "id": "FRL-359-E3",
+        "note": "An oracle-polynomial algorithm for a general matroid uses exactly one feasible value observation per round and attains order n^(1/3)k^(2/3)T^(2/3) up to logarithms at the same approximation factor.",
+        "page": 21,
+        "paper": "matroidexchange",
+        "where": "Theorem 5.11"
+      },
+      {
+        "id": "FRL-359-E4",
+        "note": "For general matroids, feasible linearization attains order (nk²)^(1/3)T^(2/3) at this factor even with unbiased bounded noisy observations and unknown horizon. Exact observations are included.",
+        "page": 29,
+        "paper": "feasiblelinear",
+        "where": "Theorem 5.7"
+      }
+    ],
+    "related": [
+      "FRL-326",
+      "FRL-330",
+      "FRL-356",
+      "FRL-357"
+    ],
+    "revision": 1,
+    "setup": "Let M=(V,I) be a known matroid of rank k on n elements, where k from 2 to n−1. The learner has an independence oracle for M. Before interaction, an oblivious adversary fixes T≥1 functions f_t:2^V→[0,1], each normalized by f_t(∅)=0, nondecreasing and submodular. In each round t the learner chooses an independent set S_t∈I before seeing f_t and receives its exact scalar value f_t(S_t). It may query the independence oracle, but obtains no further reward values. Let R_T^α=α max_{S∈I} Σ_t f_t(S)−E[Σ_t f_t(S_t)], with α=1−1/e and expectation over the learner’s randomness. An eligible randomized algorithm uses arithmetic time and independence-oracle calls polynomial in n,k,T.",
+    "status": "Open question",
+    "tex": "R_T^{1-1/e}\\le \\widetilde O(\\mathrm{poly}(n,k)\\sqrt T)",
+    "title": "Can a bandit attain square-root approximation regret on general matroids?",
+    "topic": "Learning theory",
+    "where": "Section 7, Limitations and Future Work, extension to general matroids",
+    "year": 2026
+  },
+  "source_versions": {
+    "feasiblelinear": "2026-12-16",
+    "matroidexchange": "2026-08-25",
+    "submodsqrt": "2026-11-09"
+  },
+  "sources": {
+    "feasiblelinear": {
+      "authors": [
+        "Christopher John Quinn",
+        "Vaneet Aggarwal"
+      ],
+      "edition": "arXiv 2612.26992v1",
+      "pages": 118,
+      "sha256": "977d82230120dfa2835277d823759d7d81bcf96bdaf5aa3c5966ccdd82202078",
+      "title": "Approximation Regret for Combinatorial Bandits via Feasible Linearizations",
+      "url": "https://arxiv.org/pdf/2612.26992v1",
+      "year": 2026
+    },
+    "matroidexchange": {
+      "authors": [
+        "Zongqi Wan",
+        "Zhijie Zhang"
+      ],
+      "edition": "arXiv 2608.24627v1",
+      "pages": 27,
+      "sha256": "49112d5c9242c3608087a4ba3938464219b00237ba5d6011bc50f8bf7f4c03fb",
+      "title": "Bandit Submodular Maximization under Matroid Constraints: Learning Compressed Exchange Policy",
+      "url": "https://arxiv.org/pdf/2608.24627v1",
+      "year": 2026
+    },
+    "submodsqrt": {
+      "authors": [
+        "Iasonas Nikolaou",
+        "Evimaria Terzi"
+      ],
+      "edition": "arXiv 2611.11808v1",
+      "pages": 31,
+      "sha256": "6f7cf41da85e74cae122bf594b3eefb04c55343634f43cdb6b4d61237241c09b",
+      "title": "Efficient Online Submodular Maximization with Bandit Feedback",
+      "url": "https://arxiv.org/pdf/2611.11808v1",
+      "year": 2026
+    }
+  }
+}

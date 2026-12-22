@@ -1,0 +1,108 @@
+{
+  "context": {
+    "label": "Original formulation · 2020 preprint, p. 8",
+    "url": "https://arxiv.org/pdf/2001.09576v1#page=8"
+  },
+  "edition": "2026.15",
+  "posed": "2020-01-27",
+  "question": {
+    "boundary": "The benchmark uses one scalar action, fixed strongly stable unknown dynamics and the infinite-horizon average-cost comparator.",
+    "id": "FRL-404",
+    "lead": "The leading asymptotic regret rate of adaptive linear quadratic control is known up to logarithmic factors. Simchowitz and Foster ask whether the additional term quadratic in the state-plus-input dimension is unavoidable.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mi>π</mi></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mo stretchy=\"false\">(</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>B</mi><mo stretchy=\"false\">)</mo><mo>∈</mo><msub><mi mathvariant=\"script\">M</mi><mi>d</mi></msub></mrow></munder><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><msub><mi>R</mi><msup><mi>d</mi><mn>2</mn></msup></msub><mo stretchy=\"false\">(</mo><mi>π</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo><mo>≥</mo><mfrac><mrow><mi>c</mi><msup><mi>d</mi><mn>2</mn></msup></mrow><mrow><mo stretchy=\"false\">(</mo><mi>log</mi><mo>⁡</mo><mi>d</mi><msup><mo stretchy=\"false\">)</mo><mi>q</mi></msup></mrow></mfrac></mrow><annotation encoding=\"application/x-tex\">\\inf_{\\pi}\\sup_{(A,B)\\in\\mathcal M_d}\\mathbb E[R_{d^2}(\\pi)]\\ge \\frac{c d^2}{(\\log d)^q}</annotation></semantics></math>",
+    "meaning": "Do dimension-independent constants γ in (0,1), κ≥1, c strictly positive and q≥0 exist such that the inequality holds for all sufficiently large d? The authors ask if their additive quadratic dimension term is unavoidable. Choosing one control input and horizon d² gives a specific test of that term in their strongly stable model. At this horizon their leading square-root time expression grows as d^(3/2). The source gives a high-probability upper bound, while the displayed lower bound uses expected regret. Other horizons remain separate.",
+    "page": 7,
+    "paper": "simchowitznaive",
+    "progress": [
+      {
+        "id": "FRL-404-E1",
+        "note": "For strongly stable nominal instances with nonzero smallest singular value of A, the local expected-regret lower bound scales as the square root of input dimension squared times state dimension times horizon, up to stability and singular-value factors.",
+        "page": 7,
+        "paper": "simchowitznaive",
+        "where": "Corollary 1"
+      },
+      {
+        "id": "FRL-404-E2",
+        "note": "The strongly stable high-probability upper bound has the same leading expression up to logarithms and stability factors, plus an additive term quadratic in state-plus-input dimension.",
+        "page": 7,
+        "paper": "simchowitznaive",
+        "where": "Corollary 2"
+      },
+      {
+        "id": "FRL-404-E3",
+        "note": "A later certainty-equivalent learner gives expected-regret upper bounds. Its refinement for geometrically spaced policy-update times still has a quadratic state-dimension term multiplied by further factors and log(T).",
+        "page": 5,
+        "paper": "jedraminimal",
+        "where": "Theorem 1 and following doubling-schedule bound"
+      },
+      {
+        "id": "FRL-404-E4",
+        "note": "An intrinsic-reward exploration method obtains the square-root time rate up to logs with high probability under its initialization and system assumptions. Its bound leaves early dimension dependence unresolved.",
+        "page": 5,
+        "paper": "bartosincentive",
+        "where": "Theorem IV.1"
+      }
+    ],
+    "related": [
+      "FRL-056",
+      "FRL-104",
+      "FRL-403",
+      "FRL-405"
+    ],
+    "revision": 1,
+    "setup": "Observe a fully observed trajectory x(t+1)=Ax(t)+Bu(t)+w(t) from x(0)=0, with d state coordinates, scalar control u(t), and independent N(0,I_d) noise. Both matrices are unknown, ||B||≤1, and A is (γ,κ)-strongly stable: for an invertible S, ||S||·||S⁻¹||≤κ and ||SAS⁻¹||≤1−γ, all in operator norm, for fixed γ in (0,1) and κ≥1. Zero feedback is a supplied stabilizer. A causal learner can randomize and chooses each control after observing x(t). Its known cost is ||x(t)||²+u(t)². Let R_T be the cumulative cost minus T times the optimal infinite-horizon average cost of the true system. Let M_d be this class at fixed γ,κ. The learner knows the bounds and T=d².",
+    "status": "Open question",
+    "tex": "\\inf_{\\pi}\\sup_{(A,B)\\in\\mathcal M_d}\\mathbb E[R_{d^2}(\\pi)]\\ge \\frac{c d^2}{(\\log d)^q}",
+    "title": "Must one-input LQR incur quadratic early regret in the state dimension?",
+    "topic": "Exploration",
+    "where": "Section 2.3, paragraph after Corollary 2",
+    "year": 2020
+  },
+  "source_versions": {
+    "bartosincentive": "2026-08-21",
+    "jedraminimal": "2022-03",
+    "simchowitznaive": "2020-07"
+  },
+  "sources": {
+    "bartosincentive": {
+      "authors": [
+        "Marcell Bartos",
+        "Bruce D. Lee",
+        "Lenart Treven",
+        "Andreas Krause",
+        "Florian Dörfler",
+        "Melanie N. Zeilinger"
+      ],
+      "edition": "arXiv 2603.28938v2",
+      "pages": 13,
+      "sha256": "19ab8a5a4d5dfd8853662b8a4303d7b18939c13abc03e2a8228340a31672cb51",
+      "title": "Optimistic Online LQR via Intrinsic Rewards",
+      "url": "https://arxiv.org/pdf/2603.28938v2",
+      "year": 2026
+    },
+    "jedraminimal": {
+      "authors": [
+        "Yassir Jedra",
+        "Alexandre Proutiere"
+      ],
+      "edition": "AISTATS 2022",
+      "pages": 88,
+      "sha256": "a52b76e253bf2e7bfabee7a061afc00b7b23d177fe32beb6bda54a144579a7d0",
+      "title": "Minimal Expected Regret in Linear Quadratic Control",
+      "url": "https://proceedings.mlr.press/v151/jedra22a/jedra22a.pdf",
+      "year": 2022
+    },
+    "simchowitznaive": {
+      "authors": [
+        "Max Simchowitz",
+        "Dylan J. Foster"
+      ],
+      "edition": "ICML 2020",
+      "pages": 12,
+      "sha256": "3b0ca0d374a2bae8ef27d7f44ea2872c92d0f5cbc504b4f65b171be74a8c030d",
+      "title": "Naive Exploration is Optimal for Online LQR",
+      "url": "https://proceedings.mlr.press/v119/simchowitz20a/simchowitz20a.pdf",
+      "year": 2020
+    }
+  }
+}

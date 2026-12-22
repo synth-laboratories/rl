@@ -1,0 +1,121 @@
+{
+  "context": {
+    "label": "First explicit horizon-free question · arXiv v2, p. 10",
+    "url": "https://arxiv.org/pdf/2402.12711v2#page=10"
+  },
+  "edition": "2026.15",
+  "posed": "2024-10-31",
+  "question": {
+    "boundary": "A guarantee for a separately returned recommendation or a sum of episode gaps leaves the instantaneous gap of each selected Markov policy uncontrolled.",
+    "id": "FRL-390",
+    "lead": "A low cumulative regret can hide the occasional use of a poor policy very late in training. Can the quality of the policy used in every episode improve at a predictable rate, even when the episodes are arbitrarily long?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi mathvariant=\"normal\">∀</mi><mi>t</mi><mo>≥</mo><mn>1</mn><mo>:</mo><mtext> </mtext><msub><mi mathvariant=\"normal\">Δ</mi><mi>t</mi></msub><mo>≤</mo><mfrac><mrow><mi>C</mi><mo stretchy=\"false\">(</mo><mi>S</mi><mi>A</mi><msup><mo stretchy=\"false\">)</mo><mi>c</mi></msup><msup><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>c</mi></msup><mo stretchy=\"false\">(</mo><mi>e</mi><mi>S</mi><mi>A</mi><mi>H</mi><mi>t</mi><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo></mrow><msqrt><mi>t</mi></msqrt></mfrac><mo fence=\"true\">)</mo></mrow><mo>≥</mo><mn>1</mn><mo>−</mo><mi>δ</mi></mrow><annotation encoding=\"application/x-tex\">\\Pr\\!\\left(\\forall t\\ge1:\\ \\Delta_t\\le\\frac{C(SA)^c\\log^c(eSAHt/\\delta)}{\\sqrt{t}}\\right)\\ge1-\\delta</annotation></semantics></math>",
+    "meaning": "Do there exist an algorithm and universal constants C,c greater than zero for all models, positive integer sizes and horizons, and δ in (0,1)? The same confidence event controls every deployed policy. Its value integrates the selected policy’s stagewise randomization, conditional on that policy itself. The homogeneous model, unit total-return bound, fixed start and unrestricted computation specify a statistical version of the authors’ question.",
+    "page": 10,
+    "paper": "uniformlastiterate",
+    "progress": [
+      {
+        "id": "FRL-390-E1",
+        "note": "Policy elimination achieves an inverse-square-root episode rate in the general model with stage-dependent dynamics and a prefactor S^{3/2} A^{1/2} H^{5/2} before logarithms.",
+        "page": 9,
+        "paper": "uniformlastiterate",
+        "where": "Theorem 5.1"
+      },
+      {
+        "id": "FRL-390-E2",
+        "note": "Stationary-policy exploration achieves cumulative regret of order √(S⁹A³K) up to logarithms without dependence on H in the normalized model.",
+        "page": 2,
+        "paper": "polynomial",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-390-E3",
+        "note": "In the theorem’s stated large-dimension and horizon-divisibility regime, cumulative regret is of order √(SAK) + S⁸A³ up to logarithms independent of H. The proof works in a long-horizon regime.",
+        "page": 15,
+        "paper": "horizonoptimal",
+        "where": "Theorem 3"
+      },
+      {
+        "id": "FRL-390-E4",
+        "note": "Theorem 1.2 constructs normalized-return MDPs requiring regret above the log-free contextual-bandit scale by a factor of order √log m, where m is the construction parameter. The paper expresses the resulting separation in terms of the state count as order √log log log S. This is a cumulative-regret lower bound.",
+        "page": 2,
+        "paper": "contextualseparation",
+        "where": "Theorem 1.2"
+      }
+    ],
+    "related": [
+      "FRL-003",
+      "FRL-141",
+      "FRL-389",
+      "FRL-391"
+    ],
+    "revision": 1,
+    "setup": "Consider an episodic MDP with S states, A actions and known horizon H. A fixed unknown transition kernel and a known nonnegative deterministic reward function are time-homogeneous. Every episode starts at a known state s₀ and total reward is at most one almost surely under every policy. Before episode t, the learner selects a possibly randomized stage-dependent Markov policy πₜ using past observations and private randomness. It executes that policy for one trajectory and observes states, actions and rewards. Let Δₜ = V₁*(s₀) − V₁^{πₜ}(s₀) be the expected-return gap of this selected policy. The learner knows S,A,H and δ, and has no simulator.",
+    "status": "Open question",
+    "tex": "\\Pr\\!\\left(\\forall t\\ge1:\\ \\Delta_t\\le\\frac{C(SA)^c\\log^c(eSAHt/\\delta)}{\\sqrt{t}}\\right)\\ge1-\\delta",
+    "title": "Can every deployed policy meet a horizon-free learning rate?",
+    "topic": "Exploration",
+    "where": "Section 6, second research direction",
+    "year": 2024
+  },
+  "source_versions": {
+    "contextualseparation": "2026-12-15",
+    "horizonoptimal": "2026-07-22",
+    "polynomial": "2022-06",
+    "uniformlastiterate": "2024-12"
+  },
+  "sources": {
+    "contextualseparation": {
+      "authors": [
+        "Yuanlong Chen"
+      ],
+      "edition": "arXiv 2612.21737v2",
+      "pages": 23,
+      "sha256": "4ef6950a0d3481988064ba484ea921f51a4e6f7bec3183cfcffa3412c7b8afc4",
+      "title": "Horizon-free tabular reinforcement learning is harder than contextual bandits",
+      "url": "https://arxiv.org/pdf/2612.21737v2",
+      "year": 2026
+    },
+    "horizonoptimal": {
+      "authors": [
+        "Runlong Zhou",
+        "Zihan Zhang",
+        "Maryam Fazel",
+        "Simon S. Du"
+      ],
+      "edition": "arXiv 2607.19854v1",
+      "pages": 78,
+      "sha256": "431004510744ff746049608f0f9ce53a4942aeabfd9ab205a32c854e9b03500f",
+      "title": "Asymptotically Optimal Regret for Reinforcement Learning without Horizon Dependence",
+      "url": "https://arxiv.org/pdf/2607.19854v1",
+      "year": 2026
+    },
+    "polynomial": {
+      "authors": [
+        "Zihan Zhang",
+        "Xiangyang Ji",
+        "Simon S. Du"
+      ],
+      "edition": "COLT · PMLR 178",
+      "pages": 47,
+      "sha256": "b460730692b3728b0b70cfc2deb0268069462c1714560800360d3fdbd904f456",
+      "title": "Horizon-Free Reinforcement Learning in Polynomial Time: the Power of Stationary Policies",
+      "url": "https://proceedings.mlr.press/v178/zhang22a/zhang22a.pdf",
+      "year": 2022
+    },
+    "uniformlastiterate": {
+      "authors": [
+        "Junyan Liu",
+        "Yunfan Li",
+        "Ruosong Wang",
+        "Lin F. Yang"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 61,
+      "sha256": "64f2824771f7163662df7c0345dbe4da1c4b0890d53a68e089731463bd99550b",
+      "title": "Uniform Last-Iterate Guarantee for Bandits and Reinforcement Learning",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/f15cc4c30e8e5116e1e874e4895b74d0-Paper-Conference.pdf",
+      "year": 2024
+    }
+  }
+}

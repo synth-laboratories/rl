@@ -1,0 +1,120 @@
+{
+  "context": {
+    "label": "Original formulation · 10 June 2022 preprint, p. 6",
+    "url": "https://arxiv.org/pdf/2206.04921v1#page=6"
+  },
+  "edition": "2026.15",
+  "posed": "2022-06-10",
+  "question": {
+    "boundary": "The target is a finite-sample value-estimation bound for complete naturally stopped trajectories with access to the whole target policy. Fixed horizons, artificial discounting and asymptotic covariance limits use different statistical guarantees.",
+    "id": "FRL-383",
+    "lead": "A learner can estimate how costly a fixed goal-reaching policy would be using trajectories collected by another policy. Existing bounds for tasks that end at a random hitting time sum per-state-action standard deviations, and the authors ask whether those contributions can be combined as variances.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∣</mi><mover accent=\"true\"><mi>V</mi><mo stretchy=\"true\">^</mo></mover><mo stretchy=\"false\">(</mo><msub><mi>s</mi><mn>0</mn></msub><mo stretchy=\"false\">)</mo><mo>−</mo><msup><mi>V</mi><mi>π</mi></msup><mo stretchy=\"false\">(</mo><msub><mi>s</mi><mn>0</mn></msub><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">∣</mi><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msqrt><mrow><mfrac><mn>1</mn><mi>n</mi></mfrac><munder><mo>∑</mo><mi>x</mi></munder><mfrac><mrow><msup><mi>d</mi><mi>π</mi></msup><mo stretchy=\"false\">(</mo><mi>x</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo></mrow><mrow><msup><mi>d</mi><mi>μ</mi></msup><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo></mrow></mfrac></mrow></msqrt><mo>+</mo><mfrac><mrow><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>S</mi><mo separator=\"true\">,</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>T</mi><mo separator=\"true\">,</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><msub><mi>d</mi><mi>min</mi><mo>⁡</mo></msub><mo stretchy=\"false\">)</mo></mrow><mi>n</mi></mfrac><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">|\\widehat V(s_0)-V^\\pi(s_0)|\\le\\widetilde O\\!\\left(\\sqrt{\\frac1n\\sum_x\\frac{d^\\pi(x)^2\\sigma^2(x)}{d^\\mu(x)}}+\\frac{\\operatorname{poly}(S,A,T,1/d_{\\min})}{n}\\right)</annotation></semantics></math>",
+    "meaning": "Can a single estimator, given π and δ∈(0,1), attain the displayed error with probability at least 1−δ on every model when n exceeds a fixed polynomial in S,A,T,1/d_min and log(1/δ)? Here T is the largest mean hitting time over both policies and all starts, d_min the least positive dμ(x), and the sum is over pairs with positive target visits. Hidden factors are universal constants and logarithms of the scales, n and 1/δ. The polynomial sample threshold and O(1/n) remainder specify a finite-sample version of the authors’ rate question. Instance scales need not be supplied. Conditional independence of the one-step cost and successor is an explicit convention fixing the conditional variance in the displayed rate.",
+    "page": 5,
+    "paper": "offlinessp",
+    "progress": [
+      {
+        "id": "FRL-383-E1",
+        "note": "A fixed-point estimator with a small added goal-transition probability achieves a high-probability bound whose leading term is the sum of dπ(x)√(σ²(x)/(n dμ(x))) over state-action pairs, plus lower-order terms. The desired leading term combines their squares under one square root.",
+        "page": 5,
+        "paper": "offlinessp",
+        "where": "Theorem 3.1"
+      },
+      {
+        "id": "FRL-383-E2",
+        "note": "For complete fixed-length episodes, tabular marginalized importance sampling attains the analogous summed-variance mean-square accuracy with time-indexed occupancy weights and a lower-order correction. The fixed horizon and its associated layer-specific weights differ from the stationary randomly terminated model.",
+        "page": 4,
+        "paper": "tabularmis",
+        "where": "Theorem 3.1 and Remark 3.2"
+      },
+      {
+        "id": "FRL-383-E3",
+        "note": "Minimax weight learning for absorbing MDPs gives a mean-square bound of order log³(m)/m when the truncation level is sufficiently large and the value and occupancy ratio are realizable. Its constants include function envelopes, coverage and episode-length tail parameters, without the requested local variance coefficient.",
+        "page": 10,
+        "paper": "absorbingweight",
+        "where": "Theorem 4.1 (continues on p. 11)"
+      },
+      {
+        "id": "FRL-383-E4",
+        "note": "On independent complete trajectories of a single-policy Markov reward process, a finite-sample oracle inequality bounds mean-square TD error by the analogous occupancy-weighted efficient variance plus a higher-order error when enough states are covered. Off-policy data remain a separate extension.",
+        "page": 8,
+        "paper": "stoppedtdoracle",
+        "where": "Theorem 1; equation (4), p. 5"
+      }
+    ],
+    "related": [
+      "FRL-012",
+      "FRL-081",
+      "FRL-379",
+      "FRL-380"
+    ],
+    "revision": 1,
+    "setup": "Consider a finite stationary MDP with S nonterminal states, A actions, fixed nonterminal start s₀ and an absorbing zero-cost goal g. At every state-action pair x=(s,a), a fresh bounded cost C∈[0,1] and next state S′ are drawn from their respective kernels, conditionally independently given x. Both the supplied stationary target policy π and the unknown stationary logger μ reach g almost surely from every state. Observe n independent complete μ-trajectories, including the transitions into g. From each possible start, the support of visits under π lies in that under μ. For any x outside g, dᵇ(x) is the expected total number of visits per episode from s₀ under policy b and σ²(x)=Var(C+Vπ(S′)|x). Vπ is the expected total undiscounted cost until g. The model is unknown.",
+    "status": "Open question",
+    "tex": "|\\widehat V(s_0)-V^\\pi(s_0)|\\le\\widetilde O\\!\\left(\\sqrt{\\frac1n\\sum_x\\frac{d^\\pi(x)^2\\sigma^2(x)}{d^\\mu(x)}}+\\frac{\\operatorname{poly}(S,A,T,1/d_{\\min})}{n}\\right)",
+    "title": "Can offline evaluation of goal-reaching policies attain the sharper variance rate?",
+    "topic": "Learning theory",
+    "where": "Section 3, On statistical efficiency (after Theorem 3.1; printed p. 2282)",
+    "year": 2022
+  },
+  "source_versions": {
+    "absorbingweight": "2023-09-05",
+    "offlinessp": "2022-08",
+    "stoppedtdoracle": "2026-10-26",
+    "tabularmis": "2020-08"
+  },
+  "sources": {
+    "absorbingweight": {
+      "authors": [
+        "Fengying Li",
+        "Yuqiang Li",
+        "Xianyi Wu"
+      ],
+      "edition": "arXiv 2301.03183v2",
+      "pages": 36,
+      "sha256": "b2ab61ee023134f42b30a41df5502f32ea91ab6192bd17061762cb22737a8d44",
+      "title": "Minimax Weight Learning for Absorbing MDPs",
+      "url": "https://arxiv.org/pdf/2301.03183v2",
+      "year": 2023
+    },
+    "offlinessp": {
+      "authors": [
+        "Ming Yin",
+        "Wenjing Chen",
+        "Mengdi Wang",
+        "Yu-Xiang Wang"
+      ],
+      "edition": "UAI 2022",
+      "pages": 11,
+      "sha256": "9b16bff7f4067c775c26e867583a02e21bbf504588a6ac893d56222424d20bcc",
+      "title": "Offline Stochastic Shortest Path: Learning, Evaluation and Towards Optimality",
+      "url": "https://proceedings.mlr.press/v180/yin22b/yin22b.pdf",
+      "year": 2022
+    },
+    "stoppedtdoracle": {
+      "authors": [
+        "Wenlong Mou",
+        "Jian Qian"
+      ],
+      "edition": "arXiv 2411.09731v3",
+      "pages": 48,
+      "sha256": "e61b20cad1ace8a9efdb5e355104c7887e297e84166f7a7266ab41c4905afa2b",
+      "title": "Temporal difference learning adapts to incomplete coverage: an oracle inequality over subgraphs",
+      "url": "https://arxiv.org/pdf/2411.09731v3",
+      "year": 2026
+    },
+    "tabularmis": {
+      "authors": [
+        "Ming Yin",
+        "Yu-Xiang Wang"
+      ],
+      "edition": "AISTATS 2020",
+      "pages": 10,
+      "sha256": "f6f5754b91032520c28871401dab01ddd18a1f8d341275f8c1ae35c376c97289",
+      "title": "Asymptotically Efficient Off-Policy Evaluation for Tabular Reinforcement Learning",
+      "url": "https://proceedings.mlr.press/v108/yin20b/yin20b.pdf",
+      "year": 2020
+    }
+  }
+}

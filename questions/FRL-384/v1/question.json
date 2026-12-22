@@ -1,0 +1,118 @@
+{
+  "context": {
+    "label": "Earlier discussion · Victor Boone’s 2024 dissertation, p. 140",
+    "url": "https://victor-boone.github.io/assets/pdf/VBOONE-manuscript-v1.1.pdf#page=140"
+  },
+  "edition": "2026.15",
+  "posed": "2024-11",
+  "question": {
+    "boundary": "Both guarantees concern one learner in the same stochastic model class under the average-gain criterion.",
+    "id": "FRL-384",
+    "lead": "Some environments reward targeted information gathering, while others demand broad exploration. Can one algorithm achieve the best leading regret constant in each fixed model and also protect itself from the worst models at moderate interaction budgets?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi mathvariant=\"normal\">lim sup</mi><mo>⁡</mo></mrow><mrow><mi>T</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mfrac><mrow><msub><mi>R</mi><mi>M</mi></msub><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo></mrow><mrow><mi>log</mi><mo>⁡</mo><mi>T</mi></mrow></mfrac><mo>≤</mo><msup><mi>K</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mi>M</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>R</mi><mi>M</mi></msub><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msqrt><mrow><mi>B</mi><mi>S</mi><mi>A</mi><mi>T</mi></mrow></msqrt><mo>+</mo><mo stretchy=\"false\">(</mo><mi>B</mi><mi>S</mi><mi>A</mi><msup><mo stretchy=\"false\">)</mo><mi>c</mi></msup><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\limsup_{T\\to\\infty}\\frac{R_M(T)}{\\log T}\\le K^*(M),\\qquad R_M(T)\\le\\widetilde O\\!\\left(\\sqrt{BSAT}+(BSA)^c\\right)</annotation></semantics></math>",
+    "meaning": "Can the same anytime learner satisfy both bounds, for every instance and initial state, for every integer T≥1 in the second bound, with a positive universal c and universal constants and logarithmic factors in B,S,A,T? K* is the infimum of the weighted Bellman gaps g*+b*(s)−r(s,a)−P(s,a)b* over nonnegative invariant state-action flows constrained to gather at least one unit of total KL information against every confusing model. Such alternatives belong to the same communicating Bernoulli model class, dominate the true row laws, agree on all pairs recurrent under some gain-optimal policy and share no gain-optimal stationary policy. The authors conjecture incompatibility. The polynomial burn-in, logarithmic factors and span clipped at one specify a weaker editorial target.",
+    "page": 35,
+    "paper": "booneflowlower",
+    "progress": [
+      {
+        "id": "FRL-384-E1",
+        "note": "For learners whose regret on every model grows more slowly than every positive power of time, the asymptotic logarithmic coefficient must account for navigation and information about confusing models.",
+        "page": 10,
+        "paper": "booneflowlower",
+        "where": "Theorem 3"
+      },
+      {
+        "id": "FRL-384-E2",
+        "note": "For weakly communicating models, a priorless version achieves a bias-span minimax leading order when the model’s optimal bias span is at most T^(1/5), plus a lower-order term in time that can be absorbed into polynomial burn-in.",
+        "page": 2,
+        "paper": "boonezhangbias",
+        "where": "Theorem 1 (informal statement)"
+      },
+      {
+        "id": "FRL-384-E3",
+        "note": "ECoE* is reported to attain the exact logarithmic regret coefficient in the Bernoulli strong-product model class. The printed schedule (18) takes the uniformity parameter proportional to 1/log log m and the convexification parameter proportional to 1/log m. This is incompatible with Assumption 6 (A5) on p. 60, which requires the former to be little-o of the latter. The stated proof therefore needs clarification.",
+        "page": 21,
+        "paper": "booneflowupper",
+        "where": "Theorem 7 (claimed bound)"
+      },
+      {
+        "id": "FRL-384-E4",
+        "note": "One anytime algorithm attains both optimal worst-case and exact leading logarithmic expected regret in stochastic multi-armed bandits, the single-state case.",
+        "page": 11,
+        "paper": "klucbswitch",
+        "where": "Theorems 3 and 4"
+      }
+    ],
+    "related": [
+      "FRL-199",
+      "FRL-290",
+      "FRL-385",
+      "FRL-386"
+    ],
+    "revision": 1,
+    "setup": "Consider finite communicating average-reward MDPs M with S states and A actions. Transitions P and Bernoulli means r(s,a) in (0,1) are unknown, and rewards and successors are conditionally independent at each pair x=(s,a). The learner sees one continuing trajectory from any initial state and has no simulator or prior bias-span bound. Write g* for the optimal gain, b* for the optimal bias (the pointwise maximum of the Cesàro biases of gain-optimal stationary policies), B=max(1,span(b*)), and R_M(T)=Tg*−E[∑ₜrₜ] for expected regret. Let K*(M) be the information-and-navigation lower-bound constant of Boone and Maillard’s Theorem 3 in the unrestricted communicating Bernoulli model class.",
+    "status": "Open question",
+    "tex": "\\limsup_{T\\to\\infty}\\frac{R_M(T)}{\\log T}\\le K^*(M),\\qquad R_M(T)\\le\\widetilde O\\!\\left(\\sqrt{BSAT}+(BSA)^c\\right)",
+    "title": "Can a continuing learner attain both exact logarithmic and minimax regret?",
+    "topic": "Exploration",
+    "where": "Section 8, best-of-both-worlds conjecture",
+    "year": 2024
+  },
+  "source_versions": {
+    "booneflowlower": "2025-01-22",
+    "booneflowupper": "2025-05-23",
+    "boonezhangbias": "2024-12",
+    "klucbswitch": "2022-06"
+  },
+  "sources": {
+    "booneflowlower": {
+      "authors": [
+        "Victor Boone",
+        "Odalric-Ambrym Maillard"
+      ],
+      "edition": "arXiv 2501.13013v1",
+      "pages": 52,
+      "sha256": "e6c595dd9827a96811e4ba0c1487f0573bd71d5830f16565128957598edf3b56",
+      "title": "The regret lower bound for communicating Markov Decision Processes",
+      "url": "https://arxiv.org/pdf/2501.13013v1",
+      "year": 2025
+    },
+    "booneflowupper": {
+      "authors": [
+        "Victor Boone"
+      ],
+      "edition": "arXiv 2505.18064v1",
+      "pages": 116,
+      "sha256": "2d8d2fc05447f865e17526a3495dff61646cf93496eb6f8be37fae43ed8df64b",
+      "title": "Asymptotically optimal regret in communicating Markov decision processes",
+      "url": "https://arxiv.org/pdf/2505.18064v1",
+      "year": 2025
+    },
+    "boonezhangbias": {
+      "authors": [
+        "Victor Boone",
+        "Zihan Zhang"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 42,
+      "sha256": "03a71c6ec9cd9d58daa14c633bfc61ac464ad9db3cec991596da6747609e8966",
+      "title": "Achieving Tractable Minimax Optimal Regret in Average Reward MDPs",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/2f0bb736ccc8551ef5bcc9165c2a4d9e-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "klucbswitch": {
+      "authors": [
+        "Aurélien Garivier",
+        "Hédi Hadiji",
+        "Pierre Ménard",
+        "Gilles Stoltz"
+      ],
+      "edition": "JMLR 23(179), 2022",
+      "pages": 66,
+      "sha256": "bbfb90c2af4877142303fe0517a62899c04d5e0d2f066c8af42201eadf1159a8",
+      "title": "KL-UCB-Switch: Optimal Regret Bounds for Stochastic Bandits from Both a Distribution-Dependent and a Distribution-Free Viewpoints",
+      "url": "https://jmlr.org/papers/volume23/20-717/20-717.pdf",
+      "year": 2022
+    }
+  }
+}

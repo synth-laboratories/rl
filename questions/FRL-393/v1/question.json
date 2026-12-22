@@ -1,0 +1,98 @@
+{
+  "edition": "2026.15",
+  "posed": "2026-11-05",
+  "question": {
+    "boundary": "The sampling process is a resettable simulator with one state-action observation per update, including pairs at transient states.",
+    "id": "FRL-393",
+    "lead": "Relative value iteration learns action values for long-run average reward. Can an update of just one table entry at a time achieve the same convergence order as a whole-table update?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><mi mathvariant=\"normal\">sp</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>B</mi><msub><mi>Q</mi><mi>n</mi></msub><mo>−</mo><msub><mi>Q</mi><mi>n</mi></msub><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo stretchy=\"false\">]</mo><mo>=</mo><mi>O</mi><mo stretchy=\"false\">(</mo><msup><mi>n</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\mathbb E[\\operatorname{sp}(BQ_n-Q_n)^2]=O(n^{-1})</annotation></semantics></math>",
+    "meaning": "For every fixed MDP and sampling distribution in this class, can positive constants c and h be chosen, independently of n, so that the bound holds for each fixed finite initialization? The implicit constant may depend on the instance, sampling distribution, tuning and initialization. The full-support independent coordinate sampling, harmonic local steps and mean normalization specify a concrete version of the authors' asynchronous question. Each update consumes one simulator transition.",
+    "page": 19,
+    "paper": "rviinverse",
+    "progress": [
+      {
+        "id": "FRL-393-E1",
+        "note": "Theorem 1 reports that suitable harmonic steps in synchronous RVI Q-learning give an inverse-linear mean-square Bellman span residual for each fixed finite weakly communicating MDP.",
+        "page": 7,
+        "paper": "rviinverse",
+        "where": "Theorem 1, case (ii), and proof on PDF page 18"
+      },
+      {
+        "id": "FRL-393-E2",
+        "note": "The asynchronous RVI update converges almost surely to a solution subset under coverage, asynchrony and step-size conditions, including the weakly communicating class where differential values may be nonunique.",
+        "page": 15,
+        "paper": "optionas",
+        "where": "Theorem 3.2"
+      },
+      {
+        "id": "FRL-393-E3",
+        "note": "With the stronger assumption of a state reachable from every initial state under every stationary deterministic policy, lazy-dynamics variants achieve inverse-square accuracy sample bounds for span error on the behavior recurrent class.",
+        "page": 11,
+        "paper": "optionasync",
+        "where": "Theorems 5.1 and 5.2"
+      }
+    ],
+    "related": [
+      "FRL-040",
+      "FRL-113",
+      "FRL-392",
+      "FRL-394"
+    ],
+    "revision": 1,
+    "setup": "Take a finite weakly communicating average-reward MDP. Its states partition into a closed set in which any state is reachable from any other under some stationary policy, and a possibly empty set of states transient under every stationary policy. Rewards r(s,a,s′) lie in [0,1]. Let BQ(s,a)=E[r(s,a,S′)+max_b Q(S′,b) | s,a]. At each step k≥1, draw a state-action pair independently from a fixed full-support distribution, then draw an independent successor from the corresponding transition kernel conditional on that pair. Write N_k(s,a) for the count of this pair up to and including step k. Starting from a fixed Q₀, update only the drawn pair (s,a) by adding c/(N_k(s,a)+h) times r(s,a,S′)+max_b Q_{k−1}(S′,b)−Q_{k−1}(s,a)−f(Q_{k−1}), where f is the arithmetic mean of the entries of its argument and h is an integer at least max(1,c). Write sp for the maximum minus minimum entry.",
+    "status": "Open question",
+    "tex": "\\mathbb E[\\operatorname{sp}(BQ_n-Q_n)^2]=O(n^{-1})",
+    "title": "Can one-entry average-reward Q-learning retain an inverse-linear residual rate?",
+    "topic": "Optimization",
+    "where": "Section 5, Conclusion, last paragraph",
+    "year": 2026
+  },
+  "source_versions": {
+    "optionas": "2024-08-29",
+    "optionasync": "2026-01-29",
+    "rviinverse": "2026-11-05"
+  },
+  "sources": {
+    "optionas": {
+      "authors": [
+        "Yi Wan",
+        "Huizhen Yu",
+        "Richard S. Sutton"
+      ],
+      "edition": "arXiv 2408.16262v1",
+      "pages": 53,
+      "sha256": "3af72dc539441e4d7fc1568175569c60cbb3a2367331f1223e07a563115a4f12",
+      "title": "On Convergence of Average-Reward Q-Learning in Weakly Communicating Markov Decision Processes",
+      "url": "https://arxiv.org/pdf/2408.16262v1",
+      "year": 2024
+    },
+    "optionasync": {
+      "authors": [
+        "Zijun Chen",
+        "Zaiwei Chen",
+        "Nian Si",
+        "Shengbo Wang"
+      ],
+      "edition": "arXiv 2601.21301v1",
+      "pages": 64,
+      "sha256": "d2e4096c8d3ce059dbc2a85ea8161fbbddc8f9222f0a9785848b566e54f7ba71",
+      "title": "Achieving ε⁻² Dependence for Average-Reward Q-Learning with a New Contraction Principle",
+      "url": "https://arxiv.org/pdf/2601.21301v1",
+      "year": 2026
+    },
+    "rviinverse": {
+      "authors": [
+        "Avik Kar",
+        "Siddharth Chandak",
+        "Rahul Singh",
+        "Shalabh Bhatnagar"
+      ],
+      "edition": "arXiv 2611.07676v1",
+      "pages": 24,
+      "sha256": "af8b4ab75381ef87cd345cd799c0aae318d0c7d6fc49f088a120ba9eeeb329c1",
+      "title": "O(1/n) Convergence Rate for RVI Q-Learning",
+      "url": "https://arxiv.org/pdf/2611.07676v1",
+      "year": 2026
+    }
+  }
+}

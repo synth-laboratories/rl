@@ -1,0 +1,103 @@
+{
+  "edition": "2026.15",
+  "posed": "2021-05-14",
+  "question": {
+    "boundary": "The clock is supplied outside the memory budget and the realized memory state stays private. Giving the opponent access to the current memory state or removing the clock changes the problem.",
+    "id": "FRL-415",
+    "lead": "The Big Shift is a tiny zero-sum game whose live states can return to each other before play is absorbed. Can a controller with an external round counter and a fixed set of private memory states play nearly optimally?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mi>τ</mi></munder><msub><mi mathvariant=\"double-struck\">E</mi><mrow><mi>σ</mi><mo separator=\"true\">,</mo><mi>τ</mi></mrow></msub><munder><mrow><mi mathvariant=\"normal\">lim inf</mi><mo>⁡</mo></mrow><mrow><mi>n</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><msub><mover accent=\"true\"><mi>r</mi><mo>ˉ</mo></mover><mi>n</mi></msub><mo>≥</mo><mo>−</mo><mi>ε</mi><mo separator=\"true\">,</mo><mspace width=\"1em\"/><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mi>τ</mi></munder><msub><mi mathvariant=\"double-struck\">E</mi><mrow><mi>σ</mi><mo separator=\"true\">,</mo><mi>τ</mi></mrow></msub><msub><mover accent=\"true\"><mi>r</mi><mo>ˉ</mo></mover><mi>n</mi></msub><mo>≥</mo><mo>−</mo><mi>ε</mi><mtext> </mtext><mo stretchy=\"false\">(</mo><mi>n</mi><mo>≥</mo><msub><mi>n</mi><mi>ε</mi></msub><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\inf_\\tau\\mathbb E_{\\sigma,\\tau}\\liminf_{n\\to\\infty}\\bar r_n\\ge -\\varepsilon,\\quad\\inf_\\tau\\mathbb E_{\\sigma,\\tau}\\bar r_n\\ge -\\varepsilon\\ (n\\ge n_\\varepsilon)</annotation></semantics></math>",
+    "meaning": "For every positive ε and each starting live state, does each player have a finite-state controller meeting both guarantees simultaneously? The display is for the maximizer, with r̄ₙ the average payoff through round n and nε a cutoff independent of the opponent. The minimizer must instead bound the expected upper limiting average and all sufficiently long expected averages by ε. The memory size may depend on ε. The authors also ask whether this is possible for any ε in (0,1).",
+    "page": 17,
+    "paper": "clockabsorbing",
+    "progress": [
+      {
+        "id": "FRL-415-E1",
+        "note": "For the Big Match, the maximizer can meet both guarantees with a clock and just two private memory states.",
+        "page": 5,
+        "paper": "bigmatchclock",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-415-E2",
+        "note": "For every absorbing game with one live state and finite or compact action spaces, three memory states plus the clock suffice for each player.",
+        "page": 4,
+        "paper": "clockabsorbing",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-415-E3",
+        "note": "In any finite zero-sum stochastic game, even against an opponent who observes the internal memory, uniform ε-optimality is possible using O(log n) memory states through round n with time-dependent memory updates. The number may grow with n.",
+        "page": 9,
+        "paper": "publicmemorygames",
+        "where": "Theorem 1 and Corollary 1 (p. 10)"
+      },
+      {
+        "id": "FRL-415-E4",
+        "note": "In the Big Match with payoffs in [0,1], an opponent who observes the controller’s current memory can force the upper limit of expected average payoffs below any positive bound, despite a clock.",
+        "page": 18,
+        "paper": "publicmemorygames",
+        "where": "Theorem 2"
+      }
+    ],
+    "related": [
+      "FRL-133",
+      "FRL-132",
+      "FRL-414",
+      "FRL-416"
+    ],
+    "revision": 1,
+    "setup": "The players choose T or B and L or R simultaneously. The current game state and realized action pairs are public. Live states are + and −, paying +1 and −1 per stage to the row maximizer. In action order TL, TR, BL, BR, the next states from + are (−, absorb +1, +, −) and from − are (+, −, absorb −1, +). Absorbing states pay their indicated reward forever. Both live states have value zero. A controller begins at a fixed memory state in a finite set M. Its mixed action uses the round number, current game state and current memory state. Its randomized memory update uses the round number, old game and memory states, both realized actions and the new game state. The controller’s memory is private. The opponent observes the public play and uses unrestricted behavioral strategies.",
+    "status": "Open question",
+    "tex": "\\inf_\\tau\\mathbb E_{\\sigma,\\tau}\\liminf_{n\\to\\infty}\\bar r_n\\ge -\\varepsilon,\\quad\\inf_\\tau\\mathbb E_{\\sigma,\\tau}\\bar r_n\\ge -\\varepsilon\\ (n\\ge n_\\varepsilon)",
+    "title": "Can a clock and finitely many memory states solve the Big Shift?",
+    "topic": "Planning",
+    "where": "Section 6, Figure 2 and the Big Shift question",
+    "year": 2021
+  },
+  "source_versions": {
+    "bigmatchclock": "2023-02",
+    "clockabsorbing": "2021-05-14",
+    "publicmemorygames": "2025-05-05"
+  },
+  "sources": {
+    "bigmatchclock": {
+      "authors": [
+        "Kristoffer Arnsfelt Hansen",
+        "Rasmus Ibsen-Jensen",
+        "Abraham Neyman"
+      ],
+      "edition": "Mathematics of Operations Research 48(1), author accepted manuscript",
+      "pages": 15,
+      "sha256": "3822dd9d877fd20e35a7914580b83448ecd4bb76670947b3d57161df1e5ee648",
+      "title": "The Big Match with a Clock and a Bit of Memory",
+      "url": "https://pure.au.dk/ws/portalfiles/portal/421718402/The_Big_Match_with_a_Clock_and_a_Bit_of_Memory.pdf",
+      "year": 2023
+    },
+    "clockabsorbing": {
+      "authors": [
+        "Kristoffer Arnsfelt Hansen",
+        "Rasmus Ibsen-Jensen",
+        "Abraham Neyman"
+      ],
+      "edition": "Games and Economic Behavior 128",
+      "pages": 18,
+      "sha256": "eee48a5eeb94542c18a8e10508912ea6228b1b52c959185aed7eb73ea07f40f1",
+      "title": "Absorbing games with a clock and two bits of memory",
+      "url": "https://abrahamneyman.huji.ac.il/sites/default/files/aneyman/files/absorbing_games_with_a_clock_and_two_bits_of_memory.pdf",
+      "year": 2021
+    },
+    "publicmemorygames": {
+      "authors": [
+        "Kristoffer Arnsfelt Hansen",
+        "Rasmus Ibsen-Jensen",
+        "Abraham Neyman"
+      ],
+      "edition": "arXiv 2505.02623v1",
+      "pages": 23,
+      "sha256": "d58bb4e13f3a6bbffff02c188a595438a8cab2755df7b52b6b26e7467c3275f2",
+      "title": "Stochastic Games with Limited Public Memory",
+      "url": "https://arxiv.org/pdf/2505.02623v1",
+      "year": 2025
+    }
+  }
+}

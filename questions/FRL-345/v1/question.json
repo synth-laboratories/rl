@@ -1,0 +1,97 @@
+{
+  "context": {
+    "label": "Original open formulation · September 2019 preprint, p. 12",
+    "url": "https://arxiv.org/pdf/1807.07623v3#page=12"
+  },
+  "edition": "2026.15",
+  "posed": "2019-09-13",
+  "question": {
+    "boundary": "Here contamination limits apply to individual arms on every sufficiently long prefix. A single total corruption budget or a deterministic gap in the realized loss table describes a different model.",
+    "id": "FRL-345",
+    "lead": "An adversary can replace calendar-time losses in an otherwise stochastic bandit. Can the Tsallis-INF update still learn at a logarithmic-type rate when the number of replacements can grow linearly?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mover accent=\"true\"><mi>R</mi><mo stretchy=\"true\">‾</mo></mover><mi>T</mi></msub><mo>=</mo><msub><mi>O</mi><mrow><mi>K</mi><mo separator=\"true\">,</mo><mi>τ</mi><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">Δ</mi></mrow></msub><mo stretchy=\"false\">(</mo><msup><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>3</mn></msup><mo stretchy=\"false\">(</mo><mi>e</mi><mi>T</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\overline R_T=O_{K,\\tau,\\Delta}(\\log^3(eT))</annotation></semantics></math>",
+    "meaning": "For every fixed K, τ and positive suboptimality gaps, is this pseudo-regret bound uniform over the stochastic laws, contamination schedules and horizons T≥τ? The authors ask for logarithmic-type regret in this model. The displayed cubic-logarithm benchmark is taken from the earlier EXP3++ theorem, using the importance-weighted Tsallis-INF variant of Theorem 1.",
+    "page": 16,
+    "paper": "tsallisgap",
+    "progress": [
+      {
+        "id": "FRL-345-E1",
+        "note": "EXP3++ with arm-specific exploration has a cubic-logarithm expected regret guarantee in the moderately contaminated model.",
+        "page": 4,
+        "paper": "expthreeplus",
+        "where": "Theorem 5"
+      },
+      {
+        "id": "FRL-345-E2",
+        "note": "The September 2019 revision withdraws the earlier conference analysis of both intermediate regimes. The journal paper and final preprint retain the question for the moderately contaminated stochastic regime and the adversarial regime with a cumulative gap.",
+        "page": 16,
+        "paper": "tsallisgap",
+        "where": "Section 5.2"
+      },
+      {
+        "id": "FRL-345-E3",
+        "note": "A reduced-variance Tsallis-INF variant has improved regret bounds in terms of aggregate corruption magnitude. The rate can still grow polynomially in T when the corruption magnitude grows linearly.",
+        "page": 6,
+        "paper": "improvedtsallis",
+        "where": "Theorem 3 (continues on p. 7)"
+      }
+    ],
+    "related": [
+      "FRL-323",
+      "FRL-271",
+      "FRL-343",
+      "FRL-344"
+    ],
+    "revision": 1,
+    "setup": "Take K≥2 arms with independently generated losses in [0,1], identically distributed over time for each arm, with fixed means μᵢ and a unique best mean arm i_*. For i≠i_* let Δᵢ be μᵢ minus the best mean, and let Δ_min be the smallest such gap. Before play the adversary chooses round-arm locations and replacement losses in [0,1]. For each prefix t at or after an unknown integer τ≥1, at most tΔᵢ/4 locations of each i≠i_* and tΔ_min/4 of i_* are replaced. All remaining losses follow their original independent stochastic laws. From zero cumulative loss estimates, at round t choose pₜ minimizing the probability-weighted estimated cumulative loss up to t−1 minus (4/ηₜ)∑ᵢ√pᵢ on the simplex, with ηₜ=2/√t. Draw Iₜ from pₜ and observe only ℓₜ,Iₜ. Increase its estimate by ℓₜ,Iₜ/pₜ,Iₜ and leave other estimates unchanged. The update does not use τ, the gaps, the contamination schedule or the horizon. Set R̄_T=E[∑ₜℓₜ,Iₜ]−min_i E[∑ₜℓₜ,i].",
+    "status": "Open question",
+    "tex": "\\overline R_T=O_{K,\\tau,\\Delta}(\\log^3(eT))",
+    "title": "Can Tsallis-INF tolerate a fixed fraction of corrupted losses?",
+    "topic": "Exploration",
+    "where": "Section 5.2, Open Problem: The Performance in Seldin and Slivkins’ Environments",
+    "year": 2019
+  },
+  "source_versions": {
+    "expthreeplus": "2014-06",
+    "improvedtsallis": "2021-08",
+    "tsallisgap": "2022-03-02"
+  },
+  "sources": {
+    "expthreeplus": {
+      "authors": [
+        "Yevgeny Seldin",
+        "Aleksandrs Slivkins"
+      ],
+      "edition": "ICML 2014",
+      "pages": 9,
+      "sha256": "ccd03eab3636d6f97acb4454c92f9121728e4549f87cbee9e5943e4abb3dd8b9",
+      "title": "One Practical Algorithm for Both Stochastic and Adversarial Bandits",
+      "url": "https://proceedings.mlr.press/v32/seldinb14.pdf",
+      "year": 2014
+    },
+    "improvedtsallis": {
+      "authors": [
+        "Saeed Masoudian",
+        "Yevgeny Seldin"
+      ],
+      "edition": "COLT 2021",
+      "pages": 21,
+      "sha256": "63e6d365ccdd9714db40e3b25b25ade78c332048072d4fb11fd505fd9d14f1b0",
+      "title": "Improved Analysis of the Tsallis-INF Algorithm in Stochastically Constrained Adversarial Bandits and Stochastic Bandits with Adversarial Corruptions",
+      "url": "https://proceedings.mlr.press/v134/masoudian21a/masoudian21a.pdf",
+      "year": 2021
+    },
+    "tsallisgap": {
+      "authors": [
+        "Julian Zimmert",
+        "Yevgeny Seldin"
+      ],
+      "edition": "arXiv 1807.07623v6",
+      "pages": 49,
+      "sha256": "63fa13330668fcde54cb074ca5db83514b42a05f29f16cef40383f8e80486a5b",
+      "title": "Tsallis-INF: An Optimal Algorithm for Stochastic and Adversarial Bandits",
+      "url": "https://arxiv.org/pdf/1807.07623v6",
+      "year": 2022
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "context": {
+    "label": "Original formulation · 2021 preprint, p. 37",
+    "url": "https://arxiv.org/pdf/2106.13947v1#page=37"
+  },
+  "edition": "2026.15",
+  "posed": "2021-06-26",
+  "question": {
+    "boundary": "The target is the loss on the next state at the end of the trajectory. Estimating the whole transition matrix or predicting an independent state from the stationary distribution has a different risk.",
+    "id": "FRL-427",
+    "lead": "Accurate next-state prediction is possible with a sample much larger than the square of the number of states. What is the sharp prediction error when the available trajectory is shorter than this scale?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mrow><mi>k</mi><mo separator=\"true\">,</mo><mi>n</mi></mrow></msub><mo>=</mo><mi mathvariant=\"normal\">Θ</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi>log</mi><mo>⁡</mo><mfrac><msup><mi>k</mi><mn>2</mn></msup><mi>n</mi></mfrac><mo fence=\"true\">)</mo></mrow><mspace width=\"2em\"/><mo stretchy=\"false\">(</mo><mi>k</mi><mi mathvariant=\"normal\">/</mi><msqrt><mi>n</mi></msqrt><mo>→</mo><mi mathvariant=\"normal\">∞</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">R_{k,n}=\\Theta\\!\\left(\\log\\frac{k^2}{n}\\right)\\qquad(k/\\sqrt n\\to\\infty)</annotation></semantics></math>",
+    "meaning": "Do universal positive constants c and C, a sufficiently large fixed u and an integer n₀ exist such that for all n≥n₀ and k≥u√n, the minimax risk is between c and C times log(k²/n)? The source conjectures an analogous order for universal compression and explicitly states the anticipated corresponding order for single-step prediction as k becomes much larger than √n.",
+    "page": 33,
+    "paper": "markovprediction",
+    "progress": [
+      {
+        "id": "FRL-427-E1",
+        "note": "The risk is bounded away from zero beyond the quadratic sample scale, while the uniform next-state predictor guarantees risk at most log k. These bounds leave room for growth when the state space is very large.",
+        "page": 33,
+        "paper": "markovprediction",
+        "where": "Section VII(a)"
+      },
+      {
+        "id": "FRL-427-E2",
+        "note": "In the opposite range 3≤k≤√n/C, the sharp minimax risk is of order (k²/n) log(n/k²).",
+        "page": 2,
+        "paper": "markovprediction",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-427-E3",
+        "note": "For universal compression, the per-symbol minimax redundancy already has a quadratic sample threshold for convergence to zero, even in classes containing chains with relaxation time close to one.",
+        "page": 5,
+        "paper": "largeredundancy",
+        "where": "Corollary 1"
+      },
+      {
+        "id": "FRL-427-E4",
+        "note": "The authors reduce the conditional prediction risk to upper and lower bounds involving minimax compression redundancy for general and symmetric stationary chains, respectively.",
+        "page": 4,
+        "paper": "markovprediction",
+        "where": "Equation (11)"
+      }
+    ],
+    "related": [
+      "FRL-204",
+      "FRL-009",
+      "FRL-425",
+      "FRL-426"
+    ],
+    "revision": 1,
+    "setup": "Observe X₁,…,Xₙ from an unknown time-homogeneous k-state Markov chain with stochastic transition matrix M. The unknown initial law π is stationary, so πM=π. A predictor maps the observed trajectory to a distribution p̂ on the k possible states. Define Rₖ,ₙ to be the infimum over all such predictors of the supremum over every pair (π,M) of the expected forward Kullback–Leibler divergence from M(·|Xₙ) to p̂. There is no assumption on irreducibility, stationary mass or spectral gap. Consider growing k and n with k/√n tending to infinity. The predictor knows k and n, but has no other observations or access to the chain.",
+    "status": "Conjecture",
+    "tex": "R_{k,n}=\\Theta\\!\\left(\\log\\frac{k^2}{n}\\right)\\qquad(k/\\sqrt n\\to\\infty)",
+    "title": "How large is next-state prediction error when the chain has too many states?",
+    "topic": "Markov chains",
+    "where": "Section VII(a), Very large state space",
+    "year": 2021
+  },
+  "source_versions": {
+    "largeredundancy": "2018-05-05",
+    "markovprediction": "2023-01-27"
+  },
+  "sources": {
+    "largeredundancy": {
+      "authors": [
+        "Kedar Shriram Tatwawadi",
+        "Jiantao Jiao",
+        "Tsachy Weissman"
+      ],
+      "edition": "arXiv 1805.01355v2",
+      "pages": 22,
+      "sha256": "731ceb0afa01ef1ffabf0f1123437a00739b5eb083a3f097a9c54cc79400fee1",
+      "title": "Minimax redundancy for Markov chains with large state space",
+      "url": "https://arxiv.org/pdf/1805.01355v2",
+      "year": 2018
+    },
+    "markovprediction": {
+      "authors": [
+        "Yanjun Han",
+        "Soham Jana",
+        "Yihong Wu"
+      ],
+      "edition": "IEEE Transactions on Information Theory 69(6)",
+      "pages": 40,
+      "sha256": "375c730cb4c9f6dd2eaa4439e59800764faeddbebee73f220e22d6d2cf3116a3",
+      "title": "Optimal Prediction of Markov Chains With and Without Spectral Gap",
+      "url": "https://par.nsf.gov/servlets/purl/10539616",
+      "year": 2023
+    }
+  }
+}

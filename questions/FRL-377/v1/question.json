@@ -1,0 +1,122 @@
+{
+  "context": {
+    "label": "Original formulation · July 2020 preprint, p. 6",
+    "url": "https://arxiv.org/pdf/2007.04432v1#page=6"
+  },
+  "edition": "2026.15",
+  "posed": "2020-07-05",
+  "question": {
+    "boundary": "The question is about the stationary discounted model on the two reachable chains. An average-reward criterion, arbitrary initial beliefs, or imperfect revelation of the state would require separate analysis.",
+    "id": "FRL-377",
+    "lead": "A single intervention both influences a hidden state and reveals it. Must optimal intervention simply pick a side of a belief threshold?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∄</mi><mtext> </mtext><msub><mi>b</mi><mn>1</mn></msub><mo separator=\"true\">,</mo><msub><mi>b</mi><mn>2</mn></msub><mo separator=\"true\">,</mo><msub><mi>b</mi><mn>3</mn></msub><mo>∈</mo><mi>B</mi><mo>:</mo><mtext> </mtext><msub><mi>b</mi><mn>1</mn></msub><mo>&lt;</mo><msub><mi>b</mi><mn>2</mn></msub><mo>&lt;</mo><msub><mi>b</mi><mn>3</mn></msub><mo separator=\"true\">,</mo><mtext> </mtext><msub><mi>D</mi><mi>m</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>b</mi><mn>1</mn></msub><mo stretchy=\"false\">)</mo><mo>&lt;</mo><mn>0</mn><mo separator=\"true\">,</mo><mtext> </mtext><msub><mi>D</mi><mi>m</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>b</mi><mn>2</mn></msub><mo stretchy=\"false\">)</mo><mo>&gt;</mo><mn>0</mn><mo separator=\"true\">,</mo><mtext> </mtext><msub><mi>D</mi><mi>m</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>b</mi><mn>3</mn></msub><mo stretchy=\"false\">)</mo><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">\\nexists\\ b_1,b_2,b_3\\in B:\\ b_1&lt;b_2&lt;b_3,\\ D_m(b_1)&lt;0,\\ D_m(b_2)&gt;0,\\ D_m(b_3)&lt;0</annotation></semantics></math>",
+    "meaning": "Does the exclusion hold for all admissible transition pairs, subsidies and discounts? Strict preferences allow either action at ties. The active advantage, defined using the discounted value function on the full belief interval, is concave in belief. The forbidden pattern on the two reachable chains obstructs the existence of an optimal single-threshold policy there. The untruncated stationary discounted chains are an editorial convention consistent with the Bellman dynamics of the source, whose finite representation uses chains of length T.",
+    "page": 7,
+    "paper": "matecollapse",
+    "progress": [
+      {
+        "id": "FRL-377-E1",
+        "note": "In the authors’ finite belief-chain representation, optimal forward or reverse threshold policies at every subsidy imply indexability, the property supporting one intervention index per belief.",
+        "page": 4,
+        "paper": "matecollapse",
+        "where": "Theorem 1 and Definition 2"
+      },
+      {
+        "id": "FRL-377-E2",
+        "note": "Writing Δ_q=p_1^q−p_0^q, a later result guarantees a single-threshold optimum for every subsidy when Δ_p+Δ_a≤1/β. When their sum is at most one, it covers every discount.",
+        "page": 6,
+        "paper": "materisk",
+        "where": "Theorems 3–4 and Corollaries 1–2"
+      },
+      {
+        "id": "FRL-377-E3",
+        "note": "A related two-state adherence model has discounted threshold-indexability and a closed-form index. Its activation resets the belief to a fixed value and changes the current reward.",
+        "page": 11,
+        "paper": "ninopelliteroadhere",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-377-E4",
+        "note": "A three-state extension derives a sufficient threshold condition from monotone-likelihood-ratio and action-dependent reward-gap assumptions.",
+        "page": 6,
+        "paper": "meshramcollapse",
+        "where": "Theorem 1"
+      }
+    ],
+    "related": [
+      "FRL-234",
+      "FRL-232",
+      "FRL-378",
+      "FRL-088"
+    ],
+    "revision": 1,
+    "setup": "One arm has hidden states i=0,1. Let p_i^q be the chance of next state 1 from i under passive q=p or active q=a. All entries are in (0,1), with p_0^q strictly below p_1^q and p_i^p strictly below p_i^a. Activation reveals the current state before transition. Passivity reveals nothing. The expected current reward is belief b=Pr(state 1), plus subsidy m∈R if passive. Fix discount β∈(0,1), write V_m for the infinite-horizon optimal value, and put f(b)=p_0^p+(p_1^p−p_0^p)b. The active advantage is D_m(b)=β[(1−b)V_m(p_0^a)+bV_m(p_1^a)−V_m(f(b))]−m. Use the reachable belief set B={f^j(p_i^a): i=0,1; j=0,1,…}, where f^j is j-fold composition.",
+    "status": "Conjecture",
+    "tex": "\\nexists\\ b_1,b_2,b_3\\in B:\\ b_1<b_2<b_3,\\ D_m(b_1)<0,\\ D_m(b_2)>0,\\ D_m(b_3)<0",
+    "title": "Does a single belief threshold always suffice for a collapsing bandit?",
+    "topic": "Partial observability",
+    "where": "Section 4, Conjecture 1",
+    "year": 2020
+  },
+  "source_versions": {
+    "matecollapse": "2020-12",
+    "materisk": "2021-05",
+    "meshramcollapse": "2026-10-28",
+    "ninopelliteroadhere": "2026-06-15"
+  },
+  "sources": {
+    "matecollapse": {
+      "authors": [
+        "Aditya Mate",
+        "Jackson A. Killian",
+        "Haifeng Xu",
+        "Andrew Perrault",
+        "Milind Tambe"
+      ],
+      "edition": "NeurIPS 2020",
+      "pages": 12,
+      "sha256": "ac9262fb9f85d7cb119d07011e609eef41e3d98fb1ef21b89f90a2817bec0da4",
+      "title": "Collapsing Bandits and Their Application to Public Health Interventions",
+      "url": "https://proceedings.neurips.cc/paper/2020/file/b460cf6b09878b00a3e1ad4c72344ccd-Paper.pdf",
+      "year": 2020
+    },
+    "materisk": {
+      "authors": [
+        "Aditya Mate",
+        "Andrew Perrault",
+        "Milind Tambe"
+      ],
+      "edition": "AAMAS 2021, AASG workshop copy",
+      "pages": 9,
+      "sha256": "ac31280e111f14d2a5ad70dbafa2e5416ee0f0e3d8179f79b008214930b35365",
+      "title": "Risk-Aware Interventions in Public Health: Planning with Restless Multi-Armed Bandits",
+      "url": "https://amulyayadav.github.io/aasg2021/AASG_2021_paper_11.pdf",
+      "year": 2021
+    },
+    "meshramcollapse": {
+      "authors": [
+        "Rahul Meshram",
+        "Anu Krishna",
+        "Kesav Ram Kaza"
+      ],
+      "edition": "arXiv 2610.36733v2",
+      "pages": 20,
+      "sha256": "b895fb7009f064307ff74a77d168b94243df712c037c53483d0e31873f5ddb76",
+      "title": "Whittle Index Policy for Three State Collapsing Bandits",
+      "url": "https://arxiv.org/pdf/2610.36733v2",
+      "year": 2026
+    },
+    "ninopelliteroadhere": {
+      "authors": [
+        "José Niño-Mora",
+        "Ángel Pellitero García"
+      ],
+      "edition": "arXiv 2601.06976v2",
+      "pages": 45,
+      "sha256": "300c9a0fe55ea34f981cfbe1d53e57bb082274a6a20a14e4112dc67399980789",
+      "title": "A belief-state restless bandit model for treatment adherence: Whittle indexability via partial conservation laws",
+      "url": "https://arxiv.org/pdf/2601.06976v2",
+      "year": 2026
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "context": {
+    "label": "Earlier sublinear formulation · March 2024 preprint, p. 19",
+    "url": "https://arxiv.org/pdf/2403.01872v1#page=19"
+  },
+  "edition": "2026.15",
+  "posed": "2025-02-13",
+  "question": {
+    "boundary": "A complete tour of all vertices, closure forecasts or a randomized strategy against an oblivious adversary each changes the online problem.",
+    "id": "FRL-423",
+    "lead": "A traveler knows the map and the nominal traversal times, but discovers closed passages only upon arrival. Can the excess travel in any such outerplanar map be bounded logarithmically in the number of closures?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>G</mi><mo separator=\"true\">,</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>t</mi><mo separator=\"true\">,</mo><mi>F</mi><mo>:</mo><mtext> </mtext><mi mathvariant=\"normal\">∣</mi><mi>F</mi><mi mathvariant=\"normal\">∣</mi><mo>≤</mo><mi>k</mi></mrow></munder><mfrac><mrow><msub><mi>L</mi><mi>A</mi></msub><mo stretchy=\"false\">(</mo><mi>G</mi><mo separator=\"true\">,</mo><mi>F</mi><mo stretchy=\"false\">)</mo></mrow><mrow><msub><mi>d</mi><mi>F</mi></msub><mo stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mfrac><mo>=</mo><mi>O</mi><mo stretchy=\"false\">(</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\sup_{G,s,t,F:\\,|F|\\le k}\\frac{L_A(G,F)}{d_F(s,t)}=O(\\log(k+1))</annotation></semantics></math>",
+    "meaning": "Does one deterministic strategy, given the nominal graph and endpoints, achieve the displayed bound uniformly over weighted outerplanar graphs? Use log(k+1) for k≥1. The offline comparison has complete blockage information.",
+    "page": 26,
+    "paper": "outerplanartraveler",
+    "progress": [
+      {
+        "id": "FRL-423-E1",
+        "note": "The BYPASS strategy on arbitrarily weighted outerplanar graphs achieves a competitive bound of 2^(3/4) k + C for a universal constant C.",
+        "page": 9,
+        "paper": "cuttraveler",
+        "where": "Corollary 1"
+      },
+      {
+        "id": "FRL-423-E2",
+        "note": "Theorem 3 proves the lower bound exp(W((ln k)/2)) − 1, which grows on the order of log k divided by log log k. W is the Lambert W function.",
+        "page": 3,
+        "paper": "outerplanartraveler",
+        "where": "Theorem 3"
+      },
+      {
+        "id": "FRL-423-E3",
+        "note": "For unit-weighted outerplanar graphs the optimal uniform deterministic competitive ratio is nine.",
+        "page": 3,
+        "paper": "outerplanartraveler",
+        "where": "Theorems 1 and 2"
+      },
+      {
+        "id": "FRL-423-E4",
+        "note": "For unit-weighted solid grids a polynomial-time deterministic strategy achieves an optimal asymptotic ratio of order √k.",
+        "page": 3,
+        "paper": "solidgridtraveler",
+        "where": "Main result"
+      }
+    ],
+    "related": [
+      "FRL-092",
+      "FRL-093",
+      "FRL-421",
+      "FRL-422"
+    ],
+    "revision": 1,
+    "setup": "Let G be a known finite connected undirected outerplanar graph with positive rational edge weights and distinct terminals s and t. Outerplanar means that G admits a planar embedding in which every vertex lies on the outer face. An adversary fixes a hidden set F of at most k blocked edges, where k ≥ 1 is a parameter of the competitive bound, while leaving an open s-to-t path. Each visit to a vertex reveals which incident edges are blocked. A deterministic strategy A moves only along open edges using the nominal graph and its observations. Let L_A(G,F) denote its total travel cost to t and d_F(s,t) the shortest open s-to-t path cost. The guarantee is uniform over this family of graphs, weights, terminals and feasible blocked sets.",
+    "status": "Open question",
+    "tex": "\\sup_{G,s,t,F:\\,|F|\\le k}\\frac{L_A(G,F)}{d_F(s,t)}=O(\\log(k+1))",
+    "title": "Can hidden blocks in weighted outerplanar maps add only a logarithmic travel factor?",
+    "topic": "Planning",
+    "where": "Section 5, Perspectives, third paragraph",
+    "year": 2025
+  },
+  "source_versions": {
+    "cuttraveler": "2022-11-15",
+    "outerplanartraveler": "2025-02-13",
+    "solidgridtraveler": "2026-10-09"
+  },
+  "sources": {
+    "cuttraveler": {
+      "authors": [
+        "Pierre Bergé",
+        "Lou Salaün"
+      ],
+      "edition": "Theoretical Computer Science 941, 2023",
+      "pages": 20,
+      "sha256": "4a595775623c14b2a0d0e6b5c09e132f808707317677d13c69524ad9123c2927",
+      "title": "The influence of maximum (s,t)-cuts on the competitiveness of deterministic strategies for the Canadian Traveller Problem",
+      "url": "https://lig-membres.imag.fr/bergep/tcs_2023.pdf",
+      "year": 2022
+    },
+    "outerplanartraveler": {
+      "authors": [
+        "Laurent Beaudou",
+        "Pierre Bergé",
+        "Vsevolod Chernyshev",
+        "Antoine Dailly",
+        "Yan Gerard",
+        "Aurélie Lagoutte",
+        "Vincent Limouzy",
+        "Lucas Pastor"
+      ],
+      "edition": "arXiv 2403.01872v3",
+      "pages": 28,
+      "sha256": "3127c2cfebf37ac7633e3f3309db4b9aa453e58a6097d4666b46f3fd78e68b7b",
+      "title": "The Canadian Traveller Problem on unit-weighted and arbitrarily weighted outerplanar graphs",
+      "url": "https://arxiv.org/pdf/2403.01872v3",
+      "year": 2025
+    },
+    "solidgridtraveler": {
+      "authors": [
+        "Pierre Bergé",
+        "Vsevolod Chernyshev",
+        "Malory Marin",
+        "Alexey Pyrko",
+        "Lou Salaün"
+      ],
+      "edition": "arXiv 2610.13712v1",
+      "pages": 21,
+      "sha256": "aa563bb8f3f3eb95d6775562e454bb62feea9c569fa94e498ec2509426161b66",
+      "title": "Tight asymptotic competitive ratio for the Canadian Traveller Problem on unit-weighted grids",
+      "url": "https://arxiv.org/pdf/2610.13712v1",
+      "year": 2026
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "context": {
+    "label": "Original formulation · March 2024 preprint, p. 19",
+    "url": "https://arxiv.org/pdf/2403.01872v1#page=19"
+  },
+  "edition": "2026.15",
+  "posed": "2024-03-04",
+  "question": {
+    "boundary": "Bounding only the smallest edge cut or changing to a vertex-cut parameter gives a different graph restriction.",
+    "id": "FRL-422",
+    "lead": "When no minimal set of blocked passages can be arbitrarily large, can a traveler always reach the goal within a constant factor of the shortest feasible path?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>G</mi><mo separator=\"true\">,</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>t</mi><mo separator=\"true\">,</mo><mi>F</mi><mo>:</mo><mtext> </mtext><msubsup><mi>μ</mi><mi>max</mi><mo>⁡</mo><mi>E</mi></msubsup><mo>≤</mo><mi>b</mi><mo separator=\"true\">,</mo><mtext> </mtext><mi mathvariant=\"normal\">∣</mi><mi>F</mi><mi mathvariant=\"normal\">∣</mi><mo>≤</mo><mi>k</mi></mrow></munder><mfrac><mrow><msub><mi>L</mi><mi>A</mi></msub><mo stretchy=\"false\">(</mo><mi>G</mi><mo separator=\"true\">,</mo><mi>F</mi><mo stretchy=\"false\">)</mo></mrow><mrow><msub><mi>d</mi><mi>F</mi></msub><mo stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mfrac><mo>≤</mo><msub><mi>C</mi><mi>b</mi></msub></mrow><annotation encoding=\"application/x-tex\">\\sup_{G,s,t,F:\\,\\mu^E_{\\max}\\le b,\\ |F|\\le k}\\frac{L_A(G,F)}{d_F(s,t)}\\le C_b</annotation></semantics></math>",
+    "meaning": "For every fixed b, does a deterministic strategy with polynomial running time achieve the displayed constant C_b for all blockage budgets, graph sizes and positive edge weights? We use the nominal graph and endpoints as the public input, as in the original problem definition. The cut parameter is the largest size among inclusion-minimal edge cuts.",
+    "page": 26,
+    "paper": "outerplanartraveler",
+    "progress": [
+      {
+        "id": "FRL-422-E1",
+        "note": "For k greater than μ, the DETOUR strategy guarantees the ratio 2μ + √2(k − μ) + 1. This is linear in k at fixed μ.",
+        "page": 2,
+        "paper": "cuttraveler",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-422-E2",
+        "note": "Even fixing the largest minimal vertex cut at one can leave instances whose optimal deterministic ratio is 2k + 1.",
+        "page": 8,
+        "paper": "cuttraveler",
+        "where": "Theorem 4"
+      },
+      {
+        "id": "FRL-422-E3",
+        "note": "Weighted trees and cycles admit constant ratios, extending via the articulation-point reduction to cactus graphs.",
+        "page": 26,
+        "paper": "outerplanartraveler",
+        "where": "Section 5, discussion of weighted graph classes"
+      },
+      {
+        "id": "FRL-422-E4",
+        "note": "Arbitrary weighted outerplanar graphs have a growing Lambert W lower bound, ruling out a constant guarantee on that entire family.",
+        "page": 3,
+        "paper": "outerplanartraveler",
+        "where": "Theorem 3"
+      }
+    ],
+    "related": [
+      "FRL-092",
+      "FRL-093",
+      "FRL-421",
+      "FRL-423"
+    ],
+    "revision": 1,
+    "setup": "Let G be a known finite connected undirected graph with positive rational edge weights and distinct terminals s and t. An adversary fixes a hidden set F of at most k blocked edges, where k≥1 is an upper bound used to measure competitiveness, while leaving an open s-to-t path. The traveler learns the status of all incident edges at each visited vertex and traverses only open edges. A deterministic strategy chooses the next edge from the graph and its observations. Write L_A(G,F) for the total cost of its walk to t and d_F(s,t) for the shortest open s-to-t path cost. An inclusion-minimal (s,t)-edge cut disconnects the terminals upon deletion, but no proper subset does. Fix b ≥ 1 and let μ^E_max be the largest cardinality of any such cut in G. Require μ^E_max ≤ b.",
+    "status": "Conjecture",
+    "tex": "\\sup_{G,s,t,F:\\,\\mu^E_{\\max}\\le b,\\ |F|\\le k}\\frac{L_A(G,F)}{d_F(s,t)}\\le C_b",
+    "title": "Can bounded passage-cut size make uncertain navigation constant-competitive?",
+    "topic": "Planning",
+    "where": "Section 5, Perspectives, final paragraph",
+    "year": 2024
+  },
+  "source_versions": {
+    "cuttraveler": "2022-11-15",
+    "outerplanartraveler": "2025-02-13"
+  },
+  "sources": {
+    "cuttraveler": {
+      "authors": [
+        "Pierre Bergé",
+        "Lou Salaün"
+      ],
+      "edition": "Theoretical Computer Science 941, 2023",
+      "pages": 20,
+      "sha256": "4a595775623c14b2a0d0e6b5c09e132f808707317677d13c69524ad9123c2927",
+      "title": "The influence of maximum (s,t)-cuts on the competitiveness of deterministic strategies for the Canadian Traveller Problem",
+      "url": "https://lig-membres.imag.fr/bergep/tcs_2023.pdf",
+      "year": 2022
+    },
+    "outerplanartraveler": {
+      "authors": [
+        "Laurent Beaudou",
+        "Pierre Bergé",
+        "Vsevolod Chernyshev",
+        "Antoine Dailly",
+        "Yan Gerard",
+        "Aurélie Lagoutte",
+        "Vincent Limouzy",
+        "Lucas Pastor"
+      ],
+      "edition": "arXiv 2403.01872v3",
+      "pages": 28,
+      "sha256": "3127c2cfebf37ac7633e3f3309db4b9aa453e58a6097d4666b46f3fd78e68b7b",
+      "title": "The Canadian Traveller Problem on unit-weighted and arbitrarily weighted outerplanar graphs",
+      "url": "https://arxiv.org/pdf/2403.01872v3",
+      "year": 2025
+    }
+  }
+}

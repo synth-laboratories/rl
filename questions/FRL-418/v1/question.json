@@ -1,0 +1,89 @@
+{
+  "edition": "2026.15",
+  "posed": "2026-10-19",
+  "question": {
+    "boundary": "The approximation guarantee already decides the promised-gap variant, in which the true value has positive distance from the rational threshold.",
+    "id": "FRL-418",
+    "lead": "A planner can optimize behavior against an adversary using an entropic function of the entire future reward. Approximation is possible, but can the planner decide every exact threshold comparison?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mi>σ</mi></munder><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mi>π</mi></munder><mfrac><mn>1</mn><mi>θ</mi></mfrac><mi>log</mi><mo>⁡</mo><msup><mi mathvariant=\"double-struck\">E</mi><mrow><mi>σ</mi><mo separator=\"true\">,</mo><mi>π</mi></mrow></msup><mtext> ⁣</mtext><mrow><mo fence=\"true\">[</mo><msup><mi>e</mi><mrow><mi>θ</mi><mi>X</mi></mrow></msup><mo fence=\"true\">]</mo></mrow><mo>&gt;</mo><mi>c</mi></mrow><annotation encoding=\"application/x-tex\">\\sup_{\\sigma}\\inf_{\\pi}\\frac{1}{\\theta}\\log\\mathbb E^{\\sigma,\\pi}\\!\\left[e^{\\theta X}\\right]&gt;c</annotation></semantics></math>",
+    "meaning": "Does an algorithm always halt and correctly decide the displayed strict comparison of the robust value to the rational input threshold? Since rewards are bounded and γ is below one, this discounted return and its entropic functional are finite. This selects the strict variant of the two threshold questions cited by the authors, with the sign of the nonzero entropic parameter unrestricted. The entropic functional applies once to the law of the entire discounted sum.",
+    "page": 11,
+    "paper": "robustrewards",
+    "progress": [
+      {
+        "id": "FRL-418-E1",
+        "note": "For rational inputs, finite-horizon thresholds are decidable and infinite discounted entropic values admit arbitrary-precision approximation. The strict comparison is therefore recursively enumerable.",
+        "page": 13,
+        "paper": "robustrewards",
+        "where": "Proposition 1"
+      },
+      {
+        "id": "FRL-418-E2",
+        "note": "For undiscounted total reward and long-run average reward, entropic thresholds in the admissible parameter regimes are already undecidable on single-observation POMDPs. The reduction’s Bernoulli-return argument depends on the return being independent of the time when success occurs.",
+        "page": 12,
+        "paper": "robustrewards",
+        "where": "Theorem 3 and monotone Bernoulli profiles"
+      },
+      {
+        "id": "FRL-418-E3",
+        "note": "With discounted cumulative reward and conditional value-at-risk, strict thresholds are undecidable for all rational discount factors and confidence levels even on single-observation POMDPs.",
+        "page": 13,
+        "paper": "robustrewards",
+        "where": "Theorem 4"
+      },
+      {
+        "id": "FRL-418-E4",
+        "note": "For known nonadversarial POMDP dynamics, discounted exponential-utility planning admits an extended information-state fixed point and an optimal policy under regularity conditions.",
+        "page": 19,
+        "paper": "riskbeliefplanning",
+        "where": "Corollary 6.3"
+      }
+    ],
+    "related": [
+      "FRL-127",
+      "FRL-177",
+      "FRL-417",
+      "FRL-419"
+    ],
+    "revision": 1,
+    "setup": "The input is a finite robust POMDP with initial state s₀, rational transition-reward function r(s,a,s′), deterministic observation maps for the agent and environment, and dynamic state-action rectangular transition uncertainty sets given by explicit rational vertex lists. The agent samples actions using its observation history. After seeing the current action, the adversary selects a complete transition assignment from the product of all uncertainty sets using its observation history and the action. The actual transition is sampled from its corresponding component. Both strategies may use unrestricted observation histories. Given rational γ∈(0,1), rational entropic parameter θ≠0 and rational threshold c, let X=Σₜ≥₀ γᵗr(sₜ,aₜ,sₜ₊₁).",
+    "status": "Open question",
+    "tex": "\\sup_{\\sigma}\\inf_{\\pi}\\frac{1}{\\theta}\\log\\mathbb E^{\\sigma,\\pi}\\!\\left[e^{\\theta X}\\right]>c",
+    "title": "Can a robust POMDP planner decide whether discounted entropic value exceeds a threshold?",
+    "topic": "Planning",
+    "where": "Table 1, p. 11, and conclusion, Section 7, pp. 14–15, partial observation, discounted entropic risk",
+    "year": 2026
+  },
+  "source_versions": {
+    "riskbeliefplanning": "2016-11-29",
+    "robustrewards": "2026-10-19"
+  },
+  "sources": {
+    "riskbeliefplanning": {
+      "authors": [
+        "Nicole Bäuerle",
+        "Ulrich Rieder"
+      ],
+      "edition": "arXiv 1504.03530v3",
+      "pages": 20,
+      "sha256": "a822a932c9c25169a674456fed3d92b01f96c5511d9321456bb5796ba306fe52",
+      "title": "Partially Observable Risk-Sensitive Markov Decision Processes",
+      "url": "https://arxiv.org/pdf/1504.03530v3",
+      "year": 2016
+    },
+    "robustrewards": {
+      "authors": [
+        "Durgam Latha",
+        "Dion Reji",
+        "Đorđe Žikelić",
+        "Shankaranarayanan Krishna"
+      ],
+      "edition": "arXiv 2610.26568v1",
+      "pages": 51,
+      "sha256": "92681c31e98a9842e1a1805dae9d5ac6733b62dac5282f7c4e64ab83675090eb",
+      "title": "Reward Objectives for Robust (PO)MDPs: A Law-Preserving Equivalence with (Partially Observable) Games",
+      "url": "https://arxiv.org/pdf/2610.26568v1",
+      "year": 2026
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "context": {
+    "label": "Original formulation · March 2024 preprint, p. 11",
+    "url": "https://arxiv.org/pdf/2403.01315v1#page=11"
+  },
+  "edition": "2026.15",
+  "posed": "2024-03-02",
+  "question": {
+    "boundary": "Simultaneous high-probability control and regret against a policy choosing the best available arm are different objectives.",
+    "id": "FRL-375",
+    "lead": "A learner may face a huge menu of actions even though only a few are offered on each round. Is the difficulty of competing with each individual action determined solely by the size of the largest available set?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>a</mi><mo>∈</mo><mo stretchy=\"false\">[</mo><mi>K</mi><mo stretchy=\"false\">]</mo></mrow></munder><mi mathvariant=\"double-struck\">E</mi><msub><mi>R</mi><mi>T</mi></msub><mo stretchy=\"false\">(</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>C</mi><msqrt><mrow><mi>T</mi><mi>A</mi></mrow></msqrt></mrow><annotation encoding=\"application/x-tex\">\\max_{a\\in[K]}\\mathbb E R_T(a)\\le C\\sqrt{TA}</annotation></semantics></math>",
+    "meaning": "For every K, A and T, does there exist a learner, allowed to depend on these parameters, that satisfies the inequality against all nonanticipating adversaries with a universal constant C? The maximum is over fixed comparator arms after expectation. Nguyen and Mehta ask whether this upper bound holds or the minimax lower bound is larger in sparse availability regimes. Supplying K, A and T is an editorial convention.",
+    "page": 9,
+    "paper": "sleepperaction",
+    "progress": [
+      {
+        "id": "FRL-375-E1",
+        "note": "Keeping A arms available and sleeping the rest gives the usual square-root TA minimax lower bound (for T at least A).",
+        "page": 3,
+        "paper": "sleepperaction",
+        "where": "Section 3, lower-bound discussion"
+      },
+      {
+        "id": "FRL-375-E2",
+        "note": "The sleeping exponential-weights algorithm bounds the maximum expected individual regret by order the square root of TA log K. For fixed availability schedules the logarithm can depend on the number of distinct arms ever offered.",
+        "page": 4,
+        "paper": "sleepperaction",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-375-E3",
+        "note": "Sleeping follow-the-regularized-leader with Tsallis entropy gives a bound of order √T·(AK)^(1/4). When A equals K this recovers the standard minimax scale.",
+        "page": 6,
+        "paper": "sleepperaction",
+        "where": "Theorem 7"
+      },
+      {
+        "id": "FRL-375-E4",
+        "note": "An earlier algorithm controls individual regret indirectly by controlling pairwise internal regrets, yielding a bound of order K times square-root TA log K.",
+        "page": 6,
+        "paper": "sleepinternal",
+        "where": "Theorem 4 and Lemma 2 (p.5)"
+      }
+    ],
+    "related": [
+      "FRL-323",
+      "FRL-330",
+      "FRL-374",
+      "FRL-376"
+    ],
+    "revision": 1,
+    "setup": "There are K possible arm labels, T≥1 rounds and an availability cap 2≤A≤K. On round t a nonanticipating adversary determines a nonempty subset S_t of at most A labels and a loss vector ℓ_t in [0,1]^K before the learner samples its action. The learner sees S_t, chooses I_t from S_t, and observes only ℓ_t(I_t). The adversary may depend on the past. For each fixed comparator arm a, define R_T(a) as the sum of ℓ_t(I_t) minus ℓ_t(a) over just the rounds with a in S_t. The learner is given K, A and T. The goal is uniform worst-case control of the maximum, over fixed arm labels, of expected regret over the interaction randomness.",
+    "status": "Open question",
+    "tex": "\\max_{a\\in[K]}\\mathbb E R_T(a)\\le C\\sqrt{TA}",
+    "title": "Can a sleeping bandit attain logarithm-free minimax regret for each arm?",
+    "topic": "Learning theory",
+    "where": "Section 6, conclusion",
+    "year": 2024
+  },
+  "source_versions": {
+    "sleepinternal": "2023-04",
+    "sleepperaction": "2024-05"
+  },
+  "sources": {
+    "sleepinternal": {
+      "authors": [
+        "Pierre Gaillard",
+        "Aadirupa Saha",
+        "Soham Dan"
+      ],
+      "edition": "AISTATS 2023",
+      "pages": 19,
+      "sha256": "df79b0a7e78aab71b81240d06d8124bd32541868dabca9ab334aa76d39368503",
+      "title": "One Arrow, Two Kills: A Unified Framework for Achieving Optimal Regret Guarantees in Sleeping Bandits",
+      "url": "https://proceedings.mlr.press/v206/gaillard23a/gaillard23a.pdf",
+      "year": 2023
+    },
+    "sleepperaction": {
+      "authors": [
+        "Quan Nguyen",
+        "Nishant A. Mehta"
+      ],
+      "edition": "AISTATS 2024",
+      "pages": 36,
+      "sha256": "ac83bbf52833a4395669112a3ee36b6ed956dec40411c176bb7075160426a914",
+      "title": "Near-optimal Per-Action Regret Bounds for Sleeping Bandits",
+      "url": "https://proceedings.mlr.press/v238/nguyen24d/nguyen24d.pdf",
+      "year": 2024
+    }
+  }
+}

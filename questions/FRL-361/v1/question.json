@@ -1,0 +1,118 @@
+{
+  "context": {
+    "label": "Original formulation · February 2026 preprint, p. 3",
+    "url": "https://arxiv.org/pdf/2602.08026v1#page=3"
+  },
+  "edition": "2026.15",
+  "posed": "2026-02-08",
+  "question": {
+    "boundary": "Refreshing the entire ensemble periodically changes the persistent stochastic process in the conjecture.",
+    "id": "FRL-361",
+    "lead": "A small, incrementally updated Gaussian ensemble can keep exploring in all directions despite data collected by its own predictions. Does the same property hold with just independent random signs as perturbations?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence=\"true\">[</mo><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>&lt;</mo><mi>T</mi></mrow></munder><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi mathvariant=\"normal\">∥</mi><mi>u</mi><msub><mi mathvariant=\"normal\">∥</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn></mrow></munder><mfrac><mn>1</mn><mi>m</mi></mfrac><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><mn mathvariant=\"bold\">1</mn><mo stretchy=\"false\">{</mo><msup><mi>u</mi><mi mathvariant=\"normal\">⊤</mi></msup><msubsup><mi>S</mi><mi>t</mi><mrow><mo stretchy=\"false\">(</mo><mi>j</mi><mo stretchy=\"false\">)</mo></mrow></msubsup><mo>≥</mo><mi>c</mi><msqrt><mrow><msup><mi>u</mi><mi mathvariant=\"normal\">⊤</mi></msup><msub><mi>V</mi><mi>t</mi></msub><mi>u</mi></mrow></msqrt><mo stretchy=\"false\">}</mo><mo>≥</mo><mi>p</mi><mo fence=\"true\">]</mo></mrow><mo>≥</mo><mn>1</mn><mo>−</mo><mi>δ</mi></mrow><annotation encoding=\"application/x-tex\">\\Pr\\!\\left[\\min_{0\\le t&lt;T}\\inf_{\\|u\\|_2=1}\\frac1m\\sum_{j=1}^m\\mathbf1\\{u^\\top S_t^{(j)}\\ge c\\sqrt{u^\\top V_tu}\\}\\ge p\\right]\\ge1-\\delta</annotation></semantics></math>",
+    "meaning": "Do universal constants c,p in (0,1) and a positive C exist such that this event holds for every d≥1, T≥max(2,d), δ in (0,1/2), m≥C d log(T/δ), action set, parameter and allowed noise law? Use γ=1/c and the same confidence parameter δ in Algorithm 1. Fixing the ridge parameter at 80 and using independent signs for both initialization and incremental perturbations specifies a concrete instance of the authors’ stated Rademacher conjecture.",
+    "page": 3,
+    "paper": "sharplinearensemble",
+    "progress": [
+      {
+        "id": "FRL-361-E1",
+        "note": "For Gaussian initial and incremental perturbations the uniform exceedance event holds with c=1/40, p=1/10 and m≥2000d log(T/δ), for λ≥1.",
+        "page": 12,
+        "paper": "sharplinearensemble",
+        "where": "Corollary 5.6"
+      },
+      {
+        "id": "FRL-361-E2",
+        "note": "For finite action sets of size K, a regret bound of order d³ᐟ²√T up to logarithms uses ensembles of order K log T. The analysis permits symmetric subgaussian perturbations, including random signs. Its ensemble requirement depends on the number of actions.",
+        "page": 4,
+        "paper": "improvedlineares",
+        "where": "Theorem 1 on p. 4, Remark 3 on pp. 5–6 and Appendix H"
+      },
+      {
+        "id": "FRL-361-E3",
+        "note": "An earlier symmetrized sampler with continuous sphere initialization and uniform scalar perturbations attains regret of order d⁵ᐟ²√T up to logarithms with m of order d log T at polynomial confidence levels.",
+        "page": 4,
+        "paper": "smallensemble",
+        "where": "Theorem 1 and Remark 1"
+      },
+      {
+        "id": "FRL-361-E4",
+        "note": "Restarting the Gaussian perturbations at changes of the design matrix reduces the needed ensemble to order d log d + d log log T at fixed confidence while preserving the leading regret bound.",
+        "page": 5,
+        "paper": "smallerlinearensemble",
+        "where": "Algorithm 1 and Theorem 1"
+      }
+    ],
+    "related": [
+      "FRL-153",
+      "FRL-362",
+      "FRL-363"
+    ],
+    "revision": 1,
+    "setup": "Consider a stochastic linear bandit with a known nonempty compact action set X in the Euclidean unit ball of ℝᵈ, unknown θ of norm at most one, and rewards yₜ=xₜ·θ+εₜ with centered 1-subgaussian noise conditional on the past and learner randomness used to choose xₜ. Write Vₜ=80I+Σ_{s≤t}xₛxₛᵀ and θ̂ₜ=Vₜ⁻¹Σ_{s≤t}xₛyₛ. Maintain m vectors S⁽ʲ⁾₀=√80 ζⱼ with independent equiprobable sign coordinates; update S⁽ʲ⁾ₜ=S⁽ʲ⁾ₜ₋₁+ξ⁽ʲ⁾ₜxₜ with fresh independent equiprobable signs sampled after the reward. All initial and incremental sign draws are independent of the preceding history. Each round selects a fresh uniform independent member j and maximizes x·(θ̂ₜ₋₁+γβₜ₋₁Vₜ₋₁⁻¹S⁽ʲ⁾ₜ₋₁) over X with a fixed measurable tie rule, where βₜ=√80+√(2 log(1/δ)+log(det Vₜ/80ᵈ)).",
+    "status": "Conjecture",
+    "tex": "\\Pr\\!\\left[\\min_{0\\le t<T}\\inf_{\\|u\\|_2=1}\\frac1m\\sum_{j=1}^m\\mathbf1\\{u^\\top S_t^{(j)}\\ge c\\sqrt{u^\\top V_tu}\\}\\ge p\\right]\\ge1-\\delta",
+    "title": "Can an ensemble of random signs sustain structured exploration?",
+    "topic": "Exploration",
+    "where": "Introduction, conjecture about non-Gaussian perturbations",
+    "year": 2026
+  },
+  "source_versions": {
+    "improvedlineares": "2025-06-15",
+    "sharplinearensemble": "2026-06-29",
+    "smallensemble": "2024-12",
+    "smallerlinearensemble": "2026-09-12"
+  },
+  "sources": {
+    "improvedlineares": {
+      "authors": [
+        "Harin Lee",
+        "Min-hwan Oh"
+      ],
+      "edition": "arXiv 2411.03932v3",
+      "pages": 25,
+      "sha256": "8490f35a86bb3d03bb755522c775a152807fe995dd94704d8ef957e0abaaf09b",
+      "title": "Improved Regret of Linear Ensemble Sampling",
+      "url": "https://arxiv.org/pdf/2411.03932v3",
+      "year": 2025
+    },
+    "sharplinearensemble": {
+      "authors": [
+        "David Janz",
+        "Arya Akhavan",
+        "Csaba Szepesvári"
+      ],
+      "edition": "COLT 2026 · PMLR 336",
+      "pages": 35,
+      "sha256": "320b955160fd19ee4d72573338a83b656ba74540ef71f0e69ea179b71b687c43",
+      "title": "Sharp analysis of linear ensemble sampling",
+      "url": "https://raw.githubusercontent.com/mlresearch/v336/main/assets/janz26a/janz26a.pdf",
+      "year": 2026
+    },
+    "smallensemble": {
+      "authors": [
+        "David Janz",
+        "Alexander E. Litvak",
+        "Csaba Szepesvári"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 26,
+      "sha256": "7fb0f7be1227f3b02de97621b55ae0ba1377b2bb97eb73fdf797a0c64fe9092c",
+      "title": "Ensemble sampling for linear bandits: small ensembles suffice",
+      "url": "https://papers.nips.cc/paper_files/paper/2024/file/2a568a9a84577769d838793433c817d9-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "smallerlinearensemble": {
+      "authors": [
+        "Taehyun Hwang",
+        "Min-hwan Oh"
+      ],
+      "edition": "arXiv 2609.13954v1",
+      "pages": 44,
+      "sha256": "d38af36fd5798f69e73dbf6fee4a2fe057ad4b25258911a756049076857da030",
+      "title": "Linear Ensemble Sampling with Smaller Ensembles",
+      "url": "https://arxiv.org/pdf/2609.13954v1",
+      "year": 2026
+    }
+  }
+}

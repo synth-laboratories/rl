@@ -1,0 +1,92 @@
+{
+  "context": {
+    "label": "Original formulation · February 2026 preprint, p. 19",
+    "url": "https://arxiv.org/pdf/2602.07472v1#page=19"
+  },
+  "edition": "2026.15",
+  "posed": "2026-02-07",
+  "question": {
+    "boundary": "The two metrics concern expected pseudo-regret and terminal pull-count deviation across repeated experiments. Fixed-instance asymptotic inference and variability of regret itself are different criteria.",
+    "id": "FRL-340",
+    "lead": "A stochastic bandit can distribute its pulls very differently across independent runs of the same problem. How sharply can a learner trade this variability against the reward it forgoes while learning?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mrow><mi>K</mi><mo separator=\"true\">,</mo><mi>T</mi></mrow></msub><mo>=</mo><mi>O</mi><mo stretchy=\"false\">(</mo><mi>r</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>S</mi><mrow><mi>K</mi><mo separator=\"true\">,</mo><mi>T</mi></mrow></msub><mo>=</mo><mi>O</mi><mo stretchy=\"false\">(</mo><msup><mi>T</mi><mrow><mn>3</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mi mathvariant=\"normal\">/</mi><mi>r</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msqrt><mrow><mi>K</mi><mi>T</mi></mrow></msqrt><mo>≤</mo><mi>r</mi><mo>≤</mo><mi>T</mi><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">R_{K,T}=O(r),\\qquad S_{K,T}=O(T^{3/2}/r),\\qquad \\sqrt{KT}\\le r\\le T.</annotation></semantics></math>",
+    "meaning": "For every pair of integers K from 2 to T−1 and every scale r in the displayed range, can a learner achieve both bounds with constants depending only on M and σ? The two worst cases may occur on different instances. The target combines the source’s explicit questions about K-dependence and removing logarithmic factors, using a uniform finite-time formulation. The later upper product bound removes the horizon logarithms from the product at fixed K, but has a log K factor and does not establish the two individual guarantees for all r.",
+    "page": 19,
+    "paper": "chenallocation",
+    "progress": [
+      {
+        "id": "FRL-340-E1",
+        "note": "For the original bounded-arm-count class and any active-learning algorithm, the worst-case regret times worst-case allocation variability has an asymptotic lower bound proportional to T to the power three-halves.",
+        "page": 9,
+        "paper": "chenallocation",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-340-E2",
+        "note": "The authors' UCB-f family varies the exploration bonus to approach the entire fixed-arm-count frontier up to factors logarithmic in the horizon.",
+        "page": 12,
+        "paper": "chenallocation",
+        "where": "Theorem 3 and Corollary 4"
+      },
+      {
+        "id": "FRL-340-E3",
+        "note": "With arbitrary K and T above K, every learner with worst-case regret at most MT/8 has a finite-time product lower bound proportional to T to the power three-halves, with a constant independent of K.",
+        "page": 4,
+        "paper": "wanginstability",
+        "where": "Theorem 3.1"
+      },
+      {
+        "id": "FRL-340-E4",
+        "note": "The tunable lower-envelope UCB algorithm bounds the worst-case product by O(T raised to three-halves times log K), with a constant independent of K and T. At its smallest allowed tuning, the proved regret bound still includes logarithms in K and KT.",
+        "page": 6,
+        "paper": "wanginstability",
+        "where": "Theorem 3.2"
+      }
+    ],
+    "related": [
+      "FRL-318",
+      "FRL-321",
+      "FRL-341",
+      "FRL-342"
+    ],
+    "revision": 1,
+    "setup": "Fix positive M and σ and consider K independent stochastic arms with unknown σ-sub-Gaussian reward laws of means in [−M,M]. For K≥2 and T larger than K, a learner selects and observes one arm per round. The expected pseudo-regret on an instance is the sum of the mean gaps times expected pull counts. Define R as its supremum over all such instances with K arms. Define S as the supremum over the same class of the largest armwise standard deviation of the terminal pull counts, with variance over both observations and internal randomization. Preserve the original regularity conditions of equal expected counts for identical laws and expected count at least one per arm. An algorithm may use K,T,M,σ and a target regret scale r.",
+    "status": "Open question",
+    "tex": "R_{K,T}=O(r),\\qquad S_{K,T}=O(T^{3/2}/r),\\qquad \\sqrt{KT}\\le r\\le T.",
+    "title": "Can bandits attain the arm-dependent regret–allocation frontier without logarithms?",
+    "topic": "Learning theory",
+    "where": "Section 7, first and third bullets",
+    "year": 2026
+  },
+  "source_versions": {
+    "chenallocation": "2026-02-07",
+    "wanginstability": "2026-08-18"
+  },
+  "sources": {
+    "chenallocation": {
+      "authors": [
+        "Yilun Chen",
+        "Jiaqi Lu"
+      ],
+      "edition": "arXiv 2602.07472v1",
+      "pages": 33,
+      "sha256": "40a86bb83f4ce6d25d481e71d112a8b2f890dfb904caa8be029888d45922d7e2",
+      "title": "Bandit Allocational Instability",
+      "url": "https://arxiv.org/pdf/2602.07472v1",
+      "year": 2026
+    },
+    "wanginstability": {
+      "authors": [
+        "Kaifei Wang",
+        "Yinyu Ye",
+        "Han Zhong"
+      ],
+      "edition": "arXiv 2608.17841v1",
+      "pages": 18,
+      "sha256": "e7f3ed30d78e62d5213ed753d070c2e593b61d8a513badd0f124b8b274e231b5",
+      "title": "Toward the Optimal Regret-Instability Trade-off in Multi-Armed Bandits",
+      "url": "https://arxiv.org/pdf/2608.17841v1",
+      "year": 2026
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "edition": "2026.15",
+  "posed": "2026-06-09",
+  "question": {
+    "boundary": "Updating every first-visited pair or using a separate visit-count stepsize for each action changes the conditional sizes of the updates.",
+    "id": "FRL-395",
+    "lead": "A Monte Carlo learner with a simulator can choose which state begins each episode. Can uniform actions within the chosen state guarantee convergence even if some states become arbitrarily rare as starting points?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mo fence=\"false\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">[</mo><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>α</mi><mi>k</mi></msub><msub><mi>μ</mi><mi>k</mi></msub><mo stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi mathvariant=\"normal\">∞</mi><mtext> </mtext><mi mathvariant=\"normal\">∀</mi><mo stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mtext>  </mtext><munder><mo>∑</mo><mi>k</mi></munder><msubsup><mi>α</mi><mi>k</mi><mn>2</mn></msubsup><mo>&lt;</mo><mi mathvariant=\"normal\">∞</mi><mo fence=\"false\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">]</mo><mo>⟹</mo><msub><mi>q</mi><mi>k</mi></msub><mo><mover><mo><mo>→</mo></mo><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">.</mi><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">.</mi></mrow></mover></mo><msup><mi>q</mi><mo>∗</mo></msup></mrow><annotation encoding=\"application/x-tex\">\\Big[\\sum_k\\alpha_k\\mu_k(s,a)=\\infty\\ \\forall(s,a),\\;\\sum_k\\alpha_k^2&lt;\\infty\\Big]\\Longrightarrow q_k\\overset{\\mathrm{a.s.}}{\\to}q^*</annotation></semantics></math>",
+    "meaning": "Does this iteration converge almost surely to the optimal action-value table for every such MDP, admissible initialization, scalar stepsize sequence, and adaptive start law? The authors expect convergence under the displayed cumulative conditions. No fixed positive sampling lower bound, monotonicity of the scalar steps or comparability of steps on time windows is imposed. The question retains the original greedy tie rule.",
+    "page": 29,
+    "paper": "mcuniformactions",
+    "progress": [
+      {
+        "id": "FRL-395-E1",
+        "note": "Proves almost-sure action-value convergence when initial actions are uniform within states, every initial pair has a uniform positive sampling lower bound and scalar steps are Robbins–Monro, nonincreasing and comparable on specified windows.",
+        "page": 25,
+        "paper": "mcuniformactions",
+        "where": "Proposition 20"
+      },
+      {
+        "id": "FRL-395-E2",
+        "note": "For nonuniform initial actions, inverse conditional action-probability scaling restores convergence under strict exploring starts and comparable scalar steps. This uses equalized effective update sizes within each state.",
+        "page": 6,
+        "paper": "mcescounterexamples",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-395-E3",
+        "note": "Gives positive-probability nonconvergence for a state-value Monte Carlo update with a fixed skewed state law and scalar steps. The paper distinguishes its state-value recursion from within-state action-uniform action-value learning.",
+        "page": 6,
+        "paper": "scaledmontecarlo",
+        "where": "Theorem 1, Section 2 on pp. 2–3"
+      },
+      {
+        "id": "FRL-395-E4",
+        "note": "A more general family of first-visit updates converges at discounts below one half under sample-based step-mass conditions. Its high-discount nonconvergence example permits unequal effective action updates.",
+        "page": 6,
+        "paper": "firstvisitcontrol",
+        "where": "Theorem 3 and Proposition 4"
+      }
+    ],
+    "related": [
+      "FRL-123",
+      "FRL-124",
+      "FRL-396",
+      "FRL-397"
+    ],
+    "revision": 1,
+    "setup": "Take a finite unknown discounted MDP, γ in [0,1), with rewards of finite second moment conditional on each state-action pair. From a finite deterministic table q₀, at iteration k draw a deterministic greedy policy πₖ, resolving ties independently across states conditional on past data and giving every maximizing action probability at least a common strictly positive constant β. Draw the initial pair from the conditional law μₖ given the past and πₖ, uniform over the actions within each state. Simulate a fresh episode following πₖ after the initial action and receive its full discounted return Gₖ, including the infinite sum if needed. Update only the initial pair by αₖ(Gₖ−qₖ(s,a)). The deterministic scalar steps satisfy αₖ in (0,1] and a finite sum of squared steps. Require ∑ₖαₖμₖ(s,a)=∞ almost surely for every pair.",
+    "status": "Conjecture",
+    "tex": "\\Big[\\sum_k\\alpha_k\\mu_k(s,a)=\\infty\\ \\forall(s,a),\\;\\sum_k\\alpha_k^2<\\infty\\Big]\\Longrightarrow q_k\\overset{\\mathrm{a.s.}}{\\to}q^*",
+    "title": "Can Monte Carlo control learn when starting states become arbitrarily rare?",
+    "topic": "Optimization",
+    "where": "Section 4.4, Equations (76)–(77) and following sentence",
+    "year": 2026
+  },
+  "source_versions": {
+    "firstvisitcontrol": "2025-09-22",
+    "mcescounterexamples": "2026-06-13",
+    "mcuniformactions": "2026-06-09",
+    "scaledmontecarlo": "2026-06-14"
+  },
+  "sources": {
+    "firstvisitcontrol": {
+      "authors": [
+        "Sylvain Delattre",
+        "Nicolas Fournier"
+      ],
+      "edition": "arXiv 2501.08800v2",
+      "pages": 25,
+      "sha256": "71220bfdfba6a402f296ad3c5eb9ddd2742b7238b5d6ce7c0434ae4206fe1c09",
+      "title": "Markov decision processes: on the convergence of the Monte-Carlo first visit algorithm",
+      "url": "https://arxiv.org/pdf/2501.08800v2",
+      "year": 2025
+    },
+    "mcescounterexamples": {
+      "authors": [
+        "Octave Oliviers",
+        "Glenn Vinnicombe"
+      ],
+      "edition": "NeurIPS 2026, arXiv 2606.15247v1",
+      "pages": 17,
+      "sha256": "878307d1d6a0c94bccb5ef18a66290d7c5e08a145f0ec667c5eece9c3d7cf5c2",
+      "title": "Exploring Starts Are Not Enough: Counterexamples and a Fix for Monte Carlo Exploring Starts",
+      "url": "https://arxiv.org/pdf/2606.15247v1",
+      "year": 2026
+    },
+    "mcuniformactions": {
+      "authors": [
+        "Octave Oliviers",
+        "Glenn Vinnicombe"
+      ],
+      "edition": "arXiv 2606.10580v1",
+      "pages": 34,
+      "sha256": "de1638c76b44bae543fef44a13314c8d1e79364ca391f5d17e765272732b2133",
+      "title": "Convergence of Monte Carlo Optimistic Policy Iteration: Beyond Uniform State-Action Updates",
+      "url": "https://arxiv.org/pdf/2606.10580v1",
+      "year": 2026
+    },
+    "scaledmontecarlo": {
+      "authors": [
+        "Yuanlong Chen"
+      ],
+      "edition": "arXiv 2606.15978v1",
+      "pages": 21,
+      "sha256": "45da40233d7ecce53fb5fece70b44a8f8bda1164e8d314730f9634f59984a4a6",
+      "title": "Scalar-Stepsize Nonuniform Monte Carlo Optimistic Policy Iteration: A Certified Counterexample",
+      "url": "https://arxiv.org/pdf/2606.15978v1",
+      "year": 2026
+    }
+  }
+}

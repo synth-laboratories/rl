@@ -1,0 +1,119 @@
+{
+  "context": {
+    "label": "Original formulation · 2020 preprint, p. 8",
+    "url": "https://arxiv.org/pdf/2006.06792v1#page=8"
+  },
+  "edition": "2026.15",
+  "posed": "2020-06-11",
+  "question": {
+    "boundary": "Known finite reward supports, approximate differential privacy and local record randomization give different information or privacy models.",
+    "id": "FRL-351",
+    "lead": "When selecting the arm with the highest reward quantile, numerical quantile estimates with uniform accuracy can be hard to release privately. The authors’ private comparison algorithm incurs an extra sample cost proportional to the number of arms. Can a learner avoid this dependence?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>N</mi><mi>i</mi></msub><mo stretchy=\"false\">(</mo><mi>τ</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>O</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mo stretchy=\"false\">[</mo><msubsup><mi mathvariant=\"normal\">Δ</mi><mi>i</mi><mrow><mo>−</mo><mn>2</mn></mrow></msubsup><mo>+</mo><mo stretchy=\"false\">(</mo><mi>ϵ</mi><msub><mi mathvariant=\"normal\">Δ</mi><mi>i</mi></msub><msup><mo stretchy=\"false\">)</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy=\"false\">]</mo><mi>log</mi><mo>⁡</mo><mrow><mo fence=\"true\">[</mo><mfrac><mi>K</mi><mi>δ</mi></mfrac><mi>log</mi><mo>⁡</mo><mfrac><mn>1</mn><msub><mi mathvariant=\"normal\">Δ</mi><mi>i</mi></msub></mfrac><mo fence=\"true\">]</mo></mrow><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">N_i(\\tau)=O\\!\\left([\\Delta_i^{-2}+(\\epsilon\\Delta_i)^{-1}]\\log\\left[\\frac{K}{\\delta}\\log\\frac1{\\Delta_i}\\right]\\right)</annotation></semantics></math>",
+    "meaning": "Can a single strategy, given K,q,ε,δ, stop with the correct recommendation and satisfy this bound simultaneously for every suboptimal arm, with probability at least 1−δ on each positive-gap instance? Is a linear arm-count factor in the privacy term instead unavoidable? The display formalizes the first part of the authors’ question by replacing K with 1 in the inverse εΔ_i term of equation (44).",
+    "page": 13,
+    "paper": "privquantileoriginal",
+    "progress": [
+      {
+        "id": "FRL-351-E1",
+        "note": "The private elimination strategy has the stated bound with K multiplying the inverse εΔ term and retains the best arm with high probability. Its nonprivate analogue has only inverse-square gaps and logarithms.",
+        "page": 11,
+        "paper": "privquantileoriginal",
+        "where": "Theorems 7–8, equations (44)–(45)"
+      },
+      {
+        "id": "FRL-351-E2",
+        "note": "Private quantiles can be released through a geometric search without a known upper bound on the data, given a lower bound. The guarantee does not supply a distribution-free rank-accuracy bound depending only on sample size and privacy for arbitrary real-valued laws.",
+        "page": 6,
+        "paper": "privquantiledurfee",
+        "where": "Algorithm 2 and Lemma 4.1, Appendix C.1"
+      },
+      {
+        "id": "FRL-351-E3",
+        "note": "For fixed K under local privacy and regularity assumptions, the quantile LUCB procedure returns a member of its target optimal or approximately optimal set with asymptotic validity as the initialization size tends to infinity.",
+        "page": 14,
+        "paper": "privquantilelocal",
+        "where": "Theorem 10"
+      },
+      {
+        "id": "FRL-351-E4",
+        "note": "For private mean-based selection among Bernoulli arms, the DP-TT rule at a suitable tuning has an asymptotic expected sample cost within a factor smaller than eight of its lower bound.",
+        "page": 9,
+        "paper": "privquantilebernoulli",
+        "where": "Theorem 7"
+      }
+    ],
+    "related": [
+      "FRL-050",
+      "FRL-079",
+      "FRL-347",
+      "FRL-348"
+    ],
+    "revision": 1,
+    "setup": "For K≥2 arms with mutually independent iid reward streams and unknown real-valued CDFs F_i, fix q∈(0,1), a positive ε and δ∈(0,1/2). Write Q_i(p)=inf{x:F_i(x)≥p}. Assume a unique best arm * by Q_i(q) and positive gaps Δ_i for every i≠*, where Δ_i is the supremum of η in [0,min(q,1−q)) satisfying Q_i(q+η)≤Q_*(q−η). Reward laws may be discrete or unbounded. The learner sees the next reward of the chosen arm. For any deterministic input reward arrays differing in one entry indexed by arm and sample number, the probabilities of every event in the public transcript of actions, stopping and recommendation must differ by at most a factor e^ε. Let τ be the stopping time and N_i(τ) the pulls of arm i.",
+    "status": "Open question",
+    "tex": "N_i(\\tau)=O\\!\\left([\\Delta_i^{-2}+(\\epsilon\\Delta_i)^{-1}]\\log\\left[\\frac{K}{\\delta}\\log\\frac1{\\Delta_i}\\right]\\right)",
+    "title": "Can private quantile best-arm identification avoid linear privacy cost in the number of arms?",
+    "topic": "Exploration",
+    "where": "Section VII, Open Problem for Privacy",
+    "year": 2020
+  },
+  "source_versions": {
+    "privquantilebernoulli": "2025-12",
+    "privquantiledurfee": "2023-12",
+    "privquantilelocal": "2026-09-18",
+    "privquantileoriginal": "2022-12-04"
+  },
+  "sources": {
+    "privquantilebernoulli": {
+      "authors": [
+        "Marc Jourdan",
+        "Achraf Azize"
+      ],
+      "edition": "NeurIPS 2025",
+      "pages": 92,
+      "sha256": "5283dbc7cbcc72646acd5a6f99c048583c43ef928bb5f54f7002214f1913a8f1",
+      "title": "Optimal Best Arm Identification under Differential Privacy",
+      "url": "https://papers.neurips.cc/paper_files/paper/2025/file/96cf59aa75ff4c283e698913e690e6ec-Paper-Conference.pdf",
+      "year": 2025
+    },
+    "privquantiledurfee": {
+      "authors": [
+        "David Durfee"
+      ],
+      "edition": "NeurIPS 2023",
+      "pages": 22,
+      "sha256": "72c4acf0b234e25c5a9d26057eedb1ed0b6701f85d01762f00825b7a8c48f516",
+      "title": "Unbounded Differentially Private Quantile and Maximum Estimation",
+      "url": "https://papers.neurips.cc/paper_files/paper/2023/file/f4b6ef2a78684dca2fb3f1c09372e041-Paper-Conference.pdf",
+      "year": 2023
+    },
+    "privquantilelocal": {
+      "authors": [
+        "Leheng Cai",
+        "Qirui Hu",
+        "Shuyuan Wu"
+      ],
+      "edition": "arXiv 2609.21338v1",
+      "pages": 39,
+      "sha256": "512fbe9cf3ae51e2b1cd80107104868df79562b7685dc122b8c020c3c8f05e55",
+      "title": "Asymptotic Anytime-Valid Quantile Inference under Local Differential Privacy",
+      "url": "https://arxiv.org/pdf/2609.21338v1",
+      "year": 2026
+    },
+    "privquantileoriginal": {
+      "authors": [
+        "Konstantinos E. Nikolakakis",
+        "Dionysios S. Kalogerias",
+        "Or Sheffet",
+        "Anand D. Sarwate"
+      ],
+      "edition": "arXiv 2006.06792v4",
+      "pages": 18,
+      "sha256": "cf613cd59332df2142ead5213fcf19ab00aeaf9eb50cf0206aa719114a1f02b0",
+      "title": "Quantile Multi-Armed Bandits: Optimal Best-Arm Identification and a Differentially Private Scheme",
+      "url": "https://arxiv.org/pdf/2006.06792v4",
+      "year": 2022
+    }
+  }
+}

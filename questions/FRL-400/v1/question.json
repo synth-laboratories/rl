@@ -1,0 +1,123 @@
+{
+  "context": {
+    "label": "MDP restatement · November 2022 preprint, p. 2 (Hansen and Zwick's 2012 abstract antecedent)",
+    "url": "https://arxiv.org/pdf/2211.15602v1#page=2"
+  },
+  "edition": "2026.15",
+  "posed": "2022-11-28",
+  "question": {
+    "boundary": "Switching just one improving state, imposing a discount uniformly below one, or requiring approximate optimality leads to a separate bound.",
+    "id": "FRL-400",
+    "lead": "A planner may have two actions at each state. Howard's rule improves all currently improvable states together, yet even small action sets can lead to exponentially many policy updates.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>M</mi><mo separator=\"true\">,</mo><msub><mi>π</mi><mn>0</mn></msub></mrow></munder><mi>N</mi><mo stretchy=\"false\">(</mo><mi>M</mi><mo separator=\"true\">,</mo><msub><mi>π</mi><mn>0</mn></msub><mo stretchy=\"false\">)</mo><mo>=</mo><mi>O</mi><mo stretchy=\"false\">(</mo><msup><mi>φ</mi><mi>n</mi></msup><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi>φ</mi><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><msqrt><mn>5</mn></msqrt></mrow><mn>2</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">\\sup_{M,\\pi_0} N(M,\\pi_0)=O(\\varphi^n),\\qquad\\varphi=\\frac{1+\\sqrt5}{2}</annotation></semantics></math>",
+    "meaning": "Is the stated upper bound on the number of simultaneous policy updates valid uniformly as n grows, with an absolute constant independent of the discount and all numerical data? This is Hansen and Zwick's proposed Fibonacci growth bound first posed for abstract orientations in 2012 and restated specifically for MDPs by Goenka et al. in their 2022 preprint and 2026 journal article. The target requires the literal golden-ratio bound, including its constant-factor precision.",
+    "page": 4,
+    "paper": "howardgoldenfinal",
+    "progress": [
+      {
+        "id": "FRL-400-E1",
+        "note": "A bound based on improvement sets limits the number of simultaneous updates, for two available actions, to order 2ⁿ/n.",
+        "page": 6,
+        "paper": "abstractpolicy",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-400-E2",
+        "note": "By exhaustive enumeration of abstract order-regular matrices, the authors establish a maximum of 33 rows for seven columns, below the predicted Fibonacci number of 34. This refutes the exact abstract equality and leaves the upper bound for actual MDPs unresolved.",
+        "page": 6,
+        "paper": "orderregularpi",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-400-E3",
+        "note": "For deterministic transitions, the authors prove that every policy-iteration variant terminates within O(n³φⁿ) updates when two actions are available per state.",
+        "page": 4,
+        "paper": "howardgoldenfinal",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-400-E4",
+        "note": "The 2026 construction forces exponentially many Howard updates in a deterministic MDP with at most two actions per state and a discount approaching one. The construction counts all states, including intermediate states, and its lower exponent does not exceed the conjectured golden-ratio upper rate.",
+        "page": 3,
+        "paper": "howardlowerbound",
+        "where": "Theorem 2.1, Equation (2.8) and Section 3.2"
+      }
+    ],
+    "related": [
+      "FRL-047",
+      "FRL-237",
+      "FRL-398",
+      "FRL-399"
+    ],
+    "revision": 1,
+    "setup": "Take a finite known discounted MDP with n states in total, with two actions available at each state (duplicates are allowed), arbitrary finite rewards and stochastic transition laws, and any discount γ in (0,1). Start from any stationary deterministic policy π₀. At each iteration compute V^π exactly and simultaneously switch every state's action if its other action has strictly positive advantage r(s,a)+γΣ_{s′}P(s′|s,a)V^π(s′)−V^π(s). Leave actions unchanged at zero advantage. Reevaluate the new policy and continue until no state can improve. Let N(M,π₀) be the number of updates before an optimal policy is reached. The discount need not be fixed as n grows.",
+    "status": "Conjecture",
+    "tex": "\\sup_{M,\\pi_0} N(M,\\pi_0)=O(\\varphi^n),\\qquad\\varphi=\\frac{1+\\sqrt5}{2}",
+    "title": "Can Howard policy iteration obey a golden-ratio iteration bound?",
+    "topic": "Planning",
+    "where": "Section 1, Conjecture 1(2)",
+    "year": 2022
+  },
+  "source_versions": {
+    "abstractpolicy": "2014-10-28",
+    "howardgoldenfinal": "2026-01",
+    "howardlowerbound": "2026-11-25",
+    "orderregularpi": "2015-01-09"
+  },
+  "sources": {
+    "abstractpolicy": {
+      "authors": [
+        "Romain Hollanders",
+        "Balázs Gerencsér",
+        "Jean-Charles Delvenne",
+        "Raphaël M. Jungers"
+      ],
+      "edition": "arXiv 1410.7583v1",
+      "pages": 11,
+      "sha256": "9dd0d181d99cbc346722362fe35c17fdd21a7ea8b97ec39d107a46113a444623",
+      "title": "Improved bound on the worst case complexity of Policy Iteration",
+      "url": "https://arxiv.org/pdf/1410.7583v1",
+      "year": 2014
+    },
+    "howardgoldenfinal": {
+      "authors": [
+        "Ritesh Goenka",
+        "Eashan Gupta",
+        "Sushil Khyalia",
+        "Shivaram Kalyanakrishnan"
+      ],
+      "edition": "Author manuscript for Mathematics of Operations Research 51(1), 2026",
+      "pages": 44,
+      "sha256": "83143f513e5007b4e55f07ac384c4de7b843b35f2203af95e5153888957a5318",
+      "title": "Upper Bounds for All and Max-gain Policy Iteration Algorithms on Deterministic MDPs",
+      "url": "https://www.cse.iitb.ac.in/~shivaram/papers/ggkk_moor_2025.pdf",
+      "year": 2026
+    },
+    "howardlowerbound": {
+      "authors": [
+        "Han Zhong",
+        "Yinyu Ye"
+      ],
+      "edition": "arXiv 2609.40147v3",
+      "pages": 36,
+      "sha256": "9036dce709a79fe3419e0df3b3715dfdc330be851575c311305486536aa450c7",
+      "title": "Policy Iteration Is Not Polynomial for Deterministic Markov Decision Processes: The Price of Algorithmic Anarchy",
+      "url": "https://arxiv.org/pdf/2609.40147v3",
+      "year": 2026
+    },
+    "orderregularpi": {
+      "authors": [
+        "Balázs Gerencsér",
+        "Romain Hollanders",
+        "Jean-Charles Delvenne",
+        "Raphaël M. Jungers"
+      ],
+      "edition": "arXiv 1407.4293v2",
+      "pages": 21,
+      "sha256": "f8e01813fd7d4a22d39eed09668629b7d0d2da4577cfe38195e50bc9813798e1",
+      "title": "A complexity analysis of Policy Iteration through combinatorial matrices arising from Unique Sink Orientations",
+      "url": "https://arxiv.org/pdf/1407.4293v2",
+      "year": 2015
+    }
+  }
+}

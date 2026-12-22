@@ -1,0 +1,128 @@
+{
+  "edition": "2026.15",
+  "posed": "2022-06-17",
+  "question": {
+    "boundary": "This question concerns the unmodified sampled tabular logit recursion with softmax probabilities, including boundary targets. Full Bellman backups, alternative losses and learned policies change the problem.",
+    "id": "FRL-437",
+    "lead": "A geometric horizon model predicts where a fixed policy will take the agent after a random number of steps. The tabular cross-entropy TD algorithm converges, but the authors observed especially slow learning of impossible future states.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>k</mi></msub><mo>=</mo><mi mathvariant=\"double-struck\">E</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">[</mo><munder><mo>∑</mo><mrow><mi>x</mi><mo separator=\"true\">,</mo><mi>a</mi></mrow></munder><mi mathvariant=\"normal\">∥</mi><msub><mi>μ</mi><mi>k</mi></msub><mo stretchy=\"false\">(</mo><mo>⋅</mo><mo>∣</mo><mi>x</mi><mo separator=\"true\">,</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mo>−</mo><msubsup><mi>μ</mi><mi>γ</mi><mi>π</mi></msubsup><mo stretchy=\"false\">(</mo><mo>⋅</mo><mo>∣</mo><mi>x</mi><mo separator=\"true\">,</mo><mi>a</mi><mo stretchy=\"false\">)</mo><msubsup><mi mathvariant=\"normal\">∥</mi><mn>2</mn><mn>2</mn></msubsup><mo fence=\"true\">]</mo></mrow></mrow><annotation encoding=\"application/x-tex\">R_k=\\mathbb E\\!\\left[\\sum_{x,a}\\|\\mu_k(\\cdot\\mid x,a)-\\mu_\\gamma^\\pi(\\cdot\\mid x,a)\\|_2^2\\right]</annotation></semantics></math>",
+    "meaning": "For each fixed finite instance with the stated initialization and learning rate, determine the sharp asymptotic order in k of the last-iterate prediction error Rₖ, especially when some target probabilities vanish. Distinguish boundary and interior targets where their rates differ. The mean squared probability error, power-law family and fixed-instance rate convention specify the authors’ general question about quantitative convergence. No common exponent is asserted.",
+    "page": 27,
+    "paper": "geompolicy",
+    "progress": [
+      {
+        "id": "FRL-437-E1",
+        "note": "With synchronous fresh samples and nonsummable, square-summable learning rates, the estimated visitation distributions converge almost surely for each state-action pair.",
+        "page": 7,
+        "paper": "geompolicy",
+        "where": "Theorem 6.3"
+      },
+      {
+        "id": "FRL-437-E2",
+        "note": "For deterministic one-hot classification targets, softmax cross-entropy loses its linear convergence rate near the simplex boundary as the gradient inequality degenerates. The targets here are fixed and the gradient is exact.",
+        "page": 7,
+        "paper": "softmaxdamping",
+        "where": "Section 5, Equation (11) and Figure 4"
+      },
+      {
+        "id": "FRL-437-E3",
+        "note": "An idealized flow-matching update for geometric horizon models is contractive in Wasserstein distance when the fitting objective is minimized exactly each iteration. This analyzes a different estimator.",
+        "page": 6,
+        "paper": "cetdflows",
+        "where": "Theorem 1 and Corollary 1"
+      },
+      {
+        "id": "FRL-437-E4",
+        "note": "Proposition 6.1 gives asymptotic normality for scalar value estimates from categorical Monte Carlo with strictly positive target masses. Proposition 6.5 studies preconditioned TD value estimates. Neither analyzes the sampled successor-logit recursion at zero target probabilities.",
+        "page": 6,
+        "paper": "categoricallogits",
+        "where": "Proposition 6.1 (and Proposition 6.5 on p. 7)"
+      }
+    ],
+    "related": [
+      "FRL-026",
+      "FRL-030",
+      "FRL-079",
+      "FRL-276"
+    ],
+    "revision": 1,
+    "setup": "Take finite state and action sets X,A, transition law P, fixed Markov policy π and discount γ in (0,1). The target μ^π_γ(y|x,a) is the law of X_T from (x,a), following π thereafter, for independent T∼Geom(1−γ) on {1,2,…}. Start from deterministic finite logits φ₀(x,a). At each synchronous step k, let μₖ=softmax(φₖ) rowwise. Independently across rows, draw fresh X′∼P(·|x,a), then A′∼π(·|X′), then Y∼μₖ(·|X′,A′), conditional on the past. Update φₖ₊₁(x,a)=φₖ(x,a)+αₖ[(1−γ)e_X′+γe_Y−μₖ(·|x,a)], with e_z the unit mass at z. Consider power-law steps αₖ=c(k+1)^(−b), positive c and b in (1/2,1), including the authors’ example c=0.75,b=0.6. Allow zero entries in the true visitation distributions and transient states.",
+    "status": "Open question",
+    "tex": "R_k=\\mathbb E\\!\\left[\\sum_{x,a}\\|\\mu_k(\\cdot\\mid x,a)-\\mu_\\gamma^\\pi(\\cdot\\mid x,a)\\|_2^2\\right]",
+    "title": "How quickly does cross-entropy TD approach zero successor probabilities?",
+    "topic": "Successor representations",
+    "where": "Appendix C.1, discussion of Figure 9",
+    "year": 2022
+  },
+  "source_versions": {
+    "categoricallogits": "2025-07",
+    "cetdflows": "2025-03-12",
+    "geompolicy": "2022-06-17",
+    "softmaxdamping": "2020-12"
+  },
+  "sources": {
+    "categoricallogits": {
+      "authors": [
+        "Tyler Kastner",
+        "Mark Rowland",
+        "Yunhao Tang",
+        "Murat A. Erdogdu",
+        "Amir-massoud Farahmand"
+      ],
+      "edition": "ICML 2025, author manuscript",
+      "pages": 27,
+      "sha256": "fd7e05e06ee3fc1d73fbea8cc9dca888da6009c9ab06fc9a8a657580cc330a60",
+      "title": "Categorical Distributional Reinforcement Learning with Kullback-Leibler Divergence: Convergence and Asymptotics",
+      "url": "https://www.cs.toronto.edu/~erdogdu/papers/cd-rl.pdf",
+      "year": 2025
+    },
+    "cetdflows": {
+      "authors": [
+        "Jesse Farebrother",
+        "Matteo Pirotta",
+        "Andrea Tirinzoni",
+        "Rémi Munos",
+        "Alessandro Lazaric",
+        "Ahmed Touati"
+      ],
+      "edition": "arXiv 2503.09817v1",
+      "pages": 44,
+      "sha256": "e240e5f15fb27a67d42fc0ed38c764f737c2dec8aed05301425e1ea90bacb146",
+      "title": "Temporal Difference Flows",
+      "url": "https://arxiv.org/pdf/2503.09817v1",
+      "year": 2025
+    },
+    "geompolicy": {
+      "authors": [
+        "Shantanu Thakoor",
+        "Mark Rowland",
+        "Diana Borsa",
+        "Will Dabney",
+        "Rémi Munos",
+        "André Barreto"
+      ],
+      "edition": "arXiv 2206.08736v1",
+      "pages": 36,
+      "sha256": "ea7753e47208bbd4c85045f0d1bf0f04fc8321c5d60189eff429dcfb8a712369",
+      "title": "Generalised Policy Improvement with Geometric Policy Composition",
+      "url": "https://arxiv.org/pdf/2206.08736v1",
+      "year": 2022
+    },
+    "softmaxdamping": {
+      "authors": [
+        "Jincheng Mei",
+        "Chenjun Xiao",
+        "Bo Dai",
+        "Lihong Li",
+        "Csaba Szepesvári",
+        "Dale Schuurmans"
+      ],
+      "edition": "NeurIPS 2020",
+      "pages": 11,
+      "sha256": "804e8ae8391be7cb574bb19156dc52a61ba2a53b815d0de3296bf6cddefd3c12",
+      "title": "Escaping the Gravitational Pull of Softmax",
+      "url": "https://proceedings.neurips.cc/paper/2020/file/f1cf2a082126bf02de0b307778ce73a7-Paper.pdf",
+      "year": 2020
+    }
+  }
+}

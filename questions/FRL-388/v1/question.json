@@ -1,0 +1,126 @@
+{
+  "context": {
+    "label": "Revised preprint · December 2021, p. 7",
+    "url": "https://arxiv.org/pdf/2104.11186v2#page=7"
+  },
+  "edition": "2026.15",
+  "posed": "2021-12",
+  "question": {
+    "boundary": "The planning and regret guarantees may depend on the unknown optimal hitting time, but the learner receives no estimate of it. Horizon-independent regret and transition-sample bounds are different goals.",
+    "id": "FRL-388",
+    "lead": "An agent can learn to reach a goal at the optimal statistical regret rate without knowing how far away it is. Existing analyses charge substantial planning computation to achieve that flexibility.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>K</mi></msub><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><msub><mi>B</mi><mo>∗</mo></msub><msqrt><mrow><mi>S</mi><mi>A</mi><mi>K</mi></mrow></msqrt><mo>+</mo><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>S</mi><mo separator=\"true\">,</mo><mi>A</mi><mo separator=\"true\">,</mo><msub><mi>B</mi><mo>∗</mo></msub><mo separator=\"true\">,</mo><msub><mi>T</mi><mo>∗</mo></msub><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"1em\"/><msub><mi>C</mi><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">n</mi></mrow></msub><mo>≤</mo><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>S</mi><mo separator=\"true\">,</mo><mi>A</mi><mo separator=\"true\">,</mo><msub><mi>B</mi><mo>∗</mo></msub><mo separator=\"true\">,</mo><msub><mi>T</mi><mo>∗</mo></msub><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>K</mi><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">R_K\\le\\widetilde O(B_*\\sqrt{SAK}+\\operatorname{poly}(S,A,B_*,T_*)),\\quad C_{\\rm plan}\\le\\operatorname{poly}(S,A,B_*,T_*,\\log(K/\\delta))</annotation></semantics></math>",
+    "meaning": "Is there a single learner that, given neither B* nor T*, guarantees both rates on the same event of probability at least 1−δ for every admitted MDP, K≥1 and δ∈(0,1)? The near-minimax leading regret term allows a polynomial additive term up to logarithms with universal exponents. The B* normalization is explicit for instances of very small cost. The source asks for logarithmic planning complexity and compares with an algorithm having squared logarithms in its planning bound. Count all arithmetic and comparisons for planning and policy updates, excluding ordinary interaction, empirical-count and cost bookkeeping, and policy lookups.",
+    "page": 7,
+    "paper": "parameterssp",
+    "progress": [
+      {
+        "id": "FRL-388-E1",
+        "note": "Parameter-free EB-SSP attains near-minimax regret for nonnegative costs. The proven planning-cost bound is near-linear in total interaction time, which can grow polynomially in K.",
+        "page": 7,
+        "paper": "parameterssp",
+        "where": "Remark 1, Corollary 6 (p. 9) and Theorem 9 (p. 10)"
+      },
+      {
+        "id": "FRL-388-E2",
+        "note": "A finite-horizon reduction has planning cost of order T* S³ A² times squared logarithms in K for known T* and B*. A separate adaptation removes knowledge of B* at additional K-independent expense. The hitting-time bound is still supplied.",
+        "page": 6,
+        "paper": "minimaxssp",
+        "where": "Remark 5 and Section 3.1"
+      },
+      {
+        "id": "FRL-388-E3",
+        "note": "Sparse value updates reduce the planning overhead to order B* S² A divided by the positive cost floor, up to logarithms. Under the zero-cost perturbation the complexity still depends polynomially on K.",
+        "page": 10,
+        "paper": "implicitssp",
+        "where": "Theorem 5 and complexity discussion, Appendix A (p. 13)"
+      },
+      {
+        "id": "FRL-388-E4",
+        "note": "For SSP with known costs, a simpler adaptive value-update algorithm attains the same sharp regret rate as with supplied B*. Its value estimates are updated at every interaction step.",
+        "page": 12,
+        "paper": "unifiedssp",
+        "where": "Algorithm 4 and Theorem 11"
+      }
+    ],
+    "related": [
+      "FRL-007",
+      "FRL-012",
+      "FRL-387",
+      "FRL-199"
+    ],
+    "revision": 1,
+    "setup": "Take an unknown finite stochastic shortest-path MDP with S non-goal states and A actions. Each action at a state draws a cost in [0,1] from an unknown fixed law and a next state from unknown transitions. Each of K episodes starts at s₀ and ends at an absorbing zero-cost goal. Assume some stationary deterministic policy hits the goal almost surely from every state. Let π* minimize expected total cost among proper policies from every state, using the selection by a vanishing positive lower floor on each expected cost described in the source. Let B* be its maximum expected total cost, normalized to at least one, and T* its maximum expected hitting time. Realized regret R_K is cumulative cost minus K times the optimal cost from s₀, and is infinite if an episode never finishes. K and confidence δ may be known.",
+    "status": "Open question",
+    "tex": "R_K\\le\\widetilde O(B_*\\sqrt{SAK}+\\operatorname{poly}(S,A,B_*,T_*)),\\quad C_{\\rm plan}\\le\\operatorname{poly}(S,A,B_*,T_*,\\log(K/\\delta))",
+    "title": "Can online goal-reaching learn with polylogarithmic planning effort?",
+    "topic": "Planning",
+    "where": "Section 3, Remark 1 (Computational complexity)",
+    "year": 2021
+  },
+  "source_versions": {
+    "implicitssp": "2021-11-10",
+    "minimaxssp": "2021-12",
+    "parameterssp": "2021-12",
+    "unifiedssp": "2023-02"
+  },
+  "sources": {
+    "implicitssp": {
+      "authors": [
+        "Liyu Chen",
+        "Mehdi Jafarnia-Jahromi",
+        "Rahul Jain",
+        "Haipeng Luo"
+      ],
+      "edition": "arXiv 2106.08377v2",
+      "pages": 45,
+      "sha256": "1338b06072d0494a051ec2a006a7e3310b27dd34947bb24f4fa789755eba75d0",
+      "title": "Implicit Finite-Horizon Approximation and Efficient Optimal Algorithms for Stochastic Shortest Path",
+      "url": "https://arxiv.org/pdf/2106.08377v2",
+      "year": 2021
+    },
+    "minimaxssp": {
+      "authors": [
+        "Alon Cohen",
+        "Yonathan Efroni",
+        "Yishay Mansour",
+        "Aviv Rosenberg"
+      ],
+      "edition": "NeurIPS 2021",
+      "pages": 12,
+      "sha256": "ed065c3b23c593f564b2e565ca494dffd0b878257b4d34579dfb41e37909c1d6",
+      "title": "Minimax Regret for Stochastic Shortest Path",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2021/file/eeb69a3cb92300456b6a5f4162093851-Paper.pdf",
+      "year": 2021
+    },
+    "parameterssp": {
+      "authors": [
+        "Jean Tarbouriech",
+        "Runlong Zhou",
+        "Simon S. Du",
+        "Matteo Pirotta",
+        "Michal Valko",
+        "Alessandro Lazaric"
+      ],
+      "edition": "NeurIPS 2021",
+      "pages": 13,
+      "sha256": "f44fbcefa542132d03aa89a8105f0996d84aefc5e9fa184d1a2f16084e1ba9cb",
+      "title": "Stochastic Shortest Path: Minimax, Parameter-Free and Towards Horizon-Free Regret",
+      "url": "https://proceedings.neurips.cc/paper/2021/file/367147f1755502d9bc6189f8e2c3005d-Paper.pdf",
+      "year": 2021
+    },
+    "unifiedssp": {
+      "authors": [
+        "Christoph Dann",
+        "Chen-Yu Wei",
+        "Julian Zimmert"
+      ],
+      "edition": "ALT 2023, PMLR 201",
+      "pages": 48,
+      "sha256": "f61032f55789b21579ee45b4a56b7b0f1e7f5491b8ae716a3e3527a9f2bf405b",
+      "title": "A Unified Algorithm for Stochastic Path Problems",
+      "url": "https://proceedings.mlr.press/v201/dann23b/dann23b.pdf",
+      "year": 2023
+    }
+  }
+}

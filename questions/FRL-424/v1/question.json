@@ -1,0 +1,109 @@
+{
+  "context": {
+    "label": "Original formulation · May 2026 preprint, p. 4",
+    "url": "https://arxiv.org/pdf/2605.10927v1#page=4"
+  },
+  "edition": "2026.15",
+  "posed": "2026-05-11",
+  "question": {
+    "boundary": "Unit-weight layered graphs or randomized strategies against an oblivious adversary change the scope of the bound.",
+    "id": "FRL-424",
+    "lead": "An agent must repeatedly choose one destination from a small revealed set, while future sets are unknown. The sharp worst-case travel ratio is known for set sizes at most three, and the authors propose an exact recurrence for larger sizes.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant=\"normal\">d</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">t</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>k</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msub><mi>D</mi><mi>k</mi></msub><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>D</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>D</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>2</mn><msub><mi>D</mi><mi>k</mi></msub><mo>+</mo><msqrt><mrow><mn>8</mn><mo>+</mo><mn>8</mn><msub><mi>D</mi><mi>k</mi></msub></mrow></msqrt><mo>+</mo><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">R_{\\rm det}(k)=D_k,\\qquad D_1=1,\\qquad D_{k+1}=2D_k+\\sqrt{8+8D_k}+3</annotation></semantics></math>",
+    "meaning": "For every positive integer k, is D_k the infimum deterministic competitive factor? The authors conjecture that this recursive lower bound is sharp. A deterministic strategy with factor D_k would establish equality. The strategy receives neither the width nor the sequence length in advance. The exact competitive ratio is known for widths one through three.",
+    "page": 4,
+    "paper": "smallsetchasing",
+    "progress": [
+      {
+        "id": "FRL-424-E1",
+        "note": "For weighted layered graph traversal of width k, an equivalent online problem, the earlier deterministic lower bound was 2 to the power k−2.",
+        "page": 10,
+        "paper": "layeredtraversal",
+        "where": "Theorem 10"
+      },
+      {
+        "id": "FRL-424-E2",
+        "note": "A deterministic strategy attains an upper bound of order 2 to the power k, matching the growth order of the deterministic lower bound.",
+        "page": 4,
+        "paper": "smallsetchasing",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-424-E3",
+        "note": "The new lower bound is D_k for every deterministic strategy. The paper attains D_3, establishing the exact values for k=1,2,3 together with the prior width-two result.",
+        "page": 4,
+        "paper": "smallsetchasing",
+        "where": "Theorems 3 and 4"
+      },
+      {
+        "id": "FRL-424-E4",
+        "note": "For unweighted layered graph traversal the optimal deterministic factor is 2k − 1. The edge-weight restriction makes that problem much easier.",
+        "page": 18,
+        "paper": "unweightedlayered",
+        "where": "Proposition A.1"
+      }
+    ],
+    "related": [
+      "FRL-092",
+      "FRL-096",
+      "FRL-421",
+      "FRL-422"
+    ],
+    "revision": 1,
+    "setup": "In an arbitrary metric space (M,d), an agent starts at y₀. At step j it receives a nonempty finite request set S_j with at most k points and chooses y_j in S_j before seeing the next request. It pays d(y_{j−1},y_j). Neither k nor the finite sequence length T is supplied to the agent in advance. OPT is the minimum total travel of a trajectory from y₀ serving the requests in order with advance knowledge. A strategy is ρ-competitive on width k if its total travel is at most ρ times OPT on every such metric and every such input sequence, including those with OPT zero. Let R_det(k) denote the infimum achievable deterministic competitive factor.",
+    "status": "Conjecture",
+    "tex": "R_{\\rm det}(k)=D_k,\\qquad D_1=1,\\qquad D_{k+1}=2D_k+\\sqrt{8+8D_k}+3",
+    "title": "Can a deterministic agent always match the exact lower bound for chasing small sets?",
+    "topic": "Planning",
+    "where": "Section 1.1, Equation 1 and paragraph after Theorem 3",
+    "year": 2026
+  },
+  "source_versions": {
+    "layeredtraversal": "1998-07-28",
+    "smallsetchasing": "2026-07-01",
+    "unweightedlayered": "2024-10-20"
+  },
+  "sources": {
+    "layeredtraversal": {
+      "authors": [
+        "Amos Fiat",
+        "Dean P. Foster",
+        "Howard Karloff",
+        "Yuval Rabani",
+        "Yiftach Ravid",
+        "Sundar Vishwanathan"
+      ],
+      "edition": "SIAM Journal on Computing 28(2), 1998",
+      "pages": 16,
+      "sha256": "86efbf0c5f1bbff8383f5023adf3009c1e044648bc6546f533daf9bf273c3ece",
+      "title": "Competitive Algorithms for Layered Graph Traversal",
+      "url": "https://faculty.wharton.upenn.edu/wp-content/uploads/2012/04/Competitive-algorithms-for-layered.pdf",
+      "year": 1998
+    },
+    "smallsetchasing": {
+      "authors": [
+        "Christian Coester",
+        "Alexa Tudose"
+      ],
+      "edition": "ICALP 2026, LIPIcs 374",
+      "pages": 22,
+      "sha256": "dc3e31be56de127e839712b22337bccca231d5840f22d5bf38536270362dfe42",
+      "title": "Chasing Small Sets Optimally Against Adaptive Adversaries",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/LIPIcs.ICALP.2026.67/LIPIcs.ICALP.2026.67.pdf",
+      "year": 2026
+    },
+    "unweightedlayered": {
+      "authors": [
+        "Xingjian Bai",
+        "Christian Coester",
+        "Romain Cosson"
+      ],
+      "edition": "arXiv 2404.16176v2",
+      "pages": 22,
+      "sha256": "4a4a90147769072880df313cf8fd4ee9a615797aafe7a1bc4f0c2201d8180cbb",
+      "title": "Unweighted Layered Graph Traversal: Passing a Crown via Entropy Maximization",
+      "url": "https://arxiv.org/pdf/2404.16176v2",
+      "year": 2024
+    }
+  }
+}

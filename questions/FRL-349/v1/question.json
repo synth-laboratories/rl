@@ -1,0 +1,97 @@
+{
+  "context": {
+    "label": "Original formulation · December 2016 preprint, p. 22",
+    "url": "https://arxiv.org/pdf/1602.08448v3#page=22"
+  },
+  "edition": "2026.15",
+  "posed": "2016-12-07",
+  "question": {
+    "boundary": "A threshold-based allocation, adaptive weighting of contested arms, or a frequentist fixed-budget error exponent would change the question.",
+    "id": "FRL-349",
+    "lead": "A simple exploration rule samples an arm on which two posterior guesses of the best set disagree. Does its posterior learn an entire best set almost as quickly as the best possible allocation?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi mathvariant=\"normal\">lim inf</mi><mo>⁡</mo></mrow><mrow><mi>n</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mo>−</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mi>log</mi><mo>⁡</mo><msub><mi mathvariant=\"normal\">Π</mi><mi>n</mi></msub><mo stretchy=\"false\">{</mo><mi>θ</mi><mo>:</mo><msub><mi>S</mi><mi>m</mi></msub><mo stretchy=\"false\">(</mo><mi>θ</mi><mo stretchy=\"false\">)</mo><mo mathvariant=\"normal\">≠</mo><msup><mi>S</mi><mo>∗</mo></msup><mo stretchy=\"false\">}</mo><mtext> </mtext><mo>≥</mo><mtext> </mtext><mfrac><msup><mi mathvariant=\"normal\">Γ</mi><mo>∗</mo></msup><mn>2</mn></mfrac><mspace width=\"1em\"/><mtext>a.s.</mtext></mrow><annotation encoding=\"application/x-tex\">\\liminf_{n\\to\\infty}-\\frac1n\\log\\Pi_n\\{\\theta:S_m(\\theta)\\ne S^*\\}\\ \\ge\\ \\frac{\\Gamma^*}{2}\\quad\\text{a.s.}</annotation></semantics></math>",
+    "meaning": "Sₘ(θ) denotes the m largest parameters of θ, with ties broken by arm index. For each fixed admissible true parameter and prior, the probability-one statement concerns observations and algorithm randomness. The liminf formulation of Russo’s factor-two conjecture and the tie convention are editorial. Γ* is the best attainable exponential rate of decay of posterior incorrect-set mass.",
+    "page": 22,
+    "paper": "russotoptwo",
+    "progress": [
+      {
+        "id": "FRL-349-E1",
+        "note": "For one best arm the fair-coin top-two rule already obtains at least half the optimal posterior exponent under the bounded exponential-family and prior assumptions.",
+        "page": 13,
+        "paper": "russotoptwo",
+        "where": "Theorem 1, especially its factor-two guarantee"
+      },
+      {
+        "id": "FRL-349-E2",
+        "note": "A contextual extension of top-two sampling asymptotically satisfies a necessary pairwise information-balance condition; the paper's posterior optimality theorem covers one selected design per context, leaving the factor-two claim for the original uniform rule unproved.",
+        "page": 20,
+        "paper": "contexttopsets",
+        "where": "Theorem 4, contextual top-m selection"
+      },
+      {
+        "id": "FRL-349-E3",
+        "note": "A distinct threshold-based rule attains at least half the optimal posterior error exponent for general top-set size under the paper’s independent bounded priors, regularity, bounded-batch and threshold-uniqueness assumptions. Its theorem also explicitly covers posterior error probability.",
+        "page": 16,
+        "paper": "goldbergertopsets",
+        "where": "Theorem 2 and following paragraph"
+      }
+    ],
+    "related": [
+      "FRL-143",
+      "FRL-314",
+      "FRL-347",
+      "FRL-348"
+    ],
+    "revision": 1,
+    "setup": "Each pull of one of K arms yields a sample from a shared canonical one-parameter exponential family, independent across times. Its sufficient statistic is strictly increasing and its log-partition function is twice differentiable with bounded first derivative on [a,b]. The joint prior density on (a,b)ᴷ is bounded above and away from zero. Fix θ* in that cube with a unique top-m set S*, m from 2 to K−1. From posterior Πₙ draw the top-m set S of a parameter sample. Keep drawing independently until a different set S′ appears. Pull an arm uniformly from their symmetric difference. Define Γ* as the maximum over probability vectors w of the infimum of Σᵢ wᵢ KL(Pθ*ᵢ || Pλᵢ) over λ in (a,b)ᴷ with λⱼ strictly larger than λᵢ for some i∈S*, j∉S*.",
+    "status": "Conjecture",
+    "tex": "\\liminf_{n\\to\\infty}-\\frac1n\\log\\Pi_n\\{\\theta:S_m(\\theta)\\ne S^*\\}\\ \\ge\\ \\frac{\\Gamma^*}{2}\\quad\\text{a.s.}",
+    "title": "Does uniform top-two sampling attain at least half the optimal best-set rate?",
+    "topic": "Exploration",
+    "where": "Section 8.3, Top m-Arm Identification (printed p. 1645)",
+    "year": 2016
+  },
+  "source_versions": {
+    "contexttopsets": "2023-06-30",
+    "goldbergertopsets": "2026-10-20",
+    "russotoptwo": "2020-04-16"
+  },
+  "sources": {
+    "contexttopsets": {
+      "authors": [
+        "Xinbo Shi",
+        "Yijie Peng",
+        "Gongbo Zhang"
+      ],
+      "edition": "arXiv 2306.17704v1",
+      "pages": 54,
+      "sha256": "7df4435154809112c74c3cff57347f5a4f434d0609035a2d8aefc7e46a8b62ed",
+      "title": "Top-Two Thompson Sampling for Contextual Top-mc Selection Problems",
+      "url": "https://arxiv.org/pdf/2306.17704v1",
+      "year": 2023
+    },
+    "goldbergertopsets": {
+      "authors": [
+        "Motti Goldberger",
+        "Nils Rudi"
+      ],
+      "edition": "arXiv 2610.26407v2",
+      "pages": 56,
+      "sha256": "217b15eb7b46f54c8df5c00d04b7dec6f2de962034dc53d8b3541854b927ce08",
+      "title": "A Simple and General Approach to top-k Selection",
+      "url": "https://arxiv.org/pdf/2610.26407v2",
+      "year": 2026
+    },
+    "russotoptwo": {
+      "authors": [
+        "Daniel Russo"
+      ],
+      "edition": "Operations Research 68(6), 2020",
+      "pages": 24,
+      "sha256": "e46d0ed97df8fc3de1d071108eb795a3d0ad066d795c5a8788078e9657093553",
+      "title": "Simple Bayesian Algorithms for Best-Arm Identification",
+      "url": "https://djrusso.github.io/docs/best_arm_identification_body.pdf",
+      "year": 2020
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "context": {
+    "label": "Earlier uniqueness question · COLT 2023, p. 6",
+    "url": "https://proceedings.mlr.press/v195/ito23a/ito23a.pdf#page=6"
+  },
+  "edition": "2026.15",
+  "posed": "2023-12",
+  "question": {
+    "boundary": "A bound with additional polynomial or logarithmic dependence on the number of arms would leave the dimension-only target unanswered.",
+    "id": "FRL-363",
+    "lead": "One algorithm can achieve logarithmic stochastic regret and nearly square-root adversarial regret in linear bandits. Existing analyses require a uniquely optimal action in the stochastic environment.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msubsup><mi>R</mi><mi>T</mi><mrow><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">o</mi></mrow></msubsup><mo>=</mo><mi>O</mi><mo stretchy=\"false\">(</mo><msup><mi>d</mi><mn>2</mn></msup><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mi mathvariant=\"normal\">Δ</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"1em\"/><msubsup><mi>R</mi><mi>T</mi><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">d</mi><mi mathvariant=\"normal\">v</mi></mrow></msubsup><mo>=</mo><mi>O</mi><mo stretchy=\"false\">(</mo><mi>d</mi><msqrt><mrow><mi>T</mi><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo></mrow></msqrt><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">R_T^{\\rm sto}=O(d^2\\log(T)/\\Delta),\\quad R_T^{\\rm adv}=O(d\\sqrt{T\\log(T)})</annotation></semantics></math>",
+    "meaning": "Can a single algorithm, given A and T, achieve both displayed bounds for every admissible loss law, including stochastic instances with several optimal actions? The constants must be universal and independent of K. This is the uncorrupted, finite-action specialization of the uniqueness question posed in Section 6 and of the rates in Corollary 1.",
+    "page": 10,
+    "paper": "linearbangaps",
+    "progress": [
+      {
+        "id": "FRL-363-E1",
+        "note": "With a unique optimal arm and a positive minimum gap, exploration by optimization yields the two displayed rates, including a guarantee under adversarial corruption.",
+        "page": 7,
+        "paper": "linearbangaps",
+        "where": "Corollary 1"
+      },
+      {
+        "id": "FRL-363-E2",
+        "note": "For ordinary multi-armed bandits, Tsallis-INF has logarithmic regret even with several optimal arms, with gap dependence only on the strictly suboptimal arms.",
+        "page": 4,
+        "paper": "itotsallis",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-363-E3",
+        "note": "A 2026 finite-action FTRL algorithm gives a nearly information-optimal stochastic rate and near-minimax adversarial regret. The authors assume uniqueness and explicitly leave its removal open.",
+        "page": 15,
+        "paper": "zhaotanftrl",
+        "where": "Theorem 3.1 and Section 6, p. 39"
+      }
+    ],
+    "related": [
+      "FRL-109",
+      "FRL-167",
+      "FRL-361",
+      "FRL-362"
+    ],
+    "revision": 1,
+    "setup": "Fix a known finite action set A spanning R^d, with K arms, and a horizon T≥2. The environment selects a loss vector l_t before the action, with all action losses l_t·a in [-1,1]. The learner observes a random loss in [-1,1] with conditional mean l_t·a_t. The sequence can adapt to past play, or l_t can stay equal to one unknown l* throughout. In the latter case define A* as the minimizers of l*·a and Δ as the smallest strictly positive gap among the arms outside A*, which are assumed to exist. Regret is the supremum, over fixed comparators a∈A, of the expected sum of l_t·(a_t−a). The learner is unaware of the regime.",
+    "status": "Open question",
+    "tex": "R_T^{\\rm sto}=O(d^2\\log(T)/\\Delta),\\quad R_T^{\\rm adv}=O(d\\sqrt{T\\log(T)})",
+    "title": "Can linear bandits retain both regret rates when several arms tie for best?",
+    "topic": "Exploration",
+    "where": "Section 6, first paragraph; Corollary 1",
+    "year": 2023
+  },
+  "source_versions": {
+    "itotsallis": "2021-08",
+    "linearbangaps": "2023-12",
+    "zhaotanftrl": "2026-10-31"
+  },
+  "sources": {
+    "itotsallis": {
+      "authors": [
+        "Shinji Ito"
+      ],
+      "edition": "COLT 2021",
+      "pages": 32,
+      "sha256": "95b3bde6f8ead4b4e07ed3908cdbef0b5449c4be0b33850ae7815f73fc8e3365",
+      "title": "Parameter-Free Multi-Armed Bandit Algorithms with Hybrid Data-Dependent Regret Bounds",
+      "url": "https://proceedings.mlr.press/v134/ito21a/ito21a.pdf",
+      "year": 2021
+    },
+    "linearbangaps": {
+      "authors": [
+        "Shinji Ito",
+        "Kei Takemura"
+      ],
+      "edition": "NeurIPS 2023",
+      "pages": 21,
+      "sha256": "05455a18b0f0de4a8ea81bcf7a49e764571cd083a0d1b26f8d4a55539145a569",
+      "title": "An Exploration-by-Optimization Approach to Best of Both Worlds in Linear Bandits",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/e262fc23ec7275230ee77c55d0cc9555-Paper-Conference.pdf",
+      "year": 2023
+    },
+    "zhaotanftrl": {
+      "authors": [
+        "Canzhe Zhao",
+        "Vincent Y. F. Tan"
+      ],
+      "edition": "arXiv 2611.01299v1",
+      "pages": 176,
+      "sha256": "25211f8891fa8a1e96be5259ad48bd5b1c9d57199a69bdf276b94372f25fe3a9",
+      "title": "Best-of-Both-Worlds FTRL for Linear Bandits: The Interplay of Information Acquisition, Corruption, and Geometry",
+      "url": "https://arxiv.org/pdf/2611.01299v1",
+      "year": 2026
+    }
+  }
+}

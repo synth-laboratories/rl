@@ -1,0 +1,103 @@
+{
+  "context": {
+    "label": "Earlier minimization problem and hardness theorem · 2022 preprint, p. 8",
+    "url": "https://arxiv.org/pdf/2202.07629v2#page=8"
+  },
+  "edition": "2026.15",
+  "posed": "2026-08-24",
+  "question": {
+    "boundary": "The target is the smallest equivalent complete GFM automaton, with state-based Büchi acceptance over the original alphabet. Allowing probabilistic automata and an expanded MDP action space changes the minimization problem.",
+    "id": "FRL-416",
+    "lead": "A finite automaton can provide the memory a Markov decision process controller needs for a temporal goal. How difficult is it to find a smallest automaton that preserves optimal satisfaction probabilities in every stochastic environment?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><mi>B</mi><mtext>  </mtext><mo stretchy=\"false\">[</mo><mrow><mi mathvariant=\"normal\">G</mi><mi mathvariant=\"normal\">F</mi><mi mathvariant=\"normal\">M</mi></mrow><mo stretchy=\"false\">(</mo><mi>B</mi><mo stretchy=\"false\">)</mo><mo>∧</mo><mi>L</mi><mo stretchy=\"false\">(</mo><mi>B</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>L</mi><mo stretchy=\"false\">(</mo><mi>A</mi><mo stretchy=\"false\">)</mo><mo>∧</mo><mi mathvariant=\"normal\">∣</mi><msub><mi>Q</mi><mi>B</mi></msub><mi mathvariant=\"normal\">∣</mi><mo>≤</mo><mi>k</mi><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">\\exists B\\;[\\mathrm{GFM}(B)\\land L(B)=L(A)\\land |Q_B|\\le k]</annotation></semantics></math>",
+    "meaning": "Given a GFM input automaton A, can existence of a replacement satisfying the display be decided in deterministic polynomial space? The complete state-based convention follows the original minimization-hardness theorem. The input bound k can be capped at the size of A. Both language equivalence and GFMness are exact.",
+    "page": 13,
+    "paper": "limitednondeterminism",
+    "progress": [
+      {
+        "id": "FRL-416-E1",
+        "note": "For complete automata with state-based Büchi acceptance, deciding whether a given GFM automaton has a language-equivalent GFM automaton with at most k states is PSPACE-hard, even at k=2.",
+        "page": 11,
+        "paper": "decidinggfm",
+        "where": "Theorem 3.8"
+      },
+      {
+        "id": "FRL-416-E2",
+        "note": "Enumerating candidate automata and checking language equivalence and GFM status gives an EXPTIME upper bound. A polynomial-space test for GFM status would also give a polynomial-space minimization algorithm.",
+        "page": 13,
+        "paper": "limitednondeterminism",
+        "where": "Theorem 10 and the minimization paragraph after it"
+      },
+      {
+        "id": "FRL-416-E3",
+        "note": "A polynomial-time reduction preserves optimal temporal-goal probability using a probabilistic automaton over an expanded alphabet and modified MDP actions.",
+        "page": 5,
+        "paper": "gfmreduction",
+        "where": "Theorem 4"
+      }
+    ],
+    "related": [
+      "FRL-045",
+      "FRL-232",
+      "FRL-414",
+      "FRL-415"
+    ],
+    "revision": 1,
+    "setup": "Given an explicit, complete nondeterministic Büchi word automaton A promised good for MDPs (GFM), and a positive integer k, use the state-based Büchi convention of the original minimization hardness result. A word belongs to L(A) if some run from the initial automaton state visits accepting states infinitely often. For every finite state-labeled MDP with a specified initial state, GFM means that the supremum success probability over MDP policies equals the supremum Büchi acceptance probability over product policies. A product policy sees both states and selects both the MDP action and an automaton successor allowed by the current label before the next MDP state is sampled. The replacement B must be complete, GFM and over the same alphabet, with L(B)=L(A).",
+    "status": "Open question",
+    "tex": "\\exists B\\;[\\mathrm{GFM}(B)\\land L(B)=L(A)\\land |Q_B|\\le k]",
+    "title": "Can good-for-MDP Büchi automata be minimized in polynomial space?",
+    "topic": "Planning",
+    "where": "Section 5, minimisation paragraph following Theorem 10",
+    "year": 2026
+  },
+  "source_versions": {
+    "decidinggfm": "2026-08-31",
+    "gfmreduction": "2025-11-15",
+    "limitednondeterminism": "2026-08-24"
+  },
+  "sources": {
+    "decidinggfm": {
+      "authors": [
+        "Sven Schewe",
+        "Qiyi Tang",
+        "Tansholpan Zhanabekova"
+      ],
+      "edition": "arXiv 2202.07629v5",
+      "pages": 43,
+      "sha256": "bb7340c0694564374ab4db93e2956dead53fd04803af275b8aac627e1972fad6",
+      "title": "On Good-for-MDPs Automata",
+      "url": "https://arxiv.org/pdf/2202.07629v5",
+      "year": 2026
+    },
+    "gfmreduction": {
+      "authors": [
+        "Christoph Weinhuber",
+        "Giuseppe De Giacomo",
+        "Yong Li",
+        "Sven Schewe",
+        "Qiyi Tang"
+      ],
+      "edition": "arXiv 2511.09073v2 (AAAI 2026 extended version)",
+      "pages": 16,
+      "sha256": "7404a2758aa4df74c4ffa2cdb2b390ea611bbad70b7dc799769e4c49c9fb0e83",
+      "title": "Good-for-MDP State Reduction for Stochastic LTL Planning",
+      "url": "https://arxiv.org/pdf/2511.09073v2",
+      "year": 2025
+    },
+    "limitednondeterminism": {
+      "authors": [
+        "Yong Li",
+        "Soumyajit Paul",
+        "Sven Schewe",
+        "Qiyi Tang"
+      ],
+      "edition": "CONCUR 2026",
+      "pages": 22,
+      "sha256": "35f98a29ef2ccff93952c2117c8bc257203ac1f69e307e07a1ff8302f590af3e",
+      "title": "Word Automata with Limited Nondeterminism",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol391-concur2026/LIPIcs.CONCUR.2026.3/LIPIcs.CONCUR.2026.3.pdf",
+      "year": 2026
+    }
+  }
+}

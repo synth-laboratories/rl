@@ -1,0 +1,108 @@
+{
+  "context": {
+    "label": "Original formulation · February 2020 preprint, p. 8",
+    "url": "https://arxiv.org/pdf/2002.03218v1#page=8"
+  },
+  "edition": "2026.15",
+  "posed": "2020-02-08",
+  "question": {
+    "boundary": "This comparator is defined by a fixed sequence of selected policies run from the start state. Constraint violation in a signed cumulative cost or safety checked after episodic resets uses a different criterion.",
+    "id": "FRL-385",
+    "lead": "A continuing learner may be required to keep the expected performance of its past policies close to a known baseline while it learns. Existing guarantees assume every stationary policy can efficiently reach every state.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∀</mi><mi>t</mi><mo>≤</mo><mi>T</mi><mo>:</mo><mtext> </mtext><msubsup><mi>V</mi><mi>t</mi><msub><mi>π</mi><mrow><mn>1</mn><mo>:</mo><mi>t</mi></mrow></msub></msubsup><mo>≥</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy=\"false\">)</mo><msubsup><mi>V</mi><mi>t</mi><msub><mi>π</mi><mi>b</mi></msub></msubsup><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi>T</mi><msup><mi>g</mi><mo>∗</mo></msup><mo>−</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><msub><mi>r</mi><mi>t</mi></msub><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><mi>P</mi><msqrt><mi>T</mi></msqrt><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\forall t\\le T:\\ V_t^{\\pi_{1:t}}\\ge (1-\\alpha)V_t^{\\pi_b},\\quad Tg^*-\\sum_{t=1}^Tr_t\\le\\widetilde O(P\\sqrt T)</annotation></semantics></math>",
+    "meaning": "Does a single learner satisfy both conditions on the same event of probability at least 1−δ for every horizon T and such MDP, where P is a universal polynomial of S,A,D,1/α,1/g_b and 1+span(h_b)? The suppressed factors are logarithmic in these quantities, T and 1/δ. The question instantiates the authors’ open question about ergodicity and worst-policy diameter. The parameter dependence, positive baseline gain and permission to supply T and a diameter upper bound are explicit editorial conventions.",
+    "page": 8,
+    "paper": "conservativecontinuing",
+    "progress": [
+      {
+        "id": "FRL-385-E1",
+        "note": "CUCRL2 gives conservative exploration with square-root time regret when all stationary policies are ergodic and the guarantee can depend on the worst-policy diameter.",
+        "page": 8,
+        "paper": "conservativecontinuing",
+        "where": "Lemmas 2–4"
+      },
+      {
+        "id": "FRL-385-E2",
+        "note": "An improved budget-based reduction gives conservative tabular RL regret bounds for fixed-length episodes that restart from their initial state.",
+        "page": 3,
+        "paper": "conservativereduction",
+        "where": "Table 1"
+      },
+      {
+        "id": "FRL-385-E3",
+        "note": "A stronger within-episode baseline performance constraint is handled under a finite worst-policy diameter and a restriction on single-action utility loss.",
+        "page": 3,
+        "paper": "uniformconservative",
+        "where": "Assumptions 2.2 and 2.3"
+      }
+    ],
+    "related": [
+      "FRL-102",
+      "FRL-154",
+      "FRL-384",
+      "FRL-386"
+    ],
+    "revision": 1,
+    "setup": "An unknown finite communicating MDP has S states, at most A actions per state, rewards in [0,1], and finite diameter D=max_{s≠s′} min_π E[τ_π(s′|s)], with hitting time τ and stationary deterministic π. Start at s_1. A stationary baseline π_b, its positive state-independent gain g_b and a finite bias h_b satisfying its Poisson equation are given. Given α,δ in (0,1), the learner observes one continuous trajectory and selects a full Markov policy π_t from the observed history including the current state before sampling its action. Define V_t^{π_{1:t}} as the expected reward sum on a fresh trajectory from s_1 under the realized sequence held fixed, and V_t^{π_b} for the repeated baseline. Write g* for optimal gain.",
+    "status": "Open question",
+    "tex": "\\forall t\\le T:\\ V_t^{\\pi_{1:t}}\\ge (1-\\alpha)V_t^{\\pi_b},\\quad Tg^*-\\sum_{t=1}^Tr_t\\le\\widetilde O(P\\sqrt T)",
+    "title": "Can conservative continuing learners use only the ordinary diameter?",
+    "topic": "Exploration",
+    "where": "Section 4.2, discussion after Lemma 4",
+    "year": 2020
+  },
+  "source_versions": {
+    "conservativecontinuing": "2020-08",
+    "conservativereduction": "2022-03-16",
+    "uniformconservative": "2023-04"
+  },
+  "sources": {
+    "conservativecontinuing": {
+      "authors": [
+        "Evrard Garcelon",
+        "Mohammad Ghavamzadeh",
+        "Alessandro Lazaric",
+        "Matteo Pirotta"
+      ],
+      "edition": "AISTATS 2020",
+      "pages": 10,
+      "sha256": "20d5b6921216b810af1d645e1f9b3642303bf5a4db200bc6fe7d2ffc9ccafce8",
+      "title": "Conservative Exploration in Reinforcement Learning",
+      "url": "https://proceedings.mlr.press/v108/garcelon20a/garcelon20a.pdf",
+      "year": 2020
+    },
+    "conservativereduction": {
+      "authors": [
+        "Yunchang Yang",
+        "Tianhao Wu",
+        "Han Zhong",
+        "Evrard Garcelon",
+        "Matteo Pirotta",
+        "Alessandro Lazaric",
+        "Liwei Wang",
+        "Simon S. Du"
+      ],
+      "edition": "ICLR 2022, arXiv 2106.11692v2",
+      "pages": 20,
+      "sha256": "49c6279f0ffd2e1f24184fa52c664554b8e59124c19fef7bedb4586b945fdf93",
+      "title": "A Reduction-Based Framework for Conservative Bandits and Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2106.11692v2",
+      "year": 2022
+    },
+    "uniformconservative": {
+      "authors": [
+        "Wanqiao Xu",
+        "Jason Yecheng Ma",
+        "Kan Xu",
+        "Hamsa Bastani",
+        "Osbert Bastani"
+      ],
+      "edition": "AISTATS 2023",
+      "pages": 15,
+      "sha256": "56d9017520ffded1e9e95b0b83c4e1e0ac5450297eedfccbdc84614c303f5930",
+      "title": "Uniformly Conservative Exploration in Reinforcement Learning",
+      "url": "https://proceedings.mlr.press/v206/xu23j/xu23j.pdf",
+      "year": 2023
+    }
+  }
+}

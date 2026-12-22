@@ -1,0 +1,104 @@
+{
+  "context": {
+    "label": "Original formulation · 2021 preprint, p. 3",
+    "url": "https://arxiv.org/pdf/2106.13947v1#page=3"
+  },
+  "edition": "2026.15",
+  "posed": "2021-06-26",
+  "question": {
+    "boundary": "Stationary initialization is assumed, even though the stationary law is unknown. Allowing arbitrary initialization or averaging cumulative prediction losses changes the problem.",
+    "id": "FRL-426",
+    "lead": "A rule based on transition counts needs only a table of counts to predict what comes next. The optimal error rate is attainable by averaging predictions from many different suffixes of the trajectory. Is that averaging necessary?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>M</mi><mo separator=\"true\">,</mo><mtext> </mtext><mi>π</mi><mi>M</mi><mo>=</mo><mi>π</mi></mrow></munder><msub><mi mathvariant=\"double-struck\">E</mi><mrow><mi>π</mi><mo separator=\"true\">,</mo><mi>M</mi></mrow></msub><msub><mi>D</mi><mrow><mi mathvariant=\"normal\">K</mi><mi mathvariant=\"normal\">L</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>M</mi><mo stretchy=\"false\">(</mo><mo>⋅</mo><mo>∣</mo><msub><mi>X</mi><mi>n</mi></msub><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">∥</mi><msup><mover accent=\"true\"><mi>p</mi><mo stretchy=\"true\">^</mo></mover><mrow><mo>+</mo><mn>1</mn></mrow></msup><mo stretchy=\"false\">)</mo><mo>=</mo><mi>O</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mfrac><msup><mi>k</mi><mn>2</mn></msup><mi>n</mi></mfrac><mi>log</mi><mo>⁡</mo><mfrac><mi>n</mi><msup><mi>k</mi><mn>2</mn></msup></mfrac><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\sup_{M,\\,\\pi M=\\pi}\\mathbb E_{\\pi,M}D_{\\rm KL}(M(\\cdot\\mid X_n)\\Vert\\widehat p^{+1})=O\\!\\left(\\frac{k^2}{n}\\log\\frac{n}{k^2}\\right)</annotation></semantics></math>",
+    "meaning": "Do universal constants C≥2 and positive C₀ exist such that the displayed bound holds with multiplicative constant C₀ for all integers n,k with 3≤k≤√n/C? This is the known minimax rate among unrestricted predictors in that range. The authors also pose the variant with another fixed positive smoothing constant c.",
+    "page": 2,
+    "paper": "markovprediction",
+    "progress": [
+      {
+        "id": "FRL-426-E1",
+        "note": "The minimax rate has matching bounds without mixing assumptions. An average of Laplace predictors from all suffix lengths attains it.",
+        "page": 2,
+        "paper": "markovprediction",
+        "where": "Theorem 1 and Remark 1"
+      },
+      {
+        "id": "FRL-426-E2",
+        "note": "Ordinary Laplace smoothing attains the smaller O(k²/n) risk for irreducible reversible chains with sufficiently large absolute spectral gap.",
+        "page": 3,
+        "paper": "markovprediction",
+        "where": "Theorem 3"
+      },
+      {
+        "id": "FRL-426-E3",
+        "note": "The 2026 tutorial gives a stronger sufficient condition for the same O(k²/n) risk of the add-one rule, with k at least of order log(n) log log(n) and an absolute spectral gap at least of order log²(n)/k.",
+        "page": 9,
+        "paper": "predictiontutorial",
+        "where": "Theorem III.9"
+      },
+      {
+        "id": "FRL-426-E4",
+        "note": "Sharp high-probability relative-entropy bounds establish the Laplace rule’s optimality among confidence-independent estimators for independent draws from one discrete law. Those draws are not the trajectory-dependent samples used to estimate its terminal transition row.",
+        "page": 11,
+        "paper": "mourtadadiscrete",
+        "where": "Theorems 2.1–2.2, pp. 9–11"
+      }
+    ],
+    "related": [
+      "FRL-204",
+      "FRL-009",
+      "FRL-425",
+      "FRL-427"
+    ],
+    "revision": 1,
+    "setup": "Observe one trajectory X₁,…,Xₙ from an unknown time-homogeneous Markov chain on k known states, with row-stochastic matrix M and an unknown stationary initial law π satisfying πM=π. No mixing or irreducibility assumption is imposed. For each pair of states i,j let Nᵢⱼ count transitions from i to j among the n−1 observed transitions, and let Nᵢ=ΣⱼNᵢⱼ. The usual Laplace predictor assigns probability p̂⁺¹(j|Xₙ)=(N_{Xₙ,j}+1)/(N_{Xₙ}+k). Its risk is the expected forward Kullback–Leibler divergence from the true next-state law M(·|Xₙ) to the predictor, with expectation taken over the trajectory. Consider all k≥3 with k≤√n/C for a sufficiently large universal C.",
+    "status": "Open question",
+    "tex": "\\sup_{M,\\,\\pi M=\\pi}\\mathbb E_{\\pi,M}D_{\\rm KL}(M(\\cdot\\mid X_n)\\Vert\\widehat p^{+1})=O\\!\\left(\\frac{k^2}{n}\\log\\frac{n}{k^2}\\right)",
+    "title": "Can ordinary Laplace smoothing predict the next state at the optimal rate?",
+    "topic": "Markov chains",
+    "where": "Remark 1, after Equation (6)",
+    "year": 2021
+  },
+  "source_versions": {
+    "markovprediction": "2023-01-27",
+    "mourtadadiscrete": "2026-02-25",
+    "predictiontutorial": "2026-02"
+  },
+  "sources": {
+    "markovprediction": {
+      "authors": [
+        "Yanjun Han",
+        "Soham Jana",
+        "Yihong Wu"
+      ],
+      "edition": "IEEE Transactions on Information Theory 69(6)",
+      "pages": 40,
+      "sha256": "375c730cb4c9f6dd2eaa4439e59800764faeddbebee73f220e22d6d2cf3116a3",
+      "title": "Optimal Prediction of Markov Chains With and Without Spectral Gap",
+      "url": "https://par.nsf.gov/servlets/purl/10539616",
+      "year": 2023
+    },
+    "mourtadadiscrete": {
+      "authors": [
+        "Jaouad Mourtada"
+      ],
+      "edition": "Mathematical Statistics and Learning 9 (2026), 69–144",
+      "pages": 76,
+      "sha256": "81c177602004ff7b9bd962dc70951ee79bdd940b48ab6c8b166bb1b2ce519308",
+      "title": "Estimation of discrete distributions in relative entropy, and the deviations of the missing mass",
+      "url": "https://ems.press/content/serial-article-files/52576?nt=1",
+      "year": 2026
+    },
+    "predictiontutorial": {
+      "authors": [
+        "Yanjun Han",
+        "Yihong Wu"
+      ],
+      "edition": "Invited IEEE BITS paper, author manuscript",
+      "pages": 12,
+      "sha256": "5efd3cd45bfdc207304eaa495d3a62ba8f17817a750cd1e0780639d49d82f11d",
+      "title": "Next-symbol Prediction from Compression: Statistical and Computational Foundations",
+      "url": "https://yanjunhan2021.github.io/paper/BITS.pdf",
+      "year": 2026
+    }
+  }
+}

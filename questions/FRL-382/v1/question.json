@@ -1,0 +1,107 @@
+{
+  "context": {
+    "label": "Original formulation · March 2024 preprint, p. 10",
+    "url": "https://arxiv.org/pdf/2404.00195v1#page=10"
+  },
+  "edition": "2026.15",
+  "posed": "2024-03-29",
+  "question": {
+    "boundary": "Access to independent samples at arbitrary state-action pairs or supplied exact target occupancies defines a different evaluation problem.",
+    "id": "FRL-382",
+    "lead": "Target policies that visit similar state-action pairs can share data. A stagewise method for estimating their importance weights currently pays an additional horizon cost.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>k</mi><mo>≤</mo><mi>K</mi></mrow></munder><mi mathvariant=\"normal\">∣</mi><msub><mover accent=\"true\"><mi>V</mi><mo stretchy=\"true\">^</mo></mover><mi>k</mi></msub><mo>−</mo><msub><mi>V</mi><mi>k</mi></msub><mi mathvariant=\"normal\">∣</mi><mo>≤</mo><mi>ε</mi><mo fence=\"true\">)</mo></mrow><mo>≥</mo><mn>1</mn><mo>−</mo><mi>δ</mi><mo separator=\"true\">,</mo><mspace width=\"1em\"/><msub><mi>n</mi><mrow><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">d</mi></mrow></msub><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><msup><mi>H</mi><mn>2</mn></msup><mi>C</mi><mi mathvariant=\"normal\">/</mi><msup><mi>ε</mi><mn>2</mn></msup><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\Pr\\!\\left(\\max_{k\\le K}|\\widehat V_k-V_k|\\le\\varepsilon\\right)\\ge1-\\delta,\\quad n_{\\rm lead}=\\widetilde O(H^2 C/\\varepsilon^2)</annotation></semantics></math>",
+    "meaning": "For any such MDP and target policies, ε in (0,1] and δ in (0,1), can an algorithm, for example by jointly estimating the importance weights, attain the displayed leading episode bound? In addition allow a coarse visitation-estimation cost of order 1/ε multiplied by a fixed polynomial in H, S and A, up to logarithms of H, S, A, K, 1/ε and 1/δ, as in the source’s separate preparation phase. The proposed improvement is in the coefficient of 1/ε², uniformly up to these logarithms. The accuracy range and explicit treatment of the lower-order term are editorial conventions.",
+    "page": 8,
+    "paper": "caesareval",
+    "progress": [
+      {
+        "id": "FRL-382-E1",
+        "note": "CAESAR gives simultaneous high-confidence evaluation with a reported leading episode bound H⁴ C/ε² up to logarithms and a separately charged coarse visitation-estimation phase.",
+        "page": 7,
+        "paper": "caesareval",
+        "where": "Theorem 4.9, Equation (10)"
+      },
+      {
+        "id": "FRL-382-E2",
+        "note": "The final reward estimator already has the H² prefactor, conditional on sufficiently accurate importance weights. The density-estimation phase carries the larger prefactor.",
+        "page": 17,
+        "paper": "caesareval",
+        "where": "Appendix A.8, Lemma A.5"
+      },
+      {
+        "id": "FRL-382-E3",
+        "note": "A trajectory-stitching method gives an overlap-dependent high-confidence guarantee without a simulator, using inverse reachable-state occupancies in its measure of overlap and an added preparation cost.",
+        "page": 8,
+        "paper": "dannmultieval",
+        "where": "Theorem 11"
+      },
+      {
+        "id": "FRL-382-E4",
+        "note": "A tabular plug-in estimator achieves a leading H²/(dₘε²) episode bound for a fixed target under minimum logging occupancy dₘ, with lower-order terms. The uniform bound for all deterministic policies has an additional policy-class cost. This does not provide the stagewise optimized overlap rate.",
+        "page": 5,
+        "paper": "yinuniformeval",
+        "where": "Lemma 3.4 and Theorem 3.5"
+      }
+    ],
+    "related": [
+      "FRL-081",
+      "FRL-142",
+      "FRL-379",
+      "FRL-380"
+    ],
+    "revision": 1,
+    "setup": "Take a finite tabular H-stage MDP with unknown stage-dependent transitions and unknown deterministic rewards in [0,1]. Given K known Markov target policies, the learner may collect full episodes from the common initial law. Let dₕᵏ(s,a) be the occupancy under policy k at stage h. Let μₕ* minimize maxₖ Σₛ,ₐ (dₕᵏ(s,a))²/μₕ(s,a) over the convex hull of the K target occupancies at stage h. Write C for the sum over h of these minimum values, with 0/0 set to zero and positive numerator over zero set to infinity. Sampling mixtures may vary by stage, with all data collection charged in episodes. For each k, Vₖ is the expected sum of H rewards under policy k.",
+    "status": "Conjecture",
+    "tex": "\\Pr\\!\\left(\\max_{k\\le K}|\\widehat V_k-V_k|\\le\\varepsilon\\right)\\ge1-\\delta,\\quad n_{\\rm lead}=\\widetilde O(H^2 C/\\varepsilon^2)",
+    "title": "Can shared policy evaluation save two powers of the horizon?",
+    "topic": "Learning theory",
+    "where": "Section 6, first open question, with Equation (4) on p. 5 and Theorem 4.9 on p. 7",
+    "year": 2024
+  },
+  "source_versions": {
+    "caesareval": "2025-07",
+    "dannmultieval": "2023-04",
+    "yinuniformeval": "2021-04"
+  },
+  "sources": {
+    "caesareval": {
+      "authors": [
+        "Yilei Chen",
+        "Aldo Pacchiano",
+        "Ioannis Ch. Paschalidis"
+      ],
+      "edition": "ICML 2025",
+      "pages": 27,
+      "sha256": "ccc94afed9695888c7376e4a12633550dac8c98207b2e928c5046c4e98ab4a4b",
+      "title": "Multiple-policy Evaluation via Density Estimation",
+      "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/chen25aw/chen25aw.pdf",
+      "year": 2025
+    },
+    "dannmultieval": {
+      "authors": [
+        "Christoph Dann",
+        "Mohammad Ghavamzadeh",
+        "Teodor V. Marinov"
+      ],
+      "edition": "AISTATS 2023",
+      "pages": 18,
+      "sha256": "c523aafb487febd936ba4ba359dfede6d751ed8a31bb5caa4d38074f2ec80ad0",
+      "title": "Multiple-policy High-confidence Policy Evaluation",
+      "url": "https://proceedings.mlr.press/v206/dann23a/dann23a.pdf",
+      "year": 2023
+    },
+    "yinuniformeval": {
+      "authors": [
+        "Ming Yin",
+        "Yu Bai",
+        "Yu-Xiang Wang"
+      ],
+      "edition": "AISTATS 2021",
+      "pages": 11,
+      "sha256": "f0ffe940087bfbc71daecc9bca2fef0b6b90bdd058392c478d7c3f611aee50dd",
+      "title": "Near-Optimal Provable Uniform Convergence in Offline Policy Evaluation for Reinforcement Learning",
+      "url": "https://proceedings.mlr.press/v130/yin21a/yin21a.pdf",
+      "year": 2021
+    }
+  }
+}

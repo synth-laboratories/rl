@@ -1,0 +1,108 @@
+{
+  "context": {
+    "label": "Original formulation · 2023 arXiv v1, PDF p. 9",
+    "url": "https://arxiv.org/pdf/2310.06069v1#page=9"
+  },
+  "edition": "2026.15",
+  "posed": "2023-10-09",
+  "question": {
+    "boundary": "Results for unconstrained parameter spaces or algorithms requiring separate projections for the answer regions address different versions.",
+    "id": "FRL-353",
+    "lead": "Posterior-sampling methods can design informative measurements without enumerating a large answer set. Can they also certify when they have learned enough while attaining the exact asymptotic sample complexity?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi mathvariant=\"normal\">lim sup</mi><mo>⁡</mo></mrow><mrow><mi>δ</mi><mo>↓</mo><mn>0</mn></mrow></munder><mfrac><mrow><msub><mi mathvariant=\"double-struck\">E</mi><mi>θ</mi></msub><mo stretchy=\"false\">[</mo><msub><mi>τ</mi><mi>δ</mi></msub><mo stretchy=\"false\">]</mo></mrow><mrow><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo></mrow></mfrac><mo>≤</mo><msup><mi>T</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mi>θ</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\limsup_{\\delta\\downarrow0}\\frac{\\mathbb E_\\theta[\\tau_\\delta]}{\\log(1/\\delta)}\\le T^*(\\theta)</annotation></semantics></math>",
+    "meaning": "Define 1/T*(θ) as the maximum over distributions w on X of the infimum over θ′ in Θ for which some z different from z* satisfies z·θ′ ≥ z*·θ′, of one half the sum over x of w_x[x·(θ−θ′)]². Can one learner achieve the displayed leading sample cost for all such θ using only the stated answer-set and sampling oracles, avoiding enumeration of Z and explicit projections onto individual answer regions? The bounded full-dimensional convex setting follows the geometric case discussed in the paper. The comparison includes equality on the answer-region boundaries, following its definition of the alternative set. Correctness is required when the unknown parameter has a unique best answer.",
+    "page": 6,
+    "paper": "pepsconference",
+    "progress": [
+      {
+        "id": "FRL-353-E1",
+        "note": "A change-of-measure lower bound identifies a characteristic time for finite linear pure exploration in the model studied there. The information comes from contrasting the true parameter with its hardest alternatives.",
+        "page": 3,
+        "paper": "lingamification",
+        "where": "Theorem 1 (p. 2), characteristic time and linear BAI case on p. 3"
+      },
+      {
+        "id": "FRL-353-E2",
+        "note": "LinGame and LinGame-C attain the rate for the stated bounded Gaussian setting using a generalized likelihood-ratio stopping procedure and game-based allocation.",
+        "page": 6,
+        "paper": "lingamification",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-353-E3",
+        "note": "PEPS attains the optimal fixed-allocation exponent for its conditional posterior misidentification probability along epoch boundaries using sampling and linear maximization. The paper leaves a fixed-confidence stopping rule open.",
+        "page": 5,
+        "paper": "pepsconference",
+        "where": "Theorem 3.4; stopping-time remark on p. 6"
+      },
+      {
+        "id": "FRL-353-E4",
+        "note": "A posterior-sampling stopping rule attains the optimal expected stopping-time upper bound under calibrated sampling budget and inflation conditions on bounded convex models. Its proof of δ-correctness for structured single-output linear identification requires an unbounded parameter space, so the two guarantees are not established together on the bounded model.",
+        "page": 6,
+        "paper": "psipslinear",
+        "where": "Theorem 1 (p. 6), Lemma 2 (p. 5) and Section 5 (p. 9)"
+      }
+    ],
+    "related": [
+      "FRL-143",
+      "FRL-315",
+      "FRL-352",
+      "FRL-354"
+    ],
+    "revision": 1,
+    "setup": "Let X and Z be finite measurement and answer sets in R^d with span(Z) contained in span(X). Consider a known compact, convex parameter set Θ with nonempty interior and at least two parameters with different unique best answers. An unknown θ in Θ has unique maximizer z* of z·θ over Z. Measuring x in X returns x·θ plus independent N(0,1) noise. Permit linear maximization over Z and Gaussian sampling, including sampling conditional on Θ or on parameters in Θ with a different best answer from a given candidate when that event has positive mass. X is explicit for distributions and matrix calculations. For every δ ∈ (0,1) and every θ with a unique best answer, the learner must stop in finite expected time τ_δ and return z* with probability at least 1−δ.",
+    "status": "Open question",
+    "tex": "\\limsup_{\\delta\\downarrow0}\\frac{\\mathbb E_\\theta[\\tau_\\delta]}{\\log(1/\\delta)}\\le T^*(\\theta)",
+    "title": "Can projection-free linear exploration stop at the optimal fixed-confidence sample rate?",
+    "topic": "Exploration",
+    "where": "Section 3.1, Remark on stopping times",
+    "year": 2023
+  },
+  "source_versions": {
+    "lingamification": "2020-07",
+    "pepsconference": "2024-05",
+    "psipslinear": "2025-05"
+  },
+  "sources": {
+    "lingamification": {
+      "authors": [
+        "Rémy Degenne",
+        "Pierre Ménard",
+        "Xuedong Shang",
+        "Michal Valko"
+      ],
+      "edition": "ICML 2020",
+      "pages": 11,
+      "sha256": "45a7af28f54b3d1e9ddf7ba36b34596332f810789eb98cc80f1d4595e6d693ec",
+      "title": "Gamification of Pure Exploration for Linear Bandits",
+      "url": "https://proceedings.mlr.press/v119/degenne20a/degenne20a.pdf",
+      "year": 2020
+    },
+    "pepsconference": {
+      "authors": [
+        "Zhaoqi Li",
+        "Kevin Jamieson",
+        "Lalit Jain"
+      ],
+      "edition": "AISTATS 2024",
+      "pages": 37,
+      "sha256": "43cc21eb11b9178509cef0e20f32730919f2193f30d12d7505b6b2d40dc50412",
+      "title": "Optimal Exploration is no harder than Thompson Sampling",
+      "url": "https://proceedings.mlr.press/v238/li24h/li24h.pdf",
+      "year": 2024
+    },
+    "psipslinear": {
+      "authors": [
+        "Cyrille Kone",
+        "Marc Jourdan",
+        "Emilie Kaufmann"
+      ],
+      "edition": "AISTATS 2025 · PMLR 258",
+      "pages": 55,
+      "sha256": "ab0aa96b3ef83cd89bf3f4be910a6c99aed1bc077611625096c10781985aac37",
+      "title": "Pareto Set Identification With Posterior Sampling",
+      "url": "https://raw.githubusercontent.com/mlresearch/v258/main/assets/kone25a/kone25a.pdf",
+      "year": 2025
+    }
+  }
+}

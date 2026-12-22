@@ -1,0 +1,93 @@
+{
+  "context": {
+    "label": "First explicit unknown-gap question · March 2022 preprint, p. 8",
+    "url": "https://arxiv.org/pdf/2108.05439v2#page=8"
+  },
+  "edition": "2026.15",
+  "posed": "2022-03-14",
+  "question": {
+    "boundary": "An adversarial reward chosen after examining the exploration dataset would require a stronger guarantee across rewards.",
+    "id": "FRL-434",
+    "lead": "A future task can have clear winners even when an agent does not know what that task will reward. Can this make rewardless exploration faster without giving the agent the size of the future decision gap?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>E</mi><mi>r</mi></msub><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mfrac><mrow><msup><mi>H</mi><mn>3</mn></msup><mi>S</mi><mi>A</mi></mrow><mrow><mi>ρ</mi><mi>K</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mi>H</mi><mn>4</mn></msup><msup><mi>S</mi><mn>2</mn></msup><mi>A</mi></mrow><mi>K</mi></mfrac><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">E_r\\leq\\widetilde O\\!\\left(\\frac{H^3SA}{\\rho K}+\\frac{H^4S^2A}{K}\\right)</annotation></semantics></math>",
+    "meaning": "Can one exploration-and-planning algorithm achieve this bound with probability at least 1−δ for every integer K≥1, δ∈(0,1), every unknown transition law and each independently fixed reward with positive gap ρ? Allow logarithmic factors in the displayed parameters, K, 1/ρ and 1/δ. Using the fixed-budget planning-error benchmark of Theorem 1 is an editorial convention for the unknown-gap question.",
+    "page": 8,
+    "paper": "gaptae",
+    "progress": [
+      {
+        "id": "FRL-434-E1",
+        "note": "With a supplied valid gap lower bound, UCB-Clip achieves the displayed inverse-episode planning-error rate.",
+        "page": 5,
+        "paper": "gaptae",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-434-E2",
+        "note": "When S≥5, A≥2, H≥2+log_A S and the accuracy lies below a sufficiently small gap, some instances require order H²SA/(ρε) episodes, up to confidence dependence, even with the gap parameter supplied.",
+        "page": 5,
+        "paper": "gaptae",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-434-E3",
+        "note": "An incorrectly chosen clipping parameter leaves an additive planning-error term proportional to that parameter. The resulting conservative prescription recovers an inverse-square accuracy rate.",
+        "page": 8,
+        "paper": "gaptae",
+        "where": "Discussion following equation (5.2) on p. 7"
+      },
+      {
+        "id": "FRL-434-E4",
+        "note": "A general-purpose algorithm without a gap input explores for several independent future tasks at an inverse-square accuracy cost, with only logarithmic dependence on the number of tasks.",
+        "page": 5,
+        "paper": "taskagnosticzhang",
+        "where": "Theorem 1"
+      }
+    ],
+    "related": [
+      "FRL-160",
+      "FRL-142",
+      "FRL-334",
+      "FRL-402"
+    ],
+    "revision": 1,
+    "setup": "Use an episodic tabular MDP with S states, A actions, horizon H at least two, unknown time-homogeneous transitions and fixed start x₁. The learner collects K episodes while observing transitions only. One deterministic reward table r with stage-dependent values in [0,1] is fixed independently of exploration and revealed in full afterward. Further interaction is forbidden. For each r define ρ as the minimum strictly positive difference V*ₕ(s)−Q*ₕ(s,a) over all state-action-stage triples, using the Bellman-optimal values for r. Assume such a positive gap exists. The learner receives K and failure probability δ but receives neither r nor any positive lower bound on ρ before exploration. Let π be its output policy, and Eᵣ=V*₁(x₁)−Vπ₁(x₁) its loss in expected total reward.",
+    "status": "Open question",
+    "tex": "E_r\\leq\\widetilde O\\!\\left(\\frac{H^3SA}{\\rho K}+\\frac{H^4S^2A}{K}\\right)",
+    "title": "Can rewardless exploration adapt to an unknown decision gap?",
+    "topic": "Exploration",
+    "where": "Section 5, The Gap Parameter, following (5.2)",
+    "year": 2022
+  },
+  "source_versions": {
+    "gaptae": "2022-03-28",
+    "taskagnosticzhang": "2020-12"
+  },
+  "sources": {
+    "gaptae": {
+      "authors": [
+        "Jingfeng Wu",
+        "Vladimir Braverman",
+        "Lin F. Yang"
+      ],
+      "edition": "AISTATS 2022 · PMLR 151",
+      "pages": 23,
+      "sha256": "351709fe1a07f599a4388bd22ebed4c447abf2c9607ff1b227c97a59b5a978c3",
+      "title": "Gap-Dependent Unsupervised Exploration for Reinforcement Learning",
+      "url": "https://proceedings.mlr.press/v151/wu22b/wu22b.pdf",
+      "year": 2022
+    },
+    "taskagnosticzhang": {
+      "authors": [
+        "Xuezhou Zhang",
+        "Yuzhe Ma",
+        "Adish Singla"
+      ],
+      "edition": "NeurIPS 2020",
+      "pages": 10,
+      "sha256": "4fdba2f8bb37320e7e0c8ee4cc2f979beff6c224ca014b81869c23b0073f027c",
+      "title": "Task-agnostic Exploration in Reinforcement Learning",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2020/file/8763d72bba4a7ade23f9ae1f09f4efc7-Paper.pdf",
+      "year": 2020
+    }
+  }
+}

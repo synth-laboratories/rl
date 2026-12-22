@@ -1,0 +1,113 @@
+{
+  "edition": "2026.15",
+  "posed": "2026-02-03",
+  "question": {
+    "boundary": "Giving the examiner success probabilities or an extra report action, making goals refer to hidden states, or assuming approximate optimality would change the recovery problem.",
+    "id": "FRL-451",
+    "lead": "An agent can be asked to achieve complex goals stated entirely in terms of observations and actions. Which probabilities in its hidden dynamics are then identifiable from its decisions?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>I</mi><mrow><mi>π</mi><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">Ω</mi></mrow></msub><mo>=</mo><mo stretchy=\"false\">{</mo><mo stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi><mo separator=\"true\">,</mo><msup><mi>s</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mo stretchy=\"false\">)</mo><mo>:</mo><msup><mi>P</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mo stretchy=\"false\">(</mo><msup><mi>s</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mo>∣</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mtext> is constant over </mtext><msup><mi>P</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mo>∈</mo><msub><mi mathvariant=\"script\">C</mi><mrow><mi>π</mi><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">Ω</mi></mrow></msub><mo stretchy=\"false\">}</mo></mrow><annotation encoding=\"application/x-tex\">I_{\\pi,\\Omega}=\\{(s,a,s&#x27;):P&#x27;(s&#x27;\\mid s,a)\\text{ is constant over }P&#x27;\\in\\mathcal C_{\\pi,\\Omega}\\}</annotation></semantics></math>",
+    "meaning": "Give a necessary-and-sufficient structural criterion for membership in I_{π,Ω} using the sensor and the action oracle. C_{π,Ω} is the nonempty class of all communicating stationary transition kernels on the same labeled sets for which the same oracle π with sensor Ω is optimal for every goal from every initial hidden state. The criterion must go beyond restating this compatibility definition. A policy is supplied only when the simultaneous optimality promise holds. All syntactic histories may be queried, with no separate optimality requirement at unreachable histories. A known sensor, fixed labels and exact point identification specify an editorial specialization of the author’s question. No finite-query bound is required.",
+    "page": 15,
+    "paper": "cifuentesworld",
+    "progress": [
+      {
+        "id": "FRL-451-E1",
+        "note": "For finite communicating fully observed systems, deterministic goal-conditioned policies with a uniform success guarantee yield transition estimates whose error tends to zero as the allowed goal depth grows.",
+        "page": 4,
+        "paper": "richensworldlatest",
+        "where": "Theorem 1; limitations on p. 7"
+      },
+      {
+        "id": "FRL-451-E2",
+        "note": "Theorem 3 extends the transition estimation result to stochastic observation-history policies with sufficiently strong goal competence, provided goals name the actual hidden states. The author points out that a completely uninformative sensor obstructs recovery when goals name observations.",
+        "page": 12,
+        "paper": "cifuentesworld",
+        "where": "Theorem 3; observation-goal limitation on p. 15"
+      },
+      {
+        "id": "FRL-451-E3",
+        "note": "A report bit separate from environment actions, prescribed action strings and comparisons with independent threshold lotteries permit recovery of future-observation probabilities and, with linearity and conditioning assumptions, predictive-state operators. These guarantees use additional queries and do not classify labeled latent entries from the temporal-goal policy alone.",
+        "page": 7,
+        "paper": "nayebiselection",
+        "where": "Theorems 3–4; interface on p. 5"
+      },
+      {
+        "id": "FRL-451-E4",
+        "note": "For fully observed discounted MDPs, all optimal-action sets under state-action rewards characterize a family of equivalent kernels. Allowing rewards on successor states identifies every transition row when every state has two or more actions. Those are distinct reward and observability assumptions from the temporal-goal action oracle.",
+        "page": 5,
+        "paper": "batraoptimalactions",
+        "where": "Theorem 3.4; Corollary 4.3 on p. 9"
+      }
+    ],
+    "related": [
+      "FRL-033",
+      "FRL-034",
+      "FRL-156",
+      "FRL-162",
+      "FRL-417"
+    ],
+    "revision": 1,
+    "setup": "Fix finite nonempty labeled S,O,A, |A|≥2. Unknown stationary transition kernel P has a strongly connected union of positive action edges. The examiner knows Ω(o|s), which draws each observation from the current hidden state before the action. A goal is a finite disjunction of finite test sequences. For V⊆O×A a test checks membership in V of the current or next pair, or waits for the first matching pair (including the current one). Continue at the matched position; waiting forever fails. Goals have no time penalty. A supplied randomized goal-conditioned observation-history policy π attains the supremum success probability over all such policies for every goal g and every initial hidden state, using the same π for all starts. An exact oracle gives π(·|h,g) at every finite observation–action history ending in an observation.",
+    "status": "Open question",
+    "tex": "I_{\\pi,\\Omega}=\\{(s,a,s'):P'(s'\\mid s,a)\\text{ is constant over }P'\\in\\mathcal C_{\\pi,\\Omega}\\}",
+    "title": "Which hidden transition probabilities can optimal observation-goal policies reveal?",
+    "topic": "Partial observability",
+    "where": "Section 4.2, discussion following Theorem 3",
+    "year": 2026
+  },
+  "source_versions": {
+    "batraoptimalactions": "2026-08-07",
+    "cifuentesworld": "2026-02-03",
+    "nayebiselection": "2026-06-28",
+    "richensworldlatest": "2025-10-20"
+  },
+  "sources": {
+    "batraoptimalactions": {
+      "authors": [
+        "Neal Batra"
+      ],
+      "edition": "arXiv 2608.07301v1",
+      "pages": 15,
+      "sha256": "ec79c321fc794d92a75f3375d2d1c47ec8a8191f5400f55a3ca6589fda11e959",
+      "title": "From Optimal Actions to World Models: Identifiability of Transition Kernels in Discounted MDPs",
+      "url": "https://arxiv.org/pdf/2608.07301v1",
+      "year": 2026
+    },
+    "cifuentesworld": {
+      "authors": [
+        "Santiago Cifuentes"
+      ],
+      "edition": "arXiv 2602.03146v1",
+      "pages": 19,
+      "sha256": "0c36598233809aa3e79e487ed1438080f17a224003f14b3ff1d74dfbd455b781",
+      "title": "General Agents Contain World Models, even under Partial Observability and Stochasticity",
+      "url": "https://arxiv.org/pdf/2602.03146v1",
+      "year": 2026
+    },
+    "nayebiselection": {
+      "authors": [
+        "Aran Nayebi"
+      ],
+      "edition": "arXiv 2603.02491v3",
+      "pages": 23,
+      "sha256": "8e1547b9ab4df0a943a13aa76a61a9ada6a0fb82ed99719481c96a8e8cee7369",
+      "title": "What Capable Agents Must Know: Selection Theorems for Robust Decision-Making under Uncertainty",
+      "url": "https://arxiv.org/pdf/2603.02491v3",
+      "year": 2026
+    },
+    "richensworldlatest": {
+      "authors": [
+        "Jonathan Richens",
+        "David Abel",
+        "Alexis Bellot",
+        "Tom Everitt"
+      ],
+      "edition": "arXiv 2506.01622v5",
+      "pages": 29,
+      "sha256": "198a94301cf34f2107e5bed50e1dc5e89971ea9998a43c9c3c31528e181593a5",
+      "title": "General agents contain world models",
+      "url": "https://arxiv.org/pdf/2506.01622v5",
+      "year": 2025
+    }
+  }
+}

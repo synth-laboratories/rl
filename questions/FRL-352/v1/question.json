@@ -1,0 +1,103 @@
+{
+  "edition": "2026.15",
+  "posed": "2024-11-07",
+  "question": {
+    "boundary": "The question uses independent Bernoulli observations from each selected coordinate, inclusion-wise maximal feasible actions and a linear maximization oracle.",
+    "id": "FRL-352",
+    "lead": "Identifying the best combination of arms requires deciding which alternative reward models are hardest to distinguish. Efficiently computing that comparison is possible with Gaussian observations. Does it remain possible when every observation is binary?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>F</mi><mi>μ</mi></msub><mo stretchy=\"false\">(</mo><mi>ω</mi><mo stretchy=\"false\">)</mo><mo>=</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi>λ</mi><mo>∈</mo><mrow><mi mathvariant=\"normal\">A</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">t</mi></mrow><mo stretchy=\"false\">(</mo><mi>μ</mi><mo stretchy=\"false\">)</mo></mrow></munder><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>K</mi></munderover><msub><mi>ω</mi><mi>i</mi></msub><mrow><mi mathvariant=\"normal\">k</mi><mi mathvariant=\"normal\">l</mi></mrow><mo stretchy=\"false\">(</mo><msub><mi>μ</mi><mi>i</mi></msub><mo separator=\"true\">,</mo><msub><mi>λ</mi><mi>i</mi></msub><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"1em\"/><msub><mi>F</mi><mi>μ</mi></msub><mo stretchy=\"false\">(</mo><mi>ω</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mover accent=\"true\"><mi>F</mi><mo stretchy=\"true\">^</mo></mover><mo>≤</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo>+</mo><mi>ε</mi><mo stretchy=\"false\">)</mo><msub><mi>F</mi><mi>μ</mi></msub><mo stretchy=\"false\">(</mo><mi>ω</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">F_\\mu(\\omega)=\\inf_{\\lambda\\in\\mathrm{Alt}(\\mu)}\\sum_{i=1}^K\\omega_i\\mathrm{kl}(\\mu_i,\\lambda_i),\\quad F_\\mu(\\omega)\\le\\widehat F\\le(1+\\varepsilon)F_\\mu(\\omega)</annotation></semantics></math>",
+    "meaning": "For each such instance and ε,η in (0,1), can an algorithm return the displayed relative approximation with probability at least 1−η? An editorial oracle-complexity standard motivated by the Gaussian theorem requires work outside the oracle and oracle calls bounded by a polynomial in K, ε⁻¹, log(1/η), inverse minimum allocation, inverse reward gap, inverse minimum distance of μ to 0 or 1 and input bit length. The family of actions may be exponentially large.",
+    "page": 50,
+    "paper": "tzengthesis",
+    "progress": [
+      {
+        "id": "FRL-352-E1",
+        "note": "The optimal asymptotic sample allocation is described by a maximin sum of componentwise relative entropies for independent exponential-family observations.",
+        "page": 5,
+        "paper": "combgame",
+        "where": "Section 2.2, Theorem 1"
+      },
+      {
+        "id": "FRL-352-E2",
+        "note": "CombGame formulates the allocation as a game and invokes a best-response oracle that minimizes a weighted divergence over alternatives. Efficient implementation of that oracle is left as a separate computational question.",
+        "page": 7,
+        "paper": "combgame",
+        "where": "Section 3.2, p. 6 and Section 3.3, p. 7"
+      },
+      {
+        "id": "FRL-352-E3",
+        "note": "For unit-variance Gaussian observations and the linear-maximization oracle of Assumption 1, a randomized relative approximation uses a polynomial number of oracle calls in problem dimension, conditioning, accuracy and confidence parameters.",
+        "page": 6,
+        "paper": "comboraclegauss",
+        "where": "Theorem 3"
+      },
+      {
+        "id": "FRL-352-E4",
+        "note": "Using this Gaussian approximation within Perturbed Frank-Wolfe Sampling yields asymptotically optimal fixed-confidence sample complexity with polynomial expected oracle effort.",
+        "page": 9,
+        "paper": "comboraclegauss",
+        "where": "Theorem 4"
+      }
+    ],
+    "related": [
+      "FRL-050",
+      "FRL-311",
+      "FRL-353",
+      "FRL-354"
+    ],
+    "revision": 1,
+    "setup": "Consider independent Bernoulli base arms with means μ in (0,1)ᴷ and a family X⊆{0,1}ᴷ of at least two inclusion-wise maximal selection vectors (no chosen set strictly contains another). Every base arm appears in some x∈X. Each round observes rewards of all selected coordinates, with expected action reward ⟨x,μ⟩. Let x* be the unique maximizer at μ, Δ its gap to the next best x, and Alt(μ) consist of mean vectors in (0,1)ᴷ with a different unique maximizer. Fix rational μ and a strictly positive rational allocation ω∈conv(X). Write kl(u,v) for Bernoulli relative entropy. Access X through an oracle returning argmax over x∈X of ⟨x,c⟩ for any rational cost vector c.",
+    "status": "Open question",
+    "tex": "F_\\mu(\\omega)=\\inf_{\\lambda\\in\\mathrm{Alt}(\\mu)}\\sum_{i=1}^K\\omega_i\\mathrm{kl}(\\mu_i,\\lambda_i),\\quad F_\\mu(\\omega)\\le\\widehat F\\le(1+\\varepsilon)F_\\mu(\\omega)",
+    "title": "Can Bernoulli combinatorial exploration efficiently compute its information bottleneck?",
+    "topic": "Exploration",
+    "where": "Section 5.2, Closing the Computational-Statistical Gap in Best Arm Identification for Combinatorial Semi-Bandits, printed p. 38",
+    "year": 2024
+  },
+  "source_versions": {
+    "combgame": "2021-03",
+    "comboraclegauss": "2023-12",
+    "tzengthesis": "2024-11-07"
+  },
+  "sources": {
+    "combgame": {
+      "authors": [
+        "Marc Jourdan",
+        "Mojmír Mutný",
+        "Johannes Kirschner",
+        "Andreas Krause"
+      ],
+      "edition": "ALT 2021",
+      "pages": 45,
+      "sha256": "3fd7918992e1ac474750ab4f2ad229f9754b9efaa0a3f8d3af90524330729a82",
+      "title": "Efficient Pure Exploration for Combinatorial Bandits with Semi-Bandit Feedback",
+      "url": "https://proceedings.mlr.press/v132/jourdan21a/jourdan21a.pdf",
+      "year": 2021
+    },
+    "comboraclegauss": {
+      "authors": [
+        "Ruo-Chun Tzeng",
+        "Po-An Wang",
+        "Alexandre Proutiere",
+        "Chi-Jen Lu"
+      ],
+      "edition": "NeurIPS 2023",
+      "pages": 13,
+      "sha256": "403522e35778f2dc23a99f00a42b726f455988bf0f2471f4a1b72033b9b709b2",
+      "title": "Closing the Computational-Statistical Gap in Best Arm Identification for Combinatorial Semi-bandits",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/3ae8a7d6fc6d0d45e7c1ad9d4b063a01-Paper-Conference.pdf",
+      "year": 2023
+    },
+    "tzengthesis": {
+      "authors": [
+        "Ruo-Chun Tzeng"
+      ],
+      "edition": "KTH doctoral thesis 2024",
+      "pages": 187,
+      "sha256": "2be5904f3452ef8855f53e06159899f63ebc356c1c113104d4828713108b4df9",
+      "title": "Efficient Learning in Graphs and in Combinatorial Multi-Armed Bandits",
+      "url": "https://www.diva-portal.org/smash/get/diva2%3A1911388/FULLTEXT01.pdf",
+      "year": 2024
+    }
+  }
+}

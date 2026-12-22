@@ -1,0 +1,106 @@
+{
+  "edition": "2026.15",
+  "posed": "2022-11",
+  "question": {
+    "boundary": "Replacing the fixed state-indexed ψ with the observed full reward history, using the dynamic CVaR criterion, or adding quantile projection changes the operator being studied.",
+    "id": "FRL-438",
+    "lead": "Learning the distribution of discounted returns can help a policy avoid especially bad outcomes. A proposed Bellman backup for this purpose has an optimal fixed point, but arbitrary starting distributions might follow a different limiting behavior.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>k</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo separator=\"true\">,</mo><mi>a</mi></mrow></munder><msub><mi>W</mi><mn>1</mn></msub><mo stretchy=\"false\">(</mo><mo stretchy=\"false\">(</mo><msup><mover accent=\"true\"><mi>T</mi><mo stretchy=\"true\">~</mo></mover><mi>ψ</mi></msup><msup><mo stretchy=\"false\">)</mo><mi>k</mi></msup><mi>U</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo separator=\"true\">,</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><msup><mi>Z</mi><msup><mi>π</mi><mo>∗</mo></msup></msup><mo stretchy=\"false\">(</mo><mi>x</mi><mo separator=\"true\">,</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">\\lim_{k\\to\\infty}\\max_{x,a}W_1((\\widetilde T^\\psi)^k U(x,a),Z^{\\pi^*}(x,a))=0</annotation></semantics></math>",
+    "meaning": "Does the equality hold for every initial U under the conditions of Propositions 3–4? Z^π* is the law table for a prescribed first action followed by π*. W₁ is the 1-Wasserstein distance. As in the source, the static CVaR optimum in the original MDP is assumed unique and stationary. Use the lower α-quantile and a deterministic action order for backup ties as explicit conventions.",
+    "page": 7,
+    "paper": "limmalikcvar",
+    "progress": [
+      {
+        "id": "FRL-438-E1",
+        "note": "Greedy action selection based on the local CVaR of return distributions can miss both the static and the dynamic CVaR optimum.",
+        "page": 5,
+        "paper": "limmalikcvar",
+        "where": "Proposition 1"
+      },
+      {
+        "id": "FRL-438-E2",
+        "note": "Propositions 3 and 4 establish the stated fixed-point property on optimal actions and, with the additional agreement premise, on all actions. The authors then explicitly ask whether the iterates converge from arbitrary distributions.",
+        "page": 7,
+        "paper": "limmalikcvar",
+        "where": "Propositions 3 and 4"
+      },
+      {
+        "id": "FRL-438-E3",
+        "note": "This later work identifies the missing convergence result and uses a different, history-based return representation to derive policy improvement.",
+        "page": 10,
+        "paper": "zhourisktrajectory",
+        "where": "Appendix A.3 and Section 4"
+      },
+      {
+        "id": "FRL-438-E4",
+        "note": "A redesigned scalar Bellman operator on augmented states is a discount contraction after reward redistribution. It solves a static CVaR dynamic program using a different value representation and update.",
+        "page": 5,
+        "paper": "munirewardredistribute",
+        "where": "Theorem 4.2"
+      }
+    ],
+    "related": [
+      "FRL-079",
+      "FRL-437",
+      "FRL-173"
+    ],
+    "revision": 1,
+    "setup": "Take a finite discounted MDP with bounded countable rewards, joint law p(r,y|x,a), discount γ∈(0,1), start x₀ and static lower-tail CVaR Cα(Z)=maxₛ(s−α⁻¹E[(s−Z)₊]) for α∈(0,1]. An augmented policy π̃* on states (x,s) is optimal for negative expected shortfall from every augmented state and maximizes static CVaR from x₀ with initial threshold the optimal α-quantile. Assume the original MDP has a unique α-CVaR-optimal policy π* (in the sense of Propositions 2–4), which is stationary and deterministic, and that its choices agree with those of the augmented optimizer on the active pairs. Define S*(x) to contain every threshold s reached at x with positive probability under this augmented policy from the initial pair, using s′=(s−r)/γ. Fix ψ(x)∈S*(x) at every x. Assume also π̃*(y,(ψ(x)−r)/γ)=π*(y) whenever p(r,y|x,a) is positive, for every first action a. For a law table U with finite moments of all orders, TψU(x,a) is the law of R+γY. Draw (R,X′) from p, choose a′ to maximize −E[( (ψ(x)−R)/γ−Z)₊] for Z∼U(X′,a′), then draw Y from U(X′,a′).",
+    "status": "Open question",
+    "tex": "\\lim_{k\\to\\infty}\\max_{x,a}W_1((\\widetilde T^\\psi)^k U(x,a),Z^{\\pi^*}(x,a))=0",
+    "title": "Does the threshold-aware distributional Bellman operator converge globally?",
+    "topic": "Learning theory",
+    "where": "Section 2.3, question following Proposition 4",
+    "year": 2022
+  },
+  "source_versions": {
+    "limmalikcvar": "2022-11",
+    "munirewardredistribute": "2026-06-30",
+    "zhourisktrajectory": "2025-11-01"
+  },
+  "sources": {
+    "limmalikcvar": {
+      "authors": [
+        "Shiau Hong Lim",
+        "Ilyas Malik"
+      ],
+      "edition": "NeurIPS 2022",
+      "pages": 13,
+      "sha256": "20c6f4d188a07329fc1cd6229972bb5702f777cfe9af1a1a2a8664c32c1e2d06",
+      "title": "Distributional Reinforcement Learning for Risk-Sensitive Policies",
+      "url": "https://papers.nips.cc/paper_files/paper/2022/file/c88a2bd0e793550d0e885aa6e31ca277-Paper-Conference.pdf",
+      "year": 2022
+    },
+    "munirewardredistribute": {
+      "authors": [
+        "Aneri Muni",
+        "Vincent Taboga",
+        "Esther Derman",
+        "Pierre-Luc Bacon",
+        "Erick Delage"
+      ],
+      "edition": "arXiv 2602.03778v2",
+      "pages": 28,
+      "sha256": "69006b05955bd5d7eeb81365b2d2991458f91512db763462656fb7fb17dbff69",
+      "title": "Reward Redistribution for CVaR MDPs using a Bellman Operator on L-infinity",
+      "url": "https://arxiv.org/pdf/2602.03778v2",
+      "year": 2026
+    },
+    "zhourisktrajectory": {
+      "authors": [
+        "Ruiwen Zhou",
+        "Minghuan Liu",
+        "Kan Ren",
+        "Xufang Luo",
+        "Weinan Zhang",
+        "Dongsheng Li"
+      ],
+      "edition": "arXiv 2307.00547v2",
+      "pages": 15,
+      "sha256": "52551fcdc4ebe9515025cfb001355df5514b74fb703c974900cc05dbc95ddfd8",
+      "title": "Is Risk-Sensitive Reinforcement Learning Properly Resolved?",
+      "url": "https://arxiv.org/pdf/2307.00547v2",
+      "year": 2025
+    }
+  }
+}

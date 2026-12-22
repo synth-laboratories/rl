@@ -1,0 +1,91 @@
+{
+  "context": {
+    "label": "Original formulation · May 2026 preprint, Section 6, p. 10",
+    "url": "https://arxiv.org/pdf/2605.13252v1#page=10"
+  },
+  "edition": "2026.15",
+  "posed": "2026-05-13",
+  "question": {
+    "boundary": "This is adaptive spatial querying of a fixed function. In a changing online environment the learner generally cannot revisit an earlier time at will.",
+    "id": "FRL-371",
+    "lead": "When the goal is to locate only a few changes in a signal, a learner can choose which changes to pursue. Can its sample complexity depend on their detectability while largely avoiding the cost of resolving weaker changes?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">∃</mi><msub><mi>i</mi><mn>1</mn></msub><mo>&lt;</mo><mo>⋯</mo><mo>&lt;</mo><msub><mi>i</mi><mi>N</mi></msub><mo>:</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>j</mi><mo>≤</mo><mi>N</mi></mrow></munder><mi mathvariant=\"normal\">∣</mi><msub><mover accent=\"true\"><mi>x</mi><mo>^</mo></mover><mi>j</mi></msub><mo>−</mo><msubsup><mi>x</mi><msub><mi>i</mi><mi>j</mi></msub><mo>∗</mo></msubsup><mi mathvariant=\"normal\">∣</mi><mo>≤</mo><mi>η</mi><mo stretchy=\"false\">)</mo><mo>≥</mo><mn>1</mn><mo>−</mo><mi>δ</mi></mrow><annotation encoding=\"application/x-tex\">\\Pr(\\exists i_1&lt;\\cdots&lt;i_N:\\max_{j\\le N}|\\hat x_j-x_{i_j}^*|\\le\\eta)\\ge 1-\\delta</annotation></semantics></math>",
+    "meaning": "What is the sharp non-asymptotic instance-sensitive rate of expected query cost when only N of the m changes are required? The authors specifically ask how detection complexity can depend on detectable changes instead of the weakest local energy across all changes. Seek a uniform upper bound and matching lower bound in the sense of hard comparable environments, quantifying the dependence on the signed jumps, spacings, precision η and confidence δ, with logarithmic losses explicit. A lower bound may use Gaussian noise.",
+    "page": 15,
+    "paper": "activechangecontinuous",
+    "progress": [
+      {
+        "id": "FRL-371-E1",
+        "note": "On a fixed finite grid of actions, with separated jumps and independent unit-variance Gaussian noise, the unknown-total problem has exact asymptotic expected sample complexity eight times the sum of inverse squared magnitudes of the N largest jumps times log(1/δ), as δ tends to zero with the instance fixed.",
+        "page": 8,
+        "paper": "finitechangebandits",
+        "where": "Theorem 5.7, with lower bound Theorem 5.5 on p. 7"
+      },
+      {
+        "id": "FRL-371-E2",
+        "note": "A multiscale search bounds expected queries by a detection term involving the largest inverse local energy across all m jumps, plus the sum of the inverse squared magnitudes of the N largest jumps times log(1/(δη)), up to additional logarithms. Squared local energy is squared jump size times nearest-change spacing, with spacing one for a lone jump.",
+        "page": 7,
+        "paper": "activechangecontinuous",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-371-E3",
+        "note": "For N=m the authors prove lower bounds at comparable hard Gaussian instances. The expectation lower bound assumes sufficient spacing and small δ and η. They leave the lower-bound characterization for N below m open.",
+        "page": 9,
+        "paper": "activechangecontinuous",
+        "where": "Theorem 2 and Corollary 1"
+      },
+      {
+        "id": "FRL-371-E4",
+        "note": "For fixed instance and precision, the authors’ continuous-domain expectation upper bound scales with log(1/δ) and the inverse-square magnitudes of the N largest jumps as δ tends to zero. The sharper joint non-asymptotic cost remains the issue.",
+        "page": 10,
+        "paper": "activechangecontinuous",
+        "where": "Section 6, Optimality"
+      }
+    ],
+    "related": [
+      "FRL-050",
+      "FRL-162",
+      "FRL-367",
+      "FRL-368"
+    ],
+    "revision": 1,
+    "setup": "An unknown right-continuous piecewise-constant function f on [0,1] has m distinct internal change points x₁*,…,xₘ* and signed nonzero jumps Δᵢ of magnitude at most one. The learner queries any xₜ in [0,1] and observes f(xₜ) plus independent identically distributed centered 1-sub-Gaussian noise. It knows a positive integer target N and parameters η and δ in (0,1/4). It knows neither m nor the jump heights or locations. A single learner must stop almost surely after τ queries and return N strictly ordered estimates x̂ⱼ satisfying the displayed probability condition for every function and allowed noise law with m≥N. The sample complexity question concerns m larger than N.",
+    "status": "Open question",
+    "tex": "\\Pr(\\exists i_1<\\cdots<i_N:\\max_{j\\le N}|\\hat x_j-x_{i_j}^*|\\le\\eta)\\ge 1-\\delta",
+    "title": "How many noisy queries locate just some of the change points?",
+    "topic": "Exploration",
+    "where": "Appendix B, Optimal complexity when N is smaller than m",
+    "year": 2026
+  },
+  "source_versions": {
+    "activechangecontinuous": "2026-10-21",
+    "finitechangebandits": "2025-07"
+  },
+  "sources": {
+    "activechangecontinuous": {
+      "authors": [
+        "Maximilian Graf",
+        "Victor Thuot"
+      ],
+      "edition": "arXiv 2605.13252v2",
+      "pages": 43,
+      "sha256": "7c5ecca21ee972673a0ce6969caaa23f28e5a51901796f27beb8e5d18e3e9b07",
+      "title": "The Sample Complexity of Multiple Change Point Identification under Bandit Feedback",
+      "url": "https://arxiv.org/pdf/2605.13252v2",
+      "year": 2026
+    },
+    "finitechangebandits": {
+      "authors": [
+        "Joseph Lazzaro",
+        "Ciara Pike-Burke"
+      ],
+      "edition": "ICML 2025",
+      "pages": 29,
+      "sha256": "6e17066fed2083a6db023a6f25f46c6d8e217675134ebb96cbde9e964b80c60a",
+      "title": "Fixed-Confidence Multiple Change Point Identification under Bandit Feedback",
+      "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/lazzaro25a/lazzaro25a.pdf",
+      "year": 2025
+    }
+  }
+}

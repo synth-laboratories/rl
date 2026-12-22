@@ -1,0 +1,86 @@
+{
+  "context": {
+    "label": "Extended preprint · May 2025, p. 13",
+    "url": "https://arxiv.org/pdf/2505.06769v1#page=13"
+  },
+  "edition": "2026.15",
+  "posed": "2025-05-01",
+  "question": {
+    "boundary": "General numerical solvers such as linear programming already solve the value problem in polynomial time. A solution here must obtain the answer by the local Bellman and guessing procedure described above, with no separate value or optimal-policy oracle.",
+    "id": "FRL-401",
+    "lead": "Ordinary value iteration may take exponentially many local backups to resolve optimal goal-reaching values. For a Markov chain, strategically choosing states at which to guess values and then verifying the guesses speeds this up.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>T</mi><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">e</mi></mrow></msub><mo>=</mo><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>n</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"1em\"/><msub><mi>N</mi><mrow><mi mathvariant=\"normal\">B</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">n</mi></mrow></msub><mo>=</mo><msup><mn>2</mn><mrow><mi>o</mi><mo stretchy=\"false\">(</mo><mi>n</mi><mo stretchy=\"false\">)</mo></mrow></msup><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi mathvariant=\"normal\">∥</mi><mover accent=\"true\"><mi>v</mi><mo>^</mo></mover><mo>−</mo><msup><mi>v</mi><mo>∗</mo></msup><msub><mi mathvariant=\"normal\">∥</mi><mi mathvariant=\"normal\">∞</mi></msub><mo>≤</mo><mi>ε</mi></mrow><annotation encoding=\"application/x-tex\">T_{\\rm pre}=\\operatorname{poly}(n),\\quad N_{\\rm Bellman}=2^{o(n)},\\quad\\|\\hat v-v^*\\|_\\infty\\le\\varepsilon</annotation></semantics></math>",
+    "meaning": "For every fixed accuracy ε in (0,1) and lower bound p_min in (0,1] on the positive transition probabilities, is there a deterministic value-iteration procedure with polynomial-time, linear-space preprocessing that uses only the graph, vertex types and target set? The required number of local Bellman updates in the subsequent numerical phase is uniformly subexponential in n. Fixing ε and p_min makes the numerical convention explicit. As in the source, the numerical phase may maintain intervals, guess state values, reduce to new boundary-value problems and verify guesses via Bellman updates, with ordinary comparisons and bookkeeping.",
+    "page": 13,
+    "paper": "guessingvalue",
+    "progress": [
+      {
+        "id": "FRL-401-E1",
+        "note": "For Markov chains, almost-linear graph preprocessing yields at most (n log(w_max/ε)/p_min) raised to O(√n) local Bellman updates. With fixed positive p_min and fixed accuracy this is subexponential in n.",
+        "page": 7,
+        "paper": "guessingvalue",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-401-E2",
+        "note": "For MDPs, tighter convergence depends on levels under an optimal strategy. The proposed analogous bound on preprocessing and Bellman updates needs the optimal strategy or nondeterministic selection of guessed states.",
+        "page": 13,
+        "paper": "guessingvalue",
+        "where": "Lemma 9 and Remark 3"
+      },
+      {
+        "id": "FRL-401-E3",
+        "note": "Interval value iteration for reduced reachability MDPs has a geometric convergence bound governed by the smallest positive transition probability and the number of levels, a bound which can grow exponentially in the latter.",
+        "page": 18,
+        "paper": "intervaliteration",
+        "where": "Theorem 19"
+      }
+    ],
+    "related": [
+      "FRL-012",
+      "FRL-192",
+      "FRL-398",
+      "FRL-399"
+    ],
+    "revision": 1,
+    "setup": "Take a known MDP with n vertices partitioned into controlled and probabilistic vertices. At a controlled vertex the agent chooses an outgoing neighbor, and at a probabilistic vertex the next state follows its specified transition law. The payoff is the weight in [0,1] of the first absorbing target reached, or zero if none is reached. Work on the reduced graph after collapsing maximal end components, fixing all targets and unreachable states at their known values so the Bellman fixed point is unique. A local Bellman update takes the maximum of successor values at a controlled vertex or the probability-weighted average at a probabilistic vertex. The goal is to approximate the optimal value at every state with absolute error at most ε.",
+    "status": "Open question",
+    "tex": "T_{\\rm pre}=\\operatorname{poly}(n),\\quad N_{\\rm Bellman}=2^{o(n)},\\quad\\|\\hat v-v^*\\|_\\infty\\le\\varepsilon",
+    "title": "Can graph preprocessing guarantee subexponential value iteration in MDPs?",
+    "topic": "Planning",
+    "where": "Section 4, Remark 3; Section 2, Break Exponential Barrier",
+    "year": 2025
+  },
+  "source_versions": {
+    "guessingvalue": "2025-05-01",
+    "intervaliteration": "2014-07"
+  },
+  "sources": {
+    "guessingvalue": {
+      "authors": [
+        "Krishnendu Chatterjee",
+        "Mahdi JafariRaviz",
+        "Raimundo Saona",
+        "Jakub Svoboda"
+      ],
+      "edition": "TACAS 2025",
+      "pages": 20,
+      "sha256": "5598850e222829649be3a1804eede51f54fbde438858ea55f92f7a6b2802e8de",
+      "title": "Value Iteration with Guessing for Markov Chains and Markov Decision Processes",
+      "url": "https://link.springer.com/content/pdf/10.1007/978-3-031-90653-4_11.pdf",
+      "year": 2025
+    },
+    "intervaliteration": {
+      "authors": [
+        "Serge Haddad",
+        "Benjamin Monmege"
+      ],
+      "edition": "LSV Research Report 14-07, version 2",
+      "pages": 24,
+      "sha256": "68667b84390b4b6a408d1f2dd9bb8d931e18a3b8a46f83a1a1c578d68770aa42",
+      "title": "Reachability in MDPs: Refining Convergence of Value Iteration",
+      "url": "https://lsv.ens-paris-saclay.fr/Publis/RAPPORTS_LSV/PDF/rr-lsv-2014-07.pdf",
+      "year": 2014
+    }
+  }
+}

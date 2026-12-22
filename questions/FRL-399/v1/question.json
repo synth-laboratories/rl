@@ -1,0 +1,100 @@
+{
+  "edition": "2026.15",
+  "posed": "2025-12",
+  "question": {
+    "boundary": "A planner allowed arbitrary non-span-constrained value proposals or full policy-evaluation solves is a different computational model.",
+    "id": "FRL-399",
+    "lead": "Value-iteration methods can make the average-reward Bellman residual decay inversely with the number of iterations. Can the policies they produce earn near-optimal reward substantially sooner, even on difficult instances?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>M</mi><mo>:</mo><mtext> </mtext><mn>0</mn><mo>&lt;</mo><mi>D</mi><mo>≤</mo><mn>1</mn></mrow></munder><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mo stretchy=\"false\">(</mo><msup><mi>V</mi><mi>i</mi></msup><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mtext> </mtext><msub><mi>π</mi><mi>k</mi></msub><mo>∈</mo><mrow><mi mathvariant=\"normal\">G</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">d</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><msup><mi>V</mi><mi>k</mi></msup><mo stretchy=\"false\">)</mo></mrow></munder><mi mathvariant=\"normal\">∥</mi><msup><mi>ρ</mi><mo>∗</mo></msup><mn mathvariant=\"bold\">1</mn><mo>−</mo><msup><mi>ρ</mi><msub><mi>π</mi><mi>k</mi></msub></msup><msub><mi mathvariant=\"normal\">∥</mi><mi mathvariant=\"normal\">∞</mi></msub><mo>≥</mo><mfrac><mi>c</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding=\"application/x-tex\">\\sup_{M:\\,0&lt;D\\le1}\\inf_{(V^i),\\,\\pi_k\\in\\mathrm{Greedy}(V^k)}\\|\\rho^*\\mathbf1-\\rho^{\\pi_k}\\|_\\infty\\ge \\frac{c}{k+1}</annotation></semantics></math>",
+    "meaning": "Does a universal c strictly positive exist such that for every sufficiently large k there is one MDP on which every allowable sequence of iterates and every greedy tie choice leaves policy loss at least c/(k+1)? The weakly communicating restriction, zero initialization, bias-distance normalization and quantifier order are editorial choices using the lower-bound model of Lee and Ryu. The matching residual lower bound already holds for single-action models.",
+    "page": 7,
+    "paper": "multichainfixedpoint",
+    "progress": [
+      {
+        "id": "FRL-399-E1",
+        "note": "Anchored value iteration bounds actual greedy-policy loss by 8D/(k+1) in the weakly communicating setup with zero initialization.",
+        "page": 7,
+        "paper": "averagevioptimal",
+        "where": "Corollary 2"
+      },
+      {
+        "id": "FRL-399-E2",
+        "note": "For each k and dimension n≥k+2, a unichain single-action MDP gives an inverse-linear Bellman-residual lower bound for every sequence obeying the iterate-span condition. Its only policy is optimal.",
+        "page": 8,
+        "paper": "averagevioptimal",
+        "where": "Theorem 3 and Equation (1)"
+      },
+      {
+        "id": "FRL-399-E3",
+        "note": "The two-phase method obtains inverse-linear Bellman error in general multichain MDPs. It also obtains inverse-linear policy loss, with different constants before and after a threshold on the iteration count.",
+        "page": 7,
+        "paper": "multichainfixedpoint",
+        "where": "Theorems 3.4–3.5"
+      },
+      {
+        "id": "FRL-399-E4",
+        "note": "Restarted Halpern iteration of action values yields geometric residual convergence and bounds greedy-policy error in terms of an additional Bellman conditioning parameter. That parameter is unbounded over the earlier lower-bound family, so the geometric guarantee is instance-specific.",
+        "page": 9,
+        "paper": "sharpmodelaverage",
+        "where": "Theorem 5.2 and the following discussion"
+      }
+    ],
+    "related": [
+      "FRL-047",
+      "FRL-192",
+      "FRL-398",
+      "FRL-400"
+    ],
+    "revision": 1,
+    "setup": "Consider known finite weakly communicating MDPs with rewards r(s,a) in [0,1] and transition probabilities P(s′|s,a). Write ρ* for the constant optimal average reward and ρ^π(s) for the long-run expected average reward of stationary policy π from s. The Bellman operator T takes a vector v to the vector with entries max_a[r(s,a)+Σ_s′ P(s′|s,a)v(s′)]. Let D be the minimum sup norm of h over solutions Th=h+ρ*1, with D in (0,1]. Set V⁰=0 and require each Vⁱ to belong to the linear span of TVʲ−Vʲ for j from zero to i−1. Output any stationary deterministic policy πₖ that takes a maximizing action in TVᵏ at every state. The state and action counts may depend on k.",
+    "status": "Open question",
+    "tex": "\\sup_{M:\\,0<D\\le1}\\inf_{(V^i),\\,\\pi_k\\in\\mathrm{Greedy}(V^k)}\\|\\rho^*\\mathbf1-\\rho^{\\pi_k}\\|_\\infty\\ge \\frac{c}{k+1}",
+    "title": "Is inverse-linear greedy-policy loss unavoidable in average-reward planning?",
+    "topic": "Planning",
+    "where": "Section 3.2, paragraph following Theorem 3.5",
+    "year": 2025
+  },
+  "source_versions": {
+    "averagevioptimal": "2025-04",
+    "multichainfixedpoint": "2025-12",
+    "sharpmodelaverage": "2026-12-01"
+  },
+  "sources": {
+    "averagevioptimal": {
+      "authors": [
+        "Jongmin Lee",
+        "Ernest K. Ryu"
+      ],
+      "edition": "ICLR 2025",
+      "pages": 43,
+      "sha256": "548a0198263afaa3ecbfa8686bedf42f45ac81f979e21d31512c888709ee0e0d",
+      "title": "Optimal Non-Asymptotic Rates of Value Iteration for Average-Reward MDPs",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/510ad3018bbdc5b6e3b10646e2e35771-Paper-Conference.pdf",
+      "year": 2025
+    },
+    "multichainfixedpoint": {
+      "authors": [
+        "Matthew Zurek",
+        "Yudong Chen"
+      ],
+      "edition": "NeurIPS 2025",
+      "pages": 52,
+      "sha256": "48ab3a807e46d7d471f875ce2459644b7f932262f7dfe9daadcb870b1ebd7b1e",
+      "title": "Faster Fixed-Point Methods for Multichain MDPs",
+      "url": "https://papers.nips.cc/paper_files/paper/2025/file/bd8284e53b6d177cbede82def77d4951-Paper-Conference.pdf",
+      "year": 2025
+    },
+    "sharpmodelaverage": {
+      "authors": [
+        "Matthew Zurek",
+        "Yudong Chen"
+      ],
+      "edition": "arXiv 2612.02786v1",
+      "pages": 48,
+      "sha256": "2b5971d15de97eefb919ab1cad52c6448b3ef355d01a72231d5ee4f3f6dbf998",
+      "title": "Optimal Model-Free Learning in Average-Reward MDPs via Bellman Sharpness",
+      "url": "https://arxiv.org/pdf/2612.02786v1",
+      "year": 2026
+    }
+  }
+}

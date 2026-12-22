@@ -1,0 +1,106 @@
+{
+  "context": {
+    "label": "Original question, 2015 preprint, p. 15",
+    "url": "https://arxiv.org/pdf/1502.06398v1#page=15"
+  },
+  "edition": "2026.15",
+  "posed": "2015-02-23",
+  "question": {
+    "boundary": "Choosing a minimizer of just the round’s sampled loss can incur linear regret, as shown in Appendix C, pp. 16–17.",
+    "id": "FRL-372",
+    "lead": "A posterior over the entire future loss sequence identifies a distribution over possible best fixed actions. Can sampling from that distribution alone achieve near-optimal regret when the convex loss changes every round?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mi>ξ</mi></munder><mi mathvariant=\"double-struck\">E</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">[</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>f</mi><mi>t</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>X</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo>−</mo><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>∈</mo><mi>K</mi></mrow></munder><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>f</mi><mi>t</mi></msub><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\">]</mo></mrow><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><msqrt><mi>n</mi></msqrt><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\sup_{\\xi}\\mathbb E\\!\\left[\\sum_{t=1}^n f_t(X_t)-\\min_{x\\in K}\\sum_{t=1}^n f_t(x)\\right]=\\widetilde O(\\sqrt n)</annotation></semantics></math>",
+    "meaning": "Is there a universal bound uniform over all joint priors ξ and horizons n, with at most polylogarithmic factors in n? The bounded Lipschitz class comes from the paper’s standing model. Choosing the leftmost minimizer is an editorial convention. The cumulative sampled loss uses all n rounds, as specified in Section 6 and the original 2015 question. Appendix C(b) instead prints the upper index t.",
+    "page": 17,
+    "paper": "bakhtiariconvex",
+    "progress": [
+      {
+        "id": "FRL-372-E1",
+        "note": "A modified posterior sampling algorithm yields Bayesian regret of order square root of n up to logarithmic factors. The authors originally asked if removing the modification preserves that rate.",
+        "page": 11,
+        "paper": "intervalexternal",
+        "where": "Discussion, following Theorem 1 on p. 2"
+      },
+      {
+        "id": "FRL-372-E2",
+        "note": "Exact Thompson sampling attains near-square-root Bayesian regret for one fixed unknown convex loss with stochastic feedback.",
+        "page": 5,
+        "paper": "bakhtiariconvex",
+        "where": "Theorem 4"
+      },
+      {
+        "id": "FRL-372-E3",
+        "note": "An unbounded adversarial information ratio prevents the use of the stationary proof technique for this question.",
+        "page": 17,
+        "paper": "bakhtiariconvex",
+        "where": "Appendix C, item (b)"
+      },
+      {
+        "id": "FRL-372-E4",
+        "note": "The December 2026 preprint reports a sharp minimax rate of order the square root of n log(2n) over all policies. Its exact-feedback lower bound uses quadratic losses with slopes at most one-half. Its upper bound uses a separate posterior-based policy.",
+        "page": 2,
+        "paper": "gaointerval",
+        "where": "Theorem 1.1"
+      }
+    ],
+    "related": [
+      "FRL-329",
+      "FRL-331",
+      "FRL-373"
+    ],
+    "revision": 1,
+    "setup": "Let K = [0,1] and F be the class of convex 1-Lipschitz functions from K to [0,1] with the Borel σ-algebra for the uniform norm. The environment draws a hidden sequence (f₁,…,fₙ) from any known joint prior ξ on Fⁿ before play. Losses may vary over time and be correlated. At each round t the learner draws a fresh sequence (g₁,…,gₙ) from the posterior given previous actions and observations, plays the leftmost minimizer Xₜ of Σₛgₛ(x) over K, and observes the exact loss fₜ(Xₜ). Regret compares cumulative loss with that of the best fixed action in hindsight, averaging over the prior and the learner.",
+    "status": "Open question",
+    "tex": "\\sup_{\\xi}\\mathbb E\\!\\left[\\sum_{t=1}^n f_t(X_t)-\\min_{x\\in K}\\sum_{t=1}^n f_t(x)\\right]=\\widetilde O(\\sqrt n)",
+    "title": "Can exact Thompson sampling attain near-square-root regret for changing convex losses on an interval?",
+    "topic": "Exploration",
+    "where": "Appendix C, item (b), pp. 16–17, and Section 6, p. 12",
+    "year": 2015
+  },
+  "source_versions": {
+    "bakhtiariconvex": "2025-07-02",
+    "gaointerval": "2026-12-14",
+    "intervalexternal": "2015-07"
+  },
+  "sources": {
+    "bakhtiariconvex": {
+      "authors": [
+        "Alireza Bakhtiari",
+        "Tor Lattimore",
+        "Csaba Szepesvári"
+      ],
+      "edition": "COLT 2025, PMLR 291",
+      "pages": 33,
+      "sha256": "8c1958e89be48b520545c2d00989d4a6af750084a0b585e01c3bc7a868f372b8",
+      "title": "Thompson Sampling for Bandit Convex Optimisation",
+      "url": "https://raw.githubusercontent.com/mlresearch/v291/main/assets/bakhtiari25a/bakhtiari25a.pdf",
+      "year": 2025
+    },
+    "gaointerval": {
+      "authors": [
+        "Andrew Gao",
+        "William Gao"
+      ],
+      "edition": "arXiv 2612.22929v1",
+      "pages": 14,
+      "sha256": "bf828a590e37707c4cf2d236126600e2b9813a95bdf3e9c5704875d053e30cf8",
+      "title": "The minimax regret of convex bandits on an interval",
+      "url": "https://arxiv.org/pdf/2612.22929v1",
+      "year": 2026
+    },
+    "intervalexternal": {
+      "authors": [
+        "Sébastien Bubeck",
+        "Ofer Dekel",
+        "Tomer Koren",
+        "Yuval Peres"
+      ],
+      "edition": "COLT 2015 · PMLR 40",
+      "pages": 13,
+      "sha256": "1f7c66da29415f2d4925aa8e22d968a727a1f5a2019c27fe40ad013299a1b6cf",
+      "title": "Bandit Convex Optimization: √T Regret in One Dimension",
+      "url": "https://proceedings.mlr.press/v40/Bubeck15a.pdf",
+      "year": 2015
+    }
+  }
+}

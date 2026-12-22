@@ -1,0 +1,118 @@
+{
+  "edition": "2026.15",
+  "posed": "2025-07-22",
+  "question": {
+    "boundary": "If arm rewards depend on their own number of pulls, the learner changes the future reward sequences by acting, and the same per-round oracle need not be the optimal comparator.",
+    "id": "FRL-369",
+    "lead": "Each arm's mean reward rises on its own calendar and its increments diminish. What is the best worst-case regret rate when the learner can observe only one arm each round?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mi>ρ</mi><mo>∗</mo></msup><mo>:</mo><mo>=</mo><munder><mrow><mi mathvariant=\"normal\">lim sup</mi><mo>⁡</mo></mrow><mrow><mi>T</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mfrac><mrow><mi>log</mi><mo>⁡</mo><msubsup><mi>R</mi><mi>T</mi><mo>∗</mo></msubsup></mrow><mrow><mi>log</mi><mo>⁡</mo><mi>T</mi></mrow></mfrac><mo>∈</mo><mo stretchy=\"false\">[</mo><mn>3</mn><mi mathvariant=\"normal\">/</mi><mn>5</mn><mo separator=\"true\">,</mo><mn>7</mn><mi mathvariant=\"normal\">/</mi><mn>11</mn><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">\\rho^*:=\\limsup_{T\\to\\infty}\\frac{\\log R_T^*}{\\log T}\\in[3/5,7/11]</annotation></semantics></math>",
+    "meaning": "Determine the optimal horizon exponent ρ*. Migali's thesis explicitly poses the remaining gap and the later NeurIPS paper restates it. Fixing the arm count, variation budget and noise bound is an editorial normalization that isolates their horizon question. Polylogarithmic factors do not affect the exponent.",
+    "page": 15,
+    "paper": "risingmigali",
+    "progress": [
+      {
+        "id": "FRL-369-E1",
+        "note": "The published follow-up proves that every deterministic policy has an instance with regret at least a constant times T to the power 3/5 at fixed arm count, unit sub-Gaussian parameter and positive variation.",
+        "page": 6,
+        "paper": "risingtight",
+        "where": "Theorem 3.3"
+      },
+      {
+        "id": "FRL-369-E2",
+        "note": "Rising Concave Budgeted Exploration achieves regret of order T to the power 7/11 up to logarithms in the same regime, even without knowing the horizon or variation budget.",
+        "page": 9,
+        "paper": "risingtight",
+        "where": "Theorem 4.4"
+      },
+      {
+        "id": "FRL-369-E3",
+        "note": "An earlier sliding-window approach obtained an increment-dependent rate including a noise term of order T to the power 2/3 up to logarithms.",
+        "page": 7,
+        "paper": "risingstochastic",
+        "where": "Theorem 5.3"
+      },
+      {
+        "id": "FRL-369-E4",
+        "note": "For two-armed bandits with twice-Hölder-smooth normalized-time mean functions, the budgeted-exploration analysis reaches the 3/5 exponent. Arbitrary discrete concave rising means can have larger changes in slope than a fixed smoothness bound permits.",
+        "page": 7,
+        "paper": "risingsmooth",
+        "where": "Section 5"
+      }
+    ],
+    "related": [
+      "FRL-325",
+      "FRL-324",
+      "FRL-367",
+      "FRL-368"
+    ],
+    "revision": 1,
+    "setup": "Consider a two-armed bandit with T rounds and unknown reward laws specified ahead of time for all positive integer rounds. At round t the learner observes only the chosen arm's reward, drawn independently of earlier rewards, with mean μ_i(t) in [0,1] and unit sub-Gaussian noise. The means evolve with calendar time regardless of which arm the learner chooses. Their increments γ_i(t)=μ_i(t+1)−μ_i(t) are nonnegative and nonincreasing in t. Impose Σ_{t=1}^{T−1} max_i γ_i(t)≤1. Let E_T be this class and R_T* the infimum over deterministic history-dependent policies of the supremum over E_T of expected cumulative regret Σ_{t=1}^T [max_i μ_i(t)−μ_{I_t}(t)]. Policies may use T and the stated noise and variation budgets.",
+    "status": "Open question",
+    "tex": "\\rho^*:=\\limsup_{T\\to\\infty}\\frac{\\log R_T^*}{\\log T}\\in[3/5,7/11]",
+    "title": "What is the sharp regret exponent when all arm rewards rise with diminishing increments?",
+    "topic": "Learning theory",
+    "where": "Section 8, final paragraph",
+    "year": 2025
+  },
+  "source_versions": {
+    "risingmigali": "2025-07-22",
+    "risingsmooth": "2023-07",
+    "risingstochastic": "2022-07",
+    "risingtight": "2025-12"
+  },
+  "sources": {
+    "risingmigali": {
+      "authors": [
+        "Cristiano Migali"
+      ],
+      "edition": "Politecnico di Milano master's thesis",
+      "pages": 36,
+      "sha256": "a85cb08055b5fda9671280538ae4e5ae130ce04aabec8b5f8db12522dfbd6a60",
+      "title": "Towards Closing the Gap in Restless Rising Bandits",
+      "url": "https://www.politesi.polimi.it/retrieve/af4195f5-9aed-42c5-9bac-09bb2e8011c2/2025_07_Migali_Tesi.pdf",
+      "year": 2025
+    },
+    "risingsmooth": {
+      "authors": [
+        "Su Jia",
+        "Qian Xie",
+        "Nathan Kallus",
+        "Peter I. Frazier"
+      ],
+      "edition": "ICML 2023",
+      "pages": 15,
+      "sha256": "d27b8456940fe251e92bfcf2e8b70bf9eac93cc105579d9226e75eaf2c78d923",
+      "title": "Smooth Non-stationary Bandits",
+      "url": "https://proceedings.mlr.press/v202/jia23c/jia23c.pdf",
+      "year": 2023
+    },
+    "risingstochastic": {
+      "authors": [
+        "Alberto Maria Metelli",
+        "Francesco Trovò",
+        "Matteo Pirola",
+        "Marcello Restelli"
+      ],
+      "edition": "ICML 2022",
+      "pages": 37,
+      "sha256": "b232771e0f26fece6148cd48ddf3a1ffe31466a1622e46978ee085a18675185f",
+      "title": "Stochastic Rising Bandits",
+      "url": "https://proceedings.mlr.press/v162/metelli22a/metelli22a.pdf",
+      "year": 2022
+    },
+    "risingtight": {
+      "authors": [
+        "Cristiano Migali",
+        "Marco Mussi",
+        "Gianmarco Genalti",
+        "Alberto Maria Metelli"
+      ],
+      "edition": "NeurIPS 2025",
+      "pages": 42,
+      "sha256": "4e660010c48563c321bb26d5d79e5cd8c1921f0fb4b5b961c537a0c370f3bc6a",
+      "title": "Tightening Regret Lower and Upper Bounds in Restless Rising Bandits",
+      "url": "https://papers.neurips.cc/paper_files/paper/2025/file/1aa670dafbd4b32ebf483f8372e612c5-Paper-Conference.pdf",
+      "year": 2025
+    }
+  }
+}

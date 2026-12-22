@@ -1,0 +1,87 @@
+{
+  "context": {
+    "label": "Original formulation · September 2026 preprint, p. 12",
+    "url": "https://arxiv.org/pdf/2609.38659v1#page=12"
+  },
+  "edition": "2026.15",
+  "posed": "2026-09-29",
+  "question": {
+    "boundary": "Unknown A, high-probability regret and identifying an optimal arm under a terminal sampling budget are separate statistical objectives.",
+    "id": "FRL-432",
+    "lead": "Multiple exactly optimal arms can make exploration easier, particularly when most arms are optimal. The known minimax rate still has logarithmic gaps in its dependence on the number of optimal arms and the horizon.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mi>π</mi></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>ν</mi><mo>∈</mo><msub><mi mathvariant=\"normal\">Ξ</mi><mrow><mi>K</mi><mo separator=\"true\">,</mo><mi>A</mi></mrow></msub></mrow></munder><msubsup><mi>R</mi><mi>T</mi><mi>π</mi></msubsup><mo stretchy=\"false\">(</mo><mi>ν</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi mathvariant=\"normal\">Θ</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mfrac><mrow><mi>K</mi><mo>−</mo><mi>A</mi></mrow><msqrt><mrow><mi>K</mi><mi>A</mi></mrow></msqrt></mfrac><msqrt><mi>T</mi></msqrt><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\inf_\\pi\\sup_{\\nu\\in\\Xi_{K,A}} R_T^\\pi(\\nu)=\\Theta\\!\\left(\\frac{K-A}{\\sqrt{KA}}\\sqrt T\\right)</annotation></semantics></math>",
+    "meaning": "Can the near-matching upper and lower bounds be made free of logarithmic factors, with absolute constants uniformly across all K,A,T in this range? Independent stationary arm streams specify the usual stochastic interpretation of the source's sub-Gaussian noise. The policy may know A, and the question concerns expected regret.",
+    "page": 12,
+    "paper": "manyoptimalonline",
+    "progress": [
+      {
+        "id": "FRL-432-E1",
+        "note": "Known hardness based on the ratio of total arms to best arms permits subsampling followed by MOSS, recovering a near-minimax guarantee in that hardness parameter.",
+        "page": 3,
+        "paper": "sharpmultiold",
+        "where": "Section 2, MOSS and upper bound"
+      },
+      {
+        "id": "FRL-432-E2",
+        "note": "A refined analysis of random subsampling gains the additional factor (K−A)/K in expected regret, up to logarithmic factors.",
+        "page": 5,
+        "paper": "manyoptimalonline",
+        "where": "Theorem 4.1"
+      },
+      {
+        "id": "FRL-432-E3",
+        "note": "Separate lower bounds for sparse and dense sets of optimal arms jointly match the upper bound up to logarithmic factors. The sparse-regime proof already gives a constant-factor lower bound.",
+        "page": 6,
+        "paper": "manyoptimalonline",
+        "where": "Theorems 5.1 and 5.2"
+      }
+    ],
+    "related": [
+      "FRL-050",
+      "FRL-202",
+      "FRL-313",
+      "FRL-431"
+    ],
+    "revision": 1,
+    "setup": "Let K≥2, T≥K and 1≤A≤K−1 be known integers. In a stationary K-armed bandit with unknown mean rewards μ_i∈[0,1], exactly A arms share the largest mean μ*. Each pull yields the reward of that arm with independent centered 1-sub-Gaussian noise. A randomized policy π may adapt its next arm to its observed rewards. Write Ξ_{K,A} for the class of environments with exactly A optimal arms, including all such reward laws, and R_T^π(ν)=E_ν^π[Σ_{t=1}^T (μ*−μ_{I_t})] for expected cumulative regret. No positive lower bound on the gaps of the suboptimal arms is known to the learner, and the identities of the A optimal arms are unknown.",
+    "status": "Open question",
+    "tex": "\\inf_\\pi\\sup_{\\nu\\in\\Xi_{K,A}} R_T^\\pi(\\nu)=\\Theta\\!\\left(\\frac{K-A}{\\sqrt{KA}}\\sqrt T\\right)",
+    "title": "Can many tied best arms give logarithm-free minimax regret?",
+    "topic": "Exploration",
+    "where": "Section 7, Conclusion",
+    "year": 2026
+  },
+  "source_versions": {
+    "manyoptimalonline": "2026-10-01",
+    "sharpmultiold": "2020-12"
+  },
+  "sources": {
+    "manyoptimalonline": {
+      "authors": [
+        "Kaixuan Ji",
+        "Qiwei Di",
+        "Qingyue Zhao",
+        "Heyang Zhao",
+        "Quanquan Gu"
+      ],
+      "edition": "arXiv 2609.38659v2",
+      "pages": 38,
+      "sha256": "b92d06a7f4fad51d596b75f8d211de9901d4731eeeb1be089af66848532eb382",
+      "title": "Bandits with Multiple Optimal Arms: Minimax Regret and Non-Adaptivity",
+      "url": "https://arxiv.org/pdf/2609.38659v2",
+      "year": 2026
+    },
+    "sharpmultiold": {
+      "authors": [
+        "Yinglun Zhu",
+        "Robert Nowak"
+      ],
+      "edition": "NeurIPS 2020",
+      "pages": 11,
+      "sha256": "96470a977821fcacdcee16aa842e3eea125e86cc4acc79554fffc7098f7848fe",
+      "title": "On Regret with Multiple Best Arms",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2020/file/670c26185a3783678135b4697f7dbd1a-Paper.pdf",
+      "year": 2020
+    }
+  }
+}

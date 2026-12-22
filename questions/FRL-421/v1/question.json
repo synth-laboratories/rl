@@ -1,0 +1,108 @@
+{
+  "context": {
+    "label": "Original formulation · October 2020 preprint, p. 34",
+    "url": "https://arxiv.org/pdf/2010.14916v1#page=34"
+  },
+  "edition": "2026.15",
+  "posed": "2020-10-28",
+  "question": {
+    "boundary": "Seeing adjacent node identifiers before traversal, receiving a map, or removing distinct node labels changes the information model.",
+    "id": "FRL-421",
+    "lead": "A mobile agent searches an initially unmapped graph for a hidden stationary goal whose distance is unknown. Can arrival be guaranteed in time proportional to the size of the part of the graph near the goal distance?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><mi>A</mi><mo separator=\"true\">,</mo><mtext> </mtext><mi>C</mi><mo>&gt;</mo><mn>0</mn><mspace width=\"1em\"/><mi mathvariant=\"normal\">∀</mi><mi>G</mi><mo separator=\"true\">,</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>g</mi><mtext> with </mtext><msub><mi>d</mi><mi>G</mi></msub><mo stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>g</mi><mo stretchy=\"false\">)</mo><mo>&gt;</mo><mn>1</mn><mo>:</mo><mtext> </mtext><msub><mi>L</mi><mi>A</mi></msub><mo stretchy=\"false\">(</mo><mi>G</mi><mo separator=\"true\">,</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>g</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>C</mi><mtext> </mtext><msub><mi>e</mi><mi>G</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>d</mi><mi>G</mi></msub><mo stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>g</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\exists A,\\ C&gt;0\\quad\\forall G,s,g\\text{ with }d_G(s,g)&gt;1:\\ L_A(G,s,g)\\le C\\,e_G(d_G(s,g))</annotation></semantics></math>",
+    "meaning": "Can one deterministic algorithm have a uniform linear travel bound across all such graphs, label and port assignments, and target placements? The original authors ask to remove the logarithmic factor. This question uses their unrestricted movement model.",
+    "page": 35,
+    "paper": "treasureunknown",
+    "progress": [
+      {
+        "id": "FRL-421-E1",
+        "note": "For every search algorithm, radius and feasible size and density parameters, there are graphs forcing at least e_G(d) − 1 traversals for a target within radius d, even with the radius supplied.",
+        "page": 6,
+        "paper": "treasureunknown",
+        "where": "Proposition 2.1"
+      },
+      {
+        "id": "FRL-421-E2",
+        "note": "A deterministic algorithm finds the treasure at cost of order e_G(d) log d in the unrestricted model.",
+        "page": 28,
+        "paper": "treasureunknown",
+        "where": "Theorem 5.1"
+      },
+      {
+        "id": "FRL-421-E3",
+        "note": "An earlier search algorithm costs O(E + V^(1+o(1))) for E edges and V vertices in a region of radius d + o(d). The enlarged region can contain far more edges than the radius-d region.",
+        "page": 17,
+        "paper": "earliertreasure",
+        "where": "Theorems 5 and 6"
+      },
+      {
+        "id": "FRL-421-E4",
+        "note": "A universal algorithm for graphs allowing infinite-degree vertices attains a bound linear in a path-type quantity derived from port numbers and path length. This quantity is different from e_G(d).",
+        "page": 6,
+        "paper": "universaltreasure",
+        "where": "Theorem 2.1"
+      }
+    ],
+    "related": [
+      "FRL-043",
+      "FRL-044",
+      "FRL-422",
+      "FRL-423"
+    ],
+    "revision": 1,
+    "setup": "Let G be a simple connected undirected unweighted graph, finite or countably infinite, with finite degree at every vertex. Vertices have distinct positive integer labels and the incident edges at each vertex have ports numbered from zero to its degree minus one. A deterministic agent with unbounded memory starts at s and sees the current degree. Upon traversing a selected port it learns the destination label, degree and incoming port, and detects the treasure if present. The map, treasure location g and distance d from s to g are unknown. There are no movement-budget restrictions. For d above one, let e_G(d) count edges having an endpoint strictly closer than d to s. Let L_A be the number of edge traversals until g is first visited.",
+    "status": "Open question",
+    "tex": "\\exists A,\\ C>0\\quad\\forall G,s,g\\text{ with }d_G(s,g)>1:\\ L_A(G,s,g)\\le C\\,e_G(d_G(s,g))",
+    "title": "Can a walker find an unknown goal in time linear in the nearby edges?",
+    "topic": "Exploration",
+    "where": "Section 7, Conclusion, final sentence",
+    "year": 2020
+  },
+  "source_versions": {
+    "earliertreasure": "1999-08-01",
+    "treasureunknown": "2021-02-13",
+    "universaltreasure": "2023-10-02"
+  },
+  "sources": {
+    "earliertreasure": {
+      "authors": [
+        "Baruch Awerbuch",
+        "Margrit Betke",
+        "Ronald L. Rivest",
+        "Mona Singh"
+      ],
+      "edition": "Information and Computation 152(2), 1999",
+      "pages": 18,
+      "sha256": "569d042ff474bf33a79e27c8dbd3746ed6e00f555c87ca1d4da8236835dc32f6",
+      "title": "Piecemeal Graph Exploration by a Mobile Robot",
+      "url": "https://www.cs.bu.edu/fac/betke/papers/Awerbuch-Betke-Rivest-Singh-InfComp1999.pdf",
+      "year": 1999
+    },
+    "treasureunknown": {
+      "authors": [
+        "Sébastien Bouchard",
+        "Yoann Dieudonné",
+        "Arnaud Labourel",
+        "Andrzej Pelc"
+      ],
+      "edition": "arXiv 2010.14916v5",
+      "pages": 36,
+      "sha256": "655f7d5d3d75512bba3c42258e35d300675056f53940813e707d4a160471939e",
+      "title": "Almost-Optimal Deterministic Treasure Hunt in Arbitrary Graphs",
+      "url": "https://arxiv.org/pdf/2010.14916v5",
+      "year": 2021
+    },
+    "universaltreasure": {
+      "authors": [
+        "Debasish Pattanayak",
+        "Andrzej Pelc"
+      ],
+      "edition": "arXiv 2310.01136v1",
+      "pages": 11,
+      "sha256": "59cffa762c656fbc5a34679ff553c6ba8039b9d72833dc39c471554b12b8bb1a",
+      "title": "Deterministic Treasure Hunt and Rendezvous in Arbitrary Connected Graphs",
+      "url": "https://arxiv.org/pdf/2310.01136v1",
+      "year": 2023
+    }
+  }
+}

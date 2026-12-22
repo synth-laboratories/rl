@@ -1,0 +1,93 @@
+{
+  "edition": "2026.15",
+  "posed": "2024-06-14",
+  "question": {
+    "boundary": "The question fixes the empirical-best leader, transportation-cost challenger and exact BOLD balancing rule for distinct Gaussian means, with no extra scheduled pulls after initialization.",
+    "id": "FRL-347",
+    "lead": "A top-two learner can balance its measurements between the current leader and its strongest challenger using a deterministic rule. Can it keep all arms well enough explored through this rule alone?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi mathvariant=\"double-struck\">E</mi><mi>μ</mi></msub><mo stretchy=\"false\">[</mo><msub><mi>N</mi><mn>0</mn></msub><mo stretchy=\"false\">]</mo><mo>&lt;</mo><mi mathvariant=\"normal\">∞</mi><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi mathvariant=\"normal\">∀</mi><mi>n</mi><mo>≥</mo><msub><mi>N</mi><mn>0</mn></msub><mo>:</mo><mspace width=\"2em\"/><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mi>i</mi></munder><msub><mi>N</mi><mrow><mi>n</mi><mo separator=\"true\">,</mo><mi>i</mi></mrow></msub><mo>≥</mo><msqrt><mrow><mi>n</mi><mi mathvariant=\"normal\">/</mi><mi>K</mi></mrow></msqrt><mo separator=\"true\">,</mo><mspace width=\"1em\"/><msub><mi>B</mi><mi>n</mi></msub><mo>=</mo><msup><mi>i</mi><mo>⋆</mo></msup></mrow><annotation encoding=\"application/x-tex\">\\mathbb E_\\mu[N_0]&lt;\\infty,\\quad \\forall n\\ge N_0:\\qquad \\min_i N_{n,i}\\ge\\sqrt{n/K},\\quad B_n=i^\\star</annotation></semantics></math>",
+    "meaning": "For every fixed instance, does the empirical-best leader become permanently correct and does every arm thereafter have a sample count of at least the square root of n/K, with finite expected time until both properties persist? This is the sufficient-exploration condition (2.22) in the thesis, specialized to its deterministic empirical-best leader, transportation-cost challenger and unit-variance Gaussian BOLD rule. N_0 is the first round at or after initialization from which both conditions persist forever, defined using the full sample path.",
+    "page": 70,
+    "paper": "jourdantopthesis",
+    "progress": [
+      {
+        "id": "FRL-347-E1",
+        "note": "All arms are sampled infinitely often and the ratio of any two sample counts has finite limit superior almost surely under regularity conditions. The full analysis permits path-dependent constants, leaving the integrability of the exploration transient without a guarantee.",
+        "page": 19,
+        "paper": "chenboldfull",
+        "where": "Theorems 4.1–4.2 (pp. 17 and 19)"
+      },
+      {
+        "id": "FRL-347-E2",
+        "note": "With the stipulated leader and challenger properties, fixed target allocation or IDS with randomization or tracking gives the same finite-mean sufficient-exploration property.",
+        "page": 72,
+        "paper": "jourdantopthesis",
+        "where": "Lemma 2.16, with Lemma 2.12 on p. 70"
+      },
+      {
+        "id": "FRL-347-E3",
+        "note": "AT2 and IAT2 attain the exact asymptotic fixed-confidence sample complexity using BOLD-type balancing and separate polynomial forced exploration. The appendix reports adequate exploration in experiments with distinct means and possible failure of unforced AT2 when inferior means tie. These experiments leave the finite expected transient unproved.",
+        "page": 6,
+        "paper": "atwofluid",
+        "where": "Proposition 3.1 and Theorem 3.1, p. 6, and Appendix J.4, p. 75"
+      }
+    ],
+    "related": [
+      "FRL-314",
+      "FRL-315",
+      "FRL-348",
+      "FRL-349"
+    ],
+    "revision": 1,
+    "setup": "There are K ≥ 2 arms with independent Gaussian rewards of unknown, pairwise distinct means μ_i and unit variance. Sample each arm once. At the start of round n, let N_{n,i} and m_{n,i} be the count and empirical mean from the first n−1 pulls. Take B_n to maximize m_{n,i} and C_n to minimize (m_{n,B_n}−m_{n,j})²/[2(1/N_{n,B_n}+1/N_{n,j})] among the other arms j. The BOLD allocation pulls B_n if N_{n,B_n}² is strictly less than the sum of N_{n,j}² over all j other than B_n, and pulls C_n otherwise. Fix a deterministic tie order as a convention. Continue indefinitely without scheduled exploration. Let i* denote the true best arm. Define N_0 as the first round after which the displayed conditions hold forever, or infinity if none exists.",
+    "status": "Open question",
+    "tex": "\\mathbb E_\\mu[N_0]<\\infty,\\quad \\forall n\\ge N_0:\\qquad \\min_i N_{n,i}\\ge\\sqrt{n/K},\\quad B_n=i^\\star",
+    "title": "Can deterministic Top Two explore every arm quickly enough without forced exploration?",
+    "topic": "Exploration",
+    "where": "Section 2.3.3, immediately after Lemma 2.12 (printed p. 58); Equation (2.22), PDF p. 69",
+    "year": 2024
+  },
+  "source_versions": {
+    "atwofluid": "2024-12",
+    "chenboldfull": "2022-02-17",
+    "jourdantopthesis": "2024-06-14"
+  },
+  "sources": {
+    "atwofluid": {
+      "authors": [
+        "Agniv Bandyopadhyay",
+        "Sandeep Juneja",
+        "Shubhada Agrawal"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 79,
+      "sha256": "e711fdb07ae1da0180b0d5ce4ef3799473c1a3175da3d6693da00acb4939a855",
+      "title": "Optimal Top-Two Method for Best Arm Identification and Fluid Analysis",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/7aebeabf3c031ab5395db836e0b73473-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "chenboldfull": {
+      "authors": [
+        "Ye Chen",
+        "Ilya O. Ryzhov"
+      ],
+      "edition": "Author manuscript, later Management Science 69(6), 2023",
+      "pages": 53,
+      "sha256": "c97902de8eca0389d09796d9a2fcad78cb358ca0d06159b9e0da06b43403e90e",
+      "title": "Balancing optimal large deviations in sequential selection",
+      "url": "https://publicationslist.org/data/ilya.ryzhov/ref-31/2021_ChRy_rates.pdf",
+      "year": 2022
+    },
+    "jourdantopthesis": {
+      "authors": [
+        "Marc Jourdan"
+      ],
+      "edition": "PhD thesis, Université de Lille",
+      "pages": 261,
+      "sha256": "c079059152aa7ad0faa45cd152ff06b909d0f35f97046905f3778831023a70e4",
+      "title": "Solving Pure Exploration Problems with the Top Two Approach",
+      "url": "https://pepite-depot.univ-lille.fr/LIBRE/EDMADIS/2024/2024ULILB011.pdf",
+      "year": 2024
+    }
+  }
+}

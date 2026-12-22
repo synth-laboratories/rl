@@ -1,0 +1,117 @@
+{
+  "context": {
+    "label": "Original formulation · 19 July 2018 preprint, p. 11",
+    "url": "https://arxiv.org/pdf/1807.07623v1#page=11"
+  },
+  "edition": "2026.15",
+  "posed": "2018-07-19",
+  "question": {
+    "boundary": "The stronger expected regret against the realized hindsight-best arm under an adaptive adversary is a different criterion, with an established impossibility for simultaneous logarithmic stochastic regret.",
+    "id": "FRL-429",
+    "lead": "One policy can now attain logarithmic regret on stochastic bandits and minimax square-root regret on adversarial ones. The stochastic leading coefficient near a tie remains larger than the information lower bound in the available analysis.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi mathvariant=\"normal\">lim sup</mi><mo>⁡</mo></mrow><mrow><mi mathvariant=\"normal\">∥</mi><mi mathvariant=\"normal\">Δ</mi><mi mathvariant=\"normal\">∥</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><munder><mrow><mi mathvariant=\"normal\">lim sup</mi><mo>⁡</mo></mrow><mrow><mi>T</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><msub><mi>R</mi><mi>T</mi></msub><mi mathvariant=\"normal\">/</mi><mi>log</mi><mo>⁡</mo><mi>T</mi></mrow><mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo>:</mo><msub><mi mathvariant=\"normal\">Δ</mi><mi>i</mi></msub><mo>&gt;</mo><mn>0</mn></mrow></munder><mn>1</mn><mi mathvariant=\"normal\">/</mi><msub><mi mathvariant=\"normal\">Δ</mi><mi>i</mi></msub></mrow></mfrac><mo>≤</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">\\limsup_{\\|\\Delta\\|\\to 0}\\frac{\\limsup_{T\\to\\infty}R_T/\\log T}{\\sum_{i:\\Delta_i&gt;0}1/\\Delta_i}\\leq\\frac12</annotation></semantics></math>",
+    "meaning": "Does one such family of policies for K≥2 attain the displayed coefficient for every fixed K, uniformly over orientations and positive gaps tending to zero? The inner horizon limit is taken at each fixed instance before the outer limsup as the gap vector vanishes. Lai–Robbins gives the converse small-gap coefficient 1/2. Using a universal minimax-order adversarial bound specifies the robustness criterion, without fixing its numerical constant. This selects the stochastic-upper-bound route of the source’s question. The source also asks about stronger lower bounds in the more general self-bounding regime.",
+    "page": 11,
+    "paper": "tsallisgap",
+    "progress": [
+      {
+        "id": "FRL-429-E1",
+        "note": "Tsallis-INF has an adversarial square-root leading bound, and reduced-variance estimates give a normalized stochastic small-gap upper coefficient of 1 compared with the lower coefficient 1/2. The stated reduced-variance adverse bound also has an additive K log T term.",
+        "page": 10,
+        "paper": "tsallisgap",
+        "where": "Theorem 1 and discussion, pp. 9–11"
+      },
+      {
+        "id": "FRL-429-E2",
+        "note": "A refined analysis improves the time-and-gap dependence and corruption term for Tsallis-INF. Its regret bound still yields normalized small-gap upper coefficient 1 in the iterated stochastic limit.",
+        "page": 6,
+        "paper": "improvedtsallis",
+        "where": "Theorem 3, equation (6)"
+      },
+      {
+        "id": "FRL-429-E3",
+        "note": "The variance-adaptive theorem replaces the leading term by 4 times arm variance divided by the gap with logarithmic-in-gap terms. Its worst-case adversarial bound has a square-root logarithm factor; it repeats the factor-two stochastic challenge.",
+        "page": 3,
+        "paper": "itovarrobust",
+        "where": "Theorem 1; Section 6 on p. 13"
+      },
+      {
+        "id": "FRL-429-E4",
+        "note": "A first-order adversarial bound of order √(K L*)+K is achieved alongside logarithmic stochastic gap-dependent regret. The latter theorem is an order bound and does not establish the sharp leading coefficient.",
+        "page": 8,
+        "paper": "zhangfirstorder",
+        "where": "Theorem 4.1; Theorem 3.1 on page 6"
+      }
+    ],
+    "related": [
+      "FRL-323",
+      "FRL-345",
+      "FRL-355",
+      "FRL-384"
+    ],
+    "revision": 1,
+    "setup": "A learner selects one of K≥2 arms each round and observes only its loss in [0,1]. The loss vector is either drawn i.i.d. from an unknown law or selected by an adaptive adversary using past actions and its own randomization before the current draw. Let R(T) be the maximum over fixed arms of expected cumulative learner loss minus that arm’s loss. Seek an anytime policy, unaware of the regime, with R(T)≤C√(KT) for all adaptive adversaries and a universal C, and R(T)=O(log T) on every fixed i.i.d. instance with a unique best arm. For the sharp benchmark use independent Bernoulli losses with means 1/2+Δᵢ, where exactly one Δᵢ is zero and all others are in (0,1/2].",
+    "status": "Open question",
+    "tex": "\\limsup_{\\|\\Delta\\|\\to 0}\\frac{\\limsup_{T\\to\\infty}R_T/\\log T}{\\sum_{i:\\Delta_i>0}1/\\Delta_i}\\leq\\frac12",
+    "title": "Can adversarially robust bandits attain the exact stochastic small-gap regret constant?",
+    "topic": "Exploration",
+    "where": "Section 4.1, discussion after Theorem 1, pp. 10–11; Section 9 on p. 30",
+    "year": 2018
+  },
+  "source_versions": {
+    "improvedtsallis": "2021-08",
+    "itovarrobust": "2022-06-14",
+    "tsallisgap": "2022-03-02",
+    "zhangfirstorder": "2026-10-29"
+  },
+  "sources": {
+    "improvedtsallis": {
+      "authors": [
+        "Saeed Masoudian",
+        "Yevgeny Seldin"
+      ],
+      "edition": "COLT 2021",
+      "pages": 21,
+      "sha256": "63e6d365ccdd9714db40e3b25b25ade78c332048072d4fb11fd505fd9d14f1b0",
+      "title": "Improved Analysis of the Tsallis-INF Algorithm in Stochastically Constrained Adversarial Bandits and Stochastic Bandits with Adversarial Corruptions",
+      "url": "https://proceedings.mlr.press/v134/masoudian21a/masoudian21a.pdf",
+      "year": 2021
+    },
+    "itovarrobust": {
+      "authors": [
+        "Shinji Ito",
+        "Taira Tsuchiya",
+        "Junya Honda"
+      ],
+      "edition": "arXiv 2206.06810v1",
+      "pages": 35,
+      "sha256": "ba3152e891cea71aaf8672e0622b552f082b3854bc3332dc1d75e573ce389609",
+      "title": "Adversarially Robust Multi-Armed Bandit Algorithm with Variance-Dependent Regret Bounds",
+      "url": "https://arxiv.org/pdf/2206.06810v1",
+      "year": 2022
+    },
+    "tsallisgap": {
+      "authors": [
+        "Julian Zimmert",
+        "Yevgeny Seldin"
+      ],
+      "edition": "arXiv 1807.07623v6",
+      "pages": 49,
+      "sha256": "63fa13330668fcde54cb074ca5db83514b42a05f29f16cef40383f8e80486a5b",
+      "title": "Tsallis-INF: An Optimal Algorithm for Stochastic and Adversarial Bandits",
+      "url": "https://arxiv.org/pdf/1807.07623v6",
+      "year": 2022
+    },
+    "zhangfirstorder": {
+      "authors": [
+        "Mengxiao Zhang"
+      ],
+      "edition": "arXiv 2610.39457v1",
+      "pages": 21,
+      "sha256": "d00e848ebe621ba8083d96f5d1e36890feebbaa7a8b9be4c2f68fc58afcb785a",
+      "title": "Achieving Minimax-Optimal First-Order and Best-of-Both-Worlds Regret Simultaneously in Multi-Armed Bandits",
+      "url": "https://arxiv.org/pdf/2610.39457v1",
+      "year": 2026
+    }
+  }
+}

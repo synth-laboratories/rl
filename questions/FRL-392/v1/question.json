@@ -1,0 +1,117 @@
+{
+  "edition": "2026.15",
+  "posed": "2026-09-14",
+  "question": {
+    "boundary": "The target describes a single final iterate with constant steps within each run, in the differentiable regime of Q-learning.",
+    "id": "FRL-392",
+    "lead": "A fixed learning rate leaves the Q-learning estimate fluctuating around its optimum. How accurately can a Gaussian law describe the probability of the last estimate falling in any convex region?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>C</mi><mtext> </mtext><mrow><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">v</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">x</mi></mrow></mrow></munder><mi mathvariant=\"normal\">∣</mi><mi>Pr</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mo stretchy=\"false\">(</mo><msub><mi>Q</mi><mi>n</mi></msub><mo>−</mo><msup><mi>Q</mi><mo>∗</mo></msup><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><msqrt><msub><mi>α</mi><mi>n</mi></msub></msqrt><mo>∈</mo><mi>C</mi><mo stretchy=\"false\">)</mo><mo>−</mo><mi>Pr</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>Z</mi><mo>∈</mo><mi>C</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">∣</mi><mo>=</mo><mi>O</mi><mo stretchy=\"false\">(</mo><msqrt><mrow><mi>log</mi><mo>⁡</mo><mi>n</mi><mi mathvariant=\"normal\">/</mi><mi>n</mi></mrow></msqrt><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mtext> </mtext><mi>Z</mi><mo>∼</mo><mi>N</mi><mo stretchy=\"false\">(</mo><mn>0</mn><mo separator=\"true\">,</mo><mi>V</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\sup_{C\\,\\mathrm{convex}}|\\Pr((Q_n-Q^*)/\\sqrt{\\alpha_n}\\in C)-\\Pr(Z\\in C)|=O(\\sqrt{\\log n/n}),\\ Z\\sim N(0,V)</annotation></semantics></math>",
+    "meaning": "For every fixed MDP, behavior policy and initialization satisfying these conditions, does there exist c₀ such that the bound holds for each fixed c≥c₀ for all sufficiently large n? The supremum is over Borel convex subsets of the table space. Constants may depend on the instance, initial table and c. The clock-tuned rate, nonsingular covariance condition and focus on Q-learning specify a concrete version of the authors’ proposed convex-set extension.",
+    "page": 13,
+    "paper": "steadyapproximation",
+    "progress": [
+      {
+        "id": "FRL-392-E1",
+        "note": "The source obtains the target order for the raw iterate in Wasserstein-2 distance. Corollary 4 proves the stationary Gaussian bound for asynchronous no-tie Q-learning and applies Corollary 1 to its raw iterates.",
+        "page": 13,
+        "paper": "steadyapproximation",
+        "where": "Corollary 1 and comparison, with Corollary 4 on PDF page 22"
+      },
+      {
+        "id": "FRL-392-E2",
+        "note": "For strongly convex stochastic gradient descent on independent data, an optimal normal approximation in convex-set probability has been obtained.",
+        "page": 7,
+        "paper": "sgdgauss",
+        "where": "Theorem 3.5"
+      },
+      {
+        "id": "FRL-392-E3",
+        "note": "A later analysis obtains a Wasserstein-1 bound of order n^(−1/4) using Polyak–Ruppert averages with suitable polynomially decaying step sizes for asynchronous Q-learning. It identifies the last-iterate normal approximation as a remaining direction.",
+        "page": 23,
+        "paper": "gaussianq",
+        "where": "Theorem 3.1 (restated for proof), with Conclusion on pp. 14–15"
+      },
+      {
+        "id": "FRL-392-E4",
+        "note": "Last-iterate convex-set Gaussian approximation rates under Markov noise are known for linear two-timescale stochastic approximation with diminishing step sizes.",
+        "page": 6,
+        "paper": "twotimescalegauss",
+        "where": "Theorem 4"
+      }
+    ],
+    "related": [
+      "FRL-061",
+      "FRL-080",
+      "FRL-393",
+      "FRL-394"
+    ],
+    "revision": 1,
+    "setup": "Take a finite discounted MDP with discount γ in (0,1), deterministic rewards r(s,a) in [0,1], and a unique best action at each state for the optimal table Q*. A fixed full-support behavior policy induces an irreducible, aperiodic state chain. From a fixed state and table, use Q_{t+1}=Q_t+αF(X_t,Q_t), with X_t=(S_t,A_t,S_{t+1}) and F((s,a,s′),Q)=e_{s,a}[r(s,a)+γ max_b Q(s′,b)−Q(s,a)]. Here e_{s,a} is the basis vector for the visited entry. Let L be the Jacobian of the stationary mean of F at Q*, and Σ the long-run covariance of F(X_t,Q*) in stationarity, assumed positive definite. Let V solve LV+VLᵀ+Σ=0. In each run of n transitions use the fixed step α_n=c log(n)/n, with c sufficiently large.",
+    "status": "Open question",
+    "tex": "\\sup_{C\\,\\mathrm{convex}}|\\Pr((Q_n-Q^*)/\\sqrt{\\alpha_n}\\in C)-\\Pr(Z\\in C)|=O(\\sqrt{\\log n/n}),\\ Z\\sim N(0,V)",
+    "title": "Can a Gaussian approximate convex-set probabilities of the last Q-learning iterate?",
+    "topic": "Optimization",
+    "where": "Section 4.1, Comparison with Prior Work after Corollary 1",
+    "year": 2026
+  },
+  "source_versions": {
+    "gaussianq": "2026-11-15",
+    "sgdgauss": "2025-12",
+    "steadyapproximation": "2026-09-14",
+    "twotimescalegauss": "2025-12-09"
+  },
+  "sources": {
+    "gaussianq": {
+      "authors": [
+        "Xingtu Liu"
+      ],
+      "edition": "arXiv 2611.19850v1",
+      "pages": 69,
+      "sha256": "0c4587ff71feb7be42a9ce3c163679341fddd6649dadc9207e3bc92db8ad948e",
+      "title": "Sharp Gaussian Approximation for Q-Learning",
+      "url": "https://arxiv.org/pdf/2611.19850v1",
+      "year": 2026
+    },
+    "sgdgauss": {
+      "authors": [
+        "Ziyang Wei",
+        "Jiaqi Li",
+        "Zhipeng Lou",
+        "Wei Biao Wu"
+      ],
+      "edition": "NeurIPS 2025",
+      "pages": 31,
+      "sha256": "c3bfcf48e208ee784117cb09f48838a7428b0467eb448174528a1f3003b9dfeb",
+      "title": "Gaussian Approximation and Concentration of Constant Learning-Rate Stochastic Gradient Descent",
+      "url": "https://papers.nips.cc/paper_files/paper/2025/file/7aae9e3ec211249e05bd07271a6b1441-Paper-Conference.pdf",
+      "year": 2025
+    },
+    "steadyapproximation": {
+      "authors": [
+        "Yixuan Zhang",
+        "Qiaomin Xie"
+      ],
+      "edition": "arXiv 2609.14922v1",
+      "pages": 56,
+      "sha256": "bda5ca7913306db78b78238cd77cb41bf8ad1757f274add1fc52a174f3952bfc",
+      "title": "Steady-State Convergence of Stochastic Approximation",
+      "url": "https://arxiv.org/pdf/2609.14922v1",
+      "year": 2026
+    },
+    "twotimescalegauss": {
+      "authors": [
+        "Bogdan Butyrin",
+        "Artemy Rubtsov",
+        "Alexey Naumov",
+        "Vladimir Ulyanov",
+        "Sergey Samsonov"
+      ],
+      "edition": "arXiv 2508.07928v2",
+      "pages": 50,
+      "sha256": "f9d645b20ebd4c241d3b44cf68ce57a1d45d85cd28437007fcafd728978afc1a",
+      "title": "Gaussian Approximation for Two-Timescale Linear Stochastic Approximation",
+      "url": "https://arxiv.org/pdf/2508.07928v2",
+      "year": 2025
+    }
+  }
+}

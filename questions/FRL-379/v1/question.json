@@ -1,0 +1,90 @@
+{
+  "edition": "2026.15",
+  "posed": "2021-01-19",
+  "question": {
+    "boundary": "This estimates the value of a given target policy from one log with an unknown logging distribution and squared estimation error.",
+    "id": "FRL-379",
+    "lead": "Current guarantees for bandit policy evaluation use the number of actions to which the target policy assigns any positive mass. This count jumps even when the policy changes by a minute amount. The authors ask for a smoother measure of the disadvantage of lacking logging probabilities.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mfrac><mrow><mi>c</mi><msub><mi>G</mi><mrow><mi>n</mi><mo separator=\"true\">,</mo><mi>k</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow><mrow><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>2</mn><mi>k</mi><mo stretchy=\"false\">)</mo></mrow></mfrac><mo>≤</mo><msubsup><mi>C</mi><mi>n</mi><mo>∗</mo></msubsup><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>C</mi><msub><mi>G</mi><mrow><mi>n</mi><mo separator=\"true\">,</mo><mi>k</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\frac{cG_{n,k}(t)}{\\log(2k)}\\le C_n^*(t)\\le C G_{n,k}(t)</annotation></semantics></math>",
+    "meaning": "Can one find an explicit function G of the target probabilities and sample size that satisfies the display uniformly for all t, k≥2 and n at least a sufficiently large constant times k/log k? Here c and C are universal positive constants. The function should be continuous on the target probability simplex, symmetric under relabeling, and evaluable from the known parameters without optimizing over statistical estimators or unknown reward laws. Continuity, symmetry and the logarithmic accuracy in the display are editorial interpretations of the authors’ request for a smooth characterization.",
+    "page": 35,
+    "paper": "mabanditope",
+    "progress": [
+      {
+        "id": "FRL-379-E1",
+        "note": "Empirical action-wise reward means have an asymptotic optimality guarantee under the stated coverage conditions, along with finite-sample risk bounds depending on the number of actions.",
+        "page": 5,
+        "paper": "liregressionope",
+        "where": "Theorem 3"
+      },
+      {
+        "id": "FRL-379-E2",
+        "note": "When logging probabilities are supplied, switching between action-wise regression and importance sampling gives an explicit finite-sample minimax risk up to universal constants.",
+        "page": 9,
+        "paper": "mabanditope",
+        "where": "Equation (15), following Theorem 1"
+      },
+      {
+        "id": "FRL-379-E3",
+        "note": "The empirical reward-mean estimator has competitive ratio at most a constant times the support size of every target distribution.",
+        "page": 13,
+        "paper": "mabanditope",
+        "where": "Theorem 2, equation (24)"
+      },
+      {
+        "id": "FRL-379-E4",
+        "note": "For every support size s there is a uniform-on-s target for which all estimators must pay a competitive ratio at least of order max(1,s/log k) in the stated sample regime.",
+        "page": 14,
+        "paper": "mabanditope",
+        "where": "Theorem 3, equation (25)"
+      }
+    ],
+    "related": [
+      "FRL-146",
+      "FRL-249",
+      "FRL-380",
+      "FRL-381"
+    ],
+    "revision": 1,
+    "setup": "There are k≥2 actions, a fixed known target distribution t and n independent logged pairs (A,Y) drawn from an unknown fixed logging distribution b and unknown conditional reward laws f_a supported on [0,R], with positive R. The target value is V_f(t)=∑_a t_a E_f[Y|a]. Let R_n*(t;b) be the minimax MSE over the reward laws when b is supplied. Define C_n*(t) by first taking the supremum over (b,f) of E[(Vhat−V_f(t))²]/R_n*(t;b), then taking the infimum over Vhat. The infimum is over estimators using only the logged pairs and known t,k,n,R. The supremum permits all logging distributions, and the reward laws may differ arbitrarily across actions.",
+    "status": "Open question",
+    "tex": "\\frac{cG_{n,k}(t)}{\\log(2k)}\\le C_n^*(t)\\le C G_{n,k}(t)",
+    "title": "How does the full target distribution determine the cost of unknown logging?",
+    "topic": "Learning theory",
+    "where": "Section 5, paragraph Known and unknown behavior-policy cases",
+    "year": 2021
+  },
+  "source_versions": {
+    "liregressionope": "2015-05",
+    "mabanditope": "2021-01-19"
+  },
+  "sources": {
+    "liregressionope": {
+      "authors": [
+        "Lihong Li",
+        "Rémi Munos",
+        "Csaba Szepesvári"
+      ],
+      "edition": "AISTATS 2015",
+      "pages": 9,
+      "sha256": "0f02c105e85feac7a75ef66116085518e6d16ef4a97d02eb531a95ed5a3f0e97",
+      "title": "Toward Minimax Off-policy Value Estimation",
+      "url": "https://proceedings.mlr.press/v38/li15b.pdf",
+      "year": 2015
+    },
+    "mabanditope": {
+      "authors": [
+        "Cong Ma",
+        "Banghua Zhu",
+        "Jiantao Jiao",
+        "Martin J. Wainwright"
+      ],
+      "edition": "arXiv 2101.07781v1; later IEEE TIT 68(8), 2022",
+      "pages": 49,
+      "sha256": "6e93484d8c81abbb02c9717a8249af27e4ce340d40ef5db9d5a7d7b29df0f361",
+      "title": "Minimax Off-Policy Evaluation for Multi-Armed Bandits",
+      "url": "https://arxiv.org/pdf/2101.07781v1",
+      "year": 2021
+    }
+  }
+}

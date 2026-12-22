@@ -1,0 +1,111 @@
+{
+  "context": {
+    "label": "Original formulation · 2022 preprint, p. 9",
+    "url": "https://arxiv.org/pdf/2205.14035v1#page=9"
+  },
+  "edition": "2026.15",
+  "posed": "2022-05-27",
+  "question": {
+    "boundary": "Independent resets, a known stabilizing gain or a model class restricted to strictly stable A would change these data requirements.",
+    "id": "FRL-403",
+    "lead": "A control input may influence some coordinates only through a chain of other coordinates. Tsiamis and colleagues show exponential sample bounds in the length of this chain and ask about the optimal multiplier in the exponent.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>N</mi><mo>≤</mo><mo stretchy=\"false\">(</mo><mi>C</mi><mi mathvariant=\"normal\">/</mi><mi>μ</mi><msup><mo stretchy=\"false\">)</mo><mrow><mn>2</mn><mi>κ</mi></mrow></msup><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>n</mi><mo separator=\"true\">,</mo><msup><mi>μ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">N\\le (C/\\mu)^{2\\kappa}\\operatorname{poly}(n,\\mu^{-1},\\log(1/\\delta))</annotation></semantics></math>",
+    "meaning": "Can a single exploration and stabilization procedure, allowed to know n, p, κ, μ and δ, attain the displayed sample bound for all feasible choices of these parameters and δ in (0,1/4)? C is an absolute constant and the polynomial has fixed degree and coefficients. The norm and energy bounds and an absolute constant in the base specify an editorial version of the authors’ exponent question. Fixing the norm bound leaves a separate question about its role.",
+    "page": 10,
+    "paper": "tsiamisdepth",
+    "progress": [
+      {
+        "id": "FRL-403-E1",
+        "note": "Under the robust coupling assumptions, the required number of transitions times the allowed input energy per transition is at least a constant times μ to the power −2κ, times (1−μ)² and log(1/(3δ)).",
+        "page": 8,
+        "paper": "tsiamisdepth",
+        "where": "Theorem 5"
+      },
+      {
+        "id": "FRL-403-E2",
+        "note": "White-noise exploration followed by robust controller design gives a sample bound polynomial in (M/μ)^κ, M^κ, n and log(1/δ) for norm bound M. The authors explicitly identify a larger exponent in their proof.",
+        "page": 10,
+        "paper": "tsiamisdepth",
+        "where": "Theorem 7"
+      },
+      {
+        "id": "FRL-403-E3",
+        "note": "Even full-rank noise permits exponentially difficult stabilization in the state dimension. The lower-bound systems have strictly unstable modes and are outside the class with spectral radius at most one.",
+        "page": 3,
+        "paper": "zenghardcontrol",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-403-E4",
+        "note": "A single-trajectory algorithm bounds transient state growth for a controller applied at intervals, using the number of strictly unstable modes and additional eigenvalue and coupling assumptions.",
+        "page": 6,
+        "paper": "zhangnoisystabilize",
+        "where": "Theorem 4.2"
+      }
+    ],
+    "related": [
+      "FRL-210",
+      "FRL-104",
+      "FRL-404",
+      "FRL-405"
+    ],
+    "revision": 1,
+    "setup": "Observe one trajectory x(t+1)=Ax(t)+Bu(t)+Hw(t), x(0)=0, with n states, p inputs, and iid standard Gaussian noise w(t). A, B, H and noise dimension are unknown. Assume ρ(A)≤1, all matrix operator norms at most 2, and B,H of full column rank. Let V_i=span(B,AB,…,A^(i−1)B), V_0={0}, and κ be the first i with V_i equal to the state space. Let W_i=V_i∩V_(i−1)^⊥. Require the least singular value of B and of each surjection W_i→W_(i+1) given by A and orthogonal projection onto W_(i+1) to be at least μ in (0,1/2]. Each causal exploration control must have E||u(t)||²≤1 for every model. Following N transitions return a gain K satisfying spectral radius ρ(A+BK) below one with probability at least 1−δ uniformly over this class.",
+    "status": "Open question",
+    "tex": "N\\le (C/\\mu)^{2\\kappa}\\operatorname{poly}(n,\\mu^{-1},\\log(1/\\delta))",
+    "title": "Can stabilization attain the sharp sample bound in controllability depth?",
+    "topic": "Learning theory",
+    "where": "Section 4, paragraph after Theorem 7",
+    "year": 2022
+  },
+  "source_versions": {
+    "tsiamisdepth": "2022-07",
+    "zenghardcontrol": "2023-11-18",
+    "zhangnoisystabilize": "2025-07"
+  },
+  "sources": {
+    "tsiamisdepth": {
+      "authors": [
+        "Anastasios Tsiamis",
+        "Ingvar Ziemann",
+        "Manfred Morari",
+        "Nikolai Matni",
+        "George J. Pappas"
+      ],
+      "edition": "COLT 2022",
+      "pages": 38,
+      "sha256": "c6d14e09dd72f505fabc4d93dee3bc3517266d62966f39f2f922938f5f9e187b",
+      "title": "Learning to Control Linear Systems can be Hard",
+      "url": "https://proceedings.mlr.press/v178/tsiamis22a/tsiamis22a.pdf",
+      "year": 2022
+    },
+    "zenghardcontrol": {
+      "authors": [
+        "Xiong Zeng",
+        "Zexiang Liu",
+        "Zhe Du",
+        "Necmiye Ozay",
+        "Mario Sznaier"
+      ],
+      "edition": "arXiv 2311.11151v1",
+      "pages": 7,
+      "sha256": "0c33735bf480e5ced1544789f1c77bf911c35a791b10ee933706dbfddb6037e5",
+      "title": "On the Hardness of Learning to Stabilize Linear Systems",
+      "url": "https://arxiv.org/pdf/2311.11151v1",
+      "year": 2023
+    },
+    "zhangnoisystabilize": {
+      "authors": [
+        "Ziyi Zhang",
+        "Yorie Nakahira",
+        "Guannan Qu"
+      ],
+      "edition": "UAI 2025",
+      "pages": 31,
+      "sha256": "4a10f13279b4f920a236a8f274794571624de638365ec032cb9a1d6df83b1ac4",
+      "title": "Learning to Stabilize Unknown LTI Systems on a Single Trajectory under Stochastic Noise",
+      "url": "https://raw.githubusercontent.com/mlresearch/v286/main/assets/zhang25b/zhang25b.pdf",
+      "year": 2025
+    }
+  }
+}

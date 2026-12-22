@@ -1,0 +1,93 @@
+{
+  "context": {
+    "label": "Original formulation · August 2025 preprint, p. 8",
+    "url": "https://arxiv.org/pdf/2508.18604v1#page=8"
+  },
+  "edition": "2026.15",
+  "posed": "2025-08-26",
+  "question": {
+    "boundary": "The requirement concerns exact choice probabilities using i.i.d. scalar perturbations. Correlated selections and guarantees only on expected regret address different problems.",
+    "id": "FRL-344",
+    "lead": "Follow-the-regularized-leader and follow-the-perturbed-leader are two ways to convert estimated rewards into exploratory decisions. Can the two-arm rule based on half-Tsallis entropy be implemented exactly by drawing independent noise for the two arms?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>Y</mi><mo>−</mo><mi>X</mi><mo>≤</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy=\"false\">)</mo><mrow><mo>−</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mo>−</mo><msup><mi>p</mi><mrow><mo>−</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mo stretchy=\"false\">)</mo><mo>=</mo><mi>p</mi><mspace width=\"2em\"/><mo stretchy=\"false\">(</mo><mn>0</mn><mo>&lt;</mo><mi>p</mi><mo>&lt;</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\Pr(Y-X\\le (1-p)^{-1/2}-p^{-1/2})=p\\qquad(0&lt;p&lt;1).</annotation></semantics></math>",
+    "meaning": "Does such a D exist? The displayed condition is the exact quantile of the noise difference in Equation (6), with the regularizer normalized as in the source. Symmetry about zero fixes the common translation, and absolute continuity makes score ties have probability zero. Action probabilities must agree for every pair of scores.",
+    "page": 8,
+    "paper": "leeperturbed",
+    "progress": [
+      {
+        "id": "FRL-344-E1",
+        "note": "Kim and Tewari relate the regularizer to the quantile of the difference of two noises and identify a heavy-tail candidate for Tsallis entropy. The later source clarifies the independent realization is unresolved.",
+        "page": 7,
+        "paper": "kimperturb",
+        "where": "Section 4.2, two-arm discussion"
+      },
+      {
+        "id": "FRL-344-E2",
+        "note": "The required law of the noise difference is uniquely specified and belongs to the Fréchet extreme-value class. A realizing marginal, if it exists, must have a Fréchet tail in at least one direction under the source's assumptions.",
+        "page": 8,
+        "paper": "leeperturbed",
+        "where": "Equation (6), p. 7, and Lemma 5.1, p. 8"
+      },
+      {
+        "id": "FRL-344-E3",
+        "note": "The authors numerically approximate the candidate distribution using a Fourier calculation. The conjecture remains a distribution-existence question.",
+        "page": 8,
+        "paper": "leeperturbed",
+        "where": "Section 5.1, numerical validation"
+      },
+      {
+        "id": "FRL-344-E4",
+        "note": "A symmetric Pareto perturbation achieves square-root adversarial regret and logarithmic stochastic regret for two arms.",
+        "page": 9,
+        "paper": "leeperturbed",
+        "where": "Corollary 5.4"
+      }
+    ],
+    "related": [
+      "FRL-321",
+      "FRL-323",
+      "FRL-343",
+      "FRL-345"
+    ],
+    "revision": 1,
+    "setup": "Consider two arms with arbitrary estimated cumulative reward scores s₁ and s₂, absorbing any positive learning-rate scale into the scores. The FTRL rule chooses arm 1 with probability p, where p maximizes s₁p+s₂(1−p)+2(√p+√(1−p)) over p in [0,1]. In the FTPL rule, draw independent X and Y from a common distribution D on the real line, and choose arm 1 if s₁+X≥s₂+Y. Use a common D for every pair of scores and assume D is symmetric about zero, absolutely continuous, fully supported on the real line, and has a finite first absolute moment. The distribution is fixed in advance and does not depend on the estimated rewards.",
+    "status": "Conjecture",
+    "tex": "\\Pr(Y-X\\le (1-p)^{-1/2}-p^{-1/2})=p\\qquad(0<p<1).",
+    "title": "Can independent symmetric noise reproduce two-arm Tsallis exploration?",
+    "topic": "Exploration",
+    "where": "Section 5.1, Conjecture 5.2",
+    "year": 2025
+  },
+  "source_versions": {
+    "kimperturb": "2019-12",
+    "leeperturbed": "2025-12"
+  },
+  "sources": {
+    "kimperturb": {
+      "authors": [
+        "Baekjin Kim",
+        "Ambuj Tewari"
+      ],
+      "edition": "NeurIPS 2019",
+      "pages": 10,
+      "sha256": "0d282c7f78595a6434c5047c253288b2221a296079ec77e4beebfe9c69fb0593",
+      "title": "On the Optimality of Perturbations in Stochastic and Adversarial Multi-armed Bandit Problems",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2019/file/aff0a6a4521232970b2c1cf539ad0a19-Paper.pdf",
+      "year": 2019
+    },
+    "leeperturbed": {
+      "authors": [
+        "Jongyeong Lee",
+        "Junya Honda",
+        "Shinji Ito",
+        "Min-hwan Oh"
+      ],
+      "edition": "NeurIPS 2025",
+      "pages": 53,
+      "sha256": "1cd4d51584c210cb8feb3a1c2659cb64538caa63f7237dd242eac126aaedc7c5",
+      "title": "Revisiting Follow-the-Perturbed-Leader with Unbounded Perturbations in Bandit Problems",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/78847077020397ffff2479316c318073-Paper-Conference.pdf",
+      "year": 2025
+    }
+  }
+}

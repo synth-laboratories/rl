@@ -1,0 +1,110 @@
+{
+  "context": {
+    "label": "Original formulation · 2024 preprint, p. 7",
+    "url": "https://arxiv.org/pdf/2402.07453v1#page=7"
+  },
+  "edition": "2026.15",
+  "posed": "2024-02-12",
+  "question": {
+    "boundary": "Feedback revealing the true label after an error, or an adaptive adversary allowed to satisfy weak realizability, changes the decision problem.",
+    "id": "FRL-410",
+    "lead": "A predictor sees several experts guess a label and learns only whether its own guess was correct. How many mistakes can a committed adversary force when the best expert has a bounded number of errors?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">Ω</mi><mo stretchy=\"false\">(</mo><mi>k</mi><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>k</mi></msub><mi>n</mi><mo>+</mo><mi>r</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>M</mi><mo stretchy=\"false\">(</mo><mi>n</mi><mo separator=\"true\">,</mo><mi>k</mi><mo separator=\"true\">,</mo><mi>r</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>O</mi><mo stretchy=\"false\">(</mo><mi>k</mi><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>k</mi></msub><mi>n</mi><mo>+</mo><mi>k</mi><mi>r</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\Omega(k\\log_k n+r)\\le M(n,k,r)\\le O(k\\log_k n+kr)</annotation></semantics></math>",
+    "meaning": "What is the tight asymptotic order of M jointly in n, k and r, with universal constants? For r=O(log base k of n) both known bounds have the same order. The unresolved regime includes larger mistake budgets and variable k. The r-aware minimax convention follows Section C. Their existing upper bound extends to unknown r up to a constant factor.",
+    "page": 6,
+    "paper": "banditmistaketradeoff",
+    "progress": [
+      {
+        "id": "FRL-410-E1",
+        "note": "The authors prove a sharp bound of order k(log base k of n + r) when an adaptive adversary is permitted to satisfy the mistake budget only relative to the observed feedback. In the oblivious case, they match the bounds for small r.",
+        "page": 23,
+        "paper": "banditmistaketradeoff",
+        "where": "Theorem C.12"
+      },
+      {
+        "id": "FRL-410-E2",
+        "note": "The authors report a tight bound of order k+r in the special case of k experts and k labels for every r. Proposition E.2 directly establishes it for the constant-function class.",
+        "page": 25,
+        "paper": "banditmistaketradeoff",
+        "where": "Proposition E.2 and discussion on pp. 23, 26"
+      },
+      {
+        "id": "FRL-410-E3",
+        "note": "For finite hypothesis classes, a more general horizon-dependent regret guarantee exploits the single correct label per example and improves the dependence on the number of labels in some parameter regimes.",
+        "page": 9,
+        "paper": "realpricebandit",
+        "where": "Corollary 2"
+      },
+      {
+        "id": "FRL-410-E4",
+        "note": "For general contextual bandits with n experts and k arms, MYGA gives an expected first-order regret bound controlled by the square root of k times the best expert loss and a logarithmic factor, with an additive term k log(n+T). Its dependence on the horizon T prevents it from establishing the required horizon-uniform rate.",
+        "page": 1,
+        "paper": "minorityfirstorder",
+        "where": "Theorem 1.1"
+      }
+    ],
+    "related": [
+      "FRL-013",
+      "FRL-179",
+      "FRL-411",
+      "FRL-412"
+    ],
+    "revision": 1,
+    "setup": "Fix n≥k≥2 experts and labels, respectively, and an integer mistake budget r≥0. Before play, an oblivious adversary fixes an arbitrary finite sequence of expert prediction vectors in [k]^n and true labels in [k]. At least one fixed expert is wrong at most r times. Each round the learner sees all the current expert predictions, picks a label using its history and private randomness, and observes only a bit indicating whether its prediction was correct. It knows n, k and r, but no bound on the number of rounds. Let M(n,k,r) be the infimum over randomized learners of the supremum over all these finite input sequences of their expected total number of mistakes.",
+    "status": "Open question",
+    "tex": "\\Omega(k\\log_k n+r)\\le M(n,k,r)\\le O(k\\log_k n+kr)",
+    "title": "How many mistakes are unavoidable with fallible experts and correctness-only feedback?",
+    "topic": "Learning theory",
+    "where": "Section 1.2, after Theorem 1.6 (see also Section 4.1, p. 10)",
+    "year": 2024
+  },
+  "source_versions": {
+    "banditmistaketradeoff": "2024-12",
+    "minorityfirstorder": "2018-07",
+    "realpricebandit": "2024-06"
+  },
+  "sources": {
+    "banditmistaketradeoff": {
+      "authors": [
+        "Yuval Filmus",
+        "Steve Hanneke",
+        "Idan Mehalel",
+        "Shay Moran"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 35,
+      "sha256": "4be30ff2bfbbb2bb60b19663f02efab9ea9cf2aa8280ac2f1dc1a6db4a77b8fc",
+      "title": "Bandit-Feedback Online Multiclass Classification: Variants and Tradeoffs",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/ea2f5244b30cefefa66f1813693ca2dc-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "minorityfirstorder": {
+      "authors": [
+        "Zeyuan Allen-Zhu",
+        "Sébastien Bubeck",
+        "Yuanzhi Li"
+      ],
+      "edition": "ICML 2018 · PMLR 80",
+      "pages": 9,
+      "sha256": "958abeb7618f6f37e812ede5c486fea39dd37183dbfa3d924159c1ce9ee63b0f",
+      "title": "Make the Minority Great Again: First-Order Regret Bound for Contextual Bandits",
+      "url": "https://proceedings.mlr.press/v80/allen-zhu18b/allen-zhu18b.pdf",
+      "year": 2018
+    },
+    "realpricebandit": {
+      "authors": [
+        "Liad Erez",
+        "Alon Cohen",
+        "Tomer Koren",
+        "Yishay Mansour",
+        "Shay Moran"
+      ],
+      "edition": "COLT 2024 · PMLR 247",
+      "pages": 26,
+      "sha256": "8f7a808d39d7a82b04761287373480077ff58372ea17d153460ab33a1c730d22",
+      "title": "The Real Price of Bandit Information in Multiclass Classification",
+      "url": "https://proceedings.mlr.press/v247/erez24a/erez24a.pdf",
+      "year": 2024
+    }
+  }
+}

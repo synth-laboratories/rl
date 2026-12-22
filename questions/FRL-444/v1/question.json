@@ -1,0 +1,101 @@
+{
+  "edition": "2026.15",
+  "posed": "2026-12-09",
+  "question": {
+    "boundary": "Removing sample reuse, changing the clipping rule or adding a forward-KL barrier changes the mathematical problem.",
+    "id": "FRL-444",
+    "lead": "A recent analysis establishes last-iterate convergence for PPO with a reference-to-policy KL penalty. The policy-to-reference KL penalty used in many applications needs a different way to keep the stochastic iterates well behaved.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mo stretchy=\"false\">[</mo><msup><mi>J</mi><mo>∗</mo></msup><mo>−</mo><mi>J</mi><mo stretchy=\"false\">(</mo><msub><mi>π</mi><mrow><mi>T</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>ϵ</mi><mo stretchy=\"false\">]</mo><mo>≥</mo><mn>1</mn><mo>−</mo><mi>δ</mi><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi>T</mi><mi>N</mi><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><msup><mi>ϵ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\Pr[J^*-J(\\pi_{T+1})\\le\\epsilon]\\ge1-\\delta,\\qquad TN=\\widetilde O(\\epsilon^{-1})</annotation></semantics></math>",
+    "meaning": "Can the same actor-only algorithm take a sufficiently small positive constant total stepsize per outer iteration (hence equal stepsize S/(EM) per minibatch), T of order log(1/ε) and a suitable batch size N, and return an ε-optimal final policy with the displayed confidence guarantee for every ε,δ in (0,1)? Here J* is the maximum regularized discounted return. The sample order hides logarithms in 1/ε and 1/δ, with constants depending on the fixed model parameters, clipping, λ, u, q and E,M. This is the reverse-KL extension of Corollary 16 for its random-reshuffling branch, with the same sampling and initialization conventions.",
+    "page": 7,
+    "paper": "stochasticpporegular",
+    "progress": [
+      {
+        "id": "FRL-444-E1",
+        "note": "For the forward-KL version initialized at the reference policy, Corollary 16 obtains the stated sample order with high probability using a constant total stepsize and logarithmically many outer iterations. The expected transition count has a further horizon factor. Proposition 8 (p. 4) explicitly excludes pure reverse KL from its extension to coercive regularizers.",
+        "page": 6,
+        "paper": "stochasticpporegular",
+        "where": "Corollary 16"
+      },
+      {
+        "id": "FRL-444-E2",
+        "note": "The revised deterministic analysis establishes global linear convergence of reverse-KL PPO-Clip from any finite softmax logits, using a trajectory-wide interiority bound.",
+        "page": 28,
+        "paper": "exactpporegular",
+        "where": "Theorem 4.7"
+      },
+      {
+        "id": "FRL-444-E3",
+        "note": "A separate analysis of unregularized PPO with random reshuffling gives a bound on expected stationarity and explicitly controls the bias induced by repeated surrogate steps.",
+        "page": 9,
+        "paper": "pposampleascent",
+        "where": "Theorem 6.2"
+      }
+    ],
+    "related": [
+      "FRL-217",
+      "FRL-272",
+      "FRL-298",
+      "FRL-445"
+    ],
+    "revision": 1,
+    "setup": "In a finite γ-discounted MDP take bounded rewards, a full-support initial state law u, full-support reference policy q and fixed λ strictly positive. Use tabular softmax logits initialized at a policy equal to q. Optimize J(π), the expected discounted sum of stage rewards r(s,a)−λ KL(π(·|s)∥q(·|s)) from u. At outer iteration n freeze πₙ. Draw N independent base state-action pairs from its normalized discounted occupancy and a bounded unbiased geometric-horizon estimate of each frozen regularized advantage, using the restartable simulator in §4.3 and Appendix E.5, Algorithm 4. Reuse this batch in E complete, independently uniformly reshuffled passes of M equal minibatches. Each generalized-gradient update is for the minibatch average of the min of the raw and clipped likelihood ratios times the frozen advantage estimate, minus the exact statewise reverse KL penalty at each sampled state, all scaled by 1/(1−γ). Fix E,M≥2, the clipping thresholds and use equal inner steps within each pass.",
+    "status": "Open question",
+    "tex": "\\Pr[J^*-J(\\pi_{T+1})\\le\\epsilon]\\ge1-\\delta,\\qquad TN=\\widetilde O(\\epsilon^{-1})",
+    "title": "Can stochastic PPO with reverse KL retain its high-probability learning rate?",
+    "topic": "Optimization",
+    "where": "§6, conclusion",
+    "year": 2026
+  },
+  "source_versions": {
+    "exactpporegular": "2026-09-12",
+    "pposampleascent": "2026-02-03",
+    "stochasticpporegular": "2026-12-09"
+  },
+  "sources": {
+    "exactpporegular": {
+      "authors": [
+        "Qiming Dai",
+        "Yin Liu",
+        "Junyu Zhang",
+        "Zaiwen Wen"
+      ],
+      "edition": "arXiv 2512.16565v2",
+      "pages": 36,
+      "sha256": "8477502e12383e4a4c33029f59c44a599fd31aa6140ddca0bb71fd3f906cc6ab",
+      "title": "Non-Asymptotic Global Convergence of PPO-Clip",
+      "url": "https://arxiv.org/pdf/2512.16565v2",
+      "year": 2026
+    },
+    "pposampleascent": {
+      "authors": [
+        "Leif Döring",
+        "Daniel Schmidt",
+        "Moritz Melcher",
+        "Sebastian Kassing",
+        "Benedikt Wille",
+        "Tilman Aach",
+        "Simon Weissmann"
+      ],
+      "edition": "arXiv 2602.03386v1",
+      "pages": 63,
+      "sha256": "2bc1206cfbc6269e1936e5e78222e20ee1bf3c439ad2f9ed32686446bbba2c67",
+      "title": "An Approximate Ascent Approach To Prove Convergence of PPO",
+      "url": "https://arxiv.org/pdf/2602.03386v1",
+      "year": 2026
+    },
+    "stochasticpporegular": {
+      "authors": [
+        "Qiming Dai",
+        "Yin Liu",
+        "Zaiwen Wen"
+      ],
+      "edition": "arXiv 2612.14570v1",
+      "pages": 35,
+      "sha256": "b4ae0730462434a379b3b617af8bea7cc9a3be7d90496e5c97f165f649d456ee",
+      "title": "High-Probability Global Convergence of Stochastic PPO-Clip with Regularized Policy Objectives",
+      "url": "https://arxiv.org/pdf/2612.14570v1",
+      "year": 2026
+    }
+  }
+}

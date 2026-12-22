@@ -1,0 +1,105 @@
+{
+  "context": {
+    "label": "Original explicit question · March 2022 preprint, p. 10",
+    "url": "https://arxiv.org/pdf/2203.06297v1#page=10"
+  },
+  "edition": "2026.15",
+  "posed": "2022-03-12",
+  "question": {
+    "boundary": "The Bayesian model in which f is drawn from a Gaussian process and regret is averaged over f has a different performance criterion.",
+    "id": "FRL-366",
+    "lead": "Two reward functions in the same smoothness class may have very different near-optimal regions. Can one learner attain the rate appropriate to each function while retaining the optimal worst-case rate?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>f</mi><mo>∈</mo><mi>F</mi></mrow></munder><mi mathvariant=\"double-struck\">E</mi><msub><mi>R</mi><mi>n</mi></msub><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><msup><mi>n</mi><msub><mi>a</mi><mn>0</mn></msub></msup><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"1em\"/><msub><mi mathvariant=\"double-struck\">E</mi><mi>f</mi></msub><msub><mi>R</mi><mi>n</mi></msub><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><msub><mi>C</mi><mi>f</mi></msub><mo stretchy=\"false\">(</mo><msup><mi>n</mi><mrow><mo>−</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>a</mi><mo stretchy=\"false\">)</mo></mrow></msup><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"1em\"/><msub><mi>a</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><mi>d</mi><mo>+</mo><mi>ν</mi></mrow><mrow><mi>d</mi><mo>+</mo><mn>2</mn><mi>ν</mi></mrow></mfrac></mrow><annotation encoding=\"application/x-tex\">\\sup_{f\\in F}\\mathbb E R_n=\\widetilde O(n^{a_0}),\\quad \\mathbb E_f R_n=\\widetilde O(C_f(n^{-(1-a)})),\\quad a_0=\\frac{d+\\nu}{d+2\\nu}</annotation></semantics></math>",
+    "meaning": "Can one learner achieve both bounds, with the second for every f of norm (1−λ)M for some λ∈(0,1) and every fixed a in (a_0,1), simultaneously without knowing a or f? This is the exponent range used in the source’s lower-bound construction. Tilde-O hides powers of log n. The instance-dependent constants may depend on f and a. The minimax guarantee covers the entire ball.",
+    "page": 9,
+    "paper": "instancekernelregret",
+    "progress": [
+      {
+        "id": "FRL-366-E1",
+        "note": "The theorem states a lower bound proportional to σ² C_f(n^(−(1−a))) for a_0-consistent algorithms and a strictly above a₀. The proof in Appendix B.3 uses the cutoff 16 n^(−(1−a)); the formula here follows the open question as printed.",
+        "page": 6,
+        "paper": "instancekernelregret",
+        "where": "Theorem 1 and Definition 3 on p. 5"
+      },
+      {
+        "id": "FRL-366-E2",
+        "note": "The adaptive partitioning analysis achieves near-minimax worst-case regret and a bound with a different packing scale involving min(ν,1). For functions satisfying a local growth condition the bound can improve on the minimax rate.",
+        "page": 9,
+        "paper": "instancekernelregret",
+        "where": "Theorem 2, Proposition 2"
+      },
+      {
+        "id": "FRL-366-E3",
+        "note": "A UCB-style algorithm with Gaussian data thinning and phased elimination attains near-optimal cumulative regret on the full class up to logarithms. It establishes no C_f instance bound.",
+        "page": 10,
+        "paper": "thinnedkernelbandit",
+        "where": "Theorem 4.1"
+      },
+      {
+        "id": "FRL-366-E4",
+        "note": "An analysis of stochastic Lipschitz bandits gives an upper bound involving a truncated integral of the gap landscape. Its assumptions and geometric scale concern Lipschitz functions.",
+        "page": 5,
+        "paper": "lipschitzinstance",
+        "where": "Theorem 1"
+      }
+    ],
+    "related": [
+      "FRL-078",
+      "FRL-250",
+      "FRL-364",
+      "FRL-365"
+    ],
+    "revision": 1,
+    "setup": "The actions are X=[0,1]^d. Let F be the radius-M RKHS ball on X for a known Matérn kernel K_ν with fixed positive length scale and positive smoothness ν. Each query x reveals f(x)+independent N(0,σ²) noise. The learner knows M, the positive noise standard deviation σ and its budget n. Define gaps D(x)=max_X f−f(x) and cumulative regret R_n as the sum of queried gaps. For an instance with norm (1−λ)M, λ∈(0,1), define C_f(u)=Σ_{j≥0} m_j/(2^{j+2}u). Here m_j is the largest number of points with pairwise Euclidean distances at least 2w_j in the region D(x) in [2^j u,2^{j+1}u), and w_j=(3·2^j u M_ν/(λ M))^(1/ν). The constant M_ν is the Matérn RKHS norm of the unit bump exp(1−1/(1−||x||₂²)) for ||x||₂ below one and zero elsewhere.",
+    "status": "Open question",
+    "tex": "\\sup_{f\\in F}\\mathbb E R_n=\\widetilde O(n^{a_0}),\\quad \\mathbb E_f R_n=\\widetilde O(C_f(n^{-(1-a)})),\\quad a_0=\\frac{d+\\nu}{d+2\\nu}",
+    "title": "Can smooth kernel bandits adapt to instance difficulty at the minimax rate?",
+    "topic": "Exploration",
+    "where": "Section 5, first question",
+    "year": 2022
+  },
+  "source_versions": {
+    "instancekernelregret": "2022-07",
+    "lipschitzinstance": "2026-10-23",
+    "thinnedkernelbandit": "2026-10-20"
+  },
+  "sources": {
+    "instancekernelregret": {
+      "authors": [
+        "Shubhanshu Shekhar",
+        "Tara Javidi"
+      ],
+      "edition": "ICML 2022",
+      "pages": 26,
+      "sha256": "c3e9c1e088538a0da5b0115979936cb7cb88af0ac0e7d8501963391739b70e65",
+      "title": "Instance-dependent Regret Analysis of Kernelized Bandits",
+      "url": "https://proceedings.mlr.press/v162/shekhar22a/shekhar22a.pdf",
+      "year": 2022
+    },
+    "lipschitzinstance": {
+      "authors": [
+        "Marius Potfer",
+        "Vianney Perchet"
+      ],
+      "edition": "arXiv 2605.29748v2",
+      "pages": 32,
+      "sha256": "bab0c6cb19423a5cb3aa28f4e1394b73dded5713018f0b4e3052ab18a72a7b44",
+      "title": "Instance-dependent Stochastic Lipschitz bandit",
+      "url": "https://arxiv.org/pdf/2605.29748v2",
+      "year": 2026
+    },
+    "thinnedkernelbandit": {
+      "authors": [
+        "Shion Takeno",
+        "Shogo Iwazaki",
+        "Ichiro Takeuchi"
+      ],
+      "edition": "arXiv 2610.28136v1",
+      "pages": 30,
+      "sha256": "679c05fea52aaeac7842ee00a6fa47e2c81197f0b4596c5a4d212ce22a30d911",
+      "title": "Near-Optimal Regret Bounds for UCB-Style Gaussian Process Bandits via Data Thinning",
+      "url": "https://arxiv.org/pdf/2610.28136v1",
+      "year": 2026
+    }
+  }
+}

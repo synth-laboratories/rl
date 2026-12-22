@@ -1,0 +1,106 @@
+{
+  "context": {
+    "label": "Broader original question · COLT 2021, p. 4",
+    "url": "https://proceedings.mlr.press/v134/vakili21a/vakili21a.pdf#page=4"
+  },
+  "edition": "2026.15",
+  "posed": "2026-11-15",
+  "question": {
+    "boundary": "The question fixes the surrogate Gaussian-process mean and variance and permits arbitrary online designs. A guarantee for another estimator or only for one specific bandit policy has different scope.",
+    "id": "FRL-364",
+    "lead": "Adaptive sampling can require much wider kernel regression confidence intervals than an independent design. A sharp lower bound is known for a specially constructed additive kernel, and the question is whether an ordinary Matérn kernel has the same inflation.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msubsup><mi>ρ</mi><mi>n</mi><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">t</mi></mrow></msubsup><mo stretchy=\"false\">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo separator=\"true\">,</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>4</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mi mathvariant=\"normal\">Ω</mi><mo stretchy=\"false\">(</mo><msqrt><msub><mi>γ</mi><mi>n</mi></msub></msqrt><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\rho_n^{\\mathrm{pt}}(x_0,1/4)=\\Omega(\\sqrt{\\gamma_n})</annotation></semantics></math>",
+    "meaning": "For which fixed d and ν does there exist a point x₀ in the cube, independent of n and the data, where the displayed lower bound holds for every sufficiently large n? A matching upper bound in n is known, and γₙ grows as n^{d/(2ν+d)}. The unit cube, kernel and noise scales, confidence level and fixed-point quantifiers make the authors’ Matérn direction precise as an editorial benchmark.",
+    "page": 10,
+    "paper": "hukernel",
+    "progress": [
+      {
+        "id": "FRL-364-E1",
+        "note": "Vakili and coauthors posed the broader problem of reducing general online confidence widths from the square-root information-gain scale toward logarithmic growth. Their discussion highlights Matérn and squared exponential kernels.",
+        "page": 4,
+        "paper": "vakilirhks",
+        "where": "Open Problem and Section 4"
+      },
+      {
+        "id": "FRL-364-E2",
+        "note": "For arbitrary online designs and sub-Gaussian noise, the standard surrogate GP interval has multiplier 1+√γₙ up to constants at fixed confidence, with simultaneous coverage over all sample sizes and points.",
+        "page": 7,
+        "paper": "hukernel",
+        "where": "Theorem 3.3, equation (3.5)"
+      },
+      {
+        "id": "FRL-364-E3",
+        "note": "A fixed two-dimensional additive kernel with linear and periodic Sobolev components exhibits the same square-root information-gain inflation at a prescribed point under an adaptive design with Gaussian noise.",
+        "page": 9,
+        "paper": "hukernel",
+        "where": "Theorem 4.2 and Corollary 4.3"
+      },
+      {
+        "id": "FRL-364-E4",
+        "note": "The Matérn maximum information gain on the unit cube is of order n^{d/(2ν+d)}, establishing the polynomial size of the target if the confidence-width lower bound transfers.",
+        "page": 18,
+        "paper": "janzinformation",
+        "where": "Table 2 and surrounding discussion"
+      }
+    ],
+    "related": [
+      "FRL-078",
+      "FRL-111",
+      "FRL-365",
+      "FRL-366"
+    ],
+    "revision": 1,
+    "setup": "Fix integer d≥1 and positive ν. Use the usual isotropic Matérn-ν kernel k on [0,1]^d with unit variance and length scale. The unknown f has RKHS norm at most one. At round j choose xⱼ using preceding locations and observations and independent randomization, then observe yⱼ=f(xⱼ)+εⱼ with independent standard Gaussian noises εⱼ. Define the zero-mean surrogate GP with unit regularization by μₙ(x)=kₙ(x)ᵀ(Kₙ+I)⁻¹y and σₙ²(x)=k(x,x)−kₙ(x)ᵀ(Kₙ+I)⁻¹kₙ(x), where Kₙ is the Gram matrix, y=(y₁,…,yₙ) and kₙ(x) contains the kernel evaluations. Let γₙ=sup_{x₁,…,xₙ} log det(I+Kₙ). Define ρₙ^{pt}(x,δ) as the infimum of deterministic r≥0 for which |f(x)−μₙ(x)|≤rσₙ(x) has probability at least 1−δ for every f and online design. A design may depend on n.",
+    "status": "Open question",
+    "tex": "\\rho_n^{\\mathrm{pt}}(x_0,1/4)=\\Omega(\\sqrt{\\gamma_n})",
+    "title": "Can adaptive sampling inflate Matérn confidence intervals at a fixed point?",
+    "topic": "Learning theory",
+    "where": "Section 5, first direction in Discussion",
+    "year": 2026
+  },
+  "source_versions": {
+    "hukernel": "2026-11-15",
+    "janzinformation": "2026-08-25",
+    "vakilirhks": "2021-08"
+  },
+  "sources": {
+    "hukernel": {
+      "authors": [
+        "Haichen Hu",
+        "David Simchi-Levi"
+      ],
+      "edition": "arXiv 2611.19772v1",
+      "pages": 25,
+      "sha256": "fadd96004909cd826d1cc729118b728fdd0a6082fd769bd49bd4f3835d5c35a0",
+      "title": "Tight Sequential Confidence Intervals for Online Kernel Regression",
+      "url": "https://arxiv.org/pdf/2611.19772v1",
+      "year": 2026
+    },
+    "janzinformation": {
+      "authors": [
+        "David Janz",
+        "Arya Akhavan",
+        "Alexandre B. Tsybakov"
+      ],
+      "edition": "arXiv 2608.24450v1",
+      "pages": 40,
+      "sha256": "300a428e7de87b1559af9e35ef27815de13b1fedde8fb1ebd5a7638c2857cc0f",
+      "title": "Maximum effective dimension and information gain",
+      "url": "https://arxiv.org/pdf/2608.24450v1",
+      "year": 2026
+    },
+    "vakilirhks": {
+      "authors": [
+        "Sattar Vakili",
+        "Jonathan Scarlett",
+        "Tara Javidi"
+      ],
+      "edition": "COLT 2021",
+      "pages": 6,
+      "sha256": "e491fbf7de74a5b8f92d5388ff761b7ad7222eec7f7820133c996bc8c9cd89ae",
+      "title": "Open Problem: Tight Online Confidence Intervals for RKHS Elements",
+      "url": "https://proceedings.mlr.press/v134/vakili21a/vakili21a.pdf",
+      "year": 2021
+    }
+  }
+}

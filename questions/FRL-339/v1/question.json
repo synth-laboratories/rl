@@ -1,0 +1,98 @@
+{
+  "context": {
+    "label": "Original rate gap · September 2023 preprint, p. 8",
+    "url": "https://arxiv.org/pdf/2309.00591v1#page=8"
+  },
+  "edition": "2026.15",
+  "posed": "2023-09-01",
+  "question": {
+    "boundary": "A known positive lower bound on the gap, or a first-order regret guarantee without a square-root-log correction, changes the commitment-rate question.",
+    "id": "FRL-339",
+    "lead": "A bandit may collect rewards while learning which action to use permanently. How quickly can it commit while preserving a sharp regret guarantee and a small probability of choosing the wrong arm?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi mathvariant=\"double-struck\">E</mi><mi>μ</mi></msub><mo stretchy=\"false\">[</mo><msub><mi>τ</mi><mi>T</mi></msub><mo stretchy=\"false\">]</mo><mo>=</mo><msub><mi>O</mi><mi>μ</mi></msub><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mo stretchy=\"false\">(</mo><mi>log</mi><mo>⁡</mo><mi>T</mi><msup><mo stretchy=\"false\">)</mo><mrow><mn>3</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\mathbb E_\\mu[\\tau_T]=O_\\mu\\!\\left((\\log T)^{3/2}\\right)</annotation></semantics></math>",
+    "meaning": "Can one horizon-aware algorithm family also attain this bound at every fixed unequal pair of means? All three rates are pointwise in the means, including the confidence rate. The implicit constants and starting horizons may depend on the fixed means. The absolute regret correction is the definition in Section 4.3.",
+    "page": 8,
+    "paper": "eocpcommit",
+    "progress": [
+      {
+        "id": "FRL-339-E1",
+        "note": "The unknown-gap EOCP variant has expected commitment time of order (log T)², error probability of order 1/T and a one-sided square-root-log regret correction. The authors give a lower bound of order (log T)^(3/2) on adaptive commitment time for the specified absolute square-root-log regret violation.",
+        "page": 7,
+        "paper": "eocpcommit",
+        "where": "Corollary 2, p. 7, and Theorem 3, p. 8"
+      },
+      {
+        "id": "FRL-339-E2",
+        "note": "A fixed-confidence method attains the optimal leading regret coefficient before stopping, with sample complexity smaller than log(1/δ) times (log log(1/δ))². It provides first-order asymptotics without the specified square-root-log correction.",
+        "page": 10,
+        "paper": "minimalregretbai",
+        "where": "Theorem 7, following Theorem 5 on PDF page 7"
+      },
+      {
+        "id": "FRL-339-E3",
+        "note": "A normalized asymptotic frontier describes the tradeoff between regret and experiment length in Gaussian bandits with fixed allocation parameters. Its minimal-regret endpoint has diverging normalized length.",
+        "page": 24,
+        "paper": "qinrussotradeoff",
+        "where": "Proposition 2, following Lemma 3 on PDF page 23"
+      }
+    ],
+    "related": [
+      "FRL-315",
+      "FRL-316",
+      "FRL-335",
+      "FRL-336"
+    ],
+    "revision": 1,
+    "setup": "Take a bandit with two independent unit-variance Gaussian reward streams of fixed unknown unequal means μ_1 and μ_2 in [0,1]. The learner knows the total number T of rounds but has no given lower bound on the gap Δ=|μ_1−μ_2|. At each round it observes only the reward of the chosen arm. At a data-dependent stopping time τ_T≤T it irrevocably recommends an arm using information available up to that time and plays it for every remaining round. Write R_μ(T) for the expected cumulative regret over all T rounds. Require one algorithm family for which the probability of recommending the inferior arm is O_μ(1/T) and the absolute difference |R_μ(T)−2 log(T)/Δ| is O_μ(√log T) at every fixed unequal pair of means.",
+    "status": "Open question",
+    "tex": "\\mathbb E_\\mu[\\tau_T]=O_\\mu\\!\\left((\\log T)^{3/2}\\right)",
+    "title": "Can a regret-optimal bandit commit at the sharper logarithmic rate?",
+    "topic": "Exploration",
+    "where": "Section 4.3, Sample Optimality",
+    "year": 2023
+  },
+  "source_versions": {
+    "eocpcommit": "2023-12",
+    "minimalregretbai": "2026-05",
+    "qinrussotradeoff": "2024-07-30"
+  },
+  "sources": {
+    "eocpcommit": {
+      "authors": [
+        "Qining Zhang",
+        "Lei Ying"
+      ],
+      "edition": "NeurIPS 2023",
+      "pages": 41,
+      "sha256": "b0596238396009c0105c78a07b1eb2323cbef1b2272991a49c25c65953c2e2a7",
+      "title": "Fast and Regret Optimal Best Arm Identification: Fundamental Limits and Low-Complexity Algorithms",
+      "url": "https://papers.neurips.cc/paper_files/paper/2023/file/35fdecdf8861bc15110d48fbec3193cf-Paper-Conference.pdf",
+      "year": 2023
+    },
+    "minimalregretbai": {
+      "authors": [
+        "Junwen Yang",
+        "Vincent Y. F. Tan",
+        "Tianyuan Jin"
+      ],
+      "edition": "JMLR 27(86), 2026",
+      "pages": 41,
+      "sha256": "7ecf89c73b836e0bb26c02c1f97619fb4c6b7470229da5964d3f5a0bb7576f46",
+      "title": "Best Arm Identification with Minimal Regret",
+      "url": "https://www.jmlr.org/papers/volume27/24-1612/24-1612.pdf",
+      "year": 2026
+    },
+    "qinrussotradeoff": {
+      "authors": [
+        "Chao Qin",
+        "Daniel Russo"
+      ],
+      "edition": "arXiv 2402.10592v2",
+      "pages": 81,
+      "sha256": "942e1f87ef8489e3236058be4d4ca2500800d154584252adaa0816926c6c2b45",
+      "title": "Optimizing Adaptive Experiments: A Unified Approach to Regret Minimization and Best-Arm Identification",
+      "url": "https://arxiv.org/pdf/2402.10592v2",
+      "year": 2024
+    }
+  }
+}

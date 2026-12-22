@@ -1,0 +1,84 @@
+{
+  "context": {
+    "label": "Original formulation · October 2024 preprint, Section 5, question (iii), p. 9",
+    "url": "https://arxiv.org/pdf/2410.16692v1#page=9"
+  },
+  "edition": "2026.15",
+  "posed": "2024-10-22",
+  "question": {
+    "boundary": "A fixed finite action set or a stochastic process prior over the reward functions gives a different bandit model.",
+    "id": "FRL-367",
+    "lead": "A changing reward landscape can be constrained by the size of its pointwise changes or by their norm in a smooth function space. Does the second type of constraint ever reduce the optimal regret exponent?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><mi>d</mi><mo separator=\"true\">,</mo><mi>ν</mi><mo separator=\"true\">,</mo><mi>β</mi><mo>:</mo><mspace width=\"1em\"/><msub><mi>α</mi><mi>k</mi></msub><mo>&lt;</mo><msub><mi>α</mi><mi mathvariant=\"normal\">∞</mi></msub><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>α</mi><mi>j</mi></msub><mo>=</mo><munder><mrow><mi mathvariant=\"normal\">lim sup</mi><mo>⁡</mo></mrow><mrow><mi>T</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mfrac><mrow><mi>log</mi><mo>⁡</mo><msub><mi mathvariant=\"script\">R</mi><mi>j</mi></msub><mo stretchy=\"false\">(</mo><mi>T</mi><mo separator=\"true\">,</mo><msup><mi>T</mi><mi>β</mi></msup><mo stretchy=\"false\">)</mo></mrow><mrow><mi>log</mi><mo>⁡</mo><mi>T</mi></mrow></mfrac></mrow><annotation encoding=\"application/x-tex\">\\exists d,\\nu,\\beta:\\quad \\alpha_k&lt;\\alpha_\\infty,\\qquad \\alpha_j=\\limsup_{T\\to\\infty}\\frac{\\log\\mathcal R_j(T,T^\\beta)}{\\log T}</annotation></semantics></math>",
+    "meaning": "With the common positive norm bound B, noise variance and kernel length scale fixed, does the displayed strict improvement in the time exponent hold for some integer d≥1, finite positive smoothness ν and β in [0,1)? The power-law budget and exponent comparison specify an editorial reading of the regimes in Section 4.2 and question (i).",
+    "page": 7,
+    "paper": "kerneldrift",
+    "progress": [
+      {
+        "id": "FRL-367-E1",
+        "note": "For variation measured by the supremum norm, the worst-case expected regret lower bound is of order Δ raised to ν/(3ν+d) times T raised to (2ν+d)/(3ν+d).",
+        "page": 4,
+        "paper": "kerneldrift",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-367-E2",
+        "note": "For variation measured by the Hilbert norm, the worst-case expected regret lower bound is Δ raised to ν/(2ν+d) times T raised to (ν+d)/(2ν+d) when ν is at most d. For ν at least d the lower bound is Δ to the one-third times T to the two-thirds.",
+        "page": 5,
+        "paper": "kerneldrift",
+        "where": "Theorem 3"
+      },
+      {
+        "id": "FRL-367-E3",
+        "note": "For a known supremum-norm variation budget, restarting phased elimination with random query order attains the rate of the supremum-norm lower bound, up to logarithms, in high probability and expectation. The continuous-domain extension in Section 5 covers Matérn smoothness above one.",
+        "page": 7,
+        "paper": "nearkerneldrift",
+        "where": "Theorem 5 and Remark 1"
+      }
+    ],
+    "related": [
+      "FRL-167",
+      "FRL-267",
+      "FRL-368",
+      "FRL-369"
+    ],
+    "revision": 1,
+    "setup": "A learner repeatedly chooses xₜ in [0,1]ᵈ and observes fₜ(xₜ) plus independent centered Gaussian noise of fixed positive variance. Each unknown fₜ has norm at most B in the reproducing kernel Hilbert space Hₖ of a normalized Matérn kernel k of smoothness ν strictly positive and fixed positive length scale. The functions are fixed before interaction. Compare two classes with the same total variation budget Δ over successive functions, measured either by the Hilbert norm ‖·‖ₖ or by the supremum norm ‖·‖∞. In each class let ℛⱼ(T,Δ) be the minimax expected sum of maxₓ fₜ(x)−fₜ(xₜ) over T rounds. The learner may know the class, budget, horizon and kernel. Keep the function-class and noise parameters fixed.",
+    "status": "Open question",
+    "tex": "\\exists d,\\nu,\\beta:\\quad \\alpha_k<\\alpha_\\infty,\\qquad \\alpha_j=\\limsup_{T\\to\\infty}\\frac{\\log\\mathcal R_j(T,T^\\beta)}{\\log T}",
+    "title": "Can geometric limits on reward drift make a bandit learn faster?",
+    "topic": "Learning theory",
+    "where": "Section 5, question (i), continuing on p. 9",
+    "year": 2024
+  },
+  "source_versions": {
+    "kerneldrift": "2025-05",
+    "nearkerneldrift": "2025-05"
+  },
+  "sources": {
+    "kerneldrift": {
+      "authors": [
+        "Xu Cai",
+        "Jonathan Scarlett"
+      ],
+      "edition": "AISTATS 2025",
+      "pages": 18,
+      "sha256": "28d92cfa7793986045ce7c2f595da9c63b0d34e3fb4a6558f61d8788988374a1",
+      "title": "Lower Bounds for Time-Varying Kernelized Bandits",
+      "url": "https://raw.githubusercontent.com/mlresearch/v258/main/assets/cai25a/cai25a.pdf",
+      "year": 2025
+    },
+    "nearkerneldrift": {
+      "authors": [
+        "Shogo Iwazaki",
+        "Shion Takeno"
+      ],
+      "edition": "AISTATS 2025",
+      "pages": 21,
+      "sha256": "b8fb3d2e25c8ba87bf1b82bf0353b8c40bacb21084f9b85684dda48e271cffea",
+      "title": "Near-Optimal Algorithm for Non-Stationary Kernelized Bandits",
+      "url": "https://raw.githubusercontent.com/mlresearch/v258/main/assets/iwazaki25a/iwazaki25a.pdf",
+      "year": 2025
+    }
+  }
+}

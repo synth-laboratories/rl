@@ -1,0 +1,90 @@
+{
+  "edition": "2026.15",
+  "posed": "2021-01-19",
+  "question": {
+    "boundary": "The target policy is fixed and must be evaluated using the existing log without adaptive sampling or knowledge of the logging distribution.",
+    "id": "FRL-380",
+    "lead": "With many actions and limited logs, estimates of a new policy's reward can be sensitive to how often the old policy chose its rarest action. A minimax-rate estimator is known when a lower bound on those probabilities is supplied. Can the data themselves suffice?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>b</mi><mo>∈</mo><mi mathvariant=\"normal\">Π</mi><mo stretchy=\"false\">(</mo><mi>ν</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mi>f</mi></mrow></munder><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>V</mi><mo>^</mo></mover><mo>−</mo><msub><mi>V</mi><mi>f</mi></msub><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo stretchy=\"false\">]</mo><msub><mo>≲</mo><mi>γ</mi></msub><msup><mi>R</mi><mn>2</mn></msup><msup><mi>e</mi><mrow><mo>−</mo><msub><mi>c</mi><mi>γ</mi></msub><msqrt><mrow><mi>n</mi><mi>ν</mi><mi>log</mi><mo>⁡</mo><mi>k</mi></mrow></msqrt></mrow></msup><mo>+</mo><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>b</mi><mo>∈</mo><mi mathvariant=\"normal\">Π</mi><mo stretchy=\"false\">(</mo><mi>ν</mi><mo stretchy=\"false\">)</mo></mrow></munder><msubsup><mi>R</mi><mi>n</mi><mo>∗</mo></msubsup><mo stretchy=\"false\">(</mo><mi>t</mi><mo separator=\"true\">;</mo><mi>b</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\sup_{b\\in\\Pi(\\nu),f}\\mathbb E[(\\hat V-V_f(t))^2]\\lesssim_\\gamma R^2e^{-c_\\gamma\\sqrt{n\\nu\\log k}}+\\sup_{b\\in\\Pi(\\nu)}R_n^*(t;b)</annotation></semantics></math>",
+    "meaning": "Can a single estimator, independent of ν, achieve this bound simultaneously for every ν in the informative low-exploration range C/(n log k)≤ν≤1/(2k) with ν below (log k)/n? The positive constants may depend on γ alone. The range and Poisson experiment specify a quantitative version of the authors’ question over the nested classes Π(ν). The benchmark preserves the constants-in-the-exponent precision of equation (33). If simultaneous adaptation is impossible, how much extra risk is necessary?",
+    "page": 18,
+    "paper": "mabanditope",
+    "progress": [
+      {
+        "id": "FRL-380-E1",
+        "note": "Action-wise empirical reward means can be computed without logging probabilities. Their large-sample risk is asymptotically optimal under the stated coverage conditions, while finite-sample performance can lose a factor that grows with action count.",
+        "page": 5,
+        "paper": "liregressionope",
+        "where": "Theorem 3"
+      },
+      {
+        "id": "FRL-380-E2",
+        "note": "When the minimum logging probability is at least log(k)/n, ordinary reward regression attains the fixed-sample worst-case oracle benchmark up to constants.",
+        "page": 15,
+        "paper": "mabanditope",
+        "where": "Theorem 4, equation (26b)"
+      },
+      {
+        "id": "FRL-380-E3",
+        "note": "In the low-exploration range, the fixed-sample minimax lower bound includes an extra exponential term with exponent proportional to the square root of nν log(k).",
+        "page": 15,
+        "paper": "mabanditope",
+        "where": "Theorem 5, equation (28)"
+      },
+      {
+        "id": "FRL-380-E4",
+        "note": "A count-modulated estimator tuned to the supplied ν achieves the displayed upper rate in the Poisson experiment for diffuse target policies, with possibly different constants in the exponent.",
+        "page": 17,
+        "paper": "mabanditope",
+        "where": "Theorem 6, equation (33)"
+      }
+    ],
+    "related": [
+      "FRL-146",
+      "FRL-249",
+      "FRL-379",
+      "FRL-381"
+    ],
+    "revision": 1,
+    "setup": "There are k≥2 actions and unknown reward laws f=(f_a), each supported on [0,R] for known positive R. The evaluator knows a target distribution t and observes N action–reward pairs, where N is Poisson with mean a positive integer n and, conditional on N, the pairs are independent draws from an unknown logging distribution b and reward laws f. Write V_f(t)=∑_a t_a E_f[Y|a] and Π(ν)={b:min_a b_a≥ν}. The target satisfies ∑_a t_a²≤k^(−γ) for a fixed γ in (0,1]. Let R_n*(t;b) be the minimax mean squared error over f with exactly n independent logged pairs when b is supplied to the estimator. The proposed evaluator knows k,n,t,R,γ but neither b nor ν.",
+    "status": "Open question",
+    "tex": "\\sup_{b\\in\\Pi(\\nu),f}\\mathbb E[(\\hat V-V_f(t))^2]\\lesssim_\\gamma R^2e^{-c_\\gamma\\sqrt{n\\nu\\log k}}+\\sup_{b\\in\\Pi(\\nu)}R_n^*(t;b)",
+    "title": "Can bandit policy evaluation adapt to an unknown minimum logging probability?",
+    "topic": "Learning theory",
+    "where": "Section 3.3.3, remarks after Theorem 6 (also Section 5, p. 35)",
+    "year": 2021
+  },
+  "source_versions": {
+    "liregressionope": "2015-05",
+    "mabanditope": "2021-01-19"
+  },
+  "sources": {
+    "liregressionope": {
+      "authors": [
+        "Lihong Li",
+        "Rémi Munos",
+        "Csaba Szepesvári"
+      ],
+      "edition": "AISTATS 2015",
+      "pages": 9,
+      "sha256": "0f02c105e85feac7a75ef66116085518e6d16ef4a97d02eb531a95ed5a3f0e97",
+      "title": "Toward Minimax Off-policy Value Estimation",
+      "url": "https://proceedings.mlr.press/v38/li15b.pdf",
+      "year": 2015
+    },
+    "mabanditope": {
+      "authors": [
+        "Cong Ma",
+        "Banghua Zhu",
+        "Jiantao Jiao",
+        "Martin J. Wainwright"
+      ],
+      "edition": "arXiv 2101.07781v1; later IEEE TIT 68(8), 2022",
+      "pages": 49,
+      "sha256": "6e93484d8c81abbb02c9717a8249af27e4ce340d40ef5db9d5a7d7b29df0f361",
+      "title": "Minimax Off-Policy Evaluation for Multi-Armed Bandits",
+      "url": "https://arxiv.org/pdf/2101.07781v1",
+      "year": 2021
+    }
+  }
+}

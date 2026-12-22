@@ -1,0 +1,85 @@
+{
+  "context": {
+    "label": "Original infinite-class extension question · March 2025 preprint, Section 8, p. 20",
+    "url": "https://arxiv.org/pdf/2503.04010v1#page=20"
+  },
+  "edition": "2026.15",
+  "posed": "2025-03-06",
+  "question": {
+    "boundary": "Context arrivals, deliberate random exploration and finite discretization of the reward class change the question.",
+    "id": "FRL-362",
+    "lead": "Greedy learning exploits its current best prediction. The geometry of the reward-model class can determine whether this gathers enough information to improve or becomes trapped on a suboptimal arm.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mtext>Characterize </mtext><mo stretchy=\"false\">(</mo><msup><mi>f</mi><mo>⋆</mo></msup><mo separator=\"true\">,</mo><mi mathvariant=\"script\">F</mi><mo separator=\"true\">,</mo><mi>g</mi><mo stretchy=\"false\">)</mo><mtext> with </mtext><msub><mi mathvariant=\"double-struck\">E</mi><mi>w</mi></msub><mo stretchy=\"false\">[</mo><mi>R</mi><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo><mo>=</mo><mi>o</mi><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mtext> for every fixed </mtext><mi>w</mi><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\text{Characterize }(f^\\star,\\mathcal F,g)\\text{ with }\\mathbb E_w[R(T)]=o(T)\\text{ for every fixed }w.</annotation></semantics></math>",
+    "meaning": "Find a structural necessary and sufficient condition for the stated greedy learner to succeed. Expectation includes all warm-up rewards and subsequent samples. Specifying the regression-minimizer selection rule g is an editorial convention to handle observationally indistinguishable models. The target asks for the complete fixed-unit-variance characterization, including cases beyond the positive-margin condition and the source’s small-noise interior-decoy proof.",
+    "page": 10,
+    "paper": "greedystructure",
+    "progress": [
+      {
+        "id": "FRL-362-E1",
+        "note": "For finite model classes, the self-identifiability condition says that fixing a suboptimal arm’s mean rules out its optimality under any consistent model. This gives logarithmic regret for any warm-up design.",
+        "page": 5,
+        "paper": "greedystructure",
+        "where": "Theorem 1(a) and Definition 1"
+      },
+      {
+        "id": "FRL-362-E2",
+        "note": "For infinite classes, a positive identification margin gives logarithmic regret. The proof of part (b) constructs a permanent suboptimal-arm trap for an interior decoy with an appropriately small Gaussian noise variance.",
+        "page": 10,
+        "paper": "greedystructure",
+        "where": "Theorem 4(a)–(b) and Appendix H.2, p. 39"
+      },
+      {
+        "id": "FRL-362-E3",
+        "note": "For episodic linear Bellman-complete RL, under a model-class closure condition, bounded optimal parameters and finite feature leverage, the absence of decoys yields sublinear regret for greedy least-squares value iteration.",
+        "page": 8,
+        "paper": "greedyrl",
+        "where": "Theorem 6.7 and Assumptions 5.3, 6.6"
+      }
+    ],
+    "related": [
+      "FRL-143",
+      "FRL-108",
+      "FRL-361",
+      "FRL-363"
+    ],
+    "revision": 1,
+    "setup": "There are K finite arms and a known infinite class F of functions from the arms to [0,1], containing the true mean f*. Every model has a unique best arm. Each observation of arm a is an independent Gaussian draw with mean f*(a) and variance one. Take any fixed finite exogenous warm-up sequence w of at least one arm, with rewards drawn from that same model. After the warm-up the learner fits a least-squares minimizer in F using all observations so far and selects its best arm. Assume there is a measurable rule g for selecting a minimizer on each finite history. Define R(T) as the cumulative mean-reward shortfall against the true best arm.",
+    "status": "Open question",
+    "tex": "\\text{Characterize }(f^\\star,\\mathcal F,g)\\text{ with }\\mathbb E_w[R(T)]=o(T)\\text{ for every fixed }w.",
+    "title": "When can greedy learning succeed with infinitely many possible reward models?",
+    "topic": "Exploration",
+    "where": "Sections 6 and 7",
+    "year": 2025
+  },
+  "source_versions": {
+    "greedyrl": "2026-08",
+    "greedystructure": "2025-12"
+  },
+  "sources": {
+    "greedyrl": {
+      "authors": [
+        "Manoj Saravanan",
+        "Rohit Kumar Salla"
+      ],
+      "edition": "Reinforcement Learning Journal 2026",
+      "pages": 39,
+      "sha256": "d85e7d7361b03626cbb1e9236693c5fd0099ad8aefeee1eeb59df9e70494c945",
+      "title": "When Can Pure Exploitation Succeed in Linear RL? Decoys and Self-Identifiability for Greedy LSVI",
+      "url": "https://rlj.cs.umass.edu/2026/papers/Paper118.pdf",
+      "year": 2026
+    },
+    "greedystructure": {
+      "authors": [
+        "Aleksandrs Slivkins",
+        "Yunzong Xu",
+        "Shiliang Zuo"
+      ],
+      "edition": "NeurIPS 2025",
+      "pages": 40,
+      "sha256": "0f38c587f0a60ccf56d7b20d83f1000e7ebc0a10a854c60976e680dbeeb3fc18",
+      "title": "Greedy Algorithm for Structured Bandits: A Sharp Characterization of Asymptotic Success / Failure",
+      "url": "https://papers.neurips.cc/paper_files/paper/2025/file/c498a8ede0ab4f3dae0c6e84346334d9-Paper-Conference.pdf",
+      "year": 2025
+    }
+  }
+}

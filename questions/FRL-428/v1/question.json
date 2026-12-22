@@ -1,0 +1,112 @@
+{
+  "edition": "2026.15",
+  "posed": "2018-07",
+  "question": {
+    "boundary": "A policy whose score uses the realized sampling histories of other arms or whose decision is a general function of the joint history lies outside this true-index class.",
+    "id": "FRL-428",
+    "lead": "Adaptive confidence bounds attain three important measures of regret simultaneously. Can the same guarantees hold when each arm's score depends on its own samples and public parameters alone?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msubsup><mi>R</mi><mi>T</mi><mrow><mi mathvariant=\"normal\">w</mi><mi mathvariant=\"normal\">c</mi></mrow></msubsup><mo>=</mo><mi>O</mi><mo stretchy=\"false\">(</mo><msqrt><mrow><mi>K</mi><mi>T</mi></mrow></msqrt><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"1em\"/><msub><mi>R</mi><mi>T</mi></msub><mo stretchy=\"false\">(</mo><mi>μ</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>O</mi><mo stretchy=\"false\">(</mo><munder><mo>∑</mo><mrow><msub><mi mathvariant=\"normal\">Δ</mi><mi>i</mi></msub><mo>&gt;</mo><mn>0</mn></mrow></munder><mo stretchy=\"false\">(</mo><msub><mi mathvariant=\"normal\">Δ</mi><mi>i</mi></msub><mo>+</mo><mi>log</mi><mo>⁡</mo><mi>T</mi><mi mathvariant=\"normal\">/</mi><msub><mi mathvariant=\"normal\">Δ</mi><mi>i</mi></msub><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"1em\"/><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>T</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mfrac><mrow><msub><mi>R</mi><mi>T</mi></msub><mo stretchy=\"false\">(</mo><mi>μ</mi><mo stretchy=\"false\">)</mo></mrow><mrow><mi>log</mi><mo>⁡</mo><mi>T</mi></mrow></mfrac><mo>=</mo><munder><mo>∑</mo><mrow><msub><mi mathvariant=\"normal\">Δ</mi><mi>i</mi></msub><mo>&gt;</mo><mn>0</mn></mrow></munder><mfrac><mn>2</mn><msub><mi mathvariant=\"normal\">Δ</mi><mi>i</mi></msub></mfrac></mrow><annotation encoding=\"application/x-tex\">R_T^{\\rm wc}=O(\\sqrt{KT}),\\quad R_T(\\mu)=O(\\sum_{\\Delta_i&gt;0}(\\Delta_i+\\log T/\\Delta_i)),\\quad \\lim_{T\\to\\infty}\\frac{R_T(\\mu)}{\\log T}=\\sum_{\\Delta_i&gt;0}\\frac{2}{\\Delta_i}</annotation></semantics></math>",
+    "meaning": "Does a family of such index policies obey all three guarantees? The constants in the finite-time bounds must be universal. The second bound holds for every K, T and real mean vector, and the limit is for every fixed K and real mean vector, including ties among best arms. Deterministic scores, label dependence, initialization, fixed tie-breaking and including the public clock are editorial conventions for the true-index class.",
+    "page": 4,
+    "paper": "trueindexada",
+    "progress": [
+      {
+        "id": "FRL-428-E1",
+        "note": "ADA-UCB satisfies all three criteria. Its index uses a confidence adjustment depending on the entire vector of pull counts.",
+        "page": 5,
+        "paper": "trueindexada",
+        "where": "Theorem 1(a)–(c)"
+      },
+      {
+        "id": "FRL-428-E2",
+        "note": "KL-UCB++ attains minimax and exact asymptotic optimality for bounded-mean exponential-family problems, including Gaussian rewards, using separate arm indices. Its displayed finite-time per-arm bound does not supply the uniform sub-UCB guarantee.",
+        "page": 5,
+        "paper": "sharpklucb",
+        "where": "Theorem 2, following Theorem 1 on p. 4"
+      },
+      {
+        "id": "FRL-428-E3",
+        "note": "The original horizon-dependent OCUCB index has minimax and problem-dependent finite-time order guarantees. Its theorems use a fixed exploration parameter greater than two and do not establish the exact asymptotic constant.",
+        "page": 3,
+        "paper": "trueindexocucb",
+        "where": "Algorithm 1 and Theorems 1–2"
+      },
+      {
+        "id": "FRL-428-E4",
+        "note": "Exp-KL-MS attains several criteria with a square-root logarithmic factor in its worst-case ratio. Its November 2026 discussion still highlights the challenge of combining constant minimax ratio with sub-UCB.",
+        "page": 9,
+        "paper": "expmaillard",
+        "where": "Discussion of constant minimax ratio and Sub-UCB"
+      }
+    ],
+    "related": [
+      "FRL-335",
+      "FRL-338",
+      "FRL-320",
+      "FRL-321"
+    ],
+    "revision": 1,
+    "setup": "Consider K≥2 arms with independent rewards N(μ_i,1), where μ∈R^K is unknown. The known horizon is T≥K. Define Δ_i=max_j μ_j−μ_i and let R_T(μ) be the expected sum of the gaps of the arms played. Consider policies that first play each arm once and then select an arm maximizing a deterministic measurable score. The score for arm i may depend on its label, K,T and round t, as well as its ordered observations, including their number. Scores cannot depend on the realized observations or pull counts of any other arm. Ties in the maximization use a fixed ordering. Write R_T^wc for the supremum of R_T(μ) over vectors with all gaps at most one.",
+    "status": "Open question",
+    "tex": "R_T^{\\rm wc}=O(\\sqrt{KT}),\\quad R_T(\\mu)=O(\\sum_{\\Delta_i>0}(\\Delta_i+\\log T/\\Delta_i)),\\quad \\lim_{T\\to\\infty}\\frac{R_T(\\mu)}{\\log T}=\\sum_{\\Delta_i>0}\\frac{2}{\\Delta_i}",
+    "title": "Can a Gaussian bandit rank arms independently and attain all three regret guarantees?",
+    "topic": "Exploration",
+    "where": "Section 2, paragraph preceding Table 1",
+    "year": 2018
+  },
+  "source_versions": {
+    "expmaillard": "2026-11-04",
+    "sharpklucb": "2017-09-20",
+    "trueindexada": "2018-07",
+    "trueindexocucb": "2016-02-24"
+  },
+  "sources": {
+    "expmaillard": {
+      "authors": [
+        "Hao Qin",
+        "Kwang-Sung Jun",
+        "Chicheng Zhang"
+      ],
+      "edition": "arXiv 2502.14379v3, accepted at TMLR",
+      "pages": 52,
+      "sha256": "147197f9b366338b02e73fcb3fd4546dc9b6a39fa5a53a0455903dcbc4400f11",
+      "title": "Achieving Adaptivity and Optimality for Multi-armed Bandits using Exponential Kullback-Leibler Maillard Sampling",
+      "url": "https://arxiv.org/pdf/2502.14379v3",
+      "year": 2026
+    },
+    "sharpklucb": {
+      "authors": [
+        "Pierre Ménard",
+        "Aurélien Garivier"
+      ],
+      "edition": "arXiv 1702.07211v2 (ALT 2017)",
+      "pages": 15,
+      "sha256": "77fd1a99e24cc6c866f76d42491ef356f71256e00f035f02c6ef778ddd98d696",
+      "title": "A minimax and asymptotically optimal algorithm for stochastic bandits",
+      "url": "https://arxiv.org/pdf/1702.07211v2",
+      "year": 2017
+    },
+    "trueindexada": {
+      "authors": [
+        "Tor Lattimore"
+      ],
+      "edition": "JMLR 19(20), 2018",
+      "pages": 32,
+      "sha256": "3017e68e8a2fb558ebd2b977e4ce7adcc4c301ceadb36a9178a7ade4a81e4534",
+      "title": "Refining the Confidence Level for Optimistic Bandit Strategies",
+      "url": "https://jmlr.org/papers/volume19/17-513/17-513.pdf",
+      "year": 2018
+    },
+    "trueindexocucb": {
+      "authors": [
+        "Tor Lattimore"
+      ],
+      "edition": "arXiv 1507.07880v3 (NeurIPS 2015)",
+      "pages": 26,
+      "sha256": "afc564a80acca7f88473bb824224398be9e858aaf3c4d508d0bf2278b33e7aff",
+      "title": "Optimally Confident UCB: Improved Regret for Finite-Armed Bandits",
+      "url": "https://arxiv.org/pdf/1507.07880v3",
+      "year": 2016
+    }
+  }
+}

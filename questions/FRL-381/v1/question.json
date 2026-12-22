@@ -1,0 +1,94 @@
+{
+  "context": {
+    "label": "Original formulation · February 2025 preprint, p. 8",
+    "url": "https://arxiv.org/pdf/2502.02516v1#page=8"
+  },
+  "edition": "2026.15",
+  "posed": "2025-02-04",
+  "question": {
+    "boundary": "This is a gap between fixed-allocation characteristic times for value vectors, rather than a gap between best-policy identification algorithms.",
+    "id": "FRL-381",
+    "lead": "When the same data must support many policies and reward functions, a characteristic time gives an information-based lower bound on exploration. A computable convex relaxation replaces that bound with a potentially larger quantity.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>U</mi><mi>ε</mi></msub><mo stretchy=\"false\">(</mo><mi>ω</mi><mo separator=\"true\">;</mo><mi>M</mi><mo stretchy=\"false\">)</mo><mo>−</mo><msub><mi>T</mi><mi>ε</mi></msub><mo stretchy=\"false\">(</mo><mi>ω</mi><mo separator=\"true\">;</mo><mi>M</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">U_\\varepsilon(\\omega;M)-T_\\varepsilon(\\omega;M)</annotation></semantics></math>",
+    "meaning": "How does the gap depend on P, γ, ε, the policy and reward sets, and ω? T is the reciprocal of the infimum of the ω-weighted KL divergence from P to P′ over pairs (π,r) and alternative transitions P′. Keep the discount, state and action spaces and that reward fixed. KL is taken from the true row to the alternative row. Require P to be absolutely continuous relative to P′ rowwise and the two values for the pair to differ in sup norm by more than 2ε. U is the supremum over supplied pairs of the maximum over states of γ² maxₛ′|ρπ,r(s,s′)|²/[2ε²(1−γ)²ω(s,π(s))]. The focus on positive stationary allocations is editorial.",
+    "page": 7,
+    "paper": "multirewardtime",
+    "progress": [
+      {
+        "id": "FRL-381-E1",
+        "note": "Proves that the relaxed characteristic time U is at least the information-based T and that U is convex as a function of the allocation.",
+        "page": 7,
+        "paper": "multirewardtime",
+        "where": "Theorem 4.7 and Equation (6)"
+      },
+      {
+        "id": "FRL-381-E2",
+        "note": "Any algorithm giving simultaneous ε-accurate evaluation with confidence 1−δ has an asymptotic expected transition cost at least the infimum of T over feasible allocations times log(1/δ). The example shows that the alternative-model set can be nonconvex.",
+        "page": 6,
+        "paper": "multirewardtime",
+        "where": "Theorem 4.4 and Example 4.6"
+      },
+      {
+        "id": "FRL-381-E3",
+        "note": "Under the unique interior optimizer assumption, MR-NaS guarantees simultaneous PAC evaluation and an asymptotic expected transition cost bounded above by four times the optimized U multiplied by log(1/δ).",
+        "page": 8,
+        "paper": "multirewardtime",
+        "where": "Theorem 5.2, Assumption 5.1"
+      },
+      {
+        "id": "FRL-381-E4",
+        "note": "For a single discounted Markov reward process with synchronous generative sampling, local minimax risk and a variance-reduced TD algorithm match up to logarithms under sample-size conditions. This leaves the gap for multi-policy online stationary allocations uncharacterized.",
+        "page": 9,
+        "paper": "instancetd",
+        "where": "Theorems 1 and 2, pp. 9 and 14"
+      }
+    ],
+    "related": [
+      "FRL-142",
+      "FRL-200",
+      "FRL-379",
+      "FRL-380"
+    ],
+    "revision": 1,
+    "setup": "Take a finite discounted MDP M with unknown transitions P and γ in (0,1), communicating and aperiodic under the uniform policy. A finite set Π of deterministic target policies and a known finite or convex state reward set Rπ in [0,1]^S for each π are supplied. Let ε be in (0,1/[2(1−γ)]). Each policy has a discounted value from every state. The goal is simultaneous ε-accuracy for all these value vectors from one controlled trajectory. Let ω be a strictly positive normalized state-action allocation satisfying the stationary flow equations. Define ρπ,r(s,s′)=Vπ,r(s′)−E_{P(·|s,π(s))}Vπ,r. Assume that at each state there is a policy-reward pair with max over s′ of |ρπ,r(s,s′)| greater than 2ε/γ.",
+    "status": "Open question",
+    "tex": "U_\\varepsilon(\\omega;M)-T_\\varepsilon(\\omega;M)",
+    "title": "How large is the gap between information-optimal and relaxed policy evaluation?",
+    "topic": "Exploration",
+    "where": "Section 4.3, paragraph following Theorem 4.7, with Equation (2) on p. 5 and Equation (6) on p. 7",
+    "year": 2025
+  },
+  "source_versions": {
+    "instancetd": "2020-03-16",
+    "multirewardtime": "2025-07"
+  },
+  "sources": {
+    "instancetd": {
+      "authors": [
+        "Koulik Khamaru",
+        "Ashwin Pananjady",
+        "Feng Ruan",
+        "Martin J. Wainwright",
+        "Michael I. Jordan"
+      ],
+      "edition": "arXiv 2003.07337v1",
+      "pages": 38,
+      "sha256": "396141254195f4f8340e3f8d8c668fdd048146332a33a34551cee62f8be2efc9",
+      "title": "Is Temporal Difference Learning Optimal? An Instance-Dependent Analysis",
+      "url": "https://arxiv.org/pdf/2003.07337v1",
+      "year": 2020
+    },
+    "multirewardtime": {
+      "authors": [
+        "Alessio Russo",
+        "Aldo Pacchiano"
+      ],
+      "edition": "ICML 2025",
+      "pages": 40,
+      "sha256": "108de4eadf967965558454627f64c05cd64c53a07d893f19e0b2e75028a339e7",
+      "title": "Adaptive Exploration for Multi-Reward Multi-Policy Evaluation",
+      "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/russo25a/russo25a.pdf",
+      "year": 2025
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "context": {
+    "label": "Original formulation · 2025 preprint, p. 7",
+    "url": "https://arxiv.org/pdf/2408.05963v2#page=7"
+  },
+  "edition": "2026.15",
+  "posed": "2025-05-12",
+  "question": {
+    "boundary": "The table Q is the stationary joint law of consecutive states. Confidence bounds on the normalized transition rows P or on an adaptively changing policy require different information.",
+    "id": "FRL-425",
+    "lead": "A transition may appear often enough to estimate accurately even when the chain never mixes in the usual sense. Can the entire table of transition frequencies be estimated with a sample guarantee that reflects both their sparsity and the chain’s nonreversible spectral gap?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>n</mi><mo>≥</mo><mfrac><mi>C</mi><mrow><mi>η</mi><msup><mi>ε</mi><mn>2</mn></msup></mrow></mfrac><mi>max</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><mi>S</mi><mo stretchy=\"false\">(</mo><mi>Q</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>B</mi><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">}</mo><mspace width=\"1em\"/><mo>⟹</mo><mspace width=\"1em\"/><munder><mrow><mi>Pr</mi><mo>⁡</mo></mrow><mi>ν</mi></munder><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">∥</mi><msub><mi>R</mi><mi>n</mi></msub><mo>−</mo><mi>Q</mi><msub><mi mathvariant=\"normal\">∥</mi><mn>1</mn></msub><mo>&gt;</mo><mi>ε</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>δ</mi></mrow><annotation encoding=\"application/x-tex\">n\\ge\\frac{C}{\\eta\\varepsilon^2}\\max\\{S(Q),\\log(B/\\delta)\\}\\quad\\Longrightarrow\\quad\\Pr_\\nu(\\|R_n-Q\\|_1&gt;\\varepsilon)\\le\\delta</annotation></semantics></math>",
+    "meaning": "The authors explicitly ask for an IP-gap-dependent matrix-level probability bound analogous to Theorem 3.3 of Wolfer and Kontorovich. The display makes that analogy concrete by substituting inverse IP gap for mixing time while retaining the complexity and initialization terms of the cited theorem. It is an editorial formulation of the requested analogue, and ε is the entrywise L¹ tolerance (twice total variation between the two probability tables).",
+    "page": 7,
+    "paper": "iptransition",
+    "progress": [
+      {
+        "id": "FRL-425-E1",
+        "note": "The empirical transition-pair distribution satisfies the analogous sample guarantee with mixing time in place of 1/η for ergodic chains. The size of Q enters through S(Q).",
+        "page": 5,
+        "paper": "kernelestimation",
+        "where": "Theorem 3.3, and proof in Section 6.2 (p.10)"
+      },
+      {
+        "id": "FRL-425-E2",
+        "note": "Each empirical transition frequency separately has a Bernstein-type high-probability bound involving the IP gap and initial maximum likelihood ratio, including for periodic chains.",
+        "page": 4,
+        "paper": "iptransition",
+        "where": "Theorem 2.1(2)"
+      },
+      {
+        "id": "FRL-425-E3",
+        "note": "For stationary starts the expected squared Frobenius error of the entire table has inverse-linear sample dependence and inverse-IP-gap dependence without an explicit dimension factor. For other starts the bound includes the maximum likelihood ratio of the initial law to stationarity.",
+        "page": 5,
+        "paper": "iptransition",
+        "where": "Theorem 2.1(3)"
+      }
+    ],
+    "related": [
+      "FRL-046",
+      "FRL-009",
+      "FRL-426",
+      "FRL-427"
+    ],
+    "revision": 1,
+    "setup": "Observe n transitions X₁,…,Xₙ₊₁ of any finite irreducible Markov chain P on d≥2 states, where the stationary distribution π is unknown and the initial distribution is ν. Neither reversibility nor aperiodicity is required. Define Qᵢⱼ=πᵢPᵢⱼ and Rₙ(i,j) as the number of observed i-to-j transitions divided by n. The error is ||Rₙ−Q||₁=Σᵢⱼ|Rₙ(i,j)−Qᵢⱼ|. Let η=inf_{πf=0,f≠0}||(I−P)f||₂,π/||f||₂,π be the iterated Poincaré gap, with the π-weighted Euclidean norm. Write S(Q)=(Σᵢⱼ√Qᵢⱼ)² and B=||ν/π||₂,π. For any ε in (0,2) and δ in (0,1), seek one universal constant C such that the displayed sample threshold ensures error at most ε with probability at least 1−δ.",
+    "status": "Open question",
+    "tex": "n\\ge\\frac{C}{\\eta\\varepsilon^2}\\max\\{S(Q),\\log(B/\\delta)\\}\\quad\\Longrightarrow\\quad\\Pr_\\nu(\\|R_n-Q\\|_1>\\varepsilon)\\le\\delta",
+    "title": "Can one spectral gap certify all transition frequencies without a mixing assumption?",
+    "topic": "Markov chains",
+    "where": "Section 2.4, discussion after Equation (2.5), pp. 7–8",
+    "year": 2025
+  },
+  "source_versions": {
+    "iptransition": "2026-08-05",
+    "kernelestimation": "2020-08-13"
+  },
+  "sources": {
+    "iptransition": {
+      "authors": [
+        "De Huang",
+        "Xiangyuan Li"
+      ],
+      "edition": "arXiv 2408.05963v4",
+      "pages": 27,
+      "sha256": "c9fd0f3df98a66220edcb8e6fa5804fa1354bb9da030ec8a723b0ba45bd1c3c5",
+      "title": "Non-asymptotic Estimates for Markov Transition Matrices via Spectral Gap Methods",
+      "url": "https://arxiv.org/pdf/2408.05963v4",
+      "year": 2026
+    },
+    "kernelestimation": {
+      "authors": [
+        "Geoffrey Wolfer",
+        "Aryeh Kontorovich"
+      ],
+      "edition": "arXiv 1809.05014v6",
+      "pages": 23,
+      "sha256": "82250c542f55808e801bde3cdd79be0656077fcf6e798d5ea00cfb7315eb2e93",
+      "title": "Statistical Estimation of Ergodic Markov Chain Kernel over Discrete State Space",
+      "url": "https://arxiv.org/pdf/1809.05014v6",
+      "year": 2020
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "context": {
+    "label": "Original question · March 2025 preprint, Section 6, pp. 11–12",
+    "url": "https://arxiv.org/pdf/2503.17629v1#page=12"
+  },
+  "edition": "2026.15",
+  "posed": "2025-03-22",
+  "question": {
+    "boundary": "Repeated transition samples at a chosen state-action pair or discounting future costs changes the update or its objective.",
+    "id": "FRL-397",
+    "lead": "Utility-based shortfall risk (UBSR) gives extra weight to costly outcomes. Can a simple one-sample Q-learning rule with a nonlinear loss approach the long-run risk optimum?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>n</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mi mathvariant=\"normal\">∥</mi><msub><mi>Q</mi><mi>n</mi></msub><mo>−</mo><msup><mi>Q</mi><mo>∗</mo></msup><msub><mi mathvariant=\"normal\">∥</mi><mi mathvariant=\"normal\">∞</mi></msub><mo>=</mo><mn>0</mn><mo fence=\"true\">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">\\Pr\\!\\left(\\lim_{n\\to\\infty}\\|Q_n-Q^*\\|_\\infty=0\\right)=1</annotation></semantics></math>",
+    "meaning": "Does the table converge almost surely on every such instance? Q★ is the unique normalized solution of E[ℓ(c(x,a)+min_b Q★(X′,b)−f(Q★)−Q★(x,a))|x,a]=0 for all pairs, and f(Q★) is the optimal average risk. This specializes the authors’ asynchronous update to fixed full-support behavior, table-mean reference and harmonic local steps, chosen as explicit editorial conventions.",
+    "page": 8,
+    "paper": "ubaverage",
+    "progress": [
+      {
+        "id": "FRL-397-E1",
+        "note": "A synchronous Q-learning update with unbiased multilevel Monte Carlo estimates converges almost surely under the stated strong ergodicity, loss slopes, homogeneous reference and Robbins–Monro conditions. It resamples each state-action pair.",
+        "page": 7,
+        "paper": "ubaverage",
+        "where": "Theorems 4.5 and 4.10"
+      },
+      {
+        "id": "FRL-397-E2",
+        "note": "Relative Q-value iteration with the transition model has a unique normalized fixed point giving the optimal average risk.",
+        "page": 6,
+        "paper": "ubaverage",
+        "where": "Theorem 3.4"
+      },
+      {
+        "id": "FRL-397-E3",
+        "note": "A loss-transformed one-step Q-learning rule converges almost surely for a discounted risk-sensitive objective under positive bounded utility slopes and standard visit-wise learning-rate conditions.",
+        "page": 9,
+        "paper": "shenrisk",
+        "where": "Theorem 3.2"
+      },
+      {
+        "id": "FRL-397-E4",
+        "note": "For expected average cost, relative-value Q-learning with simulator draws converges almost surely under the common recurrent state, reference-function and balanced asynchronous-clock conditions, with a homogeneous reference securing boundedness.",
+        "page": 9,
+        "paper": "abounadiavg",
+        "where": "Theorem 3.5, with Lemma 3.8 on p. 11"
+      }
+    ],
+    "related": [
+      "FRL-196",
+      "FRL-112",
+      "FRL-395",
+      "FRL-396"
+    ],
+    "revision": 1,
+    "setup": "Use a finite MDP with state and action sets, bounded deterministic costs c(x,a), and transition kernel P. Assume every stationary policy induces an irreducible chain and a common state has positive one-step probability from every pair. Follow a single trajectory under a fixed stationary behavior policy with positive probability for every action. Take a convex loss ℓ with ℓ(0)=0 and all secant slopes in [m,L], where m is positive and at most L. Let f(Q) be the mean of the table. From any initial state and finite Q₀, at visit n to (x,a) observe X′ from P(·|x,a), set δ=c(x,a)+min_b Qₙ(X′,b)−f(Qₙ)−Qₙ(x,a), and add ℓ(δ)/Nₙ(x,a) to that entry alone. The visit count Nₙ includes the current visit.",
+    "status": "Open question",
+    "tex": "\\Pr\\!\\left(\\lim_{n\\to\\infty}\\|Q_n-Q^*\\|_\\infty=0\\right)=1",
+    "title": "Can one-step Q-learning converge under a nonlinear average-risk objective?",
+    "topic": "Optimization",
+    "where": "Section 4.3, immediately after Equation (4.3)",
+    "year": 2025
+  },
+  "source_versions": {
+    "abounadiavg": "2001-01",
+    "shenrisk": "2014-01-23",
+    "ubaverage": "2025-12"
+  },
+  "sources": {
+    "abounadiavg": {
+      "authors": [
+        "Jinane Abounadi",
+        "Dimitri P. Bertsekas",
+        "Vivek S. Borkar"
+      ],
+      "edition": "SIAM Journal on Control and Optimization 40(3), author-hosted journal PDF",
+      "pages": 18,
+      "sha256": "1e42590487ad7e5e48476877bd27eeb19c9ec587f8eeee7da005a3674aec330b",
+      "title": "Learning Algorithms for Markov Decision Processes with Average Cost",
+      "url": "https://www.mit.edu/~dimitrib/q_learn.pdf",
+      "year": 2001
+    },
+    "shenrisk": {
+      "authors": [
+        "Yun Shen",
+        "Michael J. Tobia",
+        "Tobias Sommer",
+        "Klaus Obermayer"
+      ],
+      "edition": "arXiv 1311.2097v3",
+      "pages": 27,
+      "sha256": "fa2095b3e21c69f4aaf153ab1feb8c1675a8960612c01ca60a5befd63b03b324",
+      "title": "Risk-sensitive Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/1311.2097v3",
+      "year": 2014
+    },
+    "ubaverage": {
+      "authors": [
+        "Weikai Wang",
+        "Erick Delage"
+      ],
+      "edition": "NeurIPS 2025",
+      "pages": 43,
+      "sha256": "1eac6aa6eb12da75cb223bf35588975b3d88d4686f7377bd2dcc9b16467f4ac1",
+      "title": "Planning and Learning in Average Risk-aware MDPs",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/cff98e0b76e05fd1df5c9256724b3af1-Paper-Conference.pdf",
+      "year": 2025
+    }
+  }
+}

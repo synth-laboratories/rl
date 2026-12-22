@@ -1,0 +1,89 @@
+{
+  "context": {
+    "label": "Original formulation · October 2022 preprint, p. 11",
+    "url": "https://arxiv.org/pdf/2210.15755v1#page=11"
+  },
+  "edition": "2026.15",
+  "posed": "2022-10-27",
+  "question": {
+    "boundary": "The question keeps local training access and approximate realization of all deterministic stationary policy values.",
+    "id": "FRL-402",
+    "lead": "A planner can learn from a simulator which permits revisiting states already discovered. How does the number of simulator queries depend on the discount horizon when action values are only approximately linear?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>N</mi><mrow><mi mathvariant=\"normal\">q</mi><mi mathvariant=\"normal\">u</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">s</mi></mrow></msub><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><mi>d</mi><msup><mi>H</mi><mi>b</mi></msup><mi mathvariant=\"normal\">/</mi><msup><mi>ε</mi><mn>2</mn></msup><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">N_{\\mathrm{queries}}=\\widetilde O(dH^b/\\varepsilon^2)</annotation></semantics></math>",
+    "meaning": "What is the infimum achievable effective-horizon exponent b, uniformly over the stated models, parameters and initial states? The bound counts fresh simulator transitions in training, independently of the number of states and actions. Polylogarithmic factors may involve d, H, 1/ε, L, B and 1/δ. The source achieves b=4 when its positive input evaluation tolerance ω is set to ε, the case discussed in its open question. The output stationary policy may evaluate features at a state it subsequently encounters.",
+    "page": 10,
+    "paper": "capiplan",
+    "progress": [
+      {
+        "id": "FRL-402-E1",
+        "note": "Confident approximate policy iteration attains the displayed accuracy with fourth-power horizon dependence using only local simulator access.",
+        "page": 3,
+        "paper": "capiplan",
+        "where": "Theorem 1.2"
+      },
+      {
+        "id": "FRL-402-E2",
+        "note": "For target policy error α, the lower bound includes a term of order d²H³/α² for worst-case expected query cost in its specified parameter regime, even with random simulator access. An exponential obstruction also applies to substantially finer accuracy under misspecification.",
+        "page": 3,
+        "paper": "capiplan",
+        "where": "Theorem 1.4 and equation (2)"
+      },
+      {
+        "id": "FRL-402-E3",
+        "note": "Earlier local-access methods incur either quadratic horizon dependence in their approximation loss or a fifth-power horizon query cost with a fourth-power inverse approximation tolerance.",
+        "page": 11,
+        "paper": "yinlocalplan",
+        "where": "Table 2 and Section 5, Theorems 6 and 7"
+      }
+    ],
+    "related": [
+      "FRL-001",
+      "FRL-010",
+      "FRL-398",
+      "FRL-399"
+    ],
+    "revision": 1,
+    "setup": "Consider a discounted MDP with measurable state space, finite action set, rewards in [0,1], initial state s₀ and known discount γ in (0,1). Set H=1/(1−γ). The planner knows d and supplied positive norm bounds L and B. A d-dimensional feature map φ has Euclidean norm at most L. For every deterministic stationary policy π its discounted action values differ uniformly by at most ε from a linear predictor φ(s,a)ᵀθπ with parameter norm at most B. The planner starts at s₀ and can query any action at an observed state, obtaining a fresh joint draw of reward and successor from the associated kernel. Features are available at observed states. Given positive tolerance ε and confidence δ in (0,1), it must output a deterministic stationary policy of value loss at s₀ at most Õ(ε√d H) with probability at least 1−δ.",
+    "status": "Open question",
+    "tex": "N_{\\mathrm{queries}}=\\widetilde O(dH^b/\\varepsilon^2)",
+    "title": "Is the fourth-power horizon cost of local policy planning necessary?",
+    "topic": "Planning",
+    "where": "Section 5, Conclusion, first paragraph",
+    "year": 2022
+  },
+  "source_versions": {
+    "capiplan": "2022-12",
+    "yinlocalplan": "2022-03"
+  },
+  "sources": {
+    "capiplan": {
+      "authors": [
+        "Gellért Weisz",
+        "András György",
+        "Tadashi Kozuno",
+        "Csaba Szepesvári"
+      ],
+      "edition": "NeurIPS 2022",
+      "pages": 13,
+      "sha256": "ece6a37e6c7bca05de3a417365c23946c73cc936b78a159d3bccf55cb99b80c4",
+      "title": "Confident Approximate Policy Iteration for Efficient Local Planning in qπ-realizable MDPs",
+      "url": "https://papers.nips.cc/paper_files/paper/2022/file/a3bfb116214815682a0d0d88ea95cd12-Paper-Conference.pdf",
+      "year": 2022
+    },
+    "yinlocalplan": {
+      "authors": [
+        "Dong Yin",
+        "Botao Hao",
+        "Yasin Abbasi-Yadkori",
+        "Nevena Lazić",
+        "Csaba Szepesvári"
+      ],
+      "edition": "ALT 2022",
+      "pages": 28,
+      "sha256": "2ff7beda4770e41c89050b29c4895e4605b0ffb0f406c3e2f8166954c084baae",
+      "title": "Efficient Local Planning with Linear Function Approximation",
+      "url": "https://proceedings.mlr.press/v167/yin22a/yin22a.pdf",
+      "year": 2022
+    }
+  }
+}

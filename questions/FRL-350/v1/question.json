@@ -1,0 +1,107 @@
+{
+  "context": {
+    "label": "Original formulation · February 2023 preprint, p. 10",
+    "url": "https://arxiv.org/pdf/2205.12086v2#page=10"
+  },
+  "edition": "2026.15",
+  "posed": "2023-02-11",
+  "question": {
+    "boundary": "Directly optimizing and tracking an allocation, or proving a posterior convergence rate alone, would change the requested sampling rule or guarantee.",
+    "id": "FRL-350",
+    "lead": "The top-two rule can adapt how it chooses between a pair of contested arms according to their sampling effort. Does that single-arm result carry over to identifying the full set of best arms?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi mathvariant=\"normal\">lim sup</mi><mo>⁡</mo></mrow><mrow><mi>δ</mi><mo>↓</mo><mn>0</mn></mrow></munder><mfrac><mrow><msub><mi mathvariant=\"double-struck\">E</mi><mi>θ</mi></msub><mo stretchy=\"false\">[</mo><msub><mi>τ</mi><mi>δ</mi></msub><mo stretchy=\"false\">]</mo></mrow><mrow><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo></mrow></mfrac><mo>≤</mo><mfrac><mn>1</mn><mrow><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>p</mi><mo>∈</mo><msub><mi mathvariant=\"normal\">Δ</mi><mi>K</mi></msub></mrow></munder><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mi>i</mi><mo>∈</mo><msup><mi>S</mi><mo>∗</mo></msup><mo separator=\"true\">,</mo><mi>j</mi><mo mathvariant=\"normal\">∉</mo><msup><mi>S</mi><mo>∗</mo></msup></mrow></munder><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>p</mi><mo separator=\"true\">,</mo><mi>θ</mi><mo stretchy=\"false\">)</mo></mrow></mfrac></mrow><annotation encoding=\"application/x-tex\">\\limsup_{\\delta\\downarrow0}\\frac{\\mathbb E_\\theta[\\tau_\\delta]}{\\log(1/\\delta)}\\le\\frac1{\\max_{p\\in\\Delta_K}\\min_{i\\in S^*,j\\notin S^*}C_{ij}(p,\\theta)}</annotation></semantics></math>",
+    "meaning": "Here S* is the true top-k set and Δ_K is the probability simplex. Fix α above one and a sufficiently large constant C=C(α,K) as in Wang et al. (2022), Lemma 4.1. The question concerns the expected stopping coefficient for every distinct-mean instance, with probability of correct termination at least 1−δ. The empirical top-set ties use arm index. Taking the lowest-index pair is an editorial instantiation of the arbitrary pair choice allowed by Algorithm 3.",
+    "page": 12,
+    "paper": "youinfoset",
+    "progress": [
+      {
+        "id": "FRL-350-E1",
+        "note": "The reciprocal of the maximin information quantity is the asymptotic fixed-confidence complexity for top-k identification. The optimal sampling allocation is unique.",
+        "page": 4,
+        "paper": "youinfoset",
+        "where": "Theorem 1 and Lemma 2"
+      },
+      {
+        "id": "FRL-350-E2",
+        "note": "The logarithmic threshold controls wrong recommendations at finite stopping for any sampling rule for general top-k. The FWGA tracking algorithm attains a stopping coefficient at most α times the information lower bound, with tunable α just above one.",
+        "page": 8,
+        "paper": "wangtopkearlier",
+        "where": "Lemma 4.1 and Theorem 4.2"
+      },
+      {
+        "id": "FRL-350-E3",
+        "note": "For one best arm, the proposed adaptive top-two selection rule attains the sharp expected sample coefficient with the logarithmic stopping rule.",
+        "page": 9,
+        "paper": "youinfoset",
+        "where": "Theorem 6, Gaussian best-arm identification"
+      },
+      {
+        "id": "FRL-350-E4",
+        "note": "The later operations-research article establishes strong convergence of TTTS-IDS allocations for Gaussian single-best-arm identification and supplies a sufficient condition for general pure-exploration queries. The top-k rule is evaluated numerically.",
+        "page": 22,
+        "paper": "dualdirected",
+        "where": "Theorem 5, Section 3.6; Section 5, pp. 25–26"
+      }
+    ],
+    "related": [
+      "FRL-143",
+      "FRL-315",
+      "FRL-347",
+      "FRL-348"
+    ],
+    "revision": 1,
+    "setup": "There are K independent Gaussian arms with known common variance σ², distinct unknown means θᵢ and target size k from 2 to K−1. Let pᵢ(t) and θ̂ᵢ(t) be empirical sampling proportions and means. Initialize with one observation per arm and independent flat priors. In TTTS-IDS draw a posterior top-k set S, then draw until a different set U appears. Take i∈S∖U and j∈U∖S by choosing the smallest index of each difference. Pull i with probability pⱼ(t)/(pᵢ(t)+pⱼ(t)) and j otherwise. Stop when t times the smallest Cᵢⱼ(p(t),θ̂(t)) across the empirical top-k set and its complement exceeds log(Ct^α/δ), α above one. Here Cᵢⱼ(p,θ)=(θᵢ−θⱼ)²pᵢpⱼ/[2σ²(pᵢ+pⱼ)], interpreted as zero when both proportions vanish. Recommend the empirical top-k set at stopping.",
+    "status": "Open question",
+    "tex": "\\limsup_{\\delta\\downarrow0}\\frac{\\mathbb E_\\theta[\\tau_\\delta]}{\\log(1/\\delta)}\\le\\frac1{\\max_{p\\in\\Delta_K}\\min_{i\\in S^*,j\\notin S^*}C_{ij}(p,\\theta)}",
+    "title": "Can information-directed top-two sampling attain the optimal best-set sample rate?",
+    "topic": "Exploration",
+    "where": "Section 6, Conclusion, extending Theorem 6 from k=1 to k larger than one",
+    "year": 2023
+  },
+  "source_versions": {
+    "dualdirected": "2025-05-27",
+    "wangtopkearlier": "2022-05-24",
+    "youinfoset": "2023-07-17"
+  },
+  "sources": {
+    "dualdirected": {
+      "authors": [
+        "Chao Qin",
+        "Wei You"
+      ],
+      "edition": "arXiv 2310.19319v3",
+      "pages": 68,
+      "sha256": "e90e77a7ed6c84f8f51ec8b2df4e377ca32c84e4e88e945d83546fcaccebd597",
+      "title": "Dual-Directed Algorithm Design for Efficient Pure Exploration",
+      "url": "https://arxiv.org/pdf/2310.19319v3",
+      "year": 2025
+    },
+    "wangtopkearlier": {
+      "authors": [
+        "Zihao Wang",
+        "Shuoguang Yang",
+        "Wei You"
+      ],
+      "edition": "arXiv 2205.12086v1",
+      "pages": 46,
+      "sha256": "166e9512d39d0d6efdf7d540ac86ee61086b09f42bf4b7dfe971147b58db84c2",
+      "title": "Optimality Conditions and Algorithms for Top-K Arm Identification",
+      "url": "https://arxiv.org/pdf/2205.12086v1",
+      "year": 2022
+    },
+    "youinfoset": {
+      "authors": [
+        "Wei You",
+        "Chao Qin",
+        "Zihao Wang",
+        "Shuoguang Yang"
+      ],
+      "edition": "arXiv 2205.12086v3 (COLT 2023 full version)",
+      "pages": 50,
+      "sha256": "d5875b54179bf56c92c3ac4adfc05cdc2fdc8f52056efaa6a5e4ebb9087662ee",
+      "title": "Information-Directed Selection for Top-Two Algorithms",
+      "url": "https://arxiv.org/pdf/2205.12086v3",
+      "year": 2023
+    }
+  }
+}

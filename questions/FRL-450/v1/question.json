@@ -1,0 +1,105 @@
+{
+  "context": {
+    "label": "Original conjecture · Komiyama, August 2022 preprint v2, Conjecture 8, p. 14",
+    "url": "https://arxiv.org/pdf/2202.05193v2#page=14"
+  },
+  "edition": "2026.15",
+  "posed": "2022-08-19",
+  "question": {
+    "boundary": "Replacing exact posterior optimization by a frequentist exploration rule or measuring only prior-averaged simple regret changes the question.",
+    "id": "FRL-450",
+    "lead": "An exact Bayesian learner minimizes its posterior expected loss after the final recommendation. At some instances with equally good suboptimal arms, its frequentist error cannot decay exponentially. Is that failure exceptional among mean vectors?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi mathvariant=\"normal\">lim inf</mi><mo>⁡</mo></mrow><mrow><mi>T</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mo>−</mo><mfrac><mn>1</mn><mi>T</mi></mfrac><mi>log</mi><mo>⁡</mo><msub><mi>R</mi><mi>μ</mi></msub><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo>&gt;</mo><mn>0</mn><mspace width=\"1em\"/><mtext>for Lebesgue-a.e. </mtext><mi>μ</mi><mo>∈</mo><msup><mi mathvariant=\"double-struck\">R</mi><mn>3</mn></msup></mrow><annotation encoding=\"application/x-tex\">\\liminf_{T\\to\\infty}-\\frac{1}{T}\\log R_\\mu(T)&gt;0\\quad\\text{for Lebesgue-a.e. }\\mu\\in\\mathbb R^3</annotation></semantics></math>",
+    "meaning": "Does this positive exponential rate hold at Lebesgue-almost every mean vector in the three-arm model used for the paper’s counterexample? The authors conjecture almost-everywhere exponential convergence under unspecified prior regularity. This specializes their question to the initialized flat-prior model and specifies Lebesgue measure and the sampling tie convention editorially. The exponent may depend on μ, each horizon has its own optimal policy, and −log 0=+∞.",
+    "page": 18,
+    "paper": "komiyamabayesopt",
+    "progress": [
+      {
+        "id": "FRL-450-E1",
+        "note": "For means (0,0,Δ) with positive Δ, every Bayes optimal policy has simple regret bounded below by a negative power of T along sufficiently large odd horizons. Thus its lower exponential rate is zero at these instances.",
+        "page": 10,
+        "paper": "komiyamabayesopt",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-450-E2",
+        "note": "With two arms and positive integer sample counts, choosing an arm with the smaller current count is an exact Bayes optimal sampling action. This gives a benchmark for the role of a third arm.",
+        "page": 29,
+        "paper": "komiyamabayesopt",
+        "where": "Lemma 17"
+      },
+      {
+        "id": "FRL-450-E3",
+        "note": "For Bernoulli arms and regular priors, a two-stage policy attains an O(1/T) prior-averaged simple-regret upper bound. This controls a Bayesian average rather than the rate at almost every fixed Gaussian instance.",
+        "page": 7,
+        "paper": "komiyamabayessimple",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-450-E4",
+        "note": "For regular priors on compact mean domains in exponential families, a two-stage strategy attains the exact leading constant of the optimal prior-averaged simple regret. This asymptotic optimality does not establish the fixed-instance rate of the exact finite-horizon Bayesian policy.",
+        "page": 20,
+        "paper": "katominimaxbayes",
+        "where": "Corollary 7.3"
+      }
+    ],
+    "related": [
+      "FRL-314",
+      "FRL-315",
+      "FRL-317",
+      "FRL-335"
+    ],
+    "revision": 1,
+    "setup": "Fix three arms with independent streams of i.i.d. N(μ_i,1) observations and unknown μ∈ℝ³. For each known integer horizon T≥3, observe each arm once in index order. Independent improper flat priors give the proper posterior product of N(μ̂_i(t),1/N_i(t)) after t≥3 observations, where N_i(t) counts pulls and μ̂_i(t) is the sample mean. At each subsequent posterior state choose an arm by exact backward induction over all remaining pulls, minimizing posterior expected terminal loss μ*−μ_{J_T}, where μ*=max_i μ_i. Recommend an arm J_T of maximal final posterior mean. Choose the smallest index among equally optimal sampling actions or recommendations. Define frequentist simple regret R_μ(T)=E_μ[μ*−μ_{J_T}] under the fixed actual means, including initialization.",
+    "status": "Conjecture",
+    "tex": "\\liminf_{T\\to\\infty}-\\frac{1}{T}\\log R_\\mu(T)>0\\quad\\text{for Lebesgue-a.e. }\\mu\\in\\mathbb R^3",
+    "title": "Does exact Bayesian best-arm search learn exponentially fast at almost every Gaussian instance?",
+    "topic": "Exploration",
+    "where": "Section 7, Conjecture 9",
+    "year": 2022
+  },
+  "source_versions": {
+    "katominimaxbayes": "2026-07-25",
+    "komiyamabayesopt": "2026-12-07",
+    "komiyamabayessimple": "2023-07-26"
+  },
+  "sources": {
+    "katominimaxbayes": {
+      "authors": [
+        "Masahiro Kato"
+      ],
+      "edition": "arXiv 2506.24007v6",
+      "pages": 123,
+      "sha256": "3bccc8c318bd24c4c17b8ceb4e3ecba690634275e7575d506429ae7b18b53010",
+      "title": "Minimax and Bayes Optimal Best-Arm Identification",
+      "url": "https://arxiv.org/pdf/2506.24007v6",
+      "year": 2026
+    },
+    "komiyamabayesopt": {
+      "authors": [
+        "Junpei Komiyama",
+        "Sarvesh Gharat"
+      ],
+      "edition": "arXiv 2202.05193v4",
+      "pages": 45,
+      "sha256": "590a7e0c726176a40e75dbd1cefa44c87c7e2910eb014a5ede42727c37f4e90d",
+      "title": "Suboptimal Frequentist Performance of the Bayes Optimal Algorithm in Best Arm Identification",
+      "url": "https://arxiv.org/pdf/2202.05193v4",
+      "year": 2026
+    },
+    "komiyamabayessimple": {
+      "authors": [
+        "Junpei Komiyama",
+        "Kaito Ariu",
+        "Masahiro Kato",
+        "Chao Qin"
+      ],
+      "edition": "arXiv 2111.09885v3",
+      "pages": 27,
+      "sha256": "f8fcd6059a306eb4713f294bbb38ffbab33248aa0bc7139c5ba8011d25f23bea",
+      "title": "Rate-optimal Bayesian Simple Regret in Best Arm Identification",
+      "url": "https://arxiv.org/pdf/2111.09885v3",
+      "year": 2023
+    }
+  }
+}

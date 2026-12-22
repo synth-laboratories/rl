@@ -1,0 +1,123 @@
+{
+  "context": {
+    "label": "Explicit fixed-instance and worst-case conjecture · June 2021 preprint, p. 14",
+    "url": "https://arxiv.org/pdf/2102.06385v3#page=14"
+  },
+  "edition": "2026.15",
+  "posed": "2021-06-23",
+  "question": {
+    "boundary": "Learning arbitrary per-arm reward and cost laws under bandit feedback is distinct from the model where each play reveals a common external factor.",
+    "id": "FRL-374",
+    "lead": "A bandit with finite resources learns arm rewards and resource consumption while spending its budget. The one-phase rule re-solves the remaining allocation after every observation without a separate identification phase.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>T</mi></msub><mo stretchy=\"false\">(</mo><mi>I</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msub><mi>O</mi><mi>I</mi></msub><mo stretchy=\"false\">(</mo><mi>log</mi><mo>⁡</mo><mi>T</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">R_T(I)=O_I(\\log T)</annotation></semantics></math>",
+    "meaning": "Let R_T(I) be expected regret against the optimal dynamic policy knowing the laws. Does there exist a fixed measurable rule selecting an optimistic LP maximizer at each round that makes the bound hold as T grows on every fixed instance I whose population LP, maximizing µ·x subject to Cx≤b1 and x≥0, has a unique optimum with equally many positive coordinates and binding constraints? This is the fixed-instance component of the authors’ joint conjecture. Use upper bound 1 and lower bound 0 for unobserved unknown entries and exact known entries. Select among maximizers allocating all remaining time, which the null arm permits and which ensures a nonzero allocation before the final round. The initialization, treatment of known entries and tie convention complete the pseudocode editorially.",
+    "page": 9,
+    "paper": "knapsackresolve",
+    "progress": [
+      {
+        "id": "FRL-374-E1",
+        "note": "An explicit identification phase followed by re-solving gives logarithmic regret for a fixed nondegenerate instance, with constants depending on LP gaps and conditioning.",
+        "page": 8,
+        "paper": "knapsackresolve",
+        "where": "Proposition 5"
+      },
+      {
+        "id": "FRL-374-E2",
+        "note": "PrunedUcbBwK attains logarithmic regret against a fixed-distribution benchmark in a best-arm optimal model with one resource besides time.",
+        "page": 5,
+        "paper": "knapsackworst",
+        "where": "Theorem 3.2"
+      },
+      {
+        "id": "FRL-374-E3",
+        "note": "A different re-solving rule gives logarithmic regular-instance regret and near-square-root worst-case regret when every non-null action reveals an independent sample of a shared external factor.",
+        "page": 9,
+        "paper": "contextknapsack",
+        "where": "Theorems 4.1 and 5.2"
+      },
+      {
+        "id": "FRL-374-E4",
+        "note": "The authors explicitly identify the original One Phase regret analysis as open, and implement a skipping adaptation for their own prefix-budget setting.",
+        "page": 16,
+        "paper": "anytimeknapsack",
+        "where": "Section 5, comparison algorithms"
+      }
+    ],
+    "related": [
+      "FRL-190",
+      "FRL-321",
+      "FRL-375",
+      "FRL-376"
+    ],
+    "revision": 1,
+    "setup": "There are m arms and d resources, including time, with known capacities bT for fixed b in (0,1] and known horizon T. Each arm yields independent draws from a fixed joint reward and cost law on [0,1]^(d+1), observed only when selected. Every arm costs b units of time. A known null arm has zero reward and zero other costs. End at T or when a play exceeds a capacity, excluding that play’s reward. At each round form componentwise reward upper and cost lower confidence bounds from clipped empirical intervals with radius sqrt(2 log T/n_i), where n_i counts previous pulls. Maximize optimistic reward over nonnegative allocations subject to the lower cost matrix and remaining capacities, using the known time costs exactly. Sample an arm in proportion to the maximizing allocation.",
+    "status": "Conjecture",
+    "tex": "R_T(I)=O_I(\\log T)",
+    "title": "Can a one-phase knapsack bandit attain logarithmic regret?",
+    "topic": "Exploration",
+    "where": "Section 6, Algorithm 2",
+    "year": 2021
+  },
+  "source_versions": {
+    "anytimeknapsack": "2026-10-09",
+    "contextknapsack": "2024-12",
+    "knapsackresolve": "2021-07",
+    "knapsackworst": "2021-12"
+  },
+  "sources": {
+    "anytimeknapsack": {
+      "authors": [
+        "Eray Can Elumar",
+        "Cem Tekin",
+        "Osman Yağan"
+      ],
+      "edition": "arXiv 2501.18560v2",
+      "pages": 28,
+      "sha256": "992c70956f206bf53facd89704476fe8cb3cb5330773a619c67a74967a10586d",
+      "title": "Bandits with Anytime Knapsacks",
+      "url": "https://arxiv.org/pdf/2501.18560v2",
+      "year": 2026
+    },
+    "contextknapsack": {
+      "authors": [
+        "Zhaohua Chen",
+        "Rui Ai",
+        "Mingwei Yang",
+        "Yuqi Pan",
+        "Chang Wang",
+        "Xiaotie Deng"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 47,
+      "sha256": "c5e2d73ccf480546e8d1f1ed03183018a5e87fe3776311c955876bb9637c0ae2",
+      "title": "Contextual Decision-Making with Knapsacks Beyond the Worst Case",
+      "url": "https://papers.nips.cc/paper_files/paper/2024/file/a0e1c2c40fc245b5fe7251ea33fbb045-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "knapsackresolve": {
+      "authors": [
+        "Xiaocheng Li",
+        "Chunlin Sun",
+        "Yinyu Ye"
+      ],
+      "edition": "ICML 2021",
+      "pages": 10,
+      "sha256": "a93bb7a1e5ecf385023673bdcb1de02c2854ccd7b8d6717b503263567d93bf0f",
+      "title": "The Symmetry between Arms and Knapsacks: A Primal-Dual Approach for Bandits with Knapsacks",
+      "url": "https://proceedings.mlr.press/v139/li21s/li21s.pdf",
+      "year": 2021
+    },
+    "knapsackworst": {
+      "authors": [
+        "Karthik Abinav Sankararaman",
+        "Aleksandrs Slivkins"
+      ],
+      "edition": "NeurIPS 2021",
+      "pages": 14,
+      "sha256": "b237cb1e00e7a2cf49f61c50b58479c5d855414c6fe984eaf9c78b564aae9681",
+      "title": "Bandits with Knapsacks beyond the Worst Case",
+      "url": "https://proceedings.neurips.cc/paper/2021/file/c3395dd46c34fa7fd8d729d8cf88b7a8-Paper.pdf",
+      "year": 2021
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "context": {
+    "label": "Earlier computational question · February 2026 preprint, p. 13",
+    "url": "https://arxiv.org/pdf/2602.09474v1#page=13"
+  },
+  "edition": "2026.15",
+  "posed": "2026-06-01",
+  "question": {
+    "boundary": "The contiguous block is supplied in advance, and the performance benchmark is a fixed Markov comparator rather than an unrestricted history-dependent comparator.",
+    "id": "FRL-433",
+    "lead": "If only a short consecutive segment of an episode has changing dynamics, statistical regret can depend exponentially on that segment's length without also growing exponentially in the number of states. Can the per-episode computation have the same advantage?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msubsup><mi>R</mi><mi>K</mi><mi mathvariant=\"script\">M</mi></msubsup><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><mi>H</mi><msqrt><mrow><mi>K</mi><msup><mi>S</mi><mn>3</mn></msup><msup><mi>A</mi><mrow><mi mathvariant=\"normal\">Λ</mi><mo>+</mo><mn>1</mn></mrow></msup></mrow></msqrt><mo>+</mo><msup><mi>H</mi><mn>3</mn></msup><msup><mi>S</mi><mn>2</mn></msup><mi>A</mi><mo>+</mo><msup><mi>H</mi><mn>2</mn></msup><mi>S</mi><msqrt><mrow><mi>A</mi><mi>K</mi></mrow></msqrt><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">R_K^{\\mathcal M}\\leq\\widetilde O(H\\sqrt{KS^3A^{\\Lambda+1}}+H^3S^2A+H^2S\\sqrt{AK})</annotation></semantics></math>",
+    "meaning": "Can an algorithm obtain this Markov-regret guarantee of Theorem 5.1 with probability at least 1−δ and total computational cost polynomial in S,H,K,A^Λ and 1/δ? Requiring advance commitment of the episode sequence and permitting polynomial dependence on inverse confidence make the adversary and computational conventions explicit. The rate may suppress logarithms of the parameters. Runtime should count planning, policy representation and policy execution.",
+    "page": 12,
+    "paper": "partialadversarial",
+    "progress": [
+      {
+        "id": "FRL-433-E1",
+        "note": "An algorithm meeting the displayed Markov-regret rate enumerates deterministic Markov sub-policies across the adversarial block.",
+        "page": 11,
+        "paper": "partialadversarial",
+        "where": "Theorem 5.1"
+      },
+      {
+        "id": "FRL-433-E2",
+        "note": "A different algorithm controls regret even against history-dependent policies, but its run time and regret can have exponential dependence on Λ through the number of states.",
+        "page": 8,
+        "paper": "partialadversarial",
+        "where": "Theorem 4.1"
+      },
+      {
+        "id": "FRL-433-E3",
+        "note": "With fully changing dynamics and only trajectory feedback, policy-based exploration gives a regret bound exponential in the horizon through the number of actions.",
+        "page": 21,
+        "paper": "partialadversarial",
+        "where": "Theorem A.4"
+      }
+    ],
+    "related": [
+      "FRL-287",
+      "FRL-084",
+      "FRL-313",
+      "FRL-384"
+    ],
+    "revision": 1,
+    "setup": "An agent plays K episodes of an H-step tabular MDP with S states, A actions and fixed start. Of H−1 transition steps, a known consecutive block has length Λ. Outside that block the unknown kernels may vary by stage but are fixed across episodes. Within the block the kernels may change arbitrarily between episodes. Losses in [0,1] may change at every stage between episodes. The sequence of kernels and loss tables is fixed in advance and unknown to the learner. At the start of each episode the learner specifies a randomized policy πₖ whose decisions may use the current trajectory prefix of states and actions. It sees only its trajectory states, actions, and their individual losses. Let Rᴹ_K sum the episode expected losses of the learner’s policies in the actual episode models minus the minimum such sum over one time-dependent randomized Markov policy used in every episode. Take 1≤Λ≤H−1 and A≥2.",
+    "status": "Open question",
+    "tex": "R_K^{\\mathcal M}\\leq\\widetilde O(H\\sqrt{KS^3A^{\\Lambda+1}}+H^3S^2A+H^2S\\sqrt{AK})",
+    "title": "Can a learner handle changing transition steps without enumerating every block policy?",
+    "topic": "Exploration",
+    "where": "Section 7, Computational considerations, second question, with Theorem 5.1",
+    "year": 2026
+  },
+  "source_versions": {
+    "partialadversarial": "2026-06-01"
+  },
+  "sources": {
+    "partialadversarial": {
+      "authors": [
+        "Ofir Schlisselberg",
+        "Tal Lancewicki",
+        "Yishay Mansour"
+      ],
+      "edition": "arXiv:2602.09474v2",
+      "pages": 75,
+      "sha256": "e451a034ada0d4c25e5760ea559263f381b96f4c80d302310b9b269aa4ec5ebc",
+      "title": "Online Learning in MDPs with Partially Adversarial Transitions and Losses",
+      "url": "https://arxiv.org/pdf/2602.09474v2",
+      "year": 2026
+    }
+  }
+}

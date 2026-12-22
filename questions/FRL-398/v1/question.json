@@ -1,0 +1,107 @@
+{
+  "context": {
+    "label": "Earlier general threshold direction · June 2025 preprint, p. 9",
+    "url": "https://arxiv.org/pdf/2506.18545v1#page=9"
+  },
+  "edition": "2026.15",
+  "posed": "2026-10-07",
+  "question": {
+    "boundary": "Allowing genuinely stochastic transitions introduces a separate dependence on the denominator of the transition probabilities.",
+    "id": "FRL-398",
+    "lead": "Even when moves are deterministic and rewards have only a few possible integer values, a small change in how the agent discounts the future can change which policy is exactly optimal. How severe can this sensitivity be as the number of states grows?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>F</mi><mi>W</mi></msub><mo stretchy=\"false\">(</mo><mi>n</mi><mo stretchy=\"false\">)</mo><mo>=</mo><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mi>M</mi></munder><mrow><mo fence=\"true\">[</mo><mo>−</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><msub><mi>α</mi><mrow><mi mathvariant=\"normal\">B</mi><mi mathvariant=\"normal\">W</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>M</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo fence=\"true\">]</mo></mrow></mrow><annotation encoding=\"application/x-tex\">F_W(n)=\\sup_M\\left[-\\log(1-\\alpha_{\\mathrm{BW}}(M))\\right]</annotation></semantics></math>",
+    "meaning": "Determine the sharp growth rate of the logarithm of the effective horizon needed to guarantee Blackwell optimality by a discounted solve. For fixed W, known examples yield a lower bound of order (n log n)^(1/3) along infinitely many state counts. The uniform upper bound is O(√n log n). The supremum and discount-factor formulation are editorial. The source uses the equivalent interest rate (1−α)/α.",
+    "page": 14,
+    "paper": "blackwellsharper",
+    "progress": [
+      {
+        "id": "FRL-398-E1",
+        "note": "For every fixed positive integer reward bound, the authors construct deterministic MDPs with thresholds approaching one at stretched-exponential speed in the state count along an infinite sequence.",
+        "page": 14,
+        "paper": "blackwellsharper",
+        "where": "Theorems 4.10–4.11"
+      },
+      {
+        "id": "FRL-398-E2",
+        "note": "For fixed W, multiplicity and root-separation bounds give a uniform O(√n log n) upper bound on the logarithmic effective horizon, even in deterministic perfect-information two-player games.",
+        "page": 21,
+        "paper": "blackwellsharper",
+        "where": "Corollary 5.20 and Theorem 5.22"
+      },
+      {
+        "id": "FRL-398-E3",
+        "note": "An earlier bounded-polynomial-multiplicity analysis already gave the O(√n log n) upper order in deterministic games with fixed rewards. Its conclusion calls for lower bounds on the threshold.",
+        "page": 4,
+        "paper": "blackwellgames",
+        "where": "Discussion following Theorem 1.5 and Table 1"
+      },
+      {
+        "id": "FRL-398-E4",
+        "note": "A general, input-size-dependent threshold bound makes exact Blackwell policy computation reducible to an ordinary discounted MDP solve for rational inputs.",
+        "page": 8,
+        "paper": "blackwellreduction",
+        "where": "Theorem 4.4"
+      }
+    ],
+    "related": [
+      "FRL-003",
+      "FRL-213",
+      "FRL-399",
+      "FRL-400"
+    ],
+    "revision": 1,
+    "setup": "Fix an integer W≥1. Consider fully known deterministic infinite-horizon MDPs M with n states, finite action sets, and integer one-step rewards of absolute value at most W. For α in [0,1), let Π*α be the stationary deterministic policies maximizing expected α-discounted reward from every state. A policy is Blackwell optimal if it belongs to Π*α for all α sufficiently close to one. Define αBW(M) as the smallest threshold such that for every α strictly above it, Π*α is precisely the set of Blackwell-optimal policies. Let F_W(n) be the supremum of −log(1−αBW(M)) over this class of models. W stays fixed as n tends to infinity. Optimality is exact and the threshold must account for ties.",
+    "status": "Open question",
+    "tex": "F_W(n)=\\sup_M\\left[-\\log(1-\\alpha_{\\mathrm{BW}}(M))\\right]",
+    "title": "How far ahead must a planner look to guarantee Blackwell optimality?",
+    "topic": "Planning",
+    "where": "Section 4.3.2, paragraph following Theorem 4.11",
+    "year": 2026
+  },
+  "source_versions": {
+    "blackwellgames": "2025-12",
+    "blackwellreduction": "2023-12",
+    "blackwellsharper": "2026-10-07"
+  },
+  "sources": {
+    "blackwellgames": {
+      "authors": [
+        "Stéphane Gaubert",
+        "Julien Grand-Clément",
+        "Ricardo D. Katz"
+      ],
+      "edition": "NeurIPS 2025",
+      "pages": 26,
+      "sha256": "e2c2b23b681f228b7f4a80779e39d7ca6743756daac299a15e5b88fd492af84c",
+      "title": "Thresholds for sensitive optimality and Blackwell optimality in stochastic games",
+      "url": "https://papers.neurips.cc/paper_files/paper/2025/file/a86d17b6cd70366d56ab48d2a05a4df1-Paper-Conference.pdf",
+      "year": 2025
+    },
+    "blackwellreduction": {
+      "authors": [
+        "Julien Grand-Clément",
+        "Marek Petrik"
+      ],
+      "edition": "NeurIPS 2023",
+      "pages": 20,
+      "sha256": "98a46bcba58f47f34d9f57545b6efb86e3ec9512bff23cc4da3855a8dae59287",
+      "title": "Reducing Blackwell and Average Optimality to Discounted MDPs via the Blackwell Discount Factor",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/a4e720ce31ccd8ba747d8863e1580fa8-Paper-Conference.pdf",
+      "year": 2023
+    },
+    "blackwellsharper": {
+      "authors": [
+        "Xavier Allamigeon",
+        "Stéphane Gaubert",
+        "Julien Grand-Clément",
+        "Ricardo Katz"
+      ],
+      "edition": "arXiv 2610.10295v1",
+      "pages": 30,
+      "sha256": "33397ae4796a498d402f1449626bc267c952b570c9ca8371098292a93384587c",
+      "title": "Sharper bounds on the thresholds for sensitive and Blackwell optimality",
+      "url": "https://arxiv.org/pdf/2610.10295v1",
+      "year": 2026
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "context": {
+    "label": "Earlier formulation · ICML 2023 workshop, p. 6, footnote 1",
+    "url": "https://openreview.net/pdf?id=LS95K4eGHL#page=6"
+  },
+  "edition": "2026.15",
+  "posed": "2023-07",
+  "question": {
+    "boundary": "Assuming a shared primitive transition law across all subgoals and known successful high-level transitions can remove part of the learning burden considered here.",
+    "id": "FRL-435",
+    "lead": "A high-level policy chooses subgoals while a low-level policy learns how to reach them. The authors ask for an episode bound governed by the harder of the two learning problems, although their published lower-bound argument leaves a gap.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mi>N</mi><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mfrac><mrow><mi mathvariant=\"normal\">∣</mi><msub><mi>A</mi><mi>h</mi></msub><mi mathvariant=\"normal\">∣</mi><mi>max</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><mi mathvariant=\"normal\">∣</mi><msub><mi>S</mi><mi>l</mi></msub><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"normal\">∣</mi><mi>A</mi><mi mathvariant=\"normal\">∣</mi><msubsup><mi>H</mi><mi>l</mi><mn>2</mn></msubsup><mo separator=\"true\">,</mo><mtext> </mtext><mi mathvariant=\"normal\">∣</mi><msub><mi>S</mi><mi>h</mi></msub><mi mathvariant=\"normal\">∣</mi><msubsup><mi>H</mi><mi>h</mi><mn>2</mn></msubsup><mo stretchy=\"false\">}</mo></mrow><msup><mi>ϵ</mi><mn>2</mn></msup></mfrac><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\mathbb E N= \\widetilde O\\!\\left(\\frac{|A_h|\\max\\{|S_l||A|H_l^2,\\ |S_h|H_h^2\\}}{\\epsilon^2}\\right)</annotation></semantics></math>",
+    "meaning": "For every fixed sufficiently small failure probability δ strictly positive, does one algorithm attain this bound on expected original episodes N until it stops and returns an ε-optimal hierarchical pair with probability at least 1−δ, uniformly over the stated class and ε in (0,1]? The authors ask for an algorithm matching the numerical benchmark in Theorem 3.1. Here the question is the attainability of that benchmark. Fixed confidence, stopping, normalized per-step rewards and comparison with the best deterministic hierarchical pair specify the editorial interpretation.",
+    "page": 10,
+    "paper": "hiergoalpac",
+    "progress": [
+      {
+        "id": "FRL-435-E1",
+        "note": "Theorem 3.1 states a lower-bound benchmark involving the larger of the low-level and high-level learning costs. Appendix A.1 uses two componentwise sufficient accuracy requirements; its inference of a general lower bound for the joint policy needs separate justification. The authors explicitly ask whether the stated numerical benchmark is achievable.",
+        "page": 6,
+        "paper": "hiergoalpac",
+        "where": "Theorem 3.1, Equation (3)"
+      },
+      {
+        "id": "FRL-435-E2",
+        "note": "Stationary Hierarchical Q-learning updates its high level from successful subepisodes. The paper tests the method but does not establish a matching episode guarantee.",
+        "page": 8,
+        "paper": "hiergoalpac",
+        "where": "Algorithm 1"
+      },
+      {
+        "id": "FRL-435-E3",
+        "note": "An optimistic low-level learner controls the regret of a joint hierarchy in a sparse-reward model with a known map of successful subgoals to next high-level states.",
+        "page": 7,
+        "paper": "optionpac",
+        "where": "Theorem 4.1"
+      },
+      {
+        "id": "FRL-435-E4",
+        "note": "HBPI-UCRL has explicit episode upper bounds with shared subproblem transitions and a regularity condition relating local optimality to high-level dynamics. Its authors distinguish their setting from the lower-bound model.",
+        "page": 7,
+        "paper": "jonsson",
+        "where": "Theorems 4.1–4.2; comparison on p. 8"
+      }
+    ],
+    "related": [
+      "FRL-039",
+      "FRL-122",
+      "FRL-402",
+      "FRL-436"
+    ],
+    "revision": 1,
+    "setup": "Use the goal-conditioned hierarchical decomposition in Section 2.2 of a finite episodic MDP, with unknown transitions, known goal rewards r(s,g) in [−a,b], a,b≥0, a+b≤1, and initial law p₀. As in Section 2.1, each step before reaching the designated terminal goal incurs a penalty and completion yields bonus b. An original episode stops at that goal or its horizon cap. Every state is determined by a pair in Sₗ×Sₕ. The high level chooses an attainable subgoal from the supplied high-level-state-dependent allowed subset of Aₕ; the low level sees the low-level state and subgoal, takes primitive actions in A, and executes until reaching the subgoal or its cap Hₗ. There are at most Hₕ high-level choices, H=HₕHₗ. Use the source's projected low-level dynamics, policy-dependent high-level kernel, reconstructed low-level reward rₗ=2r, and high-level reward given by the sum of the low-level subepisode rewards. The learner receives the decomposition and observes online episodes with feedback at both levels. It must return a deterministic hierarchical policy pair, allowing the respective local time arguments, within ε of the best such pair's expected original-episode return.",
+    "status": "Open question",
+    "tex": "\\mathbb E N= \\widetilde O\\!\\left(\\frac{|A_h|\\max\\{|S_l||A|H_l^2,\\ |S_h|H_h^2\\}}{\\epsilon^2}\\right)",
+    "title": "Can a goal-conditioned hierarchy attain the proposed episode rate?",
+    "topic": "Learning theory",
+    "where": "Section 6, open question (ii), and Section 3.1, footnote 1",
+    "year": 2023
+  },
+  "source_versions": {
+    "hiergoalpac": "2023-12",
+    "jonsson": "2026-07-31",
+    "optionpac": "2025-05"
+  },
+  "sources": {
+    "hiergoalpac": {
+      "authors": [
+        "Arnaud Robert",
+        "Ciara Pike-Burke",
+        "A. Aldo Faisal"
+      ],
+      "edition": "NeurIPS 2023",
+      "pages": 17,
+      "sha256": "4129f8d327295c0dbaa6a00ebd34a4d33121a87a1b271fe3d7bcf2c3c265a245",
+      "title": "Sample Complexity of Goal-Conditioned Hierarchical Reinforcement Learning",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/c5ed2c8acda8c3716b1b6f9c6c713aaa-Paper-Conference.pdf",
+      "year": 2023
+    },
+    "jonsson": {
+      "authors": [
+        "Anders Jonsson",
+        "Emilie Kaufmann",
+        "Gianmarco Tedeschi",
+        "Lorenzo Steccanella"
+      ],
+      "edition": "arXiv 2607.29294v1",
+      "pages": 35,
+      "sha256": "4854967ce4c84104cd4813caa90762f1a0324bc4533f413d6aade27de9a38ff9",
+      "title": "Sample Efficient Hierarchical Reinforcement Learning via Best Policy Identification",
+      "url": "https://arxiv.org/pdf/2607.29294v1",
+      "year": 2026
+    },
+    "optionpac": {
+      "authors": [
+        "Gianluca Drappo",
+        "Arnaud Robert",
+        "Marcello Restelli",
+        "Aldo A. Faisal",
+        "Alberto Maria Metelli",
+        "Ciara Pike-Burke"
+      ],
+      "edition": "AISTATS 2025 · PMLR 258",
+      "pages": 21,
+      "sha256": "1f60228a536579bdc3c51210c74383612cd7aa2a3afdd9ea48c0702004bbd53a",
+      "title": "Efficient Exploitation of Hierarchical Structure in Sparse Reward Reinforcement Learning",
+      "url": "https://raw.githubusercontent.com/mlresearch/v258/main/assets/drappo25a/drappo25a.pdf",
+      "year": 2025
+    }
+  }
+}

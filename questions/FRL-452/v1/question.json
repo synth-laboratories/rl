@@ -1,0 +1,122 @@
+{
+  "context": {
+    "label": "Original formulation · 2021 preprint, p. 34",
+    "url": "https://arxiv.org/pdf/2110.05740v1#page=34"
+  },
+  "edition": "2026.15",
+  "posed": "2021-10-12",
+  "question": {
+    "boundary": "Unrestricted real weights, freely rotating a repeated eigenspace, arbitrary handcrafted goal options, relearning for each combined reward, or requiring reachability from a fixed start change the target.",
+    "id": "FRL-452",
+    "lead": "An option keyboard combines intrinsic rewards of previously learned behaviors. How large a spectral library is needed so that for every state, some generated option with a nonempty initiation set specifies stopping there?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>k</mi><mo>∗</mo></msub><mo>=</mo><mi>min</mi><mo>⁡</mo><mrow><mo fence=\"true\">{</mo><mi mathvariant=\"normal\">∣</mi><mi>B</mi><mi mathvariant=\"normal\">∣</mi><mo>:</mo><mi mathvariant=\"normal\">∅</mi><mo mathvariant=\"normal\">≠</mo><mi>B</mi><mo>⊆</mo><mi>E</mi><mo separator=\"true\">,</mo><mtext> </mtext><munder><mo>⋃</mo><mrow><mi>w</mi><mo>∈</mo><mo stretchy=\"false\">{</mo><mo>−</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><msup><mo stretchy=\"false\">}</mo><mi>B</mi></msup><mo>:</mo><mtext> </mtext><mi>T</mi><mo stretchy=\"false\">(</mo><mi>B</mi><mo separator=\"true\">,</mo><mi>w</mi><mo stretchy=\"false\">)</mo><mo mathvariant=\"normal\">≠</mo><mi>S</mi></mrow></munder><mi>T</mi><mo stretchy=\"false\">(</mo><mi>B</mi><mo separator=\"true\">,</mo><mi>w</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>S</mi><mo fence=\"true\">}</mo></mrow></mrow><annotation encoding=\"application/x-tex\">k_*=\\min\\left\\{|B|:\\varnothing\\ne B\\subseteq E,\\ \\bigcup_{w\\in\\{-1,0,1\\}^{B}:\\,T(B,w)\\ne S}T(B,w)=S\\right\\}</annotation></semantics></math>",
+    "meaning": "Characterize the minimum k* and whether finite coverage is possible for every instance. As a worst-case benchmark, how does the largest finite k* grow with n at fixed γ? In the union the weight may differ by target state, but each option uses a fixed weight vector and all policies in B, including those with zero weight. The minimum is infinite if no B works. We count signed entries even if their policies coincide. The supplied normalized reversible basis, common discount, tie order, ternary experimental weights, exclusion of entirely stopping options and optimization over subsets specify a restricted editorial version of the authors’ question. Coverage is membership in the termination set of a generated option with nonempty initiation, regardless of whether a prescribed starting state can reach that set.",
+    "page": 40,
+    "paper": "machadotemporal",
+    "progress": [
+      {
+        "id": "FRL-452-E1",
+        "note": "In a finite MDP with discount below one, every eigenoption has a nonempty termination set. The theorem establishes nonemptiness for one eigenoption, leaving the minimum library for coverage by combinations undetermined.",
+        "page": 3,
+        "paper": "machadoeigenoptions",
+        "where": "Section 3, Theorem 3.1"
+      },
+      {
+        "id": "FRL-452-E2",
+        "note": "In a 100-state open room, ten basis eigenoptions terminating collectively in 16 states produced combinations whose termination sets covered 96 states using binary weights. Opposite directions from the same eigenvector cancel when combined with equal weight and do not count as a useful additional option.",
+        "page": 37,
+        "paper": "machadotemporal",
+        "where": "Section 9.1, Figure 18 and following discussion"
+      },
+      {
+        "id": "FRL-452-E3",
+        "note": "With exact base-policy optimization and meta-policy training as assumed in its proof, a behavior basis at most as large as a convex coverage set attains optimal control for linear reward tasks. Its freely chosen base policies and state-dependent weights do not give terminal-set coverage for fixed eigenoptions.",
+        "page": 6,
+        "paper": "alegrebehaviorbasis",
+        "where": "Theorem 4.3"
+      },
+      {
+        "id": "FRL-452-E4",
+        "note": "A Laplacian keyboard compares continuously parameterized policies with a signed spectral basis combined by generalized policy improvement. Its options use state rewards, a learned meta-policy and a fixed duration. State-dependent termination is left for future work.",
+        "page": 29,
+        "paper": "chandralaplacian",
+        "where": "Appendices F–G"
+      }
+    ],
+    "related": [
+      "FRL-157",
+      "FRL-265",
+      "FRL-279",
+      "FRL-435"
+    ],
+    "revision": 1,
+    "setup": "Consider a known MDP on n ≥ 2 states S with common finite nonempty primitive action set A, discount γ∈(0,1), and a reference policy inducing an irreducible, aperiodic, reversible matrix P. Fix a real eigenbasis of (I−γP)⁻¹ orthonormal for its stationary distribution. Let E contain both signed entries of each nonconstant basis vector. For e∈E fix a deterministic stationary statewise-optimal policy for rₑ(s,s′)=e(s′)−e(s) augmented by zero-reward stopping. Stop wins ties; primitive ties have a fixed order. For nonempty B⊆E, qᵢⱼ(s,a) is the expected γ-discounted rⱼ-return after taking primitive a then following base policy i until stop (or forever if it never stops). For w∈{−1,0,1}ᴮ, let T(B,w) be the states s where max over i∈B and a∈A of ∑ⱼ∈B wⱼqᵢⱼ(s,a)≤0.",
+    "status": "Open question",
+    "tex": "k_*=\\min\\left\\{|B|:\\varnothing\\ne B\\subseteq E,\\ \\bigcup_{w\\in\\{-1,0,1\\}^{B}:\\,T(B,w)\\ne S}T(B,w)=S\\right\\}",
+    "title": "How many eigenoptions suffice to cover every state with termination sets?",
+    "topic": "Successor representations",
+    "where": "Section 9.3, A Big Picture View of Combining Eigenoptions with the Option Keyboard, second paragraph",
+    "year": 2021
+  },
+  "source_versions": {
+    "alegrebehaviorbasis": "2025-11-13",
+    "chandralaplacian": "2026-11-27",
+    "machadoeigenoptions": "2017-08",
+    "machadotemporal": "2023-02"
+  },
+  "sources": {
+    "alegrebehaviorbasis": {
+      "authors": [
+        "Lucas N. Alegre",
+        "Ana L. C. Bazzan",
+        "André Barreto",
+        "Bruno C. da Silva"
+      ],
+      "edition": "NeurIPS 2025, arXiv 2505.00787v2",
+      "pages": 28,
+      "sha256": "21e1648bd08653ad1a88fe16087929af02bffa69454797ffed17951c072308c6",
+      "title": "Constructing an Optimal Behavior Basis for the Option Keyboard",
+      "url": "https://arxiv.org/pdf/2505.00787v2",
+      "year": 2025
+    },
+    "chandralaplacian": {
+      "authors": [
+        "Siddarth Chandrasekar",
+        "Marlos C. Machado"
+      ],
+      "edition": "arXiv 2602.07730v3",
+      "pages": 31,
+      "sha256": "268c26a4c988fc08464f7a66acc43426e9146e8c5f76c84eb14645d4348ce3fa",
+      "title": "The Laplacian Keyboard: Beyond the Linear Span",
+      "url": "https://arxiv.org/pdf/2602.07730v3",
+      "year": 2026
+    },
+    "machadoeigenoptions": {
+      "authors": [
+        "Marlos C. Machado",
+        "Marc G. Bellemare",
+        "Michael Bowling"
+      ],
+      "edition": "ICML 2017, PMLR 70:2295–2304",
+      "pages": 10,
+      "sha256": "9a24630e96d1dfa64c5359d8eaa5f2d99c28f2043bab66233c4cff73ce21681b",
+      "title": "A Laplacian Framework for Option Discovery in Reinforcement Learning",
+      "url": "https://proceedings.mlr.press/v70/machado17a/machado17a.pdf",
+      "year": 2017
+    },
+    "machadotemporal": {
+      "authors": [
+        "Marlos C. Machado",
+        "André Barreto",
+        "Doina Precup",
+        "Michael Bowling"
+      ],
+      "edition": "JMLR 24(80), 2023",
+      "pages": 69,
+      "sha256": "a1b0004c142d5224b49800d2286732619ff87aa54bd0384d60f9590187746ae1",
+      "title": "Temporal Abstraction in Reinforcement Learning with the Successor Representation",
+      "url": "https://jmlr.org/papers/volume24/21-1213/21-1213.pdf",
+      "year": 2023
+    }
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "context": {
+    "label": "Original formulation · January 2024 preprint, p. 11",
+    "url": "https://arxiv.org/pdf/2401.12216v1#page=11"
+  },
+  "edition": "2026.15",
+  "posed": "2024-01-22",
+  "question": {
+    "boundary": "Providing samples from the covering distributions, changing to all-policy coverage, or replacing the coverage coefficient by a Bellman-rank assumption changes the problem.",
+    "id": "FRL-389",
+    "lead": "Small errors in approximating Bellman backups can accumulate over a long episode. Researchers conjecture that the resulting regret must grow linearly with the horizon even when all the greedy policies in the supplied class have good coverage.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mrow><mi mathvariant=\"normal\">Reg</mi><mo>⁡</mo></mrow><mi>T</mi></msub><mo>≤</mo><mi>b</mi><mo stretchy=\"false\">(</mo><mi>H</mi><mo stretchy=\"false\">)</mo><msub><mi>ε</mi><mi mathvariant=\"normal\">∞</mi></msub><mi>T</mi><mo>+</mo><mi>p</mi><mo stretchy=\"false\">(</mo><mi>C</mi><mo separator=\"true\">,</mo><mi>H</mi><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">∣</mi><mi>F</mi><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mi>r</mi><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi>b</mi><mo stretchy=\"false\">(</mo><mi>H</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>o</mi><mo stretchy=\"false\">(</mo><mi>H</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mtext> </mtext><mi>r</mi><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>o</mi><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\operatorname{Reg}_T\\le b(H)\\varepsilon_\\infty T+p(C,H,\\log(|F|/\\delta))r(T),\\quad b(H)=o(H),\\ r(T)=o(T)</annotation></semantics></math>",
+    "meaning": "Does there exist a learner that satisfies this bound with probability at least 1−δ uniformly over the stated models, with ε∞∈[0,1/H], T≥1 and δ∈(0,1)? Here p is a fixed polynomial and b and r are nonnegative functions independent of the instance and of all other parameters. The learner may know ε∞ and C, and may deploy policies outside Π. It has no reference-distribution samples. Regret sums episode value gaps to a true optimal policy. The uniform little-o formulation and the small-error regime make the authors’ proposed necessity of the horizon factor explicit as an editorial convention. The authors conjecture a negative answer.",
+    "page": 13,
+    "paper": "covariateshift",
+    "progress": [
+      {
+        "id": "FRL-389-E1",
+        "note": "GOLF.DBR achieves regret of order ε∞HT plus H√(C_cov T log(TH|F|/δ) log T), with high probability. The approximation penalty is independent of the coverage coefficient.",
+        "page": 13,
+        "paper": "covariateshift",
+        "where": "Theorem 4.2"
+      },
+      {
+        "id": "FRL-389-E2",
+        "note": "Exact Bellman completeness and realizability under the same coverability notion suffice for the corresponding statistical regret bound without a misspecification term.",
+        "page": 6,
+        "paper": "coverage",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-389-E3",
+        "note": "Approximating linear bandit rewards in sup norm can require exponentially many noiseless queries to achieve accuracy comparable to the approximation error. Relaxing accuracy by a square-root dimension factor permits O(d log log d) queries. This result gives no lower bound with a fixed policy coverability coefficient.",
+        "page": 3,
+        "paper": "featureapproxbandit",
+        "where": "Corollary 3.3 and Proposition 4.2"
+      },
+      {
+        "id": "FRL-389-E4",
+        "note": "In offline linear reinforcement learning with a covered linear-policy comparator, expected suboptimality can have order √ε_BE even with horizon and dimension two. That result requires passive data and a different coverage criterion.",
+        "page": 10,
+        "paper": "inherent",
+        "where": "Theorem 4.1"
+      }
+    ],
+    "related": [
+      "FRL-001",
+      "FRL-018",
+      "FRL-390",
+      "FRL-391"
+    ],
+    "revision": 1,
+    "setup": "Consider an unknown finite H-stage MDP with a fixed start, stage-dependent transitions and deterministic nonnegative rewards totaling at most one per episode. The learner receives a nonempty finite product action-value class F=F₁×⋯×F_H of [0,1]-valued functions, with F_{H+1}={0}. For each stage and each g∈F_{h+1}, the optimal Bellman backup T_hg=R_h+P_h(max_a g) is within ε∞ in sup norm of some member of F_h. There is also one chain in F with every successive Bellman residual at most ε∞. Let Π contain the greedy policies induced by F, using a fixed tie rule. Assume C_cov=inf_μ max_{h,π∈Π}‖d_h^π/μ_h‖∞≤C, where d_h^π is the stage occupancy and each μ_h a distribution on state-action pairs. The learner sees ordinary trajectories with step rewards.",
+    "status": "Conjecture",
+    "tex": "\\operatorname{Reg}_T\\le b(H)\\varepsilon_\\infty T+p(C,H,\\log(|F|/\\delta))r(T),\\quad b(H)=o(H),\\ r(T)=o(T)",
+    "title": "Can online reinforcement learning avoid a linear horizon penalty for model misspecification?",
+    "topic": "Learning theory",
+    "where": "Section 4.2, footnote 8",
+    "year": 2024
+  },
+  "source_versions": {
+    "covariateshift": "2024-06",
+    "coverage": "2022-10-09",
+    "featureapproxbandit": "2020-07",
+    "inherent": "2024-08"
+  },
+  "sources": {
+    "covariateshift": {
+      "authors": [
+        "Philip Amortila",
+        "Tongyi Cao",
+        "Akshay Krishnamurthy"
+      ],
+      "edition": "COLT 2024",
+      "pages": 31,
+      "sha256": "3f26f5b45d64528c08cfecb513ad1b1ea49ba8e7dbe99a90c74334ff96e661dc",
+      "title": "Mitigating Covariate Shift in Misspecified Regression with Applications to Reinforcement Learning",
+      "url": "https://proceedings.mlr.press/v247/amortila24a/amortila24a.pdf",
+      "year": 2024
+    },
+    "coverage": {
+      "authors": [
+        "Tengyang Xie",
+        "Dylan J. Foster",
+        "Yu Bai",
+        "Nan Jiang",
+        "Sham M. Kakade"
+      ],
+      "edition": "arXiv 2210.04157v1",
+      "pages": 44,
+      "sha256": "c0c2963d61cff608d5564a1587fefe7bfa46c0e45746113f70d453318d9056d2",
+      "title": "The Role of Coverage in Online Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2210.04157v1",
+      "year": 2022
+    },
+    "featureapproxbandit": {
+      "authors": [
+        "Tor Lattimore",
+        "Csaba Szepesvári",
+        "Gellért Weisz"
+      ],
+      "edition": "ICML 2020",
+      "pages": 9,
+      "sha256": "e7311ae0769bcd4a0e55adf550a9fe2660cb356774e43bf44afb6b95adbaf42c",
+      "title": "Learning with Good Feature Representations in Bandits and in RL with a Generative Model",
+      "url": "https://proceedings.mlr.press/v119/lattimore20a/lattimore20a.pdf",
+      "year": 2020
+    },
+    "inherent": {
+      "authors": [
+        "Noah Golowich",
+        "Ankur Moitra"
+      ],
+      "edition": "Reinforcement Learning Journal 1",
+      "pages": 40,
+      "sha256": "fdb7b8656fee1000879a7f8f804bfe01f0fced59015674e83809033388478834",
+      "title": "The Role of Inherent Bellman Error in Offline Reinforcement Learning with Linear Function Approximation",
+      "url": "https://rlj.cs.umass.edu/2024/papers/RLJ_RLC_2024_38.pdf",
+      "year": 2024
+    }
+  }
+}

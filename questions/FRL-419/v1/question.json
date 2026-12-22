@@ -1,0 +1,92 @@
+{
+  "edition": "2026.15",
+  "posed": "2026-10-19",
+  "question": {
+    "boundary": "The model uses independently chosen state-action transition rows, observation-only strategic histories and a unary horizon. Coupling rows, imposing full action-history recall or allowing only a single initial model choice changes the problem.",
+    "id": "FRL-419",
+    "lead": "When an adversary chooses one of finitely many models for the whole episode, exact planning admits a polynomial-space algorithm with a unary horizon. What is the complexity when an adversarial environment can choose transition probabilities anew after each action?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mi>σ</mi></munder><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mi>π</mi></munder><msup><mi mathvariant=\"double-struck\">E</mi><mrow><mi>σ</mi><mo separator=\"true\">,</mo><mi>π</mi></mrow></msup><mrow><mo fence=\"true\">[</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow></munderover><mi>r</mi><mo stretchy=\"false\">(</mo><msub><mi>s</mi><mi>t</mi></msub><mo separator=\"true\">,</mo><msub><mi>a</mi><mi>t</mi></msub><mo separator=\"true\">,</mo><msub><mi>s</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy=\"false\">)</mo><mo fence=\"true\">]</mo></mrow><mo>≥</mo><mi>c</mi></mrow><annotation encoding=\"application/x-tex\">\\sup_{\\sigma}\\inf_{\\pi} \\mathbb E^{\\sigma,\\pi}\\left[\\sum_{t=0}^{N-1} r(s_t,a_t,s_{t+1})\\right]\\ge c</annotation></semantics></math>",
+    "meaning": "Given a rational threshold c and horizon N, is deciding the displayed inequality PSPACE-complete, meaning complete for the class of problems decidable in polynomial space under polynomial-time reductions? The authors ask for the exact complexity beyond PSPACE-hardness. The expectation criterion, non-strict threshold, and unary encoding of N explicitly select the ordinary finite-horizon case. Other numeric input data are encoded in binary. Complexity is measured in the length of the complete model description, horizon and threshold.",
+    "page": 14,
+    "paper": "robustrewards",
+    "progress": [
+      {
+        "id": "FRL-419-E1",
+        "note": "The finite-horizon non-strict expected-reward threshold is PSPACE-hard already for ordinary partially observable models, recovered here by giving each state-action pair a singleton uncertainty set. The reduction uses a polynomial horizon.",
+        "page": 12,
+        "paper": "robustrewards",
+        "where": "Theorem 2, with Appendix C.3 on p. 39"
+      },
+      {
+        "id": "FRL-419-E2",
+        "note": "The exact threshold is decidable by representing both players’ finite observation-history strategy tables in a sentence over the real numbers. These tables are explicitly expanded with no matching polynomial-space bound in the original model size.",
+        "page": 13,
+        "paper": "robustrewards",
+        "where": "Proposition 1(a), expectation case, with Appendix C.6 on pp. 43–46"
+      },
+      {
+        "id": "FRL-419-E3",
+        "note": "The authors obtain logarithmic-space reductions in both directions between this robust model and their alternating-control stochastic games, using state-indexed prescriptions for the minimizing player. The reductions preserve the finite-horizon total-reward law, with the forward construction doubling the horizon.",
+        "page": 9,
+        "paper": "robustrewards",
+        "where": "Theorem 1, pp. 9–10"
+      },
+      {
+        "id": "FRL-419-E4",
+        "note": "The exact unary-horizon threshold is PSPACE-complete in a multi-environment model where the adversary chooses the initial state once and all subsequent dynamics are fixed. There the agent’s strategy can remember its actions. The authors identify the extension to an opponent acting in each round as open.",
+        "page": 7,
+        "paper": "binaryhorizon",
+        "where": "Theorem 1, with model on pp. 3–5 and open direction on p. 3"
+      }
+    ],
+    "related": [
+      "FRL-208",
+      "FRL-244",
+      "FRL-417",
+      "FRL-418"
+    ],
+    "revision": 1,
+    "setup": "The input gives finite state and action sets, a specified starting state s₀, separate deterministic state-to-observation maps for the agent and environment, and rational transition rewards r(s,a,s′). For every state-action pair, it lists the rational vertices of a nonempty polytope of successor distributions. Admissible transition kernels form the product of these polytopes. At step t the agent draws an action from a distribution prescribed by the sequence of its own observations. The environment selects a new complete kernel using its own observation sequence and the agent’s current action. The selected kernel may prescribe distinct rows for states with the same observation. Sample sₜ₊₁ from the row for the actual state and action. Past actions and rewards enter either strategy only insofar as encoded by its observation sequence.",
+    "status": "Open question",
+    "tex": "\\sup_{\\sigma}\\inf_{\\pi} \\mathbb E^{\\sigma,\\pi}\\left[\\sum_{t=0}^{N-1} r(s_t,a_t,s_{t+1})\\right]\\ge c",
+    "title": "Can robust planning with hidden states and changing transitions use polynomial space?",
+    "topic": "Partial observability",
+    "where": "Section 7, first open problem, with Sections 2.1 and 3 on pp. 3–6",
+    "year": 2026
+  },
+  "source_versions": {
+    "binaryhorizon": "2026-11-13",
+    "robustrewards": "2026-10-19"
+  },
+  "sources": {
+    "binaryhorizon": {
+      "authors": [
+        "Léonard Brice",
+        "Filip Cano",
+        "Krishnendu Chatterjee",
+        "Thomas A. Henzinger",
+        "Stefanie Muroya"
+      ],
+      "edition": "NeurIPS 2026 · arXiv 2605.07537v2",
+      "pages": 33,
+      "sha256": "53b58c01b8ea41c6e44e08281a4450afe71f62f713d718b39c831b1d57829550",
+      "title": "Multi-Environment POMDPs with Finite-Horizon Objectives",
+      "url": "https://arxiv.org/pdf/2605.07537v2",
+      "year": 2026
+    },
+    "robustrewards": {
+      "authors": [
+        "Durgam Latha",
+        "Dion Reji",
+        "Đorđe Žikelić",
+        "Shankaranarayanan Krishna"
+      ],
+      "edition": "arXiv 2610.26568v1",
+      "pages": 51,
+      "sha256": "92681c31e98a9842e1a1805dae9d5ac6733b62dac5282f7c4e64ab83675090eb",
+      "title": "Reward Objectives for Robust (PO)MDPs: A Law-Preserving Equivalence with (Partially Observable) Games",
+      "url": "https://arxiv.org/pdf/2610.26568v1",
+      "year": 2026
+    }
+  }
+}

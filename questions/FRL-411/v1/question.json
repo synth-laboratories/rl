@@ -1,0 +1,103 @@
+{
+  "context": {
+    "label": "Original formulation · February 2022 preprint, p. 12",
+    "url": "https://arxiv.org/pdf/2202.10997v1#page=12"
+  },
+  "edition": "2026.15",
+  "posed": "2022-02-22",
+  "question": {
+    "boundary": "Infinite latent outcome spaces or the ordinary best-in-hindsight regret criterion lead to different classification problems.",
+    "id": "FRL-411",
+    "lead": "When observations cannot distinguish outcomes that require different decisions, the usual best-in-hindsight benchmark can be impossible. A benchmark based on the information obtainable from feedback reveals finer learning rates even in finite games.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>T</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mfrac><mrow><mi>log</mi><mo>⁡</mo><msubsup><mi>R</mi><mi>T</mi><mo>∗</mo></msubsup></mrow><mrow><mi>log</mi><mo>⁡</mo><mi>T</mi></mrow></mfrac><mo>∈</mo><mo stretchy=\"false\">{</mo><mn>0</mn><mo separator=\"true\">,</mo><mstyle displaystyle=\"false\" scriptlevel=\"0\"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy=\"false\">}</mo><mo>∪</mo><mrow><mo fence=\"true\">{</mo><mfrac><msup><mn>2</mn><mi>i</mi></msup><mrow><msup><mn>2</mn><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>−</mo><mn>1</mn></mrow></mfrac><mo>:</mo><mi>i</mi><mo>=</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mo>…</mo><mo fence=\"true\">}</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\lim_{T\\to\\infty}\\frac{\\log R_T^*}{\\log T}\\in \\{0,\\tfrac12\\}\\cup\\left\\{\\frac{2^i}{2^{i+1}-1}:i=1,2,\\ldots\\right\\}</annotation></semantics></math>",
+    "meaning": "Lattimore conjectures that for every fixed finite Rustichini game this limit exists and belongs to the displayed list, including 2/3, 4/7 and 8/15. For an identically zero-regret game the displayed exponent is defined to be 0. The question otherwise uses the ordinary logarithm of minimax regret. Equation (2) and the analysis in Appendix E evaluate the regret at the learner’s action distribution pₜ.",
+    "page": 12,
+    "paper": "partialmonitoringinf",
+    "progress": [
+      {
+        "id": "FRL-411-E1",
+        "note": "For ordinary regret against the best action in hindsight, finite partial monitoring has four possible regimes with regret zero, square-root, two-thirds-power or linear in the horizon.",
+        "page": 8,
+        "paper": "partialclassical",
+        "where": "Theorem 9"
+      },
+      {
+        "id": "FRL-411-E2",
+        "note": "Approachability with partial monitoring provides a general upper bound of order T^(2/3) on cumulative Rustichini regret, as discussed in Lattimore’s 2022 paper.",
+        "page": 7,
+        "paper": "kwonapproachability",
+        "where": "Theorem 4.1"
+      },
+      {
+        "id": "FRL-411-E3",
+        "note": "A generalized information ratio determines the upper limiting exponent of minimax regret for each finite Rustichini game. The theorem does not classify which exponents occur.",
+        "page": 5,
+        "paper": "partialmonitoringinf",
+        "where": "Theorem 3"
+      },
+      {
+        "id": "FRL-411-E4",
+        "note": "One finite example has Rustichini minimax regret with upper limiting exponent 4/7, beyond the ordinary finite-game classification.",
+        "page": 11,
+        "paper": "partialmonitoringinf",
+        "where": "Theorem 9"
+      }
+    ],
+    "related": [
+      "FRL-109",
+      "FRL-167",
+      "FRL-410",
+      "FRL-412"
+    ],
+    "revision": 1,
+    "setup": "Fix a finite partial monitoring game with k actions, finite latent outcomes Z, known losses L(a,z) in [0,1] and known signals S(a,z). An oblivious adversary fixes distributions x₁,…,x_T on Z. At round t the learner chooses pₜ from past actions and signals, draws aₜ from pₜ and observes S(aₜ,zₜ), where zₜ is independently drawn from xₜ. Write x∼y if S(a,z) has the same law under x and y for every action a. Let V(p,x)=max_{y∼x} E[L(a,z)] for independent a∼p and z∼y, and V*(x)=min_p V(p,x). Let R_T* be the infimum over learners of the supremum over x₁,…,x_T of E[Σₜ V(pₜ,xₜ)]−T V*((Σₜ xₜ)/T). The game is fixed as T grows.",
+    "status": "Conjecture",
+    "tex": "\\lim_{T\\to\\infty}\\frac{\\log R_T^*}{\\log T}\\in \\{0,\\tfrac12\\}\\cup\\left\\{\\frac{2^i}{2^{i+1}-1}:i=1,2,\\ldots\\right\\}",
+    "title": "Which regret exponents can finite games have under Rustichini’s benchmark?",
+    "topic": "Learning theory",
+    "where": "Section 6, Classification of finite Rustichini games",
+    "year": 2022
+  },
+  "source_versions": {
+    "kwonapproachability": "2017-04",
+    "partialclassical": "2019-06",
+    "partialmonitoringinf": "2022-07"
+  },
+  "sources": {
+    "kwonapproachability": {
+      "authors": [
+        "Joon Kwon",
+        "Vianney Perchet"
+      ],
+      "edition": "AISTATS 2017",
+      "pages": 10,
+      "sha256": "072aeb206e62340129894dabb8387daf30c829ccd168cacb30c1d4ad9b7df5cd",
+      "title": "Online Learning and Blackwell Approachability with Partial Monitoring: Optimal Convergence Rates",
+      "url": "https://proceedings.mlr.press/v54/kwon17a/kwon17a.pdf",
+      "year": 2017
+    },
+    "partialclassical": {
+      "authors": [
+        "Tor Lattimore",
+        "Csaba Szepesvári"
+      ],
+      "edition": "COLT 2019",
+      "pages": 29,
+      "sha256": "16c7adbb2ae3b9cf9a72ddbd2a340db4b45b753cd4d89a36c6c1fe224c8def79",
+      "title": "An Information-Theoretic Approach to Minimax Regret in Partial Monitoring",
+      "url": "https://proceedings.mlr.press/v99/lattimore19a/lattimore19a.pdf",
+      "year": 2019
+    },
+    "partialmonitoringinf": {
+      "authors": [
+        "Tor Lattimore"
+      ],
+      "edition": "COLT 2022",
+      "pages": 29,
+      "sha256": "28e33f27fe4f451f011d9a0e919a92bcce2669d0b7a54e30a94e282832883a2c",
+      "title": "Minimax Regret for Partial Monitoring: Infinite Outcomes and Rustichini’s Regret",
+      "url": "https://proceedings.mlr.press/v178/lattimore22a/lattimore22a.pdf",
+      "year": 2022
+    }
+  }
+}

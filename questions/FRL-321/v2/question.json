@@ -1,0 +1,96 @@
+{
+  "context": {
+    "label": "Earlier explicit question · June 2020 preprint, p. 11",
+    "url": "https://arxiv.org/pdf/2003.01803v2#page=11"
+  },
+  "edition": "2026.15",
+  "posed": "2020-06-22",
+  "question": {
+    "boundary": "The algorithm must keep clipped Gaussian scores at every adaptive pull. Adding an exploitation mixture or replacing the sampling distribution gives a different procedure.",
+    "id": "FRL-321",
+    "lead": "Clipping Gaussian exploration scores can keep worst-case regret low. A fixed amount of extra sampling variance then sacrifices the exact long-run regret constant.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>μ</mi></msub><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>O</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msqrt><mrow><mi>K</mi><mi>T</mi></mrow></msqrt><mo>+</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi mathvariant=\"normal\">Δ</mi><mi>i</mi></msub><mo fence=\"true\">)</mo></mrow><mo separator=\"true\">,</mo><mspace width=\"2em\"/><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>T</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mfrac><mrow><msub><mi>R</mi><mi>μ</mi></msub><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo></mrow><mrow><mi>log</mi><mo>⁡</mo><mi>T</mi></mrow></mfrac><mo>=</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>:</mo><msub><mi mathvariant=\"normal\">Δ</mi><mi>i</mi></msub><mo>&gt;</mo><mn>0</mn></mrow></munder><mfrac><mn>2</mn><msub><mi mathvariant=\"normal\">Δ</mi><mi>i</mi></msub></mfrac></mrow><annotation encoding=\"application/x-tex\">R_\\mu(T)=O\\!\\left(\\sqrt{KT}+\\sum_i\\Delta_i\\right),\\qquad\\lim_{T\\to\\infty}\\frac{R_\\mu(T)}{\\log T}=\\sum_{i:\\Delta_i&gt;0}\\frac{2}{\\Delta_i}</annotation></semantics></math>",
+    "meaning": "Does there exist a universal α and a single such schedule ρ(K,T) with a uniform constant in the first inequality across K, T and mean vectors, and with the second limit holding at every fixed K and mean vector? The initial gap sum accounts for sampling each arm once. The restriction on α, budget-dependent tuning, inclusion of the boundary ρ=1 discussed in Lemma 5 and fixed tie rule specify an editorial version of the authors’ question about their clipped Gaussian scores.",
+    "page": 9,
+    "paper": "motsclipped",
+    "progress": [
+      {
+        "id": "FRL-321-E1",
+        "note": "With fixed ρ in (1/2,1), Theorem 1 gives the minimax rate up to initialization. Theorem 2 states a long-run regret coefficient equal to the optimal Gaussian coefficient divided by ρ. Its proof gives the upper bound. A matching lower bound needs a separate argument.",
+        "page": 4,
+        "paper": "motsclipped",
+        "where": "Theorems 1–2"
+      },
+      {
+        "id": "FRL-321-E2",
+        "note": "For sufficiently large budgets, a schedule ρ approaching one recovers the exact Gaussian asymptotic coefficient, with an additional iterated-logarithmic factor in the finite-time guarantee.",
+        "page": 4,
+        "paper": "motsclipped",
+        "where": "Theorem 3"
+      },
+      {
+        "id": "FRL-321-E3",
+        "note": "MOTS-J simultaneously meets both targets in Gaussian bandits by using a different, clipped two-sided Rayleigh score.",
+        "page": 5,
+        "paper": "motsclipped",
+        "where": "Theorem 4"
+      },
+      {
+        "id": "FRL-321-E4",
+        "note": "Choosing the empirical mean instead of a posterior draw independently for each arm with probability 1−1/K attains both minimax and asymptotic optimality in Gaussian bandits.",
+        "page": 4,
+        "paper": "lessexploration",
+        "where": "Theorem 2.1 and Remark 2.3"
+      }
+    ],
+    "related": [
+      "FRL-144",
+      "FRL-319",
+      "FRL-320",
+      "FRL-329"
+    ],
+    "revision": 2,
+    "setup": "Consider K independent unit-variance Gaussian arms, with K at least two, independent draws upon repeated pulls and unknown real means μᵢ having a unique maximum μ*. Let Δᵢ=μ*−μᵢ. Use the original MOTS algorithm with known horizon T of at least K. Sample each arm once. Subsequently, for arm i with current empirical mean mᵢ and count nᵢ, draw Xᵢ independently from N(mᵢ,1/(ρnᵢ)). Play an arm maximizing the smaller of Xᵢ and mᵢ+√[(α/nᵢ)log₊(T/(Knᵢ))], where log₊(x)=max(0,log x). Break ties using a fixed rule. Set a universal α of at least four and choose ρ=ρ(K,T) in (1/2,1] before the run using only K and T. Let Rμ(T) be cumulative expected regret, including initialization.",
+    "status": "Open question",
+    "tex": "R_\\mu(T)=O\\!\\left(\\sqrt{KT}+\\sum_i\\Delta_i\\right),\\qquad\\lim_{T\\to\\infty}\\frac{R_\\mu(T)}{\\log T}=\\sum_{i:\\Delta_i>0}\\frac{2}{\\Delta_i}",
+    "title": "Can clipped Gaussian Thompson sampling attain both optimal regret rates?",
+    "topic": "Exploration",
+    "where": "Section 7, Conclusion and Future Work, last paragraph",
+    "year": 2020
+  },
+  "source_versions": {
+    "lessexploration": "2023-07",
+    "motsclipped": "2021-07"
+  },
+  "sources": {
+    "lessexploration": {
+      "authors": [
+        "Tianyuan Jin",
+        "Xianglin Yang",
+        "Xiaokui Xiao",
+        "Pan Xu"
+      ],
+      "edition": "ICML 2023, PMLR 202",
+      "pages": 23,
+      "sha256": "d7251bf673e04222ce9ea4bb2b8d98828db522c33bfffd5a9e99e522be6c4901",
+      "title": "Thompson Sampling with Less Exploration is Fast and Optimal",
+      "url": "https://proceedings.mlr.press/v202/jin23b/jin23b.pdf",
+      "year": 2023
+    },
+    "motsclipped": {
+      "authors": [
+        "Tianyuan Jin",
+        "Pan Xu",
+        "Jieming Shi",
+        "Xiaokui Xiao",
+        "Quanquan Gu"
+      ],
+      "edition": "ICML 2021, PMLR 139",
+      "pages": 10,
+      "sha256": "fb62d70749222041dd3dfebbfffed0b4b3495627eb72b7d303003a00f6f8b3a2",
+      "title": "MOTS: Minimax Optimal Thompson Sampling",
+      "url": "https://proceedings.mlr.press/v139/jin21d/jin21d.pdf",
+      "year": 2021
+    }
+  }
+}

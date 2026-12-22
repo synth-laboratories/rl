@@ -1,0 +1,86 @@
+{
+  "context": {
+    "label": "Original formulation · October 2022 preprint, p. 19",
+    "url": "https://arxiv.org/pdf/2210.16913v1#page=19"
+  },
+  "edition": "2026.15",
+  "posed": "2022-10-30",
+  "question": {
+    "boundary": "Changing the per-stage allocation or choosing a different pure-exploration algorithm changes the question even when the worst-case simple regret is the same.",
+    "id": "FRL-431",
+    "lead": "Changing the stage budgets in Sequential Halving removes logarithmic factors from its worst-case simple regret. The authors ask whether that very schedule also preserves the fine-grained advantages of the original algorithm when many arms are good.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><msub><mi>μ</mi><mn>1</mn></msub><mo>−</mo><msub><mi>μ</mi><msub><mi>J</mi><mi>T</mi></msub></msub><mo>&gt;</mo><mi>ε</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>exp</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mo>−</mo><mfrac><mrow><mi>c</mi><mi>T</mi></mrow><mrow><msub><mi>H</mi><mn>2</mn></msub><mo stretchy=\"false\">(</mo><mi>ε</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">(</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>2</mn><mi>n</mi><mo stretchy=\"false\">)</mo><msup><mo stretchy=\"false\">)</mo><mi>q</mi></msup></mrow></mfrac><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\Pr(\\mu_1-\\mu_{J_T}&gt;\\varepsilon)\\le\\exp\\!\\left(-\\frac{cT}{H_2(\\varepsilon)(\\log(2n))^q}\\right)</annotation></semantics></math>",
+    "meaning": "Do universal c,C strictly positive and q≥0 give this bound whenever T≥max{81n,C M(ε)(log(2n))^q}, for every instance and ε as specified? The polylogarithmic convention explicitly allows losses in powers of log(2n). Restricting to powers of two and taking T≥81n ensure complete halvings with positive integer stage budgets. Fixed tie-breaking is editorial.",
+    "page": 30,
+    "paper": "manyarm",
+    "progress": [
+      {
+        "id": "FRL-431-E1",
+        "note": "The classical Sequential Halving schedule, which allocates approximately the same total budget per stage, attains an instance-sensitive error exponent of this form.",
+        "page": 4,
+        "paper": "manyarm",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-431-E2",
+        "note": "Option 2 gives an error exponent of order ε²T/n when T exceeds a universal constant times n/ε², without a logarithmic arm-count penalty, and hence optimal-order expected simple regret.",
+        "page": 30,
+        "paper": "manyarm",
+        "where": "Theorem 11"
+      },
+      {
+        "id": "FRL-431-E3",
+        "note": "In ordinary exact best-arm identification a logarithmic arm-count penalty can be unavoidable for instance-dependent error exponents. This is a restriction on general attainable rates, with no claim specifically about Option 2 or positive ε.",
+        "page": 1,
+        "paper": "sharpbaillow",
+        "where": "Abstract and statement of lower bound"
+      }
+    ],
+    "related": [
+      "FRL-050",
+      "FRL-314",
+      "FRL-315",
+      "FRL-349"
+    ],
+    "revision": 1,
+    "setup": "Let n=2^d≥2 arms have unknown means μ_i∈[0,1] and independent rewards with 1-sub-Gaussian centered noise. Given budget T≥81n, start with every arm surviving. At stage l=1,…,d, take floor((T/(81n))(16/9)^{l−1}l) new samples of each surviving arm and retain exactly the half with largest stage empirical means, breaking ties in a fixed order. Return the final surviving arm J_T. For analysis sort μ_1≥⋯≥μ_n and put Δ_i=μ_1−μ_i, g(x)=# {i: Δ_i≤x}. For ε∈(0,1) with g(ε)≠n, define M(ε) as the maximum of i/Δ_i² over i from g(ε)+1 to n, and H_2(ε)=M(ε)/g(ε/2). The learner is given neither ε nor the gaps.",
+    "status": "Open question",
+    "tex": "\\Pr(\\mu_1-\\mu_{J_T}>\\varepsilon)\\le\\exp\\!\\left(-\\frac{cT}{H_2(\\varepsilon)(\\log(2n))^q}\\right)",
+    "title": "Does minimax-optimal Sequential Halving retain its instance-dependent error rate?",
+    "topic": "Exploration",
+    "where": "Appendix B.12, Option 2 question",
+    "year": 2022
+  },
+  "source_versions": {
+    "manyarm": "2023-07",
+    "sharpbaillow": "2016-06"
+  },
+  "sources": {
+    "manyarm": {
+      "authors": [
+        "Yao Zhao",
+        "Connor James Stephens",
+        "Csaba Szepesvári",
+        "Kwang-Sung Jun"
+      ],
+      "edition": "ICML 2023 · PMLR 202",
+      "pages": 49,
+      "sha256": "6f27abd0f43656e22f406335c82433dc8503f272fd7bcc4654e4fef255b8ba9c",
+      "title": "Revisiting Simple Regret: Fast Rates for Returning a Good Arm",
+      "url": "https://proceedings.mlr.press/v202/zhao23g/zhao23g.pdf",
+      "year": 2023
+    },
+    "sharpbaillow": {
+      "authors": [
+        "Alexandra Carpentier",
+        "Andrea Locatelli"
+      ],
+      "edition": "COLT 2016 · PMLR 49",
+      "pages": 15,
+      "sha256": "c907fbe89db33a2b61ebeee6a0957a4de52cf20017fc2f1d0c0ec2f3f39564da",
+      "title": "Tight (Lower) Bounds for the Fixed Budget Best Arm Identification Bandit Problem",
+      "url": "https://proceedings.mlr.press/v49/carpentier16.pdf",
+      "year": 2016
+    }
+  }
+}

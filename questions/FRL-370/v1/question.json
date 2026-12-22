@@ -1,0 +1,106 @@
+{
+  "context": {
+    "label": "Original formulation · May 2023 preprint, p. 8",
+    "url": "https://arxiv.org/pdf/2305.18543v1#page=8"
+  },
+  "edition": "2026.15",
+  "posed": "2023-05-29",
+  "question": {
+    "boundary": "An adversary that observes x_t before choosing its corruption is stronger and admits a different lower bound with the horizon and corruption budget coupled.",
+    "id": "FRL-370",
+    "lead": "When an adversary can distort rewards before seeing the learner's next action, can the extra regret from distortion be bounded separately from the ordinary cost of exploring a continuous landscape?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>T</mi></msub><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mrow><mo fence=\"true\">(</mo><msup><mi>T</mi><mrow><mo stretchy=\"false\">(</mo><mi>z</mi><mo>+</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><mi>z</mi><mo>+</mo><mn>2</mn><mo stretchy=\"false\">)</mo></mrow></msup><mo>+</mo><mi>G</mi><mo stretchy=\"false\">(</mo><mi>C</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\">)</mo></mrow><mspace width=\"1em\"/><mtext>with probability </mtext><mn>1</mn><mo>−</mo><mi>δ</mi></mrow><annotation encoding=\"application/x-tex\">R_T=\\widetilde O\\left(T^{(z+1)/(z+2)}+G(C)\\right)\\quad\\text{with probability }1-\\delta</annotation></semantics></math>",
+    "meaning": "Does one algorithm, given T and δ in (0,1) but neither C nor z, achieve this for every allowed reward function, every exponent z satisfying the covering bound and every weak adversary? The function G is finite and nonnegative, depends on C and possibly the metric and covering constants, and is independent of T. Logarithmic factors may depend on T and 1/δ. Nonlogarithmic constants can depend on the covering parameters but are uniform in T, C and δ. This covering formulation accommodates spaces where a smallest exponent need not exist. The authors ask for additive separation without specifying a power of C. The high-probability formulation follows their upper bound.",
+    "page": 7,
+    "paper": "robustlipschitz",
+    "progress": [
+      {
+        "id": "FRL-370-E1",
+        "note": "The proposed RMEL policy achieves high-probability regret of order (1+C^{1/(z+2)})T^{(z+1)/(z+2)} up to logarithmic factors, without knowing C or z.",
+        "page": 7,
+        "paper": "robustlipschitz",
+        "where": "Theorem 5.1"
+      },
+      {
+        "id": "FRL-370-E2",
+        "note": "Even with C supplied, some Lipschitz instances force regret of order C with probability at least one half under a weak adversary.",
+        "page": 7,
+        "paper": "robustlipschitz",
+        "where": "Theorem 5.2"
+      },
+      {
+        "id": "FRL-370-E3",
+        "note": "For a fixed finite set of bounded-reward arms, BARBAR attains high-probability regret with an additive KC corruption term and the ordinary gap-dependent exploration term.",
+        "page": 5,
+        "paper": "corruptionbarbar",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-370-E4",
+        "note": "For bounded-reward finite-arm bandits, BARBAT removes K from the corruption term in expected regret. Its remaining exploration terms depend on the individual gaps and the minimum positive gap.",
+        "page": 5,
+        "paper": "corruptionbarbat",
+        "where": "Theorem 1"
+      }
+    ],
+    "related": [
+      "FRL-324",
+      "FRL-325",
+      "FRL-367",
+      "FRL-368"
+    ],
+    "revision": 1,
+    "setup": "Actions lie in a known compact metric space (X,D) of diameter at most one and finite covering dimension. The unknown mean reward μ is 1-Lipschitz. Before each action, each arm has an independently drawn reward with centered 1-sub-Gaussian noise under its fixed law. Each round a weak adversary knows μ, all current uncorrupted arm rewards and past actions, then chooses a corruption function c_t before the learner draws its next action. The learner observes μ(x_t)+η_t+c_t(x_t). Each |c_t(x)|≤1, and Σ_t sup_x |c_t(x)|≤C for an unknown C∈[0,T]. Let R_T be the sum of true mean reward gaps. Let z be an exponent for which the r-optimal set can be covered by at most K_z r^(−z) balls of radius r/16, for all r∈(0,1] and some finite K_z. The learner does not know z or K_z.",
+    "status": "Open question",
+    "tex": "R_T=\\widetilde O\\left(T^{(z+1)/(z+2)}+G(C)\\right)\\quad\\text{with probability }1-\\delta",
+    "title": "Can a continuous-action bandit pay for reward corruption additively?",
+    "topic": "Exploration",
+    "where": "Section 5.1, discussion between Theorems 5.1 and 5.2",
+    "year": 2023
+  },
+  "source_versions": {
+    "corruptionbarbar": "2019-06",
+    "corruptionbarbat": "2025-12",
+    "robustlipschitz": "2023-12"
+  },
+  "sources": {
+    "corruptionbarbar": {
+      "authors": [
+        "Anupam Gupta",
+        "Tomer Koren",
+        "Kunal Talwar"
+      ],
+      "edition": "COLT 2019",
+      "pages": 17,
+      "sha256": "cd31ee56871b9be26b353f4942edddeff2cea53ef0200c7ed58c203084bdae61",
+      "title": "Better Algorithms for Stochastic Bandits with Adversarial Corruptions",
+      "url": "https://proceedings.mlr.press/v99/gupta19a/gupta19a.pdf",
+      "year": 2019
+    },
+    "corruptionbarbat": {
+      "authors": [
+        "Zicheng Hu",
+        "Cheng Chen"
+      ],
+      "edition": "NeurIPS 2025",
+      "pages": 51,
+      "sha256": "70c3983466fa8aa3e656af563007dff4ce4bf517d0c1e873663064fe783ea24b",
+      "title": "A Near-optimal, Scalable and Parallelizable Framework for Stochastic Bandits Robust to Adversarial Corruptions and Beyond",
+      "url": "https://papers.neurips.cc/paper_files/paper/2025/file/5c2f09eb5e417f5c08f702f67d7f5907-Paper-Conference.pdf",
+      "year": 2025
+    },
+    "robustlipschitz": {
+      "authors": [
+        "Yue Kang",
+        "Cho-Jui Hsieh",
+        "Thomas C. M. Lee"
+      ],
+      "edition": "NeurIPS 2023",
+      "pages": 12,
+      "sha256": "2d44c9463d0716f6e29b7df43cfbd3a84a1a851742de9b913e6b03e451801b08",
+      "title": "Robust Lipschitz Bandits to Adversarial Corruptions",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/238f3b98bbe998b4f2234443907fe663-Paper-Conference.pdf",
+      "year": 2023
+    }
+  }
+}

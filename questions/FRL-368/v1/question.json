@@ -1,0 +1,96 @@
+{
+  "edition": "2026.15",
+  "posed": "2026-10-19",
+  "question": {
+    "boundary": "Both budgets are supplied. The source separately proves a cost of unknown-budget adaptation even with deterministic rewards.",
+    "id": "FRL-368",
+    "lead": "Even when rewards are nearly deterministic, the learner must occasionally check whether an unplayed arm has improved. The question asks whether the joint learning and monitoring cost can be matched without an extra logarithmic factor.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mi>R</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>T</mi><mo separator=\"true\">;</mo><mi>Q</mi><mo separator=\"true\">,</mo><mi>B</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi mathvariant=\"normal\">Θ</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi>min</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><mi>T</mi><mo separator=\"true\">,</mo><mi>A</mi><mo>+</mo><msqrt><mrow><mi>A</mi><mi>Q</mi></mrow></msqrt><mo>+</mo><mo stretchy=\"false\">(</mo><mi>A</mi><mi>Q</mi><mi>B</mi><mi>T</mi><msup><mo stretchy=\"false\">)</mo><mrow><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>3</mn></mrow></msup><mo>+</mo><msqrt><mrow><mi>A</mi><mi>T</mi></mrow></msqrt><mi>min</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><mi>B</mi><mo separator=\"true\">,</mo><msqrt><mi>B</mi></msqrt><mo stretchy=\"false\">}</mo><mo stretchy=\"false\">}</mo><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">R^*(A,T;Q,B)= \\Theta\\!\\left(\\min\\{T,A+\\sqrt{AQ}+(AQBT)^{1/3}+\\sqrt{AT}\\min\\{B,\\sqrt B\\}\\}\\right)</annotation></semantics></math>",
+    "meaning": "Can universal positive constant lower and upper multiples of the displayed expression hold uniformly over all admissible A,T,Q,B? The October 2026 preprint reports an upper bound with an extra logarithmic factor for positive variance and a constant-factor characterization for Q=0. Even with B=0, the reward laws and variances may vary across rounds while their means stay fixed.",
+    "page": 7,
+    "paper": "variancedrift",
+    "progress": [
+      {
+        "id": "FRL-368-E1",
+        "note": "The preprint reports the proposed expression as a lower bound up to a universal constant and an upper bound up to one logarithm of AT. The upper bound removes this logarithm when Q is zero.",
+        "page": 7,
+        "paper": "variancedrift",
+        "where": "Theorem 4.1"
+      },
+      {
+        "id": "FRL-368-E2",
+        "note": "Earlier variance-sensitive tracking gave a polylogarithmic regret rate combining statistical variation and a square-root monitoring term. It uses full-vector variance and counts initial mean variation, so it does not give the stated all-budget bound.",
+        "page": 4,
+        "paper": "trackingbestexpert",
+        "where": "Theorem 3.1"
+      },
+      {
+        "id": "FRL-368-E3",
+        "note": "The linear-bandit lower bound also separates statistical and monitoring terms. Its finite-arm specialization in Corollary 5.4 is stated for budgets bounded below, and the paper's Remark 5.6 discusses the loss in arm dependence.",
+        "page": 4,
+        "paper": "variancelineardrift",
+        "where": "Theorem 4.1"
+      }
+    ],
+    "related": [
+      "FRL-328",
+      "FRL-325",
+      "FRL-367",
+      "FRL-369"
+    ],
+    "revision": 1,
+    "setup": "An oblivious environment fixes laws ν_{t,a} on [0,1] for each of A≥2 arms and T≥2 rounds. Draws are independent across rounds. The learner sees only the reward of the arm selected at that round. Let μ_{t,a} and σ²_{t,a} denote the means and variances. The learner receives A,T and supplied budgets B in [0,T−1], Q in (0,T/4], with Σ_{t=2}^T max_a |μ_{t,a}−μ_{t−1,a}|≤B and Σ_t max_a σ²_{t,a}≤Q. It knows neither the individual reward laws nor where they change. Let R*(A,T;Q,B) be the infimum over nonanticipating randomized policies of the supremum over this class of expected dynamic regret, the sum of the difference between the greatest mean and that of the chosen arm at each round.",
+    "status": "Open question",
+    "tex": "R^*(A,T;Q,B)= \\Theta\\!\\left(\\min\\{T,A+\\sqrt{AQ}+(AQBT)^{1/3}+\\sqrt{AT}\\min\\{B,\\sqrt B\\}\\}\\right)",
+    "title": "Can a bandit with noisy drifting rewards attain a logarithm-free minimax rate?",
+    "topic": "Learning theory",
+    "where": "After Theorem 4.1; also Section 8, p. 22",
+    "year": 2026
+  },
+  "source_versions": {
+    "trackingbestexpert": "2016-12",
+    "variancedrift": "2026-10-19",
+    "variancelineardrift": "2025-05"
+  },
+  "sources": {
+    "trackingbestexpert": {
+      "authors": [
+        "Chen-Yu Wei",
+        "Yi-Te Hong",
+        "Chi-Jen Lu"
+      ],
+      "edition": "NeurIPS 2016",
+      "pages": 9,
+      "sha256": "b45e55fccda4dda30f93f5e95fa93138ddddff97d38b242246f6b38fcc732872",
+      "title": "Tracking the Best Expert in Non-stationary Stochastic Environments",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2016/file/405e28906322882c5be9b4b27f4c35fd-Paper.pdf",
+      "year": 2016
+    },
+    "variancedrift": {
+      "authors": [
+        "Xiaojin Zhang"
+      ],
+      "edition": "arXiv 2610.26116v1",
+      "pages": 37,
+      "sha256": "80b97fa6c508ac7766f5bd5ce914526e114de7247580484904ac759f2167db53",
+      "title": "Variance-Aware Non-Stationary Bandits: All-Budget Regret Bounds and Adaptation Costs",
+      "url": "https://arxiv.org/pdf/2610.26116v1",
+      "year": 2026
+    },
+    "variancelineardrift": {
+      "authors": [
+        "Zhiyong Wang",
+        "Jize Xie",
+        "Yi Chen",
+        "John C. S. Lui",
+        "Dongruo Zhou"
+      ],
+      "edition": "AISTATS 2025",
+      "pages": 27,
+      "sha256": "027950d36b0f0723985fd93fa7c078c3ac9d94758342f2b144cb749f79d11626",
+      "title": "Variance-Dependent Regret Bounds for Nonstationary Linear Bandits",
+      "url": "https://raw.githubusercontent.com/mlresearch/v258/main/assets/wang25g/wang25g.pdf",
+      "year": 2025
+    }
+  }
+}

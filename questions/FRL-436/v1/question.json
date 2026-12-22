@@ -1,0 +1,110 @@
+{
+  "context": {
+    "label": "Original formulation · October 2025 preprint, p. 9",
+    "url": "https://arxiv.org/pdf/2510.14129v1#page=9"
+  },
+  "edition": "2026.15",
+  "posed": "2025-10-15",
+  "question": {
+    "boundary": "This asks about the single-goal replay update and softmax collector with one-step model access. Explicit optimism bonuses, graph search, changing commanded goals or knowing a successful trajectory change the procedure.",
+    "id": "FRL-436",
+    "lead": "A contrastive learner can explore by repeatedly attempting a single difficult goal. Its tabular version can learn a preference for unvisited states without external exploration rewards.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi>inf</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><mi>t</mi><mo>≥</mo><mn>0</mn><mo>:</mo><msub><mi>S</mi><mi>t</mi></msub><mo>=</mo><mi>g</mi><mo stretchy=\"false\">}</mo><mo>≤</mo><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">∣</mi><mi>S</mi><mi mathvariant=\"normal\">∣</mi><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">∣</mi><mi>A</mi><mi mathvariant=\"normal\">∣</mi><mo separator=\"true\">,</mo><mi>H</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\">)</mo></mrow><mo>≥</mo><mn>2</mn><mi mathvariant=\"normal\">/</mi><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">\\Pr\\!\\left(\\inf\\{t\\ge0:S_t=g\\}\\le\\operatorname{poly}(|S|,|A|,H)\\right)\\ge 2/3</annotation></semantics></math>",
+    "meaning": "Do a universal polynomial bound and a schedule of dimension d, temperature τ, stepsize η, replay capacity R, update interval U, batch B and discount γ∈(0,1), chosen only from the state and action counts and H, give this bound for every such environment? Count primitive steps along training trajectories, with the one-step transition map used only to compute action scores as in the authors’ tabular model. The first-visit criterion, fixed confidence and exact unit normalization make the authors’ polynomial sample-complexity question concrete. State-pair replay and the tied update follow their tabular implementation.",
+    "page": 10,
+    "paper": "emergentgoalfinal",
+    "progress": [
+      {
+        "id": "FRL-436-E1",
+        "note": "The original single-goal method achieves first successes in difficult robotic and navigation tests while collecting data toward one fixed commanded goal.",
+        "page": 5,
+        "paper": "singlegoalcrl",
+        "where": "Algorithm 1 and Section 4.1"
+      },
+      {
+        "id": "FRL-436-E2",
+        "note": "An ideal tabular Bayes-optimal critic gives an approximate one-step policy improvement guarantee when trajectories are filtered to control goal relabeling. This does not yield an online exploration bound.",
+        "page": 6,
+        "paper": "contrastiverl",
+        "where": "Lemma 4.2"
+      },
+      {
+        "id": "FRL-436-E3",
+        "note": "A fixed-dataset analysis in a simplified embedding regime predicts removal of the shared goal component in unsuccessful regions. It does not bound steps in an adapting, online replay process.",
+        "page": 6,
+        "paper": "emergentgoalfinal",
+        "where": "Theorem 2, detailed in Appendix B"
+      },
+      {
+        "id": "FRL-436-E4",
+        "note": "Experiments with tabular vectors show changing correlations between visitation and goal similarity before and after goal discovery. Replacing the vectors with a table of scalar pair scores slows exploration.",
+        "page": 8,
+        "paper": "emergentgoalfinal",
+        "where": "Section 5.1 and Figure 3"
+      }
+    ],
+    "related": [
+      "FRL-026",
+      "FRL-277",
+      "FRL-284",
+      "FRL-435"
+    ],
+    "revision": 1,
+    "setup": "Use deterministic transitions f on finite state set S and action set A. Episodes have H steps and reset to a fixed start. Given a reachable goal g within H steps, maintain unit vectors ψ(s)∈ℝᵈ, initializing ψ(g) by normalized standard Gaussian and other vectors by normalizing ψ(g)+0.1 independent standard Gaussian noise. The action distribution is proportional to exp(ψ(f(s,a))·ψ(g)/τ). Keep the most recent R complete training trajectories (including the initial state as well as each subsequent state). Every U episodes, if at least two exist, sample a batch of B trajectories independently with replacement, draw a uniform anchor time i in 0,…,H−1, and a future time j≥i with probability proportional to γ^(j−i) up to H. Take a gradient step of size η on the summed backward InfoNCE loss for the tied state embeddings, using batch anchors as negatives for each positive future, then renormalize each nonzero row. No other exploration or planning is allowed.",
+    "status": "Open question",
+    "tex": "\\Pr\\!\\left(\\inf\\{t\\ge0:S_t=g\\}\\le\\operatorname{poly}(|S|,|A|,H)\\right)\\ge 2/3",
+    "title": "Can single-goal contrastive RL reach a goal after polynomially many steps?",
+    "topic": "Exploration",
+    "where": "Section 6.1, Limitations",
+    "year": 2025
+  },
+  "source_versions": {
+    "contrastiverl": "2022-12",
+    "emergentgoalfinal": "2026-04",
+    "singlegoalcrl": "2024-08-11"
+  },
+  "sources": {
+    "contrastiverl": {
+      "authors": [
+        "Benjamin Eysenbach",
+        "Tianjun Zhang",
+        "Sergey Levine",
+        "Ruslan Salakhutdinov"
+      ],
+      "edition": "NeurIPS 2022",
+      "pages": 18,
+      "sha256": "5e01faa569d2d6f9acd41b1b4260486d05f85ae60bd4581ccff23038246c0008",
+      "title": "Contrastive Learning as Goal-Conditioned Reinforcement Learning",
+      "url": "https://proceedings.neurips.cc/paper/2022/file/e7663e974c4ee7a2b475a4775201ce1f-Paper-Conference.pdf",
+      "year": 2022
+    },
+    "emergentgoalfinal": {
+      "authors": [
+        "Mahsa Bastankhah",
+        "Grace Liu",
+        "Dilip Arumugam",
+        "Thomas L. Griffiths",
+        "Benjamin Eysenbach"
+      ],
+      "edition": "ICLR 2026",
+      "pages": 41,
+      "sha256": "4a40fc541d23ccfb468beb81c2cc80526f6efccba38783c2c62e31c5243d561d",
+      "title": "Demystifying the Mechanisms Behind Emergent Exploration in Goal-conditioned RL",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/cbaffeeda13dbd8bf9489feb3f198ff4-Paper-Conference.pdf",
+      "year": 2026
+    },
+    "singlegoalcrl": {
+      "authors": [
+        "Grace Liu",
+        "Michael Tang",
+        "Benjamin Eysenbach"
+      ],
+      "edition": "arXiv 2408.05804v1",
+      "pages": 17,
+      "sha256": "b7d3ea7a8b9a485fdc4ae0b2648971c0bd77552dc6eb0fb848a6182320427d9b",
+      "title": "A Single Goal is All You Need: Skills and Exploration Emerge from Contrastive RL without Rewards, Demonstrations, or Subgoals",
+      "url": "https://arxiv.org/pdf/2408.05804v1",
+      "year": 2024
+    }
+  }
+}

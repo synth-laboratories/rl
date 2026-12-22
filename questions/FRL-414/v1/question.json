@@ -1,0 +1,92 @@
+{
+  "context": {
+    "label": "Original formulation · 2019 preprint, p. 31",
+    "url": "https://arxiv.org/pdf/1911.05578v1#page=31"
+  },
+  "edition": "2026.15",
+  "posed": "2019-11-13",
+  "question": {
+    "boundary": "This asks for maximality among fixed policies over long deadlines under positive, spectrally generic transitions. Optimizing separately for each known deadline is a different problem.",
+    "id": "FRL-414",
+    "lead": "A goal-seeking agent might be evaluated at any sufficiently long deadline. Even when every action has a positive probability of reaching every state, it is unclear whether one stationary policy can resist persistent improvements by all history-dependent policies.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><msub><mi>π</mi><mrow><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">t</mi><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">u</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">e</mi></mrow></msub><mtext>  </mtext><mi mathvariant=\"normal\">∀</mi><mi>s</mi><mo separator=\"true\">,</mo><mi>σ</mi><mo>:</mo><mspace width=\"1em\"/><mo stretchy=\"false\">[</mo><msubsup><mi>F</mi><mi>s</mi><mi>σ</mi></msubsup><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mo>≥</mo><msubsup><mi>F</mi><mi>s</mi><mi>π</mi></msubsup><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mtext> eventually</mtext><mo stretchy=\"false\">]</mo><mo>⇒</mo><mo stretchy=\"false\">[</mo><msubsup><mi>F</mi><mi>s</mi><mi>σ</mi></msubsup><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msubsup><mi>F</mi><mi>s</mi><mi>π</mi></msubsup><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mtext> eventually</mtext><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">\\exists\\pi_{\\rm stat,pure}\\;\\forall s,\\sigma:\\quad [F_s^\\sigma(t)\\ge F_s^\\pi(t)\\text{ eventually}]\\Rightarrow[F_s^\\sigma(t)=F_s^\\pi(t)\\text{ eventually}]</annotation></semantics></math>",
+    "meaning": "For every MDP in this class, is there a deterministic stationary policy π that satisfies the implication for every non-target starting state s and competing policy σ? This is strong overtaking optimality. A weak overtaker is eventually at least as good and strictly better at infinitely many deadlines. The threshold for eventual comparisons can depend on the competitor and starting state.",
+    "page": 18,
+    "paper": "longreach",
+    "progress": [
+      {
+        "id": "FRL-414-E1",
+        "note": "The deterministic stationary policy minimizing the restricted matrix’s spectral radius eventually strictly beats every other stationary policy, including randomized stationary competitors, from every non-target start.",
+        "page": 14,
+        "paper": "longreach",
+        "where": "Theorem 5.1"
+      },
+      {
+        "id": "FRL-414-E2",
+        "note": "For independent-row matrix families the lower joint spectral radius equals the least spectral radius of an individual matrix. This characterizes an exponential rate for switched products.",
+        "page": 13,
+        "paper": "hourglass",
+        "where": "Theorem 3 and Corollary 1, pp. 12–13"
+      },
+      {
+        "id": "FRL-414-E3",
+        "note": "Outside the generic setting, there are MDPs in which every policy is eventually beaten by another policy, so even the weaker overtaking optimum can fail to exist.",
+        "page": 13,
+        "paper": "longreach",
+        "where": "Example 4.1, Claim 3"
+      },
+      {
+        "id": "FRL-414-E4",
+        "note": "A stationary strongly overtaking optimal policy exists if each initial state already admits a strongly overtaking optimal policy that weakly overtakes every policy using a different initial action distribution.",
+        "page": 16,
+        "paper": "longreach",
+        "where": "Theorem 6.1, pp. 16–17"
+      }
+    ],
+    "related": [
+      "FRL-012",
+      "FRL-017",
+      "FRL-415",
+      "FRL-416"
+    ],
+    "revision": 1,
+    "setup": "Consider a finite known discrete-time MDP with finite nonempty action sets, at least two states and an absorbing target g. Every state z has positive transition probability P(z|s,a) from each non-target state s and available action a. For each deterministic stationary policy form its transition matrix restricted to non-target states. Assume the spectral radii of these matrices are pairwise distinct, with policies distinguished by their actions outside g. Let F_s^σ(t) be the probability of hitting g by time t from s under a policy σ that may randomize and depend on the full observed history. Each policy is specified independently of the evaluation deadline t.",
+    "status": "Open question",
+    "tex": "\\exists\\pi_{\\rm stat,pure}\\;\\forall s,\\sigma:\\quad [F_s^\\sigma(t)\\ge F_s^\\pi(t)\\text{ eventually}]\\Rightarrow[F_s^\\sigma(t)=F_s^\\pi(t)\\text{ eventually}]",
+    "title": "Can a memoryless policy stay unbeaten across long goal deadlines?",
+    "topic": "Planning",
+    "where": "Section 8, first paragraph, with genericity on p. 14 and strong overtaking on p. 6",
+    "year": 2019
+  },
+  "source_versions": {
+    "hourglass": "2015-07-02",
+    "longreach": "2020-05-18"
+  },
+  "sources": {
+    "hourglass": {
+      "authors": [
+        "Victor Kozyakin"
+      ],
+      "edition": "arXiv 1507.00492v1",
+      "pages": 17,
+      "sha256": "04fdbc107261ae4cfd44b274152a5889af47337eb9e189dc0fc109f98447127d",
+      "title": "Hourglass alternative and the finiteness conjecture for the spectral characteristics of sets of non-negative matrices",
+      "url": "https://arxiv.org/pdf/1507.00492v1",
+      "year": 2015
+    },
+    "longreach": {
+      "authors": [
+        "Galit Ashkenazi-Golan",
+        "János Flesch",
+        "Arkadi Predtetchinski",
+        "Eilon Solan"
+      ],
+      "edition": "JOTA 185(3), 945–965 (2020)",
+      "pages": 21,
+      "sha256": "603f7c5eeaf0160743d4eaf132fa657dbd7cf2b10806775084f8ba1a08d02277",
+      "title": "Reachability and Safety Objectives in Markov Decision Processes on Long but Finite Horizons",
+      "url": "https://link.springer.com/content/pdf/10.1007/s10957-020-01681-2.pdf",
+      "year": 2020
+    }
+  }
+}

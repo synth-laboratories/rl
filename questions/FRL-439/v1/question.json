@@ -1,0 +1,131 @@
+{
+  "context": {
+    "label": "Original precise lower-bound question · Chen's PhD dissertation, May 2022, §6.6, PDF p. 141",
+    "url": "https://repository.gatech.edu/bitstreams/224cfe46-7014-41ed-85dd-2d82a393d62d/download#page=141"
+  },
+  "edition": "2026.15",
+  "posed": "2022-05",
+  "question": {
+    "boundary": "The question concerns the ordinary overlapping incremental n-step update and a last-iterate Euclidean error criterion; a batch least-squares solution, variance reduction or a policy-control algorithm changes the estimator.",
+    "id": "FRL-439",
+    "lead": "How many actual transitions does a value learner need when it waits for n rewards before bootstrapping? Upper bounds describe a trade-off in backup length, but paired lower bounds are needed to determine the sharp effect of changing n.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>N</mi><mo>∗</mo></msub><mo stretchy=\"false\">(</mo><mi>n</mi><mo separator=\"true\">,</mo><mi>γ</mi><mo separator=\"true\">,</mo><mi>ϵ</mi><mo separator=\"true\">,</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>p</mi><mo separator=\"true\">,</mo><mi>τ</mi><mo stretchy=\"false\">)</mo><mo>=</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mn>0</mn><mo>&lt;</mo><mi>η</mi><mo>≤</mo><mn>1</mn></mrow></munder><mi>inf</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><mi>T</mi><mo>≥</mo><mi>n</mi><mo>:</mo><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>M</mi><mo separator=\"true\">,</mo><msub><mi>S</mi><mn>0</mn></msub></mrow></munder><msub><mi mathvariant=\"double-struck\">E</mi><mi>M</mi></msub><mi mathvariant=\"normal\">∥</mi><msub><mi>V</mi><mrow><mi>T</mi><mo>−</mo><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msup><mi>V</mi><mi>π</mi></msup><msub><mi mathvariant=\"normal\">∥</mi><mn>2</mn></msub><mo>≤</mo><mi>ϵ</mi><mo stretchy=\"false\">}</mo></mrow><annotation encoding=\"application/x-tex\">N_*(n,\\gamma,\\epsilon,d,p,\\tau)=\\inf_{0&lt;\\eta\\le1}\\inf\\{T\\ge n:\\sup_{M,S_0}\\mathbb E_M\\|V_{T-n+1}-V^\\pi\\|_2\\le\\epsilon\\}</annotation></semantics></math>",
+    "meaning": "Determine the order of N* up to logarithmic factors, with explicit dependence on n, γ, ε, d, p and τ. The inner supremum covers the chain class M(d,p,τ) and every initial state. The step can use these public bounds and the accuracy but cannot be tuned to the particular unknown MDP. The class, initialization and transition count are editorial conventions for the matching-lower-bound request applied to the source’s on-policy n-step recursion. A sharp result may first improve the historical upper bound.",
+    "page": 14,
+    "paper": "chenmagulurilyapunov",
+    "progress": [
+      {
+        "id": "FRL-439-E1",
+        "note": "Theorem 3.5 is an explicit constant-step Euclidean mean-square bound containing tη+n, where tη is mixing time at tolerance η. Corollary 3.6 gives an expected-norm sample bound featuring n/(1−γⁿ)², suppressing mixing constants. It exhibits a backup-length trade-off without a corresponding lower bound for the recursion.",
+        "page": 17,
+        "paper": "chenasynclyapunov",
+        "where": "Theorem 3.5 and Corollary 3.6"
+      },
+      {
+        "id": "FRL-439-E2",
+        "note": "For regularized kernel least-squares multi-step TD estimates from one trajectory, suitably chosen look-ahead weights attain matching minimax bounds under specified approximation and mixing conditions. Those batch estimates differ from the incremental last iterate here.",
+        "page": 22,
+        "paper": "duansinglepath",
+        "where": "Theorem 2 and Section 4.3"
+      },
+      {
+        "id": "FRL-439-E3",
+        "note": "For one-step asynchronous TD prediction with decreasing stepsizes, the sufficient transition count in sup norm has statistical term of order H³/(pε²), up to logarithms, and additive mixing term τ/p, with H=1/(1−γ). Corollary 8.4 on p. 34 matches this in its stated parameter regimes. This advances the n=1 endpoint for a different norm and stepsize schedule.",
+        "page": 8,
+        "paper": "pengmarkoviantd",
+        "where": "Corollary 3.2"
+      },
+      {
+        "id": "FRL-439-E4",
+        "note": "A two-timescale zeroth-order algorithm to adapt n for a given problem has an asymptotic differential-inclusion convergence guarantee. It optimizes an RMSE criterion with fixed TD step size and does not give sharp sample costs of the underlying recursion for each n.",
+        "page": 17,
+        "paper": "mandaloptimaln",
+        "where": "Theorem 3"
+      }
+    ],
+    "related": [
+      "FRL-042",
+      "FRL-125",
+      "FRL-172",
+      "FRL-173"
+    ],
+    "revision": 1,
+    "setup": "Use finite discounted on-policy prediction with d≥1 states, a fixed stationary policy π, deterministic rewards R(s,a) in [0,1], and discount γ∈(0,1). Let M(d,p,τ) be these problems whose policy-induced state chain is irreducible and aperiodic, with stationary probabilities at least p with p in (0,1/d] and total-variation mixing time at threshold 1/4 at most the integer τ≥1. A single trajectory from an arbitrary start supplies overlapping updates for integer n≥1. From V₀=0, update only Sₖ by Vₖ₊₁(Sₖ)=(1−η)Vₖ(Sₖ)+η(Σᵢ₌₀ⁿ⁻¹ γⁱR(Sₖ₊ᵢ,Aₖ₊ᵢ)+γⁿVₖ(Sₖ₊ₙ)). Here η∈(0,1] is constant, and an integer T≥n observed transitions permits T−n+1 updates. Use expected unweighted Euclidean distance to V^π and accuracy ε in (0,1).",
+    "status": "Open question",
+    "tex": "N_*(n,\\gamma,\\epsilon,d,p,\\tau)=\\inf_{0<\\eta\\le1}\\inf\\{T\\ge n:\\sup_{M,S_0}\\mathbb E_M\\|V_{T-n+1}-V^\\pi\\|_2\\le\\epsilon\\}",
+    "title": "What is the sharp sample cost of n-step temporal-difference prediction?",
+    "topic": "Learning theory",
+    "where": "Section 3.2, concluding paragraph",
+    "year": 2022
+  },
+  "source_versions": {
+    "chenasynclyapunov": "2023-09-04",
+    "chenmagulurilyapunov": "2026-05-29",
+    "duansinglepath": "2022-11-07",
+    "mandaloptimaln": "2024-07-17",
+    "pengmarkoviantd": "2026-10-09"
+  },
+  "sources": {
+    "chenasynclyapunov": {
+      "authors": [
+        "Zaiwei Chen",
+        "Siva Theja Maguluri",
+        "Sanjay Shakkottai",
+        "Karthikeyan Shanmugam"
+      ],
+      "edition": "arXiv 2102.01567v4",
+      "pages": 51,
+      "sha256": "b0fb75658e8eb23f7bd8384d19fa916b154b16a3364df4f6fc5044d5d8332eac",
+      "title": "A Lyapunov Theory for Finite-Sample Guarantees of Asynchronous Q-Learning and TD-Learning Variants",
+      "url": "https://arxiv.org/pdf/2102.01567v4",
+      "year": 2023
+    },
+    "chenmagulurilyapunov": {
+      "authors": [
+        "Zaiwei Chen",
+        "Siva Theja Maguluri"
+      ],
+      "edition": "arXiv 2605.31309v1",
+      "pages": 44,
+      "sha256": "6c34c5be3cadee9eb628cc5fe9b0f4859508bccd917efad310ffca60ecfc5843",
+      "title": "Non-Asymptotic Convergence of Stochastic Iterative Algorithms: A Lyapunov Framework",
+      "url": "https://arxiv.org/pdf/2605.31309v1",
+      "year": 2026
+    },
+    "duansinglepath": {
+      "authors": [
+        "Yaqi Duan",
+        "Martin J. Wainwright"
+      ],
+      "edition": "arXiv 2211.03899v1",
+      "pages": 84,
+      "sha256": "9936ef27740c20d13e443424ea288ade1a2339e7877d8a64bb9070dd8cf3029f",
+      "title": "Policy evaluation from a single path: Multi-step methods, mixing and mis-specification",
+      "url": "https://arxiv.org/pdf/2211.03899v1",
+      "year": 2022
+    },
+    "mandaloptimaln": {
+      "authors": [
+        "Lakshmi Mandal",
+        "Shalabh Bhatnagar"
+      ],
+      "edition": "arXiv 2303.07068v5",
+      "pages": 29,
+      "sha256": "6849b30930a93bcdd1e74bc732f4cfa856ba2572015cdf23612dc065031d45a0",
+      "title": "n-Step Temporal Difference Learning with Optimal n",
+      "url": "https://arxiv.org/pdf/2303.07068v5",
+      "year": 2024
+    },
+    "pengmarkoviantd": {
+      "authors": [
+        "Yang Peng"
+      ],
+      "edition": "arXiv 2609.38880v2",
+      "pages": 57,
+      "sha256": "be474556a124dd767ebb87ff584ac8631053e866b893e4b6c0cf5d269f8a529a",
+      "title": "Near-Minimax-Optimal Rates for Asynchronous TD Learning with Markovian Data",
+      "url": "https://arxiv.org/pdf/2609.38880v2",
+      "year": 2026
+    }
+  }
+}

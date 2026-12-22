@@ -1,0 +1,109 @@
+{
+  "context": {
+    "label": "Original conjecture · February 2021 preprint, p. 8",
+    "url": "https://arxiv.org/pdf/2103.00107v1#page=8"
+  },
+  "edition": "2026.15",
+  "posed": "2021-02-27",
+  "question": {
+    "boundary": "Fixing the behavior policy, changing the trace rule or replacing the expected update by a particular sampled recursion changes the mathematical problem.",
+    "id": "FRL-396",
+    "lead": "A multi-step update can use rewards from exploratory actions while learning about a mixture of policies. Can it preserve its geometric convergence and error guarantee when the policy generating the data changes more slowly?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∥</mi><msup><mi>V</mi><mo>∗</mo></msup><mo>−</mo><msup><mi>V</mi><msub><mi>π</mi><mi>K</mi></msub></msup><msub><mi mathvariant=\"normal\">∥</mi><mi mathvariant=\"normal\">∞</mi></msub><mo>≤</mo><mi>C</mi><msup><mi>ζ</mi><mi>K</mi></msup><mo>+</mo><mfrac><mn>2</mn><mrow><mn>1</mn><mo>−</mo><mi>γ</mi></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>K</mi><mo>−</mo><mn>1</mn></mrow></munderover><msup><mi>ζ</mi><mrow><mi>K</mi><mo>−</mo><mn>1</mn><mo>−</mo><mi>k</mi></mrow></msup><mi mathvariant=\"normal\">∥</mi><msub><mi>ε</mi><mi>k</mi></msub><msub><mi mathvariant=\"normal\">∥</mi><mi mathvariant=\"normal\">∞</mi></msub></mrow><annotation encoding=\"application/x-tex\">\\|V^*-V^{\\pi_K}\\|_\\infty\\le C\\zeta^K+\\frac{2}{1-\\gamma}\\sum_{k=0}^{K-1}\\zeta^{K-1-k}\\|\\varepsilon_k\\|_\\infty</annotation></semantics></math>",
+    "meaning": "For every MDP, initialization and pair of parameters in the stated range, does a finite C depending on the MDP, parameters and initial values alone make this inequality hold at every K for all additive errors and greedy tie choices? The authors conjecture that the premise α≥1−λ of Theorem 4 can be removed. The displayed inequality retains its geometric rate and error dependence.",
+    "page": 9,
+    "paper": "kozunopeng",
+    "progress": [
+      {
+        "id": "FRL-396-E1",
+        "note": "For α≥1−λ, the same iteration obeys the geometric policy-value bound with decay factor ζ and the stated weighted accumulation of update errors.",
+        "page": 5,
+        "paper": "kozunopeng",
+        "where": "Theorem 4 and Equation (4)"
+      },
+      {
+        "id": "FRL-396-E2",
+        "note": "With a fixed behavior policy the exact operator contracts at rate γ(1−λ)/(1−γλ), toward the optimal action values attainable by policies of the form λμ+(1−λ)π.",
+        "page": 4,
+        "paper": "kozunopeng",
+        "where": "Theorem 2, pp. 4–5"
+      },
+      {
+        "id": "FRL-396-E3",
+        "note": "State- and action-dependent trace attenuation gives a contraction with a precisely identified mixture-policy fixed point under a fixed behavior and frozen trace choice.",
+        "page": 12,
+        "paper": "daleygated",
+        "where": "Theorem 2, following Theorem 1 on p. 11"
+      },
+      {
+        "id": "FRL-396-E4",
+        "note": "For offline learning from a fixed empirical behavior policy, the conservative update bounds the suboptimality of a learned mixture policy and guarantees improvement over the empirical behavior under the stated conditions.",
+        "page": 6,
+        "paper": "offlinepengkim",
+        "where": "Section 4.2, Theorems 2–3"
+      }
+    ],
+    "related": [
+      "FRL-173",
+      "FRL-150",
+      "FRL-395",
+      "FRL-397"
+    ],
+    "revision": 1,
+    "setup": "Take a finite discounted MDP with bounded expected reward vector r and γ in (0,1). For a policy ν define PνQ(s,a)=Σₛ′,ₐ′P(s′|s,a)ν(a′|s′)Q(s′,a′). Fix a trace parameter λ in (0,1) and a mixing rate α in (0,1−λ). Initialize any finite Q₀ and behavior policy μ₋₁. At iteration k choose any greedy policy πₖ for Qₖ, set μₖ=απₖ+(1−α)μₖ₋₁, and update Qₖ₊₁=(I−γλPμₖ)⁻¹[r+γ(1−λ)PπₖQₖ]+εₖ, with arbitrary additive errors εₖ. Each iteration applies the exact expected operator plus that error. Let ζ=1−α+αγ, Vπ be the discounted return of π at each state, and V★ the optimal value function.",
+    "status": "Conjecture",
+    "tex": "\\|V^*-V^{\\pi_K}\\|_\\infty\\le C\\zeta^K+\\frac{2}{1-\\gamma}\\sum_{k=0}^{K-1}\\zeta^{K-1-k}\\|\\varepsilon_k\\|_\\infty",
+    "title": "Can Peng’s Q-learning keep its guarantee when the behavior policy updates slowly?",
+    "topic": "Optimization",
+    "where": "Section 8, conjecture concerning Theorem 4 on p. 5",
+    "year": 2021
+  },
+  "source_versions": {
+    "daleygated": "2026-10-11",
+    "kozunopeng": "2021-07",
+    "offlinepengkim": "2026-05-14"
+  },
+  "sources": {
+    "daleygated": {
+      "authors": [
+        "Brett Daley"
+      ],
+      "edition": "arXiv 2607.28916v2",
+      "pages": 18,
+      "sha256": "45c2c29c703559347330ed2cb0048178ef13350b4cbbf00c399a61317b4e4541",
+      "title": "Gated Q-learning: Add Off-Policy Bias to Taste",
+      "url": "https://arxiv.org/pdf/2607.28916v2",
+      "year": 2026
+    },
+    "kozunopeng": {
+      "authors": [
+        "Tadashi Kozuno",
+        "Yunhao Tang",
+        "Mark Rowland",
+        "Rémi Munos",
+        "Steven Kapturowski",
+        "Will Dabney",
+        "Michal Valko",
+        "David Abel"
+      ],
+      "edition": "ICML 2021",
+      "pages": 11,
+      "sha256": "db5d8856832625d702969d01a603809afea6e03d125b65b67dd31f38b1a71cb0",
+      "title": "Revisiting Peng’s Q(λ) for Modern Reinforcement Learning",
+      "url": "https://proceedings.mlr.press/v139/kozuno21a/kozuno21a.pdf",
+      "year": 2021
+    },
+    "offlinepengkim": {
+      "authors": [
+        "Byeongchan Kim",
+        "Min-hwan Oh"
+      ],
+      "edition": "ICLR 2026, arXiv 2605.14779v1",
+      "pages": 37,
+      "sha256": "d0732ae13deb049594459e923726cb2a57df1d49a48366ec8a9e4b1635da18b5",
+      "title": "Peng’s Q(λ) for Conservative Value Estimation in Offline Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2605.14779v1",
+      "year": 2026
+    }
+  }
+}

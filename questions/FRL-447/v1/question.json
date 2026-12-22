@@ -1,0 +1,117 @@
+{
+  "context": {
+    "label": "Original formulation · March 2020 preprint, p. 8",
+    "url": "https://arxiv.org/pdf/2003.12239v1#page=8"
+  },
+  "edition": "2026.15",
+  "posed": "2020-03-27",
+  "question": {
+    "boundary": "Updating only sampled coordinates or decreasing the step size over training changes the recursion being studied.",
+    "id": "FRL-447",
+    "lead": "Monte Carlo policy iteration can update its greedy policy after every round of noisy return estimates. With a fixed learning rate, the estimates may keep changing even if their probability distribution stabilizes.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"script\">L</mi><mo stretchy=\"false\">(</mo><msub><mi>Q</mi><mi>n</mi></msub><mo stretchy=\"false\">)</mo><mo>⇒</mo><msub><mi>ν</mi><mi>α</mi></msub><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>ν</mi><mi>α</mi></msub><msub><mi>K</mi><mi>α</mi></msub><mo>=</mo><msub><mi>ν</mi><mi>α</mi></msub></mrow><annotation encoding=\"application/x-tex\">\\mathcal L(Q_n)\\Rightarrow\\nu_\\alpha,\\qquad\\nu_\\alpha K_\\alpha=\\nu_\\alpha</annotation></semantics></math>",
+    "meaning": "For every MDP, tie ordering and fixed α in the stated range, does there exist a stationary law ν_α to which Q_n converges weakly from every such initialization? The law can depend on the model, step size and tie ordering. Asking for a common invariant limit makes the authors’ distributional convergence question precise as an extension of their α=1 result.",
+    "page": 8,
+    "paper": "amortilaopi",
+    "progress": [
+      {
+        "id": "FRL-447-E1",
+        "note": "With Robbins–Monro diminishing step sizes, synchronous Monte Carlo policy iteration converges almost surely to the optimal action values. The constant-rate case is distinct.",
+        "page": 13,
+        "paper": "tsitsiklisopi",
+        "where": "Proposition 5"
+      },
+      {
+        "id": "FRL-447-E2",
+        "note": "At α=1, the sequence of greedy policies gives a finite-state Markov chain, and the Q-table laws converge to a unique stationary law.",
+        "page": 7,
+        "paper": "amortilaopi",
+        "where": "Theorem 6.1"
+      },
+      {
+        "id": "FRL-447-E3",
+        "note": "With diminishing, comparable learning rates and the paper’s exploration and tie assumptions, initial-visit updates can converge almost surely to optimal action values when starts are uniform over actions within each state.",
+        "page": 25,
+        "paper": "mcuniformactions",
+        "where": "Proposition 20"
+      },
+      {
+        "id": "FRL-447-E4",
+        "note": "A 2026 preprint gives a positive-probability nonconvergence result for asynchronous state-value Monte Carlo policy iteration with fixed nonuniform state selection and scalar diminishing learning rates. That recursion differs from full simultaneous fixed-rate action-value updates.",
+        "page": 6,
+        "paper": "scaledmontecarlo",
+        "where": "Theorem 1"
+      }
+    ],
+    "related": [
+      "FRL-123",
+      "FRL-395",
+      "FRL-061",
+      "FRL-443"
+    ],
+    "revision": 1,
+    "setup": "Take a finite MDP with finite state and action spaces, rewards in [0,R_max] and discount γ in [0,1). Fix an ordering of actions at each state for greedy ties and a learning rate α in (0,1). Given the table Q_n, choose its greedy policy π_n. Conditional on the past, independently for each initial state-action pair (s,a), simulate a fresh trajectory starting with that pair and then following π_n. Let G_n(s,a) be its entire discounted return. Write Q_{n+1}=(1−α)Q_n+αG_n for the simultaneous update, and K_α for its Markov transition kernel on Q-tables. Let Q_0 have any law with finite first moment.",
+    "status": "Open question",
+    "tex": "\\mathcal L(Q_n)\\Rightarrow\\nu_\\alpha,\\qquad\\nu_\\alpha K_\\alpha=\\nu_\\alpha",
+    "title": "Does Monte Carlo policy iteration with a fixed learning rate settle into a stationary law?",
+    "topic": "Optimization",
+    "where": "Section 6, final paragraph",
+    "year": 2020
+  },
+  "source_versions": {
+    "amortilaopi": "2020-08",
+    "mcuniformactions": "2026-06-09",
+    "scaledmontecarlo": "2026-06-14",
+    "tsitsiklisopi": "2002-07"
+  },
+  "sources": {
+    "amortilaopi": {
+      "authors": [
+        "Philip Amortila",
+        "Doina Precup",
+        "Prakash Panangaden",
+        "Marc G. Bellemare"
+      ],
+      "edition": "AISTATS 2020, PMLR 108",
+      "pages": 9,
+      "sha256": "7ef31186ac3a72dac532b36530a8a0d15e21055a169ddb7ea3a8a1b4a205b3f1",
+      "title": "A Distributional Analysis of Sampling-Based Reinforcement Learning Algorithms",
+      "url": "https://proceedings.mlr.press/v108/amortila20a/amortila20a.pdf",
+      "year": 2020
+    },
+    "mcuniformactions": {
+      "authors": [
+        "Octave Oliviers",
+        "Glenn Vinnicombe"
+      ],
+      "edition": "arXiv 2606.10580v1",
+      "pages": 34,
+      "sha256": "de1638c76b44bae543fef44a13314c8d1e79364ca391f5d17e765272732b2133",
+      "title": "Convergence of Monte Carlo Optimistic Policy Iteration: Beyond Uniform State-Action Updates",
+      "url": "https://arxiv.org/pdf/2606.10580v1",
+      "year": 2026
+    },
+    "scaledmontecarlo": {
+      "authors": [
+        "Yuanlong Chen"
+      ],
+      "edition": "arXiv 2606.15978v1",
+      "pages": 21,
+      "sha256": "45da40233d7ecce53fb5fece70b44a8f8bda1164e8d314730f9634f59984a4a6",
+      "title": "Scalar-Stepsize Nonuniform Monte Carlo Optimistic Policy Iteration: A Certified Counterexample",
+      "url": "https://arxiv.org/pdf/2606.15978v1",
+      "year": 2026
+    },
+    "tsitsiklisopi": {
+      "authors": [
+        "John N. Tsitsiklis"
+      ],
+      "edition": "Journal of Machine Learning Research 3, pp. 59–72",
+      "pages": 14,
+      "sha256": "4b8d19dacf8dbd630e66d2833c49669e369d105184a75d0681ef148a180e89c5",
+      "title": "On the Convergence of Optimistic Policy Iteration",
+      "url": "https://www.jmlr.org/papers/volume3/tsitsiklis02a/tsitsiklis02a.pdf",
+      "year": 2002
+    }
+  }
+}

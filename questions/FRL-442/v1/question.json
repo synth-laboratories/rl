@@ -1,0 +1,88 @@
+{
+  "context": {
+    "label": "Original formulation · June 2016 preprint, p. 8",
+    "url": "https://arxiv.org/pdf/1606.02647v1#page=8"
+  },
+  "edition": "2026.15",
+  "posed": "2016-06-08",
+  "question": {
+    "boundary": "Convergence of the exact expected return operator or a method with new trace corrections does not settle convergence of the sampled episode update specified here.",
+    "id": "FRL-442",
+    "lead": "In off-policy multistep control, the original sampled Retrace proof requires two transition operators to asymptotically commute. Is the condition really needed for convergence?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>Q</mi><mi>k</mi></msub><mo><mover><mo><mo>→</mo></mo><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">.</mi><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">.</mi></mrow></mover></mo><msup><mi>Q</mi><mo>∗</mo></msup><mspace width=\"1em\"/><mo stretchy=\"false\">(</mo><mi>k</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">Q_k\\overset{\\mathrm{a.s.}}{\\to} Q^*\\quad(k\\to\\infty)</annotation></semantics></math>",
+    "meaning": "Is almost-sure convergence guaranteed for every initial table if the asymptotic commutation hypothesis of Theorem 3 is removed? Increasing greediness means T^{πₖ₊₁}Qₖ₊₁≥T^{πₖ}Qₖ₊₁ componentwise. Greediness in the limit means max_s ||πₖ(·|s)−πₖ^g(·|s)||₁→0 for some greedy πₖ^g. Here P^{π∧μ} uses the coordinatewise minimum of the action probabilities. Gains are chosen before each episode, nonnegative, and for every pair x satisfy ∑ₖ αₖ(x)1{x visited in k}=∞ and ∑ₖ αₖ(x)^2 1{x visited in k} is finite almost surely. Conditional coverage, moments and predictable local gains make the standard regularity premises of the source explicit.",
+    "page": 8,
+    "paper": "munosretraces",
+    "progress": [
+      {
+        "id": "FRL-442-E1",
+        "note": "The original proof covers the every-visit trajectory update with asymptotic commutativity, which is guaranteed for some behavior policies assigning a state-independent mass to greedy actions.",
+        "page": 6,
+        "paper": "munosretraces",
+        "where": "Theorem 3"
+      },
+      {
+        "id": "FRL-442-E2",
+        "note": "Later work removes pessimistic initialization and the increasingly greedy restriction for the exact expected-operator iteration. This result does not cover the stochastic iteration from sampled episodes.",
+        "page": 5,
+        "paper": "daleytrajectory",
+        "where": "Theorem 5.3 (discussion on p. 7)"
+      },
+      {
+        "id": "FRL-442-E3",
+        "note": "The earlier expected-operator control result does not need commutativity but requires the stated initial inequality and target-policy conditions.",
+        "page": 5,
+        "paper": "munosretraces",
+        "where": "Theorem 2"
+      }
+    ],
+    "related": [
+      "FRL-173",
+      "FRL-396",
+      "FRL-193",
+      "FRL-440"
+    ],
+    "revision": 1,
+    "setup": "In a finite episodic MDP with bounded rewards, discount γ in (0,1) and λ in [0,1], sample episode k under behavior μₖ. The target πₖ is increasingly greedy and tends to greediness relative to Qₖ, as in Theorem 3. Freeze Qₖ, μₖ and πₖ before the episode. Use the recursion cₜ=λ min(1,πₖ(Aₜ|Sₜ)/μₖ(Aₜ|Sₜ)) on sampled actions and eₜ(x)=γcₜeₜ₋₁(x)+1{(Sₜ,Aₜ)=x}, initially e₋₁=0. For a state-action pair x update Qₖ₊₁(x)=Qₖ(x)+αₖ(x)∑ₜ eₜ(x)δₜ^πₖ(Qₖ), with δ the expected-target-policy TD error and zero terminal bootstrap. Assume a uniform positive conditional lower bound on expected visits to each pair per episode, uniformly bounded conditional second moments of episode lengths, and predictable per-pair Robbins–Monro gains as detailed below.",
+    "status": "Open question",
+    "tex": "Q_k\\overset{\\mathrm{a.s.}}{\\to} Q^*\\quad(k\\to\\infty)",
+    "title": "Can sampled Retrace converge without commuting transition operators?",
+    "topic": "Optimization",
+    "where": "Section 4.2, open questions (1)",
+    "year": 2016
+  },
+  "source_versions": {
+    "daleytrajectory": "2023-07",
+    "munosretraces": "2016-12"
+  },
+  "sources": {
+    "daleytrajectory": {
+      "authors": [
+        "Brett Daley",
+        "Martha White",
+        "Christopher Amato",
+        "Marlos C. Machado"
+      ],
+      "edition": "ICML 2023, PMLR 202",
+      "pages": 18,
+      "sha256": "b8f8235ab2924c896557d0d14451c36aa56f7e215879aff52af46668d704c9d3",
+      "title": "Trajectory-Aware Eligibility Traces for Off-Policy Reinforcement Learning",
+      "url": "https://proceedings.mlr.press/v202/daley23a/daley23a.pdf",
+      "year": 2023
+    },
+    "munosretraces": {
+      "authors": [
+        "Rémi Munos",
+        "Thomas Stepleton",
+        "Anna Harutyunyan",
+        "Marc G. Bellemare"
+      ],
+      "edition": "NeurIPS 2016",
+      "pages": 9,
+      "sha256": "ed375f75661da44733b15a4c5e5c56ecc88f53b139fa790bfab57ee566b747b6",
+      "title": "Safe and Efficient Off-Policy Reinforcement Learning",
+      "url": "https://papers.nips.cc/paper_files/paper/2016/file/c3992e9a68c5ae12bd18488bc579b30d-Paper.pdf",
+      "year": 2016
+    }
+  }
+}

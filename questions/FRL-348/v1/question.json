@@ -1,0 +1,117 @@
+{
+  "context": {
+    "label": "Original preprint, conclusion, p. 12",
+    "url": "https://arxiv.org/pdf/2303.09468v1#page=12"
+  },
+  "edition": "2026.15",
+  "posed": "2023-03-16",
+  "question": {
+    "boundary": "Selecting only the best arm, deciding whether any arm exceeds the threshold, or permitting an approximation interval around the threshold changes the decision problem.",
+    "id": "FRL-348",
+    "lead": "A learner allocates observations to classify the sign of every arm’s mean relative to a known threshold. Can one strategy attain the strongest possible asymptotic error exponent on every Gaussian instance?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><msup><mi>A</mi><mo>⋆</mo></msup><mtext> consistent </mtext><mi mathvariant=\"normal\">∀</mi><mi>μ</mi><mo>:</mo><mspace width=\"1em\"/><msub><mi mathvariant=\"normal\">Γ</mi><msup><mi>A</mi><mo>⋆</mo></msup></msub><mo stretchy=\"false\">(</mo><mi>μ</mi><mo stretchy=\"false\">)</mo><mo>=</mo><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>A</mi><mtext> consistent</mtext></mrow></munder><msub><mi mathvariant=\"normal\">Γ</mi><mi>A</mi></msub><mo stretchy=\"false\">(</mo><mi>μ</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\exists A^\\star\\text{ consistent}\\ \\forall\\mu:\\quad\\Gamma_{A^\\star}(\\mu)=\\sup_{A\\text{ consistent}}\\Gamma_A(\\mu)</annotation></semantics></math>",
+    "meaning": "For each fixed K≥2, is there one consistent family that attains the pointwise supremum over all consistent families at every instance? The question specializes Degenne’s open thresholding problem to Gaussian rewards. It uses exponents in place of reciprocal complexities, translates the threshold to zero and fixes variance to one.",
+    "page": 13,
+    "paper": "degennefixedexist",
+    "progress": [
+      {
+        "id": "FRL-348-E1",
+        "note": "For static sampling followed by empirical sign decisions, the oracle exponent is the rate stated in the setup. If a class containing static allocations admits one optimum everywhere, Theorem 7 implies its rate must equal that oracle’s rate.",
+        "page": 11,
+        "paper": "degennefixedexist",
+        "where": "Theorem 7 and discussion following it; Theorem 1 on p. 6"
+      },
+      {
+        "id": "FRL-348-E2",
+        "note": "This analysis improves the constant in the exponent of the APT-type thresholding guarantee and treats aggregate sign errors. At fixed K the aggregate and all-sign error have the same exponent. The exact exponent remains outside these guarantees.",
+        "page": 4,
+        "paper": "ouhammasign",
+        "where": "Theorem 1; Theorem 2 and Corollary 1, p. 7"
+      },
+      {
+        "id": "FRL-348-E3",
+        "note": "A thresholding allocation rule converges strongly to the optimal static sampling proportions and supports fixed-confidence efficiency. That convergence does not identify the exponential decay rate of its unconditional fixed-budget error.",
+        "page": 23,
+        "paper": "dualdirected",
+        "where": "Section 3.6.2, Theorem 6; Section 2.5.2, p. 11; Remark 4, p. 17"
+      },
+      {
+        "id": "FRL-348-E4",
+        "note": "For the different task of selecting one best arm with K≥3, the 2026 preprint reports nonexistence of a consistent family whose exponent matches the static oracle everywhere in one-parameter natural exponential families.",
+        "page": 12,
+        "paper": "goldbergerlimit",
+        "where": "Conclusion"
+      }
+    ],
+    "related": [
+      "FRL-314",
+      "FRL-315",
+      "FRL-347",
+      "FRL-349"
+    ],
+    "revision": 1,
+    "setup": "Fix K≥2 and K independent Gaussian reward streams of unit variance and unknown means µ∈(ℝ∖{0})ᴷ. The known threshold is zero. For every integer budget T≥K, a policy A_T adaptively takes exactly T observations and returns the K signs. Let p_{A,T}(µ) be the probability of at least one wrong sign, including learner randomness. A family A=(A_T) is consistent if this probability tends to zero at every admissible µ. Its rules cannot use µ. Write Γ_A(µ)=liminf as T→∞ of log(1/p_{A,T}(µ))/T, with zero error corresponding to an infinite exponent. The static oracle chooses its fixed sampling proportions using µ but recommends the empirical signs. Its exponent is Γ_sp(µ)=1/(2Σᵢµᵢ⁻²).",
+    "status": "Open question",
+    "tex": "\\exists A^\\star\\text{ consistent}\\ \\forall\\mu:\\quad\\Gamma_{A^\\star}(\\mu)=\\sup_{A\\text{ consistent}}\\Gamma_A(\\mu)",
+    "title": "Can one fixed-budget learner attain the best error exponent on every thresholding instance?",
+    "topic": "Exploration",
+    "where": "Section 6 Conclusion",
+    "year": 2023
+  },
+  "source_versions": {
+    "degennefixedexist": "2023-07-12",
+    "dualdirected": "2025-05-27",
+    "goldbergerlimit": "2026-07-13",
+    "ouhammasign": "2021-10-18"
+  },
+  "sources": {
+    "degennefixedexist": {
+      "authors": [
+        "Rémy Degenne"
+      ],
+      "edition": "COLT 2023, PMLR 195",
+      "pages": 24,
+      "sha256": "091060e69e9b5390797a3c57b818a019c66ef7306dab55f3dd97f08e43e9dbaf",
+      "title": "On the Existence of a Complexity in Fixed Budget Bandit Identification",
+      "url": "https://proceedings.mlr.press/v195/degenne23a/degenne23a.pdf",
+      "year": 2023
+    },
+    "dualdirected": {
+      "authors": [
+        "Chao Qin",
+        "Wei You"
+      ],
+      "edition": "arXiv 2310.19319v3",
+      "pages": 68,
+      "sha256": "e90e77a7ed6c84f8f51ec8b2df4e377ca32c84e4e88e945d83546fcaccebd597",
+      "title": "Dual-Directed Algorithm Design for Efficient Pure Exploration",
+      "url": "https://arxiv.org/pdf/2310.19319v3",
+      "year": 2025
+    },
+    "goldbergerlimit": {
+      "authors": [
+        "Motti Goldberger"
+      ],
+      "edition": "arXiv 2607.11635v1",
+      "pages": 17,
+      "sha256": "596bcef7a862fc58d07e2149c4c6969b625ca17a1a40b7d9303425f16ae7ec5c",
+      "title": "Fundamental Limitations of Fixed-Budget Best-Arm Identification",
+      "url": "https://arxiv.org/pdf/2607.11635v1",
+      "year": 2026
+    },
+    "ouhammasign": {
+      "authors": [
+        "Reda Ouhamma",
+        "Rémy Degenne",
+        "Pierre Gaillard",
+        "Vianney Perchet"
+      ],
+      "edition": "arXiv 2110.09133v1",
+      "pages": 25,
+      "sha256": "53b2aa1c9850bd3603c07a479e8179b781686b88a0b5314746a637936dca717d",
+      "title": "Online Sign Identification: Minimization of the Number of Errors in Thresholding Bandits",
+      "url": "https://arxiv.org/pdf/2110.09133v1",
+      "year": 2021
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "edition": "2026.15",
+  "posed": "2026-09-10",
+  "question": {
+    "boundary": "Known links, changing minimizer tie rules and other policies give distinct questions.",
+    "id": "FRL-373",
+    "lead": "A convex loss may turn around as one moves along its unknown relevant direction. Does this increase the dimension dependence of exact posterior sampling beyond the bound known for monotone convex losses?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>ξ</mi><mo separator=\"true\">,</mo><mi>χ</mi></mrow></munder><msub><mrow><mi mathvariant=\"normal\">BReg</mi><mo>⁡</mo></mrow><mi>n</mi></msub><mo stretchy=\"false\">(</mo><msub><mrow><mi mathvariant=\"normal\">T</mi><mi mathvariant=\"normal\">S</mi></mrow><mi>χ</mi></msub><mo separator=\"true\">;</mo><mi>ξ</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><msup><mi>d</mi><mrow><mn>5</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><msqrt><mi>n</mi></msqrt><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\sup_{\\xi,\\chi}\\operatorname{BReg}_n(\\mathrm{TS}_{\\chi};\\xi)\\le\\widetilde O(d^{5/2}\\sqrt n)</annotation></semantics></math>",
+    "meaning": "Can the monotone-link bound hold for the entire convex ridge class, for every d, K, ξ, χ and n ≥ 1, with a universal constant and at most logarithmic factors in n, d and max(1,D)? Posterior sampling and minimization may be computationally unrestricted.",
+    "page": 12,
+    "paper": "linonmonotone",
+    "progress": [
+      {
+        "id": "FRL-373-E1",
+        "note": "Exact Thompson sampling for the monotone-link subclass attains a Bayesian regret bound of order d to the five-halves times square root of n, up to logarithms.",
+        "page": 7,
+        "paper": "bakhtiariconvex",
+        "where": "Theorem 6"
+      },
+      {
+        "id": "FRL-373-E2",
+        "note": "The September 2026 preprint gives a regret bound of order d to the nine-halves times square root of n, up to logarithms, for arbitrary convex ridge links under the stated policy.",
+        "page": 4,
+        "paper": "linonmonotone",
+        "where": "Theorem 3.1"
+      },
+      {
+        "id": "FRL-373-E3",
+        "note": "The proof pays additional dimension factors for handling nonmonotone links. Some associated geometric bounds are sharp. The author leaves the sharper regret exponent open.",
+        "page": 12,
+        "paper": "linonmonotone",
+        "where": "Section 9, citing Proposition 3.5 and Proposition E.1"
+      },
+      {
+        "id": "FRL-373-E4",
+        "note": "With a domain containing the unit sphere, a fixed hidden direction, changing convex links and exact loss observations, the minimax regret is at most order d times square root of n up to a logarithm. This is an existence result for policies in general.",
+        "page": 2,
+        "paper": "lattimoreridge",
+        "where": "Theorem 2, revised preprint"
+      }
+    ],
+    "related": [
+      "FRL-329",
+      "FRL-331",
+      "FRL-372"
+    ],
+    "revision": 1,
+    "setup": "Let K be a compact convex body in ℝᵈ, d ≥ 1, containing the origin, with diameter D and nonempty interior. Draw one hidden f from an arbitrary known prior ξ on convex 1-Lipschitz f:K→[0,1] of the form f(x)=ℓ(⟨x,θ⟩), for unknown θ∈ℝᵈ and unknown convex ℓ:ℝ→ℝ. Both θ=0 and nonmonotone links are allowed. At round t, draw a fresh posterior sample fₜ and play Xₜ=χ(fₜ) for a fixed measurable minimizer selection χ. Observe Bernoulli Yₜ of mean f(Xₜ) conditional on the history, Xₜ and f. Take any σ-algebra making point evaluations and χ measurable. Bayesian regret BRegₙ is the expected sum of f(Xₜ)−minₓf(x) across n rounds.",
+    "status": "Open question",
+    "tex": "\\sup_{\\xi,\\chi}\\operatorname{BReg}_n(\\mathrm{TS}_{\\chi};\\xi)\\le\\widetilde O(d^{5/2}\\sqrt n)",
+    "title": "Can Thompson sampling retain its dimension dependence for nonmonotone convex ridge losses?",
+    "topic": "Exploration",
+    "where": "Section 9, Discussion",
+    "year": 2026
+  },
+  "source_versions": {
+    "bakhtiariconvex": "2025-07-02",
+    "lattimoreridge": "2021-06-06",
+    "linonmonotone": "2026-09-10"
+  },
+  "sources": {
+    "bakhtiariconvex": {
+      "authors": [
+        "Alireza Bakhtiari",
+        "Tor Lattimore",
+        "Csaba Szepesvári"
+      ],
+      "edition": "COLT 2025, PMLR 291",
+      "pages": 33,
+      "sha256": "8c1958e89be48b520545c2d00989d4a6af750084a0b585e01c3bc7a868f372b8",
+      "title": "Thompson Sampling for Bandit Convex Optimisation",
+      "url": "https://raw.githubusercontent.com/mlresearch/v291/main/assets/bakhtiari25a/bakhtiari25a.pdf",
+      "year": 2025
+    },
+    "lattimoreridge": {
+      "authors": [
+        "Tor Lattimore"
+      ],
+      "edition": "arXiv 2106.00444v2",
+      "pages": 13,
+      "sha256": "610599383b0a8a74f6b35dae508f58dbc91cfbdfc36199740b2370ecf93d50dd",
+      "title": "Minimax Regret for Bandit Convex Optimisation of Ridge Functions",
+      "url": "https://arxiv.org/pdf/2106.00444v2",
+      "year": 2021
+    },
+    "linonmonotone": {
+      "authors": [
+        "Xuan Li"
+      ],
+      "edition": "arXiv 2609.10981v1",
+      "pages": 19,
+      "sha256": "e4bcfc91091262a19d64308789c39b58c045fb9f65dc57747d2b9084c3d34ef9",
+      "title": "Thompson Sampling for Non-Monotone Convex Ridge Bandits: Monotonicity Is Not Needed for Polynomial Regret",
+      "url": "https://arxiv.org/pdf/2609.10981v1",
+      "year": 2026
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "context": {
+    "label": "Original formulation · October 2022 preprint, p. 7",
+    "url": "https://arxiv.org/pdf/2210.09255v1#page=7"
+  },
+  "edition": "2026.15",
+  "posed": "2022-10-17",
+  "question": {
+    "boundary": "The known scalar and signed reward model are essential hypotheses. Nonpositive rewards, fixed-length episodes and missing scale information are separate settings.",
+    "id": "FRL-387",
+    "lead": "A policy may collect both positive and negative rewards before reaching a goal. Even when the best policy has a modest total reward, exploratory policies can produce much larger fluctuations.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><msub><mrow><mi mathvariant=\"normal\">Reg</mi><mo>⁡</mo></mrow><mi>K</mi></msub><mo stretchy=\"false\">]</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msub><mi>R</mi><mo>⋆</mo></msub><msqrt><mrow><mi>S</mi><mi>A</mi><mi>K</mi></mrow></msqrt><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\mathbb{E}[\\operatorname{Reg}_K]\\le\\widetilde O\\!\\left(R_\\star\\sqrt{SAK}\\right)</annotation></semantics></math>",
+    "meaning": "Can one learner achieve the bound for every admissible model and each positive episode budget K, allowing K as an input? Expected regret and exact knowledge of the scale of a specified optimum are editorial conventions for the authors' question. The hidden factors may be logarithmic in S, A, K, R⋆, and the supremum over all policies and all initial states of the root mean square reward sum and expected hitting time.",
+    "page": 7,
+    "paper": "unifiedssp",
+    "progress": [
+      {
+        "id": "FRL-387-E1",
+        "note": "Optimistic value iteration with a known bound on the optimal value magnitude achieves square-root episode regret, but its leading coefficient uses the largest root mean square return attainable by any policy from the start. Additional terms also depend on all-policy quantities.",
+        "page": 5,
+        "paper": "unifiedssp",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-387-E2",
+        "note": "A learner ignorant of R⋆ that guarantees Õ(u√(SAK)) on all instances with R⋆ equal to the largest all-policy root mean square return over all starting states and at most u must incur Ω̃(u√(SAK)) on some other instance with R⋆ of constant order, for K at least of order SA.",
+        "page": 7,
+        "paper": "unifiedssp",
+        "where": "Theorem 4"
+      },
+      {
+        "id": "FRL-387-E3",
+        "note": "The all-policy return scale is necessary in the worst case for unassisted learning. The construction also has large optimal-policy return scale, so it cannot answer the question with that scale supplied.",
+        "page": 6,
+        "paper": "unifiedssp",
+        "where": "Theorem 3"
+      },
+      {
+        "id": "FRL-387-E4",
+        "note": "With strictly positive costs and a supplied upper bound on the optimal expected cost, a posterior-based learner achieves the stochastic-shortest-path minimax leading term with high probability. The positive-cost assumption excludes mixed-sign rewards.",
+        "page": 7,
+        "paper": "optimisticsspposterior",
+        "where": "Theorem 1, pp. 6–7"
+      }
+    ],
+    "related": [
+      "FRL-007",
+      "FRL-012",
+      "FRL-388",
+      "FRL-141"
+    ],
+    "revision": 1,
+    "setup": "Consider a finite stochastic-path MDP with S nonterminal states, A actions, a fixed initial state s₀, terminal goal g, known deterministic rewards r(s,a) in [−1,1], and unknown transitions. Every deterministic history-dependent policy reaches g almost surely from every state. Each episode ends at g and resets to s₀. The learner obtains one ordinary trajectory of interactions per episode. Let π⋆ be a stationary deterministic policy optimal from every state and let R⋆ be the largest, over starting states, root mean square of its total reward until g. The learner receives the scalar R⋆, with no policy identity. As in the source's normalization, assume |V⋆(s₀)|≥1. Regret after K episodes is KV⋆(s₀) minus the learner's realized cumulative reward.",
+    "status": "Open question",
+    "tex": "\\mathbb{E}[\\operatorname{Reg}_K]\\le\\widetilde O\\!\\left(R_\\star\\sqrt{SAK}\\right)",
+    "title": "Can goal-reaching regret depend only on the optimal policy's return scale?",
+    "topic": "Exploration",
+    "where": "Section 3.1, paragraph following Theorem 4",
+    "year": 2022
+  },
+  "source_versions": {
+    "optimisticsspposterior": "2026-11-08",
+    "unifiedssp": "2023-02"
+  },
+  "sources": {
+    "optimisticsspposterior": {
+      "authors": [
+        "Yiming Xu",
+        "Xian Wei",
+        "Cheng Chen"
+      ],
+      "edition": "arXiv 2611.11337v1",
+      "pages": 42,
+      "sha256": "2983adf14bbca5b53be693f081db5c55f200422940fd1f36cb78d9918a1fd4d4",
+      "title": "OPSRL-SSP: Optimistic Posterior Sampling for Stochastic Shortest Path with Minimax-Optimal Regret",
+      "url": "https://arxiv.org/pdf/2611.11337v1",
+      "year": 2026
+    },
+    "unifiedssp": {
+      "authors": [
+        "Christoph Dann",
+        "Chen-Yu Wei",
+        "Julian Zimmert"
+      ],
+      "edition": "ALT 2023, PMLR 201",
+      "pages": 48,
+      "sha256": "f61032f55789b21579ee45b4a56b7b0f1e7f5491b8ae716a3e3527a9f2bf405b",
+      "title": "A Unified Algorithm for Stochastic Path Problems",
+      "url": "https://proceedings.mlr.press/v201/dann23b/dann23b.pdf",
+      "year": 2023
+    }
+  }
+}

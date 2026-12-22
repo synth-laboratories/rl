@@ -1,0 +1,101 @@
+{
+  "context": {
+    "label": "Original formulation · February 2026 preprint, p. 12",
+    "url": "https://arxiv.org/pdf/2602.02087v1#page=12"
+  },
+  "edition": "2026.15",
+  "posed": "2026-02-02",
+  "question": {
+    "boundary": "The swap map acts on full played subsets after observing the action sequence. The existing pseudo-swap bound places expectation inside the maximization.",
+    "id": "FRL-360",
+    "lead": "An online learner chooses several items each round and sees their total reward. Can it ensure in a single learning run that no fixed rule for substituting a different combination would have earned much more?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><msub><mi>S</mi><mi>T</mi></msub><mo>≤</mo><mi>C</mi><mi>T</mi><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>d</mi><mi>log</mi><mo>⁡</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mi>log</mi><mo>⁡</mo><mi>T</mi><mo stretchy=\"false\">}</mo><mo>≥</mo><mn>0.9</mn></mrow><annotation encoding=\"application/x-tex\">\\Pr\\{S_T\\le C T\\log(d\\log T)/\\log T\\}\\ge0.9</annotation></semantics></math>",
+    "meaning": "Does there exist a learner and universal constant C attaining the displayed realized-regret probability bound uniformly over d,m,T and every such adversary? The source asks for high-probability realized swap guarantees similar to its existing pseudo-swap rate. Specializing to fixed-size subsets, using 90% confidence and specifying polynomial arithmetic complexity are explicit conventions.",
+    "page": 9,
+    "paper": "swapcombinatorial",
+    "progress": [
+      {
+        "id": "FRL-360-E1",
+        "note": "Swap-ComBCP bounds max_φ E[Σ_t r_t·(φ(M_t)−M_t)] by order T log(d log T)/log T. The paper gives an efficient per-round implementation for fixed-size subsets.",
+        "page": 8,
+        "paper": "swapcombinatorial",
+        "where": "Theorem 4.1 and Section 4.2"
+      },
+      {
+        "id": "FRL-360-E2",
+        "note": "The unstructured N-action BanditTreeSwap guarantees expected realized average swap regret at most ε when T≥N(log(N)/ε)^{O(1/ε)}. Its N-dependence can be exponential in d for fixed-size subsets.",
+        "page": 25,
+        "paper": "treeswapbandit",
+        "where": "Theorem 3.12"
+      },
+      {
+        "id": "FRL-360-E3",
+        "note": "For an unstructured N-action bandit in a multi-agent game, LCE-IX has a high-probability instantaneous swap-regret bound of order N√(T log(N/δ)) plus log(1/δ). Here N is the number of available actions.",
+        "page": 6,
+        "paper": "finiteswapbandit",
+        "where": "Theorem 5.3"
+      }
+    ],
+    "related": [
+      "FRL-100",
+      "FRL-330",
+      "FRL-356",
+      "FRL-357"
+    ],
+    "revision": 1,
+    "setup": "Fix integers d≥2, m from 1 to d−1 and T≥3. The action set A is the binary vectors in {0,1}^d having exactly m entries equal to one. Before play an oblivious adversary fixes vectors r_1,…,r_T∈ℝ^d satisfying r_t·x∈[0,1] for every t and x∈A. On round t the learner draws M_t∈A and observes only the aggregate reward r_t·M_t. Define the realized swap regret S_T=max_{φ:A→A}Σ_{t=1}^T r_t·(φ(M_t)−M_t), where a swap map is chosen in hindsight and its output is the same at all recurrences of an action. The learner knows d,m,T, and must initialize and take each round using arithmetic time polynomial in d,m,log T, with no explicit enumeration of A.",
+    "status": "Open question",
+    "tex": "\\Pr\\{S_T\\le C T\\log(d\\log T)/\\log T\\}\\ge0.9",
+    "title": "Can a multiple-play bandit control realized swap regret efficiently?",
+    "topic": "Learning theory",
+    "where": "Section 5, Conclusion, last question",
+    "year": 2026
+  },
+  "source_versions": {
+    "finiteswapbandit": "2023-07-02",
+    "swapcombinatorial": "2026-08-30",
+    "treeswapbandit": "2025-02-24"
+  },
+  "sources": {
+    "finiteswapbandit": {
+      "authors": [
+        "Zhiming Huang",
+        "Jianping Pan"
+      ],
+      "edition": "UAI 2023 · PMLR 216",
+      "pages": 11,
+      "sha256": "6e73fe94140b04688e1bc5d7b777790fcc6e5462aac2fc6fb44e21fb9c8107d3",
+      "title": "A near-optimal high-probability swap-Regret upper bound for multi-agent bandits in unknown general-sum games",
+      "url": "https://proceedings.mlr.press/v216/huang23b/huang23b.pdf",
+      "year": 2023
+    },
+    "swapcombinatorial": {
+      "authors": [
+        "Andreas Kontogiannis",
+        "Vasilis Pollatos",
+        "Panayotis Mertikopoulos",
+        "Ioannis Panageas"
+      ],
+      "edition": "AISTATS 2026 · PMLR 300",
+      "pages": 34,
+      "sha256": "c6831e66e62a62acfcc2baa70d6d72ac5bea9ed4593dfef73757181b2ccfb209",
+      "title": "Efficient Swap Regret Minimization in Combinatorial Bandits",
+      "url": "https://raw.githubusercontent.com/mlresearch/v300/main/assets/kontogiannis26a/kontogiannis26a.pdf",
+      "year": 2026
+    },
+    "treeswapbandit": {
+      "authors": [
+        "Yuval Dagan",
+        "Constantinos Daskalakis",
+        "Maxwell Fishelson",
+        "Noah Golowich"
+      ],
+      "edition": "arXiv 2310.19786v4",
+      "pages": 73,
+      "sha256": "30ad469f39ed5860d262d7345a9d6283d1b188e77686fd74993bf5c4eea5426f",
+      "title": "From External to Swap Regret 2.0: An Efficient Reduction for Large Action Spaces",
+      "url": "https://arxiv.org/pdf/2310.19786v4",
+      "year": 2025
+    }
+  }
+}
