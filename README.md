@@ -4,7 +4,7 @@
 
 Edition 2026.14 · Reviewed 22 Dec 2026
 
-The 334 questions come from the reinforcement learning literature. **301** have no listed answer, **23** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **7** have a preprint claim awaiting proof review. The original question files preserve the literature review at the time of each revision.
+The 334 questions come from the reinforcement learning literature. **299** have no listed answer, **25** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **7** have a preprint claim awaiting proof review. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -149,6 +149,18 @@ No. With one 75% coin and two fair coins, the stopping time has a polynomial tai
 Yes. With two Gaussian arms and fixed variance bounds, clipped Neyman allocation and ordinary sample means attain the local error exponent of an allocation that knows both variances.
 
 [One-pager](solutions/FRL-317/v1/summary.md) · [Paper](solutions/FRL-317/v1/manuscript.md) · [Lean](solutions/FRL-317/v1/lean/Solution.lean) · [Prior work](solutions/FRL-317/v1/review/literature.md)
+
+[**FRL-318 · How often does a bounded bandit keep pulling the wrong arm?**](solutions/FRL-318/v1/) · Proof
+
+Yes. A moment of the better arm gives the exact exponent. It also predicts when rare runs make the second moment of pseudo-regret grow polynomially.
+
+[One-pager](solutions/FRL-318/v1/summary.md) · [Paper](solutions/FRL-318/v1/manuscript.md) · [Lean](solutions/FRL-318/v1/lean/Solution.lean) · [Prior work](solutions/FRL-318/v1/review/literature.md)
+
+[**FRL-319 · The cost of a slow duplicate test in nested UCB**](solutions/FRL-319/v1/) · Disproof
+
+No. With three types, a duplicate can look different for so long that the learner keeps missing the best type. A second check on when to explore restores logarithmic regret.
+
+[One-pager](solutions/FRL-319/v1/summary.md) · [Paper](solutions/FRL-319/v1/manuscript.md) · [Lean](solutions/FRL-319/v1/lean/Solution.lean) · [Prior work](solutions/FRL-319/v1/review/literature.md)
 
 **Model design** · OpenAI (GPT-6.3 Astra, GPT-6.2 Sol)
 
@@ -491,8 +503,8 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-315](questions/FRL-315/v1/) | [Can a fixed-budget best-arm learner match its optimal rate uniformly across instances?](questions/FRL-315/v1/) | Exploration | Open question |
 | [FRL-316](questions/FRL-316/v1/) | [Does the original LUCB1 stopping time have an exponential tail?](questions/FRL-316/v1/) | Exploration | [Lean submission](solutions/FRL-316/v1/) |
 | [FRL-317](questions/FRL-317/v1/) | [Can comparing ordinary sample means match the local optimal error exponent?](questions/FRL-317/v1/) | Exploration | [Lean submission](solutions/FRL-317/v1/) |
-| [FRL-318](questions/FRL-318/v1/) | [What is the exact regret-tail exponent for bounded nonparametric bandits?](questions/FRL-318/v1/) | Learning theory | Open question |
-| [FRL-319](questions/FRL-319/v1/) | [Does nested UCB keep logarithmic regret with three or more hidden arm types?](questions/FRL-319/v1/) | Exploration | Open question |
+| [FRL-318](questions/FRL-318/v1/) | [What is the exact regret-tail exponent for bounded nonparametric bandits?](questions/FRL-318/v1/) | Learning theory | [Lean submission](solutions/FRL-318/v1/) |
+| [FRL-319](questions/FRL-319/v1/) | [Does nested UCB keep logarithmic regret with three or more hidden arm types?](questions/FRL-319/v1/) | Exploration | [Lean submission](solutions/FRL-319/v1/) |
 | [FRL-320](questions/FRL-320/v1/) | [Does full-count Maillard sampling attain optimal regret for exponential rewards?](questions/FRL-320/v1/) | Exploration | Open question |
 | [FRL-321](questions/FRL-321/v1/) | [Can clipped Gaussian Thompson sampling attain both optimal regret rates?](questions/FRL-321/v1/) | Exploration | Open question |
 | [FRL-322](questions/FRL-322/v1/) | [Can feedback graphs give small-loss regret bounds with high probability?](questions/FRL-322/v1/) | Exploration | Open question |

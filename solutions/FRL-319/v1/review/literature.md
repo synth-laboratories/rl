@@ -1,0 +1,28 @@
+# What did earlier work establish about nested UCB?
+
+Kalvit and Zeevi identified both the duplicate-arm obstruction and a different way to learn with logarithmic regret. This submission analyzes their unchanged nested rule with at least three types. It also examines a change to the sampling decision within a group.
+
+## The source and the earlier question
+
+- In [From Finite to Countable-Armed Bandits, NeurIPS 2020](https://papers.neurips.cc/paper_files/paper/2020/file/5dbc8390f17e019d300d5a162c3ce3bc-Paper.pdf#page=5), Kalvit and Zeevi analyze a two-type setting. The larger-type question concerns a specific later extension.
+- Their [NeurIPS 2022 supplement, Appendix I, p. 28](https://proceedings.neurips.cc/paper_files/paper/2022/file/82d3258eb58ceac31744a88005b7ddef-Supplemental-Conference.pdf#page=28) gives the rule as Algorithm 4, states a sublinear bound in Theorem 9 and asks about the logarithmic rate in Remark 1. This is the earliest explicit equivalent formulation located in this review.
+- The [ALT 2023 discussion, §4.3, p. 13](https://proceedings.mlr.press/v201/kalvit23a/kalvit23a.pdf#page=13) describes exactly the group with types $(2,3,3)$. The local index can favor type two and leave few samples of the two copies of type three. [Appendix B](https://proceedings.mlr.press/v201/kalvit23a/kalvit23a.pdf#page=18) gives Algorithm 4 and Theorem 9. The logarithmic term in that theorem is accompanied by a sublinear remainder. The proof in Appendix L controls the truncated lifetime of a group containing duplicates. A sublinear lifetime can still be much larger than any logarithm.
+- Kalvit’s [2023 Columbia dissertation, §2.4.3, pp. 48–49](https://academiccommons.columbia.edu/doi/10.7916/0e0x-8297/download#page=62) reproduces the procedure as Algorithm 7 and the rate as Theorem 12. [Appendix B.10](https://academiccommons.columbia.edu/doi/10.7916/0e0x-8297/download#page=162) gives the proof. The three-type experiment on [printed p. 52](https://academiccommons.columbia.edu/doi/10.7916/0e0x-8297/download#page=66) concerns finite budgets.
+
+## Had anyone already obtained a logarithmic rate without knowing the horizon?
+
+**Yes.** The authors’ [CAB-K policy, Algorithm 2](https://proceedings.neurips.cc/paper_files/paper/2022/file/82d3258eb58ceac31744a88005b7ddef-Paper-Conference.pdf#page=8) uses two thresholds. One checks for duplicates with the same shifted statistic. The other uses the horizon to decide when to commit. Their [supplement, §G, Theorems 7 and 8](https://proceedings.neurips.cc/paper_files/paper/2022/file/82d3258eb58ceac31744a88005b7ddef-Supplemental-Conference.pdf#page=27) supplies a horizon-free logarithmic guarantee by restarting on a predetermined sequence of rapidly growing horizons. See also [Besson and Kaufmann](https://arxiv.org/abs/1803.06971) on restart schedules.
+
+The change in Section 6 of the [manuscript](../manuscript.md) keeps the nested algorithm’s original resets. At each decision, it compares the shifted differences with a second boundary based on elapsed local time. The choice is between a least-sampled arm and the current UCB maximizer. The learner makes no permanent commitment. The earlier two-threshold policy is a close antecedent. Neither two thresholds nor a horizon-free logarithmic rate are claimed as new in themselves.
+
+## What remains specific to the submitted proof?
+
+The original authors supplied the example of a difficult group. Their [Lemmas 14 and 15 and Appendix L](https://proceedings.mlr.press/v201/kalvit23a/kalvit23a.pdf#page=38) establish positive persistence for a group of distinct types, show that the sample minimum diverges, and reduce the regret analysis to the cost of a group with duplicates and a finite-arm UCB term. Their [2022 supplement, equation (13)](https://proceedings.neurips.cc/paper_files/paper/2022/file/82d3258eb58ceac31744a88005b7ddef-Supplemental-Conference.pdf#page=26) already bounds the risk of committing to a group with duplicates by summing over candidate counts. Section 6 adapts that calculation to a shifted statistic and a decision at each local clock.
+
+The new argument analyzes the probability of passing every duplicate test in succession. A single test at the final count loses the leading rate. Weighting all the increments by the slopes of the test boundary and changing the law of a duplicate pair gives a matching result in terms of inferior-type variances.
+
+The method also has precedents outside bandits. [Hashorva, Mishura and Shevchenko, Section 3](https://arxiv.org/pdf/1903.06091v3#page=12) relate Gaussian boundary probabilities to the squared slope of a path. [Ott and Velenik, Sections 2.1 and 2.2](https://arxiv.org/html/2511.09280v1) change the laws of successive increments to follow a concave floor. In this problem the boundary comes from the test, and the amount of evidence needed for survival depends on the UCB sampling decisions.
+
+Related [finite-arm UCB count bounds by Wang, Chen and Lu, Lemma 7](https://arxiv.org/pdf/2608.01069v2#page=22) concern deviations of allocations in a fixed set. They do not analyze a reservoir, these pairwise reset tests or the resulting cumulative regret over new groups.
+
+We checked the primary papers, dissertation, citations, later preprints and indexed automated and formal solutions. We located no prior resolution for this precise rule, no corresponding variance classification and no guarantee for the exact modification in Section 6. Some records were available only through abstracts or bibliographic metadata. The search can miss unindexed work and equivalent formulations. Human assessment of priority remains open.

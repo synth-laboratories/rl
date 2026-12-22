@@ -1,0 +1,20 @@
+# What the certificate proves
+
+The [Lean file](../lean/Solution.lean) proves the exact limit and the two-sided count bounds in Theorem 1 of the [manuscript](../manuscript.md). It uses the bounded-class information projection for arbitrary probability measures. The several-arm and higher-moment extensions in Theorems 2 and 3 are written arguments.
+
+## Reading the formal statement
+
+- [The model and event](../lean/Solution.lean#L1034-L1058). The experiment contains two independent sequences of independent observations with the given laws. Both laws have support in the unit interval up to null sets, and the means satisfy the strict interior inequalities. The true probability space can be arbitrary. The standard product space of two independent reward tapes realizes these assumptions. An explicit construction of that space is unnecessary for the universal implication.
+- [The information quantities](../lean/Solution.lean#L2283-L2469). Mathlib relative entropy appears with the alternative law first in the numerator. The denominator takes an infimum over the full class of laws with mean at least the target. The quotient uses alternatives with mean strictly below the inferior mean. Lean proves the denominator positive and finite there. Both finite and infinite values are covered.
+- [The actual decision rule](../lean/Solution.lean#L6400-L6494). The policy computes an equivalent interior variational index. At every positive sample count and completed clock of at least two it equals the supremum using the empirical law and the closed unit interval of targets. The proof accounts for both endpoints, including a prefix consisting entirely of ones. The [initial order and fixed tie rule](../lean/Solution.lean#L427-L509) are two Boolean parameters.
+- [The allocation estimates](../lean/Solution.lean#L5294-L5717). The inferior stream has a uniform positive chance of maintaining the required index. The finite upper and lower bounds refer to counts of the actual policy. The upper bound uses a grid of fractions and independent-stream concentration. The lower bound uses a stopped product. Both estimates allow floor and ceiling effects.
+- [Measurability and the uniform rate](../lean/Solution.lean#L6281-L6393). Clipping all samples to the unit interval produces measurable index decisions that agree almost surely with the original ones. The overplay event is measurable in the completion, so its probability is well defined even if the original space is incomplete. The estimates are uniform in both orders and all real thresholds in the specified window.
+- [The limit and seven comparison targets](../lean/Solution.lean#L6633-L6808). The last target takes the infimum over real thresholds first. It treats zero probability as minus infinity and convergence in the extended reals. Eventually every threshold exceeds one and each window is nonempty.
+
+## From the paper to the question
+
+The convention follows Section 2.1 of [Panda and Agrawal](https://arxiv.org/pdf/2604.14876v1#page=3) and the archived statement. Algorithm 1 in the preprint starts its clock at the number of arms plus one while referring to the next action using counts through that clock. We fix the completed-pull interpretation explicitly. The first adaptive decision here follows two observations and uses $f(2)$. The event is strictly more than $x$ pulls.
+
+The theorem concerns the prescribed policy on a fixed instance. It gives neither a finite universal onset time nor a limiting multiplicative constant. Scaling the rewards to the unit interval assumes the bounds are known. The argument does not settle the separate moment-constrained heavy-tail model.
+
+The [prior-work review](literature.md) discusses the earlier moment exponent and finite-alphabet results. A separate model reconstructed the released source from 49 fragments and replayed all seven comparisons with the pinned compiler. Their dependencies were propositional extensionality, classical choice and quotient soundness. This checks the formal implications. The mapping to the research question, the written extensions and historical priority remain open to human review.

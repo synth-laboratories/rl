@@ -1,0 +1,115 @@
+{
+  "articles": {
+    "exercise.md": "a0193aeb863056268de631ff67a923d51978c69465c1a99eef193ffea5fbb7b3",
+    "manuscript.md": "4f7f416e9f7a9ab8647dd19f717523395ac9164da7fce678db3b2a6641f839af",
+    "review/literature.md": "7068000e75b4636fd3bf3607a2aeee10c8508a522ad30bd7e76fbb937bb5646a",
+    "review/scope.md": "e3e6d43c85b8e9c74d04e6c18f7548970f2944445339ec735122454f0684f722",
+    "summary.md": "c8b7a55cebf22cb6fd19c91b411d39fc3831f8cbb0cb13ec8a67e800d0704f57"
+  },
+  "catalogue_sources_sha256": {
+    "countablearmpre": "a5a6c3c8e8c63a1bfdb3b7053010decd020ae3185aa790c4173a9ac4724bb92d",
+    "countablearms": "2ff0ff8aeaaeed2b86d24eb185d3599357eb1a455b0964bd470a30fea7d9b958"
+  },
+  "coverage": "Model-generated research on a question selected by this project. Lean checks a fixed three-type counterexample and its expected shortfall. The paper supplies the general variance law and an analysis of a modified sampling rule. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Separate AI verifier, isolated copy, pinned compiler and shared prebuilt imports. All 9 axiom reports matched.",
+      "source_sha256": "597f0e416fbb08e7503ad1a5a3a9137bc24c9dd66a7778a14aa8b21a6978ae2e"
+    },
+    "inputs": [
+      "e49a6f6bcd8d47f257fefeacbee382dd367b5ab35a5a2a5f6fb725d149ceab3b",
+      "61e8a4610ae076bb3a97f8e77e717fe5618140e9070ddae8fa0d61c966b0e7c1",
+      "d1cd61bc017b27d19729da72a64a7267e0fa5f35f46024f2b7561017d169ceba",
+      "c76eb6fa976aa74c3e92c50ea8ddad4ac7b5bdcfbdf598645a51edcdd783b20f",
+      "ec2b46d4a047ed0eb2a2e928d4d45fcb4c6f66215f7b418a001f0053d53a83c1",
+      "efa2dc867a7cb795577eb138f74e5ff63e317135d68601ee90b4cefbcc53b1ee",
+      "8429d5e507d4a707af0a2ad25ded795d8b170b53c92cb71d401024ee59bfb5ea",
+      "927a7eaeda3693760d4b8498df9fafff098bc539fc8dccceefac3c0d7a1ad659",
+      "5ffd56814c5aceb2c4fa6f91d27c79e509c85da889d9564a4eb132254c0832e0",
+      "b4ddf5505f6f623360109fb11d14830817322b4dcb389f2677e8d4ef081a035f",
+      "4dec6ff7b18e412e12e98c14a471d1828054659a59ddfdc7aadcb669d93cb997",
+      "460d27e0e1e7387cec68c50785ed84044e842a0faf2aaa0b14d567379150df18"
+    ],
+    "released_source_sha256": "597f0e416fbb08e7503ad1a5a3a9137bc24c9dd66a7778a14aa8b21a6978ae2e"
+  },
+  "models": {
+    "exposition": [
+      "gpt-6.3-astra",
+      "gpt-6.2-sol"
+    ],
+    "formalization": [
+      "gpt-6.3-astra",
+      "gpt-6.2-sol"
+    ],
+    "research": [
+      "gpt-6.3-astra",
+      "gpt-6.2-sol"
+    ],
+    "review": "gpt-6.2-sol"
+  },
+  "problem": "FRL-319",
+  "question_source_pdf_sha256": "2ff0ff8aeaaeed2b86d24eb185d3599357eb1a455b0964bd470a30fea7d9b958",
+  "research": [
+    {
+      "commit": "d5cf7953f44f30b429f54d3539130a74788f1ce4",
+      "file_sha256": "5191c16b579a3134ccce9d078dd9f18c2446b22db870ce11aa5b8443d22be9d0",
+      "recorded_utc": "2026-12-22T04:08:52+00:00",
+      "stage": "archived revision 1"
+    },
+    {
+      "stage": "hidden duplicates",
+      "work": "Start with the difficult group identified by Kalvit and Zeevi. Bound how quickly its least-used arms can collect observations."
+    },
+    {
+      "stage": "finite example",
+      "work": "Count two independent binary prefixes that pass all duplicate tests and lower-bound the expected loss before a reset."
+    },
+    {
+      "stage": "stationary instances",
+      "work": "Estimate the cost of passing the entire sequence of tests. Relate it to the largest variance among inferior types and analyze an additional condition for ordinary index decisions."
+    }
+  ],
+  "review": [
+    {
+      "assessment": "A single admissible three-type reservoir suffices. The event keeps the learner in its original group. The charge permits a continuation with the best possible reward after a reset.",
+      "date": "2026-12-22",
+      "limitations": "The correspondence of the finite tapes to Algorithm 4 is explained in the paper. The certificate does not encode the whole family of reservoirs.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "statement"
+    },
+    {
+      "assessment": "Kalvit and Zeevi posed the question, supplied the difficult group and achieved logarithmic regret by another strategy. Their count bounds, two-threshold analysis and related moving-boundary estimates are credited in the literature note.",
+      "date": "2026-12-22",
+      "limitations": "No earlier proof for this precise nested rule was located in the sources checked. Some records were accessible only through metadata or abstracts. Priority remains unconfirmed.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "earlier work"
+    },
+    {
+      "assessment": "An independent verifier reconstructed the 56,352-byte source from twelve parts and reproduced all nine target comparisons and axiom reports.",
+      "date": "2026-12-22",
+      "limitations": "The replay shares pinned imports and the compiler with the original check. Human review of the correspondence remains pending.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "independent replay"
+    },
+    {
+      "assessment": "Review covered the fixed counterexample, conversion between counts and elapsed time, the two variance bounds, the modified policy and the exercise on a random prefix length.",
+      "date": "2026-12-22",
+      "limitations": "The variance classification for stationary laws and the modified rule are written arguments only. A tiny probability for the explicit example makes short simulations uninformative.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "mathematics and teaching"
+    }
+  ],
+  "version": 1
+}
