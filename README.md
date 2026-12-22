@@ -4,7 +4,7 @@
 
 Edition 2026.16 · Reviewed 22 Dec 2026
 
-The 479 questions come from the reinforcement learning literature. **437** have no listed answer, **32** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **7** have a preprint claim awaiting proof review. The original question files preserve the literature review at the time of each revision.
+The 479 questions come from the reinforcement learning literature. **436** have no listed answer, **33** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **7** have a preprint claim awaiting proof review. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -203,6 +203,12 @@ Yes. Sampling arm labels with replacement and keeping a separate estimate for ea
 No finite library always suffices. With ternary weights and a fixed basis, every library can fail at a single state. When coverage is possible, the largest minimum grows linearly with the number of states.
 
 [One-pager](solutions/FRL-452/v1/summary.md) · [Paper](solutions/FRL-452/v1/manuscript.md) · [Lean](solutions/FRL-452/v1/lean/Solution.lean) · [Prior work](solutions/FRL-452/v1/review/literature.md)
+
+[**FRL-453 · Does finite-candidate TD InfoNCE fitting recover the true successor measure?**](solutions/FRL-453/v1/) · Counterexample
+
+No. In a two-state chain with two candidates, every exact fit sequence converges to the wrong future distribution. The limiting maximum row error in ℓ₁ is 2/99.
+
+[One-pager](solutions/FRL-453/v1/summary.md) · [Paper](solutions/FRL-453/v1/manuscript.md) · [Lean](solutions/FRL-453/v1/lean/Solution.lean) · [Prior work](solutions/FRL-453/v1/review/literature.md)
 
 **Model design** · OpenAI (GPT-6.3 Astra, GPT-6.2 Sol)
 
@@ -680,7 +686,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-450](questions/FRL-450/v1/) | [Does exact Bayesian best-arm search learn exponentially fast at almost every Gaussian instance?](questions/FRL-450/v1/) | Exploration | Conjecture |
 | [FRL-451](questions/FRL-451/v1/) | [Which hidden transition probabilities can optimal observation-goal policies reveal?](questions/FRL-451/v1/) | Partial observability | Open question |
 | [FRL-452](questions/FRL-452/v1/) | [How many eigenoptions suffice to cover every state with termination sets?](questions/FRL-452/v1/) | Successor representations | [Lean submission](solutions/FRL-452/v1/) |
-| [FRL-453](questions/FRL-453/v1/) | [Does finite-candidate TD InfoNCE fitting recover the true successor measure?](questions/FRL-453/v1/) | Successor representations | Open question |
+| [FRL-453](questions/FRL-453/v1/) | [Does finite-candidate TD InfoNCE fitting recover the true successor measure?](questions/FRL-453/v1/) | Successor representations | [Lean submission](solutions/FRL-453/v1/) |
 | [FRL-454](questions/FRL-454/v1/) | [Do TD-learned features converge to the leading transition subspace?](questions/FRL-454/v1/) | Representation learning | Open question |
 | [FRL-455](questions/FRL-455/v1/) | [Can harmonic stochastic approximation match the iterated-logarithm rate?](questions/FRL-455/v1/) | Learning theory | Open question |
 | [FRL-456](questions/FRL-456/v1/) | [Can unrestricted Bellman queries beat the inverse-linear error rate?](questions/FRL-456/v1/) | Planning | Open question |
