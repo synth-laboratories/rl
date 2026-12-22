@@ -1,0 +1,31 @@
+{
+  "authorship": "model-generated",
+  "checked_declarations": 14,
+  "claim": "No. With arbitrarily small transition noise, every accumulation point of the policy chooses the wrong switch at one command. At zero noise the agent learns the right switch in one update. The average score from the original starts still approaches the optimum.",
+  "comparison": "Lean checks every limiting policy, the time scale of forgetting and the exact effect of starting more episodes at that command. The theorem concerns exact population updates with all segments relabeled by their achieved goal.",
+  "credits": {
+    "compute": [
+      "OpenAI (inference)",
+      "Synth Laboratories (local compute)"
+    ],
+    "model_design": [
+      "OpenAI (GPT-6.3 Astra, GPT-6.2 Sol)"
+    ]
+  },
+  "date": "2026-12-22",
+  "directory": "solutions/FRL-275/v1",
+  "human_technical_review": "pending",
+  "id": "FRL-275",
+  "lean_checked": true,
+  "priority": "unestablished",
+  "question_file": "questions/FRL-275/v1/question.json",
+  "question_revision": 1,
+  "question_sha256": "f64b8c5dc9b93364f12ef32bb6c08028107f753a16f79c8b7bad84786f1c82f9",
+  "reader_confirmation": "unrecorded",
+  "source_sha256": "63f90eb3896af4da536545b85f53d63dc55fd7f05706e98775d687bab1bf836f",
+  "theorem": "FrontierRL.Hindsight.checkedFailure",
+  "title": "When hindsight training forgets a goal",
+  "trace_coverage": "Stage records with redactions",
+  "verdict": "Disproof",
+  "version": 1
+}

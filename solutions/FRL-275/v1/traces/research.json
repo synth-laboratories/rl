@@ -1,0 +1,120 @@
+{
+  "articles": {
+    "exercise.md": "1f973f2da626dca7b5ac7e0f96ddf288fa4aec2562332eaf3c303315b4e94a70",
+    "manuscript.md": "ee8acb4f52b5692103683fcaf6dc1c222982cf75d961b7689af9b7409706fe9d",
+    "review/literature.md": "5d7dbfb120678841db8debb3081ddaee58d8789f6c8887c0091aa71caa4e918d",
+    "review/scope.md": "146423cd8cf12a0930b7970d5ac3e05af3b01e0a69ef71d78046b047617db37f",
+    "summary.md": "e4e90a8fa26ac21240886e23851f63e826d751538503c66978b0d6a8c9e2c67e"
+  },
+  "catalogue_sources_sha256": {
+    "commandstability": "828677a7d6b4c2ca6a66766b2ffa09eb6f293fc3fc4808f7132a1517934d2194",
+    "hindsightdivergence": "276b5ed8ebae8df5221c1607c2839987eeec4b60f34f7d369d29922d1b4085dc"
+  },
+  "coverage": "Direct model-generated research by the project that selected this question. No blinded benchmark run. The record gives completed milestones and scope checks. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Separate AI verifier, isolated copy, pinned compiler and prebuilt imports. The 14 axiom reports matched byte for byte. Dependencies were not rebuilt for this replay.",
+      "source_sha256": "63f90eb3896af4da536545b85f53d63dc55fd7f05706e98775d687bab1bf836f"
+    },
+    "inputs": [
+      "9293e6a6e4e89e33c395e60410da863b9bf3f7cc466c84a8ed0575752ba3087c",
+      "433c1c968bcf161909f5af11bd7d201e16d7f9b76377c4f1015f3cdc16700dcf",
+      "7cdef4826b076c1c4c42418f1f2ba84bb3b93218c050497b84f540dbaf8542a2",
+      "e3845cdb93801b1deda4e84747810fa5aed846333a75823456afa08ec0e7b2cf",
+      "8c73e9edbe37d1948cb2e3f0d32ec1c1b5382bd4016da1a536e2ff8b6b928852",
+      "e45f649fab23f312daa30f1f7ea5205435e8f606c03295ede52871be5e82a2c7",
+      "69b861c3e584e020b93ff2065ac957e96748e4d820d8ce6170fee6946718cd31",
+      "5e7d5ff961bc3cf914ee941e8d3ee5cb6844ed1737390fa89b53804c7881059c",
+      "13d4274bfe79041e8c56505e35565437960faa4c4e7d2ee903ba5ca4ed84bf89",
+      "c0f353bd961b580d784e76f1dfdcbcb3e9b8fc1f0da1a97176fe9d117c3b3c32",
+      "961d80b80f557539c4cd54e81be69877973f607edcc8dc4e7851fb5de31e0510",
+      "f8100354f0a9a2041e533cc52407bcdbd168c143b22e19b12e1467ee81a62a8a",
+      "0b43ae1c5b3514387ef4f6e9f4bcdb17ba077755882a35cb229485d3fe57b23c",
+      "175fca6b852cadef0453712f45d60d429b0cab946c2205ded0a5cdbde55c0ace",
+      "5553dbe12b6084c4eea66f151f79139f9f010dd03f77d910d1df27468aecdfcc",
+      "506027d4eaf97a79a5f71df62fadebddeb3245817636c7ee9001998a656770fa",
+      "baac9ac4235de14015af9f7f85bbae0d9a55fad923770043f23bb6c6e75e31b6",
+      "8b6cbdd71b07a99f229ef54ddc509d49b7555ffe5e895d77e015eee3737ac4f3",
+      "79b270cfadf66a5c027b0e6eb44852c7786de61007b8115ef34b0b39dc181458",
+      "5c17413257086935cc9a7c9b00d7a62278dbc4ebe77d924303bfa06289de588b"
+    ],
+    "released_source_sha256": "63f90eb3896af4da536545b85f53d63dc55fd7f05706e98775d687bab1bf836f"
+  },
+  "models": {
+    "exposition": "gpt-6.3-astra",
+    "formalization": [
+      "gpt-6.3-astra",
+      "gpt-6.2-sol"
+    ],
+    "research": [
+      "gpt-6.3-astra",
+      "gpt-6.2-sol"
+    ],
+    "review": "gpt-6.2-sol"
+  },
+  "problem": "FRL-275",
+  "question_source_pdf_sha256": "828677a7d6b4c2ca6a66766b2ffa09eb6f293fc3fc4808f7132a1517934d2194",
+  "research": [
+    {
+      "commit": "bcbf5a4afa492854bed21516ded59d7da4afbcac",
+      "file_sha256": "f64b8c5dc9b93364f12ef32bb6c08028107f753a16f79c8b7bad84786f1c82f9",
+      "recorded_utc": "2026-12-21T22:46:55+00:00",
+      "stage": "archived revision 1"
+    },
+    {
+      "stage": "critical command",
+      "work": "Construct a length-two task where a command can be visited but never assigned at reset. Enumerate all segments in the population update."
+    },
+    {
+      "stage": "long-run behavior",
+      "work": "Prove that the policy loses the optimal action at the command and that average success from the original starts approaches its optimum."
+    },
+    {
+      "stage": "prediction and intervention",
+      "work": "Find the limiting curve of the odds of entering the room and the first crossing time. Solve the modified update when a third reset command is added with a chosen weight."
+    }
+  ],
+  "review": [
+    {
+      "assessment": "Revision 1 takes all accumulation points of the policy at fixed transition noise before reducing the noise. The command is visited, has positive relabeling weight and has a unique reference optimum. The root has a tie. The proof checks all three relevant conditional distributions from the complete episode model.",
+      "date": "2026-12-22",
+      "limitations": "This is a negative answer for the policy at a critical command. In the example the average success under the original starts approaches its optimum. The change in reset law is a separate comparison.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "statement"
+    },
+    {
+      "assessment": "Earlier work covers quantitative guarantees under reset coverage, failure of cross-task averaging, early deterioration and a loss of competence on rarely tested goals. The reviewed submission takes a deterministic reference, proves the loss at every fixed positive noise below one and gives a timing law and an exact reset threshold.",
+      "date": "2026-12-22",
+      "limitations": "The search covered related papers, preprints, formal work and public deposits including model-generated results. Some sources were only accessible as abstracts or metadata. No priority is asserted.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "earlier work"
+    },
+    {
+      "assessment": "An independent model session reconstructed all 20 components and the release file. All 14 target declarations and axiom outputs matched in an isolated replay. The verifier contributed no candidate proof components.",
+      "date": "2026-12-22",
+      "limitations": "The compiler and prebuilt dependencies are shared. The model reader also reviewed the correspondence between the published operator and the concrete tabular model.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "independent replay"
+    },
+    {
+      "assessment": "The proof handles the actual first post-update threshold crossing without assuming monotone local accuracy. The added reset has a relative weight with a separate normalized share. The exercise checks these shares and both evaluation distributions.",
+      "date": "2026-12-22",
+      "limitations": "One reader of the statement contributed to the orbit analysis. Other readers checked the completed result without contributing proof code. Model reviews can share errors. Human technical review is pending.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "mathematics and teaching"
+    }
+  ],
+  "version": 1
+}

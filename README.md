@@ -4,7 +4,7 @@
 
 Edition 2026.13 · Reviewed 21 Dec 2026
 
-The 275 questions come from the reinforcement learning literature. **255** have no listed answer, **17** have a FrontierRL Lean submission and **3** have an answer published elsewhere. The original question files preserve the literature review at the time of each revision.
+The 275 questions come from the reinforcement learning literature. **254** have no listed answer, **18** have a FrontierRL Lean submission and **3** have an answer published elsewhere. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -113,6 +113,12 @@ Yes. A learner can match the optimal leading regret rate in polynomial time afte
 A worse feature space is stable exactly when every action preserves it and each retained eigenvalue profile has a larger dot product with itself than with any distinct omitted profile.
 
 [One-pager](solutions/FRL-086/v1/summary.md) · [Paper](solutions/FRL-086/v1/manuscript.md) · [Lean](solutions/FRL-086/v1/lean/Solution.lean) · [Prior work](solutions/FRL-086/v1/review/literature.md)
+
+[**FRL-275 · When hindsight training forgets a goal**](solutions/FRL-275/v1/) · Disproof
+
+No. With arbitrarily small transition noise, every accumulation point of the policy chooses the wrong switch at one command. At zero noise the agent learns the right switch in one update. The average score from the original starts still approaches the optimum.
+
+[One-pager](solutions/FRL-275/v1/summary.md) · [Paper](solutions/FRL-275/v1/manuscript.md) · [Lean](solutions/FRL-275/v1/lean/Solution.lean) · [Prior work](solutions/FRL-275/v1/review/literature.md)
 
 **Model design** · OpenAI (GPT-6.3 Astra, GPT-6.2 Sol)
 
@@ -412,7 +418,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-272](questions/FRL-272/v1/) | [Can entropy-regularized policy identification pay only a quadratic horizon cost?](questions/FRL-272/v1/) | Exploration | Conjecture |
 | [FRL-273](questions/FRL-273/v1/) | [Can maximum trajectory entropy be learned at a cubic horizon rate?](questions/FRL-273/v1/) | Exploration | Conjecture |
 | [FRL-274](questions/FRL-274/v1/) | [Can visitation entropy be learned with an inverse-linear accuracy cost?](questions/FRL-274/v1/) | Exploration | Conjecture |
-| [FRL-275](questions/FRL-275/v1/) | [Can hindsight training stay near optimal when deterministic moves become slightly noisy?](questions/FRL-275/v1/) | Optimization | Open question |
+| [FRL-275](questions/FRL-275/v1/) | [Can hindsight training stay near optimal when deterministic moves become slightly noisy?](questions/FRL-275/v1/) | Optimization | [Lean submission](solutions/FRL-275/v1/) |
 
 Open questions and conjectures reflect a dated literature search. A conjecture includes a proposed answer by the original authors. Further evidence may change either label.
 
