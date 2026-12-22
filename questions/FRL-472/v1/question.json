@@ -1,0 +1,103 @@
+{
+  "context": {
+    "label": "Original formulation · February 2020 preprint, p. 1",
+    "url": "https://arxiv.org/pdf/2002.07596v1#page=1"
+  },
+  "edition": "2026.16",
+  "posed": "2020-02-14",
+  "question": {
+    "boundary": "The modified full-information model reveals an independent loss vector to each player even in a collision, preventing signals through observed collision losses.",
+    "id": "FRL-472",
+    "lead": "Two cooperating players see separate local losses and can coordinate using shared random choices. Their known regret bound contains an extra square-root logarithm compared to centralized learning.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mi>π</mi></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>p</mi><mo>∈</mo><mo stretchy=\"false\">[</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><msup><mo stretchy=\"false\">]</mo><mn>3</mn></msup></mrow></munder><msub><mi>R</mi><mi>T</mi></msub><mo stretchy=\"false\">(</mo><mi>π</mi><mo separator=\"true\">,</mo><mi>p</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi mathvariant=\"normal\">Θ</mi><mtext> ⁣</mtext><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msqrt><mrow><mi>T</mi><mi>log</mi><mo>⁡</mo><mi>T</mi></mrow></msqrt><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\inf_{\\pi}\\sup_{p\\in[0,1]^3}R_T(\\pi,p)=\\Theta\\!\\bigl(\\sqrt{T\\log T}\\bigr)</annotation></semantics></math>",
+    "meaning": "The upper bound holds. Is there a universal constant giving the matching minimax lower bound for every local strategy, even when observed collision losses can convey information? The loss-mean vector in the minimax supremum may depend on T.",
+    "page": 3,
+    "paper": "bubeckbudzcoord",
+    "progress": [
+      {
+        "id": "FRL-472-E1",
+        "note": "Shared randomness gives the conjectured upper bound and also makes the probability of any collision at most 1/T.",
+        "page": 2,
+        "paper": "bubeckbudzcoord",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-472-E2",
+        "note": "A matching lower bound holds when each player sees its own independent full loss vector each round, regardless of the other player’s action, even though collisions still incur loss.",
+        "page": 3,
+        "paper": "bubeckbudzcoord",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-472-E3",
+        "note": "Subsequent lower and upper bounds characterize gap-dependent tradeoffs up to logarithmic factors under feedback unaffected by collisions, which prevents implicit signaling.",
+        "page": 3,
+        "paper": "liusellkefrontier",
+        "where": "Theorem 1 and Theorem 2 on p. 4"
+      },
+      {
+        "id": "FRL-472-E4",
+        "note": "The newer adversarial reward-only guarantee uses private randomness. For two players and three arms its square-root time bound retains a squared logarithm, leaving the sharper stochastic lower-bound question intact.",
+        "page": 4,
+        "paper": "ganprivatebandit",
+        "where": "Theorem 1"
+      }
+    ],
+    "related": [
+      "FRL-340",
+      "FRL-360",
+      "FRL-473",
+      "FRL-474"
+    ],
+    "revision": 1,
+    "setup": "Two labeled players simultaneously choose from three arms in each of T synchronous rounds. Each underlying arm loss is an independent Bernoulli sample with unknown mean p_i in [0,1], independent across arms and rounds. When both players choose the same arm they each suffer and observe loss one. Otherwise each suffers and observes its chosen arm loss. Each policy knows T, uses its own past actions and actual losses, and may use shared randomness independent of the underlying losses, as well as private randomness. No direct messages are available. Let R_T(π,p) be expected total loss minus T times the sum of the two smallest means. The infimum includes strategies intentionally causing collisions.",
+    "status": "Conjecture",
+    "tex": "\\inf_{\\pi}\\sup_{p\\in[0,1]^3}R_T(\\pi,p)=\\Theta\\!\\bigl(\\sqrt{T\\log T}\\bigr)",
+    "title": "Does two-player bandit coordination require a square-root logarithm?",
+    "topic": "Learning theory",
+    "where": "Abstract and Section 1.2, after Theorem 2",
+    "year": 2020
+  },
+  "source_versions": {
+    "bubeckbudzcoord": "2020-07",
+    "ganprivatebandit": "2026-11-12",
+    "liusellkefrontier": "2022-06-06"
+  },
+  "sources": {
+    "bubeckbudzcoord": {
+      "authors": [
+        "Sébastien Bubeck",
+        "Thomas Budzinski"
+      ],
+      "edition": "COLT 2020",
+      "pages": 24,
+      "sha256": "eba1c44f54e965eb3a28d21cfe4d2a411a00349c6e31fbceae7406f1846bd2fb",
+      "title": "Coordination without communication: optimal regret in two players multi-armed bandits",
+      "url": "https://proceedings.mlr.press/v125/bubeck20a/bubeck20a.pdf",
+      "year": 2020
+    },
+    "ganprivatebandit": {
+      "authors": [
+        "Chenyu Gan"
+      ],
+      "edition": "arXiv 2610.05688v3",
+      "pages": 76,
+      "sha256": "1ed279e798936310a832a3a81b4bf5fa94531cae32b7a76c00db2196bde476ec",
+      "title": "Square-Root Regret for Adversarial Multiplayer Bandits without Collision Information or Shared Randomness",
+      "url": "https://arxiv.org/pdf/2610.05688v3",
+      "year": 2026
+    },
+    "liusellkefrontier": {
+      "authors": [
+        "Allen Liu",
+        "Mark Sellke"
+      ],
+      "edition": "arXiv 2202.09653v2",
+      "pages": 29,
+      "sha256": "3a2d106eb9b1a33e1c6c66561e14de6c2ce9e1426747c5c84bf7cce3f3306385",
+      "title": "The Pareto Frontier of Instance-Dependent Guarantees in Multi-Player Multi-Armed Bandits with no Communication",
+      "url": "https://arxiv.org/pdf/2202.09653v2",
+      "year": 2022
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "context": {
+    "label": "Earliest verified formulation · February 2023 preprint, p. 39",
+    "url": "https://arxiv.org/pdf/2302.13849v1#page=39"
+  },
+  "edition": "2026.16",
+  "posed": "2023-02-27",
+  "question": {
+    "boundary": "Requiring the learner to commit weights over experts before seeing the current advice defines the proper Hedge game, with a different minimax value.",
+    "id": "FRL-478",
+    "lead": "When the best of a set of binary predictors makes at most a specified number of mistakes, an unrestricted randomized learner needs asymptotically half the mistakes of the best deterministic learner. Can this comparison be sharpened uniformly to a square-root additive error?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>M</mi><mo stretchy=\"false\">(</mo><mi>n</mi><mo separator=\"true\">,</mo><mi>k</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mstyle displaystyle=\"false\" scriptlevel=\"0\"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msub><mi>M</mi><mi>D</mi></msub><mo stretchy=\"false\">(</mo><mi>n</mi><mo separator=\"true\">,</mo><mi>k</mi><mo stretchy=\"false\">)</mo><mo>+</mo><mi>C</mi><msqrt><mrow><msub><mi>M</mi><mi>D</mi></msub><mo stretchy=\"false\">(</mo><mi>n</mi><mo separator=\"true\">,</mo><mi>k</mi><mo stretchy=\"false\">)</mo></mrow></msqrt></mrow><annotation encoding=\"application/x-tex\">M(n,k)\\le\\tfrac12M_D(n,k)+C\\sqrt{M_D(n,k)}</annotation></semantics></math>",
+    "meaning": "Does a single finite constant C make this inequality hold for all n≥2 and k≥0? The one-expert case is excluded because M(1,k)=M_D(1,k)=k (Theorem 9.3). The Binomial Weights bound D(n,k) is the largest integer m with 2^m≤nΣ_{j=0}^k binom(m,j), using binomial coefficients zero when j exceeds m. It is an upper bound for M_D(n,k). The question uses the actual optimal values in both terms and does not replace M_D by D.",
+    "page": 40,
+    "paper": "expertmistakeremainder",
+    "progress": [
+      {
+        "id": "FRL-478-E1",
+        "note": "Writing D for the Binomial Weights mistake bound, the authors prove M≤D/2+O(√D). For two experts the actual deterministic optimum equals D=2k+1 (see §9.1), and the square-root correction is necessary.",
+        "page": 7,
+        "paper": "expertmistakeremainder",
+        "where": "Theorem 2.6"
+      },
+      {
+        "id": "FRL-478-E2",
+        "note": "The optimal randomized value is one half of the actual deterministic value up to a relative error tending to zero as n+k tends to infinity.",
+        "page": 8,
+        "paper": "expertmistakeremainder",
+        "where": "Corollary 2.7"
+      },
+      {
+        "id": "FRL-478-E3",
+        "note": "Binning achieves half the Binomial Weights bound plus a universal constant for each fixed k and sufficiently large n. The required n depends on k.",
+        "page": 11,
+        "paper": "continuousbinning",
+        "where": "Section 3.5, Binning and Binomial Weighting"
+      },
+      {
+        "id": "FRL-478-E4",
+        "note": "For each fixed mistake budget k and sufficiently many experts, the Binomial Weights bound is within one mistake of the deterministic optimum. The required expert-count threshold depends on k.",
+        "page": 15,
+        "paper": "binomialweightsexpert",
+        "where": "Theorem 5"
+      }
+    ],
+    "related": [
+      "FRL-008",
+      "FRL-013",
+      "FRL-477",
+      "FRL-479"
+    ],
+    "revision": 1,
+    "setup": "Fix integers n≥2 and k≥0 known to the learner. In every round the adversary first supplies all n binary expert predictions. The learner sees them and past labels and chooses any probability pₜ of label 1, after which the adversary supplies the true binary label yₜ. The learner incurs expected mistake loss |pₜ−yₜ|. The resulting sequence must have some fixed expert wrong at most k times. There is no preset horizon. Let M(n,k) be the infimum over probability-valued prediction rules of worst-case cumulative expected mistake loss over all admissible finite sequences. Let M_D(n,k) denote the same optimum with pₜ restricted to {0,1}.",
+    "status": "Open question",
+    "tex": "M(n,k)\\le\\tfrac12M_D(n,k)+C\\sqrt{M_D(n,k)}",
+    "title": "Can randomization halve worst-case expert mistakes to within a square-root error?",
+    "topic": "Learning theory",
+    "where": "Section 10, Quantitative bounds; for the restriction n≥2 see Theorem 9.3 on p. 35",
+    "year": 2023
+  },
+  "source_versions": {
+    "binomialweightsexpert": "1996-10",
+    "continuousbinning": "2006-06",
+    "expertmistakeremainder": "2025-12-17"
+  },
+  "sources": {
+    "binomialweightsexpert": {
+      "authors": [
+        "Nicolò Cesa-Bianchi",
+        "Yoav Freund",
+        "David P. Helmbold",
+        "Manfred K. Warmuth"
+      ],
+      "edition": "Machine Learning 25, 1996",
+      "pages": 40,
+      "sha256": "ca7ec0a76095fab0081478264cf93eac7d25b6b0860a6ae0acb8c7b43e74da2f",
+      "title": "On-line Prediction and Conversion Strategies",
+      "url": "https://link.springer.com/content/pdf/10.1023/A%3A1018348209754.pdf",
+      "year": 1996
+    },
+    "continuousbinning": {
+      "authors": [
+        "Jacob Abernethy",
+        "John Langford",
+        "Manfred K. Warmuth"
+      ],
+      "edition": "COLT 2006, author-hosted proceedings PDF",
+      "pages": 15,
+      "sha256": "dbef8910e5be45229e67bbcc700618b65b1b45e7e9cc8ce54ee14af9a30d8127",
+      "title": "Continuous Experts and the Binning Algorithm",
+      "url": "https://mwarmuth.bitbucket.io/pubs/C73.pdf",
+      "year": 2006
+    },
+    "expertmistakeremainder": {
+      "authors": [
+        "Yuval Filmus",
+        "Steve Hanneke",
+        "Idan Mehalel",
+        "Shay Moran"
+      ],
+      "edition": "arXiv 2302.13849v4",
+      "pages": 43,
+      "sha256": "02ea2b07caedfa8a76a191ed9697fe33203d91f2c52edcd7b24a4f38825baf26",
+      "title": "Optimal Prediction Using Expert Advice and Randomized Littlestone Dimension",
+      "url": "https://arxiv.org/pdf/2302.13849v4",
+      "year": 2025
+    }
+  }
+}

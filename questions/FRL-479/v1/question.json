@@ -1,0 +1,103 @@
+{
+  "context": {
+    "label": "Original formulation · May 2025 preprint, p. 10",
+    "url": "https://arxiv.org/pdf/2506.00135v1#page=10"
+  },
+  "edition": "2026.16",
+  "posed": "2025-05-30",
+  "question": {
+    "boundary": "Giving the learner an explicit representation of the hidden class, rather than oracle access, is a different model.",
+    "id": "FRL-479",
+    "lead": "If the entire unlabeled input sequence is known, consistency queries can recover which labelings are possible. Can the number of such queries have a fixed polynomial dependence on the horizon even when the VC dimension grows?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Q</mi><mo>≤</mo><msup><mi>T</mi><mi>c</mi></msup><msup><mn>2</mn><mrow><mi>O</mi><mo stretchy=\"false\">(</mo><msub><mi>d</mi><mrow><mi>V</mi><mi>C</mi></mrow></msub><mo stretchy=\"false\">)</mo></mrow></msup><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi>M</mi><mo>=</mo><mi>O</mi><mo stretchy=\"false\">(</mo><msub><mi>d</mi><mrow><mi>L</mi><mi>D</mi></mrow></msub><mo stretchy=\"false\">)</mo><mtext> or </mtext><mi>O</mi><mo stretchy=\"false\">(</mo><msub><mi>d</mi><mrow><mi>V</mi><mi>C</mi></mrow></msub><mi>log</mi><mo>⁡</mo><mi>T</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">Q\\le T^c2^{O(d_{VC})},\\qquad M=O(d_{LD})\\ \\text{or}\\ O(d_{VC}\\log T)</annotation></semantics></math>",
+    "meaning": "Do there exist universal exponents c and a, and universal multiplicative constants, such that for every known family F with these dimension bounds a randomized learner meets the query bound with 2^{O(d_VC)} interpreted as at most a constant times 2^{a d_VC}, and also attains either displayed mistake target? The two targets are alternatives in the source. This version chooses the weak consistency interface from Definition 2.2 and Theorem 4.2. Both counts are worst-case expectations as defined in Appendix B. Computation between oracle calls is unrestricted.",
+    "page": 9,
+    "paper": "transductiveoracle",
+    "progress": [
+      {
+        "id": "FRL-479-E1",
+        "note": "A deterministic algorithm enumerating all realizable traces achieves optimal mistake bounds using O(T^(d_VC+1)) weak consistency queries.",
+        "page": 7,
+        "paper": "transductiveoracle",
+        "where": "Theorem 4.2"
+      },
+      {
+        "id": "FRL-479-E2",
+        "note": "For unions of k intervals in an unknown ordering, a randomized algorithm with this dimension-exponential form needs O(T³ 2^(2k)) expected weak consistency queries and makes O(k log T) mistakes.",
+        "page": 9,
+        "paper": "transductiveoracle",
+        "where": "Theorem 4.6"
+      },
+      {
+        "id": "FRL-479-E3",
+        "note": "A November 2026 lower bound gives order √(T log N) mistakes for N=2^⌊T^β⌋ traces and any fixed polynomial query budget, with β fixed in (0,1), even for weighted ERM. Remark 7.1 extends the bound to budgets up to 2^(T^(β−ε)) for fixed ε strictly between zero and β. Remark 10.1 handles expected query budgets. The hard classes have VC dimension of order T^β, and §9 explains why the dimension-exponential budget remains open.",
+        "page": 2,
+        "paper": "transductivehardoracle",
+        "where": "Theorem 1.1, Remark 7.1 p. 15, §9 p. 17 and Remark 10.1 p. 18"
+      },
+      {
+        "id": "FRL-479-E4",
+        "note": "For thresholds on an unknown order, linear-query deterministic learning with a weak consistency oracle achieves logarithmic mistakes. This specializes the family and does not establish dimension-sensitive bounds for arbitrary classes.",
+        "page": 11,
+        "paper": "lithresholdoracle",
+        "where": "Theorem 7.2"
+      }
+    ],
+    "related": [
+      "FRL-008",
+      "FRL-013",
+      "FRL-477",
+      "FRL-478"
+    ],
+    "revision": 1,
+    "setup": "Fix T≥2 and a known family F of nonempty binary concept classes on a domain X. Their VC and Littlestone dimensions are bounded by d_VC and d_LD, respectively. Before play an adversary fixes an unknown class H∈F, a target h∈H, and an ordered sequence x₁,…,x_T∈X. The learner sees this sequence in advance and predicts each yₜ=h(xₜ) before it is revealed. Its only access to H is a weak consistency oracle that tests whether any concept in H fits an arbitrary finite labeled sample. Let M be its worst-case expected total mistakes, and Q its worst-case expected number of oracle calls, both maximized over the hidden class, target and ordered sequence, averaging only its own randomness.",
+    "status": "Open question",
+    "tex": "Q\\le T^c2^{O(d_{VC})},\\qquad M=O(d_{LD})\\ \\text{or}\\ O(d_{VC}\\log T)",
+    "title": "Can weak consistency queries make transductive prediction efficient in the VC dimension?",
+    "topic": "Learning theory",
+    "where": "Section 5, first open problem",
+    "year": 2025
+  },
+  "source_versions": {
+    "lithresholdoracle": "2026-09-09",
+    "transductivehardoracle": "2026-11-24",
+    "transductiveoracle": "2025-12"
+  },
+  "sources": {
+    "lithresholdoracle": {
+      "authors": [
+        "Xuan Li"
+      ],
+      "edition": "arXiv 2609.10196v1",
+      "pages": 61,
+      "sha256": "84e22f745ff42e187f332fdc6ac8f39f80b5a5e3bcc8316cd795cd88fefe9958",
+      "title": "An Exponential Deterministic–Randomized Gap in ERM-Oracle Complexity for Thresholds on an Unknown Order",
+      "url": "https://arxiv.org/pdf/2609.10196v1",
+      "year": 2026
+    },
+    "transductivehardoracle": {
+      "authors": [
+        "Changlong Wu"
+      ],
+      "edition": "arXiv 2611.28757v2",
+      "pages": 22,
+      "sha256": "af58bfb12013d5dd20da3882f3bff3c000581b5cf0a15c5bbe17e213972c01f9",
+      "title": "The Complexity of Oracle-Efficient Realizable Transductive Learning",
+      "url": "https://arxiv.org/pdf/2611.28757v2",
+      "year": 2026
+    },
+    "transductiveoracle": {
+      "authors": [
+        "Idan Attias",
+        "Steve Hanneke",
+        "Arvind Ramaswami"
+      ],
+      "edition": "NeurIPS 2025",
+      "pages": 42,
+      "sha256": "ea1830fd23c09f55dd4ef9ab55c086735ec5e3abedee199261ab171c4883dcf3",
+      "title": "Tradeoffs between Mistakes and ERM Oracle Calls in Online and Transductive Online Learning",
+      "url": "https://papers.neurips.cc/paper_files/paper/2025/file/6d8452744e2dd26f3dfcba34cff6e06e-Paper-Conference.pdf",
+      "year": 2025
+    }
+  }
+}

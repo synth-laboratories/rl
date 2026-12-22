@@ -2,9 +2,9 @@
 
 [Research library](https://frontierrltheory.com/) · [Open questions](https://frontierrltheory.com/?scope=open#questions) · [Bandits](https://frontierrltheory.com/?topic=Bandits#questions) · [Results](https://frontierrltheory.com/results) · [Data](https://frontierrltheory.com/data)
 
-Edition 2026.15 · Reviewed 22 Dec 2026
+Edition 2026.16 · Reviewed 22 Dec 2026
 
-The 452 questions come from the reinforcement learning literature. **410** have no listed answer, **32** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **7** have a preprint claim awaiting proof review. The original question files preserve the literature review at the time of each revision.
+The 479 questions come from the reinforcement learning literature. **437** have no listed answer, **32** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **7** have a preprint claim awaiting proof review. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -680,10 +680,37 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-450](questions/FRL-450/v1/) | [Does exact Bayesian best-arm search learn exponentially fast at almost every Gaussian instance?](questions/FRL-450/v1/) | Exploration | Conjecture |
 | [FRL-451](questions/FRL-451/v1/) | [Which hidden transition probabilities can optimal observation-goal policies reveal?](questions/FRL-451/v1/) | Partial observability | Open question |
 | [FRL-452](questions/FRL-452/v1/) | [How many eigenoptions suffice to cover every state with termination sets?](questions/FRL-452/v1/) | Successor representations | [Lean submission](solutions/FRL-452/v1/) |
+| [FRL-453](questions/FRL-453/v1/) | [Does finite-candidate TD InfoNCE fitting recover the true successor measure?](questions/FRL-453/v1/) | Successor representations | Open question |
+| [FRL-454](questions/FRL-454/v1/) | [Do TD-learned features converge to the leading transition subspace?](questions/FRL-454/v1/) | Representation learning | Open question |
+| [FRL-455](questions/FRL-455/v1/) | [Can harmonic stochastic approximation match the iterated-logarithm rate?](questions/FRL-455/v1/) | Learning theory | Open question |
+| [FRL-456](questions/FRL-456/v1/) | [Can unrestricted Bellman queries beat the inverse-linear error rate?](questions/FRL-456/v1/) | Planning | Open question |
+| [FRL-457](questions/FRL-457/v1/) | [Can multichain value iteration attain inverse-linear policy loss at every budget?](questions/FRL-457/v1/) | Planning | Open question |
+| [FRL-458](questions/FRL-458/v1/) | [Can gain-dropping time replace transient time in average-reward sample complexity?](questions/FRL-458/v1/) | Learning theory | Open question |
+| [FRL-459](questions/FRL-459/v1/) | [Can a continuing average-reward learner attain minimax regret with linear memory?](questions/FRL-459/v1/) | Learning theory | Open question |
+| [FRL-460](questions/FRL-460/v1/) | [Can downstream-dependent policy updates attain minimax regret with full reward feedback?](questions/FRL-460/v1/) | Learning theory | Open question |
+| [FRL-461](questions/FRL-461/v1/) | [Can minimax linear evaluation match its risk bound beyond kernel classes?](questions/FRL-461/v1/) | Learning theory | Conjecture |
+| [FRL-462](questions/FRL-462/v1/) | [Can optimal policy value be estimated with sublinear data and polynomial accuracy cost?](questions/FRL-462/v1/) | Learning theory | Open question |
+| [FRL-463](questions/FRL-463/v1/) | [Can discounted recursive entropic value learning avoid the extra horizon factor?](questions/FRL-463/v1/) | Learning theory | Open question |
+| [FRL-464](questions/FRL-464/v1/) | [Can online learning with recursive optimized certainty equivalents achieve square-root state dependence?](questions/FRL-464/v1/) | Learning theory | Open question |
+| [FRL-465](questions/FRL-465/v1/) | [Does one belief threshold always suffice for noisy route exploration?](questions/FRL-465/v1/) | Partial observability | Conjecture |
+| [FRL-466](questions/FRL-466/v1/) | [When is the approachability error-exponent bound tight?](questions/FRL-466/v1/) | Exploration | Open question |
+| [FRL-467](questions/FRL-467/v1/) | [Can dueling posterior sampling achieve square-root regret at finite times?](questions/FRL-467/v1/) | Learning theory | Open question |
+| [FRL-468](questions/FRL-468/v1/) | [Can KL-UCB-Switch violate the usual finite-time UCB regret bound?](questions/FRL-468/v1/) | Exploration | Conjecture |
+| [FRL-469](questions/FRL-469/v1/) | [What are the remaining critical Wald limits under variance-aware UCB?](questions/FRL-469/v1/) | Learning theory | Open question |
+| [FRL-470](questions/FRL-470/v1/) | [Can random historical bandit data yield a sharp exploration lower bound?](questions/FRL-470/v1/) | Exploration | Open question |
+| [FRL-471](questions/FRL-471/v1/) | [Can immediate multitask Thompson sampling updates retain the regret rate?](questions/FRL-471/v1/) | Exploration | Conjecture |
+| [FRL-472](questions/FRL-472/v1/) | [Does two-player bandit coordination require a square-root logarithm?](questions/FRL-472/v1/) | Learning theory | Conjecture |
+| [FRL-473](questions/FRL-473/v1/) | [Does randomized selfish KL-UCB achieve logarithmic regret with multiple players?](questions/FRL-473/v1/) | Exploration | Conjecture |
+| [FRL-474](questions/FRL-474/v1/) | [Can reward-only adversarial multiplayer bandits improve the player-count exponent?](questions/FRL-474/v1/) | Learning theory | Open question |
+| [FRL-475](questions/FRL-475/v1/) | [Can reward-only multiplayer bandits adapt to stochastic and adversarial rewards?](questions/FRL-475/v1/) | Learning theory | Open question |
+| [FRL-476](questions/FRL-476/v1/) | [Can a delayed-feedback bandit learn with only a few tracking slots?](questions/FRL-476/v1/) | Exploration | Open question |
+| [FRL-477](questions/FRL-477/v1/) | [Can an adaptive bandit-feedback adversary multiply realizable mistakes by the label count?](questions/FRL-477/v1/) | Learning theory | Open question |
+| [FRL-478](questions/FRL-478/v1/) | [Can randomization halve worst-case expert mistakes to within a square-root error?](questions/FRL-478/v1/) | Learning theory | Open question |
+| [FRL-479](questions/FRL-479/v1/) | [Can weak consistency queries make transductive prediction efficient in the VC dimension?](questions/FRL-479/v1/) | Learning theory | Open question |
 
 Open questions and conjectures reflect a dated literature search. A conjecture includes a proposed answer by the original authors. A preprint claim means that a public manuscript reports an answer under the recorded assumptions and proof review is pending. Further evidence may change any label.
 
-[Full edition ZIP](https://frontierrltheory.com/downloads/frontierrl-2026.15.zip) · [Latest complete JSON](https://frontierrltheory.com/downloads/catalogue.json) · [Question index](data/catalogue.json) · [Complete BibTeX](https://frontierrltheory.com/downloads/sources.bib) · [Part 1](data/sources.bib) · [Part 2](data/sources-02.bib) · [Verification](VERIFICATION.md) · [Contributing](CONTRIBUTING.md)
+[Full edition ZIP](https://frontierrltheory.com/downloads/frontierrl-2026.16.zip) · [Latest complete JSON](https://frontierrltheory.com/downloads/catalogue.json) · [Question index](data/catalogue.json) · [Complete BibTeX](https://frontierrltheory.com/downloads/sources.bib) · [Part 1](data/sources.bib) · [Part 2](data/sources-02.bib) · [Verification](VERIFICATION.md) · [Contributing](CONTRIBUTING.md)
 
 Joining the two BibTeX parts in order with one blank line between them reproduces the complete download. The ZIP includes the complete schema 1 catalogue. From edition 2026.7, the GitHub index uses schema 2. It lists each question’s path and SHA-256 digest alongside the digest of the complete catalogue. Every revision and its sources remain available in this repository.
 

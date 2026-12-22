@@ -1,0 +1,119 @@
+{
+  "context": {
+    "label": "Original formulation · May 2026 preprint, p. 10",
+    "url": "https://arxiv.org/pdf/2605.07104v1#page=10"
+  },
+  "edition": "2026.16",
+  "posed": "2026-05-08",
+  "question": {
+    "boundary": "Conditionally unbiased, uniformly sub-Gaussian updates under Euclidean contraction and locally linearized or averaged iterates have separate fluctuation theories.",
+    "id": "FRL-455",
+    "lead": "A learning rule may converge quickly in expectation while fluctuating more along individual runs. Can the almost-sure accuracy of general contractive stochastic approximation reach the classical iterated-logarithm benchmark?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi mathvariant=\"normal\">lim sup</mi><mo>⁡</mo></mrow><mrow><mi>n</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mfrac><mrow><mi>n</mi><mi mathvariant=\"normal\">∥</mi><msub><mi>θ</mi><mi>n</mi></msub><mo>−</mo><msub><mi>θ</mi><mo>∗</mo></msub><msup><mi mathvariant=\"normal\">∥</mi><mn>2</mn></msup></mrow><mrow><mi>log</mi><mo>⁡</mo><mi>log</mi><mo>⁡</mo><mi>n</mi></mrow></mfrac><mo>&lt;</mo><mi mathvariant=\"normal\">∞</mi><mspace width=\"1em\"/><mtext>a.s.</mtext></mrow><annotation encoding=\"application/x-tex\">\\limsup_{n\\to\\infty}\\frac{n\\|\\theta_n-\\theta_*\\|^2}{\\log\\log n}&lt;\\infty\\quad\\text{a.s.}</annotation></semantics></math>",
+    "meaning": "For every admissible instance and every such gain a, does the unaveraged iterate have squared error O(log log n/n) on almost every trajectory, with an almost surely finite constant that may depend on the trajectory? The strict gain margin is an editorial restriction to the regime above the critical harmonic exponent in Theorem 1. The question asks for the order of an upper bound, without a limiting covariance or matching lower bound.",
+    "page": 10,
+    "paper": "tdpoissonmoreau",
+    "progress": [
+      {
+        "id": "FRL-455-E1",
+        "note": "Discounted linear TD already attains the iterated-logarithm rate under the theorem’s recurrence, moment and gain conditions.",
+        "page": 3,
+        "paper": "tdtadicrate",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-455-E2",
+        "note": "Under geometric mixing, the harmonic-step squared-error rate for general contractive updates is stretched logarithmic in iteration time.",
+        "page": 6,
+        "paper": "qianmarkovmaximal",
+        "where": "Theorem 3"
+      },
+      {
+        "id": "FRL-455-E3",
+        "note": "With the uniform Poisson bounds and the stated gain margin, n^ζ times the squared error tends to zero almost surely for every ζ between zero and one.",
+        "page": 4,
+        "paper": "tdpoissonmoreau",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-455-E4",
+        "note": "Under Euclidean contraction, the appendix states an iterated-logarithm upper bound for a selected harmonic gain when the update error is conditionally centered and uniformly sub-Gaussian. This allows state-dependent error subject to the uniform bound. General Markovian bias and arbitrary contraction norms lie outside those assumptions.",
+        "page": 12,
+        "paper": "chenfengwanglil",
+        "where": "Appendix, Assumption 3, Lemma 6 and concluding paragraph (pp. 11–12)"
+      }
+    ],
+    "related": [
+      "FRL-198",
+      "FRL-172",
+      "FRL-113"
+    ],
+    "revision": 1,
+    "setup": "Let Yₙ follow a fixed Markov kernel P on a measurable state space with unique invariant probability law π, from any initial law. From deterministic θ₀ ∈ ℝᵈ update θₙ₊₁=θₙ+aF(θₙ,Yₙ)/(n+1). Put f(θ)=∫F(θ,y)π(dy). Assume T=I+f is κ-contractive, κ∈(0,1), in a vector norm with fixed point θ*. The function F is jointly measurable, uniformly Lipschitz in θ and uniformly bounded at θ*. Also assume a jointly measurable Poisson solution H satisfies Hθ(y)−(PHθ)(y)=F(θ,y)−f(θ) at every θ,y, is uniformly Lipschitz in θ, and is uniformly bounded at θ*. All Lipschitz and boundedness conditions are in the contraction norm. Fix a positive so that 2a(1−κ) exceeds one. Allow nonlinear, possibly nonsmooth T and arbitrary contraction norms.",
+    "status": "Open question",
+    "tex": "\\limsup_{n\\to\\infty}\\frac{n\\|\\theta_n-\\theta_*\\|^2}{\\log\\log n}<\\infty\\quad\\text{a.s.}",
+    "title": "Can harmonic stochastic approximation match the iterated-logarithm rate?",
+    "topic": "Learning theory",
+    "where": "Section 6, second open question",
+    "year": 2026
+  },
+  "source_versions": {
+    "chenfengwanglil": "2026-03-18",
+    "qianmarkovmaximal": "2026-11",
+    "tdpoissonmoreau": "2026-11-04",
+    "tdtadicrate": "2002-07"
+  },
+  "sources": {
+    "chenfengwanglil": {
+      "authors": [
+        "Kang Chen",
+        "Yasong Feng",
+        "Tianyu Wang"
+      ],
+      "edition": "arXiv 2508.20823v2",
+      "pages": 13,
+      "sha256": "9f1dfe81c7de454e11f191abe40e4708f099bb9a3632461b78109dc2346532d3",
+      "title": "Revisiting Stochastic Gradient Descent for Strongly Convex Objectives: Tight Uniform-in-Time Bounds",
+      "url": "https://arxiv.org/pdf/2508.20823v2",
+      "year": 2026
+    },
+    "qianmarkovmaximal": {
+      "authors": [
+        "Xiaochi Qian",
+        "Zixuan Xie",
+        "Xinyu Liu",
+        "Shangtong Zhang"
+      ],
+      "edition": "JMLR 2026",
+      "pages": 49,
+      "sha256": "dba7f4874821447364337c47d8d03a5117e948101fe22f79346bfa6a718f8adb",
+      "title": "Almost Sure Convergence Rates and Concentration of Stochastic Approximation and Reinforcement Learning with Markovian Noise",
+      "url": "https://www.jmlr.org/papers/volume27/24-2075/24-2075.pdf",
+      "year": 2026
+    },
+    "tdpoissonmoreau": {
+      "authors": [
+        "Xinyu Liu",
+        "Zixuan Xie",
+        "Shangtong Zhang"
+      ],
+      "edition": "arXiv 2605.07104v3",
+      "pages": 33,
+      "sha256": "2c9065912e6957a144b42418cabd200b3cc7b215ac5442f09100f1559cc0688d",
+      "title": "Almost Sure Convergence Rates of Stochastic Approximation and Reinforcement Learning via a Poisson-Moreau Drift",
+      "url": "https://arxiv.org/pdf/2605.07104v3",
+      "year": 2026
+    },
+    "tdtadicrate": {
+      "authors": [
+        "Vladislav B. Tadić"
+      ],
+      "edition": "IFAC World Congress 2002",
+      "pages": 6,
+      "sha256": "7c8c81c5923b3539b60aa0a2a79a2a5a39b7345d8db796ed1f8b38679288edaa",
+      "title": "On the Almost Sure Rate of Convergence of Temporal-Difference Learning Algorithms",
+      "url": "https://skoge.folk.ntnu.no/prost/proceedings/ifac2002/data/content/02523/2523.pdf",
+      "year": 2002
+    }
+  }
+}

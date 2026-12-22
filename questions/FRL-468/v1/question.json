@@ -1,0 +1,102 @@
+{
+  "edition": "2026.16",
+  "posed": "2023-12",
+  "question": {
+    "boundary": "The conjecture concerns the specified KL-UCB-Switch policy and its uniform finite-time regret, with a separate question for the anytime version.",
+    "id": "FRL-468",
+    "lead": "KL-UCB-Switch is both asymptotically optimal and minimax optimal. Qin, Jun and Zhang conjecture that it can nevertheless perform arbitrarily worse than the usual UCB regret guarantee on some families of easy instances.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>K</mi><mo>≥</mo><mn>2</mn><mo separator=\"true\">,</mo><mi>T</mi><mo>≥</mo><mi>K</mi><mo separator=\"true\">,</mo><mi>ν</mi><mo>:</mo><mi mathvariant=\"normal\">∃</mi><mi>a</mi><mo>:</mo><msub><mi mathvariant=\"normal\">Δ</mi><mi>a</mi></msub><mo>&gt;</mo><mn>0</mn></mrow></munder><mfrac><mrow><msub><mi>R</mi><mi>T</mi></msub><mo stretchy=\"false\">(</mo><mi>ν</mi><mo stretchy=\"false\">)</mo></mrow><mrow><munder><mo>∑</mo><mrow><mi>a</mi><mo>:</mo><msub><mi mathvariant=\"normal\">Δ</mi><mi>a</mi></msub><mo>&gt;</mo><mn>0</mn></mrow></munder><mo stretchy=\"false\">(</mo><mi>log</mi><mo>⁡</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><msub><mi mathvariant=\"normal\">Δ</mi><mi>a</mi></msub></mrow></mfrac><mo>=</mo><mi mathvariant=\"normal\">∞</mi></mrow><annotation encoding=\"application/x-tex\">\\sup_{K\\ge2, T\\ge K,\\nu:\\exists a:\\Delta_a&gt;0}\\frac{R_T(\\nu)}{\\sum_{a:\\Delta_a&gt;0}(\\log T)/\\Delta_a}=\\infty</annotation></semantics></math>",
+    "meaning": "Is the displayed supremum infinite? Table 1 conjectures failure of the uniform sub-UCB bound defined on p. 4. A single constant would have to work for all arm counts, gaps and horizons. The editorial specification selects the fixed-horizon policy of Garivier et al., its recommended switch threshold and a deterministic tie rule.",
+    "page": 3,
+    "paper": "boundedmaillard",
+    "progress": [
+      {
+        "id": "FRL-468-E1",
+        "note": "The fixed-horizon algorithm has regret at most K−1+23√(KT), uniformly over bounded reward laws.",
+        "page": 9,
+        "paper": "klucbswitch",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-468-E2",
+        "note": "For fixed instances with interior optimal mean, the expected pulls of a suboptimal arm are bounded above by (log T−log log T)/K_inf(νₐ,μ*)+O(1) for sufficiently large T depending on the instance.",
+        "page": 9,
+        "paper": "klucbswitch",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-468-E3",
+        "note": "For a Gaussian MOSS example with T=K³, the regret is reported to be of order at least K² while the sub-UCB benchmark is of order K log K. The switch policy has a different index at small counts.",
+        "page": 8,
+        "paper": "trueindexada",
+        "where": "Section 3, The failure of MOSS"
+      },
+      {
+        "id": "FRL-468-E4",
+        "note": "The randomized KL-Maillard sampler has a uniform regret bound of order Σ_{a suboptimal}(log T)/Δₐ up to a universal factor, and its worst-case regret is O(√(KT log K)).",
+        "page": 7,
+        "paper": "boundedmaillard",
+        "where": "Theorems 2–3"
+      }
+    ],
+    "related": [
+      "FRL-320",
+      "FRL-338",
+      "FRL-469",
+      "FRL-428"
+    ],
+    "revision": 1,
+    "setup": "Take K≥2 arms with independent IID reward streams of unknown laws νₐ on [0,1], known integer horizon T≥K, μ*=maxₐ Eνₐ and at least one positive gap Δₐ=μ*−Eνₐ. Pull every arm once in label order. Thereafter maximize an index, breaking ties by smallest label. For n observations with empirical law Q and mean m, put h=max(0,log(T/(Kn)))/n. If n≤⌊(T/K)^(1/5)⌋, use sup{x∈[0,1] : K_inf(Q,x)≤h}, where K_inf(Q,x)=inf{KL(Q∥P) : P a law on [0,1] with mean strictly above x}, with inf ∅=+∞. Otherwise use the MOSS index m+√(h/2). Write R_T for expected cumulative pseudo-regret ΣₐΔₐ E Nₐ(T). Both K and the reward laws may vary with T.",
+    "status": "Conjecture",
+    "tex": "\\sup_{K\\ge2, T\\ge K,\\nu:\\exists a:\\Delta_a>0}\\frac{R_T(\\nu)}{\\sum_{a:\\Delta_a>0}(\\log T)/\\Delta_a}=\\infty",
+    "title": "Can KL-UCB-Switch violate the usual finite-time UCB regret bound?",
+    "topic": "Exploration",
+    "where": "Table 1 (double-star conjecture), p. 4 under Sub-UCB, and Section 3 on p. 5",
+    "year": 2023
+  },
+  "source_versions": {
+    "boundedmaillard": "2023-12",
+    "klucbswitch": "2022-06",
+    "trueindexada": "2018-07"
+  },
+  "sources": {
+    "boundedmaillard": {
+      "authors": [
+        "Hao Qin",
+        "Kwang-Sung Jun",
+        "Chicheng Zhang"
+      ],
+      "edition": "NeurIPS 2023",
+      "pages": 13,
+      "sha256": "08e7287a523266a22f1e96bb7b26ca76b254929f2bc78d51539aeb657a514b80",
+      "title": "Kullback-Leibler Maillard Sampling for Multi-armed Bandits with Bounded Rewards",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/bdebb4549d5a79501bc151411abdb6d7-Paper-Conference.pdf",
+      "year": 2023
+    },
+    "klucbswitch": {
+      "authors": [
+        "Aurélien Garivier",
+        "Hédi Hadiji",
+        "Pierre Ménard",
+        "Gilles Stoltz"
+      ],
+      "edition": "JMLR 23(179), 2022",
+      "pages": 66,
+      "sha256": "bbfb90c2af4877142303fe0517a62899c04d5e0d2f066c8af42201eadf1159a8",
+      "title": "KL-UCB-Switch: Optimal Regret Bounds for Stochastic Bandits from Both a Distribution-Dependent and a Distribution-Free Viewpoints",
+      "url": "https://jmlr.org/papers/volume23/20-717/20-717.pdf",
+      "year": 2022
+    },
+    "trueindexada": {
+      "authors": [
+        "Tor Lattimore"
+      ],
+      "edition": "JMLR 19(20), 2018",
+      "pages": 32,
+      "sha256": "3017e68e8a2fb558ebd2b977e4ce7adcc4c301ceadb36a9178a7ade4a81e4534",
+      "title": "Refining the Confidence Level for Optimistic Bandit Strategies",
+      "url": "https://jmlr.org/papers/volume19/17-513/17-513.pdf",
+      "year": 2018
+    }
+  }
+}

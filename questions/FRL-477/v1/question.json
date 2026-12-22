@@ -1,0 +1,96 @@
+{
+  "context": {
+    "label": "Original formulation · February 2024 preprint, p. 30",
+    "url": "https://arxiv.org/pdf/2402.07453v1#page=30"
+  },
+  "edition": "2026.16",
+  "posed": "2024-02-12",
+  "question": {
+    "boundary": "Allowing general pattern classes or even a budget of disagreements with a concept changes the class of available adversary strategies.",
+    "id": "FRL-477",
+    "lead": "A learner receiving only correctness feedback may face a more difficult adversary when the data are determined during play. Can this cost reach a factor proportional to the number of labels even for learning ordinary functions?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><mi>c</mi><mo>&gt;</mo><mn>0</mn><mtext> </mtext><mi mathvariant=\"normal\">∀</mi><mi>k</mi><mo>≥</mo><mn>2</mn><mtext> </mtext><mi mathvariant=\"normal\">∃</mi><mi mathvariant=\"script\">H</mi><mo>:</mo><mspace width=\"1em\"/><mn>0</mn><mo>&lt;</mo><msub><mi>M</mi><mrow><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">b</mi><mi mathvariant=\"normal\">l</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">H</mi><mo stretchy=\"false\">)</mo><mo>&lt;</mo><mi mathvariant=\"normal\">∞</mi><mo separator=\"true\">,</mo><mspace width=\"1em\"/><msub><mi>M</mi><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">d</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">p</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">H</mi><mo stretchy=\"false\">)</mo><mo>≥</mo><mi>c</mi><mi>k</mi><msub><mi>M</mi><mrow><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">b</mi><mi mathvariant=\"normal\">l</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">H</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\exists c&gt;0\\ \\forall k\\ge2\\ \\exists\\mathcal H:\\quad 0&lt;M_{\\rm obl}(\\mathcal H)&lt;\\infty,\\quad M_{\\rm adap}(\\mathcal H)\\ge ckM_{\\rm obl}(\\mathcal H)</annotation></semantics></math>",
+    "meaning": "Can a sequence of ordinary total-function classes with k labels witness this linear adaptivity gap with one universal c? The adaptive game uses the weak realizability and distribution reveal order of Appendix A, with consistency of every supported label against past correctness feedback, even for histories off the realized play. The positive finite denominator specifies a nontrivial separation.",
+    "page": 10,
+    "paper": "banditmistaketradeoff",
+    "progress": [
+      {
+        "id": "FRL-477-E1",
+        "note": "For all concept classes the adaptive mistake bound is at most a universal constant times k log k times the oblivious one.",
+        "page": 4,
+        "paper": "banditmistaketradeoff",
+        "where": "Theorem 1.2"
+      },
+      {
+        "id": "FRL-477-E2",
+        "note": "For general pattern classes the lower bound gives a linear-in-k adaptivity gap. Its construction uses a class of constant functions with an allowance for inconsistent examples.",
+        "page": 25,
+        "paper": "banditmistaketradeoff",
+        "where": "Theorem E.1"
+      },
+      {
+        "id": "FRL-477-E3",
+        "note": "A known separation using an ordinary concept class concerns deterministic versus randomized learning and therefore does not establish the adaptive-versus-oblivious separation.",
+        "page": 5,
+        "paper": "banditmistaketradeoff",
+        "where": "Theorem 1.5"
+      },
+      {
+        "id": "FRL-477-E4",
+        "note": "Finite bandit Littlestone dimension gives a sublinear agnostic regret rate against an oblivious adversary as a function of the horizon. It does not compare the two realizable unbounded-horizon mistake bounds.",
+        "page": 3,
+        "paper": "banditlittlestone",
+        "where": "Theorem 2"
+      }
+    ],
+    "related": [
+      "FRL-410",
+      "FRL-409",
+      "FRL-478",
+      "FRL-479"
+    ],
+    "revision": 1,
+    "setup": "Let H be a known class of total functions X→[k], k≥2, with some x supporting all k labels across H. In each round the learner sees xₜ, announces a distribution πₜ determined by xₜ and the past inputs, predictions and correctness bits, draws its label and gets only its correctness bit. An oblivious adversary fixes a finite labeled sequence realized by a single h∈H. An adaptive adversary chooses xₜ from past inputs, predictions and correctness bits, sees πₜ and chooses a true-label law before the current prediction is sampled. The two labels are sampled independently given the announced distributions. At every realizable feedback history and for every πₜ, each supported true label y must satisfy h(xₜ)=y for some h∈H that agrees with every past correctness bit. The witness may depend on the history and y. Define M_obl(H) and M_adap(H) as the respective minimax expected total mistakes, without a fixed horizon.",
+    "status": "Open question",
+    "tex": "\\exists c>0\\ \\forall k\\ge2\\ \\exists\\mathcal H:\\quad 0<M_{\\rm obl}(\\mathcal H)<\\infty,\\quad M_{\\rm adap}(\\mathcal H)\\ge ckM_{\\rm obl}(\\mathcal H)",
+    "title": "Can an adaptive bandit-feedback adversary multiply realizable mistakes by the label count?",
+    "topic": "Learning theory",
+    "where": "Section 4.1, The price of adaptivity for concept classes; Theorem 1.2 and Appendix E.1",
+    "year": 2024
+  },
+  "source_versions": {
+    "banditlittlestone": "2024-02",
+    "banditmistaketradeoff": "2024-12"
+  },
+  "sources": {
+    "banditlittlestone": {
+      "authors": [
+        "Ananth Raman",
+        "Vinod Raman",
+        "Unique Subedi",
+        "Idan Mehalel",
+        "Ambuj Tewari"
+      ],
+      "edition": "ALT 2024 · PMLR 237",
+      "pages": 16,
+      "sha256": "29063e2645e47d033fd5339866483b26c72de313388fa3267e7a4417599fb163",
+      "title": "Multiclass Online Learnability under Bandit Feedback",
+      "url": "https://proceedings.mlr.press/v237/raman24a/raman24a.pdf",
+      "year": 2024
+    },
+    "banditmistaketradeoff": {
+      "authors": [
+        "Yuval Filmus",
+        "Steve Hanneke",
+        "Idan Mehalel",
+        "Shay Moran"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 35,
+      "sha256": "4be30ff2bfbbb2bb60b19663f02efab9ea9cf2aa8280ac2f1dc1a6db4a77b8fc",
+      "title": "Bandit-Feedback Online Multiclass Classification: Variants and Tradeoffs",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/ea2f5244b30cefefa66f1813693ca2dc-Paper-Conference.pdf",
+      "year": 2024
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "edition": "2026.16",
+  "posed": "2021-02-19",
+  "question": {
+    "boundary": "Allowing a separate coordination protocol changes the algorithm-specific conjecture even if the local reward feedback stays the same.",
+    "id": "FRL-473",
+    "lead": "When every player independently follows the same exploration rule, identical observations can lead to repeated collisions. A simple Gaussian perturbation breaks ties, but its long-term cost is hard to characterize.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>μ</mi></msub><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msub><mi>O</mi><mrow><mi>μ</mi><mo separator=\"true\">,</mo><mi>M</mi><mo separator=\"true\">,</mo><mi>K</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>2</mn><mi>T</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">R_\\mu(T)=O_{\\mu,M,K}(\\log(2T))</annotation></semantics></math>",
+    "meaning": "For every fixed vector μ and counts M,K, can this rule have at most logarithmic expected regret in the horizon? The authors' customary choice c=0 of the exploration constant is used, with the standard unpulled-arm index and independent arm reward streams as explicit conventions. Ties among the means and endpoints zero and one are allowed.",
+    "page": 6,
+    "paper": "trinhselfish",
+    "progress": [
+      {
+        "id": "FRL-473-E1",
+        "note": "The earlier negative result for unperturbed selfish UCB1 is summarized as linear expected regret on some instances, in exact arithmetic.",
+        "page": 5,
+        "paper": "trinhselfish",
+        "where": "Proposition 1"
+      },
+      {
+        "id": "FRL-473-E2",
+        "note": "Proposition 2 states an asymptotically optimal suboptimal-arm sampling rate for the perturbed rule with one player. Its proof invokes a KL-UCB underestimation bound established with a larger exploration bonus than the c=0 choice here.",
+        "page": 6,
+        "paper": "trinhselfish",
+        "where": "Proposition 2"
+      },
+      {
+        "id": "FRL-473-E3",
+        "note": "A different, explicitly coordinated local-reward algorithm attains logarithmic regret for Bernoulli instances with a positive gap at the top-M boundary.",
+        "page": 9,
+        "paper": "huangcollision",
+        "where": "Theorem 5"
+      },
+      {
+        "id": "FRL-473-E4",
+        "note": "Later authors test this perturbation rule with another exploration constant in a model with shareable arms and report that the methods lack a theoretical regret upper bound.",
+        "page": 27,
+        "paper": "hushareablearms",
+        "where": "Appendix C.1, experiments"
+      }
+    ],
+    "related": [
+      "FRL-337",
+      "FRL-344",
+      "FRL-472",
+      "FRL-474"
+    ],
+    "revision": 1,
+    "setup": "There are M simultaneous players and K arms, with 2≤M≤K. Each arm has a fixed unknown Bernoulli mean μ_k in [0,1], with independent arm draws. All players on a collision arm receive zero. A player knows K but neither M nor an identifying rank, and sees only its actions and received rewards. For each arm at round t let N be this player's count of its selections before t and u the corresponding mean received reward, including collision zeros (zero if unpulled). Set b=max{q in [0,1] such that N d(u,q)≤log t}, with Bernoulli relative entropy d and b=1 if unpulled. Draw independent standard normals Z for every player, arm and round, independent of reward draws, and select the arm maximizing b+Z/t. Let R_μ(T) be T times the sum of the M largest means minus expected total received rewards.",
+    "status": "Conjecture",
+    "tex": "R_\\mu(T)=O_{\\mu,M,K}(\\log(2T))",
+    "title": "Does randomized selfish KL-UCB achieve logarithmic regret with multiple players?",
+    "topic": "Exploration",
+    "where": "Section 2.5",
+    "year": 2021
+  },
+  "source_versions": {
+    "huangcollision": "2022-07",
+    "hushareablearms": "2026-03-29",
+    "trinhselfish": "2021-02-19"
+  },
+  "sources": {
+    "huangcollision": {
+      "authors": [
+        "Wei Huang",
+        "Richard Combes",
+        "Cindy Trinh"
+      ],
+      "edition": "COLT 2022",
+      "pages": 23,
+      "sha256": "43203eb11eca097c685b2c10bd477bbbc105dab2c0d03bea92a96bee25971604",
+      "title": "Towards Optimal Algorithms for Multi-Player Bandits without Collision Sensing Information",
+      "url": "https://proceedings.mlr.press/v178/huang22a/huang22a.pdf",
+      "year": 2022
+    },
+    "hushareablearms": {
+      "authors": [
+        "Xinyi Hu",
+        "Aldo Pacchiano"
+      ],
+      "edition": "arXiv 2506.10127v2",
+      "pages": 30,
+      "sha256": "7127150fd2d07871ecd5cf305c6a76c069833db63d30c4b7d916dfecf367afe8",
+      "title": "Meet Me at the Arm: The Cooperative Multi-Armed Bandits Problem with Shareable Arms",
+      "url": "https://arxiv.org/pdf/2506.10127v2",
+      "year": 2026
+    },
+    "trinhselfish": {
+      "authors": [
+        "Cindy Trinh",
+        "Richard Combes"
+      ],
+      "edition": "arXiv 2102.10200v1",
+      "pages": 14,
+      "sha256": "5962c0fd4362d6b4038d284e2e6700e500a87d400393c41935c5cba42f3e1437",
+      "title": "A High Performance, Low Complexity Algorithm for Multi-Player Bandits Without Collision Sensing Information",
+      "url": "https://arxiv.org/pdf/2102.10200v1",
+      "year": 2021
+    }
+  }
+}

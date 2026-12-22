@@ -1,0 +1,121 @@
+{
+  "context": {
+    "label": "Original formulation · November 2026 preprint, p. 11",
+    "url": "https://arxiv.org/pdf/2610.05688v2#page=11"
+  },
+  "edition": "2026.16",
+  "posed": "2026-11-02",
+  "question": {
+    "boundary": "An adaptive adversary or a real-time report of each collision would change the feedback or adversary assumptions.",
+    "id": "FRL-474",
+    "lead": "When each player observes only their own reward, collisions interfere with both learning and coordination. A recent square-root time bound pays an additional factor in the number of players relative to centralized play.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><mi>δ</mi><mo>∈</mo><mo stretchy=\"false\">(</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo stretchy=\"false\">]</mo><mo>:</mo><mspace width=\"1em\"/><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mi>π</mi></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mi>r</mi></munder><msub><mi>R</mi><mi>T</mi></msub><mo stretchy=\"false\">(</mo><mi>π</mi><mo separator=\"true\">,</mo><mi>r</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><msup><mi>m</mi><mrow><mn>3</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn><mo>−</mo><mi>δ</mi></mrow></msup><msqrt><mrow><mi>K</mi><mi>T</mi></mrow></msqrt><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\exists\\delta\\in(0,1]:\\quad\\inf_{\\pi}\\sup_r R_T(\\pi,r)=\\widetilde O(m^{3/2-\\delta}\\sqrt{KT})</annotation></semantics></math>",
+    "meaning": "Does the player exponent admit a uniform polynomial saving of any fixed positive amount? Gan asks whether the additional factor m is necessary. The formula selects a polynomial improvement as the quantitative target, with fixed powers of logarithms of 2Km(T+1) allowed and constants uniform in m, K and T. The centralized scaling corresponds to δ=1. The restriction K≥2m isolates the sparse multiple-play regime.",
+    "page": 11,
+    "paper": "ganprivatebandit",
+    "progress": [
+      {
+        "id": "FRL-474-E1",
+        "note": "The centralized combinatorial semi-bandit upper bound is at most a universal constant times the square root of mKT. The preceding lower-bound discussion establishes this scale for worst-case combinatorial action families.",
+        "page": 12,
+        "paper": "centralcombinatorial",
+        "where": "Theorem 4 and preceding lower bound on p. 11"
+      },
+      {
+        "id": "FRL-474-E2",
+        "note": "A matching centralized lower bound for the full family of m-element sets is shown when K is an integer multiple of m, K/m is at least eight, and T is at least both m and K/m.",
+        "page": 7,
+        "paper": "centraltoprank",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-474-E3",
+        "note": "With private randomness and no collision reports, the earlier general multiplayer bound grows as T to the power 1 minus 1/(2m), up to logarithms and other parameters.",
+        "page": 23,
+        "paper": "blpsadversarial",
+        "where": "Theorem 21"
+      },
+      {
+        "id": "FRL-474-E4",
+        "note": "Gan's bound is m to the power 3/2 times the square root of KT times a squared logarithm, uniformly over fixed reward matrices. The paper links a Lean formalization of this regret guarantee.",
+        "page": 4,
+        "paper": "ganprivatebandit",
+        "where": "Theorem 1"
+      }
+    ],
+    "related": [
+      "FRL-346",
+      "FRL-357",
+      "FRL-472",
+      "FRL-473"
+    ],
+    "revision": 1,
+    "setup": "There are m labeled players and K arms, with K≥2m≥4 and integer horizon T≥1. All know their labels, m, K, T and the synchronous clock. An oblivious adversary fixes a T-by-K reward matrix r with entries in [0,1]. Each player chooses one arm and sees its reward if alone on it, or zero on collision. Each player observes only its own actions and received rewards. A fixed public protocol or table is chosen before the adversary fixes r and is known to it. Players have independent private randomness and no separate message channel or shared random seed. Let R_T(π,r) be the cumulative reward of the best fixed m-arm set in hindsight minus the expected total observed reward under local strategy profile π, conditional on the fixed table.",
+    "status": "Open question",
+    "tex": "\\exists\\delta\\in(0,1]:\\quad\\inf_{\\pi}\\sup_r R_T(\\pi,r)=\\widetilde O(m^{3/2-\\delta}\\sqrt{KT})",
+    "title": "Can reward-only adversarial multiplayer bandits improve the player-count exponent?",
+    "topic": "Learning theory",
+    "where": "Section 2.6, Open problems",
+    "year": 2026
+  },
+  "source_versions": {
+    "blpsadversarial": "2020-07",
+    "centralcombinatorial": "2013-03-29",
+    "centraltoprank": "2018-12",
+    "ganprivatebandit": "2026-11-12"
+  },
+  "sources": {
+    "blpsadversarial": {
+      "authors": [
+        "Sébastien Bubeck",
+        "Yuanzhi Li",
+        "Yuval Peres",
+        "Mark Sellke"
+      ],
+      "edition": "COLT 2020",
+      "pages": 27,
+      "sha256": "78025086d69164d359e6dae43f390e0054ed4bda66b9db7ca52d61c3bfd42341",
+      "title": "Non-Stochastic Multi-Player Multi-Armed Bandits: Optimal Rate With Collision Information, Sublinear Without",
+      "url": "https://proceedings.mlr.press/v125/bubeck20c/bubeck20c.pdf",
+      "year": 2020
+    },
+    "centralcombinatorial": {
+      "authors": [
+        "Jean-Yves Audibert",
+        "Sébastien Bubeck",
+        "Gábor Lugosi"
+      ],
+      "edition": "arXiv 1204.4710v2",
+      "pages": 24,
+      "sha256": "9d2e47d48a6042ae125b08c584ee76164d0bcc5ea843c7159cf6792ad488d9e3",
+      "title": "Regret in Online Combinatorial Optimization",
+      "url": "https://arxiv.org/pdf/1204.4710v2",
+      "year": 2013
+    },
+    "centraltoprank": {
+      "authors": [
+        "Tor Lattimore",
+        "Branislav Kveton",
+        "Shuai Li",
+        "Csaba Szepesvári"
+      ],
+      "edition": "NeurIPS 2018",
+      "pages": 10,
+      "sha256": "385bd4a3d8f57092c87bc174c45e030754de836392ad8ed1cd2e5fab4185daa6",
+      "title": "TopRank: A Practical Algorithm for Online Stochastic Ranking",
+      "url": "https://papers.nips.cc/paper_files/paper/2018/file/de03beffeed9da5f3639a621bcab5dd4-Paper.pdf",
+      "year": 2018
+    },
+    "ganprivatebandit": {
+      "authors": [
+        "Chenyu Gan"
+      ],
+      "edition": "arXiv 2610.05688v3",
+      "pages": 76,
+      "sha256": "1ed279e798936310a832a3a81b4bf5fa94531cae32b7a76c00db2196bde476ec",
+      "title": "Square-Root Regret for Adversarial Multiplayer Bandits without Collision Information or Shared Randomness",
+      "url": "https://arxiv.org/pdf/2610.05688v3",
+      "year": 2026
+    }
+  }
+}

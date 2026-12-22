@@ -1,0 +1,142 @@
+{
+  "context": {
+    "label": "Earlier broad model-free regret question · 2019 preprint, Section 6, p. 8",
+    "url": "https://arxiv.org/pdf/1910.07072v1#page=8"
+  },
+  "edition": "2026.16",
+  "posed": "2023-06-28",
+  "question": {
+    "boundary": "Access to independently sampled transitions at chosen state-action pairs changes the exploration problem and leads to a separate question about simulator sample complexity.",
+    "id": "FRL-459",
+    "lead": "An agent learning from one continuing trajectory can attain square-root regret using only a few value tables. The remaining question is whether this efficient use of memory can also yield the best dependence on the size of the environment and the difficulty of long-run control.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>T</mi></msub><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msqrt><mrow><mi>B</mi><mi>S</mi><mi>A</mi><mi>T</mi></mrow></msqrt><mo>+</mo><mi>p</mi><mo stretchy=\"false\">(</mo><mi>S</mi><mo separator=\"true\">,</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>B</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\">)</mo></mrow><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi>M</mi><mo>=</mo><mi>O</mi><mo stretchy=\"false\">(</mo><mi>S</mi><mi>A</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">R_T\\le\\widetilde O\\!\\left(\\sqrt{BSAT}+p(S,A,B)\\right),\\qquad M=O(SA)</annotation></semantics></math>",
+    "meaning": "Can one algorithm with arithmetic time polynomial in S,A,B,T and log(1/δ) attain both guarantees with probability at least 1−δ, uniformly over the stated models, T and δ, for some fixed polynomial p independent of T? The regret permits only logarithmic factors in S,A,B,T and 1/δ. The known reward table, canonical Blackwell bias convention, B≥1 and polynomial additive term specify a conservative large-T version of the authors’ online question. The memory bound has a universal constant and includes the reward table, all working storage, retained observations and policy data. Each ordinary reward or value, count or index occupies one word. Arbitrary-precision encoding of an observation history is excluded.",
+    "page": 2,
+    "paper": "zhangxieavgfree",
+    "progress": [
+      {
+        "id": "FRL-459-E1",
+        "note": "Optimistic Q-learning on the general weakly communicating class attains a bound growing as T^(2/3) up to logs. This leaves a gap even in the time dependence.",
+        "page": 4,
+        "paper": "weiaveragefree",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-459-E2",
+        "note": "UCB-AVG attains regret of order S⁵A²B√T up to logs with high probability in O(SA) space and polynomial time. It resolves the time exponent while leaving large polynomial factors in the other parameters.",
+        "page": 11,
+        "paper": "zhangxieavgfree",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-459-E3",
+        "note": "Given the reward table and bias span, FOCUS attains regret of order √(BSAT)+BS²A up to logarithmic factors with high probability. The empirical transition kernel in its algorithm requires order S²A words when stored densely.",
+        "page": 9,
+        "paper": "zamirregretburn",
+        "where": "Corollary 6, with Algorithm 1 and Theorem 5"
+      },
+      {
+        "id": "FRL-459-E4",
+        "note": "Under the prescribed confidence and planning conditions and for T≥B⁵, PMEVI-DT attains the leading √(BSAT) rate with a subleading term growing as T^(9/20), up to logs. Its model-based planning can operate without a supplied span.",
+        "page": 8,
+        "paper": "boonezhangbias",
+        "where": "Theorem 5"
+      },
+      {
+        "id": "FRL-459-E5",
+        "note": "With a generative model, the authors obtain the optimal sample scale SA B/ε² up to logs using O(SA log(2B/ε)) memory. They explicitly leave an extension to online reinforcement learning and removal of the logarithmic memory factor for future research.",
+        "page": 2,
+        "paper": "luzhangmodelmemory",
+        "where": "Theorem 2 and Section 6 on p. 17"
+      }
+    ],
+    "related": [
+      "FRL-199",
+      "FRL-290",
+      "FRL-460",
+      "FRL-291"
+    ],
+    "revision": 1,
+    "setup": "Consider a finite weakly communicating MDP with S states, A actions, known deterministic rewards r(s,a) in [0,1] and an unknown fixed transition kernel P. Its states form a communicating set and a possibly empty set transient under every stationary policy. The optimal average reward ρ* is constant. Let V*γ be the optimal γ-discounted value and h* the limit of V*γ−ρ*/(1−γ) as γ approaches one. Set B=max h*−min h*≥1. Give the learner B, the number T of interaction steps and confidence δ in (0,1). From any initial state it chooses actions and observes successors on one uninterrupted trajectory. Regret is R_T=Tρ*−Σₜr(sₜ,aₜ). Use at most O(SA) ordinary tabular memory words throughout.",
+    "status": "Open question",
+    "tex": "R_T\\le\\widetilde O\\!\\left(\\sqrt{BSAT}+p(S,A,B)\\right),\\qquad M=O(SA)",
+    "title": "Can a continuing average-reward learner attain minimax regret with linear memory?",
+    "topic": "Learning theory",
+    "where": "Section 1, fundamental question, online case, with Theorem 1 on p. 11 and model on pp. 5–6",
+    "year": 2023
+  },
+  "source_versions": {
+    "boonezhangbias": "2024-12",
+    "luzhangmodelmemory": "2026-12-12",
+    "weiaveragefree": "2019-10-15",
+    "zamirregretburn": "2026-06",
+    "zhangxieavgfree": "2023-06-28"
+  },
+  "sources": {
+    "boonezhangbias": {
+      "authors": [
+        "Victor Boone",
+        "Zihan Zhang"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 42,
+      "sha256": "03a71c6ec9cd9d58daa14c633bfc61ac464ad9db3cec991596da6747609e8966",
+      "title": "Achieving Tractable Minimax Optimal Regret in Average Reward MDPs",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/2f0bb736ccc8551ef5bcc9165c2a4d9e-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "luzhangmodelmemory": {
+      "authors": [
+        "Chenyu Lu",
+        "Zijun Chen",
+        "Zihan Zhang"
+      ],
+      "edition": "arXiv 2612.20059v1",
+      "pages": 24,
+      "sha256": "ee86d319ae67c0e1a72f457c4c10d3f47fc96ebb6ab7f85ffafe6cc25dfd1a58",
+      "title": "Optimal Model-Free Sample Complexity for Time-Homogeneous MDPs",
+      "url": "https://arxiv.org/pdf/2612.20059v1",
+      "year": 2026
+    },
+    "weiaveragefree": {
+      "authors": [
+        "Chen-Yu Wei",
+        "Mehdi Jafarnia-Jahromi",
+        "Haipeng Luo",
+        "Hiteshi Sharma",
+        "Rahul Jain"
+      ],
+      "edition": "arXiv 1910.07072v1",
+      "pages": 27,
+      "sha256": "a8f3f672547bde03899b2f61658126a4651606b487edb70fd22443aaf4d10eb2",
+      "title": "Model-free Reinforcement Learning in Infinite-horizon Average-reward Markov Decision Processes",
+      "url": "https://arxiv.org/pdf/1910.07072v1",
+      "year": 2019
+    },
+    "zamirregretburn": {
+      "authors": [
+        "Guy Zamir",
+        "Matthew Zurek",
+        "Yudong Chen"
+      ],
+      "edition": "COLT 2026 · PMLR 336",
+      "pages": 46,
+      "sha256": "95d25845f2c6454bbceaa3313e7ecea02492d29c5496109b8919a65f029037b4",
+      "title": "Optimal Variance-Dependent Regret Bounds for Infinite-Horizon MDPs",
+      "url": "https://raw.githubusercontent.com/mlresearch/v336/main/assets/zamir26a/zamir26a.pdf",
+      "year": 2026
+    },
+    "zhangxieavgfree": {
+      "authors": [
+        "Zihan Zhang",
+        "Qiaomin Xie"
+      ],
+      "edition": "arXiv 2306.16394v1",
+      "pages": 54,
+      "sha256": "dd673341bdb059a7b80c2aa0d292841291a06024ca07568b0e4468b14afe951a",
+      "title": "Sharper Model-free Reinforcement Learning for Average-reward Markov Decision Processes",
+      "url": "https://arxiv.org/pdf/2306.16394v1",
+      "year": 2023
+    }
+  }
+}

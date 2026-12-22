@@ -1,0 +1,121 @@
+{
+  "context": {
+    "label": "Original linear-regression formulation · arXiv v2, pp. 7–8",
+    "url": "https://arxiv.org/pdf/1908.01289v2#page=7"
+  },
+  "edition": "2026.16",
+  "posed": "2020-02-22",
+  "question": {
+    "boundary": "The question concerns cumulative utility regret of the two-fresh-model DPS rule with Equation (5) Gaussian inflation. The simulation sampler in Appendix B.1 is a distinct algorithm.",
+    "id": "FRL-467",
+    "lead": "The learner tries two policies and receives a single bit indicating which trajectory was better. Novoseller and colleagues ask for a finite-time regret analysis of their dueling posterior sampling rule when dynamics are unknown.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>B</mi><mi>T</mi></msub><mo>=</mo><mi mathvariant=\"double-struck\">E</mi><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>T</mi><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><mn>2</mn><mi>h</mi><mo stretchy=\"false\">)</mo></mrow></munderover><mtext> ⁣</mtext><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mn>2</mn><msup><mi>V</mi><mo>∗</mo></msup><mo>−</mo><msup><mi>V</mi><msub><mi>π</mi><mrow><mi>i</mi><mo separator=\"true\">,</mo><mn>1</mn></mrow></msub></msup><mo>−</mo><msup><mi>V</mi><msub><mi>π</mi><mrow><mi>i</mi><mo separator=\"true\">,</mo><mn>2</mn></mrow></msub></msup><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mtext> </mtext><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><msqrt><mi>T</mi></msqrt><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">B_T=\\mathbb E\\sum_{i=1}^{T/(2h)}\\!\\bigl(2V^*-V^{\\pi_{i,1}}-V^{\\pi_{i,2}}\\bigr)\\ \\le \\widetilde O(\\sqrt T)</annotation></semantics></math>",
+    "meaning": "V is the expected h-step utility from p₀ under the true model. T counts individual environment actions. For the Bayesian regret convention, draw P from the same independent Dirichlet row priors used by the learner, with strictly positive parameters. Draw r independently from any prior supported on admissible bounded utility vectors. B_T averages over both model draws and all interaction randomness. The Section 4.1 DPS Gaussian sampler uses βᵢ(δ)=R√(2 log(det(Mᵢ)^{1/2}λ^{−SA/2}/δ))+√λ Sᵣ, irrespective of the evaluation reward prior. Use independent uniform tie-breaking among maximizing deterministic Markov policies and set δ=(1+T)⁻² for the entire T-budgeted run. Is B_T≤C√T(1+log T)^q for every positive multiple T of 2h, with explicit finite C and q≥0 depending only on S,A,h,p₀,the priors,Sᵣ,R,λ? The prior convention, tie rule, confidence schedule and square-root benchmark specify an editorial reading of the authors’ finite-time question. A conditional confidence-event expectation alone does not establish this unconditional bound.",
+    "page": 7,
+    "paper": "duelingposteriorfinite",
+    "progress": [
+      {
+        "id": "FRL-467-E1",
+        "note": "The paper reports the asymptotic expected-regret rate S√(2AT log A) under a confidence qualification and identifies a finite-time extension as future work.",
+        "page": 7,
+        "paper": "duelingposteriorfinite",
+        "where": "Theorem 3 and discussion; Appendix A.4, p. 37"
+      },
+      {
+        "id": "FRL-467-E2",
+        "note": "The first author’s dissertation identifies the inflated Gaussian law as an approximate posterior, outside its exact-posterior information-ratio regret argument. Regret analysis of approximate sampling remains a research direction there.",
+        "page": 88,
+        "paper": "novosellerthesis",
+        "where": "Remark 6; Section 6.2, p. 149"
+      },
+      {
+        "id": "FRL-467-E3",
+        "note": "Preference-based Thompson sampling attains finite-time Bayesian cumulative-regret guarantees with complexity measures for rewards and transitions. It samples from the Bayesian posterior, uses the preceding round’s policy as its comparison policy, and has a feedback-query criterion.",
+        "page": 9,
+        "paper": "wusunprefrandom",
+        "where": "Theorem 5.4; Algorithm 2, p. 8"
+      },
+      {
+        "id": "FRL-467-E4",
+        "note": "A two-model posterior-sampling method for trajectory preferences controls finite-time simple Bayesian regret for a final policy using an offline dataset and online comparisons. Its criterion and reward posterior differ from DPS.",
+        "page": 6,
+        "paper": "psplagnihotri",
+        "where": "Theorem 4.4 and Algorithm 1 on p. 4"
+      }
+    ],
+    "related": [
+      "FRL-084",
+      "FRL-119",
+      "FRL-466",
+      "FRL-201"
+    ],
+    "revision": 1,
+    "setup": "Take a finite episodic MDP with S states, A actions, horizon h, known reset law p₀, unknown stationary P, and hidden additive reward vector r ∈ ℝ^{SA} with known Euclidean norm bound Sᵣ. Each duel executes two independently reset episodes, observes their transitions and label yᵢ ∈ {−1/2,1/2}. Let xᵢ be the second minus first state-action count vector. Conditional on the true model, history and both trajectories, P(yᵢ=1/2)=1/2+rᵀxᵢ, feasible for every attainable pair; the centered noise is R-sub-Gaussian. DPS draws two independent model pairs given the past, each with independently sampled rowwise Dirichlet dynamics posterior and Gaussian utility N(μᵢ,βᵢ(δ)²Mᵢ⁻¹), where Mᵢ=λI+Σⱼxⱼxⱼᵀ, μᵢ=Mᵢ⁻¹Σⱼyⱼxⱼ, sums over earlier j, λ≥1. It executes a deterministic finite-horizon optimal policy for each model and updates from both trajectories.",
+    "status": "Open question",
+    "tex": "B_T=\\mathbb E\\sum_{i=1}^{T/(2h)}\\!\\bigl(2V^*-V^{\\pi_{i,1}}-V^{\\pi_{i,2}}\\bigr)\\ \\le \\widetilde O(\\sqrt T)",
+    "title": "Can dueling posterior sampling achieve square-root regret at finite times?",
+    "topic": "Learning theory",
+    "where": "Section 5, discussion following Theorem 3, and Section 7 (p. 9)",
+    "year": 2020
+  },
+  "source_versions": {
+    "duelingposteriorfinite": "2020-06-29",
+    "novosellerthesis": "2020-12-18",
+    "psplagnihotri": "2026-04-21",
+    "wusunprefrandom": "2024-03-12"
+  },
+  "sources": {
+    "duelingposteriorfinite": {
+      "authors": [
+        "Ellen R. Novoseller",
+        "Yibing Wei",
+        "Yanan Sui",
+        "Yisong Yue",
+        "Joel W. Burdick"
+      ],
+      "edition": "arXiv 1908.01289v4 (UAI 2020 with appendix)",
+      "pages": 51,
+      "sha256": "e439114263932a5bb439d4fc218485c8767dcb9853865d915b5acf6669ed1679",
+      "title": "Dueling Posterior Sampling for Preference-Based Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/1908.01289v4",
+      "year": 2020
+    },
+    "novosellerthesis": {
+      "authors": [
+        "Ellen Novoseller"
+      ],
+      "edition": "Caltech doctoral dissertation (2021, repository acceptance 18 December 2020)",
+      "pages": 224,
+      "sha256": "b8d1e795f226b17879997d2b94b74cbd89981120da2f4c0cc08ce16bfa2d4a77",
+      "title": "Online Learning from Human Feedback with Applications to Exoskeleton Gait Optimization",
+      "url": "https://thesis.caltech.edu/14021/3/Novoseller_Ellen_2020.pdf",
+      "year": 2020
+    },
+    "psplagnihotri": {
+      "authors": [
+        "Akhil Agnihotri",
+        "Rahul Jain",
+        "Deepak Ramachandran",
+        "Zheng Wen"
+      ],
+      "edition": "arXiv 2501.18873v4",
+      "pages": 30,
+      "sha256": "3042bbcd656e85a7757ca63f5b4c26f42caf86916c8a741523c334f8ca8fe92c",
+      "title": "Best Policy Learning from Trajectory Preference Feedback",
+      "url": "https://arxiv.org/pdf/2501.18873v4",
+      "year": 2026
+    },
+    "wusunprefrandom": {
+      "authors": [
+        "Runzhe Wu",
+        "Wen Sun"
+      ],
+      "edition": "arXiv 2310.14554v2 (ICLR 2024)",
+      "pages": 58,
+      "sha256": "06c94a6b8dae1731859f914bd6bbb875007da407d73123634e04b8d6f9167869",
+      "title": "Making RL with Preference-based Feedback Efficient via Randomization",
+      "url": "https://arxiv.org/pdf/2310.14554v2",
+      "year": 2024
+    }
+  }
+}

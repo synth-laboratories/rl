@@ -1,0 +1,118 @@
+{
+  "context": {
+    "label": "Original matching-bound direction · May 2025 preprint, p. 11",
+    "url": "https://arxiv.org/pdf/2506.00286v1#page=11"
+  },
+  "edition": "2026.16",
+  "posed": "2025-05-30",
+  "question": {
+    "boundary": "Applying entropic utility once to an entire discounted random return, or identifying a policy from online trajectories, changes the estimation problem.",
+    "id": "FRL-463",
+    "lead": "Discounted recursive risk-sensitive value learning can be exponentially costly in the effective horizon. Can its reported sample upper bound be improved by a further polynomial factor?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mi>N</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mi>S</mi><mo separator=\"true\">,</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>γ</mi><mo separator=\"true\">,</mo><mi>ε</mi><mo separator=\"true\">,</mo><mi>δ</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mrow><mo fence=\"true\">(</mo><mi>S</mi><mi>A</mi><msup><mi>ε</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup><msup><mi>e</mi><mrow><mn>1</mn><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>γ</mi><mo stretchy=\"false\">)</mo></mrow></msup><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">N^*(S,A,\\gamma,\\varepsilon,\\delta)=\\widetilde O\\left(SA\\varepsilon^{-2}e^{1/(1-\\gamma)}\\right)</annotation></semantics></math>",
+    "meaning": "Can the value-learning upper rate shed both additional powers of H, attaining the scale of the reported lower bound up to logarithms? Fixing β=1, γ≥1/2 and small ε is an editorial restriction of the authors’ general matching-bounds question. The tilde hides only logarithms in S,A,H,1/ε,1/δ. One algorithm for the supplied parameters must work uniformly over all unknown transition kernels and known reward functions.",
+    "page": 11,
+    "paper": "bahramientropic",
+    "progress": [
+      {
+        "id": "FRL-463-E1",
+        "note": "Theorem 3 reports a high-probability value-learning lower bound proportional to SAγ²(exp(|β|/(1−γ))−3)/(ε²β²) times a log factor in confidence and problem size, for small ε and δ. Its hard family uses two additional absorbing states.",
+        "page": 10,
+        "paper": "mortensentalebi",
+        "where": "Theorem 3; hard-instance dimensions in Appendix F.2, pp. 28–31"
+      },
+      {
+        "id": "FRL-463-E2",
+        "note": "Theorem 1 reports a refined plug-in Q-value iteration bound with the same exponential order as the reported lower bound in the small-ε regime, together with an additional (1−γ)⁻² factor.",
+        "page": 5,
+        "paper": "bahramientropic",
+        "where": "Theorem 1 and its small-ε simplification on p. 6"
+      },
+      {
+        "id": "FRL-463-E3",
+        "note": "Finite-horizon entropic best-policy identification with episode trajectories attains the lower bound’s exponential dependence. The target is terminal-return entropic policy quality rather than discounted recursive all-state Q error.",
+        "page": 10,
+        "paper": "essakineentropic",
+        "where": "Theorem 4 (p. 10 in the COLT paper)"
+      },
+      {
+        "id": "FRL-463-E4",
+        "note": "A November 2026 follow-up on offline recursive ERM reports a better simulator lower-bound expression near zero risk parameter. At fixed β=1 its exponential scale is unchanged, and it supplies no matching simulator value-learning upper bound.",
+        "page": 10,
+        "paper": "bahramioffline",
+        "where": "Remark 2"
+      }
+    ],
+    "related": [
+      "FRL-418",
+      "FRL-438",
+      "FRL-464"
+    ],
+    "revision": 1,
+    "setup": "Consider finite stationary MDPs with S states, A actions, known deterministic rewards r in [0,1], discount γ in [1/2,1), and unknown transitions P. An independent generative-model query at any (s,a) returns a fresh next state. Fix the entropic risk parameter β=1. The optimal Q-function is the unique fixed point Q*(s,a)=r(s,a)−γ log E[exp(−max_b Q*(s′,b)) | s,a]. Set H=1/(1−γ). Let N*(S,A,γ,ε,δ) be the least worst-case query budget for an algorithm with P(||Qhat−Q*||∞≤ε)≥1−δ on every such MDP. Take ε in (0,1/100] and δ in (0,1/4). Count all transition queries, including adaptive ones.",
+    "status": "Open question",
+    "tex": "N^*(S,A,\\gamma,\\varepsilon,\\delta)=\\widetilde O\\left(SA\\varepsilon^{-2}e^{1/(1-\\gamma)}\\right)",
+    "title": "Can discounted recursive entropic value learning avoid the extra horizon factor?",
+    "topic": "Learning theory",
+    "where": "Section 7, closing the bound gap; Section 5.1, comparison with lower bounds (p. 7)",
+    "year": 2025
+  },
+  "source_versions": {
+    "bahramientropic": "2026-10-03",
+    "bahramioffline": "2026-11-25",
+    "essakineentropic": "2026-07",
+    "mortensentalebi": "2026-05-18"
+  },
+  "sources": {
+    "bahramientropic": {
+      "authors": [
+        "Amirparsa Bahrami",
+        "Oliver Mortensen",
+        "Mohammad Sadegh Talebi"
+      ],
+      "edition": "arXiv 2610.06931v1",
+      "pages": 15,
+      "sha256": "aeb237e4c3b70d19f95e106856622df3a97c99116be7d959e4e4ddbc0378cdde",
+      "title": "Near-Optimal Sample Complexity for Recursive Entropic Risk Reinforcement Learning with a Generative Model",
+      "url": "https://arxiv.org/pdf/2610.06931v1",
+      "year": 2026
+    },
+    "bahramioffline": {
+      "authors": [
+        "Amirparsa Bahrami",
+        "Oliver Mortensen",
+        "Mohammad Sadegh Talebi"
+      ],
+      "edition": "arXiv 2611.34840v1",
+      "pages": 32,
+      "sha256": "d9bb9f46c86e7a402ae40d95b6fcc4e3bf41f4e277cecabff4f7b8870fea3e72",
+      "title": "Provably Efficient Offline Discounted Reinforcement Learning under Recursive Entropic Risk",
+      "url": "https://arxiv.org/pdf/2611.34840v1",
+      "year": 2026
+    },
+    "essakineentropic": {
+      "authors": [
+        "Amer Essakine",
+        "Claire Vernade"
+      ],
+      "edition": "COLT 2026",
+      "pages": 60,
+      "sha256": "015ab4c73b6dce994afa16cdf530fbd0671d54fb0b776536e42a3a772023f65e",
+      "title": "Tight Sample Complexity Bounds for Entropic Best Policy Identification",
+      "url": "https://raw.githubusercontent.com/mlresearch/v336/main/assets/essakine26a/essakine26a.pdf",
+      "year": 2026
+    },
+    "mortensentalebi": {
+      "authors": [
+        "Oliver Mortensen",
+        "Mohammad Sadegh Talebi"
+      ],
+      "edition": "arXiv 2506.00286v3",
+      "pages": 34,
+      "sha256": "d0c23dd9435b1b1f7cb7454df4adc2e4b0bbaba1bbbcb28671003594fc3132cf",
+      "title": "Recursive Entropic Risk Optimization in Discounted MDPs: Sample Complexity Bounds with a Generative Model",
+      "url": "https://arxiv.org/pdf/2506.00286v3",
+      "year": 2026
+    }
+  }
+}

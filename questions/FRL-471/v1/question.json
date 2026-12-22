@@ -1,0 +1,95 @@
+{
+  "context": {
+    "label": "Original formulation · June 2022 preprint, p. 4",
+    "url": "https://arxiv.org/pdf/2206.08556v1#page=4"
+  },
+  "edition": "2026.16",
+  "posed": "2022-06-17",
+  "question": {
+    "boundary": "Replacing the specified Gaussian sampling rule with a UCB rule, imposing a Bayesian task prior, or restricting the schedule to simultaneous participation creates a different question.",
+    "id": "FRL-471",
+    "lead": "Shared observations can save exploration across related bandit tasks. Does the gain persist when every player refreshes every arm’s index distribution after each round?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">Reg</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msqrt><mrow><mi mathvariant=\"normal\">∣</mi><mi>I</mi><mi mathvariant=\"normal\">∣</mi><mi>P</mi></mrow></msqrt><mo>+</mo><msqrt><mrow><mi>M</mi><mo stretchy=\"false\">(</mo><mi>K</mi><mo>−</mo><mi mathvariant=\"normal\">∣</mi><mi>I</mi><mi mathvariant=\"normal\">∣</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mi>P</mi></mrow></msqrt><mo>+</mo><msup><mi>M</mi><mn>2</mn></msup><mi>K</mi><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\operatorname{Reg}(T)\\le\\widetilde O\\!\\left(\\sqrt{|I|P}+\\sqrt{M(K-|I|-1)P}+M^2K\\right)</annotation></semantics></math>",
+    "meaning": "Do there exist universal positive constants c₁,c₂ and fixed constants hidden in the rate, including the powers of logarithms, such that the displayed bound holds for every player and arm count, positive ε, instance and oblivious schedule whenever T exceeds K and M? Reg is the expected sum, over active player-rounds, of the player’s best mean minus the selected arm’s mean. P=Σₜ|Pₜ| and I consists of arms with a gap above 10ε for some player. We use the gap-independent rate of Theorem 4.2 as the editorial benchmark for the authors’ conjecture about ROBUSTAGG-TS-V. The authors also conjecture comparable gap-dependent regret. Restricting ε to positive values gives a well-defined threshold.",
+    "page": 4,
+    "paper": "robusttsupdate",
+    "progress": [
+      {
+        "id": "FRL-471-E1",
+        "note": "With selective, delayed index refreshes, the authors establish the displayed rate and a logarithmic gap-dependent bound.",
+        "page": 5,
+        "paper": "robusttsupdate",
+        "where": "Theorems 4.1 and 4.2"
+      },
+      {
+        "id": "FRL-471-E2",
+        "note": "Confidence-bound algorithms exploit task similarities and achieve nearly optimal collective regret when every player acts in every round.",
+        "page": 5,
+        "paper": "wangaggbandits",
+        "where": "Theorems 5 and 8, pp. 4–5"
+      },
+      {
+        "id": "FRL-471-E3",
+        "note": "In the general activation model, a modified UCB algorithm achieves a comparable rate with the 5ε subpar-arm cutoff and additive MK term.",
+        "page": 49,
+        "paper": "robusttsupdate",
+        "where": "Theorem D.2"
+      },
+      {
+        "id": "FRL-471-E4",
+        "note": "Immediate refreshes give comparable empirical regret in synthetic experiments. The delayed-update analysis uses Gaussian distribution parameters that remain fixed between local arm pulls, a property full refreshes need not preserve.",
+        "page": 50,
+        "paper": "robusttsupdate",
+        "where": "Appendix E.1, p. 50, Figure 6 on p. 54"
+      }
+    ],
+    "related": [
+      "FRL-266",
+      "FRL-267",
+      "FRL-470",
+      "FRL-321"
+    ],
+    "revision": 1,
+    "setup": "There are M players with K arms each. Rewards are independent draws from fixed player-arm laws on [0,1]. For each arm i, player means μᵖᵢ differ pairwise by at most known ε in (0,1]. On an oblivious schedule Pₜ, active players act simultaneously, then share actions and outcomes. The horizon T is known. Write nᵖᵢ,nᵢ for individual and pooled counts, and mᵖᵢ,mᵢ for empirical means (zero when empty). Initially both index distributions have mean 0 and variance c₂. After each round refresh every player and arm. For the next round, use the individual normal with mean mᵖᵢ, variance c₂/max(nᵖᵢ,1) when nᵖᵢ≥c₁ ln(T)/ε²+2M. Otherwise use the pooled normal with mean mᵢ+ε, variance c₂/max(nᵢ−M,1). Each active player draws independent indices from these distributions, conditional on the past, and pulls the largest.",
+    "status": "Conjecture",
+    "tex": "\\operatorname{Reg}(T)\\le\\widetilde O\\!\\left(\\sqrt{|I|P}+\\sqrt{M(K-|I|-1)P}+M^2K\\right)",
+    "title": "Can immediate multitask Thompson sampling updates retain the regret rate?",
+    "topic": "Exploration",
+    "where": "Section 3, Algorithm 1 discussion and Appendix E.1",
+    "year": 2022
+  },
+  "source_versions": {
+    "robusttsupdate": "2022-07",
+    "wangaggbandits": "2021-04"
+  },
+  "sources": {
+    "robusttsupdate": {
+      "authors": [
+        "Zhi Wang",
+        "Chicheng Zhang",
+        "Kamalika Chaudhuri"
+      ],
+      "edition": "ICML 2022",
+      "pages": 54,
+      "sha256": "5d04c0b8afe93498dfa5e368eb625c7141638a0d5d683d7b6177a5a11a5980e1",
+      "title": "Thompson Sampling for Robust Transfer in Multi-Task Bandits",
+      "url": "https://proceedings.mlr.press/v162/wang22an/wang22an.pdf",
+      "year": 2022
+    },
+    "wangaggbandits": {
+      "authors": [
+        "Zhi Wang",
+        "Chicheng Zhang",
+        "Manish Kumar Singh",
+        "Laurel D. Riek",
+        "Kamalika Chaudhuri"
+      ],
+      "edition": "AISTATS 2021",
+      "pages": 11,
+      "sha256": "d85f15d58288989395be6f53e189685784ae59b6426b12958365f7fc57fac828",
+      "title": "Multitask Bandit Learning Through Heterogeneous Feedback Aggregation",
+      "url": "https://proceedings.mlr.press/v130/wang21e/wang21e.pdf",
+      "year": 2021
+    }
+  }
+}

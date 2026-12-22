@@ -1,0 +1,124 @@
+{
+  "context": {
+    "label": "Original formulation · June 16, 2023 preprint, p. 4",
+    "url": "https://arxiv.org/pdf/2306.10171v1#page=4"
+  },
+  "edition": "2026.16",
+  "posed": "2023-06-16",
+  "question": {
+    "boundary": "A fixed output head, symmetric-only matrix, complex spectrum with no real leading subspace, or the stochastic finite-step TD recursion changes the mathematical problem.",
+    "id": "FRL-454",
+    "lead": "Auxiliary temporal-difference predictions can teach an agent state features before it knows its eventual reward. Is the subspace recovered by this learning process determined by the leading eigenvectors of the dynamics?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>t</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mi mathvariant=\"normal\">∥</mi><msub><mi mathvariant=\"normal\">Π</mi><mrow><mi mathvariant=\"normal\">col</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">Φ</mi><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo></mrow></msub><mo>−</mo><msub><mi mathvariant=\"normal\">Π</mi><mi>U</mi></msub><msub><mi mathvariant=\"normal\">∥</mi><mrow><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">p</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">\\lim_{t\\to\\infty}\\|\\Pi_{\\operatorname{col}(\\Phi(t))}-\\Pi_U\\|_{\\rm op}=0</annotation></semantics></math>",
+    "meaning": "For every model in the setup, does the solution from Lebesgue-almost-every full-column-rank initial Φ exist and retain rank for all t≥0 and satisfy this limit? The introduction describes convergence when a top-d real invariant subspace exists. The discussion following Theorem 1 identifies a convergence-or-divergence question beyond its instability theorem. The projector limit, initialization convention and strict real-gap case make the suggested affirmative convergence statement precise.",
+    "page": 4,
+    "paper": "bootstrappedfeatures",
+    "progress": [
+      {
+        "id": "FRL-454-E1",
+        "note": "The full-rank stationary representations correspond to invariant subspaces. Theorem 1 establishes instability for nonleading equilibria whose columns are transition eigenvectors. Global behavior of the trajectories is outside that theorem.",
+        "page": 4,
+        "paper": "bootstrappedfeatures",
+        "where": "Lemma 1, Corollary 1 and Theorem 1 on p. 4; Appendix C on pp. 17–20"
+      },
+      {
+        "id": "FRL-454-E2",
+        "note": "A closely related two-timescale TD analysis preserves the feature Gram matrix along trajectories. For symmetric transitions and identity reward covariance it exhibits a spectral trace objective that improves away from equilibrium. Its symmetric-case analysis leaves the general real-diagonalizable convergence question.",
+        "page": 5,
+        "paper": "tdrepdynamics",
+        "where": "Eq. (9), Lemma 7 on p. 5; Theorem 8 and Corollary 9 on p. 6"
+      },
+      {
+        "id": "FRL-454-E3",
+        "note": "With fixed random prediction heads, a many-task limit has a limiting feature distribution whose covariance is expressed through the resolvent. The evolving representation with an adapting exact LSTD head has a different update.",
+        "page": 6,
+        "paper": "auxiliarydynamics",
+        "where": "Theorem 4.3 and Corollary 4.4"
+      },
+      {
+        "id": "FRL-454-E4",
+        "note": "For the standard Oja flow with an orthonormal initial frame, a non-symmetric matrix can yield exponential convergence to the leading invariant subspace under a spectral gap and a full-rank leading-coordinate block. Its proof tracks a fixed linear matrix evolution. The TD update has a state-dependent LSTD head.",
+        "page": 7,
+        "paper": "ojageneralflow",
+        "where": "Theorem 12, Eq. (9) on p. 6 and assumptions of Eq. (1) on p. 1"
+      }
+    ],
+    "related": [
+      "FRL-086",
+      "FRL-276",
+      "FRL-453",
+      "FRL-437"
+    ],
+    "revision": 1,
+    "setup": "Take a finite Markov reward process with n states, row-stochastic transition matrix P, discount γ in (0,1), uniform state weighting Ξ=I/n and identity auxiliary cumulants G=Iₙ. Suppose P is diagonalizable over the reals with eigenvalues λ₁≥⋯≥λₙ and a strict gap between λ_d and λ_{d+1}, where 1≤d≤n−1. Set L=I−γP. Assume ΦᵀΞLΦ is invertible for every full-column-rank n-by-d matrix Φ, as in Assumption 1. Use the exact least-squares TD head W(Φ)=(ΦᵀΞLΦ)⁻¹ΦᵀΞ and continuous-time feature update dΦ/dt=−2Ξ(LΦW(Φ)−Iₙ)W(Φ)ᵀ. Let U be the span of the leading d right eigenvectors of P, and Π_E denote the Euclidean orthogonal projector onto subspace E.",
+    "status": "Open question",
+    "tex": "\\lim_{t\\to\\infty}\\|\\Pi_{\\operatorname{col}(\\Phi(t))}-\\Pi_U\\|_{\\rm op}=0",
+    "title": "Do TD-learned features converge to the leading transition subspace?",
+    "topic": "Representation learning",
+    "where": "Section 3, Eq. (2), Assumption 1 and discussion after Theorem 1, pp. 4–5; introduction, p. 2",
+    "year": 2023
+  },
+  "source_versions": {
+    "auxiliarydynamics": "2021-04",
+    "bootstrappedfeatures": "2023-07",
+    "ojageneralflow": "2025-11-06",
+    "tdrepdynamics": "2023-07"
+  },
+  "sources": {
+    "auxiliarydynamics": {
+      "authors": [
+        "Clare Lyle",
+        "Mark Rowland",
+        "Georg Ostrovski",
+        "Will Dabney"
+      ],
+      "edition": "AISTATS 2021",
+      "pages": 13,
+      "sha256": "1da20da71decac815066738b7002cd6e79ce236d4883616642b32ef467730480",
+      "title": "On the Effect of Auxiliary Tasks on Representation Dynamics",
+      "url": "https://proceedings.mlr.press/v130/lyle21a/lyle21a.pdf",
+      "year": 2021
+    },
+    "bootstrappedfeatures": {
+      "authors": [
+        "Charline Le Lan",
+        "Stephen Tu",
+        "Mark Rowland",
+        "Anna Harutyunyan",
+        "Rishabh Agarwal",
+        "Marc G. Bellemare",
+        "Will Dabney"
+      ],
+      "edition": "ICML 2023, PMLR 202",
+      "pages": 28,
+      "sha256": "126b53105d8dd5e670a88c546c141b6b534ff2baa79d8a8f8a92640eba24b3e2",
+      "title": "Bootstrapped Representations in Reinforcement Learning",
+      "url": "https://proceedings.mlr.press/v202/le-lan23a/le-lan23a.pdf",
+      "year": 2023
+    },
+    "ojageneralflow": {
+      "authors": [
+        "Daiki Tsuzuki",
+        "Kentaro Ohki"
+      ],
+      "edition": "arXiv 2510.00801v2",
+      "pages": 15,
+      "sha256": "12e245203cfc4ea6d6089d9771f71c916a144fada7f88f94ae0454428cce6bb3",
+      "title": "Global Convergence of Oja's Component Flow for General Square Matrices and Its Applications",
+      "url": "https://arxiv.org/pdf/2510.00801v2",
+      "year": 2025
+    },
+    "tdrepdynamics": {
+      "authors": [
+        "Yunhao Tang",
+        "Rémi Munos"
+      ],
+      "edition": "ICML 2023, PMLR 202",
+      "pages": 19,
+      "sha256": "b691555d272204298757779f624888ed7ceec20fd06a11d159ff872c19eb1d70",
+      "title": "Towards a Better Understanding of Representation Dynamics under TD-learning",
+      "url": "https://proceedings.mlr.press/v202/tang23g/tang23g.pdf",
+      "year": 2023
+    }
+  }
+}

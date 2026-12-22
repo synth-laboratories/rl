@@ -1,0 +1,118 @@
+{
+  "context": {
+    "label": "Original formulation · November 2026 preprint, p. 11",
+    "url": "https://arxiv.org/pdf/2610.05688v2#page=11"
+  },
+  "edition": "2026.16",
+  "posed": "2026-11-02",
+  "question": {
+    "boundary": "A common random seed or an independent communication channel would enlarge the information available to the players.",
+    "id": "FRL-475",
+    "lead": "A protocol that handles arbitrary reward sequences may incur far more regret on fixed stochastic instances. Can one locally informed strategy achieve the guarantees for both regimes?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">d</mi><mi mathvariant=\"normal\">v</mi></mrow></msub><mo>=</mo><mi>O</mi><mo stretchy=\"false\">(</mo><msup><mi>m</mi><mrow><mn>3</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><msqrt><mrow><mi>K</mi><mi>T</mi></mrow></msqrt><msup><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msup><mo stretchy=\"false\">(</mo><mn>2</mn><mi>K</mi><mi>m</mi><mo stretchy=\"false\">(</mo><mi>T</mi><mo>+</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"1em\"/><msub><mi>R</mi><mrow><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">o</mi></mrow></msub><mo>=</mo><msub><mi>O</mi><mrow><mi>m</mi><mo separator=\"true\">,</mo><mi>K</mi><mo separator=\"true\">,</mo><mi>ν</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>2</mn><mi>T</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">R_{\\rm adv}=O(m^{3/2}\\sqrt{KT}\\log^2(2Km(T+1))),\\quad R_{\\rm sto}=O_{m,K,\\nu}(\\log(2T))</annotation></semantics></math>",
+    "meaning": "For each m, K and T, the same local strategy profile, including its fixed public table if any, must attain both bounds. The adversarial constant is absolute, uniformly for matrices even when they depend on the public table. The logarithmic constant may depend on m, K and the fixed stochastic laws. Independent bounded arm draws and positivity of the boundary gap are explicit conventions for Gan's stochastic condition.",
+    "page": 11,
+    "paper": "ganprivatebandit",
+    "progress": [
+      {
+        "id": "FRL-475-E1",
+        "note": "A single-player Tsallis-INF policy achieves square-root worst-case regret and logarithmic gap-dependent pseudo-regret with a unique best arm.",
+        "page": 9,
+        "paper": "tsallisgap",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-475-E2",
+        "note": "A single centralized multiple-play semi-bandit policy attains both logarithmic stochastic regret with a unique optimal arm set and square-root adversarial regret.",
+        "page": 5,
+        "paper": "centralhybrid",
+        "where": "Theorem 3"
+      },
+      {
+        "id": "FRL-475-E3",
+        "note": "A local-reward decentralized protocol attains logarithmic regret for Bernoulli arms with a positive boundary gap, without requiring the gap or the smallest arm mean.",
+        "page": 9,
+        "paper": "huangcollision",
+        "where": "Theorem 5"
+      },
+      {
+        "id": "FRL-475-E4",
+        "note": "Gan gives the adversarial bound without a shared random seed or direct message channel. The paper links a Lean development for that regret result.",
+        "page": 4,
+        "paper": "ganprivatebandit",
+        "where": "Theorem 1"
+      }
+    ],
+    "related": [
+      "FRL-345",
+      "FRL-363",
+      "FRL-472",
+      "FRL-473"
+    ],
+    "revision": 1,
+    "setup": "There are m labeled players and K arms with 2≤m≤K−1, known m, K, T and a common clock. Each chooses one arm and sees only its own received reward, equal to the arm reward if alone on it and zero on collision. A fixed public protocol or table is known before the rewards are specified. Players have independent private randomness, no shared seed and no separate message channel. In one regime an oblivious adversary fixes the T-by-K reward matrix in [0,1]. In the other the arm rewards are independent across arms and rounds with fixed unknown laws ν on [0,1] and a positive top-m boundary gap. The regime is hidden. Let R_adv be expected team regret against the best fixed set in hindsight and R_sto be expected team regret against T times the sum of the m largest means.",
+    "status": "Open question",
+    "tex": "R_{\\rm adv}=O(m^{3/2}\\sqrt{KT}\\log^2(2Km(T+1))),\\quad R_{\\rm sto}=O_{m,K,\\nu}(\\log(2T))",
+    "title": "Can reward-only multiplayer bandits adapt to stochastic and adversarial rewards?",
+    "topic": "Learning theory",
+    "where": "Section 2.6, Open problems",
+    "year": 2026
+  },
+  "source_versions": {
+    "centralhybrid": "2019-06",
+    "ganprivatebandit": "2026-11-12",
+    "huangcollision": "2022-07",
+    "tsallisgap": "2022-03-02"
+  },
+  "sources": {
+    "centralhybrid": {
+      "authors": [
+        "Julian Zimmert",
+        "Haipeng Luo",
+        "Chen-Yu Wei"
+      ],
+      "edition": "ICML 2019",
+      "pages": 10,
+      "sha256": "c0e03739e01e109f5455bfa0c92f9b1d9fe67dadc6df39ec72c697e374c01b9c",
+      "title": "Beating Stochastic and Adversarial Semi-bandits Optimally and Simultaneously",
+      "url": "https://proceedings.mlr.press/v97/zimmert19a/zimmert19a.pdf",
+      "year": 2019
+    },
+    "ganprivatebandit": {
+      "authors": [
+        "Chenyu Gan"
+      ],
+      "edition": "arXiv 2610.05688v3",
+      "pages": 76,
+      "sha256": "1ed279e798936310a832a3a81b4bf5fa94531cae32b7a76c00db2196bde476ec",
+      "title": "Square-Root Regret for Adversarial Multiplayer Bandits without Collision Information or Shared Randomness",
+      "url": "https://arxiv.org/pdf/2610.05688v3",
+      "year": 2026
+    },
+    "huangcollision": {
+      "authors": [
+        "Wei Huang",
+        "Richard Combes",
+        "Cindy Trinh"
+      ],
+      "edition": "COLT 2022",
+      "pages": 23,
+      "sha256": "43203eb11eca097c685b2c10bd477bbbc105dab2c0d03bea92a96bee25971604",
+      "title": "Towards Optimal Algorithms for Multi-Player Bandits without Collision Sensing Information",
+      "url": "https://proceedings.mlr.press/v178/huang22a/huang22a.pdf",
+      "year": 2022
+    },
+    "tsallisgap": {
+      "authors": [
+        "Julian Zimmert",
+        "Yevgeny Seldin"
+      ],
+      "edition": "arXiv 1807.07623v6",
+      "pages": 49,
+      "sha256": "63fa13330668fcde54cb074ca5db83514b42a05f29f16cef40383f8e80486a5b",
+      "title": "Tsallis-INF: An Optimal Algorithm for Stochastic and Adversarial Bandits",
+      "url": "https://arxiv.org/pdf/1807.07623v6",
+      "year": 2022
+    }
+  }
+}

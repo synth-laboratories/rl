@@ -1,0 +1,113 @@
+{
+  "edition": "2026.16",
+  "posed": "2025-12",
+  "question": {
+    "boundary": "Policy evaluation using explicit transition tables or proposals outside the Bellman-residual span are different planning models.",
+    "id": "FRL-457",
+    "lead": "In average-reward planning with several recurrent classes, an algorithm must both reach a good class and optimize behavior within it. Small Bellman residuals are achievable quickly, but performance guarantees for the policy can depend on how hard it is to navigate between classes.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∥</mi><msup><mi>ρ</mi><mo>∗</mo></msup><mo>−</mo><msup><mi>ρ</mi><msub><mi>π</mi><mi>k</mi></msub></msup><msub><mi mathvariant=\"normal\">∥</mi><mi mathvariant=\"normal\">∞</mi></msub><mo>≤</mo><mfrac><mrow><mi>C</mi><mi>D</mi></mrow><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding=\"application/x-tex\">\\|\\rho^*-\\rho^{\\pi_k}\\|_\\infty\\le \\frac{C D}{k+1}</annotation></semantics></math>",
+    "meaning": "Does one deterministic method and a universal constant C achieve this bound for all finite MDPs with D in (0,1] and all k≥1, with no additional dependence on gain gaps or navigation times? The oracle, span restriction, prescribed initialization, tie-selection convention and normalization specify an editorial upper-bound version of the authors’ question about whether policy loss can match residual convergence outside the large-budget regime.",
+    "page": 7,
+    "paper": "multichainfixedpoint",
+    "progress": [
+      {
+        "id": "FRL-457-E1",
+        "note": "Anchored iteration bounds greedy-policy loss by 8D/(k+1) when every policy preserves the optimal gain under its transition matrix, including weakly communicating and unichain MDPs. The general multichain estimate has an additional gain-gap dependence and a large-budget regime.",
+        "page": 7,
+        "paper": "averagevioptimal",
+        "where": "Corollary 2 and Theorem 2"
+      },
+      {
+        "id": "FRL-457-E2",
+        "note": "Two stages of Bellman iteration attain residual O(D/n) using O(n) backups, but the all-budget policy-loss bound is O((1+Tdrop)D/n), where Tdrop measures navigation difficulty. The O(D/n) policy-loss estimate holds once n reaches a gain-gap-dependent threshold.",
+        "page": 7,
+        "paper": "multichainfixedpoint",
+        "where": "Theorems 3.4–3.5"
+      },
+      {
+        "id": "FRL-457-E3",
+        "note": "A related robust formulation, including ordinary MDPs as singleton uncertainty sets, gives eventual exact policy optimality under finite Bellman solvability, at an instance-dependent budget.",
+        "page": 9,
+        "paper": "averagerobustvector",
+        "where": "Theorem 6.1"
+      },
+      {
+        "id": "FRL-457-E4",
+        "note": "Restarting Halpern iteration attains geometric residual and greedy-policy guarantees in weakly communicating MDPs, with an instance-specific Bellman condition number κ that may be arbitrarily large.",
+        "page": 9,
+        "paper": "sharpmodelaverage",
+        "where": "Theorem 5.2 and discussion"
+      }
+    ],
+    "related": [
+      "FRL-399",
+      "FRL-398",
+      "FRL-456",
+      "FRL-458"
+    ],
+    "revision": 1,
+    "setup": "Consider a finite MDP with unknown stochastic transition rows Psa and deterministic rewards r(s,a) in [0,1]. Let ρ* be its statewise optimal long-run expected gain and ρ^π the corresponding gain of stationary policy π. Write (Tv)(s)=max_a[r(s,a)+Psa v]. Let D be the minimum sup norm of h satisfying Th=h+ρ* such that every state has a maximizing action with Psaρ*=ρ*(s). Start at V⁰=0. The planner knows the dimensions and budget k. Its only instance access is an oracle returning TVⁱ and the maximizing action sets at each queried Vⁱ. For i≥1, Vⁱ belongs to the linear span of TVʲ−Vʲ, 0≤j≤i−1. The coefficients depend only on past oracle replies and the known inputs. After k backups and a final query at Vᵏ, output a deterministic stationary greedy policy πₖ, with ties chosen by the planner. State and action counts may grow with k.",
+    "status": "Open question",
+    "tex": "\\|\\rho^*-\\rho^{\\pi_k}\\|_\\infty\\le \\frac{C D}{k+1}",
+    "title": "Can multichain value iteration attain inverse-linear policy loss at every budget?",
+    "topic": "Planning",
+    "where": "Section 3.2, last open question following Theorem 3.5",
+    "year": 2025
+  },
+  "source_versions": {
+    "averagerobustvector": "2026-11-10",
+    "averagevioptimal": "2025-04",
+    "multichainfixedpoint": "2025-12",
+    "sharpmodelaverage": "2026-12-01"
+  },
+  "sources": {
+    "averagerobustvector": {
+      "authors": [
+        "Yue Wang",
+        "George Atia"
+      ],
+      "edition": "arXiv 2609.28792v2",
+      "pages": 54,
+      "sha256": "4ae999fb99b227bb243ff239953dc74e60a83a3bece8dbf23859db11eac156c3",
+      "title": "Vector Bellman Theory for Multichain Robust Average-Reward Markov Decision Processes",
+      "url": "https://arxiv.org/pdf/2609.28792v2",
+      "year": 2026
+    },
+    "averagevioptimal": {
+      "authors": [
+        "Jongmin Lee",
+        "Ernest K. Ryu"
+      ],
+      "edition": "ICLR 2025",
+      "pages": 43,
+      "sha256": "548a0198263afaa3ecbfa8686bedf42f45ac81f979e21d31512c888709ee0e0d",
+      "title": "Optimal Non-Asymptotic Rates of Value Iteration for Average-Reward MDPs",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/510ad3018bbdc5b6e3b10646e2e35771-Paper-Conference.pdf",
+      "year": 2025
+    },
+    "multichainfixedpoint": {
+      "authors": [
+        "Matthew Zurek",
+        "Yudong Chen"
+      ],
+      "edition": "NeurIPS 2025",
+      "pages": 52,
+      "sha256": "48ab3a807e46d7d471f875ce2459644b7f932262f7dfe9daadcb870b1ebd7b1e",
+      "title": "Faster Fixed-Point Methods for Multichain MDPs",
+      "url": "https://papers.nips.cc/paper_files/paper/2025/file/bd8284e53b6d177cbede82def77d4951-Paper-Conference.pdf",
+      "year": 2025
+    },
+    "sharpmodelaverage": {
+      "authors": [
+        "Matthew Zurek",
+        "Yudong Chen"
+      ],
+      "edition": "arXiv 2612.02786v1",
+      "pages": 48,
+      "sha256": "2b5971d15de97eefb919ab1cad52c6448b3ef355d01a72231d5ee4f3f6dbf998",
+      "title": "Optimal Model-Free Learning in Average-Reward MDPs via Bellman Sharpness",
+      "url": "https://arxiv.org/pdf/2612.02786v1",
+      "year": 2026
+    }
+  }
+}

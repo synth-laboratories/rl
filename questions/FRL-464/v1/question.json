@@ -1,0 +1,122 @@
+{
+  "context": {
+    "label": "Original formulation · January 2023 preprint, p. 11",
+    "url": "https://arxiv.org/pdf/2301.12601v1#page=11"
+  },
+  "edition": "2026.16",
+  "posed": "2023-01-30",
+  "question": {
+    "boundary": "Static risk of the entire episode return and generation of independent transition samples on demand are different learning models.",
+    "id": "FRL-464",
+    "lead": "Risk-sensitive planning can evaluate unknown future outcomes with a nonlinear utility at every decision. Could online learning pay only a square-root penalty for the size of the state space, just as in ordinary expected-reward reinforcement learning?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">g</mi></mrow></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mi>M</mi></munder><msub><mi>R</mi><mi>K</mi></msub><mo stretchy=\"false\">(</mo><mi>M</mi><mo separator=\"true\">,</mo><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">g</mi></mrow><mo stretchy=\"false\">)</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mrow><mo fence=\"true\">(</mo><mi>C</mi><mo stretchy=\"false\">(</mo><mi>u</mi><mo separator=\"true\">,</mo><mi>H</mi><mo stretchy=\"false\">)</mo><msqrt><mrow><mi>S</mi><mi>A</mi><mi>K</mi></mrow></msqrt><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\inf_{\\mathrm{alg}}\\sup_M R_K(M,\\mathrm{alg})\\leq\\widetilde O\\left(C(u,H)\\sqrt{SAK}\\right)</annotation></semantics></math>",
+    "meaning": "Can an online learner attain the displayed uniform expected-regret upper bound for each such utility, with C finite, depending only on u,H, and logarithms allowed in S,A,K? It may use the given parameters, and the bound should hold for all S,A,K in the same sense as the authors’ upper bound. This isolates the state-space component of the explicitly posed H,S gap and restricts to finite utilities, for which the utility-dependent factors are finite. The horizon and utility factors may be suboptimal. Only online trajectories are available.",
+    "page": 7,
+    "paper": "xuoceregret",
+    "progress": [
+      {
+        "id": "FRL-464-E1",
+        "note": "At fixed horizon and utility, the OCE-VI upper rate scales as S√(AK). The stated lower bound has a √(SAHK) factor multiplied by a utility-dependent term, subject to a horizon condition linking H to S and A and a minimum episode count.",
+        "page": 5,
+        "paper": "xuoceregret",
+        "where": "Theorem 4.1 (p. 5), Assumption 4.2 and Theorem 4.3 (p. 6)"
+      },
+      {
+        "id": "FRL-464-E2",
+        "note": "The broader Lipschitz dynamic-risk class has a high-probability S√(AK)-type upper bound. The comparison explicitly retains the √S gap.",
+        "page": 7,
+        "paper": "liangdynamicrisk",
+        "where": "Theorem 1 and comparison on p. 8"
+      },
+      {
+        "id": "FRL-464-E3",
+        "note": "For the entropic specialization in finite-horizon trajectory learning, the leading regret term scales as √(SAK) at fixed horizon and risk attitude, with a separate additive term depending quadratically on S. This does not establish the general-utility bound.",
+        "page": 13,
+        "paper": "essakineentropic",
+        "where": "Theorem 5"
+      },
+      {
+        "id": "FRL-464-E4",
+        "note": "Offline dynamic-OCE learning reports matched square-root state-space dependence in suboptimality upper and lower rates, alongside dataset coverage and utility-dependent factors. Its fixed-data access and performance criterion differ.",
+        "page": 12,
+        "paper": "wangofflineoce",
+        "where": "Theorem 8, and Theorem 6 on p. 9"
+      }
+    ],
+    "related": [
+      "FRL-102",
+      "FRL-418",
+      "FRL-463",
+      "FRL-438"
+    ],
+    "revision": 1,
+    "setup": "Take finite-horizon tabular MDPs with S states, A actions, H steps, known deterministic rewards r_h in [0,1], and unknown time-dependent transitions P_h. Start each episode at a fixed state s₁ and select its deterministic Markov policy π^k before the episode using earlier trajectories. Fix a known finite, closed, concave nondecreasing utility u with u(0)=0 and 1 in its superdifferential at zero. Write OCE_u(X)=sup_z (z+E[u(X−z)]). For a policy π, V_h^π(s)=r_h(s,a)+OCE_u(V_{h+1}^π(s′)), where a=π_h(s), s′~P_h(·|s,a), and V_{H+1}^π=0. Write V₁* for the pointwise maximum of V₁^π over Markov policies. Let R_K(M,alg)=E[Σ_{k=1}^K(V₁*(s₁)−V₁^{π^k}(s₁))].",
+    "status": "Open question",
+    "tex": "\\inf_{\\mathrm{alg}}\\sup_M R_K(M,\\mathrm{alg})\\leq\\widetilde O\\left(C(u,H)\\sqrt{SAK}\\right)",
+    "title": "Can online learning with recursive optimized certainty equivalents achieve square-root state dependence?",
+    "topic": "Learning theory",
+    "where": "Section 4.2, first two paragraphs, state-space discussion (pp. 7–8)",
+    "year": 2023
+  },
+  "source_versions": {
+    "essakineentropic": "2026-07",
+    "liangdynamicrisk": "2024-05",
+    "wangofflineoce": "2026-10-15",
+    "xuoceregret": "2023-07"
+  },
+  "sources": {
+    "essakineentropic": {
+      "authors": [
+        "Amer Essakine",
+        "Claire Vernade"
+      ],
+      "edition": "COLT 2026",
+      "pages": 60,
+      "sha256": "015ab4c73b6dce994afa16cdf530fbd0671d54fb0b776536e42a3a772023f65e",
+      "title": "Tight Sample Complexity Bounds for Entropic Best Policy Identification",
+      "url": "https://raw.githubusercontent.com/mlresearch/v336/main/assets/essakine26a/essakine26a.pdf",
+      "year": 2026
+    },
+    "liangdynamicrisk": {
+      "authors": [
+        "Hao Liang",
+        "Zhi-Quan Luo"
+      ],
+      "edition": "AISTATS 2024",
+      "pages": 32,
+      "sha256": "57a279559b4db11cf8100dc79aa1b3d0800f596f3be38af8e2e7b60dcaf682d7",
+      "title": "Regret Bounds for Risk-sensitive Reinforcement Learning with Lipschitz Dynamic Risk Measures",
+      "url": "https://proceedings.mlr.press/v238/liang24a/liang24a.pdf",
+      "year": 2024
+    },
+    "wangofflineoce": {
+      "authors": [
+        "Hanzhen Wang",
+        "Boxiang Lyu",
+        "Zhongxiang Dai",
+        "Siyang Gao",
+        "Dake Zhang",
+        "Shuang Qiu"
+      ],
+      "edition": "arXiv 2610.21870v1",
+      "pages": 65,
+      "sha256": "711ab42bde18e9d8d5ebcf3be1610c3d2571dcd8f3c165a4e81fde14956a054c",
+      "title": "Provably Efficient Risk-Sensitive Offline Reinforcement Learning via Optimized Certainty Equivalents",
+      "url": "https://arxiv.org/pdf/2610.21870v1",
+      "year": 2026
+    },
+    "xuoceregret": {
+      "authors": [
+        "Wenhao Xu",
+        "Xuefeng Gao",
+        "Xuedong He"
+      ],
+      "edition": "ICML 2023",
+      "pages": 28,
+      "sha256": "0bf9f18c76b96f03880e821d4a8c9f63fda8f0e282650ed531990238f9c7d902",
+      "title": "Regret Bounds for Markov Decision Processes with Recursive Optimized Certainty Equivalents",
+      "url": "https://proceedings.mlr.press/v202/xu23d/xu23d.pdf",
+      "year": 2023
+    }
+  }
+}

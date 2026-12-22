@@ -1,0 +1,114 @@
+{
+  "edition": "2026.16",
+  "posed": "2026-11-12",
+  "question": {
+    "boundary": "Global occupancy methods already give the target known-model full-information regret when policies may depend on the entire transition kernel.",
+    "id": "FRL-460",
+    "lead": "Learning with complete reward tables permits regret guarantees based on occupancy optimization. Can backward policy learning attain the same horizon dependence using only the current and later transition rows?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><msub><mi>R</mi><mi>K</mi></msub><mo stretchy=\"false\">]</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><mi>H</mi><msqrt><mi>K</mi></msqrt><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\mathbb E[R_K]\\le\\widetilde O(H\\sqrt K)</annotation></semantics></math>",
+    "meaning": "Can one algorithm using polynomially many arithmetic operations in H,S,A,K guarantee the displayed expected regret for every kernel and oblivious reward sequence, with logarithmic factors allowed in H,S,A,K? Expectations over transitions are already in the values. Only past full reward tables and internal randomness enter the updates besides the allowed model information. The fixed-seed policy invariance is an editorial sufficient version of the authors’ downstream value-measurability requirement. Expected regret allows randomized algorithms such as the backward follow-the-perturbed-leader methods discussed by the authors.",
+    "page": 12,
+    "paper": "schlisselbergvopo",
+    "progress": [
+      {
+        "id": "FRL-460-E1",
+        "note": "Downstream-dependent VOPO attains regret of order √(H³K log A). Their general full-information lower bound has order H√(K min{H log A, log(AS/H)}) for sufficiently many episodes. This leaves a horizon gap for moderate state counts.",
+        "page": 8,
+        "paper": "schlisselbergvopo",
+        "where": "Corollary 4.1 and Theorem 4.2 (p. 9)"
+      },
+      {
+        "id": "FRL-460-E2",
+        "note": "O-REPS achieves expected regret of order H√(K log(SA/H)) in its state-count convention through global optimization over occupancy measures. Its constraint set involves transition rows throughout the MDP.",
+        "page": 7,
+        "paper": "ziminnendeureps",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-460-E3",
+        "note": "Backward planning on perturbed cumulative rewards provides an efficient follow-the-perturbed-leader algorithm with regret of order H²√(K log(SA)) in its state-count convention. Its horizon dependence is worse than the target.",
+        "page": 2,
+        "paper": "wangdongfpl",
+        "where": "Theorem 1 and Algorithm 1"
+      },
+      {
+        "id": "FRL-460-E4",
+        "note": "In the separate unknown-transition setting, global occupancy FTRL attains the leading minimax bandit-feedback rate H√(SAK) with high probability, up to logarithmic factors and a polynomial burn-in. This does not give a guarantee for downstream-dependent known-model updates.",
+        "page": 9,
+        "paper": "liordinarybandit",
+        "where": "Theorem 5.1, with Algorithm 1 on pp. 5–7"
+      }
+    ],
+    "related": [
+      "FRL-229",
+      "FRL-292",
+      "FRL-459",
+      "FRL-293"
+    ],
+    "revision": 1,
+    "setup": "Consider an H-step episodic MDP with S total decision states in H disjoint layers, A actions per state, a fixed initial state and a known fixed transition kernel P from each layer to the next. An oblivious adversary chooses K reward tables r_k(s,a) in [0,1]. Before each episode k the learner selects a Markov policy π_k and then observes the entire table r_k. Let V_k^π be expected episode reward from the initial state and set R_K=max_π Σ_k V_k^π−Σ_k V_k^{π_k}, maximizing over fixed Markov policies. For a fixed start, past reward tables and internal random seed, π_k(·|s) at layer h must be identical for any two kernels agreeing on all outgoing rows at layers h through H, with the same state and action sets.",
+    "status": "Open question",
+    "tex": "\\mathbb E[R_K]\\le\\widetilde O(H\\sqrt K)",
+    "title": "Can downstream-dependent policy updates attain minimax regret with full reward feedback?",
+    "topic": "Learning theory",
+    "where": "Section 6, first paragraph, with downstream interface in Section 5, pp. 11–12 and model in Section 2, p. 4",
+    "year": 2026
+  },
+  "source_versions": {
+    "liordinarybandit": "2026-11-26",
+    "schlisselbergvopo": "2026-11-12",
+    "wangdongfpl": "2020-08-21",
+    "ziminnendeureps": "2013-12"
+  },
+  "sources": {
+    "liordinarybandit": {
+      "authors": [
+        "Mingyi Li",
+        "Taira Tsuchiya"
+      ],
+      "edition": "arXiv 2611.36511v1",
+      "pages": 55,
+      "sha256": "63f855711ab7d5caaa133b006daeef223bff97b01283cf4789958c967a378611",
+      "title": "Minimax Optimal Regret Bound for Adversarial MDPs with Unknown Transitions",
+      "url": "https://arxiv.org/pdf/2611.36511v1",
+      "year": 2026
+    },
+    "schlisselbergvopo": {
+      "authors": [
+        "Ofir Schlisselberg",
+        "Alon Cohen",
+        "Yishay Mansour"
+      ],
+      "edition": "arXiv 2611.17469v1",
+      "pages": 39,
+      "sha256": "1338d04a43bca8c308a1c0ee0dfc2024b2ca37a76297c976c18812f070dcc493",
+      "title": "Improved Regret via Variance-Aware Policy Optimization in Adversarial MDPs",
+      "url": "https://arxiv.org/pdf/2611.17469v1",
+      "year": 2026
+    },
+    "wangdongfpl": {
+      "authors": [
+        "Yuanhao Wang",
+        "Kefan Dong"
+      ],
+      "edition": "arXiv 2008.09251v1",
+      "pages": 10,
+      "sha256": "e0e5bd4d1cb8a3383b8f642074b5ec739157ffbd1550751e42d8472f6cab02e2",
+      "title": "Refined Analysis of FPL for Adversarial Markov Decision Processes",
+      "url": "https://arxiv.org/pdf/2008.09251v1",
+      "year": 2020
+    },
+    "ziminnendeureps": {
+      "authors": [
+        "Alexander Zimin",
+        "Gergely Neu"
+      ],
+      "edition": "NeurIPS 2013",
+      "pages": 9,
+      "sha256": "586ad1eb9006517f0b33b7920e23124cdd3a357ac1188e318db8ab6ba243c9a9",
+      "title": "Online Learning in Episodic Markovian Decision Processes by Relative Entropy Policy Search",
+      "url": "https://proceedings.neurips.cc/paper/2013/file/68053af2923e00204c3ca7c6a3150cf7-Paper.pdf",
+      "year": 2013
+    }
+  }
+}

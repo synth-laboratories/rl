@@ -1,0 +1,124 @@
+{
+  "context": {
+    "label": "Original formulation · October 2023 preprint, p. 9",
+    "url": "https://arxiv.org/pdf/2310.20141v1#page=9"
+  },
+  "edition": "2026.16",
+  "posed": "2023-10-31",
+  "question": {
+    "boundary": "Changing the shared candidate tuple, varying its size through training, or asking for neural or stochastic-optimizer convergence changes the question.",
+    "id": "FRL-453",
+    "lead": "A contrastive critic predicts which states a policy will visit. The published proof replaces a random sum by its expectation. Does convergence survive when each update uses a fixed number of candidates in that sum?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>k</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi></mrow></munder><mi mathvariant=\"normal\">∥</mi><msub><mi>C</mi><msub><mi>f</mi><mi>k</mi></msub></msub><mo stretchy=\"false\">(</mo><mo>⋅</mo><mo>∣</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mo>−</mo><msubsup><mi>μ</mi><mi>γ</mi><mi>π</mi></msubsup><mo stretchy=\"false\">(</mo><mo>⋅</mo><mo>∣</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi><mo stretchy=\"false\">)</mo><msub><mi mathvariant=\"normal\">∥</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">\\lim_{k\\to\\infty}\\max_{s,a}\\|C_{f_k}(\\cdot\\mid s,a)-\\mu^\\pi_\\gamma(\\cdot\\mid s,a)\\|_1=0</annotation></semantics></math>",
+    "meaning": "Let μ^π_γ be the law of the state T steps after taking action a in state s and following π thereafter. Independently draw T from the geometric law on {1,2,…} with success probability 1−γ. Does every instance admit a finite maximizer at each iteration, with the displayed limit for every initial table and every sequence of maximizers? Zheng, Salakhutdinov and Eysenbach flag the proof gap in Section 5. This formulation combines their sampled objective in Equation 10 with exact fitting from Appendix A. We specify full support, unrestricted logits, a supplied reference law ρ, independent candidate draws and weights frozen at the previous table. N stays fixed. Row offsets cancel in C_f.",
+    "page": 9,
+    "paper": "tdinfonce",
+    "progress": [
+      {
+        "id": "FRL-453-E1",
+        "note": "Replacing sampled normalizers by exact expectations gives a classifier update whose Bellman map is a contraction and whose unique limit is the discounted occupancy measure.",
+        "page": 17,
+        "paper": "tdinfonce",
+        "where": "Appendix A, Equations 13–15 and convergence proof, pp. 16–17"
+      },
+      {
+        "id": "FRL-453-E2",
+        "note": "Under full support and realizability, ordinary ranking noise-contrastive estimation recovers a fixed conditional positive distribution using finitely many negatives, up to a context-dependent logit shift. Its fixed-label model has no recursively reweighted candidate batch.",
+        "page": 5,
+        "paper": "conditionalnce",
+        "where": "Theorems 4.1–4.2, pp. 5–6"
+      },
+      {
+        "id": "FRL-453-E3",
+        "note": "A different fitted method for the marginal state-action occupancy ratio gives population KL contraction and empirical error bounds. It fits a global density ratio, so its normalization does not depend on the shared tuple.",
+        "page": 12,
+        "paper": "forefit",
+        "where": "Theorem 4.2, with Theorem 4.1 on p. 10"
+      },
+      {
+        "id": "FRL-453-E4",
+        "note": "Assuming the critic already has the correct density ratio up to a row-specific factor, exact log normalization removes that factor and recovers value ordering. The discussion notes that sampled log normalizers can be biased and noisy.",
+        "page": 30,
+        "paper": "lapislatent",
+        "where": "Appendix D.7, Remark 3 and subsequent discussion"
+      }
+    ],
+    "related": [
+      "FRL-026",
+      "FRL-086",
+      "FRL-276",
+      "FRL-437",
+      "FRL-436"
+    ],
+    "revision": 1,
+    "setup": "Use finite nonempty sets S and A, a known strictly positive transition kernel P, a fixed stationary policy π, a discount γ in (0,1) and known full-support laws d on S×A and ρ on S. Fix an integer N≥2. For x=(s,a) and Y=(Y₁,…,Y_N), set q_f(x,Y)=exp f(x,Y₁)/Σ_i exp f(x,Y_i). Starting from a real table f₀, choose fₖ₊₁ to maximize the expectation of (1−γ)log q_f(x,Y⁺)+γNq_{fₖ}(x′,Y⁻)log q_f(x,Y⁻) over real tables f. Draw x∼d. Given x, draw Y⁺₁ from P(·|x) and its other N−1 candidates independently from ρ. Draw x′=(s′,a′) using P(·|x) and π(·|s′). Draw all N entries of Y⁻ independently from ρ, independently of x′ given x. Both factors in the second term share Y⁻. Define C_f(y|x)=ρ(y)exp f(x,y)/Σ_z ρ(z)exp f(x,z).",
+    "status": "Open question",
+    "tex": "\\lim_{k\\to\\infty}\\max_{s,a}\\|C_{f_k}(\\cdot\\mid s,a)-\\mu^\\pi_\\gamma(\\cdot\\mid s,a)\\|_1=0",
+    "title": "Does finite-candidate TD InfoNCE fitting recover the true successor measure?",
+    "topic": "Successor representations",
+    "where": "Section 5, Limitations, with Equation 10 on p. 5 and Appendix A on pp. 16–17",
+    "year": 2023
+  },
+  "source_versions": {
+    "conditionalnce": "2018-10",
+    "forefit": "2026-07-28",
+    "lapislatent": "2026-11-18",
+    "tdinfonce": "2024-05"
+  },
+  "sources": {
+    "conditionalnce": {
+      "authors": [
+        "Zhuang Ma",
+        "Michael Collins"
+      ],
+      "edition": "EMNLP 2018",
+      "pages": 10,
+      "sha256": "0bd38dade7996fc01a4b312f1682026a551e57db98e02b22cd8eeed361c2d37d",
+      "title": "Noise Contrastive Estimation and Negative Sampling for Conditional Models: Consistency and Statistical Efficiency",
+      "url": "https://aclanthology.org/D18-1405.pdf",
+      "year": 2018
+    },
+    "forefit": {
+      "authors": [
+        "Lars van der Laan",
+        "Nathan Kallus"
+      ],
+      "edition": "arXiv 2607.05375v2",
+      "pages": 97,
+      "sha256": "8c65ce49cd087f0bc3913cfc077f5cd70424824912cd19f10dd04aa601310c13",
+      "title": "Fitted Occupancy-Ratio Evaluation without Bellman Completeness",
+      "url": "https://arxiv.org/pdf/2607.05375v2",
+      "year": 2026
+    },
+    "lapislatent": {
+      "authors": [
+        "Donghyeon Ki",
+        "Xiaoyu Chen",
+        "Jun Ho Seo",
+        "Hayeong Lee",
+        "Kyungyoon Kim",
+        "Byung-Jun Lee",
+        "Li Zhao"
+      ],
+      "edition": "arXiv 2611.24482v1",
+      "pages": 46,
+      "sha256": "43a084e6211e57a27b6b58dc45767899af9050cf64faa50761c12fb02e58ffb7",
+      "title": "Latent Action Policies from Suboptimal Data",
+      "url": "https://arxiv.org/pdf/2611.24482v1",
+      "year": 2026
+    },
+    "tdinfonce": {
+      "authors": [
+        "Chongyi Zheng",
+        "Ruslan Salakhutdinov",
+        "Benjamin Eysenbach"
+      ],
+      "edition": "ICLR 2024",
+      "pages": 25,
+      "sha256": "ce8170baefbe893a4b6257fcfbb8e1f4976169b55f61b7b360fb4dd6a8de44d5",
+      "title": "Contrastive Difference Predictive Coding",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/d0528732673f7535f457e8109b0cbf06-Paper-Conference.pdf",
+      "year": 2024
+    }
+  }
+}

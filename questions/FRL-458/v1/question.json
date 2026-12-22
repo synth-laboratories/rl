@@ -1,0 +1,104 @@
+{
+  "context": {
+    "label": "Original formulation · June 2025 preprint, p. 13",
+    "url": "https://arxiv.org/pdf/2506.20910v1#page=13"
+  },
+  "edition": "2026.16",
+  "posed": "2025-06-26",
+  "question": {
+    "boundary": "This question uses a simulator. Online interaction from a single initial state gives a different access model.",
+    "id": "FRL-458",
+    "lead": "General average-reward MDPs may require navigation to the best recurrent class before any reward optimization matters. Gain-dropping time measures the occasions when a policy risks moving away from the optimal gain, while transient time also counts delays that may be harmless.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>N</mi><mrow><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">s</mi></mrow></msub><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mrow><mo fence=\"true\">(</mo><mfrac><mrow><mi>S</mi><mi>A</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo>+</mo><mi>H</mi><mo>+</mo><mi>τ</mi><mo stretchy=\"false\">)</mo></mrow><msup><mi>ε</mi><mn>2</mn></msup></mfrac><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">N_{\\mathrm{samples}}=\\widetilde O\\left(\\frac{SA(1+H+\\tau)}{\\varepsilon^2}\\right)</annotation></semantics></math>",
+    "meaning": "Is this worst-case total number of simulator calls sufficient uniformly over all stated finite MDPs, hiding only universal constants and logarithmic factors in S, A, 1+H+τ, 1/ε and 1/δ? The authors proposed replacing the earlier transient-time parameter B with Tdrop. The target isolates the upper-bound half of that question. The additive 1 and supplied parameter bounds are explicit editorial choices.",
+    "page": 13,
+    "paper": "multichainfixedpoint",
+    "progress": [
+      {
+        "id": "FRL-458-E1",
+        "note": "Empirical discounted planning achieves a total sample bound of order SA(B+H)/ε² up to logarithms, given a bound on the optimal bias span and maximum expected transient time B.",
+        "page": 9,
+        "paper": "generalaveragespan",
+        "where": "Theorem 8"
+      },
+      {
+        "id": "FRL-458-E2",
+        "note": "There are general MDPs with zero Blackwell bias span for which sample complexity has linear dependence on the prescribed maximum transient time B. The lower bound is expressed through B, leaving the proposed sharper parameter to be examined.",
+        "page": 8,
+        "paper": "generalaveragespan",
+        "where": "Theorem 4"
+      },
+      {
+        "id": "FRL-458-E3",
+        "note": "For exact known dynamics, the new gain-dropping time enters a policy-loss bound and satisfies Tdrop≤B. The sharper parameter vanishes at constant gain even where B is large.",
+        "page": 5,
+        "paper": "multichainfixedpoint",
+        "where": "Corollary 2.2 and discussion"
+      },
+      {
+        "id": "FRL-458-E4",
+        "note": "For weakly communicating MDPs, the empirical discounted approach attains order SAH/ε² times log(SA/δ) for a supplied positive H bounding the optimal bias span, in the theorem’s precision regime. Its hypothesis implies a constant optimal gain.",
+        "page": 7,
+        "paper": "residualbracketing",
+        "where": "Theorem 4.2"
+      }
+    ],
+    "related": [
+      "FRL-289",
+      "FRL-291",
+      "FRL-456",
+      "FRL-457"
+    ],
+    "revision": 1,
+    "setup": "Consider finite MDPs with S states, A actions per state, known deterministic r(s,a) in [0,1], and a simulator returning fresh independent draws from any requested transition row Psa. Let ρ^π be the statewise expected long-run gain and ρ* its optimum. Let h* be the canonical bias of a Blackwell-optimal policy, obtained as lim_{γ↑1}(V*γ−ρ*/(1−γ)), and let ||h*||span=max_s h*(s)−min_s h*(s). Set Tdrop=max_{s,π} E_s^π Σ_{t≥0} 1{P_{sₜ,aₜ}ρ* strictly below ρ*(sₜ)}, over deterministic stationary policies. Given upper bounds H≥||h*||span and τ≥Tdrop and ε,δ in (0,1), the learner must return a deterministic stationary policy with ||ρ*−ρ^π||∞≤ε with probability ≥1−δ.",
+    "status": "Open question",
+    "tex": "N_{\\mathrm{samples}}=\\widetilde O\\left(\\frac{SA(1+H+\\tau)}{\\varepsilon^2}\\right)",
+    "title": "Can gain-dropping time replace transient time in average-reward sample complexity?",
+    "topic": "Learning theory",
+    "where": "Appendix B, paragraph on average-reward-to-discounted reductions",
+    "year": 2025
+  },
+  "source_versions": {
+    "generalaveragespan": "2024-12",
+    "multichainfixedpoint": "2025-12",
+    "residualbracketing": "2026-11-14"
+  },
+  "sources": {
+    "generalaveragespan": {
+      "authors": [
+        "Matthew Zurek",
+        "Yudong Chen"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 50,
+      "sha256": "7938632a0823b4634ef871729f83454f3f2e86c44c737e746fe7cb1abbf23b91",
+      "title": "Span-Based Optimal Sample Complexity for Weakly Communicating and General Average Reward MDPs",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/3acbe9dc3a1e8d48a57b16e9aef91879-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "multichainfixedpoint": {
+      "authors": [
+        "Matthew Zurek",
+        "Yudong Chen"
+      ],
+      "edition": "NeurIPS 2025",
+      "pages": 52,
+      "sha256": "48ab3a807e46d7d471f875ce2459644b7f932262f7dfe9daadcb870b1ebd7b1e",
+      "title": "Faster Fixed-Point Methods for Multichain MDPs",
+      "url": "https://papers.nips.cc/paper_files/paper/2025/file/bd8284e53b6d177cbede82def77d4951-Paper-Conference.pdf",
+      "year": 2025
+    },
+    "residualbracketing": {
+      "authors": [
+        "Matthew Zurek",
+        "Yudong Chen"
+      ],
+      "edition": "arXiv 2611.19566v1",
+      "pages": 70,
+      "sha256": "6becc01045d0c8114e18dcfec4c7c5e8407795df26ec601635b68b5fea47028a",
+      "title": "Bellman Residual Bracketing: Resolving the Sample Complexity of Discounted and Average-Reward RL",
+      "url": "https://arxiv.org/pdf/2611.19566v1",
+      "year": 2026
+    }
+  }
+}

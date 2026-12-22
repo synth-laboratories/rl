@@ -1,0 +1,119 @@
+{
+  "context": {
+    "label": "Original formulation · May 2023 preprint, p. 8",
+    "url": "https://arxiv.org/pdf/2305.16569v1#page=8"
+  },
+  "edition": "2026.16",
+  "posed": "2023-05-26",
+  "question": {
+    "boundary": "Access to the transition tables, action-specific Bellman values, or fixing an upper bound on the number of states changes the oracle problem.",
+    "id": "FRL-456",
+    "lead": "Accelerated value iteration nearly attains the best possible Bellman-residual rate when every new iterate is formed from previous residuals. Could queries at completely new value vectors achieve a better rate when discounting is very weak?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>k</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mi>k</mi><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>M</mi><mo>:</mo><mtext> </mtext><mi mathvariant=\"normal\">∥</mi><msubsup><mi>V</mi><msub><mi>γ</mi><mi>k</mi></msub><mo>∗</mo></msubsup><msub><mi mathvariant=\"normal\">∥</mi><mi mathvariant=\"normal\">∞</mi></msub><mo>≤</mo><mn>1</mn></mrow></munder><mi mathvariant=\"normal\">∥</mi><msub><mi>T</mi><msub><mi>γ</mi><mi>k</mi></msub></msub><msub><mi>u</mi><mi>k</mi></msub><mo>−</mo><msub><mi>u</mi><mi>k</mi></msub><msub><mi mathvariant=\"normal\">∥</mi><mi mathvariant=\"normal\">∞</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">\\lim_{k\\to\\infty} k\\sup_{M:\\,\\|V^*_{\\gamma_k}\\|_\\infty\\le1}\\|T_{\\gamma_k}u_k-u_k\\|_\\infty=0</annotation></semantics></math>",
+    "meaning": "Does a single deterministic algorithm exist whose worst-case residual over all the stated dimensions and instances is little-o(1/k)? The black-box access, deterministic restriction, unit distance bound from zero, near-unit discounts, and order improvement are editorial choices isolating the high-discount regime of the authors’ broader question. The returned vector may be unqueried, and its residual is evaluated externally to the query budget.",
+    "page": 8,
+    "paper": "anchoredvi",
+    "progress": [
+      {
+        "id": "FRL-456-E1",
+        "note": "A one-action finite MDP supplies a lower bound γᵏ/(1+γ+⋯+γᵏ) times initial sup norm value error for iterates formed from the span of earlier Bellman residuals. At the selected near-unit discount this has inverse-linear order for unit initial error.",
+        "page": 7,
+        "paper": "anchoredvi",
+        "where": "Theorem 5"
+      },
+      {
+        "id": "FRL-456-E2",
+        "note": "Halpern followed by ordinary iteration attains the same order for every initialization and discount. The theorem also applies to contractive maps on general normed spaces.",
+        "page": 8,
+        "paper": "multichainfixedpoint",
+        "where": "Theorem 4.2 and following discussion"
+      },
+      {
+        "id": "FRL-456-E3",
+        "note": "For maximum-norm contractions on a unit cube of dimension d, arbitrary queries can attain residual ε in O(d log(1/ε)) queries. This estimate depends explicitly on d.",
+        "page": 3,
+        "paper": "contractionqueries",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-456-E4",
+        "note": "Theorem 2 gives a lower bound for randomized evaluation queries to general maximum-norm nonexpansive cube maps. Its extension to contractions in Remark 2 requires a contraction gap smaller than the residual tolerance. The hard maps need not have Bellman structure.",
+        "page": 5,
+        "paper": "generaloraclelower",
+        "where": "Theorem 2 (see also Remark 2, p. 2)"
+      }
+    ],
+    "related": [
+      "FRL-399",
+      "FRL-401",
+      "FRL-457",
+      "FRL-458"
+    ],
+    "revision": 1,
+    "setup": "Consider finite discounted MDPs with unknown transition and reward tables, rewards in [0,1], and exact oracle Tγ(v)(s)=max_a[r(s,a)+γPsa v], where Psa is a stochastic transition row. The known discount is γₖ=1−1/(k+1) at budget k≥1, and the optimal discounted value V*γ satisfies ||V*γ||∞≤1. A deterministic method knows k and the state and action counts. Its only access to an instance is the full vector Tγ(v) at any requested real state vector v. No maximizing action or action-specific value is returned. After at most k adaptive queries it returns any real vector uₖ. There is no span restriction. State and action counts are arbitrary finite positive integers and may depend on k.",
+    "status": "Open question",
+    "tex": "\\lim_{k\\to\\infty} k\\sup_{M:\\,\\|V^*_{\\gamma_k}\\|_\\infty\\le1}\\|T_{\\gamma_k}u_k-u_k\\|_\\infty=0",
+    "title": "Can unrestricted Bellman queries beat the inverse-linear error rate?",
+    "topic": "Planning",
+    "where": "Section 4, discussion following Theorem 5",
+    "year": 2023
+  },
+  "source_versions": {
+    "anchoredvi": "2023-12",
+    "contractionqueries": "2025-08-11",
+    "generaloraclelower": "2026-12-18",
+    "multichainfixedpoint": "2025-12"
+  },
+  "sources": {
+    "anchoredvi": {
+      "authors": [
+        "Jongmin Lee",
+        "Ernest K. Ryu"
+      ],
+      "edition": "NeurIPS 2023",
+      "pages": 40,
+      "sha256": "2e484ab590b5513462686695f0e18fd3378662ba3034bfc9f67e578181579738",
+      "title": "Accelerating Value Iteration with Anchoring",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/a8f2713b5c6bdcd3d264f1aa9b9c6f03-Paper-Conference.pdf",
+      "year": 2023
+    },
+    "contractionqueries": {
+      "authors": [
+        "Xi Chen",
+        "Yuhao Li",
+        "Mihalis Yannakakis"
+      ],
+      "edition": "arXiv 2403.19911v2",
+      "pages": 23,
+      "sha256": "f14e4938f45c0f7924469c18b0fc08315c9e5ad3faff6cc881e9abc2b2b8d31b",
+      "title": "Computing a Fixed Point of Contraction Maps in Polynomial Queries",
+      "url": "https://arxiv.org/pdf/2403.19911v2",
+      "year": 2025
+    },
+    "generaloraclelower": {
+      "authors": [
+        "Jelena Diakonikolas",
+        "Cristóbal Guzmán",
+        "David Martínez-Rubio"
+      ],
+      "edition": "arXiv 2612.31196v1",
+      "pages": 9,
+      "sha256": "437623ba33f70db644c4c948a40ba791db5439d8f1cf7c73eac998a6562501f4",
+      "title": "Oracle complexity lower bounds for approximating fixed points of weakly contractive ℓₚ maps",
+      "url": "https://arxiv.org/pdf/2612.31196v1",
+      "year": 2026
+    },
+    "multichainfixedpoint": {
+      "authors": [
+        "Matthew Zurek",
+        "Yudong Chen"
+      ],
+      "edition": "NeurIPS 2025",
+      "pages": 52,
+      "sha256": "48ab3a807e46d7d471f875ce2459644b7f932262f7dfe9daadcb870b1ebd7b1e",
+      "title": "Faster Fixed-Point Methods for Multichain MDPs",
+      "url": "https://papers.nips.cc/paper_files/paper/2025/file/bd8284e53b6d177cbede82def77d4951-Paper-Conference.pdf",
+      "year": 2025
+    }
+  }
+}

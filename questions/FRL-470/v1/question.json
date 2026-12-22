@@ -1,0 +1,90 @@
+{
+  "edition": "2026.16",
+  "posed": "2026-10-15",
+  "question": {
+    "boundary": "Deterministic historical counts, the boundary μ′ₐ=μ₁−Lₐ, or additional conditional consistency assumptions give different versions of the problem.",
+    "id": "FRL-470",
+    "lead": "Historical samples can reduce the need to explore a poor action. If earlier sampling decisions depend on rewards, how does the random quantity of evidence affect the necessary online pulls?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>I</mi><mtext> </mtext><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><msub><mi>N</mi><mi>a</mi></msub><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo><mo>≥</mo><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><mo stretchy=\"false\">(</mo><mi>log</mi><mo>⁡</mo><mi>T</mi><mo>−</mo><mi>J</mi><msubsup><mi>N</mi><mi>a</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msubsup><msub><mo stretchy=\"false\">)</mo><mo>+</mo></msub><mo stretchy=\"false\">]</mo><mo>−</mo><mi>o</mi><mo stretchy=\"false\">(</mo><mi>log</mi><mo>⁡</mo><mi>T</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">I\\,\\mathbb E[N_a(T)]\\ge\\mathbb E[(\\log T-JN&#x27;_a)_+]-o(\\log T)</annotation></semantics></math>",
+    "meaning": "For every such fixed pair of reward laws, source sampling rule, deterministic source-length function f and consistent target algorithm, does the displayed bound hold as T tends to infinity? Expectations average both games and their strategies. Historical counts can vary with T. The positive part is inside the expectation. The authors ask whether the gap between their upper and lower bounds persists without count regularity and suggest that conditional consistency may be useful. Here the lower bound is an editorial specification of that question using the strict source-mean case, logarithmic mean-count condition and unconditional consistency class of Theorem 2(i). Consistency on tied instances is explicit in this formulation. The unique tested optimum follows Section 3.1.",
+    "page": 18,
+    "paper": "adaptivepriortransfer",
+    "progress": [
+      {
+        "id": "FRL-470-E1",
+        "note": "The lower bound compares asymptotic rates through the liminf of a truncated expression using the expected prior count. The subsequent discussion highlights the loss of count-distribution information.",
+        "page": 8,
+        "paper": "adaptivepriortransfer",
+        "where": "Theorem 2(i), pp. 8–10"
+      },
+      {
+        "id": "FRL-470-E2",
+        "note": "On strict discrepancy instances, KL-UCB-Transfer attains the expected-positive-part upper bound with a sublogarithmic remainder. This theorem applies to the named algorithm on the strict class.",
+        "page": 12,
+        "paper": "adaptivepriortransfer",
+        "where": "Theorem 3(i)"
+      },
+      {
+        "id": "FRL-470-E3",
+        "note": "The lower and upper bounds agree when the expected absolute deviation of the prior count from its mean is sublogarithmic, away from the equality of the adjusted source mean and the target optimum.",
+        "page": 12,
+        "paper": "adaptivepriortransfer",
+        "where": "Proposition 4"
+      },
+      {
+        "id": "FRL-470-E4",
+        "note": "For predetermined prior counts of independent Gaussian samples with known variances, a transfer index matches the asymptotic exploration bound.",
+        "page": 6,
+        "paper": "fixedpriortransfer",
+        "where": "Theorem 6, with Corollary 4 on p. 5"
+      }
+    ],
+    "related": [
+      "FRL-266",
+      "FRL-281",
+      "FRL-471",
+      "FRL-318"
+    ],
+    "revision": 1,
+    "setup": "Two K-arm bandits have independent potential reward streams with fixed target laws νₖ and source laws ν′ₖ on [0,1], all means below 1. The tested target has unique best arm 1. The anytime learner receives an arm-labelled multiset from an unknown nonanticipating source policy run for a deterministic length f(T). The source process is independent of the target environment and uses its own observations and randomness. Write Nₖ(T) for target pulls and N′ₖ for historical counts, which may depend on source rewards. Assume each absolute mean discrepancy |μₖ−μ′ₖ| is strictly below a known positive Lₖ. Require consistency over every pair with discrepancies at most Lₖ, including ties, and every prior policy. For each suboptimal k and every positive b, this means E[Nₖ(T)]=o(T^b). Fix suboptimal a with μ′ₐ strictly below μ₁−Lₐ and limsup E[N′ₐ]/log T finite. Let I=Kinf(νₐ,μ₁) and J=Kinf(ν′ₐ,μ₁−Lₐ), where Kinf(ν,x) is the infimum of KL(ν∥ρ) over laws ρ on [0,1] with mean strictly between x and 1.",
+    "status": "Open question",
+    "tex": "I\\,\\mathbb E[N_a(T)]\\ge\\mathbb E[(\\log T-JN'_a)_+]-o(\\log T)",
+    "title": "Can random historical bandit data yield a sharp exploration lower bound?",
+    "topic": "Exploration",
+    "where": "Section 10, Sections 4.2 and 6",
+    "year": 2026
+  },
+  "source_versions": {
+    "adaptivepriortransfer": "2026-10-15",
+    "fixedpriortransfer": "2025-12"
+  },
+  "sources": {
+    "adaptivepriortransfer": {
+      "authors": [
+        "Adrien Prevost",
+        "Timothee Mathieu",
+        "Waris Radji",
+        "Odalric-Ambrym Maillard"
+      ],
+      "edition": "arXiv 2610.21582v1",
+      "pages": 50,
+      "sha256": "9910ba9557f2b1ff978810e3c0dc4611983c3829a612a5130c39ece8f4970f9c",
+      "title": "Transfer Learning in Bandits from Unknown Adaptive Policies: Problem-Dependent Lower and Upper Bounds",
+      "url": "https://arxiv.org/pdf/2610.21582v1",
+      "year": 2026
+    },
+    "fixedpriortransfer": {
+      "authors": [
+        "Adrien Prevost",
+        "Timothee Mathieu",
+        "Odalric-Ambrym Maillard"
+      ],
+      "edition": "ACML 2025 · PMLR 304",
+      "pages": 16,
+      "sha256": "ccda97a001510768779103157c6bf5ea2f35d544c410c4940fafbef5aac9208b",
+      "title": "Asymptotically Optimal Problem-Dependent Bandit Policies for Transfer Learning",
+      "url": "https://raw.githubusercontent.com/mlresearch/v304/main/assets/prevost26a/prevost26a.pdf",
+      "year": 2025
+    }
+  }
+}

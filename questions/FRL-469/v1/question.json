@@ -1,0 +1,77 @@
+{
+  "edition": "2026.16",
+  "posed": "2026-10-06",
+  "question": {
+    "boundary": "An anytime exploration bonus, three or more arms, or inference under a fixed coefficient vector would be a different problem.",
+    "id": "FRL-469",
+    "lead": "When estimated reward variances control exploration, an optimal arm can receive an unstable number of observations. The studentized errors of the individual arm means have Gaussian limits under suitable conditions, while certain horizon-dependent linear combinations can have non-Gaussian limits.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>W</mi><mi>T</mi></msub><mo>=</mo><mfrac><mrow><mo stretchy=\"false\">(</mo><msub><mover accent=\"true\"><mi>X</mi><mo>ˉ</mo></mover><mn>1</mn></msub><mo>−</mo><msub><mi>μ</mi><mn>1</mn></msub><mo stretchy=\"false\">)</mo><mo>+</mo><msub><mi>u</mi><mi>T</mi></msub><mo stretchy=\"false\">(</mo><msub><mover accent=\"true\"><mi>X</mi><mo>ˉ</mo></mover><mn>2</mn></msub><mo>−</mo><msub><mi>μ</mi><mn>2</mn></msub><mo stretchy=\"false\">)</mo></mrow><msqrt><mrow><msubsup><mover accent=\"true\"><mi>σ</mi><mo>^</mo></mover><mn>1</mn><mn>2</mn></msubsup><mi mathvariant=\"normal\">/</mi><msub><mi>N</mi><mn>1</mn></msub><mo>+</mo><msubsup><mi>u</mi><mi>T</mi><mn>2</mn></msubsup><msubsup><mover accent=\"true\"><mi>σ</mi><mo>^</mo></mover><mn>2</mn><mn>2</mn></msubsup><mi mathvariant=\"normal\">/</mi><msub><mi>N</mi><mn>2</mn></msub></mrow></msqrt></mfrac></mrow><annotation encoding=\"application/x-tex\">W_T=\\frac{(\\bar X_1-\\mu_1)+u_T(\\bar X_2-\\mu_2)}{\\sqrt{\\hat\\sigma_1^2/N_1+u_T^2\\hat\\sigma_2^2/N_2}}</annotation></semantics></math>",
+    "meaning": "Identify all possible subsequential weak limits and the relative scaling conditions that select them. All asymptotic assertions concern the chosen subsequence of horizons and the probability law induced by the policy. Set the statistic to zero when its denominator vanishes. This is the case left open in Corollary 3.5, with both limiting critical scale parameters zero and a diverging coefficient ratio. The leading count limit has an atom at zero, leaving the relative contributions of the two sample means undetermined there.",
+    "page": 17,
+    "paper": "ucbvwald",
+    "progress": [
+      {
+        "id": "FRL-469-E1",
+        "note": "The rescaled optimal-arm count N₁√c/T tends in distribution to 2(−ξ−G₂)₊, with G₂ standard normal. Its mass at zero is Φ(ξ), strictly between zero and one.",
+        "page": 8,
+        "paper": "ucbvwald",
+        "where": "Proposition 2.6"
+      },
+      {
+        "id": "FRL-469-E2",
+        "note": "Under the diverging effective sample sizes in the setup, the ordinary Wald statistic has a standard normal limit for each fixed nonzero coefficient vector, even when the final allocation is unstable.",
+        "page": 10,
+        "paper": "ucbvwald",
+        "where": "Theorem 3.1"
+      },
+      {
+        "id": "FRL-469-E3",
+        "note": "Finite limiting coefficient ratios have explicit Wald limits. Diverging ratios give standard normal limits when at least one of the limiting critical scale parameters b and g is positive.",
+        "page": 12,
+        "paper": "ucbvwald",
+        "where": "Corollary 3.5"
+      },
+      {
+        "id": "FRL-469-E4",
+        "note": "The two studentized arm-mean errors converge jointly with the principal rescaled count to independent standard normals G₁,G₂ and the count function 2(−ξ−G₂)₊ in the case of zero critical coordinates.",
+        "page": 34,
+        "paper": "ucbvwald",
+        "where": "Lemma B.2"
+      }
+    ],
+    "related": [
+      "FRL-317",
+      "FRL-340",
+      "FRL-468",
+      "FRL-341"
+    ],
+    "revision": 1,
+    "setup": "Fix ρ strictly above one. For each known integer horizon T≥3, let two independent IID reward streams on [0,1] have means μ₁ and μ₂, with arm 1 strictly better than arm 2, and positive standard deviations σ₁ and σ₂. Their laws may vary with T. Pull each arm once in fixed order, then maximize its sample mean plus max(σ̂ₐ√(c/n), c/n), where σ̂ₐ is the empirical standard deviation computed with variance divisor n, c=ρ log T and n is its completed pull count. Resolve ties by a fixed rule. Write Nₐ for the terminal counts and assume Nₐσₐ²→∞ in probability for both arms. Along a subsequence T→∞ require √c(1−(μ₁−μ₂)/(σ₂√(c/T)))→ξ∈ℝ, c^(3/4)σ₁/σ₂→0 and c^(3/2)/(σ₂√T)→0. For deterministic u_T≥0 with u_T/[(σ₁/σ₂)c^(1/4)]→∞, use the terminal empirical means X̄ₐ and empirical standard deviations σ̂ₐ in the statistic.",
+    "status": "Open question",
+    "tex": "W_T=\\frac{(\\bar X_1-\\mu_1)+u_T(\\bar X_2-\\mu_2)}{\\sqrt{\\hat\\sigma_1^2/N_1+u_T^2\\hat\\sigma_2^2/N_2}}",
+    "title": "What are the remaining critical Wald limits under variance-aware UCB?",
+    "topic": "Learning theory",
+    "where": "Section 6 (Discussion), the case b=g=0 and τ_T→∞, and Remark 3.7 on p. 13",
+    "year": 2026
+  },
+  "source_versions": {
+    "ucbvwald": "2026-10-06"
+  },
+  "sources": {
+    "ucbvwald": {
+      "authors": [
+        "Yingying Fan",
+        "Yuxuan Han",
+        "Jinchi Lv",
+        "Xiaocong Xu",
+        "Zhengyuan Zhou"
+      ],
+      "edition": "arXiv 2412.08843v3",
+      "pages": 47,
+      "sha256": "618f44c0aefe00b4b27b036e2ec7c7ceb826ae42ea926f0c9c8ad5ba03fe0251",
+      "title": "Allocation Stability and Wald Inference under Variance-Aware UCB",
+      "url": "https://arxiv.org/pdf/2412.08843v3",
+      "year": 2026
+    }
+  }
+}

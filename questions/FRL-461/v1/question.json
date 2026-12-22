@@ -1,0 +1,101 @@
+{
+  "edition": "2026.16",
+  "posed": "2023-01-16",
+  "question": {
+    "boundary": "Known design laws, a mean-square continuous target or an effective-dimension condition on a kernel class each give a more specialized estimation problem.",
+    "id": "FRL-461",
+    "lead": "When the logging policy rarely or never visits actions we want to evaluate, the structure of the reward function determines what we can learn from the data. Can minimax linear estimation exploit this structure for general Donsker classes?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><mo stretchy=\"false\">(</mo><msub><mover accent=\"true\"><mi>v</mi><mo stretchy=\"true\">^</mo></mover><mi>n</mi></msub><mo>−</mo><mi>v</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo stretchy=\"false\">]</mo><mo>≤</mo><mi>C</mi><mrow><mo fence=\"true\">[</mo><mfrac><mrow><msub><mrow><mi mathvariant=\"normal\">Var</mi><mo>⁡</mo></mrow><mi>ξ</mi></msub><mo stretchy=\"false\">(</mo><mi>g</mi><mo stretchy=\"false\">(</mo><mi>X</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo></mrow><mi>n</mi></mfrac><mo>+</mo><msubsup><mi>m</mi><mi>n</mi><mn>2</mn></msubsup><mo fence=\"true\">]</mo></mrow><mo>+</mo><mi>o</mi><mo stretchy=\"false\">(</mo><msup><mi>n</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\mathbb E[(\\widehat v_n-v)^2]\\le C\\left[\\frac{\\operatorname{Var}_\\xi(g(X))}{n}+m_n^2\\right]+o(n^{-1})</annotation></semantics></math>",
+    "meaning": "Is there a single estimator sequence, linear in the rewards with weights based only on the observed context-action pairs, F, σ and π, that attains the displayed risk for every fixed instance as n grows? Final clipping to the known value range is allowed, as in the kernel result. C is universal and the lower-order term may depend on the instance and class. This policy-value specialization, the pointwise risk convention and Donsker conditions under both laws make the authors’ more general conjecture concrete. Compare with their local lower bound under its bounded-kurtosis condition for g(X)−v (or zero contextual variance). No computational-efficiency requirement is imposed. A nonvanishing modulus is allowed if the value is not point-identified.",
+    "page": 42,
+    "paper": "mouweakcoverage",
+    "progress": [
+      {
+        "id": "FRL-461-E1",
+        "note": "The local minimax lower bound for convex symmetric classes has a context-sampling variance term and a localized reward-function modulus, even when the logger is known.",
+        "page": 11,
+        "paper": "mouweakcoverage",
+        "where": "Theorem 1(a), Equations (12) and (16a)"
+      },
+      {
+        "id": "FRL-461-E2",
+        "note": "A regularized two-stage kernel regression estimator with final clipping attains the leading mean squared error benchmark under homoskedastic noise and the stated effective-dimension conditions, without knowing the logger.",
+        "page": 15,
+        "paper": "mouweakcoverage",
+        "where": "Theorem 2 and footnote 4, pp. 14–15"
+      },
+      {
+        "id": "FRL-461-E3",
+        "note": "Augmented minimax linear estimation has finite-sample theory for mean-square continuous functionals. Its square-integrable Riesz representer may fail to exist under the weak coverage here.",
+        "page": 13,
+        "paper": "hirshbergminimax",
+        "where": "Theorem 2, with Section 1.3 and Appendix A.1"
+      },
+      {
+        "id": "FRL-461-E4",
+        "note": "Pure minimax linear weights chosen by a confidence-interval length criterion yield root-n inference with additional Donsker and Riesz-representer assumptions. The paper separately conjectures the analogous result for weights chosen to minimize worst-case root mean squared error.",
+        "page": 14,
+        "paper": "kongminimax",
+        "where": "Theorem 2, Corollary 1 and Remark 3, pp. 14–15"
+      }
+    ],
+    "related": [
+      "FRL-146",
+      "FRL-379",
+      "FRL-462",
+      "FRL-380"
+    ],
+    "revision": 1,
+    "setup": "Observe n independent triples (X,A,Y) with a common law, unknown context distribution ξ and unknown logging policy b. The reward mean μ(x,a) is defined for all context-action pairs, including unobserved ones. The conditional noise is centered and uniformly sub-Gaussian with known positive constant variance σ². A known pointwise measurable, convex, symmetric, uniformly bounded class F contains 2μ. Assume F is Donsker under both the logged and target joint laws, meaning the centered empirical processes indexed by F have tight Gaussian limits. The known target policy π need not overlap b. Define L(f)=Eξ∫f(X,a)π(da|X), g(X)=∫μ(X,a)π(da|X), and mₙ=sup{L(f): f∈F, Eξ,b[f(X,A)²]≤σ²/(4n)}. The target is v=L(μ).",
+    "status": "Conjecture",
+    "tex": "\\mathbb E[(\\widehat v_n-v)^2]\\le C\\left[\\frac{\\operatorname{Var}_\\xi(g(X))}{n}+m_n^2\\right]+o(n^{-1})",
+    "title": "Can minimax linear evaluation match its risk bound beyond kernel classes?",
+    "topic": "Learning theory",
+    "where": "Section 6, second bullet, with Equation (12) and Theorem 1(a) on p. 11",
+    "year": 2023
+  },
+  "source_versions": {
+    "hirshbergminimax": "2020-11-19",
+    "kongminimax": "2025-10-18",
+    "mouweakcoverage": "2023-01-16"
+  },
+  "sources": {
+    "hirshbergminimax": {
+      "authors": [
+        "David A. Hirshberg",
+        "Stefan Wager"
+      ],
+      "edition": "arXiv 1712.00038v6",
+      "pages": 66,
+      "sha256": "89fb02b701a1a71cb4ebf0665fd5e5583dc5a86a95aaa0bc610c3d8fcb0da5a1",
+      "title": "Augmented Minimax Linear Estimation",
+      "url": "https://arxiv.org/pdf/1712.00038v6",
+      "year": 2020
+    },
+    "kongminimax": {
+      "authors": [
+        "Jing Kong"
+      ],
+      "edition": "arXiv 2510.16661v1",
+      "pages": 57,
+      "sha256": "1c3c56abe290a5354873717e735d49d3bfb83c76c037256026f9d6d259a5423f",
+      "title": "On the Asymptotics of the Minimax Linear Estimator",
+      "url": "https://arxiv.org/pdf/2510.16661v1",
+      "year": 2025
+    },
+    "mouweakcoverage": {
+      "authors": [
+        "Wenlong Mou",
+        "Peng Ding",
+        "Martin J. Wainwright",
+        "Peter L. Bartlett"
+      ],
+      "edition": "arXiv 2301.06240v1",
+      "pages": 69,
+      "sha256": "8097f137a4262ced882a606be6ebfb1ac348cc3e5f42313f8c2f45df4f21b01a",
+      "title": "Kernel-based off-policy estimation without overlap: Instance optimality beyond semiparametric efficiency",
+      "url": "https://arxiv.org/pdf/2301.06240v1",
+      "year": 2023
+    }
+  }
+}
