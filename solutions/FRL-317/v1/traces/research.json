@@ -1,0 +1,121 @@
+{
+  "articles": {
+    "exercise.md": "03816e1611db16bc60a7ee257adae4244e08d2417b8776dbdaa4646a0e434b5f",
+    "manuscript.md": "113836266566bdf8cfdee0988cfbcc8c0178536e5f04026b91e4d25976b0e073",
+    "review/literature.md": "0ebe5ed203f8d0b84e47fe1d6f2295d9e50b792ab651258b6fa644212a9b7ecb",
+    "review/scope.md": "8a434a3ae5c55969062b755dadcdaac0967329e7ea990fea21f6153f656a8eae",
+    "summary.md": "8ef7fa7bb297d8a517ab3f9a4b36f85498adca3aae21e41c4da404076a19b5ab"
+  },
+  "catalogue_sources_sha256": {
+    "katoneymanfinal": "65a89ba79651ab0852030ecd23e0c3acb6b4db265e1a6e493fa76fe1c4e30410",
+    "kaufmanncomplexity": "034fbca521666f7eea11a77f7f169f962de7f80a3f731b110d07eb1e6b6e4a4a",
+    "liwantracking": "e1628a19c1a73735191ebfecdff6102bdc43b39138ac8261724951fb74cb07b5"
+  },
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the eventual error inequality from the Gaussian prefix laws and conditional draw rule. The article supplies the Gaussian construction, limit conversion and stronger relative-error bound. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Separate AI verifier, isolated copy, pinned compiler and shared prebuilt imports. All 8 axiom reports matched.",
+      "source_sha256": "3ff449f2dad3ba0cbbd74b61feef4df77213876958bdc7887a1a27f895825aff"
+    },
+    "inputs": [
+      "1097da7e4f90e550393fed64397117211538bf687c84040f272932c848c6a08f",
+      "c470e440eea41302030be4595dd55a9f9ffa50f0393260372c7f3d4dfaa18805",
+      "d5958ce60862a59c5bd88cd30be5a3f738776d526b5a19594b65cb2b5da9b4d0",
+      "e370468902b30f49516184ccae025d35753508a06522690029bf0a6882d0afaa",
+      "d9f17ba004d82e6640efebe8fb970a9f95dcc6be130d21327092d321ce889e1a",
+      "7043b02e7ac97286bc48753e7eeb6f209379a76ae36413d7610e3a8c0b198cd8",
+      "355e40a5861d7cb83e28a55f3d8917c301f78f29779df53eaa512316aed770f9",
+      "c6f486718e71a7f8d13559795ddea1901ce3c980c837ecfadff34b5a1e49eacc",
+      "6523dcffbacc5fdf9fa2f190f107160c357f461a6367cc4641f963a640e1defe",
+      "6f09410bd75326274e87edf6dc51a0f096dc398cd48d8eba9b637ded30eaf35e",
+      "8da72dd8a548048e51d455536c62e6f1ccf08127ad58c81626652162ef4fc2e0",
+      "c353cdfe46adb1de0963252eb3075cb2f39d930ff27c66262e14670383809b52",
+      "7f262140fd2df6fb080f276e510ac0ee4edf0b1afdde13a69924fbf73c73501f",
+      "6f43aa11313c3f6e49a926cfc49b75da6e6e2a873307671b291c5c15b1a921c5",
+      "52ed86c8e010c3d111564bfd843c8ac795b0dbf42037689e53ba6a6b9a657d81",
+      "e8d775e25a7c148b7aa8a49088e9b5ca01c4f55d16e56c47ce8131c771f640fe",
+      "38b97e6e1668da89f1ee41aef5e0bac317439b4c3956bdab35652a0041eac26d"
+    ],
+    "released_source_sha256": "3ff449f2dad3ba0cbbd74b61feef4df77213876958bdc7887a1a27f895825aff"
+  },
+  "models": {
+    "exposition": [
+      "gpt-6.3-astra",
+      "gpt-6.2-sol"
+    ],
+    "formalization": [
+      "gpt-6.3-astra",
+      "gpt-6.2-sol"
+    ],
+    "research": [
+      "gpt-6.3-astra",
+      "gpt-6.2-sol"
+    ],
+    "review": "gpt-6.2-sol"
+  },
+  "problem": "FRL-317",
+  "question_source_pdf_sha256": "65a89ba79651ab0852030ecd23e0c3acb6b4db265e1a6e493fa76fe1c4e30410",
+  "research": [
+    {
+      "commit": "d5cf7953f44f30b429f54d3539130a74788f1ce4",
+      "file_sha256": "f73a925230a5c48afd442125489c55d42d5f1a8441057e9511787f4ec38418d8",
+      "recorded_utc": "2026-12-22T04:08:52+00:00",
+      "stage": "archived revision 1"
+    },
+    {
+      "stage": "allocation control",
+      "work": "Use the positive sampling floor and variance concentration on all eligible prefixes to bound a fixed allocation error."
+    },
+    {
+      "stage": "local exponent",
+      "work": "Compare means over deterministic terminal splits. Absorb the number of splits after fixing the gap."
+    },
+    {
+      "stage": "uniform tail ratio",
+      "work": "Use conditional Gaussianity under variance-driven allocation. Control the squared count fluctuation by maximal inequalities and deterministic averaging."
+    }
+  ],
+  "review": [
+    {
+      "assessment": "The final bound uses two initial observations of each arm, fixed reciprocal variance bounds, the empirical variance with divisor k and a comparison of ordinary averages.",
+      "date": "2026-12-22",
+      "limitations": "The iterated limit takes the budget to infinity at each fixed gap. The clipped policy need only track the target inside the fixed interval.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "statement"
+    },
+    {
+      "assessment": "The review traced the sample-average question to the early preprint and checked the later four-pull formulation. Wu and Zhou supply the conditional mean law and lower bound on error.",
+      "date": "2026-12-22",
+      "limitations": "The search covered primary sources, current preprints and indexed formal and model-generated results. Unpublished or differently named work may be missing. Priority is unconfirmed.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "earlier work"
+    },
+    {
+      "assessment": "A separate session reconstructed the 105,064-byte proof from 17 parts and reproduced all eight target comparisons and axiom reports.",
+      "date": "2026-12-22",
+      "limitations": "The verifier used the same pinned compiler and shared prebuilt dependencies. Human assessment of the mathematical interpretation is pending.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "independent replay"
+    },
+    {
+      "assessment": "The readers checked the concentration argument, the conversion to the iterated lower limit, the relative-error theorem for small gaps, and the exercise about conditioning.",
+      "date": "2026-12-22",
+      "limitations": "The stronger comparison is written mathematics. The formal bound assumes fixed-prefix moment and product laws and the conditional assignment identity.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "mathematics and teaching"
+    }
+  ],
+  "version": 1
+}

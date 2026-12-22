@@ -4,7 +4,7 @@
 
 Edition 2026.14 · Reviewed 22 Dec 2026
 
-The 334 questions come from the reinforcement learning literature. **304** have no listed answer, **20** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **7** have a preprint claim awaiting proof review. The original question files preserve the literature review at the time of each revision.
+The 334 questions come from the reinforcement learning literature. **301** have no listed answer, **23** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **7** have a preprint claim awaiting proof review. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -120,6 +120,12 @@ No. In a six-state example, the best action changes at every step. After three u
 
 [One-pager](solutions/FRL-194/v1/summary.md) · [Paper](solutions/FRL-194/v1/manuscript.md) · [Lean](solutions/FRL-194/v1/lean/Solution.lean) · [Prior work](solutions/FRL-194/v1/review/literature.md)
 
+[**FRL-202 · The value of a second well-sampled arm**](solutions/FRL-202/v1/) · Proof
+
+Two tests on expected arm counts give the minimax loss up to logarithmic factors. With two winners among three arms, shifting samples between the two most common arms can turn a vanishing loss into a permanent error.
+
+[One-pager](solutions/FRL-202/v1/summary.md) · [Paper](solutions/FRL-202/v1/manuscript.md) · [Lean](solutions/FRL-202/v1/lean/Solution.lean) · [Prior work](solutions/FRL-202/v1/review/literature.md)
+
 [**FRL-275 · When hindsight training forgets a goal**](solutions/FRL-275/v1/) · Disproof
 
 No. With arbitrarily small transition noise, every accumulation point of the policy chooses the wrong switch at one command. At zero noise the agent learns the right switch in one update. The average score from the original starts still approaches the optimum.
@@ -131,6 +137,18 @@ No. With arbitrarily small transition noise, every accumulation point of the pol
 Yes. With known positive invariant weights, a singular value gap and enough independent samples per state, the sampling penalty need only compare neighbors. In a corridor, this can replace an exponential factor by a constant.
 
 [One-pager](solutions/FRL-276/v1/summary.md) · [Paper](solutions/FRL-276/v1/manuscript.md) · [Lean](solutions/FRL-276/v1/lean/Solution.lean) · [Prior work](solutions/FRL-276/v1/review/literature.md)
+
+[**FRL-316 · When LUCB1 has a polynomial stopping tail**](solutions/FRL-316/v1/) · Disproof
+
+No. With one 75% coin and two fair coins, the stopping time has a polynomial tail. Lower one fair coin’s chance of heads to 49% and the tail eventually falls exponentially.
+
+[One-pager](solutions/FRL-316/v1/summary.md) · [Paper](solutions/FRL-316/v1/manuscript.md) · [Lean](solutions/FRL-316/v1/lean/Solution.lean) · [Prior work](solutions/FRL-316/v1/review/literature.md)
+
+[**FRL-317 · Ordinary averages after adaptive Neyman allocation**](solutions/FRL-317/v1/) · Proof
+
+Yes. With two Gaussian arms and fixed variance bounds, clipped Neyman allocation and ordinary sample means attain the local error exponent of an allocation that knows both variances.
+
+[One-pager](solutions/FRL-317/v1/summary.md) · [Paper](solutions/FRL-317/v1/manuscript.md) · [Lean](solutions/FRL-317/v1/lean/Solution.lean) · [Prior work](solutions/FRL-317/v1/review/literature.md)
 
 **Model design** · OpenAI (GPT-6.3 Astra, GPT-6.2 Sol)
 
@@ -357,7 +375,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-199](questions/FRL-199/v1/) | [Can linear-time learning attain square-root regret with average rewards?](questions/FRL-199/v1/) | Learning theory | Open question |
 | [FRL-200](questions/FRL-200/v1/) | [Can an efficient learner gather evidence for a near-optimal policy at the best rate?](questions/FRL-200/v1/) | Exploration | Open question |
 | [FRL-201](questions/FRL-201/v1/) | [Can learning from trajectory comparisons avoid the extra horizon cost?](questions/FRL-201/v1/) | Learning theory | Open question |
-| [FRL-202](questions/FRL-202/v1/) | [How much do many optimal actions help when the data are uneven?](questions/FRL-202/v1/) | Learning theory | Open question |
+| [FRL-202](questions/FRL-202/v1/) | [How much do many optimal actions help when the data are uneven?](questions/FRL-202/v1/) | Learning theory | [Lean submission](solutions/FRL-202/v1/) |
 | [FRL-203](questions/FRL-203/v1/) | [How much can extra responses reduce the data needed to match several rewards at once?](questions/FRL-203/v1/) | Imitation learning | Open question |
 | [FRL-204](questions/FRL-204/v1/) | [Does an arbitrary start make the next state harder to predict?](questions/FRL-204/v1/) | Markov chains | Open question |
 | [FRL-205](questions/FRL-205/v1/) | [Must a uniquely ergodic filter have a rank-one observation limit?](questions/FRL-205/v1/) | Markov chains | Open question |
@@ -471,8 +489,8 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-313](questions/FRL-313/v1/) | [Can a learner eliminate a few actions with optimal cumulative regret?](questions/FRL-313/v1/) | Exploration | Conjecture |
 | [FRL-314](questions/FRL-314/v1/) | [Can adaptive sampling universally beat equal allocation with three or more Bernoulli arms?](questions/FRL-314/v1/) | Exploration | Open question |
 | [FRL-315](questions/FRL-315/v1/) | [Can a fixed-budget best-arm learner match its optimal rate uniformly across instances?](questions/FRL-315/v1/) | Exploration | Open question |
-| [FRL-316](questions/FRL-316/v1/) | [Does the original LUCB1 stopping time have an exponential tail?](questions/FRL-316/v1/) | Exploration | Open question |
-| [FRL-317](questions/FRL-317/v1/) | [Can comparing ordinary sample means match the local optimal error exponent?](questions/FRL-317/v1/) | Exploration | Conjecture |
+| [FRL-316](questions/FRL-316/v1/) | [Does the original LUCB1 stopping time have an exponential tail?](questions/FRL-316/v1/) | Exploration | [Lean submission](solutions/FRL-316/v1/) |
+| [FRL-317](questions/FRL-317/v1/) | [Can comparing ordinary sample means match the local optimal error exponent?](questions/FRL-317/v1/) | Exploration | [Lean submission](solutions/FRL-317/v1/) |
 | [FRL-318](questions/FRL-318/v1/) | [What is the exact regret-tail exponent for bounded nonparametric bandits?](questions/FRL-318/v1/) | Learning theory | Open question |
 | [FRL-319](questions/FRL-319/v1/) | [Does nested UCB keep logarithmic regret with three or more hidden arm types?](questions/FRL-319/v1/) | Exploration | Open question |
 | [FRL-320](questions/FRL-320/v1/) | [Does full-count Maillard sampling attain optimal regret for exponential rewards?](questions/FRL-320/v1/) | Exploration | Open question |

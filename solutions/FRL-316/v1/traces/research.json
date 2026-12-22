@@ -1,0 +1,112 @@
+{
+  "articles": {
+    "exercise.md": "b682b8db830f8b3095b273394eff710f03e15bab064bc72cdee13b196817f244",
+    "manuscript.md": "73cf8a40ea8ca6978dcb4bd978c5bb30d6ce733df52c2f3d046a955b37f55ff6",
+    "review/literature.md": "16441b1cb15dac5658073029abb2716807b362f3863f7659343f24d322cb7360",
+    "review/scope.md": "aa4a8e3c4f0d2b52361ebdbf9025c3654baf32e5ffe8efc90f715d728242dd48",
+    "summary.md": "6f5bf122d016aba88b504f89eb469d2e04e2c57e36cdd9da3b8c831e449a9ad6"
+  },
+  "catalogue_sources_sha256": {
+    "confidencebudget": "1d083d52192aa6e3ba862c04d75d9f69b9bbb98ce8f87d720268b0085e6b5e58",
+    "loosebrake": "3d0bfed97b2cba9e70c6f9dd2d18835248ef61b8cc01d45277daae1107a159d5",
+    "lucboriginal": "bf010c2b3236fe9c1903d6963e27cbaf9a2fc876cde14303a3137c707ec3cb03"
+  },
+  "coverage": "Model-generated research on a question selected by this project. Lean proves the finite counterexample. The manuscript identifies its Bernoulli interpretation and also proves the general classification and exponent in writing. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Separate AI verifier, isolated copy, pinned compiler and shared prebuilt imports. All 7 axiom reports matched.",
+      "source_sha256": "90fef76d4295589b43c732adc33152f5fd5e970e97a36203b571b86d9df2940d"
+    },
+    "inputs": [
+      "1097da7e4f90e550393fed64397117211538bf687c84040f272932c848c6a08f",
+      "d0bff2daf39783bbbf9e54bb7511c5536d822ba1dff62c53e29e8536a5890cbc",
+      "5cc8ec0423fcfcec69122082055b226d2a7aaea97c4d96b74fa2ccde6e9ebabe",
+      "dee2d869d78a0985640be703fba80ca127b7d141c52e45182db32eb06b3e0909",
+      "06bd79517bfd6f0f3300df1c5f3312e952df6c066207cd1b91243a70a217507c",
+      "b37290ac4f9b81a03fd02b715fbb9a17de9b9f3337a52e66e8608b4f867626fd",
+      "f6f9da4f128b132cb691105dfd6a118bfb7583b4e131f4864002ece76ccecfe8",
+      "0d3b7b09ecdd6e9e7d2b5768fff66f8d35196e9704af8d0b88c61f5188628d3a"
+    ],
+    "released_source_sha256": "90fef76d4295589b43c732adc33152f5fd5e970e97a36203b571b86d9df2940d"
+  },
+  "models": {
+    "exposition": [
+      "gpt-6.3-astra",
+      "gpt-6.2-sol"
+    ],
+    "formalization": [
+      "gpt-6.3-astra",
+      "gpt-6.2-sol"
+    ],
+    "research": [
+      "gpt-6.3-astra",
+      "gpt-6.2-sol"
+    ],
+    "review": "gpt-6.2-sol"
+  },
+  "problem": "FRL-316",
+  "question_source_pdf_sha256": "3d0bfed97b2cba9e70c6f9dd2d18835248ef61b8cc01d45277daae1107a159d5",
+  "research": [
+    {
+      "commit": "d5cf7953f44f30b429f54d3539130a74788f1ce4",
+      "file_sha256": "4b7b2563a71f80c3066809f091a36a5691b07cc8792137f009f17b6c75fcfaf9",
+      "recorded_utc": "2026-12-22T04:08:52+00:00",
+      "stage": "archived revision 1"
+    },
+    {
+      "stage": "round clock",
+      "work": "Identify how many early failures can keep the best arm behind two fair competitors until a late round."
+    },
+    {
+      "stage": "finite counting",
+      "work": "Use balanced words to lower-bound the mass of traces that survive. Compare that mass with every logarithmically weakened exponential."
+    },
+    {
+      "stage": "decay rate",
+      "work": "Use a late heavily sampled pair and tilted reward laws to identify the exact logarithmic tail power in the Bernoulli model."
+    }
+  ],
+  "review": [
+    {
+      "assessment": "The counterexample uses the original paired-pull clock, strict separation rule, zero slack, one best arm and an allowed tie between inferior means.",
+      "date": "2026-12-22",
+      "limitations": "A different radius, stopping test or restart scheme can change the result.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "statement"
+    },
+    {
+      "assessment": "Prior UCB work gives the logarithmic exclusion mechanism and analogous pull-count exponents. Top Two and a related LUCB rule exhibit the danger from ties. The present theorem treats the stopping time of the original LUCB1 rule.",
+      "date": "2026-12-22",
+      "limitations": "The search covered primary sources, current preprints and indexed formal and model-generated results. Unpublished or differently named work may be missing. Priority is unconfirmed.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "earlier work"
+    },
+    {
+      "assessment": "A separate session reconstructed the exact 44,607-byte file from eight parts and reproduced seven target comparisons and axiom reports.",
+      "date": "2026-12-22",
+      "limitations": "The verifier used the same pinned compiler and shared prebuilt dependencies. Human assessment of the mathematical interpretation is pending.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "independent replay"
+    },
+    {
+      "assessment": "The readers checked the finite counting construction, the exponential branch, both inequalities for the polynomial exponent and the lesson on confidence radii.",
+      "date": "2026-12-22",
+      "limitations": "The identification of fair words with Bernoulli prefixes and the general classification are written mathematics. The seven targets establish the negative answer for a specific instance.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "mathematics and teaching"
+    }
+  ],
+  "version": 1
+}

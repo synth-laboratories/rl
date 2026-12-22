@@ -559,6 +559,37 @@
   },
   {
     "authorship": "model-generated",
+    "checked_declarations": 3,
+    "claim": "Two tests on expected arm counts give the minimax loss up to logarithmic factors. With two winners among three arms, shifting samples between the two most common arms can turn a vanishing loss into a permanent error.",
+    "comparison": "The learner knows the logging probabilities and the exact number of inferior arms. Lean checks both minimax bounds under common independent sub-Gaussian noise. The paper also gives explicit three-arm examples.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "OpenAI (GPT-6.3 Astra, GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-22",
+    "directory": "solutions/FRL-202/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-202",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-202/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "27f98c3fc084656d83176aa2ea4fbcaada89b809b47340ba90920429041b1baf",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "c8abbddedda8fdd4b9b01951f9c33ea4f6e9e8aff79def584153b0cae3b03b98",
+    "theorem": "FrontierRL.Offline.Certificate.checkedMinimaxCharacterization",
+    "title": "The value of a second well-sampled arm",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Proof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
     "checked_declarations": 14,
     "claim": "No. With arbitrarily small transition noise, every accumulation point of the policy chooses the wrong switch at one command. At zero noise the agent learns the right switch in one update. The average score from the original starts still approaches the optimum.",
     "comparison": "Lean checks every limiting policy, the time scale of forgetting and the exact effect of starting more episodes at that command. The theorem concerns exact population updates with all segments relabeled by their achieved goal.",
@@ -615,6 +646,68 @@
     "source_sha256": "74dd06fedecb125d1d0c9a3e45c759e2d1bb5c43412b1ce7e84db7d9ebfba2e6",
     "theorem": "FrontierRL.Successor.Certificate.checkedHighProbabilityReduction",
     "title": "Local sampling bounds for truncated successor representations",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Proof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 7,
+    "claim": "No. With one 75% coin and two fair coins, the stopping time has a polynomial tail. Lower one fair coin’s chance of heads to 49% and the tail eventually falls exponentially.",
+    "comparison": "Lean checks the three-arm counterexample. The written proof classifies unique-best Bernoulli instances with zero slack and gives the polynomial exponent. Earlier work identified related traps and UCB tail exponents.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "OpenAI (GPT-6.3 Astra, GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-22",
+    "directory": "solutions/FRL-316/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-316",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-316/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "4b7b2563a71f80c3066809f091a36a5691b07cc8792137f009f17b6c75fcfaf9",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "90fef76d4295589b43c732adc33152f5fd5e970e97a36203b571b86d9df2940d",
+    "theorem": "FrontierRL.LUCB316.Certificate.checkedCounterexample",
+    "title": "When LUCB1 has a polynomial stopping tail",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Disproof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 8,
+    "claim": "Yes. With two Gaussian arms and fixed variance bounds, clipped Neyman allocation and ordinary sample means attain the local error exponent of an allocation that knows both variances.",
+    "comparison": "Lean derives the local bound from the Gaussian prefix laws and the conditional sampling rule. The paper verifies these inputs and gives a stronger comparison at every budget using Wu and Zhou’s conditional law.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "OpenAI (GPT-6.3 Astra, GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-22",
+    "directory": "solutions/FRL-317/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-317",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-317/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "f73a925230a5c48afd442125489c55d42d5f1a8441057e9511787f4ec38418d8",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "3ff449f2dad3ba0cbbd74b61feef4df77213876958bdc7887a1a27f895825aff",
+    "theorem": "FrontierRL.Neyman317.Certificate.checkedLocalOptimalRecommendationRate",
+    "title": "Ordinary averages after adaptive Neyman allocation",
     "trace_coverage": "Stage records with redactions",
     "verdict": "Proof",
     "version": 1
