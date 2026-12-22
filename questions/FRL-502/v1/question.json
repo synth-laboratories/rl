@@ -1,0 +1,167 @@
+{
+  "context": {
+    "label": "Original question · June 2021 preprint, p. 11",
+    "url": "https://arxiv.org/pdf/2106.06926v1#page=11"
+  },
+  "edition": "2026.18",
+  "posed": "2021-06-13",
+  "question": {
+    "boundary": "The formulation fixes the empirical penalized critic and exponential actor update and permits any positive constant tuning chosen before seeing the batch. Results using fresh batches, an additional realized density-ratio class, a constrained version-space critic, a separately bounded actor complexity or a linear representation cover different models. The policy-iteration budget is a bound on the number of rounds with exact minimization, with generic loss-minimization costs left unmodeled.",
+    "id": "FRL-502",
+    "lead": "An offline learner that searches a fixed set of policies can make its error shrink as the inverse square root of the sample size. Can pessimistic soft policy iteration keep that rate when it uses the same data to generate new policies and evaluate them?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>Pr</mi><mo>⁡</mo></mrow><msub><mi>D</mi><mi>n</mi></msub></munder><mtext> ⁣</mtext><mrow><mo fence=\"true\">[</mo><mi>J</mi><mo stretchy=\"false\">(</mo><msup><mi>π</mi><mo>∗</mo></msup><mo stretchy=\"false\">)</mo><mo>−</mo><mi>J</mi><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>π</mi><mo>ˉ</mo></mover><mo stretchy=\"false\">)</mo><mo>≤</mo><msub><mi>K</mi><mrow><mi>γ</mi><mo separator=\"true\">,</mo><mi>C</mi></mrow></msub><mtext> </mtext><mfrac><mrow><msup><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>p</mi></msup><mo stretchy=\"false\">(</mo><mn>2</mn><mi>n</mi><mi mathvariant=\"normal\">∣</mi><mi>F</mi><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"normal\">∣</mi><mi>A</mi><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo></mrow><msqrt><mi>n</mi></msqrt></mfrac><mo fence=\"true\">]</mo></mrow><mo>≥</mo><mn>1</mn><mo>−</mo><mi>δ</mi></mrow><annotation encoding=\"application/x-tex\">\\Pr_{D_n}\\!\\left[J(\\pi^*)-J(\\bar\\pi)\\le K_{\\gamma,C}\\,\\frac{\\log^p(2n|F||A|/\\delta)}{\\sqrt n}\\right]\\ge 1-\\delta</annotation></semantics></math>",
+    "meaning": "Do there exist a universal finite exponent p≥0, positive finite constants K depending only on γ and C, and choices of T, η and λ depending only on n, δ, γ, C, |F| and |A|, with T bounded by a polynomial in n, log(2|F|), log(2|A|) and log(1/δ) for fixed γ,C, such that for every n≥2, δ in (0,1/2) and every instance satisfying the hypotheses for those choices, the displayed bound holds? The probability is over D and J(π̄) includes the mixture randomization. The bound must be uniform in the number of states, the function class and its order, the unknown MDP and the unknown data law. The 2021 authors posed the broader sample-complexity gap, and Brandfonbrener et al. asked about the sample exponent again in 2022. The displayed rate is an editorial sharpening in the exact finite-class setting. It isolates the statistical exponent at fixed discount and coverage, requires polylogarithmic dependence on class sizes, allows retuning both constants before sampling, and bounds the number of policy-improvement rounds. The residual conditions are the zero-error case of Assumptions 1–2 of Xie et al.",
+    "page": 10,
+    "paper": "bellmanpessimism",
+    "progress": [
+      {
+        "id": "FRL-502-E1",
+        "note": "Constrained version-space search has a square-root statistical exponent, with the logarithms of both the function and candidate policy class sizes in its bound. Corollary 5 gives the regularized iterative PSPI algorithm a fifth-root bound under the general induced-class analysis and the authors’ prescribed tuning.",
+        "page": 6,
+        "paper": "bellmanpessimism",
+        "where": "Corollary 2 on p. 6, Theorem 4.1 on p. 9 and Corollary 5 on p. 10"
+      },
+      {
+        "id": "FRL-502-E2",
+        "note": "The authors compare return-conditioned supervised learning against Xie et al.’s practical and information-theoretic methods and explicitly ask whether the practical method’s sample exponent is tight.",
+        "page": 7,
+        "paper": "rcslcomparison",
+        "where": "Section 5.1, final paragraph"
+      },
+      {
+        "id": "FRL-502-E3",
+        "note": "A related relative-pessimism actor-critic gives a cube-root statistical term for a controlled-complexity policy class, with optimization regret separate. Its constrained-critic variant is discussed as attaining a square-root statistical term.",
+        "page": 5,
+        "paper": "atac",
+        "where": "Theorem 5 on p. 5 and comparison on p. 6"
+      },
+      {
+        "id": "FRL-502-E4",
+        "note": "A-Crab gives a square-root statistical rate using marginalized importance weighting and a realized ratio class. Its Proposition 4.1 gives a cube-root lower bound for the distinct ATAC objective with specified tuning and a stochastic-reward example.",
+        "page": 8,
+        "paper": "weightedactor",
+        "where": "Theorem 1 and Proposition 4.1 on p. 9"
+      },
+      {
+        "id": "FRL-502-E5",
+        "note": "A related regularized episodic actor-critic obtains a square-root statistical rate when induced policy entropy is controlled up to logarithms in the iteration count. In the general finite-class comparison it improves a fifth-root rate to a fourth-root rate. The upper bounds retain the induced policy complexity, and the authors expect extensions to discounted models.",
+        "page": 14,
+        "paper": "offlinero",
+        "where": "Theorem 2 on p. 11, Proposition 1 on p. 13, comparison on p. 14 and Section 4.3 on p. 15"
+      },
+      {
+        "id": "FRL-502-E6",
+        "note": "The authors extend the actor-side regret rate to large action spaces. An assumed efficient pessimistic critic oracle controls the value-estimation errors separately.",
+        "page": 4,
+        "paper": "paramactor",
+        "where": "Section 3, Assumption 2 on p. 3 and Theorem 1 on p. 4, Appendix B.1 pp. 15–16"
+      }
+    ],
+    "related": [
+      "FRL-018",
+      "FRL-082",
+      "FRL-147",
+      "FRL-225"
+    ],
+    "revision": 1,
+    "setup": "Consider a discounted MDP with finite state and action spaces S and A, at least two actions, known initial state s₀, deterministic rewards R(s,a) in [0,1], unknown transition kernel P, and discount γ in (0,1). Write Vmax=1/(1−γ), J(π)=Eπ[Σₕ≥₀ γʰR(Sₕ,Aₕ)] starting from s₀, and dπ(s,a)=(1−γ)Σₕ≥₀ γʰ Prπ(Sₕ=s,Aₕ=a) for stationary π. Let Tπf(s,a)=R(s,a)+γ E[f(S′,A′)|s,a], where S′ is drawn from P given (s,a) and A′ from π given S′. The only data D are n i.i.d. tuples (s,a,r,s′) with (s,a)∼μ for an unknown law μ, r=R(s,a) and s′∼P(·|s,a). Fix a known bound C≥1 and a nonempty ordered finite class F of functions on S×A taking values in [0,Vmax]. Suppose an optimal stationary policy π* satisfies dπ*(s,a)≤Cμ(s,a) for all (s,a). Before observing D choose a positive integer T and positive constants η and λ. Let Π consist exactly of π*, the uniform policy and the policies proportional at each state to exp(η Σᵢ fᵢ(s,a)) for all sequences of one through T functions fᵢ in F. For every π in Π there exists one f in F with f=Tπf almost everywhere under μ and every dπ′ for π′ in Π. For every π in Π and f in F there exists g in F with g=Tπf almost everywhere under μ. Put L(g,f,π)=(1/n)Σ_{(s,a,r,s′)∈D}[g(s,a)−r−γ Σᵦ π(b|s′)f(s′,b)]², counting repeated samples. Put E(f,π)=L(f,f,π)−min_{g∈F} L(g,f,π). Run Algorithm 1 from the uniform π₁. For t=1,…,T, let fₜ be the first minimizer in the supplied order on F of Σₐπₜ(a|s₀)f(s₀,a)+λE(f,πₜ). Then update πₜ₊₁(a|s)=πₜ(a|s)exp(ηfₜ(s,a))/Σᵦπₜ(b|s)exp(ηfₜ(s,b)). Keep λ and η fixed throughout the run. Return π̄ as the uniform mixture of π₁,…,π_T, sampling the index once per trajectory. The comparator π* is unknown to the learner.",
+    "status": "Open question",
+    "tex": "\\Pr_{D_n}\\!\\left[J(\\pi^*)-J(\\bar\\pi)\\le K_{\\gamma,C}\\,\\frac{\\log^p(2n|F||A|/\\delta)}{\\sqrt n}\\right]\\ge 1-\\delta",
+    "title": "Can pessimistic soft policy iteration reach a square-root rate?",
+    "topic": "Learning theory",
+    "where": "Section 5, first future-work question, referring to Algorithm 1 and Corollary 5",
+    "year": 2021
+  },
+  "source_versions": {
+    "atac": "2022-07",
+    "bellmanpessimism": "2023-10-23",
+    "offlinero": "2024-02-06",
+    "paramactor": "2026-11-10",
+    "rcslcomparison": "2023-01-11",
+    "weightedactor": "2023-10-09"
+  },
+  "sources": {
+    "atac": {
+      "authors": [
+        "Ching-An Cheng",
+        "Tengyang Xie",
+        "Nan Jiang",
+        "Alekh Agarwal"
+      ],
+      "edition": "ICML 2022",
+      "pages": 27,
+      "sha256": "d6dd5059b2bd1865212602f1e1e9235d5f4b331e8682933cd445635079771c38",
+      "title": "Adversarially Trained Actor Critic for Offline Reinforcement Learning",
+      "url": "https://proceedings.mlr.press/v162/cheng22b/cheng22b.pdf",
+      "year": 2022
+    },
+    "bellmanpessimism": {
+      "authors": [
+        "Tengyang Xie",
+        "Ching-An Cheng",
+        "Nan Jiang",
+        "Paul Mineiro",
+        "Alekh Agarwal"
+      ],
+      "edition": "arXiv 2106.06926v6, corrected NeurIPS 2021 paper",
+      "pages": 38,
+      "sha256": "67a55961b704ac995e9c422f6b9e6d1b9da499faa410d92a25ef075a028d0498",
+      "title": "Bellman-consistent Pessimism for Offline Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2106.06926v6",
+      "year": 2023
+    },
+    "offlinero": {
+      "authors": [
+        "Thanh Nguyen-Tang",
+        "Raman Arora"
+      ],
+      "edition": "arXiv 2401.03301v2, extended NeurIPS 2023 paper",
+      "pages": 54,
+      "sha256": "3c94126dd2d16715af9c801ce934ac686b80b29f6d58abdde9e446a197bdfb02",
+      "title": "On Sample-Efficient Offline Reinforcement Learning: Data Diversity, Posterior Sampling, and Beyond",
+      "url": "https://arxiv.org/pdf/2401.03301v2",
+      "year": 2024
+    },
+    "paramactor": {
+      "authors": [
+        "Xiang Li",
+        "Yuheng Zhang",
+        "Nan Jiang"
+      ],
+      "edition": "arXiv 2602.23811v6",
+      "pages": 38,
+      "sha256": "e03b2a8584a858c2339f398f8c9a20e47dd81d202eb2eea2f24a369b094168e5",
+      "title": "Beyond State-Wise Mirror Descent: Offline Policy Optimization with Parametric Policies",
+      "url": "https://arxiv.org/pdf/2602.23811v6",
+      "year": 2026
+    },
+    "rcslcomparison": {
+      "authors": [
+        "David Brandfonbrener",
+        "Alberto Bietti",
+        "Jacob Buckman",
+        "Romain Laroche",
+        "Joan Bruna"
+      ],
+      "edition": "arXiv 2206.01079v3, NeurIPS 2022",
+      "pages": 21,
+      "sha256": "04ebaca26b62d8886a56449f5fd2342c762b5f5a548a58db7eefdb554639f934",
+      "title": "When does return-conditioned supervised learning work for offline reinforcement learning?",
+      "url": "https://arxiv.org/pdf/2206.01079v3",
+      "year": 2023
+    },
+    "weightedactor": {
+      "authors": [
+        "Hanlin Zhu",
+        "Paria Rashidinejad",
+        "Jiantao Jiao"
+      ],
+      "edition": "arXiv 2301.12714v2, NeurIPS 2023",
+      "pages": 24,
+      "sha256": "ec36bb0ee39467011d4a33968d44e0dac3aa8f4239ca02547590f259224e5082",
+      "title": "Importance Weighted Actor-Critic for Optimal Conservative Offline Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2301.12714v2",
+      "year": 2023
+    }
+  }
+}

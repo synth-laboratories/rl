@@ -1,0 +1,157 @@
+{
+  "edition": "2026.18",
+  "posed": "2025-06-30",
+  "question": {
+    "boundary": "The finite list describes whole transition kernels and may couple uncertainty across states. The choice remains fixed for the run. The task concerns a known family and unbounded-horizon planning. A finite precision promise, a fixed known prior, or arbitrary continuous polytopes changes the decision problem.",
+    "id": "FRL-506",
+    "lead": "A controller must cope with one of several possible worlds. It sees the states but has to infer which transition rules apply. Can we decide whether the supremum of its worst-case success probability reaches a specified threshold?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>V</mi><mrow><mi mathvariant=\"normal\">u</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">i</mi></mrow></msub><mo>=</mo><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mi>σ</mi></munder><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mi>e</mi><mo>∈</mo><mi>E</mi></mrow></munder><munderover><mrow><mi>Pr</mi><mo>⁡</mo></mrow><mrow><msub><mi>P</mi><mi>e</mi></msub><mo separator=\"true\">,</mo><msub><mi>s</mi><mn>0</mn></msub></mrow><mi>σ</mi></munderover><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">Ω</mi><mo stretchy=\"false\">)</mo><mtext>  </mtext><mo>≥</mo><mtext>  </mtext><mi>λ</mi></mrow><annotation encoding=\"application/x-tex\">V_{\\mathrm{uni}}=\\sup_{\\sigma}\\min_{e\\in E}\\Pr^{\\sigma}_{P_e,s_0}(\\Omega)\\;\\ge\\;\\lambda</annotation></semantics></math>",
+    "meaning": "Does a single algorithm halt on every finite rational input and decide this inequality correctly, including equality? The supremum definition selects the exact value comparison, which can differ from asking about existence of a strategy that attains the threshold. Explicit rational inputs and actions available at every state fix the finite encoding. The policy must be common across all hidden levels.",
+    "page": 16,
+    "paper": "memdpparity",
+    "progress": [
+      {
+        "id": "FRL-506-E1",
+        "note": "The founding two-environment model has a decidable reachability gap problem with environment-specific thresholds. That gap problem is already NP-hard.",
+        "page": 11,
+        "paper": "memdporigin",
+        "where": "Theorems 16 and 17"
+      },
+      {
+        "id": "FRL-506-E2",
+        "note": "Limit-sure parity winning is PSPACE-complete and polynomial-time solvable with a fixed number of environments. The quantitative gap problem admits a double-exponential-space algorithm.",
+        "page": 13,
+        "paper": "memdpparity",
+        "where": "Theorem 13 and Theorem 17, p. 16"
+      },
+      {
+        "id": "FRL-506-E3",
+        "note": "The universal parity value equals the infimum of prior values over all distributions on the environments. The gap problem is in EXPSPACE for binary transition probabilities and in PSPACE for unary probabilities.",
+        "page": 10,
+        "paper": "priors",
+        "where": "Theorem 11 and Theorem 15, p. 11"
+      },
+      {
+        "id": "FRL-506-E4",
+        "note": "Exact and approximate finite-horizon threshold problems are PSPACE-complete for multi-environment POMDPs under the paper's input conventions.",
+        "page": 7,
+        "paper": "binaryhorizon",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-506-E5",
+        "note": "Raskin also flags exact comparison for the simpler reachability objective. The survey writes strategies on state histories. Our convention follows the original parity paper and lets the controller recall its own actions.",
+        "page": 7,
+        "paper": "memdp",
+        "where": "Section 2.5, Problem 9 on pp. 6–7 and Section 3.3, p. 10"
+      },
+      {
+        "id": "FRL-506-E6",
+        "note": "Exact static robust reachability and parity thresholds are already undecidable for general nonrectangular rational polytopes. The hardness uses a continuum of transition kernels with coupled probabilities. Here the input lists finitely many individual kernels.",
+        "page": 39,
+        "paper": "robustpolytope",
+        "where": "Corollary 46 and Lemma 36, p. 33"
+      }
+    ],
+    "related": [
+      "FRL-017",
+      "FRL-207",
+      "FRL-244",
+      "FRL-420"
+    ],
+    "revision": 1,
+    "setup": "The input gives a finite nonempty state space S, a finite nonempty action set A, a starting state s₀ and a finite nonempty list E of transition kernels Pₑ on the same states and actions. Every transition probability is rational. An adversary selects a single e before play, without revealing it to the controller, and the kernel stays fixed throughout the infinite run. A common randomized strategy σ can use the entire history of observed states and its own past actions in sequence. No finite memory restriction is imposed. A priority function p assigns each state a nonnegative integer. The run satisfies the parity objective Ω if the smallest priority occurring infinitely often is even. The input also supplies a rational threshold λ in [0,1].",
+    "status": "Open question",
+    "tex": "V_{\\mathrm{uni}}=\\sup_{\\sigma}\\min_{e\\in E}\\Pr^{\\sigma}_{P_e,s_0}(\\Omega)\\;\\ge\\;\\lambda",
+    "title": "Can we decide the exact worst-case value across hidden environments?",
+    "topic": "Planning",
+    "where": "Section 5, final paragraph after Theorem 17, with the definition of value on p. 2 and strategy and objective definitions on pp. 4–6",
+    "year": 2025
+  },
+  "source_versions": {
+    "binaryhorizon": "2026-11-13",
+    "memdp": "2026-08-24",
+    "memdporigin": "2014-12",
+    "memdpparity": "2025-06-30",
+    "priors": "2026-07",
+    "robustpolytope": "2026-12-14"
+  },
+  "sources": {
+    "binaryhorizon": {
+      "authors": [
+        "Léonard Brice",
+        "Filip Cano",
+        "Krishnendu Chatterjee",
+        "Thomas A. Henzinger",
+        "Stefanie Muroya"
+      ],
+      "edition": "NeurIPS 2026 · arXiv 2605.07537v2",
+      "pages": 33,
+      "sha256": "53b58c01b8ea41c6e44e08281a4450afe71f62f713d718b39c831b1d57829550",
+      "title": "Multi-Environment POMDPs with Finite-Horizon Objectives",
+      "url": "https://arxiv.org/pdf/2605.07537v2",
+      "year": 2026
+    },
+    "memdp": {
+      "authors": [
+        "Jean-François Raskin"
+      ],
+      "edition": "CONCUR · LIPIcs 391",
+      "pages": 17,
+      "sha256": "0e251ecbf29a34927bed1e7c066d412ce7b4c24a9799fabe0a5f73dfa74475ef",
+      "title": "An Introduction to Multi-Environment Markov Decision Processes",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol391-concur2026/LIPIcs.CONCUR.2026.4/LIPIcs.CONCUR.2026.4.pdf",
+      "year": 2026
+    },
+    "memdporigin": {
+      "authors": [
+        "Jean-François Raskin",
+        "Ocan Sankur"
+      ],
+      "edition": "FSTTCS 2014",
+      "pages": 13,
+      "sha256": "d572122d2576510ce852834ce95cbd2555d3b9cd7c88096deeec77c694928ba8",
+      "title": "Multiple-Environment Markov Decision Processes",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol029-fsttcs2014/LIPIcs.FSTTCS.2014.531/LIPIcs.FSTTCS.2014.531.pdf",
+      "year": 2014
+    },
+    "memdpparity": {
+      "authors": [
+        "Krishnendu Chatterjee",
+        "Laurent Doyen",
+        "Jean-François Raskin",
+        "Ocan Sankur"
+      ],
+      "edition": "ICALP 2025",
+      "pages": 17,
+      "sha256": "0eedf80a45c410058f3c6d9e4f37dddd8efaf9afdc435395d6bf2d753ab441cd",
+      "title": "The Value Problem for Multiple-Environment MDPs with Parity Objective",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol334-icalp2025/LIPIcs.ICALP.2025.150/LIPIcs.ICALP.2025.150.pdf",
+      "year": 2025
+    },
+    "priors": {
+      "authors": [
+        "Benjamin Bordais",
+        "Jean-François Raskin"
+      ],
+      "edition": "ICALP · LIPIcs 374",
+      "pages": 15,
+      "sha256": "97a06e5825bc02b3f392d3b2e52fbfdf18ae64c9ad801b95d6e85bfdc76cf72d",
+      "title": "Multi-Environment MDPs with Prior and Universal Semantics",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol374-icalp2026/LIPIcs.ICALP.2026.171/LIPIcs.ICALP.2026.171.pdf",
+      "year": 2026
+    },
+    "robustpolytope": {
+      "authors": [
+        "Marnix Suilen",
+        "Guillermo A. Pérez"
+      ],
+      "edition": "arXiv 2612.22698v1",
+      "pages": 44,
+      "sha256": "bbaa27f0fd061a184546a2e5f7832ebaceed2b24721eb70a0fbe30536b302c80",
+      "title": "The Complete Computational Complexity of Discounted Robust Markov Decision Processes",
+      "url": "https://arxiv.org/pdf/2612.22698v1",
+      "year": 2026
+    }
+  }
+}

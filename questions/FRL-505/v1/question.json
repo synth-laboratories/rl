@@ -1,0 +1,150 @@
+{
+  "context": {
+    "label": "First explicit optimal-rate question · August 2024 preprint, p. 22",
+    "url": "https://arxiv.org/pdf/2303.17765v3#page=22"
+  },
+  "edition": "2026.18",
+  "posed": "2024-08-09",
+  "question": {
+    "boundary": "This is an adjacent statistical representation-learning problem. All tasks are observed as fixed supervised datasets, with no policy-dependent sampling or sequential task selection. The criterion is simultaneous coefficient error over the clean tasks. Computation is unrestricted and estimates for outlier tasks have no accuracy requirement.",
+    "id": "FRL-505",
+    "lead": "Pooling tasks that share a few latent features can improve every task’s estimate. Can this gain survive when some entire datasets are unreliable and the learner does not know which ones?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>t</mi><mo>∈</mo><mi>S</mi></mrow></munder><mi mathvariant=\"normal\">∥</mi><msub><mover accent=\"true\"><mi>β</mi><mo stretchy=\"true\">^</mo></mover><mi>t</mi></msub><mo>−</mo><msub><mi>β</mi><mi>t</mi></msub><msub><mi mathvariant=\"normal\">∥</mi><mn>2</mn></msub><mo>≤</mo><mi>C</mi><mi>min</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence=\"true\">{</mo><msqrt><mfrac><mrow><mi>p</mi><mo>+</mo><mi>log</mi><mo>⁡</mo><mi>T</mi></mrow><mi>n</mi></mfrac></msqrt><mo separator=\"true\">,</mo><msqrt><mfrac><mrow><mi>p</mi><mi>r</mi></mrow><mrow><mi>n</mi><mi>T</mi></mrow></mfrac></msqrt><mo>+</mo><msqrt><mfrac><mrow><mi>r</mi><mo>+</mo><mi>log</mi><mo>⁡</mo><mi>T</mi></mrow><mi>n</mi></mfrac></msqrt><mo fence=\"true\">}</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\max_{t\\in S}\\|\\widehat\\beta_t-\\beta_t\\|_2\\le C\\min\\!\\left\\{\\sqrt{\\frac{p+\\log T}{n}},\\sqrt{\\frac{pr}{nT}}+\\sqrt{\\frac{r+\\log T}{n}}\\right\\}</annotation></semantics></math>",
+    "meaning": "Do absolute constants C₀,C greater than zero and one estimator based on the known quantities and observed data exist such that the displayed inequality holds with probability at least 0.9 on every admissible instance? The probability includes all datasets and any independent estimator randomness. Tian, Gu and Feng identified the ambient-dimension contamination gap in their March 2023 draft and explicitly asked for an optimal-rate method under contamination in August 2024. We restrict their question to exact shared subspaces, Gaussian observations, constant-order signal norms, known rank and contamination bound, and fixed success probability. Theorem 8 and its discussion motivate the rate with an additional εr/√n term. Under the stated εr bound, that term is absorbed up to absolute constants by the individual low-dimensional estimation term.",
+    "page": 22,
+    "paper": "tiangufengrepresentation",
+    "progress": [
+      {
+        "id": "FRL-505-E1",
+        "note": "A robust meta-learning method estimates finitely many regression components from collections of tasks of different sizes and then predicts for a new task. Its model draws clean task coefficients from a discrete mixture of regression vectors.",
+        "page": 3,
+        "paper": "kongmixedregression",
+        "where": "Section 1.1, p. 3, Theorem 1 and Corollary 2.5, pp. 5–6"
+      },
+      {
+        "id": "FRL-505-E2",
+        "note": "The penalized joint estimator gives the minimum of its shared-learning and individual-learning rates. At comparable constant signals its contamination term scales as εr^{3/2}√((p+log T)/n), and its guarantee assumes a smaller contamination regime.",
+        "page": 13,
+        "paper": "tiangufengrepresentation",
+        "where": "Theorem 2 and its discussion, pp. 13–14"
+      },
+      {
+        "id": "FRL-505-E3",
+        "note": "The spectral estimator attains the clean-data benchmark in the exact shared-representation case under its conditions. With a supplied upper bound ε on the outlier fraction, its contamination contribution at comparable constant signals scales as √(rε). Theorem 8 gives lower bounds for the broader inlier model.",
+        "page": 19,
+        "paper": "tiangufengrepresentation",
+        "where": "Theorems 7–8, pp. 19–22"
+      },
+      {
+        "id": "FRL-505-E4",
+        "note": "The robust adaptive spectral estimator improves the contamination dependence on n and permits larger contamination proportions under its assumptions and a spectral signal condition. The inlier coefficient bound includes √(k*/n), where k* is the minimum of r plus an outlier-estimate rank, r+εT, p and T. This rank describes a low-rank component of the matrix of outlier single-task coefficient estimates. In the arbitrary case it can be large, so the bound need not attain the clean-data order.",
+        "page": 9,
+        "paper": "huangfengyingspectral",
+        "where": "Lemma 6, p. 8, Theorem 9 and Corollary 10, pp. 9–10"
+      },
+      {
+        "id": "FRL-505-E5",
+        "note": "Robust filtering achieves near-minimax rates for common and individual risk minimizers under control of gradient variation around a shared center. The rate measures heterogeneity around that center, so dispersed coefficients in a common subspace present a different statistical structure.",
+        "page": 11,
+        "paper": "tianlidistributedfilter",
+        "where": "Assumption 3 and Theorems 5–7, pp. 11–16"
+      },
+      {
+        "id": "FRL-505-E6",
+        "note": "Sharp rates for shared-subspace estimation in clean multitask linear regression now depend explicitly on the smallest nonzero eigenvalue of task covariance. All tasks in this model follow the assumed regression and noise law, and the estimand is the shared subspace.",
+        "page": 10,
+        "paper": "caichakrabortygeometry",
+        "where": "Section 3.2.1, Theorem 3.6 and Corollary 3.7, pp. 9–10"
+      }
+    ],
+    "related": [
+      "FRL-266",
+      "FRL-267",
+      "FRL-280",
+      "FRL-471"
+    ],
+    "revision": 1,
+    "setup": "Let p, r, T and n be positive integers with p≥2r, T≥r^{1.01} and n≥C₀(p+log T). There are T labelled datasets of n pairs (X,Y) in ℝᵖ×ℝ each. An unknown fixed set S of at least (1−ε)T tasks is clean, where 0≤ε≤1/(100r). For clean task t, each pair is generated by X∼N(0,Iₚ) and Y=Xᵀβₜ+Z with Z∼N(0,1) independent of X. Clean observations are independent across tasks and samples. Each clean coefficient is βₜ=Uθₜ for a common unknown p×r matrix U with orthonormal columns and fixed unknown θₜ in ℝʳ. Assume 1/2≤‖θₜ‖₂≤2 for t∈S and the smallest eigenvalue of |S|⁻¹∑ₜ∈S θₜθₜᵀ is at least 1/(16r). The remaining datasets have an arbitrary joint law that may depend on U, the coefficients and S but is independent of the realized clean data. The learner knows p,r,T,n and the contamination bound ε. It observes every labelled dataset and returns a coefficient estimate for every task.",
+    "status": "Open question",
+    "tex": "\\max_{t\\in S}\\|\\widehat\\beta_t-\\beta_t\\|_2\\le C\\min\\!\\left\\{\\sqrt{\\frac{p+\\log T}{n}},\\sqrt{\\frac{pr}{nT}}+\\sqrt{\\frac{r+\\log T}{n}}\\right\\}",
+    "title": "Can a shared representation tolerate entire outlier tasks?",
+    "topic": "Representation learning",
+    "where": "Section 2.4, discussion following Theorem 8, pp. 21–22",
+    "year": 2024
+  },
+  "source_versions": {
+    "caichakrabortygeometry": "2026-10-29",
+    "huangfengyingspectral": "2025-09-08",
+    "kongmixedregression": "2020-12",
+    "tiangufengrepresentation": "2025-06",
+    "tianlidistributedfilter": "2026-07-02"
+  },
+  "sources": {
+    "caichakrabortygeometry": {
+      "authors": [
+        "Tony Cai",
+        "Abhinav Chakraborty",
+        "Samory Kpotufe"
+      ],
+      "edition": "arXiv 2610.40713v1",
+      "pages": 81,
+      "sha256": "9f68ae7efed442afd929496dcb6d7d00059133e7d45fccc25ef562b660f39958",
+      "title": "The Geometry of Multitask Learning: Sharp Rates for Shared Subspace Estimation",
+      "url": "https://arxiv.org/pdf/2610.40713v1",
+      "year": 2026
+    },
+    "huangfengyingspectral": {
+      "authors": [
+        "Yian Huang",
+        "Yang Feng",
+        "Zhiliang Ying"
+      ],
+      "edition": "arXiv 2509.06575v1",
+      "pages": 31,
+      "sha256": "663e94c49ca85fb34a2647eb102d481a87de5343bed36283531c06bff10e7bfe",
+      "title": "Robust and Adaptive Spectral Method for Representation Multi-Task Learning with Contamination",
+      "url": "https://arxiv.org/pdf/2509.06575v1",
+      "year": 2025
+    },
+    "kongmixedregression": {
+      "authors": [
+        "Weihao Kong",
+        "Raghav Somani",
+        "Sham Kakade",
+        "Sewoong Oh"
+      ],
+      "edition": "NeurIPS 2020",
+      "pages": 14,
+      "sha256": "339f3ac8cea646b61e5d0e5ccc0f9d32b85901302b91a5ac7b1a31dd5718d3bc",
+      "title": "Robust Meta-learning for Mixed Linear Regression with Small Batches",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2020/file/3214a6d842cc69597f9edf26df552e43-Paper.pdf",
+      "year": 2020
+    },
+    "tiangufengrepresentation": {
+      "authors": [
+        "Ye Tian",
+        "Yuqi Gu",
+        "Yang Feng"
+      ],
+      "edition": "JMLR 26(187), 2025",
+      "pages": 125,
+      "sha256": "83665d830e4d1508bf6601039b0aa3292eff38b0976844a8626351614e0c1d66",
+      "title": "Learning from Similar Linear Representations: Adaptivity, Minimaxity, and Robustness",
+      "url": "https://www.jmlr.org/papers/volume26/23-0902/23-0902.pdf",
+      "year": 2025
+    },
+    "tianlidistributedfilter": {
+      "authors": [
+        "Ye Tian",
+        "Mengchu Li",
+        "Marco Avella Medina"
+      ],
+      "edition": "arXiv 2607.02681v1",
+      "pages": 91,
+      "sha256": "5d29e568da6691523565371756fd6c46fb2ef02badf7d4f4583b40895d74c089",
+      "title": "Contaminated Multi-task Learning with Heterogeneity: Fundamental Limits and Optimal Algorithms",
+      "url": "https://arxiv.org/pdf/2607.02681v1",
+      "year": 2026
+    }
+  }
+}
