@@ -4,13 +4,19 @@
 
 Edition 2026.13 · Reviewed 21 Dec 2026
 
-The 275 questions come from the reinforcement learning literature. **257** have no listed answer, **15** have a FrontierRL Lean submission and **3** have an answer published elsewhere. The original question files preserve the literature review at the time of each revision.
+The 275 questions come from the reinforcement learning literature. **256** have no listed answer, **16** have a FrontierRL Lean submission and **3** have an answer published elsewhere. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
 These submissions answer the exact formulations linked below. Lean checked the named propositions. **Human technical review is pending.** Each entry separates the result from prior work and identifies the scope of the formal proof. We make no claim of priority.
 
 [Submissions index](data/submissions.json) · [Check the proofs](VERIFICATION.md) · [Report earlier work](CONTRIBUTING.md)
+
+[**FRL-014 · Sharp memory bounds for partially observed control**](solutions/FRL-014/v1/) · Proof
+
+Yes. A controller can need on the order of (log K)² bits even if each observation reveals the state with probability at least 99%. At perfect sensing, the current observation and clock suffice.
+
+[One-pager](solutions/FRL-014/v1/summary.md) · [Paper](solutions/FRL-014/v1/manuscript.md) · [Lean](solutions/FRL-014/v1/lean/Solution.lean) · [Prior work](solutions/FRL-014/v1/review/literature.md)
 
 [**FRL-023 · A Q-learning lower bound for every predetermined scalar schedule**](solutions/FRL-023/v1/) · Proof
 
@@ -139,7 +145,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-011](questions/FRL-011/v2/) | [Can a fixed rollout length replace a fixed team size?](questions/FRL-011/v2/) | Markov chains | Conjecture |
 | [FRL-012](questions/FRL-012/v2/) | [How hard is it to compete with fast goal-reaching policies?](questions/FRL-012/v2/) | Planning | Open question |
 | [FRL-013](questions/FRL-013/v2/) | [Is there a sharp constant for transductive mistakes?](questions/FRL-013/v2/) | Learning theory | Open question |
-| [FRL-014](questions/FRL-014/v1/) | [How many bits must a controller remember?](questions/FRL-014/v1/) | Partial observability | Open question |
+| [FRL-014](questions/FRL-014/v1/) | [How many bits must a controller remember?](questions/FRL-014/v1/) | Partial observability | [Lean submission](solutions/FRL-014/v1/) |
 | [FRL-015](questions/FRL-015/v1/) | [Can an observable POMDP be learned with fewer episodes?](questions/FRL-015/v1/) | Partial observability | Open question |
 | [FRL-016](questions/FRL-016/v1/) | [Can regret grow as the square root of episodes in latent MDPs?](questions/FRL-016/v1/) | Partial observability | Open question |
 | [FRL-017](questions/FRL-017/v1/) | [Can we decide the exact chance of reaching a goal?](questions/FRL-017/v1/) | Planning | Open question |

@@ -1,0 +1,112 @@
+{
+  "articles": {
+    "exercise.md": "cfc0d09632e983f637cf4297821123f2d646db07ae7611f9fb3146d5358e002c",
+    "manuscript.md": "e600e9acf5f3c1149af264330c107d0758eb2d52a91ea327c02f09346af5cc05",
+    "review/literature.md": "1bfbae32c0fb46daec4ddbccc4f824afbf4189aab60cd4c7009a42ebeabc9437",
+    "review/scope.md": "b1b6f6496e037945c85056dc8b71ac44a6dedf84b942e5acd78210d14c292ad6",
+    "summary.md": "370f89b9da9bfb8f14178c6d93f7483c9006e034aa51a42955fdbd18f865390d"
+  },
+  "catalogue_sources_sha256": {
+    "decodable": "35a1e9f569693186f85a187322e3d5f3290b6406be39e4674a57e3e050a10739"
+  },
+  "coverage": "Direct model-generated research by the project that selected this question. No blinded benchmark run. The record gives completed milestones and scope checks. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Separate AI verifier, isolated copy, pinned compiler and prebuilt imports. The 31 axiom reports matched byte for byte. Dependencies were not rebuilt for this replay.",
+      "source_sha256": "5e396004b65a7d3663054dd6d1c29bd8ff0d814f92d32b7d086741975b58d9ce"
+    },
+    "inputs": [
+      "72644091e44d5ede703be0e92ec11ca644905866c1e385bf12b2b2d11ae66196",
+      "4e6d6b1bd51e57e5355106ad0293088cbe6a7e45d30b897a9bf14a57b7a65a01",
+      "3ab840f586e2610c496cefdc618b1d24d54598c176609cd33d1ada2e79b3cd9c",
+      "dab4c1942245de8aee8fe83ac53c6053b7ef999e9692af2fc4b9c3ae4d9c77b9",
+      "0343eb7c766f749bb993fd9c3a5378c9350f8315301ea482079c34de841eeb8b",
+      "1d4e6e4ed3e7ed096a474af8a2a7b070b9233b2deb69c68c00b5eb58a1ec795c",
+      "a0ac2d78a09123f5a193b80e4b6deb19339aea3acf3e1ad2af14701798fda960",
+      "24108935df0de0d6adea4ad344585be37e197048017c5b9bba081b03eb38221f",
+      "97ed0d6598a8c3d9f85c572c9d31454170639b978577c7385da9711b82feefec",
+      "485036c920753a8d18a0fa7a0f6447f3ef1ebc083538aeedcd189187cf173e06",
+      "0ac8a2257c0193be8f905729db7bf7cdb7453fd69e89c086bfac2751ea7d2ab9",
+      "662a770470760fb51cc89c0cb0b641a6083a1abebbd59631fae24be6a27dec71",
+      "2087cb78c1fa90a8ef759386984bbb2d48416700aa7e73e04bdb6b0b9d7c2916"
+    ],
+    "released_source_sha256": "5e396004b65a7d3663054dd6d1c29bd8ff0d814f92d32b7d086741975b58d9ce"
+  },
+  "models": {
+    "exposition": "gpt-6.3-astra",
+    "formalization": [
+      "gpt-6.3-astra",
+      "gpt-6.2-sol"
+    ],
+    "research": [
+      "gpt-6.3-astra",
+      "gpt-6.2-sol"
+    ],
+    "review": "gpt-6.2-sol"
+  },
+  "problem": "FRL-014",
+  "question_source_pdf_sha256": "35a1e9f569693186f85a187322e3d5f3290b6406be39e4674a57e3e050a10739",
+  "research": [
+    {
+      "commit": "80519add9480f632bd07daa65e2a3d9483a5ce6a",
+      "file_sha256": "ace431c8248dc4fc0a4d79bd8797d65f43a8073a34ba58acfc3dc741ea1434e6",
+      "recorded_utc": "2026-12-20T17:49:18+00:00",
+      "stage": "archived revision 1"
+    },
+    {
+      "stage": "written candidate",
+      "work": "Combine a delayed random access query with repeated rounds of a controller that sees tagged state revelations."
+    },
+    {
+      "stage": "finite model",
+      "work": "Check the counting bound, the sequential query test, the sensor conditions, uniform word law and state transition rows."
+    },
+    {
+      "stage": "full size parameter",
+      "work": "Prove the repeated value bound carrying the actual message, the perfect controller, the fixed-error gap and all four size caps. Connect the product law to the scheduled process in writing."
+    }
+  ],
+  "review": [
+    {
+      "assessment": "Revision 1 asks for retained bits with a free clock, current observation and unlimited planning. The construction uses all four caps, arbitrary controller tables and fixed positive error. The same channel meets the three sensor conditions. At unit quality the written argument gives zero retained bits.",
+      "date": "2026-12-22",
+      "limitations": "This review addresses correspondence with the source, including the written schedule and conditioning argument. It concerns fixed thresholds. It gives no general memory bound with free access to a record of previous actions or observations.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "statement"
+    },
+    {
+      "assessment": "Classical random access coding supplies the communication problem. Repetition of trials with rare uninformative intervals appears in earlier planning hardness work. The proposed result forces execution memory even with known dynamics and unlimited computation.",
+      "date": "2026-12-22",
+      "limitations": "The review covered targeted searches of papers, preprints, public AI reports and formal proofs. It found no earlier resolution of the combined question. The source is recent and results could have been missed. No priority is asserted.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "earlier work"
+    },
+    {
+      "assessment": "A separate session reconstructed the released file from its inputs, compared the target declarations and recompiled an isolated copy. The output matched all 31 reported axiom lists. The new recursion passes actual memory across rounds.",
+      "date": "2026-12-22",
+      "limitations": "The compiler and prebuilt mathlib dependencies are shared. This is a check of the declared finite-model results. The global correspondence with the POMDP and the upper bound require written arguments.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "independent replay"
+    },
+    {
+      "assessment": "The exposition treats successes conditionally on incoming memory and the controller seed. It draws the next independent record only after determining that the previous answer was correct. The revised text specifies how joint randomized action and message rules induce the finite mixture. The exercise separates streaming and whole-word access.",
+      "date": "2026-12-22",
+      "limitations": "Model readers checked the mathematical scope and presentation. The same reader evaluated the earlier candidate and the explanatory material. Another reader examined the final argument separately. These checks may have correlated errors. Human technical review remains pending.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "mathematics and teaching"
+    }
+  ],
+  "version": 1
+}

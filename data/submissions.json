@@ -1,6 +1,37 @@
 [
   {
     "authorship": "model-generated",
+    "checked_declarations": 31,
+    "claim": "Yes. A controller can need on the order of (log K)² bits even if each observation reveals the state with probability at least 99%. At perfect sensing, the current observation and clock suffice.",
+    "comparison": "Lean checks the lower bound for fixed positive error and sensor guarantees strictly between zero and one. The same example meets all three conditions. The paper explains the upper bound and the perfect-sensor case.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "OpenAI (GPT-6.3 Astra, GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-22",
+    "directory": "solutions/FRL-014/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-014",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-014/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "ace431c8248dc4fc0a4d79bd8797d65f43a8073a34ba58acfc3dc741ea1434e6",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "5e396004b65a7d3663054dd6d1c29bd8ff0d814f92d32b7d086741975b58d9ce",
+    "theorem": "FrontierRL.ExecutionMemory.checkedAllFixedErrors",
+    "title": "Sharp memory bounds for partially observed control",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Proof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
     "checked_declarations": 13,
     "claim": "No. On one three-state model per discount, every predetermined shared schedule incurs worst-case mean squared value error at least cD⁴/T for T ≥ D², where D = 1/(1 − γ).",
     "comparison": "The lower bound covers the final table for 3/4 ≤ γ < 1. Rates that adapt to observed data remain a separate question.",
