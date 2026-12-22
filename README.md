@@ -4,7 +4,7 @@
 
 Edition 2026.14 · Reviewed 22 Dec 2026
 
-The 334 questions come from the reinforcement learning literature. **305** have no listed answer, **19** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **7** have a preprint claim awaiting proof review. The original question files preserve the literature review at the time of each revision.
+The 334 questions come from the reinforcement learning literature. **304** have no listed answer, **20** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **7** have a preprint claim awaiting proof review. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -125,6 +125,12 @@ No. In a six-state example, the best action changes at every step. After three u
 No. With arbitrarily small transition noise, every accumulation point of the policy chooses the wrong switch at one command. At zero noise the agent learns the right switch in one update. The average score from the original starts still approaches the optimum.
 
 [One-pager](solutions/FRL-275/v1/summary.md) · [Paper](solutions/FRL-275/v1/manuscript.md) · [Lean](solutions/FRL-275/v1/lean/Solution.lean) · [Prior work](solutions/FRL-275/v1/review/literature.md)
+
+[**FRL-276 · Local sampling bounds for truncated successor representations**](solutions/FRL-276/v1/) · Proof
+
+Yes. With known positive invariant weights, a singular value gap and enough independent samples per state, the sampling penalty need only compare neighbors. In a corridor, this can replace an exponential factor by a constant.
+
+[One-pager](solutions/FRL-276/v1/summary.md) · [Paper](solutions/FRL-276/v1/manuscript.md) · [Lean](solutions/FRL-276/v1/lean/Solution.lean) · [Prior work](solutions/FRL-276/v1/review/literature.md)
 
 **Model design** · OpenAI (GPT-6.3 Astra, GPT-6.2 Sol)
 
@@ -425,7 +431,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-273](questions/FRL-273/v1/) | [Can maximum trajectory entropy be learned at a cubic horizon rate?](questions/FRL-273/v1/) | Exploration | Conjecture |
 | [FRL-274](questions/FRL-274/v1/) | [Can visitation entropy be learned with an inverse-linear accuracy cost?](questions/FRL-274/v1/) | Exploration | Conjecture |
 | [FRL-275](questions/FRL-275/v1/) | [Can hindsight training stay near optimal when deterministic moves become slightly noisy?](questions/FRL-275/v1/) | Optimization | [Lean submission](solutions/FRL-275/v1/) |
-| [FRL-276](questions/FRL-276/v1/) | [Can local visitation imbalances control low-rank successor-measure error?](questions/FRL-276/v1/) | Successor representations | Open question |
+| [FRL-276](questions/FRL-276/v1/) | [Can local visitation imbalances control low-rank successor-measure error?](questions/FRL-276/v1/) | Successor representations | [Lean submission](solutions/FRL-276/v1/) |
 | [FRL-277](questions/FRL-277/v1/) | [Must ordinary equivariant learners mislearn sparsely labeled distances?](questions/FRL-277/v1/) | Representation learning | Open question |
 | [FRL-278](questions/FRL-278/v1/) | [How well can a reusable skill library approximate the smallest PAC cost bound?](questions/FRL-278/v1/) | Learning theory | Open question |
 | [FRL-279](questions/FRL-279/v1/) | [How closely can a planner match the best choice of general options?](questions/FRL-279/v1/) | Planning | Open question |
