@@ -1025,6 +1025,37 @@
   {
     "authorship": "model-generated",
     "checked_declarations": 10,
+    "claim": "No. With n demonstrations and n interactive rounds, drawing a fresh policy at each step can cost at least a quarter of the reward. Drawing once per episode from the same weights loses at most 1/(4n) on the same family.",
+    "comparison": "Lean checks the separation for every training history. The written proof predicts the learning curve in this game and gives matching worst-case bounds up to constants when interactive rounds are no more numerous than demonstrations.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "OpenAI (GPT-6.3 Astra, GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-22",
+    "directory": "solutions/FRL-494/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-494",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-494/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "5a0de067dd6b8fb5c224da723f0bc6be00f9267fcd5c936562260718d7e3152e",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "1ecd20a6af8159ab219a9f6542e8414ef1e9b138462a7e749596839b0cfad7a7",
+    "theorem": "FrontierRL.Warm494.Certificate.checkedCounterexample",
+    "title": "Can hybrid imitation retain the sample guarantee of behavior cloning?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Counterexample",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 10,
     "claim": "No. In two rooms, the chance of being at the requested goal falls from 41/64 to 1/2 after one exact greedy update. The return drops for every positive Gaussian bandwidth.",
     "comparison": "Lean checks the two-room example and a comparison that holds the command weights fixed across actions. The written proof gives thresholds for the replay mix and discount, and sharp worst-case losses for this two-room model. Ji, Tan and Eysenbach reported a related route-selection failure, as did a Kerl reviewer.",
     "credits": {

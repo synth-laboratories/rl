@@ -1,0 +1,137 @@
+{
+  "articles": {
+    "exercise.md": "648d3c1c4c0cc0db829d0bd7463a8af5c01d4a596c99c05de6dda4819ecd32a2",
+    "manuscript.md": "fd859a3003264472289b1f84148d3a351032bb91d1da9e91dcaca27e90f5fa33",
+    "review/literature.md": "5dae91154c3ff07d2252f8508e029423a044be65f2cbddb23356455135ad32d7",
+    "review/scope.md": "070696157718dcbbdbefd8650048d905579cf7ec6aeff8c0910d23f0adb9e3e3",
+    "summary.md": "f99cc7674fd3f3561378576b238d67386c17916f1989a13e2db20df833534b34"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "activeimitation",
+      "sha256": "bb55b1f810fff2249dc47e416278209dfa185767b20bcd39f008b6cbbdc52010"
+    },
+    {
+      "paper": "dagger",
+      "sha256": "17bdd6e049e64f09010b322f9e2d4fb5c744c33ff7ac99b4c4561e39bd9082a7"
+    },
+    {
+      "paper": "recover",
+      "sha256": "ec9523a26118468fbd31b74ae0f8c6ca5670c454d7e97d8595b65ca1aee20089"
+    },
+    {
+      "paper": "stagger",
+      "sha256": "183d6f9362efc4d6732479b88db5e0bf95d1a9dee6923eac7117bb834c5e2ecc"
+    },
+    {
+      "paper": "valueinteraction",
+      "sha256": "38b8d860235b7e1f5056bbe665f6fac02df47c4528baf815de1fa7539d020110"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. The precise WARM-STAGGER conjecture after Theorem 6 fails for equal growing budgets. Lean checks the deterministic room model, update and deployment recursions, single-draw comparison and strict contradiction. The exact finite learning curve and block-draw quantile bounds are written results. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Separate AI verifier, isolated copy, pinned compiler and shared prebuilt imports. All 10 axiom reports matched.",
+      "source_sha256": "1ecd20a6af8159ab219a9f6542e8414ef1e9b138462a7e749596839b0cfad7a7"
+    },
+    "inputs": [
+      "32f2d7ae9cbc71063287e9f5d44b634d302edce8d29d655ccb968abe3a4838e6",
+      "23a360873d123124529f1faaeb3dbbf597230e8dbfa8d8cd97fb8afba16b7c31",
+      "61fe9f0979bb2a8acea6a00be40ee7cae8c67387eb5ef31d358772a59a3310b2",
+      "355344ea3628c5e3d06f09dfbd3d64301ce3884b86c60135471b267bdb5e78e9",
+      "c2c8bab1d82fd75033d97aedee09122513ce1309ced39c5b6e8333bd5489eaa1",
+      "f1ccc382548b75b1ecbefb29033a2ccabdf96275eb02061d2de9b6a677aba52e",
+      "c171268dafa027e8849f2876882ec626003ffe13d7109366074db58a27b8bcc1"
+    ],
+    "released_source_sha256": "1ecd20a6af8159ab219a9f6542e8414ef1e9b138462a7e749596839b0cfad7a7"
+  },
+  "models": {
+    "exposition": [
+      "gpt-6.3-astra"
+    ],
+    "formalization": [
+      "gpt-6.3-astra"
+    ],
+    "research": [
+      "gpt-6.3-astra"
+    ],
+    "review": "gpt-6.2-sol"
+  },
+  "problem": "FRL-494",
+  "question_source_pdf_sha256": "183d6f9362efc4d6732479b88db5e0bf95d1a9dee6923eac7117bb834c5e2ecc",
+  "research": [
+    {
+      "commit": "1b4de7eb551be8ea6482d131fe60d8b665d9c219",
+      "file_sha256": "5a0de067dd6b8fb5c224da723f0bc6be00f9267fcd5c936562260718d7e3152e",
+      "recorded_utc": "2026-12-22T19:20:29+00:00",
+      "stage": "archived revision 1"
+    },
+    {
+      "stage": "selection",
+      "work": "Compare the published conjecture and successive preprint versions. Keep the fixed learner, expert realizability, likelihood updates, deployment convention and return criterion of the archived question."
+    },
+    {
+      "stage": "mechanism",
+      "work": "Test the difference between choosing one consistent policy at the start of an episode and combining many such policies by independent draws. Keep all training information fixed."
+    },
+    {
+      "stage": "counterexample",
+      "work": "Make one mistake absorbing and assign one specialist to each room. Count eliminated specialists and bound the remaining safe steps for every history."
+    },
+    {
+      "stage": "formalization",
+      "work": "Check the finite instance, uniform pool updates, each-step reward, pre-update averaging, single-draw control and a family violating every proposed constant."
+    },
+    {
+      "stage": "extensions",
+      "work": "Compute the count process after demonstrations and queries. Bound the gap by sets of consistent policies. Use random subsets of errors to bound the loss from below for a fixed number of policy draws."
+    },
+    {
+      "stage": "review",
+      "work": "Independently reassemble seven Lean fragments, compare prior examples and earlier bounds, review the written mathematics and reproduce the fifteen numerical predictions. Recheck the amended editorial materials."
+    }
+  ],
+  "review": [
+    {
+      "assessment": "Review confirmed that the room construction uses stationary rewards, an optimal deterministic expert, a bounded total return and exactly the resampling conventions of the archived learner. Every history violates the conjectured bound at a suitable budget.",
+      "date": "2026-12-22",
+      "limitations": "The result concerns the proposed replacement of the offline term. The published theorem with its larger class and other learners are unaffected.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "statement"
+    },
+    {
+      "assessment": "The comparison credits Li and Zhang, Foster and coauthors, Hanneke and Yang, Goel and coauthors, and earlier examples of irreversible mistakes and disagreement bounds. Review found no matching resolution of the fixed algorithm question.",
+      "date": "2026-12-22",
+      "limitations": "Coverage of citation databases and conference discussion was incomplete. The policy class, mixture distinction and several proof ingredients have precedents.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "earlier work"
+    },
+    {
+      "assessment": "A separate verifier rebuilt the 19,738-byte certificate and checked all ten targets. Every axiom report matched. The verifier compared the recursions with the frozen statement and the source algorithm.",
+      "date": "2026-12-22",
+      "limitations": "This used the pinned compiler and existing imports. The probability interpretation was reviewed separately. The general learning curve and block-draw theorem are outside Lean.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "independent replay"
+    },
+    {
+      "assessment": "The reviewers checked the coupled upper bound, both lower-bound events and constants, and all five worked answers. Independent calculations reproduced all fifteen table entries using exact arithmetic.",
+      "date": "2026-12-22",
+      "limitations": "The lower bound for the block comparison assumes no more interactive rounds than demonstrations and failure probability at most one sixteenth. The numerical predictions are specific to the room family.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "mathematics and teaching"
+    }
+  ],
+  "version": 1
+}
