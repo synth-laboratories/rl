@@ -1,0 +1,112 @@
+{
+  "articles": {
+    "exercise.md": "6f27d862ec44b4a75a4a22a7214ff4db141b2e26dccdd536a9448cc35227c4f9",
+    "manuscript.md": "401b71ee86d153d191aae5ca4661f23b483e705bfa9444ce0a30335dbea65900",
+    "review/literature.md": "e18d83703402db30e3c0a78b6a4588da9f47385fe583de4e4187e2d4e87f39ea",
+    "review/scope.md": "14b78e0afbb6aef8662f05cefe206cd7d7644e877e818cceac1f91c240aab199",
+    "summary.md": "02c2448adff5be119b7689fda28c33fb7a1340e3b96b79a851b2479671f88efa"
+  },
+  "catalogue_sources_sha256": {
+    "actor": "99929717761cab707e23ba6c629a965fe713e32056e9c4dda77fd6ada2f1af71",
+    "greedyactor": "3b83757fc03a66b55ca51df3bf3f847fa7adbf6ae7bca80ff9b7f8bc661b8459",
+    "jekyllupdates": "965fc983613ba217dffeb220da41499e90e49ed4eefd042aa2c268ce3b032db8"
+  },
+  "coverage": "Direct model-generated research by the project that selected this question. No blinded benchmark run. The record gives completed milestones and scope checks. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Separate AI verifier, isolated copy, pinned compiler and prebuilt imports. All ten axiom reports matched byte for byte. Dependencies were not rebuilt for this replay.",
+      "source_sha256": "68ed5733dfff67a7e6d323d72ce3343237cc3704fff1803532a05b101fff0507"
+    },
+    "inputs": [
+      "e31fc172ff5859e463466cef87470b6d25d5341d36191aceec7462ac649a3c88",
+      "5cb0235f33362458c505e8c31c4836b41eb9bbc376b1905da3da6c1b8b7c810c",
+      "b5d4efbb90e7488c2e5124d4fe19dd6d829b12dde4485680024f68b7c8215bf8",
+      "e13c647cb22272a5f78f8c193dd5b60005a5dc20b84d92ec0d83f97aae656295",
+      "139ebef86f070929d99bfdabdcba371056645d3cae54b3c74804718b1b17aa0d",
+      "3a73db83d81a50d7d9a7d59c04b8d366f62bec653df866d4199296b27c8a2bba",
+      "e29fbf47b938afeed9be4da3ae8fb15f0b592bdac275747cf48327c1ca025146",
+      "94514a2d6b555ec2495cdd64f84ca8b6f52bd0a40a7c675aabab165ce055644b",
+      "fd75bef59e2cd51edc39d5264304afb65dc90dc3da913620d23a395924b845ab",
+      "2e10d3e2ec63ac062675abdcc5c914fb5f3aa15fac3900371787e06efd2b2d44",
+      "a58d74be23cb9700f4ba4f655fbfa6542ae44372ebe179cadd16829827f70fcd"
+    ],
+    "released_source_sha256": "68ed5733dfff67a7e6d323d72ce3343237cc3704fff1803532a05b101fff0507"
+  },
+  "models": {
+    "exposition": "gpt-6.3-astra",
+    "formalization": [
+      "gpt-6.3-astra",
+      "gpt-6.2-sol"
+    ],
+    "research": [
+      "gpt-6.3-astra",
+      "gpt-6.2-sol"
+    ],
+    "review": "gpt-6.2-sol"
+  },
+  "problem": "FRL-194",
+  "question_source_pdf_sha256": "99929717761cab707e23ba6c629a965fe713e32056e9c4dda77fd6ada2f1af71",
+  "research": [
+    {
+      "commit": "3e71383afc7d9a91d86b5936887a19414e256b7e",
+      "file_sha256": "6d893f0f32496cb6d32d40f519b59fdefb3ba1fb3eab97ce7be7c733f5c5442f",
+      "recorded_utc": "2026-12-21T20:39:06+00:00",
+      "stage": "archived revision 1"
+    },
+    {
+      "stage": "periodic logits",
+      "work": "Find a three-step return under successive strict greedy labels. Prove exact closure from rational starting probabilities by continuity."
+    },
+    {
+      "stage": "fixed dynamics",
+      "work": "Use six phase profiles to construct one kernel and reward function. Check the exact policy evaluations and strict margins for all phases."
+    },
+    {
+      "stage": "optimality and coverage",
+      "work": "Break all optimal ties without changing the greedy choices along the orbit. Normalize the six local rates at a constant scalar step and prove failure of convergence."
+    }
+  ],
+  "review": [
+    {
+      "assessment": "The construction is one six-state three-action MDP. Every scalar step is the same positive finite number and the periodic state weights are normalized, strictly positive and cumulatively divergent. Exact evaluations in the final model give distinct strict winners at successive phases. The optimal action is unique in each state.",
+      "date": "2026-12-22",
+      "limitations": "The source conjecture is informal. The submission uses the assumptions of the archived formulation. It leaves fixed state marginals, visitation-based sampling, capped or diminishing steps and stability under initialization changes undecided.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "statement"
+    },
+    {
+      "assessment": "The hard forward KL update in Chan and coauthors gives the same tabular direction with a unique greedy label. Prior results include failure of a single step to improve, guarantees for a different update and oscillations with different operators. Here the ordinary iteration has an exact period-three orbit.",
+      "date": "2026-12-22",
+      "limitations": "The search included public manuscripts, later versions, formal proofs and model-generated work. Some deposit searches were incomplete. Priority is unconfirmed.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "earlier work"
+    },
+    {
+      "assessment": "A separate session reconstructed eleven source components into the exact release file. All ten declarations and all axiom outputs matched in the replay. The verifier contributed no candidate proof code.",
+      "date": "2026-12-22",
+      "limitations": "The toolchain and cached dependencies are shared. This review compares the formal model to the question but cannot certify its interpretation or novelty.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "independent replay"
+    },
+    {
+      "assessment": "The written argument separates exact closure of the logit cycle from its realization with a common transition law. The supplement includes low-discount, one-dimensional comparison and two-recurrent-label convergence proofs. The exercise tests the log odds, transition mixture, greedy margins and coverage assumptions.",
+      "date": "2026-12-22",
+      "limitations": "The supplemental convergence proofs are outside the Lean certificate. Readers saw the proposed proof and can share errors. Human technical review is pending.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "mathematics and teaching"
+    }
+  ],
+  "version": 1
+}

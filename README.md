@@ -4,7 +4,7 @@
 
 Edition 2026.13 · Reviewed 21 Dec 2026
 
-The 275 questions come from the reinforcement learning literature. **254** have no listed answer, **18** have a FrontierRL Lean submission and **3** have an answer published elsewhere. The original question files preserve the literature review at the time of each revision.
+The 275 questions come from the reinforcement learning literature. **253** have no listed answer, **19** have a FrontierRL Lean submission and **3** have an answer published elsewhere. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -113,6 +113,12 @@ Yes. A learner can match the optimal leading regret rate in polynomial time afte
 A worse feature space is stable exactly when every action preserves it and each retained eigenvalue profile has a larger dot product with itself than with any distinct omitted profile.
 
 [One-pager](solutions/FRL-086/v1/summary.md) · [Paper](solutions/FRL-086/v1/manuscript.md) · [Lean](solutions/FRL-086/v1/lean/Solution.lean) · [Prior work](solutions/FRL-086/v1/review/literature.md)
+
+[**FRL-194 · A three-step cycle in ordinary cross-entropy policy updates**](solutions/FRL-194/v1/) · Disproof
+
+No. In a six-state example, the best action changes at every step. After three updates the logits and exact action values return to where they started. Every state receives positive weight and has a unique optimal action.
+
+[One-pager](solutions/FRL-194/v1/summary.md) · [Paper](solutions/FRL-194/v1/manuscript.md) · [Lean](solutions/FRL-194/v1/lean/Solution.lean) · [Prior work](solutions/FRL-194/v1/review/literature.md)
 
 [**FRL-275 · When hindsight training forgets a goal**](solutions/FRL-275/v1/) · Disproof
 
@@ -337,7 +343,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-191](questions/FRL-191/v1/) | [Can online RL learn efficiently when every policy has linear action values?](questions/FRL-191/v1/) | Learning theory | Open question |
 | [FRL-192](questions/FRL-192/v1/) | [Can value iteration tolerate signed Bellman errors without replaying policies?](questions/FRL-192/v1/) | Exploration | Open question |
 | [FRL-193](questions/FRL-193/v1/) | [How does capping the replay buffer change Q-learning’s convergence rate?](questions/FRL-193/v1/) | Learning theory | Open question |
-| [FRL-194](questions/FRL-194/v1/) | [Does the ordinary cross-entropy update reach optimal action values?](questions/FRL-194/v1/) | Optimization | Conjecture |
+| [FRL-194](questions/FRL-194/v1/) | [Does the ordinary cross-entropy update reach optimal action values?](questions/FRL-194/v1/) | Optimization | [Lean submission](solutions/FRL-194/v1/) |
 | [FRL-195](questions/FRL-195/v1/) | [Can two decisions predict how memory changes success on long episodes?](questions/FRL-195/v1/) | Learning theory | Conjecture |
 | [FRL-196](questions/FRL-196/v1/) | [Can slower step-size decay make any gain work in average-reward Q-learning?](questions/FRL-196/v1/) | Learning theory | Conjecture |
 | [FRL-197](questions/FRL-197/v1/) | [Can averaging remove the penalty for using two learning rates?](questions/FRL-197/v1/) | Optimization | Open question |

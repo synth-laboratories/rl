@@ -1,0 +1,31 @@
+{
+  "authorship": "model-generated",
+  "checked_declarations": 10,
+  "claim": "No. In a six-state example, the best action changes at every step. After three updates the logits and exact action values return to where they started. Every state receives positive weight and has a unique optimal action.",
+  "comparison": "Lean checks the orbit with a fixed scalar step, periodic state weights and discount 0.9999. The written supplement proves convergence for low discounts, two states or at most two recurring greedy labels per state.",
+  "credits": {
+    "compute": [
+      "OpenAI (inference)",
+      "Synth Laboratories (local compute)"
+    ],
+    "model_design": [
+      "OpenAI (GPT-6.3 Astra, GPT-6.2 Sol)"
+    ]
+  },
+  "date": "2026-12-22",
+  "directory": "solutions/FRL-194/v1",
+  "human_technical_review": "pending",
+  "id": "FRL-194",
+  "lean_checked": true,
+  "priority": "unestablished",
+  "question_file": "questions/FRL-194/v1/question.json",
+  "question_revision": 1,
+  "question_sha256": "6d893f0f32496cb6d32d40f519b59fdefb3ba1fb3eab97ce7be7c733f5c5442f",
+  "reader_confirmation": "unrecorded",
+  "source_sha256": "68ed5733dfff67a7e6d323d72ce3343237cc3704fff1803532a05b101fff0507",
+  "theorem": "FrontierRL.CrossEntropy.checkedFailure",
+  "title": "A three-step cycle in ordinary cross-entropy policy updates",
+  "trace_coverage": "Stage records with redactions",
+  "verdict": "Disproof",
+  "version": 1
+}
