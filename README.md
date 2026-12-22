@@ -4,7 +4,7 @@
 
 Edition 2026.13 · Reviewed 21 Dec 2026
 
-The 275 questions come from the reinforcement learning literature. **256** have no listed answer, **16** have a FrontierRL Lean submission and **3** have an answer published elsewhere. The original question files preserve the literature review at the time of each revision.
+The 275 questions come from the reinforcement learning literature. **255** have no listed answer, **17** have a FrontierRL Lean submission and **3** have an answer published elsewhere. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -17,6 +17,12 @@ These submissions answer the exact formulations linked below. Lean checked the n
 Yes. A controller can need on the order of (log K)² bits even if each observation reveals the state with probability at least 99%. At perfect sensing, the current observation and clock suffice.
 
 [One-pager](solutions/FRL-014/v1/summary.md) · [Paper](solutions/FRL-014/v1/manuscript.md) · [Lean](solutions/FRL-014/v1/lean/Solution.lean) · [Prior work](solutions/FRL-014/v1/review/literature.md)
+
+[**FRL-022 · An exploration threshold for QV-learning**](solutions/FRL-022/v1/) · Disproof
+
+No. In a three-state game, both tables converge but the greedy policy can be wrong. With the same visit-count step on both updates, changing only how fast exploration decays reverses the learned preference.
+
+[One-pager](solutions/FRL-022/v1/summary.md) · [Paper](solutions/FRL-022/v1/manuscript.md) · [Lean](solutions/FRL-022/v1/lean/Solution.lean) · [Prior work](solutions/FRL-022/v1/review/literature.md)
 
 [**FRL-023 · A Q-learning lower bound for every predetermined scalar schedule**](solutions/FRL-023/v1/) · Proof
 
@@ -153,7 +159,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-019](questions/FRL-019/v1/) | [Is latent coverage enough to learn from rich observations?](questions/FRL-019/v1/) | Exploration | Open question |
 | [FRL-020](questions/FRL-020/v1/) | [Can the latent state count disappear from the episode bound?](questions/FRL-020/v1/) | Exploration | Open question |
 | [FRL-021](questions/FRL-021/v1/) | [Can efficient imitation use fewer queries and rollouts together?](questions/FRL-021/v1/) | Learning theory | Open question |
-| [FRL-022](questions/FRL-022/v1/) | [Does QV-learning converge as the policy turns greedy?](questions/FRL-022/v1/) | Optimization | Open question |
+| [FRL-022](questions/FRL-022/v1/) | [Does QV-learning converge as the policy turns greedy?](questions/FRL-022/v1/) | Optimization | [Lean submission](solutions/FRL-022/v1/) |
 | [FRL-023](questions/FRL-023/v1/) | [Can a different learning-rate schedule beat the Q-learning lower bound?](questions/FRL-023/v1/) | Optimization | [Lean submission](solutions/FRL-023/v1/) |
 | [FRL-024](questions/FRL-024/v1/) | [Do tied optimal actions prevent convergence of the modified actor?](questions/FRL-024/v1/) | Optimization | [Lean submission](solutions/FRL-024/v1/) |
 | [FRL-025](questions/FRL-025/v1/) | [Does a mixing bound control spectral concentration after twice as many steps?](questions/FRL-025/v1/) | Successor representations | [Lean submission](solutions/FRL-025/v1/) |

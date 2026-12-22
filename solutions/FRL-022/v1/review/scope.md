@@ -1,0 +1,21 @@
+# What is checked
+
+**No.** The conditions in [FRL-022, revision 1](../../../../questions/FRL-022/v1/) do not suffice. The agent can visit every pair infinitely often, use the required steps, become greedy in the limit and converge to tables that make a strictly suboptimal choice. The rate is fixed **after selecting the action, before observing its outcome**. The exploration probability depends on the local state count. Human technical review is pending.
+
+## The three-state proof
+
+[The main declaration](../lean/Solution.lean#L2726-L2737) is FrontierRL.VisitClock.checkedThreshold. For every fixed admissible parameter triple it establishes a probability law, a realization using that law and an almost sure statement. A play exists on the event in question, and every compatible play satisfies the forecast. [The paired result](../lean/Solution.lean#L2739-L2751) compares the numerical schedules on the same probability space. There is no claim of one probability-one event working simultaneously for uncountably many parameters.
+
+- [Updates and game](../lean/Solution.lean#L56-L155) define the actual shared steps, pre-update targets and state-local clocks. The root uses the branch's old value. The branch uses the root value after opening the door. [Chronological construction](../lean/Solution.lean#L2083-L2364) builds finite prefixes and realizes a play. There is no reset or ability to choose the next state separately.
+- [Policy and forecast](../lean/Solution.lean#L1279-L1439) give the categorical probabilities, conditional chance of a strictly nongreedy action, entrywise step requirements, table limits and eventual strict comparisons. A Boolean true selects the first action. On the right, eventual stability of a particular button is unnecessary because both are optimal.
+- [Product and weight](../lean/Solution.lean#L610-L910) and [power sums](../lean/Solution.lean#L1451-L1677) compute the influence of the frequent action. The [interval argument](../lean/Solution.lean#L940-L1146) bounds every late branch target before comparing the root scores. The comparison uses no policy-convergence hypothesis.
+- [Optimality](../lean/Solution.lean#L1157-L1269) compares returns with arbitrary sequences of door and button choices and exhibits a maximizing sequence for each first door. This also bounds expectations of randomized choices because the inequality holds on each path.
+- [Frequency control](../lean/Solution.lean#L1686-L2073) requires only prescribed marginal and pairwise probabilities of like forced symbols within each stream. [A uniform real](../lean/Solution.lean#L2446-L2724) gives a concrete, stronger construction. The [freshness identity](../lean/Solution.lean#L2765-L2795) factors the probability of any specified finite record together with a new symbol. The [target comparisons](../lean/Solution.lean#L2881-L2910) give 15 axiom reports. A separate model session reproduced them with the pinned compiler and the same prebuilt dependencies.
+
+## Written steps
+
+[Sections 1 and 2](../manuscript.md) explain why the local clocks implement the ordinary chronological process, why repeated global entries have the same limits, and why an adaptive history is a cylinder or a union of cylinders. This last inference connects the checked freshness formula and the one-step probabilities to conditional exploration. The weaker moment hypotheses of the separate checkedMeasured result alone would not imply fresh conditional draws.
+
+[Sections 6–8](../manuscript.md) are written proofs for finite MDPs. They give a criterion involving the true action gaps, a guarantee for local $1/n$ exploration with discount below one half, shared reciprocal pair steps and infinite visits to every state and a further limit formula under regular variation of the visit counts. The three-state Lean file does not certify these generalizations.
+
+The chain in the counterexample communicates and has period two. We do not establish failure under a requirement of aperiodicity, a rate chosen without knowing the current action, two different learning rates for Q and V, or a single global exploration clock. The positive result leaves larger discounts outside its unconditional range. None of the asymptotic statements bounds time to a stable greedy action.

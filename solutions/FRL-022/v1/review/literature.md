@@ -1,0 +1,27 @@
+# Prior results and the control question
+
+**Daley, Nagarajan, White and Machado** ask about control after [Theorem 3.1, p. 7](https://rlj.cs.umass.edu/2025/papers/RLJ_RLC_2025_309.pdf#page=7). Their [July 2025 preprint](https://arxiv.org/pdf/2507.09523v1#page=7) already contains the question. The fixed-behavior theorem gives a joint contraction whose fixed point is the pair of values for that behavior. A common step indexed by the action being updated can give different weights to the action contributions to V. Our submission addresses the moving greedy policy and the exact common-step interpretation of the [archived question](../../../../questions/FRL-022/v1/).
+
+## Earlier QV algorithms
+
+[Wiering, 2005, §2](https://www.ai.rug.nl/~mwiering/GROUP/ARTICLES/QV_learning_ewrl.pdf#page=1) discussed greedy-in-the-limit exploration and the usual conditions on learning rates. The workshop paper omits the proof. Its zero-trace update uses the same target and displays the same step for both updates. We have not established which rate schedules an omitted argument might have covered.
+
+[Van Hasselt, 2011, p. 133 of the PDF](https://hadovanhasselt.com/wp-content/uploads/2015/12/insights_in_reinforcement_learning_hado_van_hasselt.pdf#page=133) describes a QV experiment with a reciprocal **state** count for V and a reciprocal **pair** count for Q. That distinction matters. In our construction, replacing the V step by the reciprocal state count would give each sample equal weight in the immediate reward average. The counterexample uses the reciprocal pair count on both entries.
+
+[Xue, Kudenko and Khosla, Theorem 1](https://repository.tudelft.nl/file/File_5159ae89-2511-43b0-b92e-86ebb12cb55c#page=5) assume additional agreement between V and the Q entry of the selected action. See also [Appendix A.1](https://repository.tudelft.nl/file/File_5159ae89-2511-43b0-b92e-86ebb12cb55c#page=12). At the left state in our example, for $p<1$ even the greedy action's limiting Q exceeds V by $1-a$. The chain has period two. We make no claim against their conditional result.
+
+## Stochastic approximation and local step counts
+
+[Singh and coauthors, §§2–3](https://sites.ualberta.ca/~szepesva/papers/singh98convergence.pdf#page=5) give the standard greedy-in-the-limit framework and a convergence theorem for SARSA. There the greedy-in-the-limit rule controls the next action used in a target. In QV the actions chosen **here** also compete for influence on the same state estimate. The contraction and noise arguments in §6 of the [paper](../manuscript.md) use classical ideas from asynchronous stochastic approximation, including [Tsitsiklis, 1994](https://doi.org/10.1023/A:1022689125041).
+
+Local step counts can change sampling weights. [Dwivedi and Borkar, 2014](https://doi.org/10.1109/SPCOM.2014.6983986) study several sources contributing to one component. [Borkar, Sahasrabudhe and Vardhan, equation (9)](https://insa.nic.in/writereaddata/UpLoadedFiles/IJPAM/Vol47_2016_2_ART08.pdf#page=4) analyze rates indexed by event counts. Their [discussion on p. 8](https://insa.nic.in/writereaddata/UpLoadedFiles/IJPAM/Vol47_2016_2_ART08.pdf#page=8) explicitly relates unequal local step accumulation to changed limiting dynamics. [Chen, 2025, §4.2](https://proceedings.neurips.cc/paper_files/paper/2025/file/d8557df79c386b00aea3a370c48a8ce5-Paper-Conference.pdf#page=9) interprets count-dependent learning rates as an importance correction for average-reward Q-learning.
+
+[Singh and coauthors, Lemma 1](https://sites.ualberta.ca/~szepesva/papers/singh98convergence.pdf#page=7) give a contraction argument with a vanishing perturbation. The proof in §6 separates the averaged loss from the continuation error and uses this type of comparison. For §8 the passage from normalized counts to a Stieltjes integral uses standard regular variation arguments. See [Bingham, Goldie and Teugels, chapter 1](https://doi.org/10.1017/CBO9780511721434.003). The paper gives a direct proof including the case of logarithmic counts.
+
+The discount restriction also appears for other algorithms. [Delattre and Fournier, Theorem 5](https://arxiv.org/pdf/2501.08800v2#page=7) give a convergence result for first-visit Monte Carlo control below discount one half. Their [Lemma 9](https://arxiv.org/pdf/2501.08800v2#page=10) bounds the loss of a greedy policy in terms of Q-estimation error. The [proof of Proposition 11](https://arxiv.org/pdf/2501.08800v2#page=12) first controls upward error and then uses a contraction. They average returns. The QV updates here use a one-step target and share the selected pair’s gain with the state estimate.
+
+The proposed contribution concerns a shared V estimate with actions whose relative frequencies can tend to zero under the changing policy. In particular, the three-state proof derives the ordering **before** applying the limiting weights at the root. The finite-MDP extension gives an optimality test and optimal limits with local $1/n$ exploration, shared reciprocal pair steps, infinite visits to every state and discount below one half.
+
+## Search limits
+
+The search through 22 December 2026 covered QV and related one-step algorithms, event-indexed stochastic approximation, local counts, preprints and targeted searches for public model-generated answers and formal proofs. We found no matching earlier resolution of the common-step control question. Workshop talks, other names for the updates and unindexed results remain possible gaps. No priority claim is made. Human technical review is pending.

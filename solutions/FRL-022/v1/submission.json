@@ -1,0 +1,31 @@
+{
+  "authorship": "model-generated",
+  "checked_declarations": 15,
+  "claim": "No. In a three-state game, both tables converge but the greedy policy can be wrong. With the same visit-count step on both updates, changing only how fast exploration decays reverses the learned preference.",
+  "comparison": "Lean checks the three-state threshold with a step chosen after the action and before the outcome. For finite communicating MDPs with discount below one half, the written proof gives optimal limits under local 1/n exploration and a shared reciprocal step based on the selected pair.",
+  "credits": {
+    "compute": [
+      "OpenAI (inference)",
+      "Synth Laboratories (local compute)"
+    ],
+    "model_design": [
+      "OpenAI (GPT-6.3 Astra, GPT-6.2 Sol)"
+    ]
+  },
+  "date": "2026-12-22",
+  "directory": "solutions/FRL-022/v1",
+  "human_technical_review": "pending",
+  "id": "FRL-022",
+  "lean_checked": true,
+  "priority": "unestablished",
+  "question_file": "questions/FRL-022/v1/question.json",
+  "question_revision": 1,
+  "question_sha256": "bef1939975731b6e87a195c1fff6593e6cae83d92cad0c8d6e67c6fc72c54b71",
+  "reader_confirmation": "unrecorded",
+  "source_sha256": "9c2487ac3fde3f3c20b8a6370d74675bc2e2667da4092db920e83dea3088bebd",
+  "theorem": "FrontierRL.VisitClock.checkedThreshold",
+  "title": "An exploration threshold for QV-learning",
+  "trace_coverage": "Stage records with redactions",
+  "verdict": "Disproof",
+  "version": 1
+}

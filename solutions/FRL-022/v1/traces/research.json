@@ -1,0 +1,121 @@
+{
+  "articles": {
+    "exercise.md": "2113f492e8c5470e69dd4fa3a2bc6b3c67ce945fe7e607c8b38d998ce84affef",
+    "manuscript.md": "c33f763464474f75ac68abc56dc15302d78632f4122ec05b78a7c8eb60d48a50",
+    "review/literature.md": "7f82a8f8e6ab0b7e2472c3ced26c4affa7117fc315f0cd57770d008a302d910f",
+    "review/scope.md": "5d981f1273a1f00eb26e98929c65c929a4f94b0de24afa78874afbbb4b8c2de5",
+    "summary.md": "b361fba28c5bd8a6f329f9903fff9bd67de0b114ded0f144618adf179dcd647e"
+  },
+  "catalogue_sources_sha256": {
+    "qv": "6796edfeb41a75898bc2e30a1d30634c0fc9c23236e9a1bf0e4ad03a4f983fae",
+    "qvcond": "685028ceb579acf2e511ad86c98a7002735853cfdf51e63b219fb9db6f5f708e",
+    "qvprior": "8645d83fc7ee90387d1ef01e308639fe4bdc58b913133c394a86a2cb5629886d"
+  },
+  "coverage": "Direct model-generated research by the project that selected this question. No blinded benchmark run. The record gives completed milestones and scope checks. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Separate AI verifier, isolated copy, pinned compiler and prebuilt imports. The 15 axiom reports matched byte for byte. Dependencies were not rebuilt for this replay.",
+      "source_sha256": "9c2487ac3fde3f3c20b8a6370d74675bc2e2667da4092db920e83dea3088bebd"
+    },
+    "inputs": [
+      "0c72f24608a2529d040c2f1936afc4059d6566c4a151ad3b067bab8d3a757545",
+      "fb7b34ea75f3d1208c29ba5ed0006b9fbd44815bd2aaf5fe4b51bf3682458392",
+      "078f987fed0f57d350ad905c6508ac6ede3ee86cc039077d6ffa88c7789275f8",
+      "f29ea29149e2dadb24a0fec69a95457e54553fe45bcd69e687517dccf7330362",
+      "218125c8ca967777754ba2704a75248e9af29c8595aa7bc8cf9387d0797132bc",
+      "f7b84fc2747d2b4c8092b689cacab28da199b01ff13caff542a4845fbbdd32ad",
+      "6d00f49a6e11cc2244ef0e5e5f207152cae2053ef2afefee656a087ebfc2866b",
+      "49f245e4673aaaf254eb7743cf5003eac1a9901430f54c3e83bc16e5288b687b",
+      "d3a9814ef500f4afbe44addedf53014357081cb57afd57c040e586d6ca0d6154",
+      "68c05848bc559b6608b20ae7d3f60ba17c44f87953236b7b0519df948a17238f",
+      "67aa06531546337cdb729d24a6892efd4fc5ec53594f7a7226fa434bc80ae46b",
+      "253aac4a6918a5ddf11e248edca57dca2bb3edf2915096bab1cc2f87940e4bd0",
+      "045543a16805234460416c9c72521318bc883173bc1101d38676cc032b04b523",
+      "9cc4b84f0242bb3e9d19e91c0e64ffd053ee2510e491a3ecca9245e4f8692dc8",
+      "e7a768b599b84dd9b25c2f6dd61252da323f3ab66c7f7188ec2f4bd082690646",
+      "580ec727a1fa5a4aac845a845578a6e17d1fc0f8e5631f39017f422f9a466f38",
+      "0bb5f7485b86a01f5b92965170e2f75cd1a83f9cba4f834deb6ac8db2b5307a2",
+      "f52501fbd95d51f5c4833003ccdef64e88963e151a8da5c5bdd9dfb13cbf7dc5",
+      "70f916a8399b21765db258cc1cbd47f1b246fe763da817dd82ca7933b7ecfb77",
+      "d7c27beae608bcbc847823ed6faa54b6bc0d5e9eea015b4d13a96a57b3ffd964"
+    ],
+    "released_source_sha256": "9c2487ac3fde3f3c20b8a6370d74675bc2e2667da4092db920e83dea3088bebd"
+  },
+  "models": {
+    "exposition": "gpt-6.3-astra",
+    "formalization": [
+      "gpt-6.3-astra",
+      "gpt-6.2-sol"
+    ],
+    "research": [
+      "gpt-6.3-astra",
+      "gpt-6.2-sol"
+    ],
+    "review": "gpt-6.2-sol"
+  },
+  "problem": "FRL-022",
+  "question_source_pdf_sha256": "6796edfeb41a75898bc2e30a1d30634c0fc9c23236e9a1bf0e4ad03a4f983fae",
+  "research": [
+    {
+      "commit": "80519add9480f632bd07daa65e2a3d9483a5ce6a",
+      "file_sha256": "bef1939975731b6e87a195c1fff6593e6cae83d92cad0c8d6e67c6fc72c54b71",
+      "recorded_utc": "2026-12-20T17:49:18+00:00",
+      "stage": "archived revision 1"
+    },
+    {
+      "stage": "control counterexample",
+      "work": "Separate optimality from convergence and turn the action weights in a shared state update into a strictly wrong root decision."
+    },
+    {
+      "stage": "schedule comparison",
+      "work": "Vary the exponent in local exploration. Derive the exact advantage and both table limits before checking two numerical interventions."
+    },
+    {
+      "stage": "probability model and extensions",
+      "work": "Construct the trajectory and independent draws in Lean. Derive a weighted loss test, a sufficient schedule at small discounts and a visit-count limit for finite games in writing."
+    }
+  ],
+  "review": [
+    {
+      "assessment": "Revision 1 asks if entrywise step conditions and greedy-in-the-limit exploration suffice. The same reciprocal count of the selected pair updates both entries after action selection. The three-state example satisfies the conditions and has an eventually strictly suboptimal greedy decision.",
+      "date": "2026-12-22",
+      "limitations": "This answers the sufficiency question with a step set before the outcome. The written argument connects the checked cylinder law with adaptive conditional exploration. The example is periodic and does not cover separate clocks on Q and V.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "statement"
+    },
+    {
+      "assessment": "Earlier work covers fixed-policy contraction, conditional convergence and local update weights. A published experiment uses different clocks for Q and V. Other convergence proofs use related one-sided error bounds. The common-step example here derives a strict policy reversal as the local exploration rate changes.",
+      "date": "2026-12-22",
+      "limitations": "Targeted searches covered papers, preprints, model-generated answers and formal proofs. No earlier resolution matching this control argument was found. The search is incomplete. No priority is asserted.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "earlier work"
+    },
+    {
+      "assessment": "A separate model session reconstructed the released Lean file, compared the declarations and recompiled an isolated copy. The output matched all 15 axiom reports. The proof includes a concrete probability space and simultaneous forecasts for two schedules.",
+      "date": "2026-12-22",
+      "limitations": "The compiler and prebuilt dependencies are shared. The general results for finite MDPs in sections 6 through 8 are written proofs and fall outside this replay.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "independent replay"
+    },
+    {
+      "assessment": "The threshold calculation derives a strict ordering before using asymptotic weights at the root. A limiting tie implies no eventual ordering. The text states coverage and discount requirements for the positive schedule. The exercise separates empirical frequency from the influence of each action on the shared estimate.",
+      "date": "2026-12-22",
+      "limitations": "Separate model readers examined the written extension, the statement, the comparisons and the final exposition. They can share errors. Human technical review remains pending.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "mathematics and teaching"
+    }
+  ],
+  "version": 1
+}
