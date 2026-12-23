@@ -1,0 +1,220 @@
+{
+  "axioms": {
+    "FrontierRL.Censor567.Fresh.cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Censor567.all_coordinates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Censor567.allocation_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Censor567.augmented_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Censor567.coordinate_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Censor567.count_blocks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Censor567.floor_mse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Censor567.geometric_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Censor567.good_bad_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Censor567.good_inputs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Censor567.harmonic_regret": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Censor567.integrate_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Censor567.log_increment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Censor567.logarithmic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Censor567.masked_mse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Censor567.multiplier_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Censor567.positive_share": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Censor567.posterior_average": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Censor567.posterior_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Censor567.power_cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Censor567.power_grad": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Censor567.power_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Censor567.share_separation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Censor567.slopeU_anti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Censor567.slopeU_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Censor567.square_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Censor567.tangent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Censor567.truncated_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Censor567.uniform_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Censor567.variance_mask": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Censor567.young": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "binary_sha256_on_review_host": "9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+  "checks": {
+    "FrontierRL.Censor567.Fresh.cost": "∀ {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] {K b m L n R : ℝ} {u v : Ω → ℝ} (_h : Fresh P K b m L n R u v) (_hK : 0 < K) (_hb : 0 < b) (_hm : 0 < m) (_hL : 0 ≤ L) (_hn : 0 < n), R ≤ 2*L*momentConstant K b m",
+    "FrontierRL.Censor567.all_coordinates": "∀ {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {K : ℕ} {n b : ℝ} (_hn : 0 < n) (_hb : 0 < b) (x : Fin K → Ω → ℝ) (p : Fin K → ℝ) (_hh : ∀ i, b ≤ p i) (_hi : ∀ i, Integrable (x i) P) (_he : ∀ i, (∫ w, x i w ∂P) ≤ 1/(n*p i)), (∫ w, ∑ i, x i w ∂P) ≤ K/(n*b)",
+    "FrontierRL.Censor567.allocation_price": "∀ {K : ℕ} {x y μ ν a : Fin K → ℝ} {b c price : ℝ} (_hx : ∀ i, x i ∈ Set.Ioc (0:ℝ) 1) (_hy : ∀ i, y i ∈ Set.Ioc (0:ℝ) 1) (_hsx : ∑ i, x i = 1) (_hsy : ∑ i, y i = 1) (_hu : ∀ i, 0 ≤ μ i) (_ha : ∀ i, 0 < a i ∧ a i < 1) (_hc : ∀ i, c ≤ μ i*a i*(1-a i)) (_hp : 0 < c) (_hb : 0 < b) (_h : ∀ i, b ≤ y i) (_hs : ∀ i, derivU (ν i) (a i) (y i) = price), score a μ x - score a μ y ≤ err μ ν / (2*c*b^2)",
+    "FrontierRL.Censor567.augmented_deriv": "∀ {μ a c x : ℝ} (_hx : 0 < x), HasDerivAt (augmented μ a c) (slopeU μ a c x) x",
+    "FrontierRL.Censor567.coordinate_price": "∀ {x y μ ν a c b price : ℝ} (_hx : x ∈ Set.Ioc (0:ℝ) 1) (_hy : y ∈ Set.Ioc (0:ℝ) 1) (_hu : 0 ≤ μ) (_ha : 0 < a) (_hb : a < 1) (_hc : c ≤ μ*a*(1-a)) (_hp : 0 < c) (_hpos : 0 < b) (_h : b ≤ y) (_hs : derivU ν a y = price), μ*x^a - μ*y^a ≤ price*(x-y) + (μ-ν)^2/(2*c*b^2)",
+    "FrontierRL.Censor567.count_blocks": "∀ {T : ℝ} {j : ℕ} (_hT : (2:ℝ)^j ≤ T), (j:ℝ) ≤ Real.log T / Real.log 2",
+    "FrontierRL.Censor567.floor_mse": "∀ {K n : ℝ} (_hK : 0 < K) (_hn : 0 < n), K / (n*(1/(K*√n))) = K^2/√n",
+    "FrontierRL.Censor567.geometric_cost": "∀ {K A : ℝ} (r : ℕ → ℝ) (cut j : ℕ) (_hK : 0 ≤ K) (_hA : 0 ≤ A) (_early : ∀ i ≤ cut, r i ≤ K*2^i) (_late : ∀ i ≥ cut, i < j → r (i+1) ≤ A), ∑ i ∈ range (j+1), r i ≤ 2*K*2^cut + (j+1:ℝ)*A",
+    "FrontierRL.Censor567.good_bad_price": "∀ {K b c m e r : ℝ} (_hm : 0 < m) (_hc : 0 < c) (_hb : 0 < b) (_he : 0 ≤ e) (_hK : 0 ≤ K) (_good : e ≤ m^2/4 → r ≤ e/(2*c*b^2)) (_worst : r ≤ K), r ≤ stability K b c m * e",
+    "FrontierRL.Censor567.good_inputs": "∀ {K : ℕ} {μ ν : Fin K → ℝ} {m : ℝ} (_hm : 0 < m) (_hμ : ∀ i, m ≤ μ i) (_h : err μ ν ≤ m^2/4) (i : Fin K), m/2 ≤ ν i",
+    "FrontierRL.Censor567.harmonic_regret": "∀ (T : ℕ) (r : ℕ → ℝ) (_h : ∀ s < T, 1/(15000*(s+2:ℝ)) ≤ r s), (Real.log ((T:ℝ)+2) - Real.log 2)/15000 ≤ ∑ s ∈ range T, r s",
+    "FrontierRL.Censor567.integrate_step": "∀ {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] {K b m n : ℝ} {loss input : Ω → ℝ} (_hK : 0 < K) (_hb : 0 < b) (_hm : 0 < m) (_hn : 0 < n) (_hi : Integrable input P) (_hl : Integrable loss P) (_hnn : ∀ w, 0 ≤ input w) (_prev : (∫ w, input w ∂P) ≤ K^2/√(n/2)) (_floorBound : ∀ w, loss w ≤ K^2/√n) (_interior : ∀ w, input w ≤ m^2/4 → loss w ≤ K/(n*b)), (∫ w, loss w ∂P) ≤ momentConstant K b m/n",
+    "FrontierRL.Censor567.log_increment": "∀ (s : ℕ), Real.log ((s:ℝ)+3) - Real.log (s+2:ℝ) ≤ 1/((s:ℝ)+2)",
+    "FrontierRL.Censor567.logarithmic": "∀ {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] {K b m L T : ℝ} {cut j : ℕ} (r : ℕ → ℝ) (_hK : 0 < K) (_hb : 0 < b) (_hm : 0 < m) (_hL : 0 ≤ L) (_hT : (2:ℝ)^j ≤ T) (_early : ∀ i ≤ cut, r i ≤ K*2^i) (_fresh : ∀ i ≥ cut, i < j → ∃ u v, Fresh P K b m L (2^i) (r (i+1)) u v), ∑ i ∈ range (j+1), r i ≤ 2*K*2^cut + (1 + Real.log T / Real.log 2)*(2*L*momentConstant K b m)",
+    "FrontierRL.Censor567.masked_mse": "∀ {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {n : ℕ} (Y : Fin n → Ω → ℝ) (_hn : 0 < n) {p μ : ℝ} (_hp : 0 < p) (_hμ : μ ≤ 1) (_hint : ∀ i j, Integrable (fun w => (Y i w - p*μ) * (Y j w - p*μ)) P) (_hc : ∀ i j, i ≠ j → (∫ w, (Y i w - p*μ) * (Y j w - p*μ) ∂P) = 0) (_hvar : ∀ i, (∫ w, (Y i w - p*μ)^2 ∂P) ≤ p), (∫ w, (estimate Y p w - μ)^2 ∂P) ≤ 1/(n*p)",
+    "FrontierRL.Censor567.multiplier_bound": "∀ {K : ℕ} {ν a y : Fin K → ℝ} {price : ℝ} (_hy : ∀ i, y i ∈ Set.Ioc (0:ℝ) 1) (_hsy : ∑ i, y i = 1) (_hv : ∀ i, ν i ∈ Set.Ioc (0:ℝ) 1) (_ha : ∀ i, 0 < a i ∧ a i < 1) (_hs : ∀ i, derivU (ν i) (a i) (y i) = price), price ≤ K",
+    "FrontierRL.Censor567.positive_share": "∀ {m u v K x ν a price : ℝ} (_hm : 0 < m) (_hu : 0 < u) (_hv : v < 1) (_hK : 0 < K) (_hx : x ∈ Set.Ioc (0:ℝ) 1) (_ha : u ≤ a) (_hb : a ≤ v) (_hn : m/2 ≤ ν) (_hs : derivU ν a x = price) (_hp : price ≤ K), lowest m u v K ≤ x",
+    "FrontierRL.Censor567.posterior_average": "∀ (s : ℕ), (∑ u ∈ range (s+1), betaVariance s u) / ((s:ℝ)+1) = 1/(6*(s+2:ℝ))",
+    "FrontierRL.Censor567.posterior_loss": "∀ {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {s : ℕ} {loss diff : Ω → ℝ} {x y : Ω → ℝ} (_h₁ : ∀ w, x w ∈ Set.Icc (0:ℝ) 1) (_h₂ : ∀ w, y w ∈ Set.Icc (0:ℝ) 1) (_hL : Integrable loss P) (_hd : Integrable diff P) (_hg : ∀ w, loss w = (optimalShare (x w)-optimalShare (y w))^2/2) (_ht : ∀ w, diff w = (x w-y w)^2/2) (_hmean : (∫ w, diff w ∂P) = 1/(6*(s+2:ℝ))), 1/(15000*(s+2:ℝ)) ≤ (∫ w, loss w ∂P)/16",
+    "FrontierRL.Censor567.power_cover": "∀ {x a : ℝ} (_hx : x ∈ Set.Ioc (0:ℝ) 1) (_ha : a < 1), x ≤ x^a",
+    "FrontierRL.Censor567.power_grad": "∀ {x a b : ℝ} (_hx : x ∈ Set.Ioc (0:ℝ) 1) (_ha : 0 < a) (_hb : a < 1) (_hp : 0 < b) (_h : b ≤ x), 0 ≤ a * x^(a-1) ∧ a * x^(a-1) ≤ 1/b",
+    "FrontierRL.Censor567.power_loss": "∀ {x y μ a c : ℝ} (_hx : x ∈ Set.Ioc (0:ℝ) 1) (_hy : y ∈ Set.Ioc (0:ℝ) 1) (_hu : 0 ≤ μ) (_ha : 0 < a) (_hb : a < 1) (_hc : c ≤ μ*a*(1-a)), μ * x ^ a - μ * y ^ a ≤ derivU μ a y * (x-y) - c/2 * (x-y)^2",
+    "FrontierRL.Censor567.share_separation": "∀ {x y : ℝ} (_hx : x ∈ Set.Icc (0:ℝ) 1) (_hy : y ∈ Set.Icc (0:ℝ) 1) (_h : x ≤ y), 2/25 * (y-x) ≤ optimalShare y - optimalShare x",
+    "FrontierRL.Censor567.slopeU_anti": "∀ {μ a c : ℝ} (_hu : 0 ≤ μ) (_ha : 0 < a) (_hb : a < 1) (_hc : c ≤ μ*a*(1-a)), AntitoneOn (slopeU μ a c) (Set.Ioc 0 1)",
+    "FrontierRL.Censor567.slopeU_deriv": "∀ {μ a c x : ℝ} (_hx : 0 < x), HasDerivAt (slopeU μ a c) (μ * (a * ((a-1)*x^(a-1-1))) + c) x",
+    "FrontierRL.Censor567.square_sum": "∀ {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {n : ℕ} (Y : Fin n → Ω → ℝ) (_hint : ∀ i j, Integrable (fun w => Y i w * Y j w) P) (_huncor : ∀ i j, i ≠ j → (∫ w, Y i w * Y j w ∂P) = 0), Integrable (fun w => (∑ i, Y i w)^2) P ∧ (∫ w, (∑ i, Y i w)^2 ∂P) = ∑ i, ∫ w, Y i w ^ 2 ∂P",
+    "FrontierRL.Censor567.tangent": "∀ {f g : ℝ → ℝ} {x y : ℝ} (_hd : ∀ z ∈ Set.Ioc (0:ℝ) 1, HasDerivAt f (g z) z) (_hg : AntitoneOn g (Set.Ioc 0 1)) (_hx : x ∈ Set.Ioc (0:ℝ) 1) (_hy : y ∈ Set.Ioc (0:ℝ) 1), f x - f y ≤ g y * (x-y)",
+    "FrontierRL.Censor567.truncated_sq": "∀ {μ x : ℝ} (_hμ : μ ≤ 1), (min 1 x - μ)^2 ≤ (x-μ)^2",
+    "FrontierRL.Censor567.uniform_sum": "∀ (s : ℕ), ∑ u ∈ range (s+1), ((u:ℝ)+1)*((s:ℝ)-u+1) = ((s:ℝ)+1)*(s+2)*(s+3)/6",
+    "FrontierRL.Censor567.variance_mask": "∀ {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] {Y B : Ω → ℝ} {p μ : ℝ} (_hb : Integrable B P) (_hy : Integrable Y P) (_hs : Integrable (fun w => (Y w)^2) P) (_h : ∀ w, 0 ≤ Y w ∧ Y w ≤ B w ∧ B w ≤ 1) (_hp : (∫ w, B w ∂P) = p) (_hm : (∫ w, Y w ∂P) = p*μ), (∫ w, (Y w-p*μ)^2 ∂P) ≤ p",
+    "FrontierRL.Censor567.young": "∀ {z d g b c : ℝ} (_hc : 0 < c) (_hb : 0 < b) (_hg : 0 ≤ g ∧ g ≤ 1/b), z * g * d - c/2 * d^2 ≤ z^2 / (2*c*b^2)"
+  },
+  "command": [
+    "lean",
+    "--trust=0",
+    "-M3600",
+    "-j2",
+    "-DwarningAsError=true",
+    "Solution.lean"
+  ],
+  "date": "2026-12-23",
+  "exit_code": 0,
+  "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "mathlib_manifest_sha256": "d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8",
+  "package_revisions": {
+    "Cli": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+    "LeanSearchClient": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+    "Qq": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+    "aesop": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+    "batteries": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+    "importGraph": "d768126816be17600904726ca7976b185786e6b9",
+    "plausible": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+    "proofwidgets": "556caed0eadb7901e068131d1be208dd907d07a2"
+  },
+  "platform": "macOS arm64",
+  "source_sha256": "7f066bc81023d98b8835f51fcfb825255ac3ccfb1c9190c959e8e1134d3e70b3",
+  "stderr": "",
+  "stdout": "'FrontierRL.Censor567.augmented_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Censor567.slopeU_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Censor567.slopeU_anti' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Censor567.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Censor567.power_loss' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Censor567.power_grad' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Censor567.young' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Censor567.coordinate_price' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Censor567.allocation_price' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Censor567.multiplier_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Censor567.positive_share' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Censor567.power_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Censor567.good_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Censor567.square_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Censor567.truncated_sq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Censor567.masked_mse' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Censor567.variance_mask' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Censor567.all_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Censor567.floor_mse' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Censor567.integrate_step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Censor567.good_bad_price' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Censor567.Fresh.cost' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Censor567.geometric_cost' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Censor567.count_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Censor567.logarithmic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Censor567.share_separation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Censor567.uniform_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Censor567.posterior_average' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Censor567.posterior_loss' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Censor567.log_increment' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Censor567.harmonic_regret' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

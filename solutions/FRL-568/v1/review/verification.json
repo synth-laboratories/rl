@@ -1,0 +1,196 @@
+{
+  "axioms": {
+    "FrontierRL.Grid568.absorbs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Grid568.active_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Grid568.active_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Grid568.active_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Grid568.adaptive_regret": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Grid568.centered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Grid568.chosen_batches": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Grid568.crossing_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Grid568.exhausts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Grid568.first_batch": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Grid568.initial_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Grid568.keep_best": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Grid568.large_gap_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Grid568.log_floor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Grid568.measurable_crosses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Grid568.monotone_targets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Grid568.next_batch": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Grid568.partial_plan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Grid568.plan_fills": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Grid568.plan_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Grid568.plan_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Grid568.positive_targets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Grid568.prefix_mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Grid568.ratio_gt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Grid568.retained_gap_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Grid568.tape_tails": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Grid568.target_ceiling": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "binary_sha256_on_review_host": "9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+  "checks": {
+    "FrontierRL.Grid568.absorbs": "∀ {T B : ℕ} {D : ℝ} (_hT : 2 ≤ T) (_hB : 0 < B) (_h : 1 ≤ D), 34*ratio T B*log T*D + T*(2/(T:ℝ)^2) ≤ 36*ratio T B*log T*D",
+    "FrontierRL.Grid568.active_count": "∀ {I : Type*} {T B j : ℕ} {s : I → ℕ → ℝ} {i : I} (_hT : 2 ≤ T) (_hB : 0 < B) (_h : active T B s j i), planned T B s i j = target0 T B j",
+    "FrontierRL.Grid568.active_gap": "∀ {I : Type*} {T B j : ℕ} {s : I → ℕ → ℝ} {μ : I → ℝ} {i star : I} (_hT : 2 ≤ T) (_hB : 0 < B) (_hj : j+1 ≤ B) (_best : ∀ l, μ l ≤ μ star) (_ok : Accurate T μ s) (_hi : active T B s (j+1) i), (target T B (j+1):ℝ) * (μ star - μ i)^2 ≤ 32*log T",
+    "FrontierRL.Grid568.active_nonempty": "∀ {I : Type*} [Fintype I] [Nonempty I] (T B : ℕ) (s : I → ℕ → ℝ) (j : ℕ), ∃ i, active T B s j i",
+    "FrontierRL.Grid568.adaptive_regret": "∀ {I : Type*} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [Fintype I] [IsProbabilityMeasure P] {T B : ℕ} {J : Type*} [Fintype J] {μ : J → ℝ} {star : J} {X : I → ℕ → Ω → ℝ} (_hT : 2 ≤ T) (_hB : 0 < B) (_hI : Fintype.card I ≤ T) (_best : ∀ j, μ j ≤ μ star) (_hgap : ∀ j, μ star - μ j ≤ 1) (inc : I ↪ J) (_keep : T ≤ Fintype.card I ∨ Function.Surjective inc) (_h : Tapes P (μ ∘ inc) X) (actual : Ω → I → ℕ) (_budget : ∀ w, ∑ i, actual w i = T) (_executed : ∀ w i, actual w i ≤ planned T B (sample X w) i B) (_obs : ∀ i, Measurable fun w => actual w i), (∫ w, ∑ i, (actual w i:ℝ)*(μ star-μ (inc i)) ∂P) ≤ 36*ratio T B*log T*gaps μ star",
+    "FrontierRL.Grid568.centered": "∀ {I : Type*} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] {μ : I → ℝ} {X : I → ℕ → Ω → ℝ} (_h : Tapes P μ X) (i : I) (j : ℕ), HasSubgaussianMGF (fun w => X i j w - μ i) ((1:ℝ≥0)/4) P",
+    "FrontierRL.Grid568.chosen_batches": "∀ {I : Type*} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [Fintype I] [IsProbabilityMeasure P] {T B : ℕ} {μ : I → ℝ} {star : I} {s : Ω → I → ℕ → ℝ} {flags : I → Fin T → Ω → ℝ} (_hT : 2 ≤ T) (_hB : 0 < B) (_hI : Fintype.card I ≤ T) (_best : ∀ i, μ i ≤ μ star) (_hgap : ∀ i, μ star - μ i ≤ 1) (_tails : PrefixTails P T μ s flags) (actual : Ω → I → ℕ) (_budget : ∀ w, ∑ i, actual w i = T) (_executed : ∀ w i, actual w i ≤ planned T B (s w) i B) (_hint : Integrable (fun w => ∑ i, (actual w i:ℝ)*(μ star-μ i)) P), (∫ w, ∑ i, (actual w i:ℝ)*(μ star-μ i) ∂P) ≤ 36*ratio T B*log T*gaps μ star",
+    "FrontierRL.Grid568.crossing_bound": "∀ {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {T n : ℕ} {Y : ℕ → Ω → ℝ} (_hT : 2 ≤ T) (_hn : 0 < n) (_ind : iIndepFun Y P) (_sg : ∀ j, HasSubgaussianMGF (Y j) ((1:ℝ≥0)/4) P), P.real (crosses T n Y) ≤ 1/(T:ℝ)^4",
+    "FrontierRL.Grid568.exhausts": "∀ {T B : ℕ} (_hT : 2 ≤ T) (_hB : 0 < B), target T B B = T",
+    "FrontierRL.Grid568.first_batch": "∀ {T B : ℕ} (_hT : 2 ≤ T) (_hB : 0 < B), (target T B 1:ℝ) ≤ ratio T B * log T + 1",
+    "FrontierRL.Grid568.initial_scale": "∀ {T B : ℕ} (_hT : 2 ≤ T) (_hB : 0 < B), 1/2 ≤ ratio T B * log T",
+    "FrontierRL.Grid568.keep_best": "∀ {I : Type*} {T B j : ℕ} {s : I → ℕ → ℝ} {μ : I → ℝ} {star : I} (_hT : 2 ≤ T) (_hB : 0 < B) (_hj : j ≤ B) (_best : ∀ i, μ i ≤ μ star) (_ok : Accurate T μ s), active T B s j star",
+    "FrontierRL.Grid568.large_gap_sum": "∀ {I : Type*} [Fintype I] {μ : I → ℝ} {star : I} (_best : ∀ l, μ l ≤ μ star) (_hgap : ∀ i, μ star - μ i ≤ 1) (_pos : ∃ i, μ i < μ star), 1 ≤ gaps μ star",
+    "FrontierRL.Grid568.log_floor": "∀ {T : ℕ} (_hT : 2 ≤ T), 1/2 ≤ log T",
+    "FrontierRL.Grid568.measurable_crosses": "∀ {Ω : Type*} [MeasurableSpace Ω] {T n : ℕ} {Y : ℕ → Ω → ℝ} (_h : ∀ j, Measurable (Y j)), MeasurableSet (crosses T n Y)",
+    "FrontierRL.Grid568.monotone_targets": "∀ {T B : ℕ} (_hT : 2 ≤ T) (_hB : 0 < B), Monotone (target T B)",
+    "FrontierRL.Grid568.next_batch": "∀ {T B : ℕ} (_hT : 2 ≤ T) (_hB : 0 < B) (j : ℕ), (target T B (j+1):ℝ) ≤ ratio T B * target T B j + 1",
+    "FrontierRL.Grid568.partial_plan": "∀ {I : Type*} [Fintype I] {T B : ℕ} {s : I → ℕ → ℝ} {μ : I → ℝ} {star : I} (_hT : 2 ≤ T) (_hB : 0 < B) (_best : ∀ i, μ i ≤ μ star) (_hgap : ∀ i, μ star - μ i ≤ 1) (_ok : Accurate T μ s) (actual : I → ℕ) (_h : ∀ i, actual i ≤ planned T B s i B), (∑ i, (actual i:ℝ)*(μ star-μ i)) ≤ 34*ratio T B*log T*gaps μ star",
+    "FrontierRL.Grid568.plan_fills": "∀ {I : Type*} [Fintype I] [Nonempty I] {T B : ℕ} (_hT : 2 ≤ T) (_hB : 0 < B) (s : I → ℕ → ℝ), T ≤ ∑ i, planned T B s i B",
+    "FrontierRL.Grid568.plan_le": "∀ {I : Type*} {T B : ℕ} (_hT : 2 ≤ T) (_hB : 0 < B) (s : I → ℕ → ℝ) (i : I) (j : ℕ), planned T B s i (j+1) ≤ target T B (j+1)",
+    "FrontierRL.Grid568.plan_price": "∀ {I : Type*} {T B j : ℕ} {s : I → ℕ → ℝ} {μ : I → ℝ} {star : I} (_hT : 2 ≤ T) (_hB : 0 < B) (_hj : j ≤ B) (_best : ∀ l, μ l ≤ μ star) (_ok : Accurate T μ s) (i : I) (_hgap : μ star - μ i ≤ 1), (planned T B s i j:ℝ) * (μ star - μ i)^2 ≤ 34*ratio T B*log T",
+    "FrontierRL.Grid568.positive_targets": "∀ {T B : ℕ} (_hT : 2 ≤ T) (_hB : 0 < B) (j : ℕ), 0 < target T B j",
+    "FrontierRL.Grid568.prefix_mass": "∀ {I : Type*} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [Fintype I] {T : ℕ} {μ : I → ℝ} {s : Ω → I → ℕ → ℝ} {flags : I → Fin T → Ω → ℝ} (_h : PrefixTails P T μ s flags) (_hT : 2 ≤ T) (_hI : Fintype.card I ≤ T), (∫ w, ∑ i, ∑ n, flags i n w ∂P) ≤ 2/(T:ℝ)^2",
+    "FrontierRL.Grid568.ratio_gt": "∀ {T B : ℕ} (_hT : 2 ≤ T) (_hB : 0 < B), 1 < ratio T B",
+    "FrontierRL.Grid568.retained_gap_sum": "∀ {I : Type*} [Fintype I] {J : Type*} [Fintype J] {μ : J → ℝ} {star : J} (_best : ∀ j, μ j ≤ μ star) (inc : I ↪ J), (∑ i : I, (μ star-μ (inc i))⁻¹) ≤ gaps μ star",
+    "FrontierRL.Grid568.tape_tails": "∀ {I : Type*} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] {μ : I → ℝ} {X : I → ℕ → Ω → ℝ} {T : ℕ} (_hT : 2 ≤ T) (_h : Tapes P μ X), ∃ flags, PrefixTails P T μ (sample X) flags",
+    "FrontierRL.Grid568.target_ceiling": "∀ {T B j : ℕ} (_hT : 2 ≤ T) (_hB : 0 < B) (_hj : j ≤ B), target T B j ≤ T"
+  },
+  "command": [
+    "lean",
+    "--trust=0",
+    "-M3600",
+    "-j2",
+    "-DwarningAsError=true",
+    "Solution.lean"
+  ],
+  "date": "2026-12-23",
+  "exit_code": 0,
+  "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "mathlib_manifest_sha256": "d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8",
+  "package_revisions": {
+    "Cli": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+    "LeanSearchClient": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+    "Qq": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+    "aesop": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+    "batteries": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+    "importGraph": "d768126816be17600904726ca7976b185786e6b9",
+    "plausible": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+    "proofwidgets": "556caed0eadb7901e068131d1be208dd907d07a2"
+  },
+  "platform": "macOS arm64",
+  "source_sha256": "bf6c4b24a5318ff8dc42d9f17e7c0e5548ffcefb83a071c22710516854f2eaf3",
+  "stderr": "",
+  "stdout": "'FrontierRL.Grid568.log_floor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Grid568.ratio_gt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Grid568.initial_scale' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Grid568.exhausts' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Grid568.monotone_targets' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Grid568.positive_targets' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Grid568.first_batch' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Grid568.next_batch' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Grid568.active_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Grid568.plan_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Grid568.target_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Grid568.keep_best' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Grid568.active_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Grid568.plan_fills' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Grid568.active_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Grid568.plan_price' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Grid568.large_gap_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Grid568.partial_plan' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Grid568.prefix_mass' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Grid568.absorbs' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Grid568.chosen_batches' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Grid568.crossing_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Grid568.centered' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Grid568.measurable_crosses' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Grid568.tape_tails' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Grid568.retained_gap_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Grid568.adaptive_regret' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

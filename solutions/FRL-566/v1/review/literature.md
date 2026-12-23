@@ -1,0 +1,9 @@
+# Prior work check · FRL-566
+
+[Qiao and Wu](https://arxiv.org/pdf/2611.17500v1#page=15) ask whether the numerical obstruction in their analysis has a realization on actual stochastic instances. They also ask about a quadratic penalty. [Theorem 4](https://arxiv.org/pdf/2611.17500v1#page=5) gives a three-batch power of $3/2$. [Proposition 4](https://arxiv.org/pdf/2611.17500v1#page=26) reaches $7/4$ for auxiliary sequences. The question here asks for five or fewer batches, a polynomial cap on the arm count and an expected regret guarantee against every learner. Restricting the number of batches prevents an arbitrarily long horizon from supplying the desired power through a logarithmic lower bound alone.
+
+[Gao, Han, Ren and Zhou](https://proceedings.neurips.cc/paper_files/paper/2019/file/20f07591c6fcb220ffe637cda29bb3f6-Paper.pdf#page=2) study minimax and minimum-gap rates. [Tao, Zhang and Zhou](https://arxiv.org/pdf/1904.03293v2#page=27) use distribution exchange for pure exploration. [Karpov and Zhang](https://homes.luddy.indiana.edu/qzhangcs/papers/aaai24-dist-bandit-regret.pdf#page=3) transfer a collaborative regret bound to batched play. Their comparison variables differ from the relative growth of a prescribed schedule.
+
+The proposed step here is to choose successive gap sizes and multiplicities so the change in event probability is summable while the total inverse-gap cost stays small. [Esfandiari and colleagues](https://arxiv.org/pdf/1910.04959v2#page=12) ask a neighboring question in which the learner can choose when feedback arrives. There the physical length of a batch can shrink when arms are eliminated.
+
+The search through 23 December 2026 included preprints and public claims. We found no matching proof under all the stated conditions. This is a provisional literature assessment. Priority remains unverified.

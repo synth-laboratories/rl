@@ -1,0 +1,111 @@
+{
+  "articles": {
+    "exercise.md": "91cafed53438980bc0df034d32f46b92df45fcb04acbe10b0be1005af0b64b59",
+    "manuscript.md": "b6468967e77259b627d3e2d474162dac92384057149a4dd3434a8e9a916ec994",
+    "review/literature.md": "8727d8ba6b9eb861f93dce4bcac1949265ba4e40477eebcdea53ca1c687c29a8",
+    "review/scope.md": "d3a0b5b05cf723c7e7a488bbc1da2d5eb3d2c20fece5e83d5a1d74ae8a888510",
+    "summary.md": "0ce6c808b898145f63da8d2c4c2b1d1655548fb2c4d3c43abf70b609be8c00e2"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "censoredbudgetlog",
+      "sha256": "9c89eaeed6319376e02e08a125ef616c51c28314abba91e97872bceb6357196c"
+    },
+    {
+      "paper": "montanaricensored",
+      "sha256": "e576f7ccc97342e966682ec677751dfa984aac93a4e21efa8eb94d700f023b79"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. The optimizer construction, the passage from the interaction to conditional moments and the posterior and minimax reductions are written. Lean checks inequalities and block sums using these inputs. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Separate model session with the same pinned compiler and dependencies. Rerun locally on a second file copy. All listed type and axiom checks matched.",
+      "source_sha256": "7f066bc81023d98b8835f51fcfb825255ac3ccfb1c9190c959e8e1134d3e70b3"
+    },
+    "inputs": [
+      "7f066bc81023d98b8835f51fcfb825255ac3ccfb1c9190c959e8e1134d3e70b3"
+    ],
+    "released_source_sha256": "7f066bc81023d98b8835f51fcfb825255ac3ccfb1c9190c959e8e1134d3e70b3"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "formalization": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "research": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "review": "gpt-6.2-sol"
+  },
+  "problem": "FRL-567",
+  "question_source_pdf_sha256": "9c89eaeed6319376e02e08a125ef616c51c28314abba91e97872bceb6357196c",
+  "research": [
+    {
+      "commit": "a8646c74bcb49866067a955c9e8709cc24e7a171",
+      "file_sha256": "a267b842041de4a059a422d805f1e1b148e10fea55819d943d92fc5705c895ac",
+      "recorded_utc": "2026-12-23T09:23:57+00:00",
+      "stage": "archived revision 1"
+    },
+    {
+      "stage": "selection",
+      "work": "The unknown positive means need no supplied lower bound. The completion curves are known and the learner observes task identities. The upper bound is uniform at a fixed minimum mean."
+    },
+    {
+      "stage": "argument",
+      "work": "Use the latest block to estimate means and enforce a shrinking allocation floor. The histories with large conditional variance are rare. Averaging over histories gives constant expected cost per block after startup."
+    },
+    {
+      "stage": "formalization",
+      "work": "Check 31 declarations, including FrontierRL.Censor567.logarithmic. The optimizer construction, the passage from the interaction to conditional moments and the posterior and minimax reductions are written. Lean checks inequalities and block sums using these inputs."
+    },
+    {
+      "stage": "exposition and review",
+      "work": "Reviewers compared the proposed argument with the archived statement and examined earlier work and the exercise. The assessments summarize those reviews. Editorial clarifications to the cited comparisons, qualifications and exposition followed. File hashes identify the texts as released. Human review remains pending."
+    }
+  ],
+  "review": [
+    {
+      "assessment": "The unknown positive means need no supplied lower bound. The completion curves are known and the learner observes task identities. The upper bound is uniform at a fixed minimum mean.",
+      "date": "2026-12-23",
+      "limitations": "Constants may deteriorate as the minimum mean tends to zero. For the lower bound a hard parameter in the two-task family may depend on the learner and the horizon.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "statement"
+    },
+    {
+      "assessment": "Bachoc and colleagues prove interiority and a quadratic estimate for the loss from using estimated means. Their stronger information restriction reveals only a sum. Other smooth allocation results change the assumptions on the curves.",
+      "date": "2026-12-23",
+      "limitations": "The proposed rule improves the rate attainable with labeled observations. It does not characterize the regret of the original allocation rule or of aggregate observations.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "earlier work"
+    },
+    {
+      "assessment": "A separate model session reproduced the 31 declarations against their pinned Lean types, with the reported axiom sets. A subsequent local compilation reproduced the compiler record.",
+      "date": "2026-12-23",
+      "limitations": "The replays share the local Lean compiler and mathlib installation. They test the declarations. Their interpretation requires mathematical review.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "independent replay"
+    },
+    {
+      "assessment": "The reviews checked the startup period, the cost of low observation probabilities, the clipping calculation and the two-task posterior comparison. The exercise recovers the conditional and averaged error estimates.",
+      "date": "2026-12-23",
+      "limitations": "The optimizer construction, the passage from the interaction to conditional moments and the posterior and minimax reductions are written. Lean checks inequalities and block sums using these inputs.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "mathematics and teaching"
+    }
+  ],
+  "version": 1
+}

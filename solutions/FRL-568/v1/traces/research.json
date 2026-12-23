@@ -1,0 +1,111 @@
+{
+  "articles": {
+    "exercise.md": "5ebce8828a4b5f26af99270e72420313c890b94420244d6f1f3a1aec4443f01d",
+    "manuscript.md": "a7aa2853d7b93a9ccf1a918a877f4ff3266a94de2bdf27d268cd05ea33767a82",
+    "review/literature.md": "9937d3fad58c3e1426b59eeddc4d30145258738e90ad0f5791547415a37dc7f9",
+    "review/scope.md": "b23cacd028e5b509cb8c0f9488a4c8d3e6f322b86de339887a458862c3f8620c",
+    "summary.md": "0c87f6c34dde01bd3e2015d861e156e26dbb668ce775404b0d0041b30c91daba"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "batchedstochswitch",
+      "sha256": "bb21fbf267bf8be6ff9bbc1b25c85c5f246207298874c6d3630a2d69179e4261"
+    },
+    {
+      "paper": "perchettwobatch",
+      "sha256": "efe3dee7bedbc54a2cdb2ab053cd436ea7fc93f1158c0b2d621a2024b2c8ebf7"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean derives the bound for measurable counts within the plan. The manuscript supplies the chronological execution, couples its truncation to the plan and converts expected gaps to expected regret. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Separate model session with the same pinned compiler and dependencies. Rerun locally on a second file copy. All listed type and axiom checks matched.",
+      "source_sha256": "bf6c4b24a5318ff8dc42d9f17e7c0e5548ffcefb83a071c22710516854f2eaf3"
+    },
+    "inputs": [
+      "bf6c4b24a5318ff8dc42d9f17e7c0e5548ffcefb83a071c22710516854f2eaf3"
+    ],
+    "released_source_sha256": "bf6c4b24a5318ff8dc42d9f17e7c0e5548ffcefb83a071c22710516854f2eaf3"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "formalization": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "research": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "review": "gpt-6.2-sol"
+  },
+  "problem": "FRL-568",
+  "question_source_pdf_sha256": "bb21fbf267bf8be6ff9bbc1b25c85c5f246207298874c6d3630a2d69179e4261",
+  "research": [
+    {
+      "commit": "a8646c74bcb49866067a955c9e8709cc24e7a171",
+      "file_sha256": "50bd62c56303b6543758dea918c2618e842b013e72b17ef6566a9e6fcd8a95f7",
+      "recorded_utc": "2026-12-23T09:23:57+00:00",
+      "stage": "archived revision 1"
+    },
+    {
+      "stage": "selection",
+      "work": "The learner may choose the lengths of at most B batches from earlier observations. A single constant suffices across all admissible horizons, arm counts and batch limits, including tied optima."
+    },
+    {
+      "stage": "argument",
+      "work": "Use cumulative geometric targets with ratio equal to the Bth root of the horizon divided by its logarithm. Truncate the last list in a fixed order and use simultaneous concentration on at most T retained arms."
+    },
+    {
+      "stage": "formalization",
+      "work": "Check 27 declarations, including FrontierRL.Grid568.adaptive_regret. Lean derives the bound for measurable counts within the plan. The manuscript supplies the chronological execution, couples its truncation to the plan and converts expected gaps to expected regret."
+    },
+    {
+      "stage": "exposition and review",
+      "work": "Reviewers compared the proposed argument with the archived statement and examined earlier work and the exercise. The assessments summarize those reviews. Editorial clarifications to the cited comparisons, qualifications and exposition followed. File hashes identify the texts as released. Human review remains pending."
+    }
+  ],
+  "review": [
+    {
+      "assessment": "The learner may choose the lengths of at most B batches from earlier observations. A single constant suffices across all admissible horizons, arm counts and batch limits, including tied optima.",
+      "date": "2026-12-23",
+      "limitations": "The result concerns the horizon factor with a sum over inverse positive gaps. It does not address exogenous batch lengths.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "statement"
+    },
+    {
+      "assessment": "Perchet and colleagues derive a geometric grid for two arms. Esfandiari and colleagues already use many-arm elimination. The new targets begin on the logarithmic scale and the last batch can stop mid-list.",
+      "date": "2026-12-23",
+      "limitations": "Minimum-gap results and the unmodified geometric ratio give different guarantees. No claim is made about the best possible constant or grid.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "earlier work"
+    },
+    {
+      "assessment": "A separate model session reproduced the 27 declarations against their pinned Lean types, with the reported axiom sets. A subsequent local compilation reproduced the compiler record.",
+      "date": "2026-12-23",
+      "limitations": "The replays share the local Lean compiler and mathlib installation. They test the declarations. Their interpretation requires mathematical review.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "independent replay"
+    },
+    {
+      "assessment": "The reviews checked the simultaneous prefix event, the retained-arm optimum, the horizon cap if every optimum is omitted, and the partially executed final batch. The exercise verifies the rounding, survivors and final pull counts.",
+      "date": "2026-12-23",
+      "limitations": "Lean derives the bound for measurable counts within the plan. The manuscript supplies the chronological execution, couples its truncation to the plan and converts expected gaps to expected regret.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "mathematics and teaching"
+    }
+  ],
+  "version": 1
+}

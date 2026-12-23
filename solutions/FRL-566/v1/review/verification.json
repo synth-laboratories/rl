@@ -1,0 +1,256 @@
+{
+  "axioms": {
+    "FrontierRL.Batches566.Comparisons.survival": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Batches566.Cut.bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Batches566.Last.charge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Batches566.Paired.cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Batches566.Paired.transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Batches566.aff_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Batches566.aff_mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Batches566.aff_small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Batches566.arms_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Batches566.batch_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Batches566.complexity_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Batches566.count_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Batches566.cut_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Batches566.five_batches": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Batches566.gap_anti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Batches566.gap_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Batches566.gap_initial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Batches566.gap_last": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Batches566.gap_recurrence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Batches566.gap_small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Batches566.hard_label": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Batches566.last_threshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Batches566.mean_diff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Batches566.mean_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Batches566.one_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Batches566.prefix_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Batches566.prefix_size": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Batches566.quadratic_batches": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Batches566.reverse_aff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Batches566.root_limit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Batches566.root_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Batches566.size_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Batches566.transfer_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Batches566.transfer_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Batches566.weight_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Batches566.wt_last": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Batches566.wt_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "binary_sha256_on_review_host": "9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+  "checks": {
+    "FrontierRL.Batches566.Comparisons.survival": "∀ {a : ℝ} {k : ℕ} {e : ℕ → ℝ} (_ha : large a) (_hk : 1 ≤ k) (_h : Comparisons a k e), 3/4 ≤ e (k+1)",
+    "FrontierRL.Batches566.Cut.bound": "∀ {p q r total : ℝ} {m : ℕ} (_h : Cut p q r total m) (_hr : 0 ≤ r), (p-q) * r * (m:ℝ) ≤ total",
+    "FrontierRL.Batches566.Last.charge": "∀ {a s R : ℝ} {k : ℕ} (_ha : large a) (_hk : 1 ≤ k) (_h : Last a k s R), s * (a^(2*k+1)/2 * gap a k k) ≤ R",
+    "FrontierRL.Batches566.Paired.cost": "∀ {p q x y : ℝ} {n : ℕ} (_test : Paired p q n x y) (_hp : UnitP p) (_hq : UnitP q), UnitP x ∧ UnitP y ∧ 1-aff x y ≤ n * (1-aff p q)",
+    "FrontierRL.Batches566.Paired.transfer": "∀ {p q x y d r e : ℝ} {n : ℕ} (_test : Paired p q n x y) (_hp : 1/4 ≤ p ∧ p ≤ 3/4) (_hq : 1/4 ≤ q ∧ q ≤ 3/4) (_hd : |p-q| ≤ d) (_hn : (n : ℝ) ≤ r) (_he : 0 ≤ e) (_budget : 4 * r * d^2 ≤ e^2), x - y ≤ e",
+    "FrontierRL.Batches566.aff_cost": "∀ {x y : ℝ} (_hx : UnitP x) (_hy : UnitP y), (√x-√y)^2 + (√(1-x)-√(1-y))^2 = 2*(1-aff x y)",
+    "FrontierRL.Batches566.aff_mix": "∀ {p q x y z t : ℝ} (_hp : UnitP p) (_hq : UnitP q) (_hx : UnitP x) (_hy : UnitP y) (_hz : UnitP z) (_ht : UnitP t), √p*√q*aff x z + √(1-p)*√(1-q)*aff y t ≤ aff (mix p x y) (mix q z t)",
+    "FrontierRL.Batches566.aff_small": "∀ {x y d : ℝ} (_hx : 1/4 ≤ x ∧ x ≤ 3/4) (_hy : 1/4 ≤ y ∧ y ≤ 3/4) (_hd : |x-y| ≤ d), 1-aff x y ≤ d^2",
+    "FrontierRL.Batches566.arms_bounds": "∀ {a : ℝ} {k : ℕ} (_ha : large a) (_hk : 1 ≤ k), 2 ≤ arms a k ∧ arms a k ≤ a^k",
+    "FrontierRL.Batches566.batch_price": "∀ {a R : ℝ} {k : ℕ} {e : ℕ → ℝ} (_ha : large a) (_hk : 1 ≤ k) (_h : Comparisons a k e) (_last : Last a k (e (k+1)) R), 2 ≤ arms a k ∧ arms a k ≤ a^k ∧ 3 * eps / 16 * (a^2 / root a k) * complexity a k ≤ R",
+    "FrontierRL.Batches566.complexity_bound": "∀ {a : ℝ} {k : ℕ} (_ha : large a) (_hk : 1 ≤ k), complexity a k ≤ 2 * a^k",
+    "FrontierRL.Batches566.count_bounds": "∀ {a : ℝ} {k i : ℕ} (_ha : large a) (_hk : 1 ≤ k) (_hi : i ≤ k), 64 ≤ count a k i ∧ size a k i ≤ 2 * count a k i ∧ count a k i ≤ size a k i",
+    "FrontierRL.Batches566.cut_bound": "∀ {a : ℝ} {k i : ℕ} {p q : ℝ} (_ha : large a) (_hk : 1 ≤ k) (_hi : i ≤ k+1) (_h : (p-q)*threshold a k i * count a k (i-1) ≤ 2 * a^k * a^i), p - q ≤ wt k (i-1)/16",
+    "FrontierRL.Batches566.five_batches": "∀ {a R : ℝ} {e : ℕ → ℝ} (_ha : large a) (_h : Comparisons a 2 e) (_last : Last a 2 (e 3) R), 2 ≤ arms a 2 ∧ arms a 2 ≤ a^2 ∧ 3 * eps / 16 * a^(7/4:ℝ) * complexity a 2 ≤ R",
+    "FrontierRL.Batches566.gap_anti": "∀ {a : ℝ} (_ha : large a) (k : ℕ), Antitone (gap a k)",
+    "FrontierRL.Batches566.gap_half": "∀ {a : ℝ} (_ha : large a) (k i : ℕ), 2 * gap a k (i+1) ≤ gap a k i",
+    "FrontierRL.Batches566.gap_initial": "∀ {a : ℝ} (_ha : large a) (k : ℕ), gap a k 0 = eps * wt k 0 ^ 4",
+    "FrontierRL.Batches566.gap_last": "∀ {a : ℝ} (_ha : large a) (k : ℕ), a^k * gap a k k = eps * a / root a k",
+    "FrontierRL.Batches566.gap_recurrence": "∀ {a : ℝ} (_ha : large a) (k i : ℕ), a^(i+1) * gap a k (i+1)^2 = 256 * eps * wt k i ^ 4 * gap a k i",
+    "FrontierRL.Batches566.gap_small": "∀ {a : ℝ} (_ha : large a) (k i : ℕ), gap a k i ≤ eps",
+    "FrontierRL.Batches566.hard_label": "∀ {n : ℕ} (_hn : 0 < n) (risk : Fin n → ℝ) (L : ℝ) (_h : L*(n:ℝ) ≤ ∑ i, risk i), ∃ i, L ≤ risk i",
+    "FrontierRL.Batches566.last_threshold": "∀ {a : ℝ} {k : ℕ} (_ha : large a) (_hk : 1 ≤ k), threshold a k (k+1) ≤ a^(2*k+1)/2",
+    "FrontierRL.Batches566.mean_diff": "∀ {a : ℝ} {k i : ℕ} (_ha : large a) (_hi : i ≤ k), |meanAt a k i - meanAt a k (i+1)| ≤ gap a k i",
+    "FrontierRL.Batches566.mean_range": "∀ {a : ℝ} (_ha : large a) (k i : ℕ), 1/4 ≤ meanAt a k i ∧ meanAt a k i ≤ 3/4",
+    "FrontierRL.Batches566.one_step": "∀ {p q x y z t r : ℝ} (_hp : UnitP p) (_hq : UnitP q) (_hr : 0 ≤ r) (_hx : UnitP x) (_hy : UnitP y) (_hz : UnitP z) (_ht : UnitP t) (_h : 1-aff x z ≤ r) (_g : 1-aff y t ≤ r), 1-aff (mix p x y) (mix q z t) ≤ r + (1-aff p q)",
+    "FrontierRL.Batches566.prefix_ratio": "∀ {a : ℝ} (_ha : large a) (n : ℕ), a^(n+2) ≤ a*(∑ j ∈ range (n+1), a^(j+1))",
+    "FrontierRL.Batches566.prefix_size": "∀ {a : ℝ} (_ha : large a) (n : ℕ), (∑ j ∈ range n, a^(j+1)) ≤ 2*a^n",
+    "FrontierRL.Batches566.quadratic_batches": "∀ {a R : ℝ} {k : ℕ} {e : ℕ → ℝ} (_ha : large a) (_hk : 1 ≤ k) (_hs : a ≤ 2^((2:ℝ)^k)) (_h : Comparisons a k e) (_last : Last a k (e (k+1)) R), 3 * eps / 32 * a^2 * complexity a k ≤ R",
+    "FrontierRL.Batches566.reverse_aff": "∀ {x y : ℝ} (_hx : UnitP x) (_hy : UnitP y), (x-y)^2 ≤ 4*(1-aff x y)",
+    "FrontierRL.Batches566.root_limit": "∀ {a : ℝ} {k : ℕ} (_ha : large a) (_hs : a ≤ 2^((2:ℝ)^k)), root a k ≤ 2",
+    "FrontierRL.Batches566.root_scale": "∀ {a : ℝ} (_ha : large a) (i : ℕ), 1073741824 * root a (i+1) ≤ a",
+    "FrontierRL.Batches566.size_min": "∀ {a : ℝ} {k i : ℕ} (_ha : large a) (_hk : 1 ≤ k) (_hi : i ≤ k), 64 ≤ size a k i",
+    "FrontierRL.Batches566.transfer_budget": "∀ {a : ℝ} {k i : ℕ} (_ha : large a) (_hk : 1 ≤ k) (_hi : i ≤ k), 4 * threshold a k i * gap a k i^2 ≤ (wt k i / 32)^2",
+    "FrontierRL.Batches566.transfer_ratio": "∀ {a : ℝ} (_ha : large a) (k i : ℕ), 256 * a^i * gap a k i^2 ≤ (wt k i / 32)^2 * wt k (i-1)^2 * gap a k (i-1)",
+    "FrontierRL.Batches566.weight_sum": "∀ (k : ℕ), ∑ i ∈ groups k, wt k i ≤ 2",
+    "FrontierRL.Batches566.wt_last": "∀ (k : ℕ), wt k k = 1",
+    "FrontierRL.Batches566.wt_step": "∀ (k i : ℕ), wt k (i+1) = 2 * wt k i"
+  },
+  "command": [
+    "lean",
+    "--trust=0",
+    "-M3600",
+    "-j2",
+    "-DwarningAsError=true",
+    "Solution.lean"
+  ],
+  "date": "2026-12-23",
+  "exit_code": 0,
+  "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "mathlib_manifest_sha256": "d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8",
+  "package_revisions": {
+    "Cli": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+    "LeanSearchClient": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+    "Qq": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+    "aesop": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+    "batteries": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+    "importGraph": "d768126816be17600904726ca7976b185786e6b9",
+    "plausible": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+    "proofwidgets": "556caed0eadb7901e068131d1be208dd907d07a2"
+  },
+  "platform": "macOS arm64",
+  "source_sha256": "aa210508d1b8eed52c3f2d82d7b64fb017d3f78edb85c3f2aff81668bef7f8e5",
+  "stderr": "",
+  "stdout": "'FrontierRL.Batches566.aff_mix' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Batches566.aff_cost' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Batches566.aff_small' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Batches566.reverse_aff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Batches566.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Batches566.Paired.cost' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Batches566.Paired.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Batches566.wt_last' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Batches566.wt_step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Batches566.weight_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Batches566.root_scale' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Batches566.gap_half' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Batches566.gap_anti' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Batches566.gap_initial' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Batches566.gap_small' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Batches566.gap_last' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Batches566.size_min' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Batches566.count_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Batches566.complexity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Batches566.arms_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Batches566.last_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Batches566.gap_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Batches566.transfer_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Batches566.transfer_budget' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Batches566.cut_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Batches566.Cut.bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Batches566.mean_range' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Batches566.mean_diff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Batches566.Comparisons.survival' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Batches566.Last.charge' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Batches566.batch_price' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Batches566.five_batches' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Batches566.root_limit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Batches566.quadratic_batches' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Batches566.prefix_size' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Batches566.prefix_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Batches566.hard_label' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

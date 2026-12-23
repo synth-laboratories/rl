@@ -4,7 +4,7 @@
 
 Edition 2026.22 · Reviewed 23 Dec 2026
 
-The 570 questions come from the reinforcement learning literature. **514** have no listed answer, **45** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 570 questions come from the reinforcement learning literature. **511** have no listed answer, **48** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -281,6 +281,24 @@ When at least one action pays less, only the reward maximizers with the highest 
 No. Two rewards can differ by one even when exponentially many demonstrations look the same. The sharp exponential factor in the stated reward error bound is exp(H/2).
 
 [One-pager](solutions/FRL-524/v1/summary.md) · [Paper](solutions/FRL-524/v1/manuscript.md) · [Lean](solutions/FRL-524/v1/lean/Solution.lean) · [Prior work](solutions/FRL-524/v1/review/literature.md)
+
+[**FRL-566 · Can five feedback batches force a regret penalty with exponent 7/4?**](solutions/FRL-566/v1/) · Lower bound
+
+Yes. Five imposed batches can force a penalty of order α^(7/4) relative to the sum of inverse gaps. Allowing more arms and batches gives a quadratic lower bound.
+
+[One-pager](solutions/FRL-566/v1/summary.md) · [Paper](solutions/FRL-566/v1/manuscript.md) · [Lean](solutions/FRL-566/v1/lean/Solution.lean) · [Prior work](solutions/FRL-566/v1/review/literature.md)
+
+[**FRL-567 · Can censored budget allocation attain logarithmic regret?**](solutions/FRL-567/v1/) · Matching bounds
+
+Yes. With known power curves and positive reward means, expected regret grows at most logarithmically. A two-task family gives a matching worst-case rate even with full reward feedback.
+
+[One-pager](solutions/FRL-567/v1/summary.md) · [Paper](solutions/FRL-567/v1/manuscript.md) · [Lean](solutions/FRL-567/v1/lean/Solution.lean) · [Prior work](solutions/FRL-567/v1/review/literature.md)
+
+[**FRL-568 · Can a learner choose batches as efficiently with many arms as with two?**](solutions/FRL-568/v1/) · Upper bound
+
+Yes. A learner that chooses when to see rewards can keep the same horizon factor as in the two-arm result. One constant works for any number of arms and every batch limit from 1 to T.
+
+[One-pager](solutions/FRL-568/v1/summary.md) · [Paper](solutions/FRL-568/v1/manuscript.md) · [Lean](solutions/FRL-568/v1/lean/Solution.lean) · [Prior work](solutions/FRL-568/v1/review/literature.md)
 
 **Model design** · OpenAI (Codex, GPT-6.3 Astra, GPT-6.2 Sol)
 
@@ -873,9 +891,9 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-563](questions/FRL-563/v1/) | [Can continuous dueling bandits limit the cost of arbitrary preference errors?](questions/FRL-563/v1/) | Learning theory | Open question |
 | [FRL-564](questions/FRL-564/v1/) | [What is the sharp cost ratio for finding one verified answer?](questions/FRL-564/v1/) | Exploration | Open question |
 | [FRL-565](questions/FRL-565/v1/) | [Can regret track slow loss changes with only episode totals?](questions/FRL-565/v1/) | Learning theory | Open question |
-| [FRL-566](questions/FRL-566/v1/) | [Can five feedback batches force a regret penalty with exponent 7/4?](questions/FRL-566/v1/) | Exploration | Open question |
-| [FRL-567](questions/FRL-567/v1/) | [Can censored budget allocation attain logarithmic regret?](questions/FRL-567/v1/) | Learning theory | Open question |
-| [FRL-568](questions/FRL-568/v1/) | [Can a learner choose batches as efficiently with many arms as with two?](questions/FRL-568/v1/) | Exploration | Open question |
+| [FRL-566](questions/FRL-566/v1/) | [Can five feedback batches force a regret penalty with exponent 7/4?](questions/FRL-566/v1/) | Exploration | [Lean submission](solutions/FRL-566/v1/) |
+| [FRL-567](questions/FRL-567/v1/) | [Can censored budget allocation attain logarithmic regret?](questions/FRL-567/v1/) | Learning theory | [Lean submission](solutions/FRL-567/v1/) |
+| [FRL-568](questions/FRL-568/v1/) | [Can a learner choose batches as efficiently with many arms as with two?](questions/FRL-568/v1/) | Exploration | [Lean submission](solutions/FRL-568/v1/) |
 | [FRL-569](questions/FRL-569/v1/) | [Can we find the nearest change to a Pareto set efficiently?](questions/FRL-569/v1/) | Exploration | Open question |
 | [FRL-570](questions/FRL-570/v1/) | [How much can a hidden reward context increase the cost of exploration?](questions/FRL-570/v1/) | Partial observability | Open question |
 

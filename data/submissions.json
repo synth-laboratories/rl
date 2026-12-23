@@ -1393,5 +1393,98 @@
     "trace_coverage": "Stage records with redactions",
     "verdict": "Lower and upper bounds",
     "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 37,
+    "claim": "Yes. Five imposed batches can force a penalty of order α^(7/4) relative to the sum of inverse gaps. Allowing more arms and batches gives a quadratic lower bound.",
+    "comparison": "Lean checks the comparison argument, group sizes and regret bounds. The manuscript constructs the finite comparison tables from each randomized learner.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "OpenAI (Codex, GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-23",
+    "directory": "solutions/FRL-566/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-566",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-566/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "fce3d9b5e22d20860a60ad0d79bcf83580547e9d7509e876608a1e5fc3f16677",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "aa210508d1b8eed52c3f2d82d7b64fb017d3f78edb85c3f2aff81668bef7f8e5",
+    "theorem": "FrontierRL.Batches566.five_batches",
+    "title": "Can five feedback batches force a regret penalty with exponent 7/4?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Lower bound",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 31,
+    "claim": "Yes. With known power curves and positive reward means, expected regret grows at most logarithmically. A two-task family gives a matching worst-case rate even with full reward feedback.",
+    "comparison": "Lean checks the power-curve inequalities, moment estimates and block sums. The manuscript builds the learner, justifies the conditional moments and derives the posterior law for the lower bound.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "OpenAI (Codex, GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-23",
+    "directory": "solutions/FRL-567/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-567",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-567/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "a267b842041de4a059a422d805f1e1b148e10fea55819d943d92fc5705c895ac",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "7f066bc81023d98b8835f51fcfb825255ac3ccfb1c9190c959e8e1134d3e70b3",
+    "theorem": "FrontierRL.Censor567.logarithmic",
+    "title": "Can censored budget allocation attain logarithmic regret?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Matching bounds",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 27,
+    "claim": "Yes. A learner that chooses when to see rewards can keep the same horizon factor as in the two-arm result. One constant works for any number of arms and every batch limit from 1 to T.",
+    "comparison": "Lean checks the sample targets, simultaneous probability bound and expected regret inequality. The manuscript shows how truncating an actual batch gives the counts used in the formal statement.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "OpenAI (Codex, GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-23",
+    "directory": "solutions/FRL-568/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-568",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-568/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "50bd62c56303b6543758dea918c2618e842b013e72b17ef6566a9e6fcd8a95f7",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "bf6c4b24a5318ff8dc42d9f17e7c0e5548ffcefb83a071c22710516854f2eaf3",
+    "theorem": "FrontierRL.Grid568.adaptive_regret",
+    "title": "Can a learner choose batches as efficiently with many arms as with two?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Upper bound",
+    "version": 1
   }
 ]
