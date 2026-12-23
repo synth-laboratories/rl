@@ -1,0 +1,111 @@
+{
+  "articles": {
+    "exercise.md": "095851e073a243edb5e23b56d4bfe653f5fce438166cbbad98b049ba0845f1b4",
+    "manuscript.md": "73813ce9b8805520ab8e443d6217dc68cfb9de003c170cda2da4e07e4f46eb24",
+    "review/literature.md": "a7d34c5d25a889f2f5f05f6cb035b8f7ce245400349218a772a48b1ac19df655",
+    "review/scope.md": "6376409c489247f2f2f96e62cdce9a5068009aa81dac649246f297d49903cc16",
+    "summary.md": "11815ba62d48fc2a205cc601aafdebcc9c04b362becc3ca8edfa45dbc762d3be"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "pilliatcrowdlabels",
+      "sha256": "3c8bd7e13a3fb0e6646748693efcbb8938cf55ce2f2e6f55a61ce5304aa0810b"
+    },
+    {
+      "paper": "pilliatpermutation",
+      "sha256": "50375ebb123b3df6516435de4a29274e8b56d25e6a165c4347202945f94e0df9"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the two-report estimator and lower bound with raw Poisson data. The dense upper bound, mixed designs, Gaussian models and minimax interpretation rely on the paper. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Separate model session with the same pinned compiler and dependencies. Rerun locally on a second file copy. All listed type and axiom checks matched.",
+      "source_sha256": "5dcaa9b7f32ba65153382930aa2128b5a9503cde6d712842538225a6c7ebe473"
+    },
+    "inputs": [
+      "5dcaa9b7f32ba65153382930aa2128b5a9503cde6d712842538225a6c7ebe473"
+    ],
+    "released_source_sha256": "5dcaa9b7f32ba65153382930aa2128b5a9503cde6d712842538225a6c7ebe473"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "formalization": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "research": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "review": "gpt-6.2-sol"
+  },
+  "problem": "FRL-590",
+  "question_source_pdf_sha256": "3c8bd7e13a3fb0e6646748693efcbb8938cf55ce2f2e6f55a61ce5304aa0810b",
+  "research": [
+    {
+      "commit": "ba2f77d8ce4810dd767c540e1bf549f170817abd",
+      "file_sha256": "3ba161b9fc97e199acbc5157cf47a902c219c45cd95be6dd057326078e8c92f1",
+      "recorded_utc": "2026-12-23T14:35:37+00:00",
+      "stage": "archived revision 1"
+    },
+    {
+      "stage": "selection",
+      "work": "The question fixes the two-worker example in the discussion after Proposition 4. It asks for expected ranking loss per item to vanish uniformly over ordered abilities and fixed hidden signs."
+    },
+    {
+      "stage": "argument",
+      "work": "Multiply repeated responses to remove the hidden sign. In the lower bound randomize signs and compare the two swapped mixtures. Use a clipped independent estimate of the sign for dense cells."
+    },
+    {
+      "stage": "formalization",
+      "work": "Check 61 declarations, including FrontierRL.HiddenRank.uniform_sublinear. Lean checks the two-report estimator and lower bound with raw Poisson data. The dense upper bound, mixed designs, Gaussian models and minimax interpretation rely on the paper."
+    },
+    {
+      "stage": "exposition and review",
+      "work": "Reviewers compared the proposed argument with the archived statement and examined earlier work and the exercise. The assessments summarize those reviews. Editorial clarifications to the cited comparisons, qualifications and exposition followed. File hashes identify the texts as released. Human review remains pending."
+    }
+  ],
+  "review": [
+    {
+      "assessment": "The question fixes the two-worker example in the discussion after Proposition 4. It asks for expected ranking loss per item to vanish uniformly over ordered abilities and fixed hidden signs.",
+      "date": "2026-12-23",
+      "limitations": "Poisson counts are independent per worker and item. The intensity and the probability of observing at least one response differ.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "statement"
+    },
+    {
+      "assessment": "The source supplies the masked-response obstruction. Prior work includes direct isotonic ranking, quadratic detection statistics and monitoring agreement on repeated items.",
+      "date": "2026-12-23",
+      "limitations": "The search found no matching result for these repeated binary reports and itemwise abilities. The Gaussian detection scale and several proof tools have antecedents.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "earlier work"
+    },
+    {
+      "assessment": "A separate model session reproduced the 61 declarations against their pinned Lean types, with the reported axiom sets. A subsequent local compilation reproduced the compiler record.",
+      "date": "2026-12-23",
+      "limitations": "The replays share the local Lean compiler and mathlib installation. They test the declarations. Their interpretation requires mathematical review.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "independent replay"
+    },
+    {
+      "assessment": "Separate reviews checked the sparse estimate, the mixture likelihood, the heterogeneous optimization and the independent splits used in the dense score.",
+      "date": "2026-12-23",
+      "limitations": "Lean checks the two-report estimator and lower bound with raw Poisson data. The dense upper bound, mixed designs, Gaussian models and minimax interpretation rely on the paper.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "mathematics and teaching"
+    }
+  ],
+  "version": 1
+}

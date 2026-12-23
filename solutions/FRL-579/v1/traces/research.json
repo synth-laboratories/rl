@@ -1,0 +1,115 @@
+{
+  "articles": {
+    "exercise.md": "1e0dd411b7e1b4ad2550bc03a9021209b3d25d16b864cb3389e9160e8e19c13f",
+    "manuscript.md": "bb2f711ebce1d16b4bd60c0642564cb24738691bad0f59e3d1c88bf0f2b66d6b",
+    "review/literature.md": "a8f0c48ba064b176cc7bbe323a372239a1be7c7655e91374fdc6db7f26984759",
+    "review/scope.md": "9095461e737752629355720f0053f05ba4f665442815e17cdbb34a46eefd5941",
+    "summary.md": "ed22f3cddeac9af554c773e6f62a40691c6aadaeea4839e79cd7c754c32e41ed"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "chengduchilabelcleaning",
+      "sha256": "09865036a41a29e68b73d282b77db1a2640369561f83cc3313968d5a5b6c37a9"
+    },
+    {
+      "paper": "dornerlabeltwice",
+      "sha256": "a3f8f2d6aeff2283ce72dda606d5df9c6f036d1cda85751724e0819ee0dcbb4f"
+    },
+    {
+      "paper": "dornernastlfrontier",
+      "sha256": "f7050dcea5fea35b6cb94da95b4c5360e81f1b71b110ac3b4580573cf02beafe"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean proves the finite comparison, the extended cap, the reversal below unit disagreement and the nested vote theorem. The prose identifies the statistical model and uses a different proof of the moment inequalities. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Separate model session with the same pinned compiler and dependencies. Rerun locally on a second file copy. All listed type and axiom checks matched.",
+      "source_sha256": "a3aca9aa6cb05c2eb13281b997386eb571719549cd332ea962c7825d6df1508e"
+    },
+    "inputs": [
+      "a3aca9aa6cb05c2eb13281b997386eb571719549cd332ea962c7825d6df1508e"
+    ],
+    "released_source_sha256": "a3aca9aa6cb05c2eb13281b997386eb571719549cd332ea962c7825d6df1508e"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "formalization": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "research": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "review": "gpt-6.2-sol"
+  },
+  "problem": "FRL-579",
+  "question_source_pdf_sha256": "a3f8f2d6aeff2283ce72dda606d5df9c6f036d1cda85751724e0819ee0dcbb4f",
+  "research": [
+    {
+      "commit": "ba2f77d8ce4810dd767c540e1bf549f170817abd",
+      "file_sha256": "50234b7c5da62317d5cc3ca55f342927d91975228b823c02f7fee7dda266731e",
+      "recorded_utc": "2026-12-23T14:35:37+00:00",
+      "stage": "archived revision 1"
+    },
+    {
+      "stage": "selection",
+      "work": "Compared the score probabilities and strict inequality to Dorner and Hardt's Conjecture 1. The odd-majority theorem includes every positive number of grouped items."
+    },
+    {
+      "stage": "argument",
+      "work": "Control the sign and the tie probability separately. Compare majority rules through a binary test, then pair positive and negative cosine moments and isolate the three-by-three case."
+    },
+    {
+      "stage": "formalization",
+      "work": "Check 151 declarations, including FrontierRL.NoisyVotes.dorner_hardt. Lean proves the finite comparison, the extended cap, the reversal below unit disagreement and the nested vote theorem. The prose identifies the statistical model and uses a different proof of the moment inequalities."
+    },
+    {
+      "stage": "exposition and review",
+      "work": "Reviewers compared the proposed argument with the archived statement and examined earlier work and the exercise. The assessments summarize those reviews. Editorial clarifications to the cited comparisons, qualifications and exposition followed. File hashes identify the texts as released. Human review remains pending."
+    }
+  ],
+  "review": [
+    {
+      "assessment": "Compared the score probabilities and strict inequality to Dorner and Hardt's Conjecture 1. The odd-majority theorem includes every positive number of grouped items.",
+      "date": "2026-12-23",
+      "limitations": "Fixed type-specific accuracies and independent fresh draws are essential to this trial law. A variable-cost decision needs a separate analysis.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "statement"
+    },
+    {
+      "assessment": "Earlier work includes the asymptotic theorem and the GameSetMatch report on a special case of nested voting with equal accuracies.",
+      "date": "2026-12-23",
+      "limitations": "Credited the shared range using the earlier public statement. The other platform's proof was not replayed.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "earlier work"
+    },
+    {
+      "assessment": "A separate model session reproduced the 151 declarations against their pinned Lean types, with the reported axiom sets. A subsequent local compilation reproduced the compiler record.",
+      "date": "2026-12-23",
+      "limitations": "The replays share the local Lean compiler and mathlib installation. They test the declarations. Their interpretation requires mathematical review.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "independent replay"
+    },
+    {
+      "assessment": "Independent checks covered the sign comparison, the asymmetric negative-side estimate, the strict tie inequality and the extension to disagreement four fifths.",
+      "date": "2026-12-23",
+      "limitations": "Lean proves the finite comparison, the extended cap, the reversal below unit disagreement and the nested vote theorem. The prose identifies the statistical model and uses a different proof of the moment inequalities.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "mathematics and teaching"
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,214 @@
+{
+  "axioms": {
+    "FrontierRL.TDProfile.antiderivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.TDProfile.balance_point": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.TDProfile.balanced_rule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.TDProfile.bell_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.TDProfile.bell_even": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.TDProfile.both_scales": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.TDProfile.coefficients": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.TDProfile.convex_squeeze": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.TDProfile.covariances": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.TDProfile.cubic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.TDProfile.edge_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.TDProfile.envelope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.TDProfile.exchange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.TDProfile.feature_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.TDProfile.fourth_slack": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.TDProfile.fourth_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.TDProfile.large_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.TDProfile.leading_limit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.TDProfile.max_int": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.TDProfile.mirror": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.TDProfile.negative_attains": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.TDProfile.pair_sharp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.TDProfile.population": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.TDProfile.reflect_score": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.TDProfile.reflection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.TDProfile.rescale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.TDProfile.scalar_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.TDProfile.scalar_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.TDProfile.scalar_interval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.TDProfile.transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "binary_sha256_on_review_host": "9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+  "checks": {
+    "FrontierRL.TDProfile.antiderivative": "∀ (r x : ℝ), HasDerivAt (fun z => (z+r)*bell z) ((1-x^2-r*x)*bell x) x",
+    "FrontierRL.TDProfile.balance_point": "∀ (x y t : ℝ) (_hy : 0 ≤ y) (_ht : 1 ≤ t), max x y ≤ (1/t)*max (t*x) (y/t)+(1-(1/t)^2)*y",
+    "FrontierRL.TDProfile.balanced_rule": "∀ {B : Type} [MeasurableSpace B], ∀ {P : Measure B} {U W : B → ℝ} (_hU : Integrable U P) (_hW : Integrable W P) (_hu : ∀ x, 0 ≤ U x) (_hw : ∀ x, 0 ≤ W x) (_hx : 0 < ∫ x, U x ∂P) (_hy : 0 < ∫ x, W x ∂P) {t : ℝ} (_ht : 0 < t), criterion P U W (balanced P U W) ≤ 4*√6/9 * criterion P U W t",
+    "FrontierRL.TDProfile.bell_deriv": "∀ (x : ℝ), HasDerivAt bell (-x*bell x) x",
+    "FrontierRL.TDProfile.bell_even": "∀ (x : ℝ), bell (-x) = bell x",
+    "FrontierRL.TDProfile.both_scales": "∀ {B : Type} [MeasurableSpace B], ∀ {P : Measure B} {U W : B → ℝ} (_hU : Integrable U P) (_hW : Integrable W P) (_hu : ∀ x, 0 ≤ U x) (_hw : ∀ x, 0 ≤ W x) (_hm : (∫ x, U x ∂P) = ∫ x, W x ∂P) {t : ℝ} (_ht : 0 < t), criterion P U W 1 ≤ 4*√6/9 * criterion P U W t",
+    "FrontierRL.TDProfile.coefficients": "0 < variance ∧ shift (1/4)/√variance = -81/(32*√58) ∧ correction (1/4)/variance = 64/11 ∧ correction 1/(2*variance) = 8/11",
+    "FrontierRL.TDProfile.convex_squeeze": "∀ {X : Type} [MeasurableSpace X] [AddCommMonoid X] [Module ℝ X], ∀ (P : Measure X) (s : X → ℝ) (_hi : Integrable s P) (_hz : ∫ x, s x ∂P = 0) (_hm : Measurable s) (_hc : ConvexOn ℝ Set.univ s) (e : Set X → ℝ) {h δ : ℝ} (_hh : 0 < h) (_herr : ∀ C ∈ tests X, |e C-h*(∫ x in C, s x ∂P)| ≤ h*δ), |convexSize e/h-halfNorm P s| ≤ δ",
+    "FrontierRL.TDProfile.covariances": "gammaAdj = 29/968 ∧ gammaSplit = 346/1936 ∧ lag = -(81/1408) ∧ 0 < gammaAdj ∧ gammaAdj < gammaSplit ∧ lag < 0",
+    "FrontierRL.TDProfile.cubic": "∀ {x : ℝ} (_hx : 0 ≤ x), 2*x-x^3 ≤ 4*√6/9",
+    "FrontierRL.TDProfile.edge_deriv": "∀ {t : ℝ} (_ht : 0 < t), HasDerivAt edgeMass ((1+1/t^2)*(bell (1/t)-bell t)) t",
+    "FrontierRL.TDProfile.envelope": "∀ {X : Type} [MeasurableSpace X], ∀ (P : Measure X) (s : X → ℝ) (_hi : Integrable s P) (_hz : ∫ x, s x ∂P = 0) (C : Set X) (_hm : MeasurableSet C), |∫ x in C, s x ∂P| ≤ halfNorm P s",
+    "FrontierRL.TDProfile.exchange": "∀ {B : Type} [MeasurableSpace B], ∀ (P : Measure B) (U W : B → ℝ) (t : ℝ), criterion P W U (1/t) = criterion P U W t",
+    "FrontierRL.TDProfile.feature_bounds": "∀ (x : Bool), 0 < feature x ∧ feature x ≤ 1",
+    "FrontierRL.TDProfile.fourth_slack": "∀ {α : ℝ} (_ha : 1/2 < α) (_hb : α < 1), let a := min (α-1/2) (1-α); 0 < a ∧ a ≤ 1/4 ∧ 5*a+4*(1/32) < 2*α",
+    "FrontierRL.TDProfile.fourth_step": "∀ {B : Type} [MeasurableSpace B], ∀ (P : Measure B) (X Y : B → ℝ) (_hX : Integrable (fun a => X a^4) P) (_hY : Integrable (fun a => Y a^4) P) (_hm : Integrable (fun a => (X a)^2*(Y a)^2) P) (_hc : Integrable (fun a => (X a)^3*Y a) P) (_hz : (∫ a, (X a)^3*Y a ∂P) = 0) {s u : ℝ} (_hs : (∫ a, X a^4 ∂P) ≤ s^4) (_hu : (∫ a, Y a^4 ∂P) ≤ u^4) (_hb : (∫ a, (X a)^2*(Y a)^2 ∂P) ≤ s^2*u^2), (∫ a, (X a+Y a)^4 ∂P) ≤ (s^2+4*u^2)^2",
+    "FrontierRL.TDProfile.large_scale": "∀ {B : Type} [MeasurableSpace B], ∀ {P : Measure B} {U W : B → ℝ} (_hU : Integrable U P) (_hW : Integrable W P) (_hu : ∀ x, 0 ≤ U x) (_hw : ∀ x, 0 ≤ W x) (_hm : (∫ x, U x ∂P) = ∫ x, W x ∂P) {t : ℝ} (_ht : 1 ≤ t), criterion P U W 1 ≤ 4*√6/9 * criterion P U W t",
+    "FrontierRL.TDProfile.leading_limit": "∀ {X : Type} [MeasurableSpace X] [AddCommMonoid X] [Module ℝ X] (P : Measure X) (s : X → ℝ) (_hi : Integrable s P) (_hz : ∫ x, s x ∂P = 0) (_hm : Measurable s) (_hc : ConvexOn ℝ Set.univ s) (e : ℕ → Set X → ℝ) (h δ : ℕ → ℝ) (_hh : ∀ᶠ n in atTop, 0 < h n) (_hδ : Tendsto δ atTop (𝓝 0)) (_herr : ∀ᶠ n in atTop, ∀ C ∈ tests X, |e n C-h n*(∫ x in C, s x ∂P)| ≤ h n*δ n), Tendsto (fun n => convexSize (e n)/h n) atTop (𝓝 (halfNorm P s))",
+    "FrontierRL.TDProfile.max_int": "∀ {B : Type} [MeasurableSpace B], ∀ {P : Measure B} {U W : B → ℝ} (_hU : Integrable U P) (_hW : Integrable W P) (t : ℝ), Integrable (fun x => max (t*U x) (W x/t)) P",
+    "FrontierRL.TDProfile.mirror": "∀ (x y : ℝ), |x+y| + |-x+y| = 2*max |x| |y|",
+    "FrontierRL.TDProfile.negative_attains": "∀ {X : Type} [MeasurableSpace X], ∀ (P : Measure X) (s : X → ℝ) (_hi : Integrable s P) (_hz : ∫ x, s x ∂P = 0) (_hm : Measurable s), (∫ x in {y | s y ≤ 0}, s x ∂P) = -halfNorm P s",
+    "FrontierRL.TDProfile.pair_sharp": "pairMass 1 = 4/3 ∧ pairMass (√6/2) = √6/2 ∧ pairMass 1 = 4*√6/9 * pairMass (√6/2) ∧ 4*√6/9 < (1.089:ℝ)",
+    "FrontierRL.TDProfile.population": "eachSign (fun x => feature x^2) = 5/8 ∧ adjacent pairA = 11/32 ∧ eachSign feature = adjacent pairA*theta ∧ adjacent xi = 0 ∧ adjacent fluct = 0",
+    "FrontierRL.TDProfile.reflect_score": "∀ {B : Type} [MeasurableSpace B], ∀ {P : Measure B} {U W : B → ℝ} (_hU : Integrable U P) (_hW : Integrable W P) {R : B ≃ᵐ B} (_hp : MeasurePreserving R P P) (_ho : ∀ x, U (R x) = -U x) (_he : ∀ x, W (R x) = W x) {t : ℝ} (_ht : 0 < t), halfNorm P (fun x => t*U x+W x/t) = criterion P (fun x => |U x|) (fun x => |W x|) t / 2",
+    "FrontierRL.TDProfile.reflection": "∀ {X : Type} [MeasurableSpace X], ∀ (P : Measure X) (s : X → ℝ) (_hi : Integrable s P) (_hz : ∫ x, s x ∂P = 0) (C : Set X) (_hm : MeasurableSet C), (∫ x, s x-2*C.indicator s x ∂P) = -(2*(∫ x in C, s x ∂P))",
+    "FrontierRL.TDProfile.rescale": "∀ {B : Type} [MeasurableSpace B], ∀ (P : Measure B) (U W : B → ℝ) (b t : ℝ), criterion P (fun x => b*U x) (fun x => W x/b) t = criterion P U W (t*b)",
+    "FrontierRL.TDProfile.scalar_deriv": "∀ {t : ℝ} (_ht : 0 < t) (_ht' : t < 1), HasDerivAt varianceObjective ((1+1/t^2)*edgeMass t/(t*(1/t-t)^2) * ((2-t^2)*bell (1/t)-(1-2*t^2)*bell t)) t",
+    "FrontierRL.TDProfile.scalar_integral": "∀ {t : ℝ} (_ht : 0 < t), (∫ z in (-1/t)..t, (1-z^2-(1/t-t)*z)*bell z) = bell t/t+t*bell (1/t)",
+    "FrontierRL.TDProfile.scalar_interval": "∀ {t : ℝ} (_ht : 0 < t) (z : ℝ), z^2+(1/t-t)*z-1 ≤ 0 ↔ -1/t ≤ z ∧ z ≤ t",
+    "FrontierRL.TDProfile.transfer": "∀ {B : Type} [MeasurableSpace B] {X : Type} [NormedAddCommGroup X], ∀ (P : Measure B) [IsFiniteMeasure P] (U V : B → X) (S T : Set X) {r : ℝ} (_hr : 0 < r) (_hu : MeasurableSet (U ⁻¹' S)) (_hv : MeasurableSet (V ⁻¹' T)) (_hc : ∀ x ∈ S, ∀ y, ‖x-y‖ ≤ r → y ∈ T) (_hi : Integrable (fun a => ‖U a-V a‖^4) P), P.real (U ⁻¹' S) ≤ P.real (V ⁻¹' T) + (∫ a, ‖U a-V a‖^4 ∂P)/r^4"
+  },
+  "command": [
+    "lean",
+    "--trust=0",
+    "-M3600",
+    "-j2",
+    "-DwarningAsError=true",
+    "Solution.lean"
+  ],
+  "date": "2026-12-23",
+  "exit_code": 0,
+  "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "mathlib_manifest_sha256": "d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8",
+  "package_revisions": {
+    "Cli": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+    "LeanSearchClient": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+    "Qq": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+    "aesop": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+    "batteries": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+    "importGraph": "d768126816be17600904726ca7976b185786e6b9",
+    "plausible": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+    "proofwidgets": "556caed0eadb7901e068131d1be208dd907d07a2"
+  },
+  "platform": "macOS arm64",
+  "source_sha256": "84df9fa1b324441d89b2838365a62ecd046056d11ffce8154d508c9864d27dce",
+  "stderr": "",
+  "stdout": "'FrontierRL.TDProfile.reflection' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.TDProfile.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.TDProfile.negative_attains' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.TDProfile.convex_squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.TDProfile.leading_limit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.TDProfile.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.TDProfile.max_int' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.TDProfile.reflect_score' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.TDProfile.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.TDProfile.balance_point' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.TDProfile.large_scale' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.TDProfile.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.TDProfile.both_scales' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.TDProfile.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.TDProfile.balanced_rule' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.TDProfile.pair_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.TDProfile.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.TDProfile.fourth_slack' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.TDProfile.fourth_step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.TDProfile.feature_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.TDProfile.population' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.TDProfile.covariances' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.TDProfile.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.TDProfile.bell_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.TDProfile.bell_even' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.TDProfile.antiderivative' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.TDProfile.scalar_interval' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.TDProfile.scalar_integral' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.TDProfile.edge_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.TDProfile.scalar_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

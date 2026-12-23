@@ -466,6 +466,37 @@
   },
   {
     "authorship": "model-generated",
+    "checked_declarations": 113,
+    "claim": "The cost jumps at three states. With Poisson norm at most one and a gap floor a satisfying aS ≤ 1/8, accuracy ε ≤ 2⁻¹⁸ costs order 1/ε² transitions on two states and 1/(aε²) from three states on.",
+    "comparison": "Lean checks the lower bounds for every feasible state count and the stationary limit. The matching rates away from the feasibility boundary use additional upper bounds proved in the paper.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "OpenAI (Codex, GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-23",
+    "directory": "solutions/FRL-068/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-068",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-068/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "399513324566e3ffad45630fcfb9c180ece52833724aae571dba7450ab500a99",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "c77c89472e31c8da22576846fb2f1b08041b614f2631990483852210c86dd8ac",
+    "theorem": "FrontierRL.Risk068.lower_three_or_more",
+    "title": "How much data reveals the long-run variance of rewards?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Lower bounds",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
     "checked_declarations": 11,
     "claim": "Yes. With a fixed reference sampler, just three actions and two possible preference models can force an exponential cost. Even breaking every likelihood tie in favor of the truth cannot prevent it.",
     "comparison": "The bad event has probability above ¼, enough to defeat a ¾ guarantee. Lean checks the likelihood and payoff inequalities. The manuscript links them to the sampling rule.",
@@ -1545,6 +1576,161 @@
     "source_sha256": "1a3f1b035700a9b225adb318c7217d4a84e560703f89c44bd8e77a587d208ee9",
     "theorem": "FrontierRL.Window572.linear_constants",
     "title": "How much does an evaluator’s short-term memory cost the learner?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Matching bounds",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 151,
+    "claim": "Yes. One label per fresh item beats a fixed odd group size above one at every matched budget in the binary model. This extends the earlier GameSetMatch case. In the broader vote model, the guarantee holds through 80% disagreement and this cap is sharp.",
+    "comparison": "Lean checks the finite-budget conjecture, the sharp disagreement bound and nested odd majorities. The paper links the scoring rule to the formal trial law.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "OpenAI (Codex, GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-23",
+    "directory": "solutions/FRL-579/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-579",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-579/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "50234b7c5da62317d5cc3ca55f342927d91975228b823c02f7fee7dda266731e",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "a3aca9aa6cb05c2eb13281b997386eb571719549cd332ea962c7825d6df1508e",
+    "theorem": "FrontierRL.NoisyVotes.dorner_hardt",
+    "title": "Does one label per item always pick the better binary classifier more often?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Proof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 30,
+    "claim": "The Gaussian approximation error is of order T⁻¹⁄⁴ at step exponent 3/4. A shift from successive updates and a change in the approximating Gaussian’s covariance determine the leading constant. Balancing the two contributions comes within 8.9% of the optimum over fixed positive coefficients when both effects are present.",
+    "comparison": "Lean checks the leading constant conditional on the expansion, the tuning inequality and example calculations. The Markov-chain expansion and rate proof are in the manuscript.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "OpenAI (Codex, GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-23",
+    "directory": "solutions/FRL-580/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-580",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-580/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "7f889a3918970f0576e15bfb82c23c8c35cbe85ca6ca4979a8617fdd18edf502",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "84df9fa1b324441d89b2838365a62ecd046056d11ffce8154d508c9864d27dce",
+    "theorem": "FrontierRL.TDProfile.leading_limit",
+    "title": "How fast does averaged TD approach its limiting Gaussian law?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Sharp rate",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 41,
+    "claim": "Yes. Complete return cycles attain the best worst-case order of mean squared error. With n transitions and a bound h on the expected time to hit or return to the chosen state, that order is the smaller of h² and h³/n.",
+    "comparison": "Lean checks the fixed-record bound for finite cycle laws under moment hypotheses and a two-law lower bound for flip observations. The paper derives the hypotheses and identifies both experiments with chains.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "OpenAI (Codex, GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-23",
+    "directory": "solutions/FRL-581/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-581",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-581/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "f97e468aba03aa3e8238fc0489186c5c128c30f5c67c52e6c8cdf8a824b1d463",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "788bb77e47b4c980d67ec64ae07d0e885b021d1652107f07b597d28f447c3e22",
+    "theorem": "FrontierRL.Cycles.fixed_record_mse",
+    "title": "Are complete return cycles enough for optimal variance estimation?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Matching bounds",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 61,
+    "claim": "Yes. Repeated binary reports allow sublinear expected ranking loss at every fixed positive Poisson intensity. When that intensity falls with the number of items, the minimax expected loss per item vanishes exactly when the intensity times the square root of the item count diverges.",
+    "comparison": "Lean checks the sparse binary comparison, including Pilliat’s two-worker example, and a lower bound for every Poisson intensity. The dense upper bound and the Gaussian and mixed designs use the written proof.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "OpenAI (Codex, GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-23",
+    "directory": "solutions/FRL-590/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-590",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-590/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "3ba161b9fc97e199acbc5157cf47a902c219c45cd95be6dd057326078e8c92f1",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "5dcaa9b7f32ba65153382930aa2128b5a9503cde6d712842538225a6c7ebe473",
+    "theorem": "FrontierRL.HiddenRank.uniform_sublinear",
+    "title": "Can repeated votes reveal the better rater without any ground truth?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Matching bounds",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 60,
+    "claim": "Yes. A fraction α of altered labels can cause policy loss of order α divided by coverage ξ. With two features and diameter one, the limiting loss has slope two in α/ξ at zero and saturates at one half.",
+    "comparison": "Lean checks the ordinary-label test lower bound and the conditional decision inequality. The feature construction, statistical reductions, limiting constant and privacy extension use the written proof.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "OpenAI (Codex, GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-23",
+    "directory": "solutions/FRL-591/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-591",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-591/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "19ac9c19e1e2223cdd938270cdf4da6d44b6380a51e47a6695192b38cfd6f6fc",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "c0d4af4c398ff39cfb24f52f2947e54a5a129f1232d4e60a47ef446506c5f84c",
+    "theorem": "FrontierRL.LabelCoverage.inverse_coverage",
+    "title": "Can weak coverage amplify corrupted comparisons by its inverse?",
     "trace_coverage": "Stage records with redactions",
     "verdict": "Matching bounds",
     "version": 1

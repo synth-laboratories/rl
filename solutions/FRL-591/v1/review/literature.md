@@ -1,0 +1,9 @@
+# What the comparison adds
+
+**The question.** [Zhou, Wu and Orabona, Appendix C](https://arxiv.org/pdf/2505.15694v1#page=13) ask for a matching corruption lower bound and describe the contraction and coupling strategy. Their [Lemma H.4](https://arxiv.org/pdf/2505.15694v1#page=22) supplies the binary channel contraction. We fix a two-coordinate unregularized policy comparison, independent logging actions conditional on context, a hard budget on bit replacements and a known population design. The card asks only about ordinary labels. The exact large-sample threshold and the order of privatization are further results for the specified class.
+
+**Prior separation results.** [Zhou and Zhang, NeurIPS 2024](https://proceedings.neurips.cc/paper_files/paper/2024/file/0dfa4b8a2eda4521992e2e1672001e2c-Paper-Conference.pdf#page=5) already separate the two orders for mean estimation and offline bandit rewards. [Weng, He and Zhou, Remark 5.3](https://arxiv.org/pdf/2512.23816v2#page=8) treat robust and private alignment in a Huber label contamination model. The contribution proposed here is the clipped high-probability policy-loss formula with a hard, batch-dependent edit budget, fixed spectral coverage, a known design and a single identifiable reward direction.
+
+**Coverage and loss.** [Zhang, Chen, Zhu and Sun, Theorem 3.1](https://proceedings.mlr.press/v151/zhang22c/zhang22c.pdf#page=3) give a dimension-dependent lower bound with direct numerical rewards. A rare arm with a numeric reward suggests a reduction. Independent logging actions, a logistic bit and full second-moment coverage impose additional constraints. [Offline trajectory preferences](https://arxiv.org/pdf/2402.06734v2#page=8) permit other corruption models. Our search for an equivalent result under the same loss, feature constraints, confidence and attack budget found no matching public statement.
+
+Human review is pending. The search was selective and AI-assisted. We make no priority claim.

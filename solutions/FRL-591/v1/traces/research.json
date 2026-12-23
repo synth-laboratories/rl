@@ -1,0 +1,119 @@
+{
+  "articles": {
+    "exercise.md": "9420a04b999767cc51ef2898e5da89e9933582fe232b3fe1e4be84fdec706527",
+    "manuscript.md": "b34e2ce5e2c776aed1a43a9261707cfd30a9df2afe20f4da414a48731c8594a2",
+    "review/literature.md": "3b3edfdfd1c1b343b8d345933577f76698057ef5e9649b65e40347ca15bb2b77",
+    "review/scope.md": "a1eef3e9a590ab59de2d817914cfeb81ce37131e3bd86cc3c67b1bb940b7174f",
+    "summary.md": "f4282fc9c0c4f1ac05dd04a04c8522b47fc4101077b54e70b63be1fca3578767"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "mandalcorruptedrlhf",
+      "sha256": "d54bced7eaca3930335a7c2d53ddef6514afa3c7d31c2c8b98785a5d632cfac2"
+    },
+    {
+      "paper": "wengrobustalign",
+      "sha256": "9d416d110cb7a082b5953e34a71057c59b7b0a117a835804038a4f4edd580ba0"
+    },
+    {
+      "paper": "zhangcorruptedoffline",
+      "sha256": "093116efd6e7e3a31c93c6a73dca26c04bd5f64ba141c0de8d27649209304983"
+    },
+    {
+      "paper": "zhourobustalign",
+      "sha256": "778a394fe9b1b9ff9f723aeb5fd761f9b985cc8637c978c74904a0495ff02f5c"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean proves the finite lower bound in the reduced experiment and conditional decision inequalities. The statistical embedding, exact constant and channel conclusions are written arguments. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Separate model session with the same pinned compiler and dependencies. Rerun locally on a second file copy. All listed type and axiom checks matched.",
+      "source_sha256": "c0d4af4c398ff39cfb24f52f2947e54a5a129f1232d4e60a47ef446506c5f84c"
+    },
+    "inputs": [
+      "c0d4af4c398ff39cfb24f52f2947e54a5a129f1232d4e60a47ef446506c5f84c"
+    ],
+    "released_source_sha256": "c0d4af4c398ff39cfb24f52f2947e54a5a129f1232d4e60a47ef446506c5f84c"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "formalization": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "research": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "review": "gpt-6.2-sol"
+  },
+  "problem": "FRL-591",
+  "question_source_pdf_sha256": "778a394fe9b1b9ff9f723aeb5fd761f9b985cc8637c978c74904a0495ff02f5c",
+  "research": [
+    {
+      "commit": "ba2f77d8ce4810dd767c540e1bf549f170817abd",
+      "file_sha256": "19ac9c19e1e2223cdd938270cdf4da6d44b6380a51e47a6695192b38cfd6f6fc",
+      "recorded_utc": "2026-12-23T14:35:37+00:00",
+      "stage": "archived revision 1"
+    },
+    {
+      "stage": "selection",
+      "work": "The archived comparison fixes two feature coordinates, known design, a unit within-context diameter and replaceable logistic bits. It asks for a lower bound in the small-corruption range."
+    },
+    {
+      "stage": "argument",
+      "work": "Localize the informative comparisons to one axis of probability ξ without confining deployment to that axis. A clipped mixture of extreme policies attains the limiting ambiguity radius."
+    },
+    {
+      "stage": "formalization",
+      "work": "Check 60 declarations, including FrontierRL.LabelCoverage.inverse_coverage. Lean proves the finite lower bound in the reduced experiment and conditional decision inequalities. The statistical embedding, exact constant and channel conclusions are written arguments."
+    },
+    {
+      "stage": "exposition and review",
+      "work": "Reviewers compared the proposed argument with the archived statement and examined earlier work and the exercise. The assessments summarize those reviews. Editorial clarifications to the cited comparisons, qualifications and exposition followed. File hashes identify the texts as released. Human review remains pending."
+    }
+  ],
+  "review": [
+    {
+      "assessment": "The archived comparison fixes two feature coordinates, known design, a unit within-context diameter and replaceable logistic bits. It asks for a lower bound in the small-corruption range.",
+      "date": "2026-12-23",
+      "limitations": "The proof extends that specialization. It does not cover general interactive channels or establish a sharp constant for arbitrary feature dimension.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "statement"
+    },
+    {
+      "assessment": "Appendix C already gives the conjecture and the coupling idea. Earlier papers separate the privacy orders for mean rewards and Huber preference contamination.",
+      "date": "2026-12-23",
+      "limitations": "Existing contractions and reductions receive credit. The distinctive claim is the exact limiting loss in the specified known-design, bounded-edit experiment.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "earlier work"
+    },
+    {
+      "assessment": "A separate model session reproduced the 60 declarations against their pinned Lean types, with the reported axiom sets. A subsequent local compilation reproduced the compiler record.",
+      "date": "2026-12-23",
+      "limitations": "The replays share the local Lean compiler and mathlib installation. They test the declarations. Their interpretation requires mathematical review.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "independent replay"
+    },
+    {
+      "assessment": "Separate reviews checked the random budget truncation, channel order, projected score and the mixed-policy tangent inequality. The channel kernel must be known and its randomization fresh.",
+      "date": "2026-12-23",
+      "limitations": "Lean proves the finite lower bound in the reduced experiment and conditional decision inequalities. The statistical embedding, exact constant and channel conclusions are written arguments.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "mathematics and teaching"
+    }
+  ],
+  "version": 1
+}

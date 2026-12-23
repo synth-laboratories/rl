@@ -1,0 +1,9 @@
+# From a masking obstruction to repeated reports
+
+**Source.** Pilliat's [earlier version](https://hal.science/hal-05108113v1/document#page=10) and [COLT paper, §3.2, paragraph after Proposition 4](https://raw.githubusercontent.com/mlresearch/v291/main/assets/pilliat25a/pilliat25a.pdf#page=9) ask about repeated reports or Gaussian observations following a linear obstruction for binary masks. We take the two-worker conjecture there and quantify the risk. Pilliat cites the $\sqrt d$ lower benchmark at two workers in the complete Gaussian case. The extension here gives the matching upper bound with hidden answers and treats variable precision.
+
+**Related ranking and testing.** [Pilliat, Carpentier and Verzelen](https://arxiv.org/html/2310.01133v1#S2) analyze ordered mean matrices observed directly. Here the unobserved answer can reverse both signs in each column. [Chan, Diakonikolas, Valiant and Valiant, §3](https://arxiv.org/html/1308.3946#S3) use a signed-count square with the diagonal removed for Poisson closeness testing. Squared observations and random-sign mixtures have a long history in Gaussian signal detection. See Laurent, Loubes and Marteau (2012) and [Chhor, Mukherjee and Sen](https://arxiv.org/html/2211.08580v4). We do not claim these tools.
+
+**Judgment quality.** [How Humans Help LLMs, §3.2](https://arxiv.org/html/2502.06387v2#S3.SS2) already uses duplicate items for monitoring annotators without expert labels. [Bonald and Combes](https://arxiv.org/abs/1606.00226) estimate worker reliability using cross-worker correlations. The target here is the loss from swapping two rows, with a separate unknown ability on each item. Searches through the ranking, detection, crowdsourcing and machine-generated proof literature found no equivalent two-sided comparison across the stated designs.
+
+Human review is pending. The search was selective and AI-assisted. We make no priority claim.

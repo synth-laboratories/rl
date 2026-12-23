@@ -1,0 +1,9 @@
+# Regenerative variance and fixed deadlines
+
+**Source.** [Agrawal, Prashanth and Maguluri, v2, §6, fourth direction](https://arxiv.org/pdf/2409.05733v2#page=25) raise finite-time analysis of regenerative estimators. Their [§1.2](https://arxiv.org/pdf/2409.05733v2#page=5) gives background. Their [Theorem 2.1](https://arxiv.org/pdf/2409.05733v2#page=9) analyzes a stochastic approximation scheme. This catalogue adaptation fixes the return state, the estimator including its behavior on an empty record, the waiting-time parameter and a worst-case squared-error comparison. The related spectral question FRL-068 instead uses absolute error, a Poisson solution constraint and a weighted gap.
+
+**The estimator is classical.** [Glynn and Iglehart (1987)](https://web.stanford.edu/~glynn/papers/1987/GI87a.pdf#page=8) study joint asymptotics for the regenerative mean and variance at a fixed time budget. [Bertail and Clémençon](https://crest.science/RePEc/wpstorage/2005-13.pdf#page=20) analyze block estimators for Harris chains. [Banerjee and Alquier, Theorem 7.1](https://arxiv.org/pdf/2610.30119v1#page=17) give almost-sure convergence in their regenerative framework. We credit the use of complete cycles and a fitted mean to this literature.
+
+**Lower benchmark.** [Henderson and Glynn](https://web.stanford.edu/~glynn/papers/1999/HendersonG99a.pdf#page=8) already study a symmetric chain in analyzing variance estimators. We use a finite likelihood comparison for arbitrary estimators, even with a known initial state. The proposed result combines that benchmark with the uniform finite-record risk bound for the unmodified ratio. Searches through regenerative simulation, Markov-chain estimation and public formal results found no matching pair of bounds.
+
+Human review is pending. The search was selective and AI-assisted. We make no priority claim.

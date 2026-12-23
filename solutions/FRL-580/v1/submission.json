@@ -1,0 +1,31 @@
+{
+  "authorship": "model-generated",
+  "checked_declarations": 30,
+  "claim": "The Gaussian approximation error is of order T⁻¹⁄⁴ at step exponent 3/4. A shift from successive updates and a change in the approximating Gaussian’s covariance determine the leading constant. Balancing the two contributions comes within 8.9% of the optimum over fixed positive coefficients when both effects are present.",
+  "comparison": "Lean checks the leading constant conditional on the expansion, the tuning inequality and example calculations. The Markov-chain expansion and rate proof are in the manuscript.",
+  "credits": {
+    "compute": [
+      "OpenAI (inference)",
+      "Synth Laboratories (local compute)"
+    ],
+    "model_design": [
+      "OpenAI (Codex, GPT-6.2 Sol)"
+    ]
+  },
+  "date": "2026-12-23",
+  "directory": "solutions/FRL-580/v1",
+  "human_technical_review": "pending",
+  "id": "FRL-580",
+  "lean_checked": true,
+  "priority": "unestablished",
+  "question_file": "questions/FRL-580/v1/question.json",
+  "question_revision": 1,
+  "question_sha256": "7f889a3918970f0576e15bfb82c23c8c35cbe85ca6ca4979a8617fdd18edf502",
+  "reader_confirmation": "unrecorded",
+  "source_sha256": "84df9fa1b324441d89b2838365a62ecd046056d11ffce8154d508c9864d27dce",
+  "theorem": "FrontierRL.TDProfile.leading_limit",
+  "title": "How fast does averaged TD approach its limiting Gaussian law?",
+  "trace_coverage": "Stage records with redactions",
+  "verdict": "Sharp rate",
+  "version": 1
+}

@@ -1,0 +1,280 @@
+{
+  "axioms": {
+    "FrontierRL.Cycles.batch_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.centered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.change_batch": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.conditional_mse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.crude": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.density_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.drop_last": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.estimate_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.estimate_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.expect_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.expect_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.fixed_record_mse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.flag_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.full_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.full_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.full_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.full_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.full_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.full_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.gap_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.initial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.mean_span": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.minus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.miss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.pathwise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.plus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.power_diff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.q_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.residual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.risk_change": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.second_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.span_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.spend": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.three_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.tilt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.tilt_moment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.total_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.total_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Cycles.two_records": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "binary_sha256_on_review_host": "9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+  "checks": {
+    "FrontierRL.Cycles.batch_succ": "∀ {A : Type} (p : Law A) (n : ℕ) (f : List A → ℝ), (batch p (n+1)).eval f = p.eval (fun x => (batch p n).eval fun t => f (x::t))",
+    "FrontierRL.Cycles.centered": "∀ {B : Type}, ∀ (L Y D F G : B → ℝ) {n μ κ ρ H : ℝ} (_hc : Centers L Y D F G n μ κ ρ) (_hρ : ρ ≤ 2*H) (t : List B) (_h : ∀ x ∈ t, L x ≤ n) (_hw : 0 < total L t), total L t * |statistic L Y t - κ| ≤ |total F t| + 8 * |total G t| + 8*H*|total D t|",
+    "FrontierRL.Cycles.change_batch": "∀ {B : Type}, ∀ (p q : Law B) (z : B → ℝ) (_hz : ∀ f, p.eval (fun x => z x*f x) = q.eval f) (k : ℕ) (f : List B → ℝ), (batch p k).eval (fun t => density z t*f t) = (batch q k).eval f",
+    "FrontierRL.Cycles.conditional_mse": "∀ {B : Type}, ∀ (p : Law B) (L Y D F G : B → ℝ) {n H μ κ ρ d : ℝ} (_a : Assumptions p L Y D F G n H μ κ ρ) (_hn : 0 < n) (_hH : 0 ≤ H) (_hh : H ≤ n) (k : ℕ) (_hk : n ≤ k) (_hd : 0 ≤ d), n^2 * conditional p L Y k n κ d ≤ 294912*H^3*n + (64*n^4)*(flag (n/4 < d)+qMiss n H)",
+    "FrontierRL.Cycles.crude": "∀ {B : Type}, ∀ (L Y : B → ℝ) (t : List B) {n H κ : ℝ} (_hn : 0 ≤ n) (_hnH : n ≤ H) (_hl : ∀ x, 1 ≤ L x) (_hy : ∀ x, |Y x| ≤ L x) (_h : ∀ x ∈ t, L x ≤ n) (_hk : 0 ≤ κ) (_hkH : κ ≤ 8*H), (statistic L Y t-κ)^2 ≤ 64*H^2",
+    "FrontierRL.Cycles.density_sq": "∀ {B : Type}, ∀ (p : Law B) (z : B → ℝ) (k : ℕ), (batch p k).eval (fun t => density z t ^ 2) = (p.eval (fun x => z x ^ 2))^k",
+    "FrontierRL.Cycles.drop_last": "∀ {B : Type}, ∀ (p : Law B) (L C : B → ℝ) (_hl : ∀ x, 1 ≤ L x) {v : ℝ} (_hc : p.eval C = 0) (_hv : p.eval (fun x => C x^2) ≤ v*p.eval L) (k : ℕ) (r : ℝ), (batch p k).eval (fun t => total C (record L r t)^2) ≤ 4*v*(batch p k).eval (full L L r)",
+    "FrontierRL.Cycles.estimate_le": "∀ {B : Type}, ∀ (L Y : B → ℝ) (t : List B) (_hl : ∀ x, 1 ≤ L x) (_hy : ∀ x, |Y x| ≤ L x) {n : ℝ} (_hn : 0 ≤ n) (_h : ∀ x ∈ t, L x ≤ n), 0 ≤ statistic L Y t ∧ statistic L Y t ≤ 4*n",
+    "FrontierRL.Cycles.estimate_mean": "∀ {B : Type}, ∀ (L Y : B → ℝ) (t : List B) (_hl : ∀ x, 1 ≤ L x) (_hy : ∀ x, |Y x| ≤ L x), |avg L Y t| ≤ 1",
+    "FrontierRL.Cycles.expect_le": "∀ {A : Type}, ∀ (p : Law A) (c : ℝ) (f : A → ℝ) (_h : ∀ x, f x ≤ c), p.eval f ≤ c",
+    "FrontierRL.Cycles.expect_pos": "∀ {A : Type}, ∀ (p : Law A) (f : A → ℝ) (_h : ∀ x, 0 ≤ f x), 0 ≤ p.eval f",
+    "FrontierRL.Cycles.factor": "∀ {A : Type} (p : Law A) (c : ℝ) (f : A → ℝ), p.eval (fun x => f x*c) = p.eval f*c",
+    "FrontierRL.Cycles.fixed_record_mse": "∀ {B Z : Type}, ∀ (p : Law B) (L Y D F G : B → ℝ) {n H μ κ ρ : ℝ} (_a : Assumptions p L Y D F G n H μ κ ρ) (_hn : 0 < n) (_hH : 0 ≤ H) (k : ℕ) (_hk : n ≤ k) (delay : Law Z) (d : Z → ℝ) (_hd : ∀ z, 0 ≤ d z) (_h3 : delay.eval (fun z => d z^3) ≤ 6*H^3), delay.eval (fun z => conditional p L Y k n κ (d z)) ≤ 2^19*H^2*min 1 (H/n)",
+    "FrontierRL.Cycles.flag_pos": "∀ (P : Prop) [Decidable P], 0 ≤ flag P",
+    "FrontierRL.Cycles.full_bound": "∀ {B : Type}, ∀ (p : Law B) (L G : B → ℝ) {v : ℝ} (_hv : p.eval G ≤ v*p.eval L) (k : ℕ) (r : ℝ), (batch p k).eval (full L G r) ≤ v*(batch p k).eval (full L L r)",
+    "FrontierRL.Cycles.full_gap": "∀ {B : Type}, ∀ (L C : B → ℝ) (_hl : ∀ x, 1 ≤ L x) (r : ℝ) (xs : List B), (full L C r xs - total C (record L r xs))^2 ≤ full L (fun x => C x^2) r xs",
+    "FrontierRL.Cycles.full_mean": "∀ {B : Type}, ∀ (p : Law B) (L C : B → ℝ) (_hc : p.eval C = 0) (k : ℕ) (r : ℝ), (batch p k).eval (full L C r) = 0",
+    "FrontierRL.Cycles.full_neg": "∀ {A : Type}, ∀ (L C : A → ℝ) {r : ℝ} (_hr : r < 0) (xs : List A), full L C r xs = 0",
+    "FrontierRL.Cycles.full_pos": "∀ {A : Type}, ∀ (L C : A → ℝ) (_h : ∀ x, 0 ≤ C x) (r : ℝ) (xs : List A), 0 ≤ full L C r xs",
+    "FrontierRL.Cycles.full_sq": "∀ {B : Type}, ∀ (p : Law B) (L C : B → ℝ) (_hc : p.eval C = 0) (k : ℕ) (r : ℝ), (batch p k).eval (fun t => full L C r t ^ 2) = (batch p k).eval (full L (fun x => C x ^ 2) r)",
+    "FrontierRL.Cycles.gap_le": "∀ {B : Type}, ∀ (L Y : B → ℝ) (_hl : ∀ x, 1 ≤ L x) (_hy : ∀ x, |Y x| ≤ L x) {b : ℝ} (_hb : |b| ≤ 1) (x : B), |gap L Y b x| ≤ 2*L x",
+    "FrontierRL.Cycles.initial": "∀ {B : Type}, ∀ (p : Law B) (d : B → ℝ) (_hd : ∀ x, 0 ≤ d x) {n H : ℝ} (_hn : 0 < n) (_h : p.eval (fun x => d x^3) ≤ 6*H^3), p.eval (fun x => flag (n/4 < d x)) ≤ qMiss n H",
+    "FrontierRL.Cycles.mean_span": "∀ {B : Type}, ∀ (p : Law B) (L : B → ℝ) {n H : ℝ} (_hH : 0 ≤ H) (_hl : ∀ x, 1 ≤ L x) (_he : ∀ r, 0 ≤ r → r ≤ n → p.eval (excess L r H) ≤ 0) (k : ℕ) (r : ℝ) (_hr : r ≤ n), (batch p k).eval (full L L r) ≤ max r 0 + H",
+    "FrontierRL.Cycles.minus": "∀ {A : Type} (p : Law A) (f g : A → ℝ), p.eval (fun x => f x-g x) = p.eval f - p.eval g",
+    "FrontierRL.Cycles.miss": "∀ {B : Type}, ∀ (p : Law B) (L : B → ℝ) (_hl : ∀ x, 1 ≤ L x) {n a q : ℝ} (_ha : 0 ≤ a) (_hq : 0 ≤ q) (_hc : ∀ r, a < r → r ≤ n → p.eval (tailCost L r a q) ≤ 0) (k : ℕ) (r : ℝ) (_hr : r ≤ n) (_hk : r ≤ k), (batch p k).eval (fun t => flag (total L (record L r t) < r-a)) ≤ q",
+    "FrontierRL.Cycles.pathwise": "∀ {B : Type}, ∀ (L Y D F G : B → ℝ) {n μ κ ρ H d : ℝ} (_hc : Centers L Y D F G n μ κ ρ) (_hρ : ρ ≤ 2*H) (_hn : 0 < n) (_hh : H ≤ n) (_hk : 0 ≤ κ) (_hkH : κ ≤ 8*H) (t : List B) (_h : ∀ x ∈ t, L x ≤ n), n^2 * (statistic L Y t-κ)^2 ≤ 12*(total F t)^2 + 768*(total G t)^2 + (768*H^2)*(total D t)^2 + (64*n^4)*(flag (n/4 < d) + flag (total L t < n-d-n/4))",
+    "FrontierRL.Cycles.plus": "∀ {A : Type} (p : Law A) (f g : A → ℝ), p.eval (fun x => f x+g x) = p.eval f + p.eval g",
+    "FrontierRL.Cycles.power_diff": "∀ {B : Type}, ∀ (L Y : B → ℝ) (t : List B) (_hl : ∀ x, 1 ≤ L x) (_hy : ∀ x, |Y x| ≤ L x) {b c : ℝ} (_hb : |b| ≤ 1) (_hc : |c| ≤ 1), |powerAt L Y b t - powerAt L Y c t| ≤ 4*|b-c| * total (fun x => L x^2) t",
+    "FrontierRL.Cycles.q_scale": "∀ {n H : ℝ} (_hn : 0 < n), (n/4)^3 * qMiss n H = 6*H^3",
+    "FrontierRL.Cycles.residual": "∀ {B : Type}, ∀ (p : Law B) (L : B → ℝ) {n H : ℝ} (_hn : 0 < n) (_h : ∀ u, 0 ≤ u → u ≤ n → p.eval (tailThird L u H) ≤ 0) (r : ℝ) (_hr : n/4 < r) (_hrn : r ≤ n), p.eval (tailCost L r (n/4) (qMiss n H)) ≤ 0",
+    "FrontierRL.Cycles.risk_change": "∀ {B : Type}, ∀ (p q : Law B) (z : B → ℝ) (_hz : ∀ f, p.eval (fun x => z x*f x) = q.eval f) (_h2 : p.eval (fun x => z x^2) ≤ 2) (u v : ℝ) (f : B → ℝ), (u-v)^2 ≤ 3 * (p.eval (fun x => (f x-u)^2) + q.eval (fun x => (f x-v)^2))",
+    "FrontierRL.Cycles.scale": "∀ {A : Type} (p : Law A) (c : ℝ) (f : A → ℝ), p.eval (fun x => c*f x) = c*p.eval f",
+    "FrontierRL.Cycles.second_product": "∀ (x : ℝ) (_hx : 0 ≤ x) (k : ℕ) (_hk : k*x ≤ 1/2), (1+x)^k ≤ 2",
+    "FrontierRL.Cycles.span_le": "∀ {B : Type}, ∀ (L : B → ℝ) (_hl : ∀ x, 1 ≤ L x) {n r : ℝ} (_hn : 0 ≤ n) (_hr : r ≤ n) (t : List B), total L (record L r t) ≤ n ∧ (∀ x ∈ record L r t, L x ≤ n)",
+    "FrontierRL.Cycles.spend": "∀ {B : Type}, ∀ (p : Law B) (L C : B → ℝ) {n H v : ℝ} (_hn : 0 < n) (_hH : 0 ≤ H) (_hh : H ≤ n) (_hl : ∀ x, 1 ≤ L x) (_he : ∀ r, 0 ≤ r → r ≤ n → p.eval (excess L r H) ≤ 0) (_hv : 0 ≤ v) (_hc : p.eval C = 0) (_hv' : p.eval (fun x => C x^2) ≤ v*p.eval L) (k : ℕ) {r : ℝ} (_hr : r ≤ n), (batch p k).eval (fun t => total C (record L r t)^2) ≤ 8*v*n",
+    "FrontierRL.Cycles.three_sq": "∀ (a b c H : ℝ), (|a|+8*|b|+8*H*|c|)^2 ≤ 3*a^2+192*b^2+192*H^2*c^2",
+    "FrontierRL.Cycles.tilt": "∀ {h δ : ℝ} (_hh : 2 ≤ h) (hp : 0 ≤ 1/h) (hp' : 1/h ≤ 1) (hq : 0 ≤ (1+δ)/h) (hq' : (1+δ)/h ≤ 1) (f : Bool → ℝ), (coin (1/h) hp hp').eval (fun x => alternative h δ x*f x) = (coin ((1+δ)/h) hq hq').eval f",
+    "FrontierRL.Cycles.tilt_moment": "∀ {h δ : ℝ} (_hh : 2 ≤ h) (hp : 0 ≤ 1/h) (hp' : 1/h ≤ 1), (coin (1/h) hp hp').eval (fun x => alternative h δ x ^ 2) = 1+δ^2/(h-1)",
+    "FrontierRL.Cycles.total_congr": "∀ {B : Type}, ∀ (f g L : B → ℝ) (t : List B) (z : ℝ) (_h : ∀ x ∈ t, f x = g x-z*L x), total f t = total g t-z*total L t",
+    "FrontierRL.Cycles.total_pos": "∀ {B : Type}, ∀ (L : B → ℝ) (_hl : ∀ x, 1 ≤ L x) (t : List B), 0 ≤ total L t",
+    "FrontierRL.Cycles.two_records": "∀ (h : ℝ) (_hh : 2 ≤ h) (n : ℕ) (_hn : 0 < (n:ℝ)), ∃ p q : ℝ, ∃ (hp : 0 ≤ p) (hp' : p ≤ 1) (hq : 0 ≤ q) (hq' : q ≤ 1), 1/h ≤ p ∧ p ≤ q ∧ q ≤ 3/4 ∧ ∀ f : List Bool → ℝ, h^2/27 * min 1 (h/n) ≤ flipRisk p hp hp' n f + flipRisk q hq hq' n f"
+  },
+  "command": [
+    "lean",
+    "--trust=0",
+    "-M3600",
+    "-j2",
+    "-DwarningAsError=true",
+    "Solution.lean"
+  ],
+  "date": "2026-12-23",
+  "exit_code": 0,
+  "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "mathlib_manifest_sha256": "d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8",
+  "package_revisions": {
+    "Cli": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+    "LeanSearchClient": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+    "Qq": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+    "aesop": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+    "batteries": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+    "importGraph": "d768126816be17600904726ca7976b185786e6b9",
+    "plausible": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+    "proofwidgets": "556caed0eadb7901e068131d1be208dd907d07a2"
+  },
+  "platform": "macOS arm64",
+  "source_sha256": "788bb77e47b4c980d67ec64ae07d0e885b021d1652107f07b597d28f447c3e22",
+  "stderr": "",
+  "stdout": "'FrontierRL.Cycles.plus' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.minus' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.scale' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.factor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.batch_succ' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.expect_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.expect_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.flag_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.full_neg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.full_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.full_mean' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.full_sq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.full_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.mean_span' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.full_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.drop_last' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.total_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.miss' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.span_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.estimate_mean' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.gap_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.estimate_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.total_congr' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.power_diff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.centered' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.three_sq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.crude' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.pathwise' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.q_scale' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.residual' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.initial' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.spend' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.conditional_mse' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.fixed_record_mse' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.change_batch' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.density_sq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.risk_change' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.second_product' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.tilt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.tilt_moment' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Cycles.two_records' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

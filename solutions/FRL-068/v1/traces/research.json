@@ -1,0 +1,115 @@
+{
+  "articles": {
+    "exercise.md": "700e9d5aa2d206962da9916870d3de587917d5cf356b051651854ab8fee60db1",
+    "manuscript.md": "bb6d276bb8e3ebd7e086a5f1e8a530fd94fb96838b38dc298cfc06dfabcd86e3",
+    "review/literature.md": "e39693307c3680612340f569b14f9ef60ba577118abf5b6b3fa1eaad62fbce39",
+    "review/scope.md": "688403e55055e8bc98798a35423c042ee8a9b1d5d7132af48234d5f59a8cafe9",
+    "summary.md": "36d9693af5b38aa5b79316396c85092444932534c116d6b78ab055ffa91d743d"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "chainvariance",
+      "sha256": "349d49b88c884127c71e0b8c76713962bcd856a3fdd5c21cb15a54a81c067dbb"
+    },
+    {
+      "paper": "twotrajectory",
+      "sha256": "b23c2aaab5f9c7f2df6e75907f420f4d505166ad32ee4f59cc1e1214c13d2883"
+    },
+    {
+      "paper": "weightedcovariances",
+      "sha256": "8093a236def0bf8a1431e3d5a51dc3671761f0b635de6c2c576b842856106560"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean verifies finite-record lower bounds and the stationary variance identity. The upper rates, extra reversible slack bound, inversion of risk and interpretation for random estimates are in the manuscript. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Separate model session with the same pinned compiler and dependencies. Rerun locally on a second file copy. All listed type and axiom checks matched.",
+      "source_sha256": "c77c89472e31c8da22576846fb2f1b08041b614f2631990483852210c86dd8ac"
+    },
+    "inputs": [
+      "c77c89472e31c8da22576846fb2f1b08041b614f2631990483852210c86dd8ac"
+    ],
+    "released_source_sha256": "c77c89472e31c8da22576846fb2f1b08041b614f2631990483852210c86dd8ac"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "formalization": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "research": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "review": "gpt-6.2-sol"
+  },
+  "problem": "FRL-068",
+  "question_source_pdf_sha256": "349d49b88c884127c71e0b8c76713962bcd856a3fdd5c21cb15a54a81c067dbb",
+  "research": [
+    {
+      "commit": "30fe00b429d423ca7be4f71935aa91a5b62a6027",
+      "file_sha256": "399513324566e3ffad45630fcfb9c180ece52833724aae571dba7450ab500a99",
+      "recorded_utc": "2026-12-21T17:58:43+00:00",
+      "stage": "archived revision 1"
+    },
+    {
+      "stage": "selection",
+      "work": "The archived question requests necessary sample counts on a fixed finite state space with a weighted Dirichlet constraint, a Euclidean Poisson constraint and one record."
+    },
+    {
+      "stage": "argument",
+      "work": "Hold the reward eigenfunction fixed and change its stationary weight via the hub. At zero slack vary the skew part of a flow. For the upper bound control the fourth moment of one centered cycle using the Poisson norm."
+    },
+    {
+      "stage": "formalization",
+      "work": "Check 113 declarations, including FrontierRL.Risk068.lower_three_or_more. Lean verifies finite-record lower bounds and the stationary variance identity. The upper rates, extra reversible slack bound, inversion of risk and interpretation for random estimates are in the manuscript."
+    },
+    {
+      "stage": "exposition and review",
+      "work": "Reviewers compared the proposed argument with the archived statement and examined earlier work and the exercise. The assessments summarize those reviews. Editorial clarifications to the cited comparisons, qualifications and exposition followed. File hashes identify the texts as released. Human review remains pending."
+    }
+  ],
+  "review": [
+    {
+      "assessment": "The archived question requests necessary sample counts on a fixed finite state space with a weighted Dirichlet constraint, a Euclidean Poisson constraint and one record.",
+      "date": "2026-12-23",
+      "limitations": "The dependence on the distance to the feasibility boundary is not asserted to be sharp uniformly for growing state counts.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "statement"
+    },
+    {
+      "assessment": "Earlier variance estimates, spectral lower bounds and Markov learning results use different access, risk or parameter restrictions. The estimator has precedents in regenerative simulation.",
+      "date": "2026-12-23",
+      "limitations": "Searches covered public preprints, related machine claims and formal work. The novelty comparison concerns the simultaneous restrictions in revision one.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "earlier work"
+    },
+    {
+      "assessment": "A separate model session reproduced the 113 declarations against their pinned Lean types, with the reported axiom sets. A subsequent local compilation reproduced the compiler record.",
+      "date": "2026-12-23",
+      "limitations": "The replays share the local Lean compiler and mathlib installation. They test the declarations. Their interpretation requires mathematical review.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "independent replay"
+    },
+    {
+      "assessment": "Independent reviews checked the two-state comparison, the fixed-solution hub construction, the nonreversible endpoint and the fourth moment used for the clipped estimator.",
+      "date": "2026-12-23",
+      "limitations": "Lean verifies finite-record lower bounds and the stationary variance identity. The upper rates, extra reversible slack bound, inversion of risk and interpretation for random estimates are in the manuscript.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "mathematics and teaching"
+    }
+  ],
+  "version": 1
+}

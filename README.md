@@ -4,7 +4,7 @@
 
 Edition 2026.24 · Reviewed 23 Dec 2026
 
-The 594 questions come from the reinforcement learning literature. **533** have no listed answer, **50** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 594 questions come from the reinforcement learning literature. **527** have no listed answer, **56** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -101,6 +101,12 @@ Yes. With strong feature coverage, least squares can reuse every recorded game. 
 Yes. Choosing the best scores is NP-hard even with three decisions, two actions and a two-step preview. One score table must resolve competing comparisons across the game.
 
 [One-pager](solutions/FRL-054/v1/summary.md) · [Paper](solutions/FRL-054/v1/manuscript.md) · [Lean](solutions/FRL-054/v1/lean/Solution.lean) · [Prior work](solutions/FRL-054/v1/review/literature.md)
+
+[**FRL-068 · How much data reveals the long-run variance of rewards?**](solutions/FRL-068/v1/) · Lower bounds
+
+The cost jumps at three states. With Poisson norm at most one and a gap floor a satisfying aS ≤ 1/8, accuracy ε ≤ 2⁻¹⁸ costs order 1/ε² transitions on two states and 1/(aε²) from three states on.
+
+[One-pager](solutions/FRL-068/v1/summary.md) · [Paper](solutions/FRL-068/v1/manuscript.md) · [Lean](solutions/FRL-068/v1/lean/Solution.lean) · [Prior work](solutions/FRL-068/v1/review/literature.md)
 
 [**FRL-070 · Must greedy preference learning pay an exponential cost?**](solutions/FRL-070/v1/) · Lower bound
 
@@ -312,6 +318,36 @@ When the memory window spans the horizon, regret grows as the cube root of T² l
 
 [One-pager](solutions/FRL-572/v1/summary.md) · [Paper](solutions/FRL-572/v1/manuscript.md) · [Lean](solutions/FRL-572/v1/lean/Solution.lean) · [Prior work](solutions/FRL-572/v1/review/literature.md)
 
+[**FRL-579 · Does one label per item always pick the better binary classifier more often?**](solutions/FRL-579/v1/) · Proof
+
+Yes. One label per fresh item beats a fixed odd group size above one at every matched budget in the binary model. This extends the earlier GameSetMatch case. In the broader vote model, the guarantee holds through 80% disagreement and this cap is sharp.
+
+[One-pager](solutions/FRL-579/v1/summary.md) · [Paper](solutions/FRL-579/v1/manuscript.md) · [Lean](solutions/FRL-579/v1/lean/Solution.lean) · [Prior work](solutions/FRL-579/v1/review/literature.md)
+
+[**FRL-580 · How fast does averaged TD approach its limiting Gaussian law?**](solutions/FRL-580/v1/) · Sharp rate
+
+The Gaussian approximation error is of order T⁻¹⁄⁴ at step exponent 3/4. A shift from successive updates and a change in the approximating Gaussian’s covariance determine the leading constant. Balancing the two contributions comes within 8.9% of the optimum over fixed positive coefficients when both effects are present.
+
+[One-pager](solutions/FRL-580/v1/summary.md) · [Paper](solutions/FRL-580/v1/manuscript.md) · [Lean](solutions/FRL-580/v1/lean/Solution.lean) · [Prior work](solutions/FRL-580/v1/review/literature.md)
+
+[**FRL-581 · Are complete return cycles enough for optimal variance estimation?**](solutions/FRL-581/v1/) · Matching bounds
+
+Yes. Complete return cycles attain the best worst-case order of mean squared error. With n transitions and a bound h on the expected time to hit or return to the chosen state, that order is the smaller of h² and h³/n.
+
+[One-pager](solutions/FRL-581/v1/summary.md) · [Paper](solutions/FRL-581/v1/manuscript.md) · [Lean](solutions/FRL-581/v1/lean/Solution.lean) · [Prior work](solutions/FRL-581/v1/review/literature.md)
+
+[**FRL-590 · Can repeated votes reveal the better rater without any ground truth?**](solutions/FRL-590/v1/) · Matching bounds
+
+Yes. Repeated binary reports allow sublinear expected ranking loss at every fixed positive Poisson intensity. When that intensity falls with the number of items, the minimax expected loss per item vanishes exactly when the intensity times the square root of the item count diverges.
+
+[One-pager](solutions/FRL-590/v1/summary.md) · [Paper](solutions/FRL-590/v1/manuscript.md) · [Lean](solutions/FRL-590/v1/lean/Solution.lean) · [Prior work](solutions/FRL-590/v1/review/literature.md)
+
+[**FRL-591 · Can weak coverage amplify corrupted comparisons by its inverse?**](solutions/FRL-591/v1/) · Matching bounds
+
+Yes. A fraction α of altered labels can cause policy loss of order α divided by coverage ξ. With two features and diameter one, the limiting loss has slope two in α/ξ at zero and saturates at one half.
+
+[One-pager](solutions/FRL-591/v1/summary.md) · [Paper](solutions/FRL-591/v1/manuscript.md) · [Lean](solutions/FRL-591/v1/lean/Solution.lean) · [Prior work](solutions/FRL-591/v1/review/literature.md)
+
 **Model design** · OpenAI (Codex, GPT-6.3 Astra, GPT-6.2 Sol)
 
 **Compute** · OpenAI (inference), Synth Laboratories (local compute)
@@ -405,7 +441,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-065](questions/FRL-065/v1/) | [Can the fastest walk mix with just one logarithmic factor?](questions/FRL-065/v1/) | Markov chains | Open question |
 | [FRL-066](questions/FRL-066/v1/) | [Can ordinary mixing time bound visits to a rare set under steering?](questions/FRL-066/v1/) | Markov chains | Conjecture |
 | [FRL-067](questions/FRL-067/v1/) | [Do parallel walks still speed up coverage without reversibility?](questions/FRL-067/v1/) | Markov chains | Open question |
-| [FRL-068](questions/FRL-068/v1/) | [How much data reveals the long-run variance of rewards?](questions/FRL-068/v1/) | Markov chains | Open question |
+| [FRL-068](questions/FRL-068/v1/) | [How much data reveals the long-run variance of rewards?](questions/FRL-068/v1/) | Markov chains | [Lean submission](solutions/FRL-068/v1/) |
 | [FRL-069](questions/FRL-069/v1/) | [How much do repeated demonstrations reveal about hidden rewards?](questions/FRL-069/v1/) | Imitation learning | Open question |
 | [FRL-070](questions/FRL-070/v1/) | [Must greedy preference learning pay an exponential cost?](questions/FRL-070/v1/) | Learning theory | [Lean submission](solutions/FRL-070/v1/) |
 | [FRL-071](questions/FRL-071/v1/) | [How many noisy payoffs reveal which actions an equilibrium uses?](questions/FRL-071/v1/) | Learning theory | Open question |
@@ -916,9 +952,9 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-576](questions/FRL-576/v1/) | [How do missing features and the number of available actions affect regret?](questions/FRL-576/v1/) | Partial observability | Open question |
 | [FRL-577](questions/FRL-577/v1/) | [What reward does REINFORCE approach when the environment inverts its preferences?](questions/FRL-577/v1/) | Optimization | Open question |
 | [FRL-578](questions/FRL-578/v1/) | [What is the regret exponent of policy gradient with two draws per update?](questions/FRL-578/v1/) | Optimization | Conjecture |
-| [FRL-579](questions/FRL-579/v1/) | [Does one label per item always pick the better binary classifier more often?](questions/FRL-579/v1/) | Learning theory | Conjecture |
-| [FRL-580](questions/FRL-580/v1/) | [How fast does averaged TD approach its limiting Gaussian law?](questions/FRL-580/v1/) | Optimization | Open question |
-| [FRL-581](questions/FRL-581/v1/) | [Are complete return cycles enough for optimal variance estimation?](questions/FRL-581/v1/) | Markov chains | Open question |
+| [FRL-579](questions/FRL-579/v1/) | [Does one label per item always pick the better binary classifier more often?](questions/FRL-579/v1/) | Learning theory | [Lean submission](solutions/FRL-579/v1/) |
+| [FRL-580](questions/FRL-580/v1/) | [How fast does averaged TD approach its limiting Gaussian law?](questions/FRL-580/v1/) | Optimization | [Lean submission](solutions/FRL-580/v1/) |
+| [FRL-581](questions/FRL-581/v1/) | [Are complete return cycles enough for optimal variance estimation?](questions/FRL-581/v1/) | Markov chains | [Lean submission](solutions/FRL-581/v1/) |
 | [FRL-582](questions/FRL-582/v1/) | [Can we decide in polynomial time whether a committed negative-inspection contract meets a utility threshold?](questions/FRL-582/v1/) | Optimization | Open question |
 | [FRL-583](questions/FRL-583/v1/) | [Can a peer audit and its scoring rule be optimized together?](questions/FRL-583/v1/) | Optimization | Open question |
 | [FRL-584](questions/FRL-584/v1/) | [Can a shared Transformer critic attain the per-prompt regret rate?](questions/FRL-584/v1/) | Learning theory | Open question |
@@ -927,8 +963,8 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-587](questions/FRL-587/v1/) | [How does the number of latent contexts affect minimax episode complexity?](questions/FRL-587/v1/) | Partial observability | Open question |
 | [FRL-588](questions/FRL-588/v1/) | [Can hidden-reward exploration achieve a quadratic horizon cost with a known gap?](questions/FRL-588/v1/) | Exploration | Open question |
 | [FRL-589](questions/FRL-589/v1/) | [How many extra steps does a walk need to visit every site of a square torus twice?](questions/FRL-589/v1/) | Markov chains | Open question |
-| [FRL-590](questions/FRL-590/v1/) | [Can repeated votes reveal the better rater without any ground truth?](questions/FRL-590/v1/) | Learning theory | Conjecture |
-| [FRL-591](questions/FRL-591/v1/) | [Can weak coverage amplify corrupted comparisons by its inverse?](questions/FRL-591/v1/) | Learning theory | Conjecture |
+| [FRL-590](questions/FRL-590/v1/) | [Can repeated votes reveal the better rater without any ground truth?](questions/FRL-590/v1/) | Learning theory | [Lean submission](solutions/FRL-590/v1/) |
+| [FRL-591](questions/FRL-591/v1/) | [Can weak coverage amplify corrupted comparisons by its inverse?](questions/FRL-591/v1/) | Learning theory | [Lean submission](solutions/FRL-591/v1/) |
 | [FRL-592](questions/FRL-592/v1/) | [Can adaptive preference queries make the confidence cost depend on shortlist size?](questions/FRL-592/v1/) | Learning theory | Open question |
 | [FRL-593](questions/FRL-593/v1/) | [Can the log K screening factor be removed against an adaptive opponent?](questions/FRL-593/v1/) | Exploration | Open question |
 | [FRL-594](questions/FRL-594/v1/) | [Can REINFORCE with an exploration bonus learn from episode totals in polynomially many episodes?](questions/FRL-594/v1/) | Learning theory | Conjecture |

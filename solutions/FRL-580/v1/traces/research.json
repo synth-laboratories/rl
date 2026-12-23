@@ -1,0 +1,119 @@
+{
+  "articles": {
+    "exercise.md": "b422886ecde752cbc69e965ddc86bb85b55afb9c22993b5686f973fd06a1a6f3",
+    "manuscript.md": "dccaae6e211a10811accb5c89520630b594a1316102029e71f7d777602824041",
+    "review/literature.md": "55a987f2f340d157e80fc460eb77682bf43f175935d5f450645e1ff5f33745fa",
+    "review/scope.md": "2ecb945e2dc883d642c4be4e03409fb64a73d84aab18b6a946cbb51464e5210e",
+    "summary.md": "e6ea5f2c43f1d29ea0dffbee8001cd9cc7b4ab0a5e87b877116c294d23c92ef8"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "butyrinsharp",
+      "sha256": "c9fc38fce330300cd6cf17a6b385dbb77b6b8486e2c936b537cb522096c43782"
+    },
+    {
+      "paper": "caiqinzhangmarkov",
+      "sha256": "dfb546abe6ba11a932859a846afd149b4d4a839cb070375eef6f0aadd6aa51a9"
+    },
+    {
+      "paper": "wumartingaledec",
+      "sha256": "06b0f827499f172bcd9d19ef28a38b8c6112986710bea35c0202e2c49cc18f81"
+    },
+    {
+      "paper": "wuweirinaldomarkovtd",
+      "sha256": "82743797c5c6417985c3a3bde0034251e91fffb7fff9b3bc2654997816ef95ce"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the conditional leading constant, balance guarantee and finite calculations. The uniform approximation and hence the general Markov TD rate require the manuscript. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Separate model session with the same pinned compiler and dependencies. Rerun locally on a second file copy. All listed type and axiom checks matched.",
+      "source_sha256": "84df9fa1b324441d89b2838365a62ecd046056d11ffce8154d508c9864d27dce"
+    },
+    "inputs": [
+      "84df9fa1b324441d89b2838365a62ecd046056d11ffce8154d508c9864d27dce"
+    ],
+    "released_source_sha256": "84df9fa1b324441d89b2838365a62ecd046056d11ffce8154d508c9864d27dce"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "formalization": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "research": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "review": "gpt-6.2-sol"
+  },
+  "problem": "FRL-580",
+  "question_source_pdf_sha256": "82743797c5c6417985c3a3bde0034251e91fffb7fff9b3bc2654997816ef95ce",
+  "research": [
+    {
+      "commit": "ba2f77d8ce4810dd767c540e1bf549f170817abd",
+      "file_sha256": "7f889a3918970f0576e15bfb82c23c8c35cbe85ca6ca4979a8617fdd18edf502",
+      "recorded_utc": "2026-12-23T14:35:37+00:00",
+      "stage": "archived revision 1"
+    },
+    {
+      "stage": "selection",
+      "work": "The question specializes the authors' rate discussion to the full average, step power three quarters, fixed coefficient, original center and limiting normal covariance."
+    },
+    {
+      "stage": "argument",
+      "work": "Obtain a uniform analytic logarithm for the moment generating function of the weighted chain by normalizing short blocks. Isolate the lag shift. The resulting Gaussian score has a convex negative set, which determines the leading distance."
+    },
+    {
+      "stage": "formalization",
+      "work": "Check 30 declarations, including FrontierRL.TDProfile.leading_limit. Lean checks the conditional leading constant, balance guarantee and finite calculations. The uniform approximation and hence the general Markov TD rate require the manuscript."
+    },
+    {
+      "stage": "exposition and review",
+      "work": "Reviewers compared the proposed argument with the archived statement and examined earlier work and the exercise. The assessments summarize those reviews. Editorial clarifications to the cited comparisons, qualifications and exposition followed. File hashes identify the texts as released. Human review remains pending."
+    }
+  ],
+  "review": [
+    {
+      "assessment": "The question specializes the authors' rate discussion to the full average, step power three quarters, fixed coefficient, original center and limiting normal covariance.",
+      "date": "2026-12-23",
+      "limitations": "The proposed expansion is uniform over convex test sets at a fixed admissible instance. Its remainder need not isolate the smaller term away from the boundary power.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "statement"
+    },
+    {
+      "assessment": "Earlier results give the deterministic covariance coefficient, the scalar lag obstruction, sharp rates in independent models and related Gaussian comparisons.",
+      "date": "2026-12-23",
+      "limitations": "The step power and the individual corrections have precedents. The literature review concerns their joint effect in the stated Markov comparison and the leading coefficient as a function of the step scale.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "earlier work"
+    },
+    {
+      "assessment": "A separate model session reproduced the 30 declarations against their pinned Lean types, with the reported axiom sets. A subsequent local compilation reproduced the compiler record.",
+      "date": "2026-12-23",
+      "limitations": "The replays share the local Lean compiler and mathlib installation. They test the declarations. Their interpretation requires mathematical review.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "independent replay"
+    },
+    {
+      "assessment": "Independent reviews checked the terminal weight algebra, lag approximation, analytic block estimate, smoothing, example and optimization of the mixed score.",
+      "date": "2026-12-23",
+      "limitations": "Lean checks the conditional leading constant, balance guarantee and finite calculations. The uniform approximation and hence the general Markov TD rate require the manuscript.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "mathematics and teaching"
+    }
+  ],
+  "version": 1
+}
