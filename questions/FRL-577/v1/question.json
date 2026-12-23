@@ -1,0 +1,103 @@
+{
+  "context": {
+    "label": "Langlois and Everitt, Appendix C.5, first public version p. 16",
+    "url": "https://arxiv.org/pdf/2102.07716v1#page=16"
+  },
+  "edition": "2026.23",
+  "posed": "2021-02-15",
+  "question": {
+    "boundary": "The authors ask for a characterization of REINFORCE in the Exp Inverting Bandit. This version asks for a marginal limit using the tabular defaults in their code, edlanglois/mamdp at commit 9592a18172aca076e12a313882e028c49fae0e44, with exact arithmetic. The launch settings for Figure 11c remain unverified.",
+    "id": "FRL-577",
+    "lead": "A learner proposes a distribution over three actions. The environment favors the actions the learner would choose least often. Does the expected reward of the executed action converge?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>p</mi><mi>t</mi></msub><mo>=</mo><mi mathvariant=\"normal\">softmax</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"1em\"/><msub><mi>q</mi><mi>t</mi></msub><mo>=</mo><mi mathvariant=\"normal\">softmax</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mo>−</mo><mn>3</mn><msub><mi>p</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi>L</mi><mo>=</mo><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>t</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><msub><mi>q</mi><mrow><mi>t</mi><mo separator=\"true\">,</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>q</mi><mrow><mi>t</mi><mo separator=\"true\">,</mo><mn>3</mn></mrow></msub><mo stretchy=\"false\">]</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">p_t=\\operatorname{softmax}(x_t),\\quad q_t=\\operatorname{softmax}(-3p_t),\\quad L=\\lim_{t\\to\\infty}\\mathbb E[q_{t,1}-q_{t,3}].</annotation></semantics></math>",
+    "meaning": "Determine whether L exists and give its value if it does. The expectation averages over all training histories at a fixed episode. The conditional reward along a single run and the average reward over earlier episodes are different quantities.",
+    "page": 16,
+    "paper": "langloiseverittinverting",
+    "progress": [
+      {
+        "id": "FRL-577-E1",
+        "note": "The paper reports finite-run REINFORCE behavior. Its convergence theorems analyze Q-learning, Virtual Sarsa and Empirical Sarsa.",
+        "page": 16,
+        "paper": "langloiseverittinverting",
+        "where": "Figure 11c and Table 3, pp. 15–16, and Theorems 6–8, pp. 6–7"
+      },
+      {
+        "id": "FRL-577-E2",
+        "note": "This proves asymptotic convergence for a constant-step stochastic gradient bandit with actions sampled from the policy used in the score term. The action law and score term differ in the Exp Inverting Bandit.",
+        "page": 6,
+        "paper": "meibanditstochastic",
+        "where": "Algorithm 1 and Theorem 5.1, arXiv PDF pp. 3 and 6"
+      },
+      {
+        "id": "FRL-577-E3",
+        "note": "Performative policy gradient differentiates the policy-dependent environment. Its convergence result concerns that update under structured performative dynamics.",
+        "page": 5,
+        "paper": "basuperformativepg",
+        "where": "Theorem 2 and Eq. (5), arXiv PDF pp. 5–6, and Theorem 4, p. 36"
+      }
+    ],
+    "related": [
+      "FRL-049",
+      "FRL-131",
+      "FRL-295",
+      "FRL-536"
+    ],
+    "revision": 1,
+    "setup": "Each episode lasts one step. Start with three real logits x₀=(0,0,0). At time t let p be the softmax of the current logits and draw the executed action A from the softmax of −3p, conditional on the past. Actions 1, 2 and 3 pay 1, 0 and −1 respectively. Use the observed action in the score of the proposed policy. Let m be the largest logit and j the first index attaining it. For the basis vector eᵢ, the next logits equal the current logits plus 0.1 times the sum of two terms. The score term is the realized reward times (e_A−p). The second term is −sign(m)eⱼ if the absolute value of m exceeds one and zero otherwise. Compute both terms before the update.",
+    "status": "Open question",
+    "tex": "p_t=\\operatorname{softmax}(x_t),\\quad q_t=\\operatorname{softmax}(-3p_t),\\quad L=\\lim_{t\\to\\infty}\\mathbb E[q_{t,1}-q_{t,3}].",
+    "title": "What reward does REINFORCE approach when the environment inverts its preferences?",
+    "topic": "Optimization",
+    "where": "Appendix C.5 after Table 3, p. 16, and Figure 11c, p. 15",
+    "year": 2021
+  },
+  "source_versions": {
+    "basuperformativepg": "2026-02-02",
+    "langloiseverittinverting": "2021-06-30",
+    "meibanditstochastic": "2024-02-27"
+  },
+  "sources": {
+    "basuperformativepg": {
+      "authors": [
+        "Debabrota Basu",
+        "Udvas Das",
+        "Brahim Driss",
+        "Uddalak Mukherjee"
+      ],
+      "edition": "arXiv 2512.20576v2",
+      "pages": 44,
+      "sha256": "7ce0c4c6da4cb2781c4a615dbd4e20e41252c1d3c0ecaf4b71946f4944d366cb",
+      "title": "Performative Policy Gradient: Optimality in Performative Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2512.20576v2",
+      "year": 2026
+    },
+    "langloiseverittinverting": {
+      "authors": [
+        "Eric D. Langlois",
+        "Tom Everitt"
+      ],
+      "edition": "arXiv 2102.07716v2",
+      "pages": 16,
+      "sha256": "b81b7a2ba992872e72534c406995bdadcd573d4914dc77d7d753e85fe1d5fb9b",
+      "title": "How RL Agents Behave When Their Actions Are Modified",
+      "url": "https://arxiv.org/pdf/2102.07716v2",
+      "year": 2021
+    },
+    "meibanditstochastic": {
+      "authors": [
+        "Jincheng Mei",
+        "Zixin Zhong",
+        "Bo Dai",
+        "Alekh Agarwal",
+        "Csaba Szepesvári",
+        "Dale Schuurmans"
+      ],
+      "edition": "arXiv 2402.17235v1",
+      "pages": 39,
+      "sha256": "bfc16bc38dd4812581e3456793a2fed9968fd027e2cced781b1d85f2b7a2138f",
+      "title": "Stochastic Gradient Succeeds for Bandits",
+      "url": "https://arxiv.org/pdf/2402.17235v1",
+      "year": 2024
+    }
+  }
+}

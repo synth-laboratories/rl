@@ -2,9 +2,9 @@
 
 [Research library](https://frontierrltheory.com/) · [Open questions](https://frontierrltheory.com/?scope=open#questions) · [Bandits](https://frontierrltheory.com/?topic=Bandits#questions) · [Reward learning](https://frontierrltheory.com/?topic=Reward+learning#questions) · [Results](https://frontierrltheory.com/results) · [Data](https://frontierrltheory.com/data)
 
-Edition 2026.22 · Reviewed 23 Dec 2026
+Edition 2026.23 · Reviewed 23 Dec 2026
 
-The 570 questions come from the reinforcement learning literature. **511** have no listed answer, **48** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 578 questions come from the reinforcement learning literature. **519** have no listed answer, **48** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -896,12 +896,20 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-568](questions/FRL-568/v1/) | [Can a learner choose batches as efficiently with many arms as with two?](questions/FRL-568/v1/) | Exploration | [Lean submission](solutions/FRL-568/v1/) |
 | [FRL-569](questions/FRL-569/v1/) | [Can we find the nearest change to a Pareto set efficiently?](questions/FRL-569/v1/) | Exploration | Open question |
 | [FRL-570](questions/FRL-570/v1/) | [How much can a hidden reward context increase the cost of exploration?](questions/FRL-570/v1/) | Partial observability | Open question |
+| [FRL-571](questions/FRL-571/v1/) | [Does coverage of short histories make passive evaluation stable?](questions/FRL-571/v1/) | Partial observability | Open question |
+| [FRL-572](questions/FRL-572/v1/) | [How much does an evaluator’s short-term memory cost the learner?](questions/FRL-572/v1/) | Exploration | Open question |
+| [FRL-573](questions/FRL-573/v1/) | [Can a Transformer learn to follow a chain from polynomially many final rewards?](questions/FRL-573/v1/) | Optimization | Open question |
+| [FRL-574](questions/FRL-574/v1/) | [Can efficient planning match the regret of rarely switched deterministic policies?](questions/FRL-574/v1/) | Learning theory | Open question |
+| [FRL-575](questions/FRL-575/v1/) | [How much profit is lost while learning to pay for accurate information?](questions/FRL-575/v1/) | Learning theory | Open question |
+| [FRL-576](questions/FRL-576/v1/) | [How do missing features and the number of available actions affect regret?](questions/FRL-576/v1/) | Partial observability | Open question |
+| [FRL-577](questions/FRL-577/v1/) | [What reward does REINFORCE approach when the environment inverts its preferences?](questions/FRL-577/v1/) | Optimization | Open question |
+| [FRL-578](questions/FRL-578/v1/) | [What is the regret exponent of policy gradient with two draws per update?](questions/FRL-578/v1/) | Optimization | Conjecture |
 
 Open questions and conjectures reflect a dated literature search. A conjecture includes a proposed answer by the original authors. A preprint claim means that a public manuscript reports an answer under the recorded assumptions and proof review is pending. Further evidence may change any label.
 
 The [reward learning guide](https://frontierrltheory.com/paths.html#reward-learning) groups questions on incomplete supervision, reward noise and reward hacking. [FRL-295](questions/FRL-295/v2/) records an external AI-generated claim about KL-regularized planning. The report addresses the narrower linear-inequality question, while the authors’ broader regularization problem extends beyond that case. Its source digest covers the raw Markdown file in the cited commit. Schema 1 treats that unpaginated report as one document, with a section in the evidence locator.
 
-[Full edition ZIP](https://frontierrltheory.com/downloads/frontierrl-2026.22.zip) · [Latest complete JSON](https://frontierrltheory.com/downloads/catalogue.json) · [Question index](data/catalogue.json) · [Complete BibTeX](https://frontierrltheory.com/downloads/sources.bib) · [Part 1](data/sources.bib) · [Part 2](data/sources-02.bib) · [Verification](VERIFICATION.md) · [Contributing](CONTRIBUTING.md)
+[Full edition ZIP](https://frontierrltheory.com/downloads/frontierrl-2026.23.zip) · [Latest complete JSON](https://frontierrltheory.com/downloads/catalogue.json) · [Question index](data/catalogue.json) · [Complete BibTeX](https://frontierrltheory.com/downloads/sources.bib) · [Part 1](data/sources.bib) · [Part 2](data/sources-02.bib) · [Verification](VERIFICATION.md) · [Contributing](CONTRIBUTING.md)
 
 Joining the two BibTeX parts in order with one blank line between them reproduces the complete download. The ZIP includes the complete schema 1 catalogue. From edition 2026.7, the GitHub index uses schema 2. It lists each question’s path and SHA-256 digest alongside the digest of the complete catalogue. Every revision and its sources remain available in this repository.
 

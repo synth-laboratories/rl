@@ -1,0 +1,73 @@
+{
+  "context": {
+    "label": "Ran-Milo et al., arXiv v4, Section 5.2, p. 6",
+    "url": "https://arxiv.org/pdf/2601.15158v4#page=6"
+  },
+  "edition": "2026.23",
+  "posed": "2026-06-03",
+  "question": {
+    "boundary": "The authors ask how far the exact-gradient analysis extends. Here the training distribution stays fixed and each complete rollout supplies one endpoint label. The algorithm receives neither intermediate labels nor exact gradients. This counts labels. The number of generated tokens is a separate question.",
+    "id": "FRL-573",
+    "lead": "A Transformer receives a reward for reaching the correct endpoint of one of two chains. Can it learn to follow each edge when the policy gradient is estimated from a finite number of its own rollouts?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>Pr</mi><mo>⁡</mo></mrow><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">n</mi></mrow></munder><mtext> ⁣</mtext><mrow><mo fence=\"true\">{</mo><msub><mi>p</mi><mi>min</mi><mo>⁡</mo></msub><mo stretchy=\"false\">(</mo><msub><mi>A</mi><mi>T</mi></msub><mo stretchy=\"false\">)</mo><mo>≥</mo><mn>1</mn><mo>−</mo><mi>ε</mi><mo fence=\"true\">}</mo></mrow><mo>≥</mo><mn>1</mn><mo>−</mo><mi>δ</mi><mo separator=\"true\">,</mo><mspace width=\"2em\"/><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>T</mi><mo>−</mo><mn>1</mn></mrow></munderover><msub><mi>B</mi><mi>k</mi></msub><mo>≤</mo><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi>n</mi><mo separator=\"true\">,</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>c</mi><mo separator=\"true\">,</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>ε</mi><mo separator=\"true\">,</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo fence=\"true\">)</mo></mrow><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\Pr_{\\mathrm{train}}\\!\\left\\{p_{\\min}(A_T)\\ge 1-\\varepsilon\\right\\}\\ge 1-\\delta,\\qquad \\sum_{k=0}^{T-1}B_k\\le\\operatorname{poly}\\!\\left(n,1/c,1/\\varepsilon,1/\\delta\\right).</annotation></semantics></math>",
+    "meaning": "For ε and δ in (0,1/2), can one prescribe T, positive integer batch sizes and positive steps using only n, c, ε, δ, s, a, ζ and υ, so these inequalities hold uniformly over Q and all admitted initializations? The minimum is the smallest final probability of choosing the immediate successor across all legal prompts of size n and nonterminal current vertices, including starts absent in training. Probability is over training. The polynomial may depend on s, a and the margins. The threshold for sufficiently large n may also depend on c and ε.",
+    "page": 10,
+    "paper": "outcometraversal",
+    "progress": [
+      {
+        "id": "FRL-573-E1",
+        "note": "For this training law, exact expected-gradient flow reaches the forward-step criterion in time of order at most n² divided by cε². Flow time alone gives no sample count.",
+        "page": 7,
+        "paper": "outcometraversal",
+        "where": "Theorem 2, pp. 7–8"
+      },
+      {
+        "id": "FRL-573-E2",
+        "note": "The authors extend the positive result to fixed-step updates with exact expected gradients. The expected-gradient sign argument works on the symmetry-reduced dynamics.",
+        "page": 70,
+        "paper": "outcometraversal",
+        "where": "Appendix F.10, pp. 70–71"
+      },
+      {
+        "id": "FRL-573-E3",
+        "note": "Finite experiments find traversal behavior with sampled REINFORCE, a baseline and Adam. They also train the value matrix, use Gaussian initialization and impose a generation cap.",
+        "page": 88,
+        "paper": "outcometraversal",
+        "where": "Appendix I.1, pp. 87–89"
+      }
+    ],
+    "related": [
+      "FRL-139",
+      "FRL-175",
+      "FRL-270",
+      "FRL-565"
+    ],
+    "revision": 1,
+    "setup": "Each fresh prompt gives two disjoint directed chains of n vertices each. Randomly permute the 2n labels uniformly, list all edges in arbitrary order, choose a chain uniformly and draw a start index k from a fixed law Q on 1 through n−1. For d=n−k require equal probabilities c in (0,1] of d≤s and d≤⌈an⌉, for fixed positive integer s and fixed a in (0,1). Use the paper’s one-layer causal linear attention without positional encodings. Values are fixed endpoint indicators for edges and zero for vertices. Sample the next vertex by softmax excluding the current vertex. Stop at the first endpoint and reward one if it belongs to the starting chain, zero otherwise. The initial attention matrix is finite, deterministic and symmetric under relabeling. Use Assumptions 1, 2, 4 and 5 with positive α and γ. Initially, at each legal start the forward probability exceeds the backward probability by more than ζ and the switch probability exceeds υ, with feasible positive margins independent of n. Entries may depend on n. At update j, draw Bⱼ conditionally independent rollouts from the current policy with independent fresh prompts. Add a positive step times the batch average of return times the gradient of log path probability with respect to the full attention matrix. Sum token scores through the terminal token, holding the sampled path fixed. Use real arithmetic, no baseline, no clipping and no projection.",
+    "status": "Open question",
+    "tex": "\\Pr_{\\mathrm{train}}\\!\\left\\{p_{\\min}(A_T)\\ge 1-\\varepsilon\\right\\}\\ge 1-\\delta,\\qquad \\sum_{k=0}^{T-1}B_k\\le\\operatorname{poly}\\!\\left(n,1/c,1/\\varepsilon,1/\\delta\\right).",
+    "title": "Can a Transformer learn to follow a chain from polynomially many final rewards?",
+    "topic": "Optimization",
+    "where": "Section 5.2 after Assumption 5, p. 7, and Section 7, p. 10",
+    "year": 2026
+  },
+  "source_versions": {
+    "outcometraversal": "2026-11-06"
+  },
+  "sources": {
+    "outcometraversal": {
+      "authors": [
+        "Yuval Ran-Milo",
+        "Yotam Alexander",
+        "Shahar Mendel",
+        "Nadav Cohen"
+      ],
+      "edition": "arXiv 2601.15158v5",
+      "pages": 96,
+      "sha256": "ec461160cede47b10c0218563e322eca71cc0eed3890b1e5a3ac1a605fef3c71",
+      "title": "Outcome-Based RL Provably Leads Transformers to Reason, but Only With the Right Data",
+      "url": "https://arxiv.org/pdf/2601.15158v5",
+      "year": 2026
+    }
+  }
+}

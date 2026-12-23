@@ -1,0 +1,139 @@
+{
+  "edition": "2026.23",
+  "posed": "2025-03-07",
+  "question": {
+    "boundary": "The authors propose limiting the evaluator to the last M actions. This formulation specifies a linear frequency multiplier, a revealed starting window, unit Gaussian noise, comparable gaps and the clean-regret criterion. The noise variance stays fixed even as the multiplier approaches zero.",
+    "id": "FRL-572",
+    "lead": "A learner's recent choices can change what its evaluator reports about the next choice. How much does an evaluator's memory cost when performance is measured by the underlying rewards?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>V</mi><mrow><mi>K</mi><mo separator=\"true\">,</mo><mi>M</mi><mo separator=\"true\">,</mo><mi>T</mi><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">Δ</mi></mrow></msub><mo>=</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mi>π</mi></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>μ</mi><mo separator=\"true\">,</mo><msub><mi>h</mi><mn>0</mn></msub></mrow></munder><msubsup><mi mathvariant=\"double-struck\">E</mi><mrow><mi>μ</mi><mo separator=\"true\">,</mo><msub><mi>h</mi><mn>0</mn></msub></mrow><mi>π</mi></msubsup><mrow><mo fence=\"true\">[</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><mrow><mo fence=\"true\">(</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>i</mi></munder><msub><mi>μ</mi><mi>i</mi></msub><mo>−</mo><msub><mi>μ</mi><msub><mi>A</mi><mi>t</mi></msub></msub><mo fence=\"true\">)</mo></mrow><mo fence=\"true\">]</mo></mrow><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">V_{K,M,T,\\Delta}=\\inf_\\pi\\sup_{\\mu,h_0}\\mathbb{E}^\\pi_{\\mu,h_0}\\left[\\sum_{t=1}^{T}\\left(\\max_i\\mu_i-\\mu_{A_t}\\right)\\right].</annotation></semantics></math>",
+    "meaning": "What is the order of this minimax expected regret, uniformly in K, M, T and Δ, up to universal constants and factors polynomial in log(2KT/Δ)? Take the supremum over admissible means and initial lists and the infimum over all randomized policies using only the available history. Each pull is scored by its underlying stationary mean.",
+    "page": 12,
+    "paper": "fawaffinity",
+    "progress": [
+      {
+        "id": "FRL-572-E1",
+        "note": "The source nearly matches upper and lower rates under conditions on full-history weights and the instance. The lower-bound subclass uses Gaussian feedback with unit variance. Its positive initial pseudocounts never age out.",
+        "page": 8,
+        "paper": "fawaffinity",
+        "where": "Theorems 4.1 and 5.2 and Corollary 5.4, pp. 7–8, and Theorem D.1, pp. 33–34"
+      },
+      {
+        "id": "FRL-572-E2",
+        "note": "CARMAB handles frequency-dependent means with additive noise and competes against a policy evaluated under congestion. The benchmark here scores the underlying stationary means.",
+        "page": 4,
+        "paper": "congestedawasthi",
+        "where": "Section 2, pp. 2–3, and Theorem 1, p. 4"
+      },
+      {
+        "id": "FRL-572-E3",
+        "note": "Finite-window weights and near-optimal long-run arms are already studied. Their cumulative objective uses the history-dependent incurred loss and its sequence comparator. Their identification guarantee concerns eventual arm loss.",
+        "page": 5,
+        "paper": "weighttally",
+        "where": "Definition 2.2 and Eq. (1), p. 3, and Theorem 3.1 and Best Arm Identification, p. 5"
+      },
+      {
+        "id": "FRL-572-E4",
+        "note": "Their stochastic feedback has a finite-window tally and complete policy regret bounds for history-dependent losses. The comparator sees the loss induced by its own action sequence.",
+        "page": 10,
+        "paper": "tallymalik",
+        "where": "Model in Section 2 and Theorems 1–2, pp. 10–11"
+      },
+      {
+        "id": "FRL-572-E5",
+        "note": "For ordinary Gaussian arms the one-coordinate alternatives force a logarithm of the horizon relative to the cost of identifying the best arm. Each observation has the same precision in that family.",
+        "page": 20,
+        "paper": "trueindexocucb",
+        "where": "Appendix F, Theorem 19, pp. 20–21"
+      }
+    ],
+    "related": [
+      "FRL-503",
+      "FRL-504",
+      "FRL-525",
+      "FRL-536",
+      "FRL-560"
+    ],
+    "revision": 1,
+    "setup": "The learner knows the number of arms K≥2, horizon T≥2, memory length 1≤M≤T and gap scale Δ in (0,1/4]. Each arm has an unknown stationary mean in [0,1]. The best is unique and all other means are between Δ and 2Δ below it. The learner sees an arbitrary ordered list of M initial actions with no outcomes. At round t it chooses an arm Aₜ using past actions and observations, the initial list and private randomness. Count the occurrences of Aₜ among the M actions immediately preceding this choice, including entries from the initial list. The only observation is the arm’s mean multiplied by this count divided by M, plus an independent standard normal variable. The learner cannot reset the history.",
+    "status": "Open question",
+    "tex": "V_{K,M,T,\\Delta}=\\inf_\\pi\\sup_{\\mu,h_0}\\mathbb{E}^\\pi_{\\mu,h_0}\\left[\\sum_{t=1}^{T}\\left(\\max_i\\mu_i-\\mu_{A_t}\\right)\\right].",
+    "title": "How much does an evaluator’s short-term memory cost the learner?",
+    "topic": "Exploration",
+    "where": "Final paragraph of Discussion and limitations, immediately before Section 6, PDF and printed p. 12. Section 2, Eq. (1) and Assumption 2.1, pp. 3–4, define the source benchmark and its full-history observation model.",
+    "year": 2025
+  },
+  "source_versions": {
+    "congestedawasthi": "2022-07",
+    "fawaffinity": "2025-03-07",
+    "tallymalik": "2022-07",
+    "trueindexocucb": "2016-02-24",
+    "weighttally": "2023-07"
+  },
+  "sources": {
+    "congestedawasthi": {
+      "authors": [
+        "Pranjal Awasthi",
+        "Kush Bhatia",
+        "Sreenivas Gollapudi",
+        "Kostas Kollias"
+      ],
+      "edition": "ICML 2022",
+      "pages": 23,
+      "sha256": "f00b96067dbd5b8cc3d5379315a90437d01d32d38e603f2263c4f4c27c1da09a",
+      "title": "Congested Bandits: Optimal Routing via Short-term Resets",
+      "url": "https://proceedings.mlr.press/v162/awasthi22a/awasthi22a.pdf",
+      "year": 2022
+    },
+    "fawaffinity": {
+      "authors": [
+        "Matthew Faw",
+        "Constantine Caramanis",
+        "Jessica Hoffmann"
+      ],
+      "edition": "arXiv 2503.05662v1",
+      "pages": 58,
+      "sha256": "65f072ab24749a16d9a66cc2a46e08bde15a46d31d7a67cfd475218f4eec46f3",
+      "title": "On Mitigating Affinity Bias through Bandits with Evolving Biased Feedback",
+      "url": "https://arxiv.org/pdf/2503.05662v1",
+      "year": 2025
+    },
+    "tallymalik": {
+      "authors": [
+        "Dhruv Malik",
+        "Yuanzhi Li",
+        "Aarti Singh"
+      ],
+      "edition": "COLT 2022",
+      "pages": 29,
+      "sha256": "1e45574a72f410de8d1811f99b07ab7bb18b6a3fccaae686f77205eb39d6ace6",
+      "title": "Complete Policy Regret Bounds for Tallying Bandits",
+      "url": "https://proceedings.mlr.press/v178/malik22a/malik22a.pdf",
+      "year": 2022
+    },
+    "trueindexocucb": {
+      "authors": [
+        "Tor Lattimore"
+      ],
+      "edition": "arXiv 1507.07880v3 (NeurIPS 2015)",
+      "pages": 26,
+      "sha256": "afc564a80acca7f88473bb824224398be9e858aaf3c4d508d0bf2278b33e7aff",
+      "title": "Optimally Confident UCB: Improved Regret for Finite-Armed Bandits",
+      "url": "https://arxiv.org/pdf/1507.07880v3",
+      "year": 2016
+    },
+    "weighttally": {
+      "authors": [
+        "Dhruv Malik",
+        "Conor Igoe",
+        "Yuanzhi Li",
+        "Aarti Singh"
+      ],
+      "edition": "ICML 2023",
+      "pages": 20,
+      "sha256": "803047bde334c80ef47b189bdcb30b64746c6bcb5aabf4ae0b7b23a845b8e662",
+      "title": "Weighted Tallying Bandits: Overcoming Intractability via Repeated Exposure Optimality",
+      "url": "https://proceedings.mlr.press/v202/malik23a/malik23a.pdf",
+      "year": 2023
+    }
+  }
+}

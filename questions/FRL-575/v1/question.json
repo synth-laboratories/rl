@@ -1,0 +1,171 @@
+{
+  "context": {
+    "label": "Chen et al., arXiv v1, Section 4, pp. 15–16",
+    "url": "https://arxiv.org/pdf/2303.08613v1#page=15"
+  },
+  "edition": "2026.23",
+  "posed": "2023-03-15",
+  "question": {
+    "boundary": "Each query to the agent costs one of the T rounds. The supplied scores reveal no free responses to other rules. Computation is unrestricted. The authors ask for a regret lower bound. This formulation holds all four alphabet sizes fixed and asks for a matching rate.",
+    "id": "FRL-575",
+    "lead": "A scoring rule can make an evaluator report beliefs truthfully while also changing how much effort they spend acquiring information. How does learning the right score affect cumulative regret?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mi>π</mi></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>I</mi><mo>∈</mo><mi mathvariant=\"script\">I</mi></mrow></munder><mrow><mo fence=\"true\">[</mo><mi>T</mi><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>S</mi><mo>∈</mo><mi mathvariant=\"script\">S</mi></mrow></munder><msub><mi>h</mi><mi>I</mi></msub><mo stretchy=\"false\">(</mo><mi>S</mi><mo stretchy=\"false\">)</mo><mo>−</mo><msubsup><mi mathvariant=\"double-struck\">E</mi><mi>I</mi><mi>π</mi></msubsup><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi>u</mi><mo stretchy=\"false\">(</mo><msup><mi>a</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><msub><mi>σ</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><msub><mi>ω</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo>−</mo><msub><mi>S</mi><mi>t</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>σ</mi><mi>t</mi></msub><mo separator=\"true\">,</mo><msub><mi>ω</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo fence=\"true\">]</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\inf_\\pi\\sup_{I\\in\\mathcal I}\\left[T\\max_{S\\in\\mathcal S}h_I(S)-\\mathbb E_I^{\\pi}\\sum_{t=1}^T \\bigl(u(a^*(\\sigma_t),\\omega_t)-S_t(\\sigma_t,\\omega_t)\\bigr)\\right]</annotation></semantics></math>",
+    "meaning": "What is the sharp order in T up to logarithmic factors? Take the infimum over adaptive policies and the supremum over all admissible instances, including public inputs, which may vary with T. The benchmark h is the principal’s expected profit under a fixed proper score and the same tie conventions. Seek an upper bound for every fixed choice of sizes, bounds and margin, and a matching lower bound for some fixed choice. Is the T^(2/3) upper rate tight?",
+    "page": 9,
+    "paper": "chenwuinfoscore",
+    "progress": [
+      {
+        "id": "FRL-575-E1",
+        "note": "Theorem 4.1 gives a T^(2/3) upper bound up to logarithms and fixed model parameters. The linear lower bound of Lemma 3.2 uses a class without the action-informed oracle. Corollaries 4.2–4.3 impose extra structure to obtain oracle rules.",
+        "page": 8,
+        "paper": "chenwuinfoscore",
+        "where": "Theorem 4.1, p. 8, and Assumption 3.1 and Lemma 3.2, pp. 5–6"
+      },
+      {
+        "id": "FRL-575-E2",
+        "note": "With the same effort witnesses, best-rule identification takes order inverse squared accuracy up to logarithms at fixed parameters. This bounds the loss of the final recommendation. Cumulative regret also charges exploratory offers.",
+        "page": 8,
+        "paper": "wangscore",
+        "where": "Theorem 1 and Sections 5.1–5.2, pp. 8–9"
+      },
+      {
+        "id": "FRL-575-E3",
+        "note": "The T^(2/3) lower bound for linear contracts with two outcomes and a fixed agent type uses outcome-only feedback and does not constrain the effort count to a fixed finite number. It supplies no action-informed scoring rules.",
+        "page": 13,
+        "paper": "zhuonlinecontract",
+        "where": "Theorems 6–7, Section 4, pp. 12–13"
+      },
+      {
+        "id": "FRL-575-E4",
+        "note": "With a small finite number of hidden efforts, the proportional outcome-contract problem has a square-root horizon bound up to logarithms. The learner and comparator choose a scalar contract, without an effort label or posterior report.",
+        "page": 10,
+        "paper": "bacchiocchimonotonejumps",
+        "where": "Theorem 1.1, PDF p. 5 and printed p. 3, and Section 3.1, PDF pp. 10–11 and printed pp. 8–9"
+      },
+      {
+        "id": "FRL-575-E5",
+        "note": "Square-root regret holds for direct action-contingent payment or a known-cost indirect case. The unknown-cost indirect bandit result gives a T^(2/3) upper bound with extra assumptions. These results concern action- or outcome-contingent contracts without the observed posterior report.",
+        "page": 8,
+        "paper": "wucontractualrl",
+        "where": "Section 3, Corollaries 2.1–2.3, with p. 7 for direct incentives"
+      },
+      {
+        "id": "FRL-575-E6",
+        "note": "A binary effort problem with one fixed unknown scalar cost type, public base costs and public outcome laws admits a square-root regret rate up to logarithms. It uses outcome-only payments and feedback.",
+        "page": 8,
+        "paper": "poianibinarycontract",
+        "where": "Section 2 p. 4 and Theorems 3–4 pp. 8–9"
+      }
+    ],
+    "related": [
+      "FRL-518",
+      "FRL-525",
+      "FRL-536",
+      "FRL-543",
+      "FRL-557"
+    ],
+    "revision": 1,
+    "setup": "Use the observed-effort model of Sections 2.1–2.2. Fix the finite sizes of the effort, signal, outcome and decision sets, bounds on scores and utilities, and a positive margin, all independent of T. For each effort the agent knows its fixed cost and the fixed joint distribution of signal and outcome. The principal knows the decision utility u and receives a bounded nonnegative proper scoring rule per effort that makes this effort better for the agent than any other by more than the margin. In each round the principal posts a bounded nonnegative proper score S. The agent chooses an effort maximizing expected payment minus cost. A fresh signal and outcome are drawn for that effort. The agent sees the signal and reports its posterior σ over outcomes. Truthful reporting breaks ties among reports, and effort ties favor the principal. The principal observes the effort and report, chooses a decision maximizing posterior expected utility, learns the outcome ω and earns utility minus payment. Properness means that reporting the true belief maximizes expected payment for any belief, allowing equality.",
+    "status": "Open question",
+    "tex": "\\inf_\\pi\\sup_{I\\in\\mathcal I}\\left[T\\max_{S\\in\\mathcal S}h_I(S)-\\mathbb E_I^{\\pi}\\sum_{t=1}^T \\bigl(u(a^*(\\sigma_t),\\omega_t)-S_t(\\sigma_t,\\omega_t)\\bigr)\\right]",
+    "title": "How much profit is lost while learning to pay for accurate information?",
+    "topic": "Learning theory",
+    "where": "Section 4 after Corollary 4.4, p. 9",
+    "year": 2023
+  },
+  "source_versions": {
+    "bacchiocchimonotonejumps": "2026-07-20",
+    "chenwuinfoscore": "2023-07",
+    "poianibinarycontract": "2026-06-04",
+    "wangscore": "2025-05-23",
+    "wucontractualrl": "2024-07-02",
+    "zhuonlinecontract": "2023-05-19"
+  },
+  "sources": {
+    "bacchiocchimonotonejumps": {
+      "authors": [
+        "Francesco Bacchiocchi",
+        "Matteo Castiglioni",
+        "Alberto Marchesi",
+        "Nicola Gatti"
+      ],
+      "edition": "arXiv 2503.01701v2",
+      "pages": 34,
+      "sha256": "de0367c6a91c46eaa7e32326366406830c7ef459a4834ea9112575976efe7d4d",
+      "title": "Regret Minimization for Piecewise Linear Rewards: Contracts, Auctions, and Beyond",
+      "url": "https://arxiv.org/pdf/2503.01701v2",
+      "year": 2026
+    },
+    "chenwuinfoscore": {
+      "authors": [
+        "Siyu Chen",
+        "Jibang Wu",
+        "Yifan Wu",
+        "Zhuoran Yang"
+      ],
+      "edition": "ICML 2023",
+      "pages": 25,
+      "sha256": "9a612ebd2709b73f4b02301bcc7f28b308813517925f4741e02432be72c80026",
+      "title": "Learning to Incentivize Information Acquisition: Proper Scoring Rules Meet Principal-Agent Model",
+      "url": "https://proceedings.mlr.press/v202/chen23ah/chen23ah.pdf",
+      "year": 2023
+    },
+    "poianibinarycontract": {
+      "authors": [
+        "Riccardo Poiani",
+        "Martino Bernasconi",
+        "Andrea Celli"
+      ],
+      "edition": "arXiv 2606.06125v1",
+      "pages": 32,
+      "sha256": "6a009a5cf01e36edec9441d2d009873bd8a6fa3bd1468593aa3adbd2c3911b90",
+      "title": "Regret Minimization in Single-Dimensional Contract-Design with Binary Actions",
+      "url": "https://arxiv.org/pdf/2606.06125v1",
+      "year": 2026
+    },
+    "wangscore": {
+      "authors": [
+        "Zichen Wang",
+        "Chuanhao Li",
+        "Huazheng Wang"
+      ],
+      "edition": "arXiv 2505.17379v1",
+      "pages": 28,
+      "sha256": "3e2da9b95d9d903965023cce4e73dfbfdc08982825c32bf6e43d6a4d54d60df7",
+      "title": "Provably Efficient Algorithm for Best Scoring Rule Identification in Online Principal-Agent Information Acquisition",
+      "url": "https://arxiv.org/pdf/2505.17379v1",
+      "year": 2025
+    },
+    "wucontractualrl": {
+      "authors": [
+        "Jibang Wu",
+        "Siyu Chen",
+        "Mengdi Wang",
+        "Huazheng Wang",
+        "Haifeng Xu"
+      ],
+      "edition": "arXiv 2407.01458v2",
+      "pages": 44,
+      "sha256": "1ef4809a0942d0127d55ea8ef430aa220cce528a9327b256fd75554601ce3cee",
+      "title": "Contractual Reinforcement Learning: Pulling Arms with Invisible Hands",
+      "url": "https://arxiv.org/pdf/2407.01458v2",
+      "year": 2024
+    },
+    "zhuonlinecontract": {
+      "authors": [
+        "Banghua Zhu",
+        "Stephen Bates",
+        "Zhuoran Yang",
+        "Yixin Wang",
+        "Jiantao Jiao",
+        "Michael I. Jordan"
+      ],
+      "edition": "arXiv 2211.05732v3",
+      "pages": 30,
+      "sha256": "0751eea4f42773815738babd3e2aa3da8435d92b829e1c7f8da9290d1d293d26",
+      "title": "The Sample Complexity of Online Contract Design",
+      "url": "https://arxiv.org/pdf/2211.05732v3",
+      "year": 2023
+    }
+  }
+}

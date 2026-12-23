@@ -1,0 +1,145 @@
+{
+  "context": {
+    "label": "Evaluation without intervention · arXiv v1, Section 7, p. 13",
+    "url": "https://arxiv.org/pdf/2406.01389v1#page=13"
+  },
+  "edition": "2026.23",
+  "posed": "2024-06-03",
+  "question": {
+    "boundary": "Only reward laws and weights can vary with hidden context. The common dynamics are supplied. Coverage is a population assumption within each model, and contexts and their probabilities conditioned on histories need not be observed. The question asks for statistical stability of the full law at fixed context count and places no computational constraint.",
+    "id": "FRL-571",
+    "lead": "The logger can react to past rewards. If its data cover every short selection of steps, can we reliably estimate the trajectory law of another policy from that log?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">TV</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><msubsup><mi>P</mi><mn>0</mn><mi>π</mi></msubsup><mo separator=\"true\">,</mo><msubsup><mi>P</mi><mn>1</mn><mi>π</mi></msubsup><mo stretchy=\"false\">)</mo><mo>≤</mo><msub><mi>K</mi><mi>M</mi></msub><msup><mrow><mo fence=\"true\">(</mo><mfrac><mrow><mi>S</mi><mi>A</mi><mi>H</mi><mi>Z</mi><mi>C</mi></mrow><mi>λ</mi></mfrac><mo fence=\"true\">)</mo></mrow><msub><mi>p</mi><mi>M</mi></msub></msup><mi mathvariant=\"normal\">TV</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><msubsup><mi>P</mi><mn>0</mn><mi>ψ</mi></msubsup><mo separator=\"true\">,</mo><msubsup><mi>P</mi><mn>1</mn><mi>ψ</mi></msubsup><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\operatorname{TV}(P_0^\\pi,P_1^\\pi)\\le K_M\\left(\\frac{SAHZC}{\\lambda}\\right)^{p_M}\\operatorname{TV}(P_0^\\psi,P_1^\\psi).</annotation></semantics></math>",
+    "meaning": "Fix M≥2. Do a finite positive constant K(M) and a finite exponent p(M)≥0 depending only on M make this inequality hold for every admitted choice of sizes, coverage parameters, models and policies? TV denotes total variation of the full observable trajectory. Only the unmodified logger supplies data. The question asks for polynomial control of error, even when exact reweighting is possible in the infinite-data limit.",
+    "page": 10,
+    "paper": "hidden",
+    "progress": [
+      {
+        "id": "FRL-571-E1",
+        "note": "With coverage under segmented policies, the authors bound target trajectory total variation by partial-trajectory total variations under those policies. The segmented experiments can reset policy memory at checkpoints and randomize an action there.",
+        "page": 8,
+        "paper": "hidden",
+        "where": "Definition 4.1 and Lemma 4.2, pp. 7–8"
+      },
+      {
+        "id": "FRL-571-E2",
+        "note": "With common dynamics, appropriate moment estimates through order min(2M−1,H) control trajectory error. The algorithm can choose actions at checkpoints during data collection.",
+        "page": 6,
+        "paper": "contextrewardmixing",
+        "where": "Section 3 and Lemma 4.1"
+      },
+      {
+        "id": "FRL-571-E3",
+        "note": "A known history-dependent logger can require exponentially many episodes in a partially observed model with hidden transitions. This lower bound allows the latent physical state to evolve differently in the two models.",
+        "page": 4,
+        "paper": "jajooope",
+        "where": "Theorem 4.1 and Corollary 4.2, pp. 4–5"
+      },
+      {
+        "id": "FRL-571-E4",
+        "note": "Known history-dependent logging with positive action overlap can require exponentially many samples in the horizon for passive evaluation in a more general POMDP. Its latent physical state can be changed by actions, and it uses different coverage conditions.",
+        "page": 4,
+        "paper": "overwritingope",
+        "where": "Theorem 1 and the model in Section 3, pp. 3–4"
+      },
+      {
+        "id": "FRL-571-E5",
+        "note": "Single-step revealing under their coverage and realizability assumptions permits polynomial model-based evaluation with a history-dependent logger. Their multi-step result uses a memoryless logger. Neither statement assumes only the short-tuple coverage in this question.",
+        "page": 7,
+        "paper": "zhangjianghistoryope",
+        "where": "Theorems 4–5, pp. 7–8"
+      }
+    ],
+    "related": [
+      "FRL-016",
+      "FRL-081",
+      "FRL-226",
+      "FRL-570"
+    ],
+    "revision": 1,
+    "setup": "Take two H-stage tabular models θ₀ and θ₁ with the same S observed states, A actions, and known initial law and transition kernel. This one initial law and kernel apply in every context of both models. At the start of each episode, the model independently draws one of M≥2 contexts with positive weights and holds it fixed. At each step, given the context and current state and action, the model samples a reward from a known finite alphabet of size Z in [−1,1] and independently draws the next state. The mixing weights and reward kernels may differ between models. Both policies observe the states, actions and rewards and may depend on the whole observed history. Fix a target policy π and a logger ψ, with the same rules in both models. At each history and time the logger gives every action probability at least λ/A, where λ is positive and at most one. Write Pᵢ^κ for the observable full-trajectory law under policy κ in θᵢ. Let Xₕ=(sₕ,aₕ,rₕ,sₕ₊₁), including the terminal next-state draw. Put d=min(2M−1,H). Assume that in each model and conditional on each context, for every index set I⊆{1,…,H} of size between 1 and d, the target probability of every atom of (Xₕ)ₕ∈I is at most C≥1 times its probability under the logger.",
+    "status": "Open question",
+    "tex": "\\operatorname{TV}(P_0^\\pi,P_1^\\pi)\\le K_M\\left(\\frac{SAHZC}{\\lambda}\\right)^{p_M}\\operatorname{TV}(P_0^\\psi,P_1^\\psi).",
+    "title": "Does coverage of short histories make passive evaluation stable?",
+    "topic": "Partial observability",
+    "where": "Section 5, General OPE Lemma and Regret Guarantees for LMDPs, p. 10. Definition 4.1 and Lemma 4.2, pp. 7–8, give the comparison using segmented policies.",
+    "year": 2024
+  },
+  "source_versions": {
+    "contextrewardmixing": "2023-07",
+    "hidden": "2024-12",
+    "jajooope": "2026-09-16",
+    "overwritingope": "2026-10-04",
+    "zhangjianghistoryope": "2025-04"
+  },
+  "sources": {
+    "contextrewardmixing": {
+      "authors": [
+        "Jeongyeol Kwon",
+        "Yonathan Efroni",
+        "Constantine Caramanis",
+        "Shie Mannor"
+      ],
+      "edition": "ICML 2023",
+      "pages": 26,
+      "sha256": "eb6e272b2853660f082c4dd10dd0252860f169fab74fe740fd378ac89f6f4453",
+      "title": "Reward-Mixing MDPs with Few Latent Contexts are Learnable",
+      "url": "https://proceedings.mlr.press/v202/kwon23b/kwon23b.pdf",
+      "year": 2023
+    },
+    "hidden": {
+      "authors": [
+        "Jeongyeol Kwon",
+        "Shie Mannor",
+        "Constantine Caramanis",
+        "Yonathan Efroni"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 31,
+      "sha256": "9ec389849942fcc7683001dbe1a1d14a41b2673bbafc47ddf459d5b30c42c8ee",
+      "title": "RL in Latent MDPs is Tractable: Online Guarantees via Off-Policy Evaluation",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/96bbdd0ed2a9e7cd2fb7caf2fae15f3d-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "jajooope": {
+      "authors": [
+        "Pranaya Jajoo"
+      ],
+      "edition": "arXiv 2609.19135v1",
+      "pages": 17,
+      "sha256": "70f20ce5e4168d5f06b36747c052a09e0b6abc48710d6e2f5ecb6bfdd92245de",
+      "title": "Exponential Hardness of Off-Policy Evaluation under History-Dependent Logging",
+      "url": "https://arxiv.org/pdf/2609.19135v1",
+      "year": 2026
+    },
+    "overwritingope": {
+      "authors": [
+        "Youyu Luo",
+        "Pengzhan Zhou",
+        "Zhida Qin",
+        "Jia Wang",
+        "Zuotao Fu",
+        "Yu Liu",
+        "Chao Chen"
+      ],
+      "edition": "arXiv 2610.05063v1",
+      "pages": 38,
+      "sha256": "5e7344906be5ad448370f34b5d28559a8307de886d9e16ddd1557856dc99eb5e",
+      "title": "Revealing After Overwriting: An Exponential POMDP OPE Lower Bound under History-Dependent Logging",
+      "url": "https://arxiv.org/pdf/2610.05063v1",
+      "year": 2026
+    },
+    "zhangjianghistoryope": {
+      "authors": [
+        "Yuheng Zhang",
+        "Nan Jiang"
+      ],
+      "edition": "ICLR 2025 proceedings",
+      "pages": 26,
+      "sha256": "0bb03783e5957e7d6b525dc80c9dce6ade3ce81cf10d9b2595050881812c8246",
+      "title": "Statistical Tractability of Off-policy Evaluation of History-dependent Policies in POMDPs",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/64ae05e3f1a88ebac7f9263b69f4e702-Paper-Conference.pdf",
+      "year": 2025
+    }
+  }
+}

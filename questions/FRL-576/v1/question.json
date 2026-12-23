@@ -1,0 +1,84 @@
+{
+  "edition": "2026.23",
+  "posed": "2026-07-09",
+  "question": {
+    "boundary": "The comparison gives the oracle all features of the current slate. The learner sees the indexed masks and revealed entries, then receives one scalar reward. The authors ask for sharp dependence on p and K. This formulation uses the sufficient mask condition from Equation (7) with polynomially small failure probability.",
+    "id": "FRL-576",
+    "lead": "A learner sees only a random share of the features of every offered action before choosing one. How do the fraction of visible coordinates and the number of offered actions jointly affect the best achievable regret?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mi>π</mi></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>P</mi><mo>∈</mo><mi mathvariant=\"script\">I</mi></mrow></munder><msubsup><mi mathvariant=\"double-struck\">E</mi><mi>P</mi><mi>π</mi></msubsup><mtext> ⁣</mtext><mrow><mo fence=\"true\">[</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><mrow><mo fence=\"true\">(</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>i</mi><mo>∈</mo><mo stretchy=\"false\">[</mo><mi>K</mi><mo stretchy=\"false\">]</mo></mrow></munder><msubsup><mi>X</mi><mrow><mi>t</mi><mo separator=\"true\">,</mo><mi>i</mi></mrow><mi mathvariant=\"sans-serif\">T</mi></msubsup><mi>θ</mi><mo>−</mo><msubsup><mi>X</mi><mrow><mi>t</mi><mo separator=\"true\">,</mo><msub><mi>I</mi><mi>t</mi></msub></mrow><mi mathvariant=\"sans-serif\">T</mi></msubsup><mi>θ</mi><mo fence=\"true\">)</mo></mrow><mo fence=\"true\">]</mo></mrow><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\inf_{\\pi}\\sup_{P\\in\\mathcal I}\\mathbb E_P^\\pi\\!\\left[\\sum_{t=1}^{T}\\left(\\max_{i\\in[K]}X_{t,i}^{\\mathsf T}\\theta-X_{t,I_t}^{\\mathsf T}\\theta\\right)\\right].</annotation></semantics></math>",
+    "meaning": "Find matching bounds up to logarithms for the joint dependence on p, K and T. Allow d to grow, with p in (0,1] and pd≥C₀μ²m log(8mKT³) for sufficiently large universal C₀ and any nonempty model class. Keep m and the positive scalar bounds fixed and state their effect. The learner may know the bounds, d, m, K, T and p, with no extra training data. Is the p-dependent cost multiplying √T necessary, or can masking be charged as an additive learning cost?",
+    "page": 13,
+    "paper": "dasarathymaskedactions",
+    "progress": [
+      {
+        "id": "FRL-576-E1",
+        "note": "Beyond an ordinary square-root term the analysis pays a startup cost proportional to 1/(p⁴K) and a term proportional to √T/(p²√K), suppressing fixed factors and logarithms. The lower spectral bound controls the condition parameter uniformly.",
+        "page": 11,
+        "paper": "dasarathymaskedactions",
+        "where": "Theorem 2, Equation (7), and Appendix F"
+      },
+      {
+        "id": "FRL-576-E2",
+        "note": "A separate penalty for missingness follows from a rank-three construction in dimension four. Its fixed dimension cannot meet the mask threshold here as T grows.",
+        "page": 13,
+        "paper": "dasarathymaskedactions",
+        "where": "Theorem 4, pp. 12–13, and Appendix H"
+      },
+      {
+        "id": "FRL-576-E3",
+        "note": "With Bernoulli masks, the Bayesian oracle conditions its choices on masked features. The full-information oracle in this question sees the actual hidden entries.",
+        "page": 5,
+        "paper": "maskedoracle",
+        "where": "Section 4, pp. 5–6"
+      }
+    ],
+    "related": [
+      "FRL-168",
+      "FRL-520",
+      "FRL-567"
+    ],
+    "revision": 1,
+    "setup": "In each of T≥2 rounds, K≥4 action vectors Xₜ,ᵢ are sampled independently from a fixed law supported on an unknown m-dimensional linear subspace of Rᵈ with 1≤m≤d. The norm is at most Bₓ. The second-moment matrix has rank m and its nonzero eigenvalues lie in [λ₋,λ̄], where λ̄≥λ₋ and λ₋ is positive, with mλ₋≤Bₓ². For an orthonormal basis U of the subspace assume maxⱼ||Uⱼ,·||₂≤μ√(m/d) with μ≥1. Each coordinate of every vector is revealed independently with known probability p, independently of the vectors. The learner sees the masks and revealed entries of the whole slate, then selects an index Iₜ and observes Xₜ,ᵢᵀθ+ηₜ with i=Iₜ. The unknown θ belongs to the same subspace and has norm at most S. The noise is centered and R-sub-Gaussian conditional on the past, the current slate and masks, and the choice. The oracle sees the entire unmasked slate and knows θ. Write ℐ for the class of laws and parameters satisfying these conditions.",
+    "status": "Open question",
+    "tex": "\\inf_{\\pi}\\sup_{P\\in\\mathcal I}\\mathbb E_P^\\pi\\!\\left[\\sum_{t=1}^{T}\\left(\\max_{i\\in[K]}X_{t,i}^{\\mathsf T}\\theta-X_{t,I_t}^{\\mathsf T}\\theta\\right)\\right].",
+    "title": "How do missing features and the number of available actions affect regret?",
+    "topic": "Partial observability",
+    "where": "Section 7 after Theorem 4, p. 13, and Section 9, p. 15",
+    "year": 2026
+  },
+  "source_versions": {
+    "dasarathymaskedactions": "2026-07-09",
+    "maskedoracle": "2023-04"
+  },
+  "sources": {
+    "dasarathymaskedactions": {
+      "authors": [
+        "Gautam Dasarathy",
+        "Vineet Gattani",
+        "Lalit Jain"
+      ],
+      "edition": "arXiv 2607.08971v1",
+      "pages": 54,
+      "sha256": "56ef75d9c7d1535702d392fa6372a585b3f63970c10044c8d28b531eb52032e5",
+      "title": "Stochastic Linear Bandits with Partially Observed Actions",
+      "url": "https://arxiv.org/pdf/2607.08971v1",
+      "year": 2026
+    },
+    "maskedoracle": {
+      "authors": [
+        "Jung-Hun Kim",
+        "Se-Young Yun",
+        "Minchan Jeong",
+        "Junhyun Nam",
+        "Jinwoo Shin",
+        "Richard Combes"
+      ],
+      "edition": "AISTATS 2023",
+      "pages": 22,
+      "sha256": "9ae7105e5e2acde315e881c61db88b43fcd50a0a06398854324b00dcda1fd379",
+      "title": "Contextual Linear Bandits under Noisy Features: Towards Bayesian Oracles",
+      "url": "https://proceedings.mlr.press/v206/kim23b/kim23b.pdf",
+      "year": 2023
+    }
+  }
+}
