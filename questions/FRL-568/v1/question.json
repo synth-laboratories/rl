@@ -1,0 +1,80 @@
+{
+  "context": {
+    "label": "First located formulation · arXiv v2, Section 8, p. 12",
+    "url": "https://arxiv.org/pdf/1910.04959v2#page=12"
+  },
+  "edition": "2026.22",
+  "posed": "2020-02-18",
+  "question": {
+    "boundary": "The target is a finite-horizon bound uniform over instances and batch caps. The learner controls release boundaries and may change arms within a batch. The formulation makes the universal constant implicit in the source's order notation explicit.",
+    "id": "FRL-568",
+    "lead": "For two arms, choosing when to see rewards can cut a regret bound by a factor of (log T) raised to the power 1/B. Can the same saving hold with more arms, while accounting for each arm’s gap?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>T</mi></msub><mo>≤</mo><mi>C</mi><msup><mrow><mo fence=\"true\">(</mo><mfrac><mi>T</mi><mrow><mi>log</mi><mo>⁡</mo><mi>T</mi></mrow></mfrac><mo fence=\"true\">)</mo></mrow><mrow><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>B</mi></mrow></msup><munder><mo>∑</mo><mrow><mi>i</mi><mo>:</mo><msub><mi mathvariant=\"normal\">Δ</mi><mi>i</mi></msub><mo>&gt;</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi>log</mi><mo>⁡</mo><mi>T</mi></mrow><msub><mi mathvariant=\"normal\">Δ</mi><mi>i</mi></msub></mfrac><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">R_T \\le C\\left(\\frac{T}{\\log T}\\right)^{1/B}\\sum_{i:\\Delta_i&gt;0}\\frac{\\log T}{\\Delta_i}.</annotation></semantics></math>",
+    "meaning": "Is there a universal constant C and a family of policies indexed only by K, T and B that satisfy the displayed bound for every admissible tuple and every instance? A policy may adapt future batch lengths and actions to earlier rewards.",
+    "page": 7,
+    "paper": "batchedstochswitch",
+    "progress": [
+      {
+        "id": "FRL-568-E1",
+        "note": "Algorithm 1 gives a bound of nine times T raised to the power 1/B, times ln(2KTB) and the sum of inverse positive gaps. Its allocation depends on which arms survive.",
+        "page": 4,
+        "paper": "batchedstochswitch",
+        "where": "AAAI 2021, Section 5, Theorem 1, PDF p. 4, printed p. 7343"
+      },
+      {
+        "id": "FRL-568-E2",
+        "note": "A geometric grid for two arms achieves the horizon factor in the question under the theorem's batch range, with a sharper gap logarithm.",
+        "page": 11,
+        "paper": "perchettwobatch",
+        "where": "Section 4.2, Theorem 2, PDF p. 11, printed p. 670"
+      }
+    ],
+    "related": [
+      "FRL-324",
+      "FRL-355",
+      "FRL-566"
+    ],
+    "revision": 1,
+    "setup": "There are K≥3 stochastic arms, each giving independent draws from its fixed unknown reward law supported on [0,1]. The learner knows K, the horizon T≥2 and the integer batch cap 1≤B≤T. It makes exactly T pulls in at most B batches. At the start of a batch it chooses its length and all pulls from prior observed rewards and private randomness. Individual rewards are revealed at the end of their batch. Write μᵢ for the mean of arm i, Δᵢ=maxⱼμⱼ−μᵢ and R_T for expected cumulative regret against always pulling a largest-mean arm.",
+    "status": "Open question",
+    "tex": "R_T \\le C\\left(\\frac{T}{\\log T}\\right)^{1/B}\\sum_{i:\\Delta_i>0}\\frac{\\log T}{\\Delta_i}.",
+    "title": "Can a learner choose batches as efficiently with many arms as with two?",
+    "topic": "Exploration",
+    "where": "AAAI 2021, Section 8, PDF p. 7, printed p. 7346, final paragraph. The first located formulation is arXiv v2, Section 8, p. 12. The model is in Section 2, PDF p. 2.",
+    "year": 2020
+  },
+  "source_versions": {
+    "batchedstochswitch": "2021-05",
+    "perchettwobatch": "2016-04"
+  },
+  "sources": {
+    "batchedstochswitch": {
+      "authors": [
+        "Hossein Esfandiari",
+        "Amin Karbasi",
+        "Abbas Mehrabian",
+        "Vahab Mirrokni"
+      ],
+      "edition": "AAAI 2021",
+      "pages": 9,
+      "sha256": "bb21fbf267bf8be6ff9bbc1b25c85c5f246207298874c6d3630a2d69179e4261",
+      "title": "Regret Bounds for Batched Bandits",
+      "url": "https://cdn.aaai.org/ojs/16901/16901-13-20395-1-2-20210518.pdf",
+      "year": 2021
+    },
+    "perchettwobatch": {
+      "authors": [
+        "Vianney Perchet",
+        "Philippe Rigollet",
+        "Sylvain Chassang",
+        "Erik Snowberg"
+      ],
+      "edition": "Annals of Statistics 44(2), 2016",
+      "pages": 30,
+      "sha256": "efe3dee7bedbc54a2cdb2ab053cd436ea7fc93f1158c0b2d621a2024b2c8ebf7",
+      "title": "Batched Bandit Problems",
+      "url": "https://www.sylvainchassang.org/assets/papers/batched_bandits.pdf",
+      "year": 2016
+    }
+  }
+}

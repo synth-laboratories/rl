@@ -1,0 +1,145 @@
+{
+  "edition": "2026.22",
+  "posed": "2024-04-18",
+  "question": {
+    "boundary": "This asks about the inner minimization at supplied weights. Positive weights, the tie rule on all real inputs, exact arithmetic and attainment in the closure specify this version. An answer-changing set can be open at its nearest boundary. Maximizing over weights, returning only an approximation or giving a sample bound for the learning algorithm are separate tasks.",
+    "id": "FRL-569",
+    "lead": "An experiment can measure several objectives at once. Computing the nearest model with a different set of undominated choices helps decide what to sample next. Can the power of the arm count in the running time stay fixed as the number of objectives grows?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>V</mi><mi>w</mi></msub><mo stretchy=\"false\">(</mo><mi>μ</mi><mo stretchy=\"false\">)</mo><mo>=</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi>λ</mi><mo>∈</mo><mi>A</mi><mo stretchy=\"false\">(</mo><mi>μ</mi><mo stretchy=\"false\">)</mo></mrow></munder><mfrac><mn>1</mn><mn>2</mn></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>K</mi></munderover><msub><mi>w</mi><mi>i</mi></msub><mo stretchy=\"false\">∥</mo><msub><mi>μ</mi><mi>i</mi></msub><mo>−</mo><msub><mi>λ</mi><mi>i</mi></msub><msubsup><mo stretchy=\"false\">∥</mo><mn>2</mn><mn>2</mn></msubsup><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">V_w(\\mu)=\\inf_{\\lambda\\in A(\\mu)}\\frac12\\sum_{i=1}^{K}w_i\\lVert\\mu_i-\\lambda_i\\rVert_2^2.</annotation></semantics></math>",
+    "meaning": "Can a single algorithm compute this value exactly and return a matrix in the closure of A(μ) attaining it, in at most f(d)Kᶜ real arithmetic operations and comparisons? Here f is a finite computable function and c is a universal constant.",
+    "page": 9,
+    "paper": "creponpareto",
+    "progress": [
+      {
+        "id": "FRL-569-E1",
+        "note": "With p maximal arms, Theorem 1 states an operation bound of order (K(p+d)+d³p) times the binomial coefficient choosing d−1 from p+d−1. Its degree in K grows with d when p grows proportionally to K. The paper also gives a faster two-objective procedure.",
+        "page": 4,
+        "paper": "creponpareto",
+        "where": "Theorem 1, p. 4, and Appendix D, pp. 15–18"
+      },
+      {
+        "id": "FRL-569-E2",
+        "note": "The count of feasible assignments needs care with ties. Reversing the sign of a nonnegative cycle weight gives a strictly negative weight only if the original weight is positive. A zero-weight cycle is not excluded by the stated test.",
+        "page": 15,
+        "paper": "creponpareto",
+        "where": "Appendix C, pp. 14–15, final cycle argument"
+      },
+      {
+        "id": "FRL-569-E3",
+        "note": "The method samples a model that changes the answer. The first such draw approximates a best response. It does not return an exact minimizer for every set of input weights.",
+        "page": 5,
+        "paper": "psipslinear",
+        "where": "Section 3, p. 5, posterior stopping and computational cost"
+      },
+      {
+        "id": "FRL-569-E4",
+        "note": "For linearly constrained choices, the algorithm enumerates assignments to add an arm to the Pareto set. The polynomial degree still depends on the number of objectives.",
+        "page": 15,
+        "paper": "koneconstrainedpareto",
+        "where": "Appendix B.3, Lemma B.5 and equations (12)–(13), pp. 14–16"
+      },
+      {
+        "id": "FRL-569-E5",
+        "note": "FraPPE reports a faster optimization for preference cones. Equation (5) uses scalar projections of the reward laws and neighboring policies. An exact minimizer of the full weighted squared distance over changes to the entire Pareto set is a different output.",
+        "page": 6,
+        "paper": "frappepreference",
+        "where": "Sections 3.1–3.3, equations (3)–(5), pp. 5–6, and Appendix B.3"
+      },
+      {
+        "id": "FRL-569-E6",
+        "note": "Order-Aware Track-and-Stop attains an asymptotic sample bound under its stated assumptions. Its stopping statistic still includes an infimum over alternatives. The sample bound leaves the cost of evaluating that infimum separate.",
+        "page": 9,
+        "paper": "xueorderpareto",
+        "where": "Equation (13) and Theorem 2, p. 9"
+      }
+    ],
+    "related": [
+      "FRL-296",
+      "FRL-353",
+      "FRL-555"
+    ],
+    "revision": 1,
+    "setup": "There are K≥2 arms. A pull of arm i returns a d-dimensional Gaussian vector with mean μᵢ and identity covariance, with d≥1. The computation takes the full matrix μ of real means and positive weights wᵢ summing to one as inputs. For any matrix x, let P(x) contain each index i for which no distinct j matches or exceeds xᵢ in every coordinate and exceeds it in at least one. Equal maximal rows all keep their indices. Let A(μ) be all real K-by-d matrices λ with P(λ) different from P(μ).",
+    "status": "Open question",
+    "tex": "V_w(\\mu)=\\inf_{\\lambda\\in A(\\mu)}\\frac12\\sum_{i=1}^{K}w_i\\lVert\\mu_i-\\lambda_i\\rVert_2^2.",
+    "title": "Can we find the nearest change to a Pareto set efficiently?",
+    "topic": "Exploration",
+    "where": "Section 5, p. 9, printed p. 3591, question about the degree in K. Section 1.2 and equations (1)–(3), pp. 2–3",
+    "year": 2024
+  },
+  "source_versions": {
+    "creponpareto": "2024-04-18",
+    "frappepreference": "2025-08-22",
+    "koneconstrainedpareto": "2025-06-09",
+    "psipslinear": "2025-05",
+    "xueorderpareto": "2026-10-13"
+  },
+  "sources": {
+    "creponpareto": {
+      "authors": [
+        "Élise Crépon",
+        "Aurélien Garivier",
+        "Wouter M. Koolen"
+      ],
+      "edition": "AISTATS 2024 proceedings, PMLR 238",
+      "pages": 19,
+      "sha256": "ad7254a055dd12469b842ccab7b9e05995dbcdd0e1da4a0071dd5a4c6acbe835",
+      "title": "Sequential learning of the Pareto front for multi-objective bandits",
+      "url": "https://proceedings.mlr.press/v238/crepon24a/crepon24a.pdf",
+      "year": 2024
+    },
+    "frappepreference": {
+      "authors": [
+        "Udvas Das",
+        "Apurv Shukla",
+        "Debabrota Basu"
+      ],
+      "edition": "arXiv 2508.16487v1",
+      "pages": 40,
+      "sha256": "91f10f08ff378bd4082622bb3b5c66193123f5cb9ce26d3332cdfa50b261fddd",
+      "title": "FraPPE: Fast and Efficient Preference-based Pure Exploration",
+      "url": "https://arxiv.org/pdf/2508.16487v1",
+      "year": 2025
+    },
+    "koneconstrainedpareto": {
+      "authors": [
+        "Cyrille Koné",
+        "Émilie Kaufmann",
+        "Laura Richert"
+      ],
+      "edition": "arXiv 2506.08127v1",
+      "pages": 37,
+      "sha256": "23bdb9a3379208fa6362b6a528f132f46c1ba9b4e49f032f9511ed484f2ef668",
+      "title": "Constrained Pareto Set Identification with Bandit Feedback",
+      "url": "https://arxiv.org/pdf/2506.08127v1",
+      "year": 2025
+    },
+    "psipslinear": {
+      "authors": [
+        "Cyrille Kone",
+        "Marc Jourdan",
+        "Emilie Kaufmann"
+      ],
+      "edition": "AISTATS 2025 · PMLR 258",
+      "pages": 55,
+      "sha256": "ab0aa96b3ef83cd89bf3f4be910a6c99aed1bc077611625096c10781985aac37",
+      "title": "Pareto Set Identification With Posterior Sampling",
+      "url": "https://raw.githubusercontent.com/mlresearch/v258/main/assets/kone25a/kone25a.pdf",
+      "year": 2025
+    },
+    "xueorderpareto": {
+      "authors": [
+        "Bo Xue",
+        "Ji Cheng",
+        "Yuanyu Wan",
+        "Shuang Qiu"
+      ],
+      "edition": "arXiv 2610.18577v1",
+      "pages": 28,
+      "sha256": "0d9160e45cb8e3f68dc93be660bb02793c3db8c387bb208fa271cc1a65835b0e",
+      "title": "When More Objectives Make Identification Easier: The Role of Preferences and Feedback",
+      "url": "https://arxiv.org/pdf/2610.18577v1",
+      "year": 2026
+    }
+  }
+}

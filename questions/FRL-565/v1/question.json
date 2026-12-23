@@ -1,0 +1,103 @@
+{
+  "context": {
+    "label": "First formulation · June 2026 preprint, Section 6, p. 10",
+    "url": "https://arxiv.org/pdf/2606.31769v1#page=10"
+  },
+  "edition": "2026.22",
+  "posed": "2026-06-30",
+  "question": {
+    "boundary": "Every episode provides one undiscounted sum after the trajectory. Regret uses the undiscounted total and a fixed Markov comparator. The loss-variation and transition-variance terms are evaluated under the true loss sequence and dynamics. The question permits unrestricted computation.",
+    "id": "FRL-565",
+    "lead": "When losses change slowly across episodes, a learner that observes each step loss can use that stability to reduce regret. Does the same guarantee hold when the learner sees the trajectory and a single total loss?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">[</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msup><mi>V</mi><msub><mi>π</mi><mi>t</mi></msub></msup><mo stretchy=\"false\">(</mo><msub><mi>s</mi><mn>0</mn></msub><mo separator=\"true\">;</mo><msub><mi mathvariant=\"normal\">ℓ</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo>−</mo><msup><mi>V</mi><mi>π</mi></msup><mo stretchy=\"false\">(</mo><msub><mi>s</mi><mn>0</mn></msub><mo separator=\"true\">;</mo><msub><mi mathvariant=\"normal\">ℓ</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo fence=\"true\">]</mo></mrow><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msqrt><mrow><msup><mi>H</mi><mn>3</mn></msup><msup><mi>S</mi><mn>2</mn></msup><mi>A</mi><msub><mi>V</mi><mn>1</mn></msub></mrow></msqrt><mo>+</mo><msqrt><mrow><msup><mi>S</mi><mn>2</mn></msup><mi>A</mi><mi>Q</mi></mrow></msqrt><mo>+</mo><msup><mi>H</mi><mn>3</mn></msup><msup><mi>S</mi><mn>2</mn></msup><mi>A</mi><mo>+</mo><msup><mi>H</mi><mrow><mn>3</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><msup><mi>S</mi><mn>3</mn></msup><mi>A</mi><mo>+</mo><msup><mi>H</mi><mrow><mn>3</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><msup><mi>S</mi><mrow><mn>5</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><msup><mi>A</mi><mrow><mn>3</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mo fence=\"true\">)</mo></mrow><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathbb E\\!\\left[\\sum_{t=1}^T\\bigl(V^{\\pi_t}(s_0;\\ell_t)-V^\\pi(s_0;\\ell_t)\\bigr)\\right]\\le \\widetilde O\\!\\left(\\sqrt{H^3 S^2 A V_1}+\\sqrt{S^2 A Q}+H^3S^2A+H^{3/2}S^3A+H^{3/2}S^{5/2}A^{3/2}\\right).</annotation></semantics></math>",
+    "meaning": "Can one learner, given T and neither variation measure, attain the bound for every such MDP and adversary and every fixed Markov comparator π? Take expectations over the learner, transitions and any adversary randomness. Hide only universal constants and logarithmic factors in T. We use T≥max{2,S,A} and ask for the path-length branch of Theorem 4.2 under the aggregate feedback proposed in Section 6.",
+    "page": 10,
+    "paper": "lipathgranularity",
+    "progress": [
+      {
+        "id": "FRL-565-E1",
+        "note": "The authors establish the displayed guarantee with all H incurred step losses revealed. Their bound can also adapt to first- and second-order loss measures.",
+        "page": 9,
+        "paper": "lipathgranularity",
+        "where": "Theorem 4.2 and Section 2.3, p. 5"
+      },
+      {
+        "id": "FRL-565-E2",
+        "note": "With unit episode loss normalization, even a bounded observation whose conditional mean is the trajectory total permits square-root worst-case regret in the number of episodes. The stochastic guarantee adapts to gaps. The adversarial bound has no temporal variation term.",
+        "page": 9,
+        "paper": "adaptiveaggregateloss",
+        "where": "Section 2, p. 4, and Theorem 3, p. 9"
+      },
+      {
+        "id": "FRL-565-E3",
+        "note": "Theorem 6.1 bounds worst-case regret with high probability for unknown tabular transitions and episode totals. Proposition F.3 rules out unbiased estimation of a discounted training target under its survival-weight condition. The target here is undiscounted.",
+        "page": 8,
+        "paper": "aggregatelevy",
+        "where": "Theorem 6.1, and Proposition F.3 on p. 41"
+      }
+    ],
+    "related": [
+      "FRL-084",
+      "FRL-292",
+      "FRL-293",
+      "FRL-121"
+    ],
+    "revision": 1,
+    "setup": "Take a layered tabular MDP with S nonterminal states, A actions, H steps per episode, a fixed start s₀ and a fixed unknown transition kernel P. At the start of episode t an adversary chooses a loss table ℓₜ with entries in [0,1]. It knows the learning algorithm, past trajectories and previous totals. It has no access to the learner’s private randomness beyond that history. The learner selects a randomized Markov policy πₜ from its history and observes states and actions. The only loss feedback is the exact sum of the H incurred losses, revealed at the end. Write Vᵖ(s;ℓ) for the expected loss from state s onward under policy p and kernel P, with zero terminal value. Let V₁=E[Σₜ₌₁ᵀ⁻¹ ‖ℓₜ₊₁−ℓₜ‖₁], summing absolute changes over all state-action pairs. For each t and pair (s,a), take the variance of V under πₜ and ℓₜ at the random next state s′ drawn from P given (s,a). Weight it by the probability that πₜ visits (s,a) under P. Let Q be the expectation of the sum of these weighted variances over t and (s,a).",
+    "status": "Open question",
+    "tex": "\\mathbb E\\!\\left[\\sum_{t=1}^T\\bigl(V^{\\pi_t}(s_0;\\ell_t)-V^\\pi(s_0;\\ell_t)\\bigr)\\right]\\le \\widetilde O\\!\\left(\\sqrt{H^3 S^2 A V_1}+\\sqrt{S^2 A Q}+H^3S^2A+H^{3/2}S^3A+H^{3/2}S^{5/2}A^{3/2}\\right).",
+    "title": "Can regret track slow loss changes with only episode totals?",
+    "topic": "Learning theory",
+    "where": "Section 6, p. 10. Sections 2.1–2.3, pp. 3–5, and Theorem 4.2, p. 9",
+    "year": 2026
+  },
+  "source_versions": {
+    "adaptiveaggregateloss": "2025-10-27",
+    "aggregatelevy": "2026-12-17",
+    "lipathgranularity": "2026-12-02"
+  },
+  "sources": {
+    "adaptiveaggregateloss": {
+      "authors": [
+        "Shinji Ito",
+        "Kevin Jamieson",
+        "Haipeng Luo",
+        "Arnab Maiti",
+        "Taira Tsuchiya"
+      ],
+      "edition": "arXiv 2510.17103v2",
+      "pages": 49,
+      "sha256": "3299642da8af16454bbd806c97c113f1ee902dc63845eaa215a527b5b5eada13",
+      "title": "Adapting to Stochastic and Adversarial Losses in Episodic MDPs with Aggregate Bandit Feedback",
+      "url": "https://arxiv.org/pdf/2510.17103v2",
+      "year": 2025
+    },
+    "aggregatelevy": {
+      "authors": [
+        "Orin Levy",
+        "Aviv Rosenberg",
+        "Alon Cohen",
+        "Yishay Mansour"
+      ],
+      "edition": "arXiv 2611.36067v2",
+      "pages": 64,
+      "sha256": "f2ff1b10c69f477831a68b99927765dd749d034f964480acc22352300f566ac3",
+      "title": "Improved Regret in Adversarial MDPs via Model-Free Self-Normalized Policy Optimization",
+      "url": "https://arxiv.org/pdf/2611.36067v2",
+      "year": 2026
+    },
+    "lipathgranularity": {
+      "authors": [
+        "Mingyi Li",
+        "Taira Tsuchiya",
+        "Kenji Yamanishi"
+      ],
+      "edition": "arXiv 2606.31769v2",
+      "pages": 75,
+      "sha256": "2b177e268043916c33ac605fa0b6080bb318b498d98c436c683d04ff73d96e2a",
+      "title": "Policy Optimization Achieves Data-Dependent Regret Bounds in MDPs with Unknown Transitions",
+      "url": "https://arxiv.org/pdf/2606.31769v2",
+      "year": 2026
+    }
+  }
+}

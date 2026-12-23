@@ -1,0 +1,88 @@
+{
+  "edition": "2026.22",
+  "posed": "2026-11-12",
+  "question": {
+    "boundary": "Qiao and Wu ask for the exponent 7/4 on a realizable instance. We adapt their question by limiting the number of batches and arms as in their examples. This gives T≤α(1+α)⁴ and rules out obtaining the power of α solely through an exponentially long horizon.",
+    "id": "FRL-566",
+    "lead": "A player can plan every pull in a batch but must wait until the end to see the rewards. Can an external schedule of at most five batches force regret to grow as the batch parameter raised to the power 7/4, even if the player knows the schedule?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>α</mi><mo>=</mo><mi>max</mi><mo>⁡</mo><mrow><mo fence=\"true\">{</mo><msub><mi>b</mi><mn>1</mn></msub><mo separator=\"true\">,</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mn>2</mn><mo>≤</mo><mi>j</mi><mo>≤</mo><mi>B</mi></mrow></munder><mfrac><msub><mi>b</mi><mi>j</mi></msub><mrow><munder><mo>∑</mo><mrow><mi mathvariant=\"normal\">ℓ</mi><mo>&lt;</mo><mi>j</mi></mrow></munder><msub><mi>b</mi><mi mathvariant=\"normal\">ℓ</mi></msub></mrow></mfrac><mo fence=\"true\">}</mo></mrow><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>R</mi><mi>T</mi></msub><mo>≥</mo><mi>c</mi><mtext> </mtext><msup><mi>α</mi><mrow><mn>7</mn><mi mathvariant=\"normal\">/</mi><mn>4</mn></mrow></msup><munder><mo>∑</mo><mrow><mi>i</mi><mo>:</mo><msub><mi mathvariant=\"normal\">Δ</mi><mi>i</mi></msub><mo>&gt;</mo><mn>0</mn></mrow></munder><mfrac><mn>1</mn><msub><mi mathvariant=\"normal\">Δ</mi><mi>i</mi></msub></mfrac><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\alpha=\\max\\left\\{b_1,\\max_{2\\le j\\le B}\\frac{b_j}{\\sum_{\\ell&lt;j}b_\\ell}\\right\\},\\qquad R_T\\ge c\\,\\alpha^{7/4}\\sum_{i:\\Delta_i&gt;0}\\frac{1}{\\Delta_i}.</annotation></semantics></math>",
+    "meaning": "Does a positive universal constant c exist such that for every randomized learner and every a₀≥2 one can choose a schedule with 2≤B≤5 and α≥a₀, an arm count 2≤N≤α² and reward laws satisfying the displayed lower bound? The hard instance may depend on the learner and scale. The learner has no computational restriction.",
+    "page": 15,
+    "paper": "qiaoadversarialbatches",
+    "progress": [
+      {
+        "id": "FRL-566-E1",
+        "note": "The gap-dependent upper bound is of order α² log(NT) times the sum of inverse positive gaps, capped at T. Proposition 1 establishes a lower bound linear in α under its schedule condition.",
+        "page": 4,
+        "paper": "qiaoadversarialbatches",
+        "where": "Theorem 1 and Proposition 1, with Appendix C.1, pp. 20–23"
+      },
+      {
+        "id": "FRL-566-E2",
+        "note": "A family with three batches gives an actual expected-regret lower bound of order α^(3/2) times the same instance complexity.",
+        "page": 5,
+        "paper": "qiaoadversarialbatches",
+        "where": "Theorem 4, with Appendix C.2, pp. 23–26"
+      },
+      {
+        "id": "FRL-566-E3",
+        "note": "The factor α^(7/4) occurs in an inequality comparing numerical sequences of batch lengths and active-set sizes. The proposition does not supply a realizable reward instance with that regret.",
+        "page": 26,
+        "paper": "qiaoadversarialbatches",
+        "where": "Appendix C.3, Proposition 4, pp. 26–27"
+      },
+      {
+        "id": "FRL-566-E4",
+        "note": "The static-grid lower bounds and designed-grid guarantees treat the number of batches and minimum gap. Qiao and Wu cite and extend this testing approach for their relative-growth index.",
+        "page": 2,
+        "paper": "gaobatchedmab",
+        "where": "Theorems 1–2, pp. 2–3, and Lemma 2, p. 7"
+      }
+    ],
+    "related": [
+      "FRL-247",
+      "FRL-559",
+      "FRL-568"
+    ],
+    "revision": 1,
+    "setup": "There are N arms with unknown stationary reward laws on [0,1]. Each pull gives an independent reward. A deterministic schedule of B positive integer batch lengths b₁,…,b_B summing to T is announced before play. Before each batch the learner chooses its whole sequence of pulls using earlier observations and private randomness. Arms may vary within the batch. At its end the learner receives each reward with its originating pull. For mean μᵢ write Δᵢ=maxⱼμⱼ−μᵢ and assume at least one gap is positive. R_T is the expected sum of the gaps of all chosen arms. The parameter α measures a batch’s length relative to the feedback available when it starts.",
+    "status": "Open question",
+    "tex": "\\alpha=\\max\\left\\{b_1,\\max_{2\\le j\\le B}\\frac{b_j}{\\sum_{\\ell<j}b_\\ell}\\right\\},\\qquad R_T\\ge c\\,\\alpha^{7/4}\\sum_{i:\\Delta_i>0}\\frac{1}{\\Delta_i}.",
+    "title": "Can five feedback batches force a regret penalty with exponent 7/4?",
+    "topic": "Exploration",
+    "where": "Appendix A, Discussion, p. 15, first paragraph. Section 1.1, pp. 2–3, sets the protocol. Definition 1, p. 4, defines the batch parameter.",
+    "year": 2026
+  },
+  "source_versions": {
+    "gaobatchedmab": "2019-12",
+    "qiaoadversarialbatches": "2026-11-12"
+  },
+  "sources": {
+    "gaobatchedmab": {
+      "authors": [
+        "Zijun Gao",
+        "Yanjun Han",
+        "Zhimei Ren",
+        "Zhengqing Zhou"
+      ],
+      "edition": "NeurIPS 2019 proceedings",
+      "pages": 11,
+      "sha256": "9a813efbae4641c786fcef21397ee0ae1f97d88ba596fd712d0d19c45f493998",
+      "title": "Batched Multi-armed Bandits Problem",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2019/file/20f07591c6fcb220ffe637cda29bb3f6-Paper.pdf",
+      "year": 2019
+    },
+    "qiaoadversarialbatches": {
+      "authors": [
+        "Mingda Qiao",
+        "Kerui Wu"
+      ],
+      "edition": "arXiv 2611.17500v1",
+      "pages": 42,
+      "sha256": "a86b3fde8f34b20d449d53233fe28669221800b1c992489f6fb68f9e1bf13e99",
+      "title": "Adversarially Batched Online Learning",
+      "url": "https://arxiv.org/pdf/2611.17500v1",
+      "year": 2026
+    }
+  }
+}
