@@ -1,0 +1,123 @@
+{
+  "articles": {
+    "exercise.md": "0ebd941d6c387cd1079f9a70d81556f8cad21e3325b70493d0e870fb4ed2ce92",
+    "manuscript.md": "9541850411090252a188b330e6a6ea592fff33c978d2af207c60fc251ffb378e",
+    "review/literature.md": "b04858aa61d96a9c2464b57aa76c1e7069ad07bc0a0a67c242bf0c62bd20e8c9",
+    "review/scope.md": "bed4ddd2f8b27e067282d43eea8e452e3429564f09e8aa5c2ba666cc45de1330",
+    "summary.md": "03a1ebe741db582a0e8eabcc7637137846ec0b9e5f1ca882eab46e32f191d001"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "congestedawasthi",
+      "sha256": "f00b96067dbd5b8cc3d5379315a90437d01d32d38e603f2263c4f4c27c1da09a"
+    },
+    {
+      "paper": "fawaffinity",
+      "sha256": "65f072ab24749a16d9a66cc2a46e08bde15a46d31d7a67cfd475218f4eec46f3"
+    },
+    {
+      "paper": "tallymalik",
+      "sha256": "1e45574a72f410de8d1811f99b07ab7bb18b6a3fccaae686f77205eb39d6ace6"
+    },
+    {
+      "paper": "trueindexocucb",
+      "sha256": "afc564a80acca7f88473bb824224398be9e858aaf3c4d508d0bf2278b33e7aff"
+    },
+    {
+      "paper": "weighttally",
+      "sha256": "803047bde334c80ef47b189bdcb30b64746c6bcb5aabf4ae0b7b23a845b8e662"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the likelihood and probability inequalities under the given hypotheses, the elimination accounting and the rate conversion. The manuscript verifies those hypotheses for the stopped laws and the tournament. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Separate model session with the same pinned compiler and dependencies. Rerun locally on a second file copy. All listed type and axiom checks matched.",
+      "source_sha256": "1a3f1b035700a9b225adb318c7217d4a84e560703f89c44bd8e77a587d208ee9"
+    },
+    "inputs": [
+      "1a3f1b035700a9b225adb318c7217d4a84e560703f89c44bd8e77a587d208ee9"
+    ],
+    "released_source_sha256": "1a3f1b035700a9b225adb318c7217d4a84e560703f89c44bd8e77a587d208ee9"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "formalization": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "research": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "review": "gpt-6.2-sol"
+  },
+  "problem": "FRL-572",
+  "question_source_pdf_sha256": "65f072ab24749a16d9a66cc2a46e08bde15a46d31d7a67cfd475218f4eec46f3",
+  "research": [
+    {
+      "commit": "960a495a2ad043597ff973bac07f5a998ed6d4db",
+      "file_sha256": "298f22c250f6327fb19d28770f45f6447cee2ab990cf3c6339710d123e6dca0c",
+      "recorded_utc": "2026-12-23T11:21:31+00:00",
+      "stage": "archived revision 1"
+    },
+    {
+      "stage": "selection",
+      "work": "The present action is excluded from the frequency. Reports have additive noise of fixed variance. The learner knows the gap scale and the initial list. The regret uses the underlying means."
+    },
+    {
+      "stage": "argument",
+      "work": "Before the memory fills, the sum of squared frequencies grows cubically along a run. Stop at an information threshold for a lower bound. Give the surviving arms longer blocks as the tournament progresses."
+    },
+    {
+      "stage": "formalization",
+      "work": "Check 60 declarations, including FrontierRL.Window572.linear_constants. Lean checks the likelihood and probability inequalities under the given hypotheses, the elimination accounting and the rate conversion. The manuscript verifies those hypotheses for the stopped laws and the tournament."
+    },
+    {
+      "stage": "exposition and review",
+      "work": "Reviewers compared the proposed argument with the archived statement and examined earlier work and the exercise. The assessments summarize those reviews. Editorial clarifications to the cited comparisons, qualifications and exposition followed. File hashes identify the texts as released. Human review remains pending."
+    }
+  ],
+  "review": [
+    {
+      "assessment": "The present action is excluded from the frequency. Reports have additive noise of fixed variance. The learner knows the gap scale and the initial list. The regret uses the underlying means.",
+      "date": "2026-12-23",
+      "limitations": "The lower bound can select the initial list. The upper bound must work for every list. The logarithm in the proposed rate is more precise than requested.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "statement"
+    },
+    {
+      "assessment": "Faw and colleagues propose finite history as a direction. Congested and tallying bandits also use recent counts but the benchmarks differ. The single-arm alternative has an earlier ordinary bandit analogue.",
+      "date": "2026-12-23",
+      "limitations": "The proposal matches the cost of gaining information under a known finite window. It does not address full-history learning with arbitrary gaps.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "earlier work"
+    },
+    {
+      "assessment": "A separate model session reproduced the 60 declarations against their pinned Lean types, with the reported axiom sets. A subsequent local compilation reproduced the compiler record.",
+      "date": "2026-12-23",
+      "limitations": "The replays share the local Lean compiler and mathlib installation. They test the declarations. Their interpretation requires mathematical review.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "independent replay"
+    },
+    {
+      "assessment": "The reviews checked the initial history, stopped comparison, stagewise variance bounds, survivor budget and conversion to the explicit rate. The exercise isolates the cubic information growth in a run of pulls.",
+      "date": "2026-12-23",
+      "limitations": "Lean checks the likelihood and probability inequalities under the given hypotheses, the elimination accounting and the rate conversion. The manuscript verifies those hypotheses for the stopped laws and the tournament.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "mathematics and teaching"
+    }
+  ],
+  "version": 1
+}

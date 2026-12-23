@@ -1486,5 +1486,67 @@
     "trace_coverage": "Stage records with redactions",
     "verdict": "Upper bound",
     "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 39,
+    "claim": "No. Two reward models can be exponentially hard to distinguish in a log even when the logger covers every triple. The target policy earns at least 1/12 more in one model than the other.",
+    "comparison": "Lean checks the binary experiment, coverage inequality, separation and testing cost. The manuscript maps state and reward histories into this experiment and derives the exact finite sample curve.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "OpenAI (Codex, GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-23",
+    "directory": "solutions/FRL-571/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-571",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-571/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "68b3260af4aea74ef91dc7be03538773e20d077531ead7db991506f082a69bd2",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "4b3a5bba46b1153fd8c34a05bb2f48ebaca9d95e746e785f85f25690a7910b93",
+    "theorem": "FrontierRL.Passive571.no_polynomial",
+    "title": "Does coverage of short histories make passive evaluation stable?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Counterexample",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 60,
+    "claim": "When the memory window spans the horizon, regret grows as the cube root of T² log T for fixed gaps and arm count. The proof gives matching bounds for every window size.",
+    "comparison": "Lean checks the Gaussian and information inequalities, elimination bounds and rate conversion. The manuscript applies them to the stopped histories and tournament of this experiment.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "OpenAI (Codex, GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-23",
+    "directory": "solutions/FRL-572/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-572",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-572/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "298f22c250f6327fb19d28770f45f6447cee2ab990cf3c6339710d123e6dca0c",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "1a3f1b035700a9b225adb318c7217d4a84e560703f89c44bd8e77a587d208ee9",
+    "theorem": "FrontierRL.Window572.linear_constants",
+    "title": "How much does an evaluator’s short-term memory cost the learner?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Matching bounds",
+    "version": 1
   }
 ]

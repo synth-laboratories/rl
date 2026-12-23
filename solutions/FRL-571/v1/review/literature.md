@@ -1,0 +1,9 @@
+# Prior work check · FRL-571
+
+[Kwon, Mannor, Caramanis and Efroni](https://proceedings.neurips.cc/paper_files/paper/2024/file/96bbdd0ed2a9e7cd2fb7caf2fae15f3d-Paper-Conference.pdf#page=10) ask about a comparison with one history-dependent behavior policy. [Their Lemma 4.2](https://proceedings.neurips.cc/paper_files/paper/2024/file/96bbdd0ed2a9e7cd2fb7caf2fae15f3d-Paper-Conference.pdf#page=8) uses policies assembled from segments. [The earlier reward-mixture analysis](https://proceedings.mlr.press/v202/kwon23b/kwon23b.pdf#page=6) estimates moments using chosen actions at checkpoints. Our comparison specializes the source question to shared known dynamics and specifies exactly which short events the passive logger must cover.
+
+Exponential costs for evaluating a policy from history-dependent logging already appear in [Jajoo](https://arxiv.org/pdf/2609.19135v1#page=4) and [Luo and colleagues](https://arxiv.org/pdf/2610.05063v1#page=4). These partially observed models allow a hidden state to evolve in response to actions. [Zhang and Jiang](https://proceedings.iclr.cc/paper_files/paper/2025/file/64ae05e3f1a88ebac7f9263b69f4e702-Paper-Conference.pdf#page=7) give positive results with revealing observations and further coverage and realizability conditions.
+
+Here a single static hidden bit affects only rewards. Even the initial state and transitions are the same in the two contexts and both models. The logger covers every short tuple conditional on that bit. The separation uses selection by early rewards to make the final observation frequent exactly on histories where it reveals nothing about the model.
+
+Our search through 23 December 2026 included preprints and public proof claims. We found no matching result under this combination of restrictions. The comparison is an adaptation. Priority remains unverified.

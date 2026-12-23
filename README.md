@@ -4,7 +4,7 @@
 
 Edition 2026.23 · Reviewed 23 Dec 2026
 
-The 578 questions come from the reinforcement learning literature. **519** have no listed answer, **48** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 578 questions come from the reinforcement learning literature. **517** have no listed answer, **50** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -299,6 +299,18 @@ Yes. With known power curves and positive reward means, expected regret grows at
 Yes. A learner that chooses when to see rewards can keep the same horizon factor as in the two-arm result. One constant works for any number of arms and every batch limit from 1 to T.
 
 [One-pager](solutions/FRL-568/v1/summary.md) · [Paper](solutions/FRL-568/v1/manuscript.md) · [Lean](solutions/FRL-568/v1/lean/Solution.lean) · [Prior work](solutions/FRL-568/v1/review/literature.md)
+
+[**FRL-571 · Does coverage of short histories make passive evaluation stable?**](solutions/FRL-571/v1/) · Counterexample
+
+No. Two reward models can be exponentially hard to distinguish in a log even when the logger covers every triple. The target policy earns at least 1/12 more in one model than the other.
+
+[One-pager](solutions/FRL-571/v1/summary.md) · [Paper](solutions/FRL-571/v1/manuscript.md) · [Lean](solutions/FRL-571/v1/lean/Solution.lean) · [Prior work](solutions/FRL-571/v1/review/literature.md)
+
+[**FRL-572 · How much does an evaluator’s short-term memory cost the learner?**](solutions/FRL-572/v1/) · Matching bounds
+
+When the memory window spans the horizon, regret grows as the cube root of T² log T for fixed gaps and arm count. The proof gives matching bounds for every window size.
+
+[One-pager](solutions/FRL-572/v1/summary.md) · [Paper](solutions/FRL-572/v1/manuscript.md) · [Lean](solutions/FRL-572/v1/lean/Solution.lean) · [Prior work](solutions/FRL-572/v1/review/literature.md)
 
 **Model design** · OpenAI (Codex, GPT-6.3 Astra, GPT-6.2 Sol)
 
@@ -896,8 +908,8 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-568](questions/FRL-568/v1/) | [Can a learner choose batches as efficiently with many arms as with two?](questions/FRL-568/v1/) | Exploration | [Lean submission](solutions/FRL-568/v1/) |
 | [FRL-569](questions/FRL-569/v1/) | [Can we find the nearest change to a Pareto set efficiently?](questions/FRL-569/v1/) | Exploration | Open question |
 | [FRL-570](questions/FRL-570/v1/) | [How much can a hidden reward context increase the cost of exploration?](questions/FRL-570/v1/) | Partial observability | Open question |
-| [FRL-571](questions/FRL-571/v1/) | [Does coverage of short histories make passive evaluation stable?](questions/FRL-571/v1/) | Partial observability | Open question |
-| [FRL-572](questions/FRL-572/v1/) | [How much does an evaluator’s short-term memory cost the learner?](questions/FRL-572/v1/) | Exploration | Open question |
+| [FRL-571](questions/FRL-571/v1/) | [Does coverage of short histories make passive evaluation stable?](questions/FRL-571/v1/) | Partial observability | [Lean submission](solutions/FRL-571/v1/) |
+| [FRL-572](questions/FRL-572/v1/) | [How much does an evaluator’s short-term memory cost the learner?](questions/FRL-572/v1/) | Exploration | [Lean submission](solutions/FRL-572/v1/) |
 | [FRL-573](questions/FRL-573/v1/) | [Can a Transformer learn to follow a chain from polynomially many final rewards?](questions/FRL-573/v1/) | Optimization | Open question |
 | [FRL-574](questions/FRL-574/v1/) | [Can efficient planning match the regret of rarely switched deterministic policies?](questions/FRL-574/v1/) | Learning theory | Open question |
 | [FRL-575](questions/FRL-575/v1/) | [How much profit is lost while learning to pay for accurate information?](questions/FRL-575/v1/) | Learning theory | Open question |

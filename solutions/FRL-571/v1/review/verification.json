@@ -1,0 +1,268 @@
+{
+  "axioms": {
+    "FrontierRL.Passive571.cancel_balanced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Passive571.charge_tilt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Passive571.complementary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Passive571.cover_cylinder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Passive571.cover_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Passive571.draws_unit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Passive571.early_mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Passive571.early_mass_floor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Passive571.early_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Passive571.early_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Passive571.episode_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Passive571.fair_prefix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Passive571.good_hits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Passive571.hits_flip": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Passive571.integrate_tape": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Passive571.log_word_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Passive571.mass_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Passive571.mass_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Passive571.match_marginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Passive571.mean_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Passive571.mean_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Passive571.mean_modulus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Passive571.mean_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Passive571.midpoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Passive571.mirror": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Passive571.mix_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Passive571.no_polynomial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Passive571.passive_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Passive571.payout_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Passive571.polynomial_decay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Passive571.prize_test": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Passive571.product_test": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Passive571.rare_hits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Passive571.redact_observable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Passive571.scale_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Passive571.score_diff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Passive571.target_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Passive571.testing_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Passive571.tilt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "binary_sha256_on_review_host": "9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+  "checks": {
+    "FrontierRL.Passive571.cancel_balanced": "∀ {d : ℕ} (a b : Word d) (g : Bool → ℝ) (_h : balanced a b), score a b false g = score a b true g",
+    "FrontierRL.Passive571.charge_tilt": "∀ (e : Bool) (n b : ℕ), tailMass e n b * 3^b ≤ (3/2 : ℝ)^n",
+    "FrontierRL.Passive571.complementary": "∀ {n : ℕ} (e : Bool) (w : Word n), hits e w + hits (!e) w = n",
+    "FrontierRL.Passive571.cover_cylinder": "∀ {d : ℕ} (u : Bool) (target : Word d → ℝ) (logger : Word d → Word d → ℝ) (_hn : ∀ a b, 0 ≤ logger a b) (_he : ∀ a b, balanced a b → logger a b = target a), (∑ a : Word d, ∑ b : Word d, early u a b * target a) ≤ 3 ^ d * ∑ a : Word d, ∑ b : Word d, early u a b * logger a b",
+    "FrontierRL.Passive571.cover_three": "∀ (u : Bool) (target : Word 3 → ℝ) (logger : Word 3 → Word 3 → ℝ) (_hn : ∀ a b, 0 ≤ logger a b) (_he : ∀ a b, balanced a b → logger a b = target a), (∑ a : Word 3, ∑ b : Word 3, early u a b * target a) ≤ 27 * ∑ a : Word 3, ∑ b : Word 3, early u a b * logger a b",
+    "FrontierRL.Passive571.draws_unit": "∀ {d t : ℕ} (m : Bool) (n : ℕ) (g : List (Record d t) → ℝ) (_hg : ∀ xs, g xs ∈ Set.Icc (0:ℝ) 1), draws m n g ∈ Set.Icc (0:ℝ) 1",
+    "FrontierRL.Passive571.early_mass": "∀ {d : ℕ} (u : Bool) (a : Word d), mass u (2/3) a = (1/3 : ℝ)^d * 2 ^ hits u a",
+    "FrontierRL.Passive571.early_mass_floor": "∀ {d : ℕ} (u : Bool) (a : Word d), 1 ≤ 3 ^ d * mass u (2/3) a",
+    "FrontierRL.Passive571.early_nonneg": "∀ {d : ℕ} (u : Bool) (a b : Word d), 0 ≤ early u a b",
+    "FrontierRL.Passive571.early_total": "∀ (d : ℕ) (u : Bool), ∑ a : Word d, ∑ b : Word d, early u a b = 1",
+    "FrontierRL.Passive571.episode_lower": "∀ {n t : ℕ} (x y : ℝ) (_h₀ : 3/4 ≤ x) (_h₁ : y ≤ 1/4) (_h : |x-y| ≤ n * capacity t), (4/3 : ℝ)^t ≤ n",
+    "FrontierRL.Passive571.fair_prefix": "∀ {d : ℕ} (a b : Word d) (_h : balanced a b), early true a b = early false a b",
+    "FrontierRL.Passive571.good_hits": "∀ (t : ℕ), 1/2 ≤ reach t",
+    "FrontierRL.Passive571.hits_flip": "∀ {d : ℕ} (a : Word d), balanced a (flip a)",
+    "FrontierRL.Passive571.integrate_tape": "∀ (t : ℕ) {d : ℕ} (i : Fin d) (m : Bool) (a b : Word d), (∑ w : Word (2*t+1), mass true (3/4) w * score a b m (prize (t := t) i a b w)) = reach t * score a b m (sale (a i))",
+    "FrontierRL.Passive571.log_word_bound": "∀ {d t : ℕ} (f : Test d t) (_hf : Observable f) (a b : Word d) (w : Word (2*t+1)), |mass true (logRate a b) w * score a b false (f a b w) - mass true (logRate a b) w * score a b true (f a b w)| ≤ (if t+1 ≤ hits true w then mass true (1/4) w else 0) * ((early true a b + early false a b) / 2)",
+    "FrontierRL.Passive571.mass_nonneg": "∀ {n : ℕ} (e : Bool) {p : ℝ} (_hp : 0 ≤ p) (_hp' : p ≤ 1) (w : Word n), 0 ≤ mass e p w",
+    "FrontierRL.Passive571.mass_total": "∀ (n : ℕ) (e : Bool) (p : ℝ), ∑ w : Word n, mass e p w = 1",
+    "FrontierRL.Passive571.match_marginal": "∀ {d : ℕ} (i : Fin d) (u v : Bool), ∑ a : Word d, mass u (2/3) a * sale (a i) v = if u = v then 7/12 else 5/12",
+    "FrontierRL.Passive571.mean_const": "∀ (d t : ℕ) (m : Bool) (c : ℝ), mean m (fun _ : Record d t => c) = c",
+    "FrontierRL.Passive571.mean_le": "∀ {d t : ℕ} (m : Bool) (f g : Record d t → ℝ) (_h : ∀ x, f x ≤ g x), mean m f ≤ mean m g",
+    "FrontierRL.Passive571.mean_modulus": "∀ {d t : ℕ} (m : Bool) (f g : Record d t → ℝ) (c : ℝ) (_h : ∀ x, |f x - g x| ≤ c), |mean m f - mean m g| ≤ c",
+    "FrontierRL.Passive571.mean_sub": "∀ {d t : ℕ} (m : Bool) (f g : Record d t → ℝ), mean m (fun x => f x - g x) = mean m f - mean m g",
+    "FrontierRL.Passive571.midpoint": "∀ {t : ℕ} (base estimate : ℝ) (m : Bool) (_h : |estimate - (base + payout t (0 : Fin 3) m)| ≤ 1/36), (base + (payout t (0 : Fin 3) false + payout t (0 : Fin 3) true) / 2 < estimate) ↔ m = false",
+    "FrontierRL.Passive571.mirror": "∀ {n : ℕ} (w : Word n), mass true (3/4) w = mass false (1/4) w",
+    "FrontierRL.Passive571.mix_product": "∀ {d : ℕ} (i : Fin d) (v : Bool) (a : Word d), ∏ j, mix i v j (a j) = sale (a i) v",
+    "FrontierRL.Passive571.no_polynomial": "∀ (K p : ℝ) (_hK : 0 < K), ∀ᶠ t : ℕ in Filter.atTop, ∀ f : Test 3 t, Observable f → K * scale t ^ p * |experiment f false - experiment f true| < payout t (0 : Fin 3) false - payout t (0 : Fin 3) true",
+    "FrontierRL.Passive571.passive_gap": "∀ {d t : ℕ} (f : Test d t) (_hf : Observable f), |experiment f false - experiment f true| ≤ capacity t",
+    "FrontierRL.Passive571.payout_exact": "∀ (t : ℕ) {d : ℕ} (i : Fin d) (m : Bool), payout t i m = reach t * (if m then 5/12 else 7/12)",
+    "FrontierRL.Passive571.polynomial_decay": "∀ (K p : ℝ) (_hK : 0 < K), ∀ᶠ t : ℕ in Filter.atTop, K * scale t ^ p * capacity t < 1/12",
+    "FrontierRL.Passive571.prize_test": "∀ {d t : ℕ} (i : Fin d), Observable (prize (t := t) i)",
+    "FrontierRL.Passive571.product_test": "∀ {d t : ℕ} (n : ℕ) (g : List (Record d t) → ℝ) (_hg : ∀ xs, g xs ∈ Set.Icc (0:ℝ) 1), |draws false n g - draws true n g| ≤ n * capacity t",
+    "FrontierRL.Passive571.rare_hits": "∀ (e : Bool) (t : ℕ), tailMass e (2*t+1) (t+1) ≤ capacity t",
+    "FrontierRL.Passive571.redact_observable": "∀ {d t : ℕ} (g : Record d t → ℝ) (_hg : ∀ x, g x ∈ Set.Icc (0:ℝ) 1), Observable (redact g)",
+    "FrontierRL.Passive571.scale_bounds": "∀ {t : ℕ} (_ht : 1 ≤ t), 1 ≤ scale t ∧ scale t ≤ 21600 * (t : ℝ)^2",
+    "FrontierRL.Passive571.score_diff": "∀ {d : ℕ} (a b : Word d) (g : Bool → ℝ) (_hg : ∀ e, g e ∈ Set.Icc (0 : ℝ) 1), |score a b false g - score a b true g| ≤ (early true a b + early false a b) / 2",
+    "FrontierRL.Passive571.target_gap": "∀ (t : ℕ) {d : ℕ} (i : Fin d), 1/12 ≤ payout t i false - payout t i true",
+    "FrontierRL.Passive571.testing_cost": "∀ {n t : ℕ} (g : List (Record 3 t) → ℝ) (_hg : ∀ xs, g xs ∈ Set.Icc (0:ℝ) 1) (_h₀ : 3/4 ≤ draws false n g) (_h₁ : draws true n g ≤ 1/4), (4/3 : ℝ)^t ≤ n",
+    "FrontierRL.Passive571.tilt": "∀ {n : ℕ} (e : Bool) (w : Word n), mass e (1/4) w * 3 ^ hits e w = (3/4 : ℝ)^n"
+  },
+  "command": [
+    "lean",
+    "--trust=0",
+    "-M3600",
+    "-j2",
+    "-DwarningAsError=true",
+    "Solution.lean"
+  ],
+  "date": "2026-12-23",
+  "exit_code": 0,
+  "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "mathlib_manifest_sha256": "d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8",
+  "package_revisions": {
+    "Cli": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+    "LeanSearchClient": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+    "Qq": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+    "aesop": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+    "batteries": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+    "importGraph": "d768126816be17600904726ca7976b185786e6b9",
+    "plausible": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+    "proofwidgets": "556caed0eadb7901e068131d1be208dd907d07a2"
+  },
+  "platform": "macOS arm64",
+  "source_sha256": "4b3a5bba46b1153fd8c34a05bb2f48ebaca9d95e746e785f85f25690a7910b93",
+  "stderr": "",
+  "stdout": "'FrontierRL.Passive571.mass_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Passive571.mass_total' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Passive571.complementary' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Passive571.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Passive571.tilt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Passive571.charge_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Passive571.rare_hits' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Passive571.good_hits' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Passive571.hits_flip' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Passive571.early_mass' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Passive571.early_mass_floor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Passive571.fair_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Passive571.early_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Passive571.early_total' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Passive571.cover_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Passive571.cover_three' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Passive571.cancel_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Passive571.score_diff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Passive571.log_word_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Passive571.passive_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Passive571.prize_test' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Passive571.mix_product' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Passive571.match_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Passive571.integrate_tape' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Passive571.payout_exact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Passive571.target_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Passive571.scale_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Passive571.polynomial_decay' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Passive571.no_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Passive571.episode_lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Passive571.redact_observable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Passive571.mean_const' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Passive571.mean_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Passive571.mean_sub' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Passive571.mean_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Passive571.draws_unit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Passive571.product_test' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Passive571.testing_cost' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Passive571.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}
