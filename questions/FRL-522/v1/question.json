@@ -1,0 +1,119 @@
+{
+  "context": {
+    "label": "Original formulation · February 2022 preprint, pp. 8–9",
+    "url": "https://arxiv.org/pdf/2202.01850v1#page=8"
+  },
+  "edition": "2026.19",
+  "posed": "2022-02-03",
+  "question": {
+    "boundary": "The perturbation here can be arbitrary at the sampled point. The comparator is a maximizer of a single clean reward function.",
+    "id": "FRL-522",
+    "lead": "In a Matérn bandit, a corrupted observation can mislead estimates at nearby points as well as at the queried point. How should the resulting regret scale with the budget, time horizon and kernel smoothness?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>T</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><mo stretchy=\"false\">(</mo><mi>f</mi><mo stretchy=\"false\">(</mo><msup><mi>x</mi><mo>⋆</mo></msup><mo stretchy=\"false\">)</mo><mo>−</mo><mi>f</mi><mo stretchy=\"false\">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi mathvariant=\"fraktur\">R</mi><mi>δ</mi></msub><mo stretchy=\"false\">(</mo><mi>C</mi><mo separator=\"true\">,</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo>=</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mi mathvariant=\"script\">A</mi></munder><mi>inf</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><mi>b</mi><mo>:</mo><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mi>I</mi></munder><munder><mrow><mi>Pr</mi><mo>⁡</mo></mrow><mrow><mi>I</mi><mo separator=\"true\">,</mo><mi mathvariant=\"script\">A</mi></mrow></munder><mo stretchy=\"false\">(</mo><msub><mi>R</mi><mi>T</mi></msub><mo>&gt;</mo><mi>b</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>δ</mi><mo stretchy=\"false\">}</mo></mrow><annotation encoding=\"application/x-tex\">R_T=\\sum_{t=1}^T(f(x^\\star)-f(x_t)),\\qquad \\mathfrak R_\\delta(C,T)=\\inf_{\\mathcal A}\\inf\\{b:\\sup_{I}\\Pr_{I,\\mathcal A}(R_T&gt;b)\\le\\delta\\}</annotation></semantics></math>",
+    "meaning": "What is the joint order of this minimax regret in C and T up to logarithmic factors? Take a clean maximizer x⋆, all admissible instances I and all randomized learning rules, with confidence parameter δ in (0,1/8] supplied. Fix d, ν, length scale, positive norm bound and positive noise scale. Phased elimination gives the clean term T to the power (ν+d)/(2ν+d) plus C times T to the power 3d/(4ν+2d), up to logarithms. A linear ceiling always applies. This selects the known-budget continuous Matérn case of the authors’ question.",
+    "page": 9,
+    "paper": "robustmatkernels",
+    "progress": [
+      {
+        "id": "FRL-522-E1",
+        "note": "Robust phased elimination gives the benchmark clean term plus a corruption penalty proportional to C times the maximum information gain to the three-halves power.",
+        "page": 5,
+        "paper": "robustmatkernels",
+        "where": "Theorem 3 and Corollary 5, continuous-domain discussion and Table 1 (pp. 5–7)"
+      },
+      {
+        "id": "FRL-522-E2",
+        "note": "For deterministic learners with noiseless rewards, an adversary with a before-action max-over-domain budget forces regret of order at least C to the power ν/(d+ν) times T to the power d/(d+ν). The theorem treats budgets bounded away from zero and polynomially below T.",
+        "page": 5,
+        "paper": "caiscarlettkernel",
+        "where": "Section 3.2, Theorem 3"
+      },
+      {
+        "id": "FRL-522-E3",
+        "note": "For Lipschitz rewards and known budget, robust zooming adds a penalty scaling as C to the power 1/(z+1) times T to the power z/(z+1), where z is the zooming dimension. This comparison uses metric geometry and gives no sharp rate in the Matérn smoothness.",
+        "page": 5,
+        "paper": "robustlipschitz",
+        "where": "Section 4, Theorems 4.1 and 4.2"
+      },
+      {
+        "id": "FRL-522-E4",
+        "note": "The clean-rate time exponent is also achievable against adversarially chosen bounded RKHS loss functions relative to the best fixed point in hindsight. This theorem imposes structure on the entire loss function each round.",
+        "page": 8,
+        "paper": "kerneladversarialnear",
+        "where": "Corollary 1 and its Matérn specialization"
+      }
+    ],
+    "related": [
+      "FRL-370"
+    ],
+    "revision": 1,
+    "setup": "An unknown clean reward function f lies in the Matérn-ν reproducing kernel Hilbert space on [0,1]ᵈ, with fixed kernel length scale, kernel diagonal bounded by one and known norm bound. Fix ν greater than one, so the Lipschitz condition used in the continuous-domain comparison holds. At each round the learner selects a point xₜ and sees only f(xₜ)+ξₜ+cₜ. The ξₜ are independent centered sub-Gaussian noise draws with known scale. An adaptive adversary knows f and sees xₜ before choosing the additive corruption cₜ. The learner knows T and a cap C on the sum of |cₜ|, which holds almost surely.",
+    "status": "Open question",
+    "tex": "R_T=\\sum_{t=1}^T(f(x^\\star)-f(x_t)),\\qquad \\mathfrak R_\\delta(C,T)=\\inf_{\\mathcal A}\\inf\\{b:\\sup_{I}\\Pr_{I,\\mathcal A}(R_T>b)\\le\\delta\\}",
+    "title": "What is the sharp corruption penalty for Matérn bandits?",
+    "topic": "Learning theory",
+    "where": "Section 5, final sentence, with Section 3.3 and Table 1 (pp. 6–7)",
+    "year": 2022
+  },
+  "source_versions": {
+    "caiscarlettkernel": "2021-07",
+    "kerneladversarialnear": "2026-05-26",
+    "robustlipschitz": "2023-12",
+    "robustmatkernels": "2022-03-28"
+  },
+  "sources": {
+    "caiscarlettkernel": {
+      "authors": [
+        "Xu Cai",
+        "Jonathan Scarlett"
+      ],
+      "edition": "ICML 2021 proceedings",
+      "pages": 11,
+      "sha256": "12dea552a4e9f6f1c65fcb95056cf04b91d88ca6bbb92a05189b331cb01cb741",
+      "title": "On Lower Bounds for Standard and Robust Gaussian Process Bandit Optimization",
+      "url": "https://proceedings.mlr.press/v139/cai21f/cai21f.pdf",
+      "year": 2021
+    },
+    "kerneladversarialnear": {
+      "authors": [
+        "Yu-Jie Zhang",
+        "Hao Qiu",
+        "Jonathan Scarlett",
+        "Kevin Jamieson"
+      ],
+      "edition": "arXiv 2605.26585v1",
+      "pages": 30,
+      "sha256": "1c4b8c5af3ff52059523ed19a7a67b848167f01350a8099645b839fa6d32fc40",
+      "title": "Near-Optimal Regret in Adversarial Kernel Bandits",
+      "url": "https://arxiv.org/pdf/2605.26585v1",
+      "year": 2026
+    },
+    "robustlipschitz": {
+      "authors": [
+        "Yue Kang",
+        "Cho-Jui Hsieh",
+        "Thomas C. M. Lee"
+      ],
+      "edition": "NeurIPS 2023",
+      "pages": 12,
+      "sha256": "2d44c9463d0716f6e29b7df43cfbd3a84a1a851742de9b913e6b03e451801b08",
+      "title": "Robust Lipschitz Bandits to Adversarial Corruptions",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/238f3b98bbe998b4f2234443907fe663-Paper-Conference.pdf",
+      "year": 2023
+    },
+    "robustmatkernels": {
+      "authors": [
+        "Ilija Bogunovic",
+        "Zihan Li",
+        "Andreas Krause",
+        "Jonathan Scarlett"
+      ],
+      "edition": "arXiv 2202.01850v2",
+      "pages": 25,
+      "sha256": "91d831c9a5ee4aa562d8a86d42c01bb9573e88be2d19748bcf6822c1b5f134ad",
+      "title": "A Robust Phased Elimination Algorithm for Corruption-Tolerant Gaussian Process Bandits",
+      "url": "https://arxiv.org/pdf/2202.01850v2",
+      "year": 2022
+    }
+  }
+}

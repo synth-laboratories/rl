@@ -1,0 +1,92 @@
+{
+  "context": {
+    "label": "Original formulation with adaptive dispersion · June 2026 preprint, p. 9",
+    "url": "https://arxiv.org/pdf/2602.10971v2#page=9"
+  },
+  "edition": "2026.19",
+  "posed": "2026-06-22",
+  "question": {
+    "boundary": "The target allows the transient to grow linearly in κ. The requested improvement concerns the term that increases with C.",
+    "id": "FRL-515",
+    "lead": "An algorithm can adapt to local reward variance while paying a corruption cost set by the smallest slope anywhere in the model. Can a different learner keep the local variance rate and remove that worst-case slope from the corruption coefficient?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>T</mi></msub><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi>d</mi><msqrt><mrow><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><mi>g</mi><mo stretchy=\"false\">(</mo><msub><mi>τ</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><msubsup><mi>μ</mi><mrow><mi>t</mi><mo separator=\"true\">,</mo><mo>⋆</mo></mrow><mo mathvariant=\"normal\">′</mo></msubsup></mrow></msqrt><mo>+</mo><msup><mi>d</mi><mn>2</mn></msup><msub><mi>g</mi><mi>max</mi><mo>⁡</mo></msub><mi>κ</mi><mo>+</mo><mi>d</mi><mo stretchy=\"false\">(</mo><mi>C</mi><mo>∨</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">R_T=\\widetilde O\\!\\left(d\\sqrt{\\sum_{t=1}^Tg(\\tau_t)\\mu^\\prime_{t,\\star}}+d^2g_{\\max}\\kappa+d(C\\vee 1)\\right)</annotation></semantics></math>",
+    "meaning": "Can some algorithm given T and a confidence level δ achieve this clean pseudo-regret against the best available arm each round with probability at least 1−δ? Each term pairs the dispersion actually chosen for the played arm with the slope μ′ₜ,⋆ evaluated at the best arm’s natural parameter. Here gₘₐₓ is the largest observed dispersion multiplier, and κ is the reciprocal of the minimum slope on [−S,S]. The bound may depend polynomially on S and on fixed regularity constants. The corruption coefficient may otherwise depend at most logarithmically on κ. The displayed comparison retains Theorem 2’s stochastic and transient terms and leaves running time unrestricted. The February conjecture fixed dispersions before play. The June version gave the same conjecture when dispersion can depend on the chosen action.",
+    "page": 8,
+    "paper": "kimheterocurvature",
+    "progress": [
+      {
+        "id": "FRL-515-E1",
+        "note": "The authors achieve the displayed stochastic and transient terms together with an additive corruption penalty proportional to d(1+κ)(C∨1), given a valid budget cap.",
+        "page": 6,
+        "paper": "kimheterocurvature",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-515-E2",
+        "note": "The explicit corruption term in the generalized linear analysis contains K/k, the ratio of the upper and lower link-slope bounds. Its variance term uses the sequence of variance bounds for the observations.",
+        "page": 5,
+        "paper": "yurobustvariance",
+        "where": "Theorem 4 and Corollary 5"
+      },
+      {
+        "id": "FRL-515-E3",
+        "note": "A construction yields expected regret of order at least dC for sufficiently long horizons and applies to any learner in the stated setting.",
+        "page": 8,
+        "paper": "kimheterocurvature",
+        "where": "Theorem 4 and Appendix D (pp. 33–34)"
+      },
+      {
+        "id": "FRL-515-E4",
+        "note": "For the specified zero initialization and tuning, the authors’ own algorithm can incur expected regret of order κC on a two-arm logistic instance.",
+        "page": 35,
+        "paper": "kimheterocurvature",
+        "where": "Appendix E, Proposition 1"
+      }
+    ],
+    "related": [
+      "FRL-356",
+      "FRL-370"
+    ],
+    "revision": 1,
+    "setup": "At round t the learner sees a nonempty, possibly adaptive menu of unit-ball arms that attains its maximum clean mean and chooses xₜ. The adversary chooses dispersion τₜ after seeing xₜ, using any valid dispersion and the past. A clean scalar reward is drawn from the known canonical exponential family with natural parameter ⟨xₜ,θ⋆⟩ and conditional variance g(τₜ)μ′(⟨xₜ,θ⋆⟩), where g is the known positive dispersion multiplier. Here μ is the derivative of a strictly convex, three-times differentiable cumulant and θ⋆ has known Euclidean norm bound S. The derivative μ′ has a fixed upper bound on [−S,S], and |μ″(z)| is bounded by a fixed multiple of μ′(z) on ℝ. The adversary sees the clean reward before adding cₜ. The learner receives the perturbed reward and truthful τₜ, and knows a cap C on the sum of |cₜ|, enforced almost surely.",
+    "status": "Conjecture",
+    "tex": "R_T=\\widetilde O\\!\\left(d\\sqrt{\\sum_{t=1}^Tg(\\tau_t)\\mu^\\prime_{t,\\star}}+d^2g_{\\max}\\kappa+d(C\\vee 1)\\right)",
+    "title": "Can generalized linear bandits pay a curvature-free corruption penalty?",
+    "topic": "Learning theory",
+    "where": "Section 5, discussion following Theorem 4",
+    "year": 2026
+  },
+  "source_versions": {
+    "kimheterocurvature": "2026-10-20",
+    "yurobustvariance": "2025-07"
+  },
+  "sources": {
+    "kimheterocurvature": {
+      "authors": [
+        "Sanghwa Kim",
+        "Junghyun Lee",
+        "Se-Young Yun"
+      ],
+      "edition": "arXiv 2602.10971v3",
+      "pages": 44,
+      "sha256": "e4f206226643d9cc284f7a0c5f02bd51c9193267e6fe77540e99ebaade77dcdf",
+      "title": "A Jointly Efficient and Near-Optimal Algorithm for Heteroskedastic Generalized Linear Bandits with Adversarial Corruptions",
+      "url": "https://arxiv.org/pdf/2602.10971v3",
+      "year": 2026
+    },
+    "yurobustvariance": {
+      "authors": [
+        "Qingyuan Yu",
+        "Euijin Baek",
+        "Xiang Li",
+        "Qiang Sun"
+      ],
+      "edition": "UAI 2025 proceedings",
+      "pages": 18,
+      "sha256": "1613cdda48c005f3fe094f95747413deac90b7b604c6ba7af41c8ee4a33824f1",
+      "title": "Corruption-Robust Variance-aware Algorithms for Generalized Linear Bandits under Heavy-tailed Rewards",
+      "url": "https://raw.githubusercontent.com/mlresearch/v286/main/assets/yu25b/yu25b.pdf",
+      "year": 2025
+    }
+  }
+}

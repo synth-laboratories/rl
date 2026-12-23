@@ -1,0 +1,100 @@
+{
+  "context": {
+    "label": "Original formulation · October 2024 preprint, p. 12",
+    "url": "https://arxiv.org/pdf/2410.07533v1#page=12"
+  },
+  "edition": "2026.19",
+  "posed": "2024-10-10",
+  "question": {
+    "boundary": "The adversary commits to an entire perturbation function before the action is drawn. The comparator may switch arms with the menu and uses the same clean parameter throughout.",
+    "id": "FRL-514",
+    "lead": "Weak reward corruption must be chosen before the learner draws its action. Can a linear bandit preserve the discount for this timing when the available actions themselves change adaptively?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>T</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><mo stretchy=\"false\">(</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>a</mi><mo>∈</mo><msub><mi>A</mi><mi>t</mi></msub></mrow></munder><mo stretchy=\"false\">⟨</mo><mi>a</mi><mo separator=\"true\">,</mo><mi>θ</mi><mo stretchy=\"false\">⟩</mo><mo>−</mo><mo stretchy=\"false\">⟨</mo><msub><mi>a</mi><mi>t</mi></msub><mo separator=\"true\">,</mo><mi>θ</mi><mo stretchy=\"false\">⟩</mo><mo stretchy=\"false\">)</mo><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><mi>d</mi><msqrt><mi>T</mi></msqrt><mo>+</mo><msqrt><mi>d</mi></msqrt><mtext> </mtext><msub><mi>C</mi><mi mathvariant=\"normal\">∞</mi></msub><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">R_T=\\sum_{t=1}^T(\\max_{a\\in A_t}\\langle a,\\theta\\rangle-\\langle a_t,\\theta\\rangle)=\\widetilde O(d\\sqrt T+\\sqrt d\\,C_\\infty)</annotation></semantics></math>",
+    "meaning": "Does an algorithm given the horizon, confidence level δ and budget cap achieve this clean pseudo-regret with probability at least 1−δ, uniformly over all admissible environments? The rate tests the smaller dimension dependence discussed by the authors. This formulation fixes finite menus, bounded conditional noise and a supplied cap. Logarithmic factors in T, d, 1/δ and the largest menu size are allowed.",
+    "page": 10,
+    "paper": "liuweakcontext",
+    "progress": [
+      {
+        "id": "FRL-514-E1",
+        "note": "Weighted OFUL gives a high-probability guarantee for changing menus. Its weak-corruption specialization multiplies the budget by d.",
+        "page": 9,
+        "paper": "hecorruptcontext",
+        "where": "Theorem 4.2 and Remark 4.4 (pp. 9–10)"
+      },
+      {
+        "id": "FRL-514-E2",
+        "note": "The smaller √d coefficient is achieved for a single fixed action set with stochastic linear rewards and before-action corruption.",
+        "page": 5,
+        "paper": "liuweakcontext",
+        "where": "Theorem 4.1"
+      },
+      {
+        "id": "FRL-514-E3",
+        "note": "With exogenous mixing Markov contexts and an unknown before-action budget, the bound is additive with a d to the three-halves coefficient. The argument uses a stationary context law and its mixing rate.",
+        "page": 26,
+        "paper": "markovbanditmixing",
+        "where": "Corollary F.2 (pp. 26–27)"
+      }
+    ],
+    "related": [
+      "FRL-370",
+      "FRL-345"
+    ],
+    "revision": 1,
+    "setup": "Fix an unknown θ in ℝᵈ with Euclidean norm at most √d. Based on past observations, an adversary presents a nonempty finite menu Aₜ of unit-ball arms and fixes a hidden perturbation εₜ(a) in [−1,1] for every available arm. Each clean linear mean ⟨a,θ⟩ is in [−1,1]. The learner then draws aₜ and observes only ⟨aₜ,θ⟩+εₜ(aₜ)+ξₜ, with noise bounded by one and centered conditional on the history, current menu, perturbations and chosen arm. The learner knows an upper bound C∞ on the sum over t of maxₐ∈Aₜ |εₜ(a)|, enforced almost surely.",
+    "status": "Open question",
+    "tex": "R_T=\\sum_{t=1}^T(\\max_{a\\in A_t}\\langle a,\\theta\\rangle-\\langle a_t,\\theta\\rangle)=\\widetilde O(d\\sqrt T+\\sqrt d\\,C_\\infty)",
+    "title": "Can contextual linear bandits pay only √d per unit of corruption?",
+    "topic": "Learning theory",
+    "where": "Section 7, second open question",
+    "year": 2024
+  },
+  "source_versions": {
+    "hecorruptcontext": "2022-07-10",
+    "liuweakcontext": "2024-12",
+    "markovbanditmixing": "2026-09-05"
+  },
+  "sources": {
+    "hecorruptcontext": {
+      "authors": [
+        "Jiafan He",
+        "Dongruo Zhou",
+        "Tong Zhang",
+        "Quanquan Gu"
+      ],
+      "edition": "arXiv 2205.06811v2",
+      "pages": 25,
+      "sha256": "1acdfa1707fa957fe05de2bac9b035407fa85e8fb0b2f573f59b669e3cbee2cb",
+      "title": "Nearly Optimal Algorithms for Linear Contextual Bandits with Adversarial Corruptions",
+      "url": "https://arxiv.org/pdf/2205.06811v2",
+      "year": 2022
+    },
+    "liuweakcontext": {
+      "authors": [
+        "Haolin Liu",
+        "Artin Tajdini",
+        "Andrew Wagenmaker",
+        "Chen-Yu Wei"
+      ],
+      "edition": "NeurIPS 2024 proceedings",
+      "pages": 49,
+      "sha256": "748d61bab75f3dc1f47c118d4e1f30e6e2e84fd2aa63e5757d638c3fefccdc08",
+      "title": "Corruption-Robust Linear Bandits: Minimax Optimality and Gap-Dependent Misspecification",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/2b2e142192092fd72a9ad2f4e10aa482-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "markovbanditmixing": {
+      "authors": [
+        "Kaan Buyukkalayci",
+        "Osama Hanna",
+        "Christina Fragouli"
+      ],
+      "edition": "arXiv 2603.12530v3",
+      "pages": 38,
+      "sha256": "e1a331da505336204f4a6a4e6cd0850f1069743749aa3de85667a02706a6dc24",
+      "title": "Mixing Makes Markovian Contexts Cheap for Linear Bandits",
+      "url": "https://arxiv.org/pdf/2603.12530v3",
+      "year": 2026
+    }
+  }
+}

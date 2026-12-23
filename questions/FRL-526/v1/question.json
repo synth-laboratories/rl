@@ -1,0 +1,110 @@
+{
+  "context": {
+    "label": "Original formulation · June 2024 preprint, p. 11",
+    "url": "https://arxiv.org/pdf/2406.00551v1#page=11"
+  },
+  "edition": "2026.19",
+  "posed": "2024-06-01",
+  "question": {
+    "boundary": "The bound concerns an exact equilibrium of the full reporting game whose realized reports satisfy the optimistic-value assumption throughout. The question leaves equilibrium existence unrestricted and fixes the mechanism whose ellipsoids define the assumption.",
+    "id": "FRL-526",
+    "lead": "The learner selects an arm from self-reported features and observes its actual reward afterward. Can the regret of the published mechanism scale as well with the number of arms as it does when every arm reports honestly?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>σ</mi><mo>∈</mo><mi mathvariant=\"normal\">NE</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>M</mi><mo stretchy=\"false\">)</mo><mo>∩</mo><mi mathvariant=\"script\">A</mi></mrow></munder><msub><mi>R</mi><mi>T</mi></msub><mo stretchy=\"false\">(</mo><mi>M</mi><mo separator=\"true\">,</mo><mi>σ</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><mi>d</mi><msqrt><mrow><mi>K</mi><mi>T</mi></mrow></msqrt><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\sup_{\\sigma\\in\\operatorname{NE}(M)\\cap\\mathcal{A}} R_T(M,\\sigma)\\leq\\widetilde O(d\\sqrt{KT})</annotation></semantics></math>",
+    "meaning": "Does the fixed mechanism M satisfy the displayed regret bound for every instance and every equilibrium that meets Assumption 2? Here 𝒜 consists of profiles under which almost surely, in every round for each reporting arm, the maximum of ⟨θ,xₜ,ᵢ⟩ over θ in its current ellipsoid Cₜ,ᵢ is at least the true mean ⟨θ*,x*ₜ,ᵢ⟩. An equilibrium means no arm can increase its expected total selection count by a unilateral history-dependent reporting deviation with other strategies fixed. R_T is expected cumulative regret against the arm with the largest true mean at each round, computed on true contexts of all original arms, including eliminated arms. Hold the minimum positive gap, noise scale and parameter norm bound fixed. The rate must be uniform as K, d and T vary. This version fixes the information available to the arms and tests the conjecture for the published mechanism.",
+    "page": 9,
+    "paper": "strategiccontexts",
+    "progress": [
+      {
+        "id": "FRL-526-E1",
+        "note": "The current bound is of order d times K squared times the square root of KT, up to logarithms, over the mechanism’s Nash equilibria covered by Assumption 2. Theorem 5.1 gives the target rate at the all-truthful profile, an approximate equilibrium.",
+        "page": 9,
+        "paper": "strategiccontexts",
+        "where": "Theorem 5.2 and Assumption 2"
+      },
+      {
+        "id": "FRL-526-E2",
+        "note": "Corollary E.9 states the target rate when each arm has a fixed coefficient vector whose dot product with that arm’s reported context equals its true mean in every round. Its concentration argument uses a bound on those vectors in the confidence radii. The question requires only Assumption 2 on the equilibrium reports.",
+        "page": 31,
+        "paper": "strategiccontexts",
+        "where": "Corollary E.9 and Assumption 3 (p. 30) and Lemma E.1 (p. 23)"
+      },
+      {
+        "id": "FRL-526-E3",
+        "note": "Revised COBRA gives a bound of order Cd√T + √KT up to logarithms under over-reporting and validity of the pooled upper estimate for the reported mean. The oracle ranges over surviving arms only. The peer-coverage factor C is the largest ratio of confidence widths after excluding an arm’s observations to widths with all observations and can grow as √T.",
+        "page": 10,
+        "paper": "cobravtwo",
+        "where": "Theorem 4, Definition 5 (p. 7), Section B.1 (pp. 17–18), and Eq. 16 (p. 30)"
+      },
+      {
+        "id": "FRL-526-E4",
+        "note": "The earlier preprint gives a bound of order d√T + √KT up to logarithms for COBRA with no explicit peer factor. It assumes over-reporting and two optimism conditions using full and leave-one-out estimates. The revised result states its coverage dependence explicitly.",
+        "page": 8,
+        "paper": "cobravone",
+        "where": "Theorem 3 and Assumption 1"
+      }
+    ],
+    "related": [
+      "FRL-525",
+      "FRL-257"
+    ],
+    "revision": 1,
+    "setup": "There are K strategic arms and T rounds. Nature supplies an arbitrary sequence of true context vectors x*ₜ,ᵢ in the Euclidean unit ball of ℝᵈ. At each round each arm privately observes its current vector and reports a vector xₜ,ᵢ in the same ball. The learner publicly commits to its algorithm before play. It receives all current reports, then selects one arm iₜ and observes only its reward ⟨θ*,x*ₜ,ᵢₜ⟩ plus sub-Gaussian noise centered conditionally on the past, current contexts and reports, and chosen arm. Reports leave the reward law unchanged. In each round the largest and smallest true means differ by at most one, and each positive gap from the best true mean is at least a fixed Δ. Each arm’s randomized report may depend on its own history, past public selections and rewards, and θ*. Its utility is its expected number of selections over the horizon. The learner has a known bound on the Euclidean norm of the unknown θ*. Fix the Optimistic Grim Trigger Mechanism from the paper with its stated tuning. It ranks active arms using their own empirical ridge ellipsoids Cₜ,ᵢ fitted to earlier reports and rewards, and can remove an arm using its cumulative report–reward discrepancy. If all arms are removed, it stops selecting arms and receives zero reward afterward.",
+    "status": "Conjecture",
+    "tex": "\\sup_{\\sigma\\in\\operatorname{NE}(M)\\cap\\mathcal{A}} R_T(M,\\sigma)\\leq\\widetilde O(d\\sqrt{KT})",
+    "title": "Can OptGTM keep the square-root dependence on the number of arms?",
+    "topic": "Learning theory",
+    "where": "Section 5.1 after Theorem 5.2",
+    "year": 2024
+  },
+  "source_versions": {
+    "cobravone": "2025-05-29",
+    "cobravtwo": "2026-12-01",
+    "strategiccontexts": "2024-12"
+  },
+  "sources": {
+    "cobravone": {
+      "authors": [
+        "Arun Verma",
+        "Indrajit Saha",
+        "Makoto Yokoo",
+        "Bryan Kian Hsiang Low"
+      ],
+      "edition": "arXiv 2505.23720v1",
+      "pages": 30,
+      "sha256": "499dd8fad8b9fc32be6a10273e76070b1ac8e413801c66b235a9fd94d0f3abf9",
+      "title": "COBRA: Contextual Bandit Algorithm for Ensuring Truthful Strategic Agents",
+      "url": "https://arxiv.org/pdf/2505.23720v1",
+      "year": 2025
+    },
+    "cobravtwo": {
+      "authors": [
+        "Arun Verma",
+        "Indrajit Saha",
+        "Aadirupa Saha",
+        "Daniela Rus",
+        "Makoto Yokoo",
+        "Bryan Kian Hsiang Low"
+      ],
+      "edition": "arXiv 2505.23720v2",
+      "pages": 44,
+      "sha256": "06be78ad2739ba5ef6e62074df9761d9b3fb616ab3da97728da0b21245a8d969",
+      "title": "COBRA: Contextual Bandit Algorithm for Ensuring Truthful Strategic Agents",
+      "url": "https://arxiv.org/pdf/2505.23720v2",
+      "year": 2026
+    },
+    "strategiccontexts": {
+      "authors": [
+        "Thomas Kleine Buening",
+        "Aadirupa Saha",
+        "Christos Dimitrakakis",
+        "Haifeng Xu"
+      ],
+      "edition": "NeurIPS 2024 proceedings",
+      "pages": 38,
+      "sha256": "116c1fa55481adc3cd9eedba63e598fd0238ec596fd0a0a3bfc80a9a678812f6",
+      "title": "Strategic Linear Contextual Bandits",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/d390199c28b467315b454789b6584f19-Paper-Conference.pdf",
+      "year": 2024
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "context": {
+    "label": "Original formulation · April 2023 preprint, p. 6",
+    "url": "https://arxiv.org/pdf/2304.12966v1#page=6"
+  },
+  "edition": "2026.19",
+  "posed": "2023-04-25",
+  "question": {
+    "boundary": "The expert policy is supplied exactly. Each sample is one transition, and the query budget is measured in expectation. The target is set recovery under the action-value loss.",
+    "id": "FRL-512",
+    "lead": "Many rewards can make the same expert policy optimal. How much data is needed to recover the entire set of optimal action-value functions those rewards imply?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>d</mi><mi>Q</mi></msub><mo stretchy=\"false\">(</mo><mi>r</mi><mo separator=\"true\">,</mo><mover accent=\"true\"><mi>r</mi><mo>^</mo></mover><mo stretchy=\"false\">)</mo><mo>=</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi><mo separator=\"true\">,</mo><mi>h</mi></mrow></munder><mi mathvariant=\"normal\">∣</mi><msubsup><mi>Q</mi><mrow><mi>P</mi><mo separator=\"true\">,</mo><mi>r</mi><mo separator=\"true\">,</mo><mi>h</mi></mrow><mo>∗</mo></msubsup><mo stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mo>−</mo><msubsup><mi>Q</mi><mrow><mi>P</mi><mo separator=\"true\">,</mo><mover accent=\"true\"><mi>r</mi><mo>^</mo></mover><mo separator=\"true\">,</mo><mi>h</mi></mrow><mo>∗</mo></msubsup><mo stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">∣</mi><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi>Pr</mi><mo>⁡</mo><mo stretchy=\"false\">[</mo><msub><mi mathvariant=\"sans-serif\">H</mi><msub><mi>d</mi><mi>Q</mi></msub></msub><mo stretchy=\"false\">(</mo><mi>R</mi><mo separator=\"true\">,</mo><mover accent=\"true\"><mi>R</mi><mo>^</mo></mover><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>ϵ</mi><mo stretchy=\"false\">]</mo><mo>≥</mo><mn>31</mn><mi mathvariant=\"normal\">/</mi><mn>32</mn></mrow><annotation encoding=\"application/x-tex\">d_Q(r,\\hat r)=\\max_{s,a,h}|Q^*_{P,r,h}(s,a)-Q^*_{P,\\hat r,h}(s,a)|,\\quad\\Pr[\\mathsf{H}_{d_Q}(R,\\hat R)\\le\\epsilon]\\ge 31/32</annotation></semantics></math>",
+    "meaning": "What is the minimax worst-instance expected number of queries to meet this guarantee, up to logarithmic factors in S, A, H and 1/ε, for S≥9, A≥2, H≥12 and ε in (0,1/64]? Optimize only over query and stopping rules with the fixed empirical output above. The Hausdorff distance takes the larger of two directed errors. Each error finds the closest match in the other set for every reward, then takes the supremum over rewards in its own set. The target is the sharp dependence on the horizon. The formulation selects the action-value loss, stage-dependent dynamics, known expert and fixed confidence from the authors’ broader lower-bound question.",
+    "page": 6,
+    "paper": "genfeasiblerewards",
+    "progress": [
+      {
+        "id": "FRL-512-E1",
+        "note": "For Hausdorff loss on reward tables in sup norm, Theorem 5.1 lower bounds the expected sample count. Theorem 6.1 gives a high-probability upper bound of the same order up to logarithms. Theorem 4.1 transfers a reward accuracy guarantee to optimal action values at a cost of a factor H.",
+        "page": 6,
+        "paper": "genfeasiblerewards",
+        "where": "Theorems 4.1 and 5.1 and Theorem 6.1 on p. 8"
+      },
+      {
+        "id": "FRL-512-E2",
+        "note": "The result bounds the distance from a specified reference reward in each set to its closest action-value match in the other set. It uses a discounted target with known transitions. The question here takes a supremum over each full set.",
+        "page": 5,
+        "paper": "transferablerewards",
+        "where": "Definition 5.1 and Theorem 5.1 on p. 6"
+      },
+      {
+        "id": "FRL-512-E3",
+        "note": "The generative-model rate assumes time-homogeneous dynamics and compares two policies under one reward in the true MDP. The present loss compares the optimal action values of two rewards in the true MDP.",
+        "page": 6,
+        "paper": "aceinverse",
+        "where": "Theorem 7 and Definition 2 on p. 4"
+      },
+      {
+        "id": "FRL-512-E4",
+        "note": "The upper and lower bounds concern offline estimation of a reward mapping with a value-function loss averaged under an evaluation policy. The current guarantee uses a generative model and worst-state action-value matching between complete feasible sets.",
+        "page": 7,
+        "paper": "offlinemapirl",
+        "where": "Theorems 8 and 10"
+      }
+    ],
+    "related": [
+      "FRL-178",
+      "FRL-036",
+      "FRL-051"
+    ],
+    "revision": 1,
+    "setup": "Consider an episodic tabular MDP with S states, A actions, H stages and unknown stage-dependent transitions P. The expert policy is known at every state and stage. A query at any chosen state, action and stage returns an independent next-state draw. Let R be the set of stage-dependent state–action reward tables with entries in [−1,1] that make the expert optimal from every state and stage. The learner can choose queries adaptively and stop at a data-dependent time τ. Its estimate R̂ is the same feasible-set construction with the empirical transition kernel in place of P, taking an unsampled transition row to be uniform. Both Q functions in the loss use the true kernel P and are optimal for their respective rewards.",
+    "status": "Open question",
+    "tex": "d_Q(r,\\hat r)=\\max_{s,a,h}|Q^*_{P,r,h}(s,a)-Q^*_{P,\\hat r,h}(s,a)|,\\quad\\Pr[\\mathsf{H}_{d_Q}(R,\\hat R)\\le\\epsilon]\\ge 31/32",
+    "title": "How many samples recover the feasible set of optimal action values?",
+    "topic": "Imitation learning",
+    "where": "Section 4.3, paragraph after Theorem 4.1",
+    "year": 2023
+  },
+  "source_versions": {
+    "aceinverse": "2022-11",
+    "genfeasiblerewards": "2023-07",
+    "offlinemapirl": "2024-07",
+    "transferablerewards": "2021-07"
+  },
+  "sources": {
+    "aceinverse": {
+      "authors": [
+        "David Lindner",
+        "Andreas Krause",
+        "Giorgia Ramponi"
+      ],
+      "edition": "NeurIPS 2022",
+      "pages": 11,
+      "sha256": "1c5a883331639abe842938261d0c92f92c01712b12632f514ce2e406f7e027d8",
+      "title": "Active Exploration for Inverse Reinforcement Learning",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/26d01e5ed42d8dcedd6aa0e3e99cffc4-Paper-Conference.pdf",
+      "year": 2022
+    },
+    "genfeasiblerewards": {
+      "authors": [
+        "Alberto Maria Metelli",
+        "Filippo Lazzati",
+        "Marcello Restelli"
+      ],
+      "edition": "ICML 2023",
+      "pages": 37,
+      "sha256": "e6c05f3d4f3dca1b6ef2811124b354874b8c6bd019a15393800fe4b5479166db",
+      "title": "Towards Theoretical Understanding of Inverse Reinforcement Learning",
+      "url": "https://proceedings.mlr.press/v202/metelli23a/metelli23a.pdf",
+      "year": 2023
+    },
+    "offlinemapirl": {
+      "authors": [
+        "Lei Zhao",
+        "Mengdi Wang",
+        "Yu Bai"
+      ],
+      "edition": "ICML 2024",
+      "pages": 64,
+      "sha256": "3d8e7649e65cdd6b13c55c7efcf9e45c812037e9a6917a4f867d53c559c8a533",
+      "title": "Is Inverse Reinforcement Learning Harder than Standard Reinforcement Learning? A Theoretical Perspective",
+      "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/zhao24m/zhao24m.pdf",
+      "year": 2024
+    },
+    "transferablerewards": {
+      "authors": [
+        "Alberto Maria Metelli",
+        "Giorgia Ramponi",
+        "Alessandro Concetti",
+        "Marcello Restelli"
+      ],
+      "edition": "ICML 2021",
+      "pages": 12,
+      "sha256": "cb6d0a8d7865f024ab9ac47d2da8ad7dd3d778009973381ad06813e6f51e85ad",
+      "title": "Provably Efficient Learning of Transferable Rewards",
+      "url": "https://proceedings.mlr.press/v139/metelli21a/metelli21a.pdf",
+      "year": 2021
+    }
+  }
+}

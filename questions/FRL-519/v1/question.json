@@ -1,0 +1,103 @@
+{
+  "edition": "2026.19",
+  "posed": "2026-10-14",
+  "question": {
+    "boundary": "The equivalent best fixed action problem has root-horizon guarantees for finite locally observable games. Contexts create a different comparator, and the conjecture concerns the exploration rule coupled to the feedback-regression oracle.",
+    "id": "FRL-519",
+    "lead": "A costly action can reveal information even if it is never uniquely optimal. Can an efficient learning rule use such actions when feedback consists only of symbols and the best action varies with context?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>T</mi></msub><mo>≤</mo><msub><mi>C</mi><mrow><mi>L</mi><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">Φ</mi></mrow></msub><msqrt><mrow><mi>T</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo>+</mo><msub><mi>H</mi><mi>T</mi></msub><mo stretchy=\"false\">)</mo></mrow></msqrt><mspace width=\"2em\"/><mtext>with probability at least </mtext><mn>1</mn><mo>−</mo><mi>δ</mi></mrow><annotation encoding=\"application/x-tex\">R_T\\le C_{L,\\Phi}\\sqrt{T(1+H_T)}\\qquad\\text{with probability at least }1-\\delta</annotation></semantics></math>",
+    "meaning": "Can a modification of Algorithm 3’s inverse-gap-weighted exploration rule allocate probability to actions with lower-dimensional optimality cells and achieve the displayed bound for every such game? R_T sums the expected loss under each round’s action distribution minus the minimum conditional mean loss at that context. The decision step uses the game tables and the current oracle prediction. Allow polynomially many exact real arithmetic operations and comparisons in the table dimensions for preprocessing and each decision, counting oracle calls separately. Distinct loss rows, the floor in the bound and the arithmetic convention are editorial choices. The constant may depend on the entire fixed game. The authors leave the allocation to degenerate actions unspecified.",
+    "page": 28,
+    "paper": "contextpmside",
+    "progress": [
+      {
+        "id": "FRL-519-E1",
+        "note": "The finite adversarial classification includes degenerate games, and NeighborhoodWatch2 achieves square-root-order regret up to logarithms under local observability. The benchmark is the best fixed action.",
+        "page": 5,
+        "paper": "finitepmclass",
+        "where": "Theorem 2 and Theorem 4 on p. 7"
+      },
+      {
+        "id": "FRL-519-E2",
+        "note": "RandCBPside gives square-root-order expected regret up to logarithms in easy contextual games, including degenerate actions in its analysis. It uses linear side-information regression, confidence bounds and pseudo-counts.",
+        "page": 6,
+        "paper": "randcbpside",
+        "where": "Theorem 4.2 and Remark D.3 on pp. 25–26"
+      },
+      {
+        "id": "FRL-519-E3",
+        "note": "SquareCB.PMSide, which allocates exploration by inverse estimated gaps, achieves the square-root contextual rate with an online feedback regression oracle under nondegeneracy and distinct loss rows.",
+        "page": 8,
+        "paper": "contextpmside",
+        "where": "Corollary 2 and Algorithm 3"
+      },
+      {
+        "id": "FRL-519-E4",
+        "note": "The authors relate the optimal theoretical horizon exponents to a per-round minimax program through the decision-estimation coefficient and KL-based analysis. The proposed efficient rule instead uses an oracle measured by squared Hellinger error.",
+        "page": 16,
+        "paper": "contextpmside",
+        "where": "Appendix A.2, pp. 16–17, with the optimization problem in Section 2.3 on pp. 4–5"
+      }
+    ],
+    "related": [
+      "FRL-167",
+      "FRL-411",
+      "FRL-412",
+      "FRL-343"
+    ],
+    "revision": 1,
+    "setup": "There are k actions and d outcomes, with a known loss table in [0,1], distinct loss rows, and a known feedback-symbol table. Each round reveals a context xₜ, chosen using the past. An outcome has conditional law q*(xₜ), with q* in the supplied model class. The learner incurs the loss of its chosen action and sees only that action’s symbol. An action’s optimality cell is the set of outcome laws under which it minimizes mean loss. Two full-dimensional cells are neighbors if they meet on a face of dimension d−2. Assume global observability and that for each neighboring pair its loss difference can be written, on every outcome, as a sum of functions of the symbols from actions optimal on the entire shared face. Some of those actions can have lower-dimensional cells. An online estimation oracle uses past symbols, actions and contexts to predict an outcome law in the convex hull of the model class. Let H_T denote a deterministic bound on its cumulative squared Hellinger error between predicted and true symbol laws, averaged each round over the action distribution, that holds with probability at least 1−δ by time T. The rule can use T, δ and the oracle’s error bound for tuning.",
+    "status": "Conjecture",
+    "tex": "R_T\\le C_{L,\\Phi}\\sqrt{T(1+H_T)}\\qquad\\text{with probability at least }1-\\delta",
+    "title": "Can actions that only tie for best make contextual learning efficient?",
+    "topic": "Exploration",
+    "where": "Appendix C.4, final paragraph, with Definition C.2 on pp. 27–28 and Section 5 on p. 10",
+    "year": 2026
+  },
+  "source_versions": {
+    "contextpmside": "2026-10-14",
+    "finitepmclass": "2019-03",
+    "randcbpside": "2026-07-12"
+  },
+  "sources": {
+    "contextpmside": {
+      "authors": [
+        "Kapilan Balagopalan",
+        "Hao Qin",
+        "Kwang-Sung Jun",
+        "Chicheng Zhang"
+      ],
+      "edition": "arXiv 2610.19804v1",
+      "pages": 42,
+      "sha256": "464e0ff18fec033d2c21dcde00148b9e568fd70f3e216ae2f77072296ee72b0e",
+      "title": "Efficient contextual partial monitoring with general function approximation",
+      "url": "https://arxiv.org/pdf/2610.19804v1",
+      "year": 2026
+    },
+    "finitepmclass": {
+      "authors": [
+        "Tor Lattimore",
+        "Csaba Szepesvári"
+      ],
+      "edition": "ALT 2019 · PMLR 98",
+      "pages": 28,
+      "sha256": "b1715aded1da16b866e1d2545f7e9077542b7b63278d21dcf82228fd40948e1d",
+      "title": "Cleaning up the Neighborhood: A Full Classification for Adversarial Partial Monitoring",
+      "url": "https://proceedings.mlr.press/v98/lattimore19a/lattimore19a.pdf",
+      "year": 2019
+    },
+    "randcbpside": {
+      "authors": [
+        "Maxime Heuillet",
+        "Ola Ahmad",
+        "Audrey Durand"
+      ],
+      "edition": "arXiv 2402.05002v3",
+      "pages": 36,
+      "sha256": "336722b70a08ce77a9dc3a3aa98175edb3d4e3c53acaeb6263d787554472e1aa",
+      "title": "Randomized Confidence Bounds for Stochastic Partial Monitoring",
+      "url": "https://arxiv.org/pdf/2402.05002v3",
+      "year": 2026
+    }
+  }
+}

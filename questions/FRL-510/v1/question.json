@@ -1,0 +1,111 @@
+{
+  "context": {
+    "label": "Original formulation · October 2024 preprint, p. 10",
+    "url": "https://arxiv.org/pdf/2410.12713v1#page=10"
+  },
+  "edition": "2026.19",
+  "posed": "2024-10-16",
+  "question": {
+    "boundary": "This is a distributional realizability question. Supplying just a class of means or revealing a variance scale after the action changes the information available to the learner.",
+    "id": "FRL-510",
+    "lead": "A learner knows a finite list of possible reward laws. With Gaussian noise, the leading cost depends on the number of actions even when the model class is much more complex. How far does this extend?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>T</mi></msub><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msqrt><mrow><mi>A</mi><mi>L</mi><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>a</mi></munder><msub><mi>v</mi><msup><mi>M</mi><mo>⋆</mo></msup></msub><mo stretchy=\"false\">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo separator=\"true\">,</mo><mi>a</mi><mo stretchy=\"false\">)</mo></mrow></msqrt><mo>+</mo><mi>d</mi><mi>L</mi><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">R_T=\\widetilde O\\!\\left(\\sqrt{A L\\sum_{t=1}^{T}\\max_a v_{M^\\star}(x_t,a)}+dL\\right)</annotation></semantics></math>",
+    "meaning": "In each case, can a learner given ℳ, T and δ in (0,1) guarantee this bound with probability at least 1−δ for every true model and context sequence, up to logarithmic factors? Resolve the bounded and sub-Gaussian cases separately. The support and proxy conventions here fix the normalization in the authors’ question.",
+    "page": 10,
+    "paper": "contextnoisevariance",
+    "progress": [
+      {
+        "id": "FRL-510-E1",
+        "note": "For bounded cost distributions, DistUCB controls regret using the variance of played actions. Its leading term uses an eluder dimension based on triangular discrimination in place of the action count.",
+        "page": 3,
+        "paper": "distcostwang",
+        "where": "Section 4, Theorem 4.1"
+      },
+      {
+        "id": "FRL-510-E2",
+        "note": "For Gaussian laws, the leading term uses the number of actions and sums the largest variance at each context. The Hellinger eluder dimension appears only in the additive term.",
+        "page": 10,
+        "paper": "contextnoisevariance",
+        "where": "Theorem 6.1"
+      },
+      {
+        "id": "FRL-510-E3",
+        "note": "The Gaussian lower bounds distinguish the largest variance at each context from variance at the action actually chosen. A stronger obstruction for the latter does not settle the displayed target.",
+        "page": 10,
+        "paper": "contextnoisevariance",
+        "where": "Theorems 6.2 and 6.3"
+      },
+      {
+        "id": "FRL-510-E4",
+        "note": "For a class of means under a fourth-moment condition, an estimator can adapt to unknown variances. The leading term carries a weighted dimension factor.",
+        "page": 7,
+        "paper": "catonicontext",
+        "where": "Section 4.2, informal Theorem 4.2"
+      }
+    ],
+    "related": [
+      "FRL-328",
+      "FRL-356",
+      "FRL-368",
+      "FRL-336"
+    ],
+    "revision": 1,
+    "setup": "In each of T rounds a contextual bandit sees a context xₜ, chooses one of A actions and observes that action’s reward. A fixed unknown member M⋆ of a known finite class ℳ specifies the conditional reward law given the history, current context and chosen action. Every conditional mean lies in [0,1]. Let R_T sum the gaps between the best and chosen conditional means, and let L=log(|ℳ|/δ). Consider two cases separately. For rewards in [0,1], v_M(x,a) is the actual conditional variance. For possibly unbounded rewards, the centered noise has moment generating function at λ at most exp(λ²v_M(x,a)/2) for every real λ, with a known model-specific proxy v_M(x,a) in [0,1] for each candidate law. The learner gets no separate report of the true model’s scale. Let d be the Hellinger eluder dimension in Definition 6.1 at scale 1/√T. It is the longest sequence of context and action pairs for which one common threshold b ≥ 1/T works as follows. At each position, two models can have squared Hellinger distance above b there while the sum of their squared distances at all earlier positions is at most b. The two models may vary by position.",
+    "status": "Open question",
+    "tex": "R_T=\\widetilde O\\!\\left(\\sqrt{A L\\sum_{t=1}^{T}\\max_a v_{M^\\star}(x_t,a)}+dL\\right)",
+    "title": "Do non-Gaussian rewards preserve the action-count variance bound?",
+    "topic": "Learning theory",
+    "where": "Section 7, second open question",
+    "year": 2024
+  },
+  "source_versions": {
+    "catonicontext": "2025-07",
+    "contextnoisevariance": "2024-12",
+    "distcostwang": "2024-07"
+  },
+  "sources": {
+    "catonicontext": {
+      "authors": [
+        "Chenlu Ye",
+        "Yujia Jin",
+        "Alekh Agarwal",
+        "Tong Zhang"
+      ],
+      "edition": "ICML 2025",
+      "pages": 43,
+      "sha256": "8d6972368c6c99692bbf50da214776a5a436084ea3ffdbf6812a081cb6f7a252",
+      "title": "Catoni Contextual Bandits are Robust to Heavy-tailed Rewards",
+      "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/ye25e/ye25e.pdf",
+      "year": 2025
+    },
+    "contextnoisevariance": {
+      "authors": [
+        "Zeyu Jia",
+        "Jian Qian",
+        "Alexander Rakhlin",
+        "Chen-Yu Wei"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 56,
+      "sha256": "83a4c5098d269a9256dfb04482fe3f595699feea6f031b50f6a9f19a90d4b034",
+      "title": "How Does Variance Shape the Regret in Contextual Bandits?",
+      "url": "https://papers.neurips.cc/paper_files/paper/2024/file/9861a7c3972ed5d36dda3826d44bb246-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "distcostwang": {
+      "authors": [
+        "Kaiwen Wang",
+        "Owen Oertell",
+        "Alekh Agarwal",
+        "Nathan Kallus",
+        "Wen Sun"
+      ],
+      "edition": "ICML 2024",
+      "pages": 22,
+      "sha256": "258b2760326d1b57d61185fd27054a0e1d00b23d65a0eb5bc2378b6cc90c840b",
+      "title": "More Benefits of Being Distributional: Second-Order Bounds for Reinforcement Learning",
+      "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/wang24ba/wang24ba.pdf",
+      "year": 2024
+    }
+  }
+}

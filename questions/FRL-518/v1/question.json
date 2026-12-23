@@ -1,0 +1,120 @@
+{
+  "edition": "2026.19",
+  "posed": "2025-07",
+  "question": {
+    "boundary": "All judges share the same ranking, and each comparison reveals a single Bernoulli outcome. The scope includes pair-specific judge accuracy, exact recovery and finite-confidence query counts. A judge's label is observable and the identities of its most reliable pairs are unknown.",
+    "id": "FRL-518",
+    "lead": "Judges may agree on the better item yet differ in how often they make mistakes on each pair. How many comparisons does exact ranking require when a learner can choose both the pair and the judge?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi mathvariant=\"script\">Q</mi><mi>δ</mi></msub><mo stretchy=\"false\">(</mo><mi>P</mi><mo stretchy=\"false\">)</mo><mo>=</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi mathvariant=\"script\">A</mi><mo>:</mo><mtext> </mtext><mi>δ</mi><mtext>-correct</mtext></mrow></munder><msub><mi mathvariant=\"double-struck\">E</mi><mrow><mi>P</mi><mo separator=\"true\">,</mo><mi mathvariant=\"script\">A</mi></mrow></msub><mo stretchy=\"false\">[</mo><mi>τ</mi><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">\\mathcal Q_\\delta(P)=\\inf_{\\mathcal A:\\,\\delta\\text{-correct}}\\mathbb E_{P,\\mathcal A}[\\tau]</annotation></semantics></math>",
+    "meaning": "Give an explicit finite-sample lower bound for each instance in terms of the judge-by-pair gaps Δᵘᵢⱼ=|pᵘᵢⱼ−1/2|. Determine the sharp gap dependence up to logarithms, allowing N, M and 1/δ to grow. Compare to the high-probability upper bound with scale Σᵢ Hᵢ, where Hᵢ is the maximum over j distinct from i of M divided by Σᵤ(Δᵘᵢⱼ)². The benchmark need not be sharp on every instance. This version of the authors’ question asks for pointwise rates in expectation, beyond the general optimization over alternative instances.",
+    "page": 8,
+    "paper": "rankseveraloracles",
+    "progress": [
+      {
+        "id": "FRL-518-E1",
+        "note": "Theorem 5.4 gives a high-probability upper bound based on the sum of the Hᵢ up to logarithmic factors for exact ranking under strong stochastic transitivity. Theorem 5.8 gives a worst-case lower bound for approximate ranking under weak stochastic transitivity, using identical judges in its hard family.",
+        "page": 7,
+        "paper": "rankseveraloracles",
+        "where": "Theorems 5.4 and 5.8, with Appendices B.3 and B.5 (pp. 14–16)"
+      },
+      {
+        "id": "FRL-518-E2",
+        "note": "The lower bound for exact ranking depends on the gaps of adjacent items in a single pairwise comparison channel. It addresses learners without prior knowledge of those gaps.",
+        "page": 4,
+        "paper": "noisyrankren",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-518-E3",
+        "note": "Adaptive judge sampling approaches the best-judge comparison rate under the paper's conditions. Its model assigns each judge a single accuracy shared across all item pairs.",
+        "page": 5,
+        "paper": "heterojudgerank",
+        "where": "Theorem 5, pp. 5–6, with the model on p. 3"
+      },
+      {
+        "id": "FRL-518-E4",
+        "note": "A general allocation game over alternative models lower bounds expected query count. Under regularity assumptions, Theorem 2 matches its leading term as confidence tends to one. The judge-by-pair gap dependence remains implicit.",
+        "page": 2,
+        "paper": "explorationgames",
+        "where": "Equation (1) and discussion, with Theorem 2 on p. 6"
+      }
+    ],
+    "related": [
+      "FRL-297",
+      "FRL-118",
+      "FRL-467"
+    ],
+    "revision": 1,
+    "setup": "There are N labeled items and M labeled judges with one unknown strict total order, written ≻. Judge u returns one Bernoulli comparison of i with j with mean pᵘᵢⱼ, independent of earlier outcomes given the current choice. The unknown means are fixed, satisfy pᵘᵢⱼ+pᵘⱼᵢ=1, and exceed one half whenever i ≻ j. Each judge satisfies strong stochastic transitivity. If i ≻ j ≻ k, then pᵘᵢₖ is at least the larger of pᵘᵢⱼ and pᵘⱼₖ. The learner adaptively selects a pair and a judge at unit cost. It is given N, M and the error tolerance δ in (0,1/8] and knows the model class. A δ-correct algorithm terminates and returns the entire true order with probability at least 1−δ on every admissible instance. Let τ count all queries and let P denote the full array of means.",
+    "status": "Open question",
+    "tex": "\\mathcal Q_\\delta(P)=\\inf_{\\mathcal A:\\,\\delta\\text{-correct}}\\mathbb E_{P,\\mathcal A}[\\tau]",
+    "title": "How many comparisons are needed to rank items with several noisy judges?",
+    "topic": "Learning theory",
+    "where": "Section 7, question after the discussion of strong stochastic transitivity",
+    "year": 2025
+  },
+  "source_versions": {
+    "explorationgames": "2019-12",
+    "heterojudgerank": "2022-03",
+    "noisyrankren": "2019-12",
+    "rankseveraloracles": "2025-07"
+  },
+  "sources": {
+    "explorationgames": {
+      "authors": [
+        "Rémy Degenne",
+        "Wouter M. Koolen",
+        "Pierre Ménard"
+      ],
+      "edition": "NeurIPS 2019",
+      "pages": 10,
+      "sha256": "6d10b4bc7e0f601fceaeb5966b8030f0f3cc08ce7a3a04f252733c0e9be91c30",
+      "title": "Non-Asymptotic Pure Exploration by Solving Games",
+      "url": "https://papers.neurips.cc/paper_files/paper/2019/file/8d1de7457fa769ece8d93a13a59c8552-Paper.pdf",
+      "year": 2019
+    },
+    "heterojudgerank": {
+      "authors": [
+        "Yue Wu",
+        "Tao Jin",
+        "Hao Lou",
+        "Pan Xu",
+        "Farzad Farnoud",
+        "Quanquan Gu"
+      ],
+      "edition": "AISTATS 2022 · PMLR 151",
+      "pages": 23,
+      "sha256": "db23336444452b60eaa8d6c1055e112b06367b1f746bd824cfa5e0c2b614def7",
+      "title": "Adaptive Sampling for Heterogeneous Rank Aggregation from Noisy Pairwise Comparisons",
+      "url": "https://proceedings.mlr.press/v151/wu22f/wu22f.pdf",
+      "year": 2022
+    },
+    "noisyrankren": {
+      "authors": [
+        "Wenbo Ren",
+        "Jia Liu",
+        "Ness B. Shroff"
+      ],
+      "edition": "NeurIPS 2019",
+      "pages": 11,
+      "sha256": "c6ff7094473187794bde05eeb07e65c51dc1a6a6637a96d22bd7255ef28145ab",
+      "title": "On Sample Complexity Upper and Lower Bounds for Exact Ranking from Noisy Comparisons",
+      "url": "https://papers.neurips.cc/paper_files/paper/2019/file/be3087e74e9100d4bc4c6268cdbe8456-Paper.pdf",
+      "year": 2019
+    },
+    "rankseveraloracles": {
+      "authors": [
+        "Tao Jin",
+        "Yue Wu",
+        "Quanquan Gu",
+        "Farzad Farnoud"
+      ],
+      "edition": "ICML 2025 · PMLR 267",
+      "pages": 19,
+      "sha256": "44b954bcdc1ec64e1c246dcaeed906b04a92509ae382261cc4356a6e5a295e66",
+      "title": "Ranking with Multiple Oracles: From Weak to Strong Stochastic Transitivity",
+      "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/jin25h/jin25h.pdf",
+      "year": 2025
+    }
+  }
+}

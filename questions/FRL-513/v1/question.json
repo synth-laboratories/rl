@@ -1,0 +1,118 @@
+{
+  "context": {
+    "label": "Original formulation · July 2024 preprint, p. 4",
+    "url": "https://arxiv.org/pdf/2407.09883v1#page=4"
+  },
+  "edition": "2026.19",
+  "posed": "2024-07-13",
+  "question": {
+    "boundary": "The single-edge comparison, the explicit graph of independent latent roots and the requirement to choose one graph-based witness before M are editorial specifications. A context can be a chance variable or an earlier decision. Graphical tests use the scoped graph with the same fixed latent-root structure and the auxiliary policy nodes of Lemma 1. Closing under implied decisions adds decisions whose full context set is already included, iterating to a fixed point. The question concerns exactly equal utility and has no runtime requirement.",
+    "id": "FRL-513",
+    "lead": "Can the Lee–Bareinboim test identify every observation whose removal leaves the best attainable utility unchanged in every compatible model, after reoptimizing all decisions?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mrow><mi mathvariant=\"sans-serif\">C</mi><mi mathvariant=\"sans-serif\">e</mi><mi mathvariant=\"sans-serif\">r</mi><mi mathvariant=\"sans-serif\">t</mi></mrow><mo stretchy=\"false\">(</mo><mi>G</mi><mo separator=\"true\">,</mo><mi>S</mi><mo separator=\"true\">,</mo><mi>e</mi><mo stretchy=\"false\">)</mo><mspace width=\"1em\"/><mo>⟺</mo><mspace width=\"1em\"/><mrow><mo fence=\"true\">[</mo><mi mathvariant=\"normal\">∀</mi><mi>M</mi><mo>∼</mo><mi>G</mi><mo separator=\"true\">,</mo><mtext> </mtext><msub><mi>V</mi><mi>M</mi></msub><mo stretchy=\"false\">(</mo><mi>S</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msub><mi>V</mi><mi>M</mi></msub><mo stretchy=\"false\">(</mo><mi>S</mi><mo>∖</mo><mo stretchy=\"false\">{</mo><mi>e</mi><mo stretchy=\"false\">}</mo><mo stretchy=\"false\">)</mo><mo fence=\"true\">]</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\mathsf{Cert}(G,S,e)\\quad\\Longleftrightarrow\\quad\\left[\\forall M\\sim G,\\ V_M(S)=V_M(S\\setminus\\{e\\})\\right]</annotation></semantics></math>",
+    "meaning": "Cert means that a single application of Lee and Bareinboim’s Theorem 2 certifies a set of context deletions containing e. Choose the target decisions, retained contexts, auxiliary set of endogenous variables 𝒵 containing Z, subset U′ of the supplied roots, and an ordering as in Lemma 1. Here V′ is the union of the selected decisions, retained contexts of the lemma and 𝒵. Make all choices before choosing M. For each W in 𝒵, form P_W from the predecessors of W in V′ together with U′. Choose an inclusion-minimal V_W within P_W for which the graph implies Q(W given V_W) = Q(W given P_W), where Q is the law under a deterministic policy in S. Certify that equality by d-separating W from the omitted members of P_W conditional on V_W closed under implied decisions, using the policy-induced graph for the deterministic rules. For each selected decision, start from its retained contexts, close under implied decisions and add any W whose V_W outside U′ is already included. Repeat until stable and require the result to contain the original context set. The certificate is sufficient. Is it also necessary? Equivalently, if no certificate exists for e, must some compatible M have strictly lower maximum utility without e?",
+    "page": 3,
+    "paper": "careyinsolubleaccepted",
+    "progress": [
+      {
+        "id": "FRL-513-E1",
+        "note": "A factorization and fixing certificate suffices for equality of maximum expected utility after the specified context deletions. This supplies the implication from the certificate to immateriality.",
+        "page": 7,
+        "paper": "mixedscopeslee",
+        "where": "Lemma 1 and Theorem 2"
+      },
+      {
+        "id": "FRL-513-E2",
+        "note": "In soluble influence diagrams, a chance observation has positive value in some compatible model exactly when its edge survives minimal d-reduction. This tests a narrower class of diagrams and observations with a separate criterion.",
+        "page": 3,
+        "paper": "solublevoi",
+        "where": "Theorem 7, printed p. 10036"
+      },
+      {
+        "id": "FRL-513-E3",
+        "note": "If every decision is ancestral to the outcome and all contexts meet the theorem’s two d-connection conditions, then each target edge admits some compatible model with strictly positive value of information. The hypotheses apply across the whole scope.",
+        "page": 14,
+        "paper": "careyinsolublevoi",
+        "where": "Section 4.1, Theorem 8 (pp. 13–14)"
+      },
+      {
+        "id": "FRL-513-E4",
+        "note": "A model built from the authors’ candidate construction can retain the same maximum expected utility after losing the observation. Figure 11 concerns that model. Graphical immateriality requires equality across the entire compatible class.",
+        "page": 31,
+        "paper": "careyinsolublevoi",
+        "where": "Section 5.2 and Figure 11"
+      }
+    ],
+    "related": [
+      "FRL-131",
+      "FRL-243"
+    ],
+    "revision": 1,
+    "setup": "Fix a finite acyclic causal graph G with the exogenous roots and their arrows supplied explicitly. Exogenous roots are mutually independent and can be shared parents. Compatible structural causal models M use this structure, with finite domains, root distributions and structural functions allowed to vary. Let G_S be the scope graph, obtained by replacing all arrows entering each decision X with arrows from its designated contexts Cₓ. Require G_S to be acyclic. The real-valued outcome Y lies outside the decisions and contexts. Apply Lee and Bareinboim’s Theorem 1 non-redundancy check to the endogenous projection of G_S. Each decision must be an ancestor of Y, and each C in Cₓ must be d-connected to Y given the other contexts of X in the induced graph with X deleted. Policies use one rule per decision with private randomness. For a selected edge e from Z to X, let S∖e remove Z only from Cₓ. V_M(T) is the maximum expected Y in scope T, after jointly reoptimizing all decision rules in the same M.",
+    "status": "Open question",
+    "tex": "\\mathsf{Cert}(G,S,e)\\quad\\Longleftrightarrow\\quad\\left[\\forall M\\sim G,\\ V_M(S)=V_M(S\\setminus\\{e\\})\\right]",
+    "title": "Does the Lee–Bareinboim test find every observation that can always be dropped?",
+    "topic": "Partial observability",
+    "where": "Section 1, paragraph on completeness of Lee and Bareinboim’s Theorem 2",
+    "year": 2024
+  },
+  "source_versions": {
+    "careyinsolubleaccepted": "2024-11-04",
+    "careyinsolublevoi": "2024-07-13",
+    "mixedscopeslee": "2020-12",
+    "solublevoi": "2022-06"
+  },
+  "sources": {
+    "careyinsolubleaccepted": {
+      "authors": [
+        "Ryan Carey",
+        "Sanghack Lee",
+        "Robin J. Evans"
+      ],
+      "edition": "TMLR 2024 accepted manuscript",
+      "pages": 23,
+      "sha256": "a451917cb55cbe3f8338b499ad4347e93fc9e870e652fdbd4376be081c3710c0",
+      "title": "Toward a Complete Criterion for Value of Information in Insoluble Decision Problems",
+      "url": "https://ora.ox.ac.uk/objects/uuid:c95e947c-c546-425b-9068-428694cdc46c/files/s7d278w106",
+      "year": 2024
+    },
+    "careyinsolublevoi": {
+      "authors": [
+        "Ryan Carey",
+        "Sanghack Lee",
+        "Robin J. Evans"
+      ],
+      "edition": "arXiv 2407.09883v1",
+      "pages": 47,
+      "sha256": "8d2f4f336cfd0ef0069562290a6666aef98104a36e97518f02181c9a62324fa9",
+      "title": "Toward a Complete Criterion for Value of Information in Insoluble Decision Problems",
+      "url": "https://arxiv.org/pdf/2407.09883v1",
+      "year": 2024
+    },
+    "mixedscopeslee": {
+      "authors": [
+        "Sanghack Lee",
+        "Elias Bareinboim"
+      ],
+      "edition": "NeurIPS 2020",
+      "pages": 12,
+      "sha256": "763c88add571aef310c59fa122019d0ed23ff9114189269a629de467d77b1e91",
+      "title": "Characterizing Optimal Mixed Policies: Where to Intervene and What to Observe",
+      "url": "https://proceedings.neurips.cc/paper/2020/file/61a10e6abb1149ad9d08f303267f9bc4-Paper.pdf",
+      "year": 2020
+    },
+    "solublevoi": {
+      "authors": [
+        "Chris van Merwijk",
+        "Ryan Carey",
+        "Tom Everitt"
+      ],
+      "edition": "AAAI 2022",
+      "pages": 8,
+      "sha256": "f4e3b735f83587dbf007915e8581acc22e3cedb4abb9c3e703f4dd7814825114",
+      "title": "A Complete Criterion for Value of Information in Soluble Influence Diagrams",
+      "url": "https://cdn.aaai.org/ojs/21242/21242-13-25255-1-2-20220628.pdf",
+      "year": 2022
+    }
+  }
+}

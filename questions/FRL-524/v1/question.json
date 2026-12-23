@@ -1,0 +1,120 @@
+{
+  "context": {
+    "label": "Original formulation · May 2023 preprint, p. 6",
+    "url": "https://arxiv.org/pdf/2305.18438v1#page=6"
+  },
+  "edition": "2026.19",
+  "posed": "2023-05-29",
+  "question": {
+    "boundary": "The target is pointwise recovery of anchored stage rewards in the empirical feature norm. Directions rarely sampled by the behavior policy can have large uncertainty. The additional assumptions used for planning in Section 4 are outside this question.",
+    "id": "FRL-524",
+    "lead": "A long sequence of choices can reveal a person's reward even when their decisions are noisy and their rewards are hidden. Does the cost of recovering that reward have to grow exponentially with the planning horizon?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∣</mi><msub><mover accent=\"true\"><mi>r</mi><mo stretchy=\"true\">^</mo></mover><mi>h</mi></msub><mo stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mo>−</mo><msub><mi>r</mi><mi>h</mi></msub><mo stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">∣</mi><mo>≤</mo><mi>C</mi><mi mathvariant=\"normal\">∥</mi><mi>ϕ</mi><mo stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi><mo stretchy=\"false\">)</mo><msub><mi mathvariant=\"normal\">∥</mi><mrow><mo stretchy=\"false\">(</mo><msub><mi mathvariant=\"normal\">Λ</mi><mi>h</mi></msub><mo>+</mo><mi>I</mi><msup><mo stretchy=\"false\">)</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow></msub><mrow><mo fence=\"true\">[</mo><msqrt><mi>d</mi></msqrt><mo>+</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo>+</mo><mi>γ</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">∣</mi><mi>A</mi><mi mathvariant=\"normal\">∣</mi><mi>d</mi><mi>H</mi><mi>g</mi><mo stretchy=\"false\">(</mo><mi>H</mi><mo stretchy=\"false\">)</mo><msqrt><mrow><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>n</mi><mi>H</mi><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo></mrow></msqrt><mo fence=\"true\">]</mo></mrow><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi>log</mi><mo>⁡</mo><mi>g</mi><mo stretchy=\"false\">(</mo><mi>H</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>o</mi><mo stretchy=\"false\">(</mo><mi>H</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">|\\widehat r_h(s,a)-r_h(s,a)|\\le C\\|\\phi(s,a)\\|_{(\\Lambda_h+I)^{-1}}\\left[\\sqrt d+(1+\\gamma)|A|dH g(H)\\sqrt{\\log(nH/\\delta)}\\right],\\quad \\log g(H)=o(H).</annotation></semantics></math>",
+    "meaning": "Does any estimator using only those trajectories and the stated model information achieve this bound simultaneously at all stages and state-action pairs with probability at least one minus δ, for every problem in the stated class, n at least two and δ between zero and one? Require a single positive function g of H and one constant C independent of the instance and all problem parameters, with the covering-number constant fixed. Fixing unit ridge regularization and asking for a uniformly subexponential multiplier makes the authors’ request for improved horizon dependence precise.",
+    "page": 6,
+    "paper": "dynamicchoicepessimism",
+    "progress": [
+      {
+        "id": "FRL-524-E1",
+        "note": "Theorem 3.3 on p. 5 controls average probability error without exponential dependence on the horizon. Recovering the choice values and regressing the reward gives Theorem 3.5 with g(H) equal to exp(H).",
+        "page": 6,
+        "paper": "dynamicchoicepessimism",
+        "where": "Theorem 3.5 and Equation (8)"
+      },
+      {
+        "id": "FRL-524-E2",
+        "note": "Fast parameter estimation in a local Hessian norm is available for demonstrations from a maximum-entropy expert with known dynamics. The norm and choice model differ from the empirical feature norm and dynamic choice model here.",
+        "page": 7,
+        "paper": "fastinverse",
+        "where": "Theorem 4.4, with Section 4.4 on p. 9"
+      },
+      {
+        "id": "FRL-524-E3",
+        "note": "Expected squared action-value error decreases with sample size and optimization time for a stationary entropy-regularized expert. The rate uses a quantitative identification constant and measures error under the expert occupancy.",
+        "page": 25,
+        "paper": "ermdynamicchoice",
+        "where": "Theorem 13, with the model in Section 3.1"
+      },
+      {
+        "id": "FRL-524-E4",
+        "note": "Stepwise preference queries involving a known default give an integrated reward error bound. A passive record of a dynamic chooser supplies a different observation law.",
+        "page": 6,
+        "paper": "choiceevaluation",
+        "where": "Theorem 4.4"
+      }
+    ],
+    "related": [
+      "FRL-051",
+      "FRL-070",
+      "FRL-512"
+    ],
+    "revision": 1,
+    "setup": "Take a finite H-stage Markov decision process with finite action set A, a fixed start, unknown transition kernels Pₕ and unknown deterministic rewards rₕ in [0,1]. Observe n independent trajectories of states and actions from one behavior policy, without reward labels. At each stage the policy draws an action with probability proportional to exp(Qₕ(s,a)). The action values satisfy Qₕ = rₕ + γPₕVₕ₊₁ for known human discount γ in [0,1], where Vₕ is the behavior-policy average of Qₕ and Vₕ₊₁ is zero after the final decision stage. Both rₕ and Qₕ are linear in the known features φ(s,a) in ℝᵈ, with stage-dependent coefficients. Require action values in [0,H], reward coefficients to have norm at most √d and features to have Euclidean norm at most one. The supplied action-value parameter class obeys the parameter norm bound H√d and a log covering-number bound of order d log n in the infinity norm at resolution 1/n for every integer n≥2. A known anchor action satisfies φ(s,a₀)=0 for every state, so its rewards and action values are zero. For the observed unweighted design write Λₕ=Σᵢφ(sₕⁱ,aₕⁱ)φ(sₕⁱ,aₕⁱ)ᵀ and write ‖u‖ₘ=√(uᵀMu).",
+    "status": "Open question",
+    "tex": "|\\widehat r_h(s,a)-r_h(s,a)|\\le C\\|\\phi(s,a)\\|_{(\\Lambda_h+I)^{-1}}\\left[\\sqrt d+(1+\\gamma)|A|dH g(H)\\sqrt{\\log(nH/\\delta)}\\right],\\quad \\log g(H)=o(H).",
+    "title": "Can rewards be recovered from dynamic choices without exponential horizon cost?",
+    "topic": "Learning theory",
+    "where": "Section 3.2, paragraph after Theorem 3.5 and before Remark 3.6",
+    "year": 2023
+  },
+  "source_versions": {
+    "choiceevaluation": "2024-05",
+    "dynamicchoicepessimism": "2023-07-03",
+    "ermdynamicchoice": "2026-06-04",
+    "fastinverse": "2026-08-06"
+  },
+  "sources": {
+    "choiceevaluation": {
+      "authors": [
+        "Zihao Li",
+        "Xiang Ji",
+        "Minshuo Chen",
+        "Mengdi Wang"
+      ],
+      "edition": "AISTATS 2024",
+      "pages": 24,
+      "sha256": "14ec84fe3ba3d51c4fe4c5bf8a8c44776770b178efb9e11f338888121be84ee5",
+      "title": "Policy Evaluation for Reinforcement Learning from Human Feedback: A Sample Complexity Analysis",
+      "url": "https://proceedings.mlr.press/v238/li24l/li24l.pdf",
+      "year": 2024
+    },
+    "dynamicchoicepessimism": {
+      "authors": [
+        "Zihao Li",
+        "Zhuoran Yang",
+        "Mengdi Wang"
+      ],
+      "edition": "arXiv 2305.18438v3",
+      "pages": 35,
+      "sha256": "ad6da7ccc5ba7d0055572257fe941796c1584c82c44186aa612c044c4df3375b",
+      "title": "Reinforcement Learning with Human Feedback: Learning Dynamic Choices via Pessimism",
+      "url": "https://arxiv.org/pdf/2305.18438v3",
+      "year": 2023
+    },
+    "ermdynamicchoice": {
+      "authors": [
+        "Enoch H. Kang",
+        "Hema Yoganarasimhan",
+        "Lalit Jain"
+      ],
+      "edition": "arXiv 2502.14131v8",
+      "pages": 77,
+      "sha256": "3ebe87499f86cb2d065650fc5789566786ef95bd0d7924953454db8b2c8bbf8f",
+      "title": "An Empirical Risk Minimization Approach for Offline Inverse RL and Dynamic Discrete Choice Model",
+      "url": "https://arxiv.org/pdf/2502.14131v8",
+      "year": 2026
+    },
+    "fastinverse": {
+      "authors": [
+        "Andreas Schlaginhaufen",
+        "Maryam Kamgarpour"
+      ],
+      "edition": "arXiv 2605.14599v2",
+      "pages": 44,
+      "sha256": "11ff9bcef3c0815154f97e837fbb5c042554010102fcd7a9347dab3091cb14c1",
+      "title": "Fast Rates for Inverse Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2605.14599v2",
+      "year": 2026
+    }
+  }
+}

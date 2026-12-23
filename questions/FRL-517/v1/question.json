@@ -1,0 +1,123 @@
+{
+  "context": {
+    "label": "Original formulation · May 2023 preprint, p. 9",
+    "url": "https://arxiv.org/pdf/2305.07911v1#page=9"
+  },
+  "edition": "2026.19",
+  "posed": "2023-05-13",
+  "question": {
+    "boundary": "Feedback identifies its originating episode and includes the individual observed losses. States are observed immediately, and an episode’s loss report can arrive after training ends.",
+    "id": "FRL-517",
+    "lead": "A learner sees the trajectory it is generating, but the losses on that trajectory may arrive several episodes later. Can it keep the optimal horizon dependence in regret when the transition law is also unknown?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>K</mi></msub><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mrow><mo fence=\"true\">(</mo><mi>H</mi><msqrt><mrow><mi>S</mi><mi>A</mi><mi>K</mi></mrow></msqrt><mo>+</mo><mi>H</mi><msqrt><mi>D</mi></msqrt><mo>+</mo><mi>q</mi><mo stretchy=\"false\">(</mo><mi>H</mi><mo separator=\"true\">,</mo><mi>S</mi><mo separator=\"true\">,</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">R_K\\le\\widetilde O\\left(H\\sqrt{SAK}+H\\sqrt D+q(H,S,A,\\log(1/\\delta))\\right)</annotation></semantics></math>",
+    "meaning": "Can one algorithm and a fixed polynomial q guarantee the displayed bound with probability at least 1−δ over trajectories and learner randomization for every instance, sequence and δ in (0,1)? R_K is the sum of the chosen policies’ expected episode losses minus the minimum cumulative expected loss over a single fixed Markov policy evaluated in the true MDP. The bound hides only logarithmic factors, and q is independent of the episode count and all delays. The joint target, confidence requirement, additive polynomial and allowance for any algorithm specialize the authors’ horizon question to the loss-only delay protocol.",
+    "page": 9,
+    "paper": "delayadaptedpolicy",
+    "progress": [
+      {
+        "id": "FRL-517-E1",
+        "note": "Delay-adapted policy optimization gives square-root dependence on episode count and total delay at high probability for unknown transitions. Its leading terms have larger horizon and state factors, and its bound also includes the maximum delay.",
+        "page": 26,
+        "paper": "delayadaptedpolicy",
+        "where": "Appendix C, Theorem C.1"
+      },
+      {
+        "id": "FRL-517-E2",
+        "note": "The unknown-transition bound attains a delay term of order H times the square root of total delay up to logs in expectation. It also has larger state and horizon factors in the episode term and a separate term linear in the maximum delay.",
+        "page": 23,
+        "paper": "nonstochasticdelay",
+        "where": "Section 7, Theorem 14"
+      },
+      {
+        "id": "FRL-517-E3",
+        "note": "With loss-only delays, the high-probability bound depends on total delay without a separate maximum-delay penalty. Both leading terms carry one more factor of H than the displayed target.",
+        "page": 20,
+        "paper": "introduceddelays",
+        "where": "Section 6, Theorem 6.1, and Section 7 (p. 21)"
+      },
+      {
+        "id": "FRL-517-E4",
+        "note": "For immediate loss observations, an occupancy-measure method matches the episode term at high probability. Its algorithm can defer internal updates after observing losses, while this question allows an adversary to defer the observations themselves.",
+        "page": 9,
+        "paper": "liordinarybandit",
+        "where": "Section 5, Theorem 5.1"
+      }
+    ],
+    "related": [
+      "FRL-292",
+      "FRL-293",
+      "FRL-407",
+      "FRL-168"
+    ],
+    "revision": 1,
+    "setup": "An agent runs K episodes of a tabular MDP with H steps, S nonterminal states across disjoint layers, A actions and a fixed initial state. The transition kernel is fixed and unknown. An oblivious adversary chooses a loss table ℓₖ with values in [0,1] and an integer delay dₖ≥0 for each episode before play. Using only past observations and its randomness, the learner chooses a randomized Markov policy πₖ for episode k. It sees its visited states and actions as they occur. The H losses incurred on that trajectory are delivered together with the originating episode index at the end of episode k+dₖ, if that episode occurs during the run. The learner is given K, the total delay D=∑ₖdₖ and the failure probability δ. It has ordinary episode access and unrestricted computation.",
+    "status": "Open question",
+    "tex": "R_K\\le\\widetilde O\\left(H\\sqrt{SAK}+H\\sqrt D+q(H,S,A,\\log(1/\\delta))\\right)",
+    "title": "Can delayed reports preserve the optimal horizon dependence?",
+    "topic": "Learning theory",
+    "where": "Section 6, first open question, with the quantitative gap restated by Kulkarni et al. in Section 7",
+    "year": 2023
+  },
+  "source_versions": {
+    "delayadaptedpolicy": "2023-07",
+    "introduceddelays": "2026-12-15",
+    "liordinarybandit": "2026-11-26",
+    "nonstochasticdelay": "2025-03"
+  },
+  "sources": {
+    "delayadaptedpolicy": {
+      "authors": [
+        "Tal Lancewicki",
+        "Aviv Rosenberg",
+        "Dmitry Sotnikov"
+      ],
+      "edition": "ICML 2023",
+      "pages": 53,
+      "sha256": "787335e420570bb061057e35020df2f78c5008c61d32df5c2c5ca4e298f5cdb1",
+      "title": "Delay-Adapted Policy Optimization and Improved Regret for Adversarial MDP with Delayed Bandit Feedback",
+      "url": "https://proceedings.mlr.press/v202/lancewicki23a/lancewicki23a.pdf",
+      "year": 2023
+    },
+    "introduceddelays": {
+      "authors": [
+        "Aarush Kulkarni",
+        "Khang Nguyen",
+        "William Chang",
+        "Yan Dai"
+      ],
+      "edition": "arXiv 2611.17214v2",
+      "pages": 59,
+      "sha256": "13ba1adfb589af8814ae226b1c52bd37b58b3b53a9c214e2b39d7a2e74b5ccd4",
+      "title": "Introducing Feedback Delays to Non-Delayed Adversarial MDPs: Optimal √S and √K Dependencies in Tabular and Linear AMDPs",
+      "url": "https://arxiv.org/pdf/2611.17214v2",
+      "year": 2026
+    },
+    "liordinarybandit": {
+      "authors": [
+        "Mingyi Li",
+        "Taira Tsuchiya"
+      ],
+      "edition": "arXiv 2611.36511v1",
+      "pages": 55,
+      "sha256": "63f855711ab7d5caaa133b006daeef223bff97b01283cf4789958c967a378611",
+      "title": "Minimax Optimal Regret Bound for Adversarial MDPs with Unknown Transitions",
+      "url": "https://arxiv.org/pdf/2611.36511v1",
+      "year": 2026
+    },
+    "nonstochasticdelay": {
+      "authors": [
+        "Lukas Zierahn",
+        "Dirk van der Hoeven",
+        "Tal Lancewicki",
+        "Aviv Rosenberg",
+        "Nicolò Cesa-Bianchi"
+      ],
+      "edition": "JMLR 26(104)",
+      "pages": 60,
+      "sha256": "196ffdd2a2374949934394b2159023ae65f9f5b6af50f9b2f7bbbc7a1bfc3f6b",
+      "title": "A Unified Analysis of Nonstochastic Delayed Feedback for Combinatorial Semi-Bandits, Linear Bandits, and MDPs",
+      "url": "https://www.jmlr.org/papers/volume26/24-0496/24-0496.pdf",
+      "year": 2025
+    }
+  }
+}

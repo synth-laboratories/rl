@@ -1,0 +1,119 @@
+{
+  "context": {
+    "label": "Original formulation · October 2021 preprint, p. 2",
+    "url": "https://arxiv.org/pdf/2110.03580v1#page=2"
+  },
+  "edition": "2026.19",
+  "posed": "2021-10-07",
+  "question": {
+    "boundary": "The budget covers errors in nominal reward means and dynamics together. The gap functional and comparator are defined by the clean MDP.",
+    "id": "FRL-521",
+    "lead": "Local action-value gaps can make clean tabular reinforcement learning much easier than its worst case. Does the same local advantage persist when an adversary changes both rewards and transitions by an unknown total amount?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>T</mi></msub><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>H</mi><mo stretchy=\"false\">)</mo><mrow><mo fence=\"true\">[</mo><mi>min</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><mi>G</mi><mo separator=\"true\">,</mo><msqrt><mrow><mi>S</mi><mi>A</mi><mi>T</mi></mrow></msqrt><mo stretchy=\"false\">}</mo><mo>+</mo><msup><mi>S</mi><mn>2</mn></msup><mi>A</mi><mo>+</mo><mi>S</mi><mi>A</mi><msup><mi>C</mi><mi mathvariant=\"normal\">a</mi></msup><mo fence=\"true\">]</mo></mrow><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">R_T\\le\\widetilde O\\!\\left(\\operatorname{poly}(H)\\left[\\min\\{G,\\sqrt{SAT}\\}+S^2A+SA C^{\\rm a}\\right]\\right)</annotation></semantics></math>",
+    "meaning": "Can a learner given T and a confidence level δ attain this bound with probability at least 1−δ? For each episode subtract the chosen policy’s value from the optimal value, both in the clean MDP from its fixed start. R_T sums these differences. Each local gap is the clean optimal state value minus the clean value of choosing that action and then acting optimally. Let Zₒ be the state-action pairs optimal at any valid stage and let Zₛ be the rest. Put G equal to the sum of H divided by the smallest valid-stage gap for each pair in Zₛ, plus H² times the size of Zₒ divided by the smallest positive stage gap anywhere. If every action is optimal the regret is zero. The display spells out the author question using the state-action factors of the supplied-budget comparison in Equation (30).",
+    "page": 2,
+    "paper": "weirobustselection",
+    "progress": [
+      {
+        "id": "FRL-521-E1",
+        "note": "StrongEuler interpolates between local-gap and worst-case regret bounds in clean tabular MDPs.",
+        "page": 6,
+        "paper": "simchowitzjamiesongaps",
+        "where": "Theorem 2.4 and Corollary 2.1 (pp. 5–6)"
+      },
+      {
+        "id": "FRL-521-E2",
+        "note": "With a cap on the number of corrupt episodes, the algorithm has a local-gap guarantee and an additive corruption term. Wei et al. give the comparison with a cap on Bellman changes in Equation (30).",
+        "page": 41,
+        "paper": "lykouriscorrupt",
+        "where": "Equation (B.1), with the gap functional in Equation (2.3) on p. 9"
+      },
+      {
+        "id": "FRL-521-E3",
+        "note": "COBE gives the worst-case square-root term with additive corruption and no budget input. G-COBE adds a branch proportional to S²A divided by the gap between the best and second-best policy values from the reset state.",
+        "page": 38,
+        "paper": "weirobustselection",
+        "where": "Theorem 26 and Equation (30)"
+      },
+      {
+        "id": "FRL-521-E4",
+        "note": "The best-of-both-worlds guarantee uses varying losses and fixed unknown transitions, with gap and corruption expressed through a self-bounding condition on loss regret.",
+        "page": 8,
+        "paper": "jinhuangluobestworlds",
+        "where": "Theorem 4.1.2 and Section 2 (p. 2)"
+      }
+    ],
+    "related": [
+      "FRL-434",
+      "FRL-001"
+    ],
+    "revision": 1,
+    "setup": "Consider a layered tabular MDP with S states counted across all layers, A actions, H steps and a fixed initial state. Assume a unique nominal optimal deterministic Markov policy from that state among policies on valid state-stage pairs. Clean and perturbed rewards lie in [0,1/H]. Before each episode’s policy is chosen, the adversary can use past outcomes to select a reward mean and transition kernel for the episode, preserving the layer structure. The learner sees only the resulting trajectory. Let ℬ and ℬₜ send v to mean reward plus expected next-state v in the clean and episode-t models. The unreported Cᵃ is H times the sum over episodes of the largest absolute difference between ℬv and ℬₜv over state-action pairs and v taking values in [0,1].",
+    "status": "Open question",
+    "tex": "R_T\\le\\widetilde O\\!\\left(\\operatorname{poly}(H)\\left[\\min\\{G,\\sqrt{SAT}\\}+S^2A+SA C^{\\rm a}\\right]\\right)",
+    "title": "Can tabular RL keep local gap guarantees under unknown corruption?",
+    "topic": "Learning theory",
+    "where": "Section 1, paragraph on tabular gap guarantees, and Section 7 (p. 16)",
+    "year": 2021
+  },
+  "source_versions": {
+    "jinhuangluobestworlds": "2021-12",
+    "lykouriscorrupt": "2023-11-01",
+    "simchowitzjamiesongaps": "2019-12",
+    "weirobustselection": "2022-03"
+  },
+  "sources": {
+    "jinhuangluobestworlds": {
+      "authors": [
+        "Tiancheng Jin",
+        "Longbo Huang",
+        "Haipeng Luo"
+      ],
+      "edition": "NeurIPS 2021 proceedings",
+      "pages": 12,
+      "sha256": "72c81974882efd150d573c873014fa723944acec5002d4867e4c62e9667f0947",
+      "title": "The best of both worlds: stochastic and adversarial episodic MDPs with unknown transition",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2021/file/abb9d15b3293a96a3ea116867b2b16d5-Paper.pdf",
+      "year": 2021
+    },
+    "lykouriscorrupt": {
+      "authors": [
+        "Thodoris Lykouris",
+        "Max Simchowitz",
+        "Aleksandrs Slivkins",
+        "Wen Sun"
+      ],
+      "edition": "arXiv 1911.08689v4",
+      "pages": 92,
+      "sha256": "3457fa3ebd4f4a231cffa8d2988b2898e5dc131273e117db23d8ff19677b9763",
+      "title": "Corruption-robust exploration in episodic reinforcement learning",
+      "url": "https://arxiv.org/pdf/1911.08689v4",
+      "year": 2023
+    },
+    "simchowitzjamiesongaps": {
+      "authors": [
+        "Max Simchowitz",
+        "Kevin Jamieson"
+      ],
+      "edition": "NeurIPS 2019 proceedings",
+      "pages": 10,
+      "sha256": "06332f6245b3737b93ec266e3f73b40b35f030791abbbb716a507f12297258eb",
+      "title": "Non-Asymptotic Gap-Dependent Regret Bounds for Tabular MDPs",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2019/file/10a5ab2db37feedfdeaab192ead4ac0e-Paper.pdf",
+      "year": 2019
+    },
+    "weirobustselection": {
+      "authors": [
+        "Chen-Yu Wei",
+        "Christoph Dann",
+        "Julian Zimmert"
+      ],
+      "edition": "ALT 2022 proceedings",
+      "pages": 54,
+      "sha256": "4eec32fb871482658b30abf985589837392676c481a1704e0a2d19e0b9066a57",
+      "title": "A Model Selection Approach for Corruption Robust Reinforcement Learning",
+      "url": "https://proceedings.mlr.press/v167/wei22a/wei22a.pdf",
+      "year": 2022
+    }
+  }
+}

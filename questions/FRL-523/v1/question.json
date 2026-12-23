@@ -1,0 +1,120 @@
+{
+  "edition": "2026.19",
+  "posed": "2026-07-03",
+  "question": {
+    "boundary": "The question concerns exact continuous Euclidean ascent for a fixed reward vector. Natural-gradient replicator flow, sampled updates and entropy-regularized updates have their own selection dynamics. Components can tie in training reward and still behave differently on a new task.",
+    "id": "FRL-523",
+    "lead": "Two behaviors can earn the same highest reward and still generalize differently. How does the starting mixture determine which behaviors retain weight after exact gradient training?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mfrac><msup><mi>e</mi><mrow><msub><mi>η</mi><mi>i</mi></msub><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></msup><mrow><munder><mo>∑</mo><mi>j</mi></munder><msup><mi>e</mi><mrow><msub><mi>η</mi><mi>j</mi></msub><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></msup></mrow></mfrac><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mover accent=\"true\"><mi>η</mi><mo>˙</mo></mover><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msub><mi mathvariant=\"normal\">∇</mi><mi>η</mi></msub><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>r</mi><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msup><mi>w</mi><mi mathvariant=\"normal\">∞</mi></msup><mo>=</mo><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>t</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mi>w</mi><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">w_i(t)=\\frac{e^{\\eta_i(t)}}{\\sum_j e^{\\eta_j(t)}},\\qquad \\dot\\eta(t)=\\nabla_\\eta\\sum_i r_iw_i(t),\\qquad w^\\infty=\\lim_{t\\to\\infty}w(t)</annotation></semantics></math>",
+    "meaning": "Characterize the limit for every admissible reward vector and finite initialization. The characterization should identify the optimal components with positive limiting weight and give their limiting masses. In the reciprocal coordinates of Remark A.5, determine which optimal components have exp(−ηᵢ(t)) tending to zero and which have positive limits.",
+    "page": 20,
+    "paper": "barzdukasmixtures",
+    "progress": [
+      {
+        "id": "FRL-523-E1",
+        "note": "Every suboptimal weight tends to zero. For two optimal components with different initial weights, the larger-to-smaller weight ratio is strictly increasing. The proposition leaves the limit of that ratio unspecified.",
+        "page": 4,
+        "paper": "barzdukasmixtures",
+        "where": "Proposition 2.1"
+      },
+      {
+        "id": "FRL-523-E2",
+        "note": "The bandit gradient inequality for nonunique optima uses the combined probability of all optimal actions. The resulting objective-value analysis leaves their individual limiting probabilities undetermined.",
+        "page": 13,
+        "paper": "gradient",
+        "where": "Lemma 3, equation (67), and §3.2.1 on p. 5"
+      },
+      {
+        "id": "FRL-523-E3",
+        "note": "The same deterministic bandit flow, up to a positive time scale, admits a cumulative-regret analysis from uniform weights. The theorem addresses aggregate reward shortfall.",
+        "page": 2,
+        "paper": "waltonbanditflow",
+        "where": "Theorem 1 and the softmax ODE on p. 1"
+      },
+      {
+        "id": "FRL-523-E4",
+        "note": "For discrete tabular softmax ascent with sufficient coverage, all state values converge to their optimal values under the stated step bound. Equal-valued policies can have different limiting action probabilities.",
+        "page": 17,
+        "paper": "agarwalpolicytheory",
+        "where": "Theorem 10"
+      }
+    ],
+    "related": [
+      "FRL-005",
+      "FRL-024",
+      "FRL-049",
+      "FRL-508"
+    ],
+    "revision": 1,
+    "setup": "Fix N ≥ 3 components with real expected rewards rᵢ that stay constant throughout training. Let S* be the set of components with the largest reward. Require at least two optimal components and at least one strictly suboptimal component. Start from arbitrary finite logits η(0) ∈ ℝᴺ, with one free logit per component. At time t the mixture weights w(t) are the softmax of η(t). The objective J is the weighted mean of the rewards. Use continuous-time ascent on the full Euclidean gradient of J in the logits, with no regularizer or sampling noise.",
+    "status": "Open question",
+    "tex": "w_i(t)=\\frac{e^{\\eta_i(t)}}{\\sum_j e^{\\eta_j(t)}},\\qquad \\dot\\eta(t)=\\nabla_\\eta\\sum_i r_iw_i(t),\\qquad w^\\infty=\\lim_{t\\to\\infty}w(t)",
+    "title": "Which tied actions keep positive probability under softmax gradient flow?",
+    "topic": "Optimization",
+    "where": "Appendix A.3, Remark A.5",
+    "year": 2026
+  },
+  "source_versions": {
+    "agarwalpolicytheory": "2021-02",
+    "barzdukasmixtures": "2026-07-03",
+    "gradient": "2022-06-02",
+    "waltonbanditflow": "2020-07-20"
+  },
+  "sources": {
+    "agarwalpolicytheory": {
+      "authors": [
+        "Alekh Agarwal",
+        "Sham M. Kakade",
+        "Jason D. Lee",
+        "Gaurav Mahajan"
+      ],
+      "edition": "JMLR 22(98)",
+      "pages": 76,
+      "sha256": "4200e3b5cc1f0849dab3cc50883d3ed98e24a8388a4b8852c0579be48bc458db",
+      "title": "On the Theory of Policy Gradient Methods: Optimality, Approximation, and Distribution Shift",
+      "url": "https://jmlr.org/papers/volume22/19-736/19-736.pdf",
+      "year": 2021
+    },
+    "barzdukasmixtures": {
+      "authors": [
+        "Jou Barzdukas",
+        "Jack Peck",
+        "Julian Schulz",
+        "Paulius Rauba",
+        "Steven Basart",
+        "Lennie Wells"
+      ],
+      "edition": "arXiv 2607.03478v1",
+      "pages": 27,
+      "sha256": "ee62830fa6268c3157febb79a5d7206a7a3ed16c263c752e58aaaaa7b5570810",
+      "title": "Demonstrating Generalization Failures via Mixtures of Conditional Policies",
+      "url": "https://arxiv.org/pdf/2607.03478v1",
+      "year": 2026
+    },
+    "gradient": {
+      "authors": [
+        "Jincheng Mei",
+        "Chenjun Xiao",
+        "Csaba Szepesvári",
+        "Dale Schuurmans"
+      ],
+      "edition": "arXiv 2005.06392v3",
+      "pages": 65,
+      "sha256": "5afa9725299089f7aa087d0c7448d67249ae55a4195154c9d0211a128fcd6f54",
+      "title": "On the Global Convergence Rates of Softmax Policy Gradient Methods",
+      "url": "https://arxiv.org/pdf/2005.06392v3",
+      "year": 2020
+    },
+    "waltonbanditflow": {
+      "authors": [
+        "Neil Walton"
+      ],
+      "edition": "arXiv 2007.10297v1",
+      "pages": 4,
+      "sha256": "81b0aa1b5cbf8e969b89a119fe5e4b5d5b01cfdd062f2d03469424a32066ad60",
+      "title": "A Short Note on Soft-max and Policy Gradients in Bandits Problems",
+      "url": "https://arxiv.org/pdf/2007.10297v1",
+      "year": 2020
+    }
+  }
+}

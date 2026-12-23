@@ -1,0 +1,121 @@
+{
+  "context": {
+    "label": "Original formulation · October 2021 preprint, p. 3",
+    "url": "https://arxiv.org/pdf/2110.03580v1#page=3"
+  },
+  "edition": "2026.19",
+  "posed": "2021-10-07",
+  "question": {
+    "boundary": "The guarantee should be uniform over the timing of corruption. Both rewards and transitions can change, and the episode charge measures their joint effect on all bounded next-state values.",
+    "id": "FRL-516",
+    "lead": "A small Bellman-eluder dimension can make online reinforcement learning tractable even when its value class has large ordinary eluder dimension. Can that structural advantage survive a few episodes with large corruptions?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>T</mi></msub><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>H</mi><mo separator=\"true\">,</mo><mn>1</mn><mo>+</mo><msub><mi>d</mi><mrow><mi mathvariant=\"normal\">B</mi><mi mathvariant=\"normal\">E</mi></mrow></msub><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">(</mo><msqrt><mi>T</mi></msqrt><mo>+</mo><msup><mi>C</mi><mi mathvariant=\"normal\">a</mi></msup><mo stretchy=\"false\">)</mo><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">R_T\\le\\widetilde O\\!\\left(\\operatorname{poly}(H,1+d_{\\rm BE})(\\sqrt T+C^{\\rm a})\\right)</annotation></semantics></math>",
+    "meaning": "Can a learner given T and a confidence level δ achieve this bound with probability at least 1−δ? For each episode subtract the chosen policy’s value from the optimal value, both in the clean MDP from its fixed start. R_T sums these differences. Here d_BE is the Q-type Bellman-eluder dimension of the clean Bellman residual class at scale T⁻¹ᐟ². As in the clean GOLF theorem, take the smaller dimension for point masses and for clean state-action visitation laws of greedy policies induced by F, using a fixed known tie rule. The displayed comparison specifies the finite-class, fixed-start version with polynomial overhead in the horizon and dimension and logarithmic overhead in the class size and confidence.",
+    "page": 4,
+    "paper": "weirobustselection",
+    "progress": [
+      {
+        "id": "FRL-516-E1",
+        "note": "Clean GOLF attains square-root regret at scale T⁻¹ᐟ² under realizability and generalized completeness.",
+        "page": 9,
+        "paper": "bellmaneluder",
+        "where": "Theorem 15 and Definition 8 (p. 6)"
+      },
+      {
+        "id": "FRL-516-E2",
+        "note": "COBE with Robust GOLF handles unknown corruption with a penalty tied to √(T times the sum of squared episode charges), which can exceed their simple sum.",
+        "page": 54,
+        "paper": "weirobustselection",
+        "where": "Theorem 45, Appendix G.5"
+      },
+      {
+        "id": "FRL-516-E3",
+        "note": "Theorem 4.2 gives additive corruption using ordinary eluder dimension and the paper’s Bellman completeness assumptions. Section 4.3 applies COBE to remove the budget input for a weak adversary. Appendix A explains why low Bellman-eluder dimension alone does not imply the needed complexity bound.",
+        "page": 7,
+        "paper": "yenonlinearcorruption",
+        "where": "Theorem 4.2, Section 4.3 and Appendix A (pp. 7–8, 11)"
+      },
+      {
+        "id": "FRL-516-E4",
+        "note": "A model-based guarantee with a supplied budget cap gives additive dependence on transition corruption. It assumes known rewards and low model-eluder dimension for a supplied transition class.",
+        "page": 6,
+        "paper": "yemodelcorruption",
+        "where": "Theorem 4.1 and Section 2 (p. 2)"
+      }
+    ],
+    "related": [
+      "FRL-108",
+      "FRL-001"
+    ],
+    "revision": 1,
+    "setup": "Start each of T episodes in the same state of a layered, horizon-H MDP. From the past, an adversary chooses the current mean reward and transition kernel before the learner selects its episode policy. Clean and observed rewards lie in [0,1/H]. The learner receives the resulting trajectory and a finite stagewise Q-function class F with outputs in [0,1]. It contains the clean optimal Q-function and is closed under clean Bellman optimality backups from the next stage. Let ℬ and ℬₜ map a bounded next-state value v to mean reward plus expected v under the clean and episode-t models. The charge cₜ is H times the supremum of the absolute difference between ℬv and ℬₜv over state-action pairs and v taking values in [0,1]. Write Cᵃ for the sum of these charges. The learner receives no corruption bound.",
+    "status": "Open question",
+    "tex": "R_T\\le\\widetilde O\\!\\left(\\operatorname{poly}(H,1+d_{\\rm BE})(\\sqrt T+C^{\\rm a})\\right)",
+    "title": "Can low Bellman–Eluder dimension give regret linear in total corruption?",
+    "topic": "Learning theory",
+    "where": "Section 1, final open question before Section 2",
+    "year": 2021
+  },
+  "source_versions": {
+    "bellmaneluder": "2021-12",
+    "weirobustselection": "2022-03",
+    "yemodelcorruption": "2024-07",
+    "yenonlinearcorruption": "2023-07"
+  },
+  "sources": {
+    "bellmaneluder": {
+      "authors": [
+        "Chi Jin",
+        "Qinghua Liu",
+        "Sobhan Miryoosefi"
+      ],
+      "edition": "NeurIPS 2021 proceedings",
+      "pages": 13,
+      "sha256": "f7e16e6c7f5bed2f9f4138872117918de8b403a69a6738997c30bc2f5dab6931",
+      "title": "Bellman Eluder Dimension: New Rich Classes of RL Problems, and Sample-Efficient Algorithms",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2021/file/6f5e4e86a87220e5d361ad82f1ebc335-Paper.pdf",
+      "year": 2021
+    },
+    "weirobustselection": {
+      "authors": [
+        "Chen-Yu Wei",
+        "Christoph Dann",
+        "Julian Zimmert"
+      ],
+      "edition": "ALT 2022 proceedings",
+      "pages": 54,
+      "sha256": "4eec32fb871482658b30abf985589837392676c481a1704e0a2d19e0b9066a57",
+      "title": "A Model Selection Approach for Corruption Robust Reinforcement Learning",
+      "url": "https://proceedings.mlr.press/v167/wei22a/wei22a.pdf",
+      "year": 2022
+    },
+    "yemodelcorruption": {
+      "authors": [
+        "Chenlu Ye",
+        "Jiafan He",
+        "Quanquan Gu",
+        "Tong Zhang"
+      ],
+      "edition": "ICML 2024 proceedings",
+      "pages": 36,
+      "sha256": "62349e528c62d1f302fe806157e27aea616016bfc8be7f251afb91f2d77bef42",
+      "title": "Towards Robust Model-Based Reinforcement Learning Against Adversarial Corruption",
+      "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/ye24a/ye24a.pdf",
+      "year": 2024
+    },
+    "yenonlinearcorruption": {
+      "authors": [
+        "Chenlu Ye",
+        "Wei Xiong",
+        "Quanquan Gu",
+        "Tong Zhang"
+      ],
+      "edition": "ICML 2023 proceedings",
+      "pages": 30,
+      "sha256": "9db03ba6386fd7517f6bf601351a6c1f69503c22a8d969bfd6e336fbae6652f3",
+      "title": "Corruption-Robust Algorithms with Uncertainty Weighting for Nonlinear Contextual Bandits and Markov Decision Processes",
+      "url": "https://proceedings.mlr.press/v202/ye23d/ye23d.pdf",
+      "year": 2023
+    }
+  }
+}

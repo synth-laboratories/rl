@@ -1,0 +1,96 @@
+{
+  "edition": "2026.19",
+  "posed": "2026-04",
+  "question": {
+    "boundary": "Comparisons are hard constraints and expert tolerances are supplied. Forward exploration starts at each environment’s fixed start state. The guarantee covers the numerical value difference and ambiguity radius at the stated tolerance.",
+    "id": "FRL-511",
+    "lead": "If several rewards agree with all the feedback, they can still disagree about which policy is better. Can a learner estimate the value difference and its unavoidable ambiguity with data and computation that depend on feature dimension?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>I</mi><mo>=</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>∈</mo><mi mathvariant=\"double-struck\">R</mi></mrow></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>r</mi><mo>∈</mo><mi>R</mi></mrow></munder><mi mathvariant=\"normal\">∣</mi><mi>x</mi><mo>−</mo><mi mathvariant=\"normal\">Δ</mi><mo stretchy=\"false\">(</mo><mi>r</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">∣</mi><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi mathvariant=\"normal\">∣</mi><mover accent=\"true\"><mi>I</mi><mo>^</mo></mover><mo>−</mo><mi>I</mi><mi mathvariant=\"normal\">∣</mi><mo>≤</mo><mi>ϵ</mi><mo separator=\"true\">,</mo><mspace width=\"1em\"/><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>r</mi><mo>∈</mo><mi>R</mi></mrow></munder><mi mathvariant=\"normal\">∣</mi><mover accent=\"true\"><mi>x</mi><mo>^</mo></mover><mo>−</mo><mi mathvariant=\"normal\">Δ</mi><mo stretchy=\"false\">(</mo><mi>r</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">∣</mi><mo>≤</mo><mi>I</mi><mo>+</mo><mi>ϵ</mi></mrow><annotation encoding=\"application/x-tex\">I=\\inf_{x\\in\\mathbb R}\\sup_{r\\in R}|x-\\Delta(r)|,\\quad |\\hat I-I|\\le\\epsilon,\\quad\\sup_{r\\in R}|\\hat x-\\Delta(r)|\\le I+\\epsilon</annotation></semantics></math>",
+    "meaning": "Can a learner produce x̂ and Î satisfying both inequalities simultaneously with probability at least 1−δ? The total number of trajectories, counting both supplied batches and new episodes, and the running time should be polynomial in d, A, H, 1/ξ, 1/ε, log(1/δ) and the number of feedback items, independently of the number of states. Count arithmetic operations and pointwise feature evaluations at unit cost. This specializes the authors’ extension to arbitrary finite state spaces, stagewise unit-ball reward coefficients and a supplied slack lower bound.",
+    "page": 33,
+    "paper": "robustpartialrewards",
+    "progress": [
+      {
+        "id": "FRL-511-E1",
+        "note": "In a tabular MDP the theorem bounds the error for the latent reward and for the ambiguity radius. Its proof also controls the maximum loss over all compatible rewards. The trajectory and iteration bounds depend on the number of states.",
+        "page": 26,
+        "paper": "robustpartialrewards",
+        "where": "Proof of Theorem 5.3, pp. 25–26, with Assumption 5.1 and statement on p. 8"
+      },
+      {
+        "id": "FRL-511-E2",
+        "note": "Reward-free exploration yields a planning procedure that returns a near-optimal policy for any supplied linear reward, with state-size-independent sample complexity. The robust preference objective ranges over rewards satisfying joint feedback constraints and evaluates two fixed policies.",
+        "page": 4,
+        "paper": "inverselinear",
+        "where": "Definition 3.1 and Theorem 1 on pp. 4–5"
+      },
+      {
+        "id": "FRL-511-E3",
+        "note": "In online linear MDPs, the authors estimate expert optimality gaps for a class of supplied linear rewards. Here the learner estimates a worst-case error and a value difference over all rewards consistent with several types of feedback.",
+        "page": 22,
+        "paper": "inversefinal",
+        "where": "Theorem 4 on pp. 22–23"
+      }
+    ],
+    "related": [
+      "FRL-036",
+      "FRL-119",
+      "FRL-269"
+    ],
+    "revision": 1,
+    "setup": "Consider finite-horizon MDPs with H stages, a common finite state space, A actions and a known feature map φ into the d-dimensional Euclidean unit ball. For each environment and stage, the transition law at a state–action pair is the inner product of φ with an unknown vector of signed measures. The vector of their total variation masses has Euclidean norm at most √d. The common reward is linear in φ, with a coefficient vector in the Euclidean unit ball at each stage. Feedback gives weak inequalities between undiscounted cumulative returns of pairs of recorded trajectories, between expected returns of pairs of policies, or on an expert’s gap. For each expert item i, the optimal expected return minus the expert’s expected return must be at most a supplied tᵢ in [0,H]. Both returns use the same start and environment. Each item specifies its environment and each environment has a fixed start state. Let R denote the set of rewards consistent with all inequalities. One reward satisfies all inequalities simultaneously with slack at least ξ for a supplied positive ξ. The target is the difference Δ(r) between the expected cumulative returns of two designated policies under reward r in one target environment. The learner gets independent trajectory batches from the designated, compared and expert policies in their respective environments. These policies and the transition laws are unknown. It can also collect new trajectories from the start state of any environment by choosing its own actions.",
+    "status": "Open question",
+    "tex": "I=\\inf_{x\\in\\mathbb R}\\sup_{r\\in R}|x-\\Delta(r)|,\\quad |\\hat I-I|\\le\\epsilon,\\quad\\sup_{r\\in R}|\\hat x-\\Delta(r)|\\le I+\\epsilon",
+    "title": "Can robust policy comparison scale with feature dimension?",
+    "topic": "Imitation learning",
+    "where": "Appendix E.5, extension to continuous environments",
+    "year": 2026
+  },
+  "source_versions": {
+    "inversefinal": "2026-11",
+    "inverselinear": "2022-07",
+    "robustpartialrewards": "2026-04"
+  },
+  "sources": {
+    "inversefinal": {
+      "authors": [
+        "Filippo Lazzati",
+        "Mirco Mutti",
+        "Alberto Maria Metelli"
+      ],
+      "edition": "JMLR 27, 2026",
+      "pages": 50,
+      "sha256": "0ae6e334a517a28d1b9ab97838cc34da8fe9947dede5c91be5c5d981762dabcb",
+      "title": "Reward Compatibility: A Framework for Inverse RL",
+      "url": "https://www.jmlr.org/papers/volume27/25-0105/25-0105.pdf",
+      "year": 2026
+    },
+    "inverselinear": {
+      "authors": [
+        "Andrew Wagenmaker",
+        "Yifang Chen",
+        "Max Simchowitz",
+        "Simon S. Du",
+        "Kevin Jamieson"
+      ],
+      "edition": "ICML 2022",
+      "pages": 27,
+      "sha256": "d1b8e1338e860e82a0c37642fdd6504d6af64336e3c23d139b66cf6730cb9d65",
+      "title": "Reward-Free RL is No Harder Than Reward-Aware RL in Linear Markov Decision Processes",
+      "url": "https://proceedings.mlr.press/v162/wagenmaker22b/wagenmaker22b.pdf",
+      "year": 2022
+    },
+    "robustpartialrewards": {
+      "authors": [
+        "Filippo Lazzati",
+        "Alberto Maria Metelli"
+      ],
+      "edition": "ICLR 2026",
+      "pages": 38,
+      "sha256": "a2979cf2c4c20b687c8aac7e4768b84916c907f18f8a8f1e071eb9e4f44899c7",
+      "title": "Robustness in the Face of Partial Identifiability in Reward Learning",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/af179b3066cae40d9e57241a75b9db2c-Paper-Conference.pdf",
+      "year": 2026
+    }
+  }
+}

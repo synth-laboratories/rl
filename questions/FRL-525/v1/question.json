@@ -1,0 +1,95 @@
+{
+  "context": {
+    "label": "Original formulation · June 2024 preprint, p. 6",
+    "url": "https://arxiv.org/pdf/2406.00551v1#page=6"
+  },
+  "edition": "2026.19",
+  "posed": "2024-06-01",
+  "question": {
+    "boundary": "The model has no transfers or access to true contexts, apart from their indirect effect on the selected arm’s reward. The exact incentive test is unilateral Nash at the truthful profile and allows other equilibria. Taking the worst equilibrium for regret is a distinct requirement. The explicit known-parameter, independent-noise and stated history conventions specialize the original question. The authors conjecture an incompatibility. A loss of incentives in the unknown-parameter setting alone would leave this specialization unsettled.",
+    "id": "FRL-525",
+    "lead": "A recommender sees a seller’s reported features and learns its true value only through noisy outcomes. Can it learn to make good recommendations and make honest reports an exact equilibrium?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mi>σ</mi><mo>⋆</mo></msup><mo>∈</mo><mi mathvariant=\"normal\">NE</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><msub><mi>M</mi><mi>T</mi></msub><mo stretchy=\"false\">)</mo><mspace width=\"1em\"/><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">d</mi></mrow><mspace width=\"1em\"/><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>σ</mi><mo>∈</mo><mi mathvariant=\"normal\">NE</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><msub><mi>M</mi><mi>T</mi></msub><mo stretchy=\"false\">)</mo></mrow></munder><msub><mi>R</mi><mi>T</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>M</mi><mi>T</mi></msub><mo separator=\"true\">,</mo><mi>σ</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>o</mi><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\sigma^\\star\\in\\operatorname{NE}(M_T)\\quad\\mathrm{and}\\quad\\sup_{\\sigma\\in\\operatorname{NE}(M_T)}R_T(M_T,\\sigma)=o(T)</annotation></semantics></math>",
+    "meaning": "Is there a family of mechanisms M_T for which honest reporting by every arm is a Nash equilibrium and worst-equilibrium expected regret is sublinear, uniformly over the model with K, d, Δ and the noise bound fixed? Honest reporting means reporting the true vector at every decision. For Nash equilibrium, fix the other arms’ entire reporting strategies and allow one arm any admissible history-dependent unilateral deviation. Regret R_T compares the cumulative clean means of the selected arms with the sum of the largest true mean in each round. This version isolates the authors’ noisy case with a known reward parameter and uses their all-equilibrium regret criterion.",
+    "page": 5,
+    "paper": "strategiccontexts",
+    "progress": [
+      {
+        "id": "FRL-525-E1",
+        "note": "When rewards are noiseless and θ* is known, the proposed mechanism makes truthfulness weakly dominant and attains regret at most K+1 at every Nash equilibrium.",
+        "page": 14,
+        "paper": "strategiccontexts",
+        "where": "Appendix A, Lemma A.1"
+      },
+      {
+        "id": "FRL-525-E2",
+        "note": "With known θ* and noisy rewards, the Greedy Grim Trigger Mechanism has an approximate truthful equilibrium under the assumption that reported means are at least the true means. The permitted unilateral gain scales with the horizon.",
+        "page": 6,
+        "paper": "strategiccontexts",
+        "where": "Theorem 4.1 and Assumption 1"
+      },
+      {
+        "id": "FRL-525-E3",
+        "note": "The main mechanism establishes an approximate truthful equilibrium with unknown θ* under its optimistic-value reporting assumption.",
+        "page": 9,
+        "paper": "strategiccontexts",
+        "where": "Theorem 5.1"
+      },
+      {
+        "id": "FRL-525-E4",
+        "note": "The revised COBRA result permits a positive unilateral gain and restricts the deviations covered by its guarantee to over-reporting with valid optimism and no elimination of a truthful arm.",
+        "page": 10,
+        "paper": "cobravtwo",
+        "where": "Theorem 4 and Definition 3 (p. 4)"
+      }
+    ],
+    "related": [
+      "FRL-526",
+      "FRL-257"
+    ],
+    "revision": 1,
+    "setup": "There are K strategic arms and T rounds. Nature supplies an arbitrary sequence of true context vectors x*ₜ,ᵢ in the Euclidean unit ball of ℝᵈ. At each round each arm privately observes its current vector and reports a vector xₜ,ᵢ in the same ball. The learner publicly commits to its algorithm before play. It receives all current reports, then selects one arm iₜ and observes only its reward ⟨θ*,x*ₜ,ᵢₜ⟩ plus centered sub-Gaussian noise. Reports leave the reward law unchanged. In each round the largest and smallest true means differ by at most one, and each positive gap from the best true mean is at least a fixed Δ. Each arm’s randomized report may depend on its own history, past public selections and rewards, and θ*. Its utility is its expected number of selections over the horizon. Give θ* to the learner as well. Use independent centered noise with a known sub-Gaussian bound and unknown law, and require the guarantee uniformly over admissible noise laws with positive variance.",
+    "status": "Open question",
+    "tex": "\\sigma^\\star\\in\\operatorname{NE}(M_T)\\quad\\mathrm{and}\\quad\\sup_{\\sigma\\in\\operatorname{NE}(M_T)}R_T(M_T,\\sigma)=o(T)",
+    "title": "Can exact truthfulness coexist with low regret under noisy rewards?",
+    "topic": "Learning theory",
+    "where": "End of Section 3.3 and Appendix A (pp. 14–15)",
+    "year": 2024
+  },
+  "source_versions": {
+    "cobravtwo": "2026-12-01",
+    "strategiccontexts": "2024-12"
+  },
+  "sources": {
+    "cobravtwo": {
+      "authors": [
+        "Arun Verma",
+        "Indrajit Saha",
+        "Aadirupa Saha",
+        "Daniela Rus",
+        "Makoto Yokoo",
+        "Bryan Kian Hsiang Low"
+      ],
+      "edition": "arXiv 2505.23720v2",
+      "pages": 44,
+      "sha256": "06be78ad2739ba5ef6e62074df9761d9b3fb616ab3da97728da0b21245a8d969",
+      "title": "COBRA: Contextual Bandit Algorithm for Ensuring Truthful Strategic Agents",
+      "url": "https://arxiv.org/pdf/2505.23720v2",
+      "year": 2026
+    },
+    "strategiccontexts": {
+      "authors": [
+        "Thomas Kleine Buening",
+        "Aadirupa Saha",
+        "Christos Dimitrakakis",
+        "Haifeng Xu"
+      ],
+      "edition": "NeurIPS 2024 proceedings",
+      "pages": 38,
+      "sha256": "116c1fa55481adc3cd9eedba63e598fd0238ec596fd0a0a3bfc80a9a678812f6",
+      "title": "Strategic Linear Contextual Bandits",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/d390199c28b467315b454789b6584f19-Paper-Conference.pdf",
+      "year": 2024
+    }
+  }
+}

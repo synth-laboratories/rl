@@ -1,0 +1,96 @@
+{
+  "context": {
+    "label": "Original formulation · May 2026 preprint, Question 1, p. 5",
+    "url": "https://arxiv.org/pdf/2605.15960v1#page=5"
+  },
+  "edition": "2026.19",
+  "posed": "2026-05-15",
+  "question": {
+    "boundary": "Both kernels are free to vary. The reward stays fixed. A bound on the size of a possible reversal or a test for one supplied pair of kernels answers a different question.",
+    "id": "FRL-508",
+    "lead": "A planner chooses from a fixed list of policies. Can replacing the world model break a tie without ever making the planner strictly prefer a policy that the other model ranks lower?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi mathvariant=\"normal\">Δ</mi><mi>P</mi></msub><mo stretchy=\"false\">(</mo><mi>π</mi><mo separator=\"true\">,</mo><mi>σ</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><msub><mi mathvariant=\"normal\">Δ</mi><mi>Q</mi></msub><mo stretchy=\"false\">(</mo><mi>π</mi><mo separator=\"true\">,</mo><mi>σ</mi><mo stretchy=\"false\">)</mo><mo>≥</mo><mn>0</mn><mspace width=\"1em\"/><mtext>for all </mtext><mi>π</mi><mo separator=\"true\">,</mo><mi>σ</mi><mo>∈</mo><mi mathvariant=\"normal\">Π</mi></mrow><annotation encoding=\"application/x-tex\">\\Delta_P(\\pi,\\sigma)\\,\\Delta_Q(\\pi,\\sigma)\\ge 0\\quad\\text{for all }\\pi,\\sigma\\in\\Pi</annotation></semantics></math>",
+    "meaning": "Give necessary and sufficient structural conditions on the fixed task and policy set for two kernels P and Q to satisfy the displayed inequalities, with both return functions nonconstant on Π and with different weak orderings. In particular, some pair must tie under exactly one kernel. The authors seek a closed-form criterion in terms of the task and the policies.",
+    "page": 5,
+    "paper": "exploitablemodels",
+    "progress": [
+      {
+        "id": "FRL-508-E1",
+        "note": "Skalse and colleagues vary the reward while holding the dynamics fixed. They separate policy classes containing an open set from finite lists. The finite-list statement needs the geometric qualification below.",
+        "page": 6,
+        "paper": "hackorder",
+        "where": "Theorem 1 and Theorem 2 on p. 7"
+      },
+      {
+        "id": "FRL-508-E2",
+        "note": "With one fixed kernel, collinear discounted visit counts preclude a nonconstant pair of rewards with different rankings and no strict reversal. Noncollinearity restores the finite-set reward result.",
+        "page": 5,
+        "paper": "exploitablemodels",
+        "where": "Proposition 2 and corrected Theorem S2 on p. 3"
+      },
+      {
+        "id": "FRL-508-E3",
+        "note": "In a two-state task the visit counts are noncollinear under every kernel. All kernels still rank the same three policies in the same order.",
+        "page": 14,
+        "paper": "exploitablemodels",
+        "where": "Appendix B, Counterexample 2"
+      },
+      {
+        "id": "FRL-508-E4",
+        "note": "If the policy set contains an open subset, two nonconstant return functions with different orders must reverse a strict comparison. The finite-list case falls outside this corollary.",
+        "page": 7,
+        "paper": "exploitablemodels",
+        "where": "Corollary 1"
+      }
+    ],
+    "related": [
+      "FRL-120",
+      "FRL-148",
+      "FRL-156",
+      "FRL-295"
+    ],
+    "revision": 1,
+    "setup": "Fix a finite state set, a finite action set with at least two actions, an initial distribution, a real reward for each state and action, and a discount γ in [0,1). Fix a finite set Π of stationary randomized policies. Each candidate transition kernel must make every state reachable from the initial distribution under some choice of actions. For kernel P write J_P(π) for the expected discounted sum of rewards under π and Δ_P(π,σ)=J_P(π)−J_P(σ).",
+    "status": "Open question",
+    "tex": "\\Delta_P(\\pi,\\sigma)\\,\\Delta_Q(\\pi,\\sigma)\\ge 0\\quad\\text{for all }\\pi,\\sigma\\in\\Pi",
+    "title": "When can a new world model break ties without reversing a ranking?",
+    "topic": "Planning",
+    "where": "Section 3.2.2, Open Question 1",
+    "year": 2026
+  },
+  "source_versions": {
+    "exploitablemodels": "2026-11-07",
+    "hackorder": "2025-03-05"
+  },
+  "sources": {
+    "exploitablemodels": {
+      "authors": [
+        "Logan Mondal Bhamidipaty",
+        "Esmeralda S. Whitammer",
+        "David Abel",
+        "Mykel J. Kochenderfer",
+        "Subramanian Ramamoorthy"
+      ],
+      "edition": "arXiv 2605.15960v3",
+      "pages": 18,
+      "sha256": "5ba0da6beda9cd9fbce907eeea71b7ba9d05b3892e4ebc6398ebec6b7c793c78",
+      "title": "Imperfect World Models are Exploitable",
+      "url": "https://arxiv.org/pdf/2605.15960v3",
+      "year": 2026
+    },
+    "hackorder": {
+      "authors": [
+        "Joar Skalse",
+        "Nikolaus H. R. Howe",
+        "Dmitrii Krasheninnikov",
+        "David Krueger"
+      ],
+      "edition": "arXiv 2209.13085v2",
+      "pages": 23,
+      "sha256": "d9a8567f6d5bc9fa23754b93391b02aac7750c29240b86a89c5248b048cbe8fc",
+      "title": "Defining and Characterizing Reward Hacking",
+      "url": "https://arxiv.org/pdf/2209.13085v2",
+      "year": 2025
+    }
+  }
+}
