@@ -1,0 +1,71 @@
+{
+  "context": {
+    "label": "Earlier high-probability question · May 2026 preprint, p. 10",
+    "url": "https://arxiv.org/pdf/2605.23362v1#page=10"
+  },
+  "edition": "2026.21",
+  "posed": "2026-11-06",
+  "question": {
+    "boundary": "This is a global minimax version of the joint confidence question in the November revision. It fixes the variance array and compares all bounded laws having those variances and common query means. The May preprint already asked for a matching high-probability lower bound. A fixed allocation for vector observations changes the sampling problem.",
+    "id": "FRL-560",
+    "lead": "Judges can have different prices and different precision on each response. When evaluations share a fixed budget, how does high confidence change the best attainable estimate of the full score vector?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>Q</mi><mrow><mi>p</mi><mo separator=\"true\">,</mo><mi>δ</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>B</mi><mo separator=\"true\">,</mo><mi>σ</mi><mo separator=\"true\">,</mo><mi>c</mi><mo separator=\"true\">,</mo><mi>R</mi><mo stretchy=\"false\">)</mo><mo>=</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi mathvariant=\"script\">A</mi><mo>:</mo><mtext> </mtext><mrow><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">t</mi></mrow><mo>≤</mo><mi>B</mi></mrow></munder><mtext>  </mtext><mi>inf</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence=\"true\">{</mo><mi>r</mi><mo>≥</mo><mn>0</mn><mo>:</mo><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>P</mi><mo>∈</mo><mi mathvariant=\"script\">P</mi><mo stretchy=\"false\">(</mo><mi>σ</mi><mo separator=\"true\">,</mo><mi>R</mi><mo stretchy=\"false\">)</mo></mrow></munder><munder><mrow><mi>Pr</mi><mo>⁡</mo></mrow><mrow><mi>P</mi><mo separator=\"true\">,</mo><mi mathvariant=\"script\">A</mi></mrow></munder><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi mathvariant=\"normal\">∥</mi><mover accent=\"true\"><mi>s</mi><mo stretchy=\"true\">^</mo></mover><mo>−</mo><mi>s</mi><mo stretchy=\"false\">(</mo><mi>P</mi><mo stretchy=\"false\">)</mo><msub><mi mathvariant=\"normal\">∥</mi><mi>p</mi></msub><mo>&gt;</mo><mi>r</mi><mo fence=\"true\">)</mo></mrow><mo>≤</mo><mi>δ</mi><mo fence=\"true\">}</mo></mrow></mrow><annotation encoding=\"application/x-tex\">Q_{p,\\delta}(B,\\sigma,c,R)=\\inf_{\\mathcal A:\\,\\mathrm{cost}\\le B}\\;\\inf\\!\\left\\{r\\ge 0:\\sup_{P\\in\\mathcal P(\\sigma,R)}\\Pr_{P,\\mathcal A}\\!\\left(\\|\\widehat s-s(P)\\|_p&gt;r\\right)\\le\\delta\\right\\}</annotation></semantics></math>",
+    "meaning": "Give matching upper and lower bounds with constants uniform in K, J, p, δ, R, costs and variances. Specify an explicit nonempty large-budget range, including any restrictions on confidence and integer sample counts. Allow the dimension, p and log(1/δ) to vary with B. What dependence on the price and variance of each judge is necessary throughout that range?",
+    "page": 9,
+    "paper": "multijudgequantiles",
+    "progress": [
+      {
+        "id": "FRL-560-E1",
+        "note": "For inverse-variance weighting, the leading upper bound uses the smallest cost–variance product for each query and a factor √log(2K/δ). The optimization allows fractional allocations. The bound for realized sample counts includes an allocation-dependent remainder from the bounded range.",
+        "page": 4,
+        "paper": "multijudgequantiles",
+        "where": "Proposition 3.1 and Theorem 3.2, with Proposition A.1 on p. 19"
+      },
+      {
+        "id": "FRL-560-E2",
+        "note": "For δ≤1/16 a local bound has a confidence logarithm with a different allocation functional for finite p. A second local bound recovers the leading variance dependence in expectation. Equation (12) and the following maximum-error case give constant-probability bounds under the local and budget conditions.",
+        "page": 7,
+        "paper": "multijudgequantiles",
+        "where": "Theorems 5.1–5.2 and §5.2, equation (12) on p. 8"
+      },
+      {
+        "id": "FRL-560-E3",
+        "note": "For p=2 and one equal-variance Gaussian judge, the confidence cost enters additively in squared error. Multiplying the full leading term by log(1/δ) can overstate that cost.",
+        "page": 9,
+        "paper": "multijudgequantiles",
+        "where": "Section 5.3, Gaussian example"
+      }
+    ],
+    "related": [
+      "FRL-518"
+    ],
+    "revision": 1,
+    "setup": "There are K queries and J judges. Each judge j costs a known cⱼ strictly above zero per evaluation. Asking judge j to score query k gives a conditionally fresh draw from a fixed law Pₖⱼ on [0,R] with mean sₖ, the same for all judges on that query, and variance σ²ₖⱼ. An algorithm receives K, J, R, the costs, the variance array σ², a budget B, a norm parameter p ∈ [1,∞], and confidence parameter δ ∈ (0,1/4]. It adaptively chooses query–judge pairs, stays within B on every sample path, and returns an estimate of the unknown vector s(P). For a fixed variance array with each σ²ₖⱼ positive and at most R²/8, let the model class consist of all such collections of bounded laws with those variances and common query means.",
+    "status": "Open question",
+    "tex": "Q_{p,\\delta}(B,\\sigma,c,R)=\\inf_{\\mathcal A:\\,\\mathrm{cost}\\le B}\\;\\inf\\!\\left\\{r\\ge 0:\\sup_{P\\in\\mathcal P(\\sigma,R)}\\Pr_{P,\\mathcal A}\\!\\left(\\|\\widehat s-s(P)\\|_p>r\\right)\\le\\delta\\right\\}",
+    "title": "What is the sharp confidence cost of estimating scores with several noisy judges?",
+    "topic": "Learning theory",
+    "where": "Section 5.3, final paragraph, and Section 8 on p. 10",
+    "year": 2026
+  },
+  "source_versions": {
+    "multijudgequantiles": "2026-11-06"
+  },
+  "sources": {
+    "multijudgequantiles": {
+      "authors": [
+        "Junghyun Lee",
+        "Sanghwa Kim",
+        "Yassir Jedra",
+        "Alexandre Proutière",
+        "Se-Young Yun"
+      ],
+      "edition": "arXiv 2605.23362v2",
+      "pages": 55,
+      "sha256": "4e6d94c255cb46de9f8371ed8a317df96ec8e6e50fc2c2f4d86fcaf1a637b348",
+      "title": "Instance-Optimal Estimation with Multiple LLM Judges on a Budget",
+      "url": "https://arxiv.org/pdf/2605.23362v2",
+      "year": 2026
+    }
+  }
+}

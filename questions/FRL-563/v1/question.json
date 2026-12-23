@@ -1,0 +1,86 @@
+{
+  "context": {
+    "label": "First located quantitative formulation · October 2024 preprint, p. 14",
+    "url": "https://arxiv.org/pdf/2405.11204v2#page=14"
+  },
+  "edition": "2026.21",
+  "posed": "2024-10-14",
+  "question": {
+    "boundary": "Both actions incur regret under the clean utility. Errors may be concentrated on the most informative comparisons. This version gives the learner the cumulative budget bound and fixes a bound on the barrier parameter to match the geometry dependence in the cited upper bounds.",
+    "id": "FRL-563",
+    "lead": "A preference learner can handle errors that diminish at a known rate. With the same total error budget, a judge may instead make its largest errors on especially informative comparisons. Does the total budget alone still determine the additional regret?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>T</mi></msub><mo>=</mo><mi mathvariant=\"double-struck\">E</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">[</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><mrow><mo fence=\"true\">(</mo><mi>σ</mi><mo stretchy=\"false\">(</mo><mi>μ</mi><mo stretchy=\"false\">(</mo><msup><mi>a</mi><mo>⋆</mo></msup><mo stretchy=\"false\">)</mo><mo>−</mo><mi>μ</mi><mo stretchy=\"false\">(</mo><msub><mi>a</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo>+</mo><mi>σ</mi><mo stretchy=\"false\">(</mo><mi>μ</mi><mo stretchy=\"false\">(</mo><msup><mi>a</mi><mo>⋆</mo></msup><mo stretchy=\"false\">)</mo><mo>−</mo><mi>μ</mi><mo stretchy=\"false\">(</mo><msub><mi>b</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo>−</mo><mn>1</mn><mo fence=\"true\">)</mo></mrow><mo fence=\"true\">]</mo></mrow><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi>d</mi><msqrt><mi>T</mi></msqrt><mo>+</mo><mi>d</mi><mi>C</mi><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">R_T=\\mathbb E\\!\\left[\\sum_{t=1}^T\\left(\\sigma(\\mu(a^\\star)-\\mu(a_t))+\\sigma(\\mu(a^\\star)-\\mu(b_t))-1\\right)\\right]\\le\\widetilde O\\!\\left(d\\sqrt T+dC\\right)</annotation></semantics></math>",
+    "meaning": "Can one algorithm guarantee the displayed expected regret for every allowed instance and adversary? Keep constants uniform in d, T and C with fixed bounds on radius, barrier parameter and regularity. Suppress only logarithmic factors in d and T. Computation is unrestricted.",
+    "page": 10,
+    "paper": "chengcorruptionduel",
+    "progress": [
+      {
+        "id": "FRL-563-E1",
+        "note": "With a per-round decay envelope and a known exponent ρ, RoSMID attains order d max(√T,T^ρ) up to logarithms and constants that include the barrier parameter. The lower bounds match in the dimension and horizon ranges of the constructions.",
+        "page": 5,
+        "paper": "chengcorruptionduel",
+        "where": "Theorem 3.1, Theorem 4.1 on p. 6 and Lemma 4.2 on p. 7"
+      },
+      {
+        "id": "FRL-563-E2",
+        "note": "For total error of order at most T^ρ and sufficiently large T, the RoSMID bound at exponent q in [1/2,1) includes dT^q, √d T^((1−q)/2+ρ) and dT^ρ up to logarithms. The middle term can exceed the target even at q=1/2.",
+        "page": 9,
+        "paper": "chengcorruptionduel",
+        "where": "Section 4.1, Proposition 2"
+      },
+      {
+        "id": "FRL-563-E3",
+        "note": "With known d-dimensional features, linear utility and a supplied cap C on labels flipped after sampling, cumulative utility gaps of both actions are bounded with high probability by order (d√T+dC)/κ up to logs. Here κ lower bounds the link derivative. The error and regret measures both differ.",
+        "page": 6,
+        "paper": "dirobustduel",
+        "where": "Theorems 5.3–5.4 and the model in §3, p. 4"
+      }
+    ],
+    "related": [
+      "FRL-370",
+      "FRL-514",
+      "FRL-556"
+    ],
+    "revision": 1,
+    "setup": "In each of T rounds the learner picks aₜ and bₜ in a known compact convex A⊂ℝᵈ containing the origin, with nonempty interior and bounded radius. A self-concordant barrier on A with bounded parameter ν is supplied. The unknown fixed utility μ is twice differentiable, strongly concave, smooth and Lipschitz on A. Its maximizer is a⋆. The known smooth link σ maps ℝ to [0,1], satisfies σ(x)=1−σ(−x) and is concave for x≥0. On a specified interval containing all clean utility differences, its first derivative is bounded above and away from zero and its second derivative is bounded and Lipschitz. The learner knows T, the nonnegative budget C and the regularity bounds. An adversary may know μ and use the history and both current actions to choose a real cₜ before the comparison is sampled. The learner sees only a bit with conditional mean σ(μ(aₜ)−μ(bₜ)+cₜ). The sum of |cₜ| is at most C on every trajectory.",
+    "status": "Open question",
+    "tex": "R_T=\\mathbb E\\!\\left[\\sum_{t=1}^T\\left(\\sigma(\\mu(a^\\star)-\\mu(a_t))+\\sigma(\\mu(a^\\star)-\\mu(b_t))-1\\right)\\right]\\le\\widetilde O\\!\\left(d\\sqrt T+dC\\right)",
+    "title": "Can continuous dueling bandits limit the cost of arbitrary preference errors?",
+    "topic": "Learning theory",
+    "where": "Section 6, Conclusion, p. 10. Section 2, pp. 3–5, defines the comparison model and regret. Section 4.1, p. 9, gives the bound without a decay assumption.",
+    "year": 2024
+  },
+  "source_versions": {
+    "chengcorruptionduel": "2025-04",
+    "dirobustduel": "2025-07"
+  },
+  "sources": {
+    "chengcorruptionduel": {
+      "authors": [
+        "Yuwei Cheng",
+        "Fan Yao",
+        "Xuefeng Liu",
+        "Haifeng Xu"
+      ],
+      "edition": "ICLR 2025 proceedings",
+      "pages": 32,
+      "sha256": "01ea16fb3752f3d45ed175695217fe275dfe728034e3d154e3f1728c29adf1c6",
+      "title": "Learning from Imperfect Human Feedback: A Tale from Corruption-Robust Dueling",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/496b549556509bbb9770bf9d335c5800-Paper-Conference.pdf",
+      "year": 2025
+    },
+    "dirobustduel": {
+      "authors": [
+        "Qiwei Di",
+        "Jiafan He",
+        "Quanquan Gu"
+      ],
+      "edition": "ICML 2025 proceedings",
+      "pages": 33,
+      "sha256": "11f11581222ed5e4b6c8e0be03bfc9d0289bf10de034eca36f874a480b7613fa",
+      "title": "Nearly Optimal Algorithms for Contextual Dueling Bandits from Adversarial Feedback",
+      "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/di25a/di25a.pdf",
+      "year": 2025
+    }
+  }
+}

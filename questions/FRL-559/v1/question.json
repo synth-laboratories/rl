@@ -1,0 +1,126 @@
+{
+  "context": {
+    "label": "Original direction · March 2025 preprint, p. 15",
+    "url": "https://arxiv.org/pdf/2503.19856v1#page=15"
+  },
+  "edition": "2026.21",
+  "posed": "2025-03-25",
+  "question": {
+    "boundary": "The hard cap applies on every run. Admitted rounds must stay until release, even if the learner changes its tuning. Untracked rounds send no completion notices. The instance conditions are used only to evaluate the regret bound.",
+    "id": "FRL-559",
+    "lead": "A late report occupies space that could have gone to a more useful one. How much does a learner lose when it must commit to tracking each report before it knows the wait?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>T</mi></msub><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msup><mrow><mo fence=\"true\">(</mo><mfrac><mrow><mi>T</mi><mo stretchy=\"false\">(</mo><mi>D</mi><mo>+</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mi>K</mi></mrow><mi>C</mi></mfrac><mo fence=\"true\">)</mo></mrow><mrow><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>3</mn></mrow></msup><mo>+</mo><msqrt><mrow><mo stretchy=\"false\">(</mo><mi>D</mi><mo>+</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mi>log</mi><mo>⁡</mo><mi>K</mi></mrow></msqrt><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">R_T\\le\\widetilde O\\!\\left(\\left(\\frac{T(D+T)K}{C}\\right)^{1/3}+\\sqrt{(D+T)\\log K}\\right)</annotation></semantics></math>",
+    "meaning": "Can one algorithm with only K and C as inputs achieve this bound with universal constants and a fixed polylogarithmic factor in T and K, for each deterministic T≥3 and every prefix with dₜ≤T and C≤(D+T)/√(TK)? R_T is cumulative loss in expectation over all learner randomization, including admission, minus the loss of the best fixed arm in hindsight. This selects the finite-arm problem and the known-T,D rate and capacity range from the authors’ broader direction.",
+    "page": 15,
+    "paper": "delaycapacity",
+    "progress": [
+      {
+        "id": "FRL-559-E1",
+        "note": "With known T and D, the authors bound regret by 4[T(D+T)K/C]^(1/3)+2√((D+T) log K) in the displayed capacity range. Both quantities enter the tuning. The proceedings version gives this as Corollary 33 on p. 39.",
+        "page": 40,
+        "paper": "delaycapacity",
+        "where": "Corollary H.2, with Theorem H.1 on pp. 39–40"
+      },
+      {
+        "id": "FRL-559-E2",
+        "note": "A batching scheduler can instead use an advance upper bound on the largest delay. It has a regret term depending on that bound and assumes at least two slots.",
+        "page": 40,
+        "paper": "delaycapacity",
+        "where": "Corollary H.3, pp. 40–41"
+      },
+      {
+        "id": "FRL-559-E3",
+        "note": "An anytime adversarial bandit algorithm adapts to arbitrary delays with no hard tracking cap. Its delay statistics use the ordinary indexed-arrival feedback process.",
+        "page": 4,
+        "paper": "zimmertseldindelay",
+        "where": "Theorems 1–2, pp. 4–5"
+      },
+      {
+        "id": "FRL-559-E4",
+        "note": "The convex optimization procedure that adapts to an unknown peak backlog observes untracked arrivals and can clear pending rounds on restarts. A version retaining admitted rounds uses a supplied peak bound or the current delay.",
+        "page": 24,
+        "paper": "capacityconvex",
+        "where": "Appendices F–G, pp. 24–25, and Remark 4.2, p. 8"
+      },
+      {
+        "id": "FRL-559-E5",
+        "note": "An adaptive convex bandit algorithm for C≥ln T+1 can handle unknown total delay. It uses the horizon, a clock for all releases and the option of clearing pending rounds.",
+        "page": 6,
+        "paper": "capacityenergy",
+        "where": "Algorithm 1 and Theorem 6, with the protocol on p. 3"
+      }
+    ],
+    "related": [
+      "FRL-476",
+      "FRL-537",
+      "FRL-168"
+    ],
+    "revision": 1,
+    "setup": "An oblivious adversary fixes K-arm loss vectors ℓₜ in [0,1]ᴷ and nonnegative integer delays dₜ. A learner knows the arm count K≥2 and tracking capacity C≥1. It starts with an empty tracking set. At round t it chooses an arm and may admit index t if fewer than C slots are occupied. Every admitted index s remains in the set until the end of round s+dₛ, when its index and the loss of the arm played at s are revealed and its slot is freed. New admissions precede all same-round releases. The learner receives no signal for an untracked round and does not know individual delays before feedback arrives. It receives no horizon T, total delay D=Σₜ₌₁ᵀdₜ, maximum delay, or bound on the peak number of outstanding trials. The total D includes all trials in the evaluated prefix, even untracked trials and reports arriving after T.",
+    "status": "Open question",
+    "tex": "R_T\\le\\widetilde O\\!\\left(\\left(\\frac{T(D+T)K}{C}\\right)^{1/3}+\\sqrt{(D+T)\\log K}\\right)",
+    "title": "Can a bandit ration feedback slots without knowing the horizon or delays?",
+    "topic": "Exploration",
+    "where": "Section 6, Discussion and Future Work, with Corollary H.2, p. 40",
+    "year": 2025
+  },
+  "source_versions": {
+    "capacityconvex": "2026-11-09",
+    "capacityenergy": "2026-08-17",
+    "delaycapacity": "2025-06-26",
+    "zimmertseldindelay": "2020-08"
+  },
+  "sources": {
+    "capacityconvex": {
+      "authors": [
+        "Alexander Ryabchenko",
+        "Idan Attias",
+        "Daniel M. Roy"
+      ],
+      "edition": "arXiv 2606.11711v2",
+      "pages": 27,
+      "sha256": "86ee04e75399530b3b2c0eac31c9a0ff0b7635144a3f8a8cb66a60d7273d3685",
+      "title": "Capacity-Constrained Online Convex Optimization with Delayed Feedback",
+      "url": "https://arxiv.org/pdf/2606.11711v2",
+      "year": 2026
+    },
+    "capacityenergy": {
+      "authors": [
+        "Anling Xiang",
+        "Yuwen Yang",
+        "Yang Shen"
+      ],
+      "edition": "arXiv 2608.16216v1",
+      "pages": 19,
+      "sha256": "4f66bfb8376c4fb2ac261154d17a9d15413141a5e69754738f790927b0edce8a",
+      "title": "Beyond Peak Backlog: Conditional Energy and Temporal Geometry in Capacity-Constrained Delayed Bandit Optimization",
+      "url": "https://arxiv.org/pdf/2608.16216v1",
+      "year": 2026
+    },
+    "delaycapacity": {
+      "authors": [
+        "Alexander Ryabchenko",
+        "Idan Attias",
+        "Daniel M. Roy"
+      ],
+      "edition": "arXiv 2503.19856v2",
+      "pages": 42,
+      "sha256": "2d19ae2a7ef8a479ea26f6184580097b5ca3407c5f17c7115003c934bae86f07",
+      "title": "Capacity-Constrained Online Learning with Delays: Scheduling Frameworks and Regret Trade-offs",
+      "url": "https://arxiv.org/pdf/2503.19856v2",
+      "year": 2025
+    },
+    "zimmertseldindelay": {
+      "authors": [
+        "Julian Zimmert",
+        "Yevgeny Seldin"
+      ],
+      "edition": "AISTATS 2020, PMLR 108:3285–3294",
+      "pages": 9,
+      "sha256": "de9aef55357262027c73f985c38dc62ac331c3e3eea3e6cf859bb25b5941bc17",
+      "title": "An Optimal Algorithm for Adversarial Bandits with Arbitrary Delays",
+      "url": "https://proceedings.mlr.press/v108/zimmert20a/zimmert20a.pdf",
+      "year": 2020
+    }
+  }
+}

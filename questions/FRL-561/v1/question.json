@@ -1,0 +1,81 @@
+{
+  "context": {
+    "label": "Original formulation · October 2026 preprint, p. 21",
+    "url": "https://arxiv.org/pdf/2610.38998v1#page=21"
+  },
+  "edition": "2026.21",
+  "posed": "2026-10-28",
+  "question": {
+    "boundary": "This version takes the starting vertex as input. The walk stops on first coverage. The threshold can be arbitrarily close to the mean and the test must accept equality. The author asks about hardness on trees. The comparison here uses the reduction convention of Theorem 1.",
+    "id": "FRL-561",
+    "lead": "How hard is it to decide whether a random walk will visit every vertex within a given number of steps on average? On trees, a deterministic approximation runs in time polynomial in the number of vertices and the inverse relative-error tolerance. The question concerns exact comparisons.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>L</mi><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">e</mi></mrow></msub><mo>=</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">{</mo><mo stretchy=\"false\">(</mo><mi>T</mi><mo separator=\"true\">,</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>q</mi><mo stretchy=\"false\">)</mo><mo>:</mo><mi>C</mi><mo stretchy=\"false\">(</mo><mi>T</mi><mo separator=\"true\">,</mo><mi>s</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>q</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">}</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">L_{\\mathrm{tree}}=\\bigl\\{(T,s,q): C(T,s)\\le q\\bigr\\}.</annotation></semantics></math>",
+    "meaning": "Is this language #P-hard under polynomial-time Turing reductions? In other words, can each #P counting function be computed in deterministic polynomial time with adaptive access to exact yes-or-no comparisons on valid tree inputs?",
+    "page": 20,
+    "paper": "computingcovertime",
+    "progress": [
+      {
+        "id": "FRL-561-E1",
+        "note": "The specified-start comparison is #P-hard under polynomial-time Turing reductions on graphs of diameter two with a universal hub. Deleting the hub leaves a planar bipartite graph and each vertex other than the hub has degree at most five. The construction can query graphs containing triangles.",
+        "page": 2,
+        "paper": "computingcovertime",
+        "where": "Theorem 1, with the graph limitation in Section 9 on p. 20"
+      },
+      {
+        "id": "FRL-561-E2",
+        "note": "On arbitrary trees Feige and Zeitouni give a deterministic relative approximation for expected cover time from a supplied start with runtime polynomial in n/ε. The guarantee includes a slack parameter and leaves exact comparison at an arbitrary binary rational threshold open.",
+        "page": 13,
+        "paper": "feigezeitounicovertrees",
+        "where": "Section 3.3, Theorem 3.4"
+      },
+      {
+        "id": "FRL-561-E3",
+        "note": "The general graph threshold language is in deterministic polynomial time with an NP^PP oracle. This upper bound also applies when inputs are restricted to trees.",
+        "page": 3,
+        "paper": "computingcovertime",
+        "where": "Theorem 3, with the counting-hierarchy containment in Appendix C on p. 23"
+      }
+    ],
+    "related": [
+      "FRL-157",
+      "FRL-158"
+    ],
+    "revision": 1,
+    "setup": "An input consists of a finite simple undirected unweighted tree T given by adjacency lists, a designated vertex s, and a rational threshold q with a signed numerator and positive denominator, both encoded in binary. Start a discrete-time simple random walk X at s and choose each step uniformly among the current vertex’s neighbors. Let C(T,s) be the expected first time at which every vertex has been visited, counting s as visited at time zero. A one-vertex tree has cover time zero.",
+    "status": "Open question",
+    "tex": "L_{\\mathrm{tree}}=\\bigl\\{(T,s,q): C(T,s)\\le q\\bigr\\}.",
+    "title": "Is exact cover-time comparison #P-hard on trees?",
+    "topic": "Markov chains",
+    "where": "Section 9, Scope and further questions, with equation (1) and Theorem 1 on p. 2",
+    "year": 2026
+  },
+  "source_versions": {
+    "computingcovertime": "2026-11-03",
+    "feigezeitounicovertrees": "2009-09-10"
+  },
+  "sources": {
+    "computingcovertime": {
+      "authors": [
+        "Ryan Aghazadeh"
+      ],
+      "edition": "arXiv 2610.38998v2",
+      "pages": 24,
+      "sha256": "a08dc3369fdcea83b4b70aa83703357320e0b88dc644d3256d180c2f5162adb4",
+      "title": "How Hard Is It to Compute Cover Time?",
+      "url": "https://arxiv.org/pdf/2610.38998v2",
+      "year": 2026
+    },
+    "feigezeitounicovertrees": {
+      "authors": [
+        "Uriel Feige",
+        "Ofer Zeitouni"
+      ],
+      "edition": "arXiv 0909.2005v1",
+      "pages": 14,
+      "sha256": "21680140392c1938fc5e1290c0fb859196986f65aa509064300b12ae53af8b6d",
+      "title": "Deterministic approximation for the cover time of trees",
+      "url": "https://arxiv.org/pdf/0909.2005v1",
+      "year": 2009
+    }
+  }
+}

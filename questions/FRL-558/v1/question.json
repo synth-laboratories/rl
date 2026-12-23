@@ -1,0 +1,123 @@
+{
+  "edition": "2026.21",
+  "posed": "2023-07-24",
+  "question": {
+    "boundary": "The preprint conjectures that the dependence on D can improve. This version asks for a power saving at unchanged regret and uses the Δ scale in Theorem 1. A smaller logarithmic improvement could still address the authors’ broader conjecture. The published paper retains the bounds and omits the conjecture.",
+    "id": "FRL-558",
+    "lead": "A preference learner can skip a noisy comparison but still incurs regret on both actions. For long runs, a known bound on the number of comparisons grows linearly with the eluder dimension. Can the learner improve the quadratic bound that holds across all horizons?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>T</mi></msub><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi>min</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><msqrt><mrow><mi>A</mi><mi>T</mi><mi>β</mi></mrow></msqrt><mo separator=\"true\">,</mo><mtext> </mtext><msup><mi>A</mi><mn>2</mn></msup><msup><mi>β</mi><mn>2</mn></msup><mi>D</mi><mi mathvariant=\"normal\">/</mi><mi mathvariant=\"normal\">Δ</mi><mo stretchy=\"false\">}</mo><mo fence=\"true\">)</mo></mrow><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>Q</mi><mi>T</mi></msub><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi>min</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><mi>T</mi><mo separator=\"true\">,</mo><mtext> </mtext><msup><mi>A</mi><mn>3</mn></msup><msup><mi>β</mi><mn>3</mn></msup><msup><mi>D</mi><mrow><mn>2</mn><mo>−</mo><mi>η</mi></mrow></msup><mi mathvariant=\"normal\">/</mi><msup><mi mathvariant=\"normal\">Δ</mi><mn>2</mn></msup><mo stretchy=\"false\">}</mo><mo fence=\"true\">)</mo></mrow><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">R_T\\le\\widetilde O\\!\\left(\\min\\{\\sqrt{AT\\beta},\\, A^2\\beta^2D/\\Delta\\}\\right),\\qquad Q_T\\le\\widetilde O\\!\\left(\\min\\{T,\\, A^3\\beta^3D^{2-\\eta}/\\Delta^2\\}\\right).</annotation></semantics></math>",
+    "meaning": "Do some universal η∈(0,1] and a single procedure attain both bounds jointly with probability at least 1−δ for every admissible instance, horizon and confidence level? Q_T counts requests. R_T sums f*(xₜ,a*(xₜ),aₜ)+f*(xₜ,a*(xₜ),bₜ) on every round. Allow logarithmic factors but preserve both regret regimes and the displayed powers of A, β and Δ.",
+    "page": 13,
+    "paper": "sekhariactivequeries",
+    "progress": [
+      {
+        "id": "FRL-558-E1",
+        "note": "AURORA achieves the stated regret and a uniform query bound with D². Theorem 1 on p. 7 of the NeurIPS paper gives the same powers.",
+        "page": 9,
+        "paper": "sekhariactivequeries",
+        "where": "Theorem 1, §3"
+      },
+      {
+        "id": "FRL-558-E2",
+        "note": "When 56A²βD log(2/(δΔ))/Δ is below √(AT/β), the proof bounds queries by 10A²βD/Δ²+8A² log(1/δ). The other branch uses the horizon itself.",
+        "page": 26,
+        "paper": "sekhariqueryfinal",
+        "where": "Proof of Lemma 17, pp. 26–27, equation (12)"
+      },
+      {
+        "id": "FRL-558-E3",
+        "note": "The lower bounds constrain joint regret and querying through the horizon, action count, and positive gap. They leave the exponent of the eluder dimension in the instance-dependent query bound unresolved.",
+        "page": 10,
+        "paper": "sekhariactivequeries",
+        "where": "Theorem 2 and Appendix B.4.1"
+      },
+      {
+        "id": "FRL-558-E4",
+        "note": "MINMAXDB controls best-response regret using an online square-loss oracle and a comparison every round.",
+        "page": 12,
+        "paper": "agnosticdueling",
+        "where": "Theorem 3 and Algorithm 1 on p. 11"
+      },
+      {
+        "id": "FRL-558-E5",
+        "note": "Double-Monster uses independent, identically distributed contexts and an offline regression oracle. Its best-response regret bound uses comparison feedback every round.",
+        "page": 7,
+        "paper": "offlinedueloracle",
+        "where": "Theorem 5 and Algorithm 1 on p. 16"
+      }
+    ],
+    "related": [
+      "FRL-118",
+      "FRL-534",
+      "FRL-556"
+    ],
+    "revision": 1,
+    "setup": "The learner knows the horizon T≥2, confidence parameter δ∈(0,1), class F, link φ and regression oracle. Each round an adversary reveals a context xₜ before the learner selects two of A actions, possibly identical, and decides whether to ask for a comparison. A query returns a fresh label yₜ∈{−1,1} with conditional probability φ(f*(xₜ,aₜ,bₜ)) of +1. Skipping a query yields no observation. F contains f* and has range [−1,1]. Its members are antisymmetric, with a positive score for a over b and b over c implying a positive score for a over c at the same context. The link satisfies φ(s)+φ(−s)=1 and is the derivative of an α-strongly convex function Φ. The online oracle in Assumption 2 predicts before each queried outcome with sublinear cumulative loss regret at most Υ(F,T) for ℓ(s,y)=Φ(s)−s(y+1)/2. Let a*(x) be the unique winner at x. The infimum Δ of f*(x,a*(x),a) over contexts and other actions is positive and unknown. D is the eluder dimension of F over context and action triples at scale Δ in Definition 2. Use β=4Υ/α+(16+24α)α⁻² log(4 log(eT)/δ).",
+    "status": "Open question",
+    "tex": "R_T\\le\\widetilde O\\!\\left(\\min\\{\\sqrt{AT\\beta},\\, A^2\\beta^2D/\\Delta\\}\\right),\\qquad Q_T\\le\\widetilde O\\!\\left(\\min\\{T,\\, A^3\\beta^3D^{2-\\eta}/\\Delta^2\\}\\right).",
+    "title": "Can a learner ask for fewer comparisons at the same regret?",
+    "topic": "Learning theory",
+    "where": "Section 5, conjecture concerning the eluder dimension in query complexity",
+    "year": 2023
+  },
+  "source_versions": {
+    "agnosticdueling": "2022-03",
+    "offlinedueloracle": "2025-12",
+    "sekhariactivequeries": "2023-07-24",
+    "sekhariqueryfinal": "2023-12"
+  },
+  "sources": {
+    "agnosticdueling": {
+      "authors": [
+        "Aadirupa Saha",
+        "Akshay Krishnamurthy"
+      ],
+      "edition": "ALT 2022 · PMLR 167",
+      "pages": 27,
+      "sha256": "ad711f6ca6a8ad0e758450dfb4b6219d08f7b02c84704961f61f5fa885675edb",
+      "title": "Efficient and Optimal Algorithms for Contextual Dueling Bandits under Realizability",
+      "url": "https://proceedings.mlr.press/v167/saha22a/saha22a.pdf",
+      "year": 2022
+    },
+    "offlinedueloracle": {
+      "authors": [
+        "Aadirupa Saha",
+        "Robert E. Schapire"
+      ],
+      "edition": "NeurIPS 2025",
+      "pages": 39,
+      "sha256": "0d7cc31d41ab38a9955dc4b61c53fed0b19090cc739d457b55b1198082692e60",
+      "title": "Efficient and Near-Optimal Algorithm for Contextual Dueling Bandits with Offline Regression Oracles",
+      "url": "https://papers.neurips.cc/paper_files/paper/2025/file/d64efbf45d8aa17835829492f040a7c7-Paper-Conference.pdf",
+      "year": 2025
+    },
+    "sekhariactivequeries": {
+      "authors": [
+        "Ayush Sekhari",
+        "Karthik Sridharan",
+        "Wen Sun",
+        "Runzhe Wu"
+      ],
+      "edition": "arXiv 2307.12926v1",
+      "pages": 42,
+      "sha256": "87d1c73dc93e4cbb2c06cab97469b379ddc2d9f78326a8ce09f51124fb55fefa",
+      "title": "Contextual Bandits and Imitation Learning via Preference-Based Active Queries",
+      "url": "https://arxiv.org/pdf/2307.12926v1",
+      "year": 2023
+    },
+    "sekhariqueryfinal": {
+      "authors": [
+        "Ayush Sekhari",
+        "Karthik Sridharan",
+        "Wen Sun",
+        "Runzhe Wu"
+      ],
+      "edition": "NeurIPS 2023",
+      "pages": 35,
+      "sha256": "48f6a5edba9eba926cda8338754776a69ac73cdb47da7b3c2b284ceee959ca9b",
+      "title": "Contextual Bandits and Imitation Learning with Preference-Based Active Queries",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/2567c95fd41459a98a73ba893775d22a-Paper-Conference.pdf",
+      "year": 2023
+    }
+  }
+}

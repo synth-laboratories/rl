@@ -2,9 +2,9 @@
 
 [Research library](https://frontierrltheory.com/) · [Open questions](https://frontierrltheory.com/?scope=open#questions) · [Bandits](https://frontierrltheory.com/?topic=Bandits#questions) · [Reward learning](https://frontierrltheory.com/?topic=Reward+learning#questions) · [Results](https://frontierrltheory.com/results) · [Data](https://frontierrltheory.com/data)
 
-Edition 2026.20 · Reviewed 23 Dec 2026
+Edition 2026.21 · Reviewed 23 Dec 2026
 
-The 557 questions come from the reinforcement learning literature. **511** have no listed answer, **35** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 564 questions come from the reinforcement learning literature. **518** have no listed answer, **35** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -803,12 +803,19 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-555](questions/FRL-555/v1/) | [Can one dataset serve all reward weights at quadratic horizon cost?](questions/FRL-555/v1/) | Exploration | Open question |
 | [FRL-556](questions/FRL-556/v1/) | [Can a dueling bandit adapt to an unknown zooming dimension?](questions/FRL-556/v1/) | Learning theory | Open question |
 | [FRL-557](questions/FRL-557/v1/) | [Does strict truthfulness force √(NT) regret with N forecasters?](questions/FRL-557/v1/) | Learning theory | Conjecture |
+| [FRL-558](questions/FRL-558/v1/) | [Can a learner ask for fewer comparisons at the same regret?](questions/FRL-558/v1/) | Learning theory | Open question |
+| [FRL-559](questions/FRL-559/v1/) | [Can a bandit ration feedback slots without knowing the horizon or delays?](questions/FRL-559/v1/) | Exploration | Open question |
+| [FRL-560](questions/FRL-560/v1/) | [What is the sharp confidence cost of estimating scores with several noisy judges?](questions/FRL-560/v1/) | Learning theory | Open question |
+| [FRL-561](questions/FRL-561/v1/) | [Is exact cover-time comparison #P-hard on trees?](questions/FRL-561/v1/) | Markov chains | Open question |
+| [FRL-562](questions/FRL-562/v1/) | [Can we compute the farthest compatible reward score efficiently?](questions/FRL-562/v1/) | Imitation learning | Open question |
+| [FRL-563](questions/FRL-563/v1/) | [Can continuous dueling bandits limit the cost of arbitrary preference errors?](questions/FRL-563/v1/) | Learning theory | Open question |
+| [FRL-564](questions/FRL-564/v1/) | [What is the sharp cost ratio for finding one verified answer?](questions/FRL-564/v1/) | Exploration | Open question |
 
 Open questions and conjectures reflect a dated literature search. A conjecture includes a proposed answer by the original authors. A preprint claim means that a public manuscript reports an answer under the recorded assumptions and proof review is pending. Further evidence may change any label.
 
 The [reward learning guide](https://frontierrltheory.com/paths.html#reward-learning) groups questions on incomplete supervision, reward noise and reward hacking. [FRL-295](questions/FRL-295/v2/) records an external AI-generated claim about KL-regularized planning. The report addresses the narrower linear-inequality question, while the authors’ broader regularization problem extends beyond that case. Its source digest covers the raw Markdown file in the cited commit. Schema 1 treats that unpaginated report as one document, with a section in the evidence locator.
 
-[Full edition ZIP](https://frontierrltheory.com/downloads/frontierrl-2026.20.zip) · [Latest complete JSON](https://frontierrltheory.com/downloads/catalogue.json) · [Question index](data/catalogue.json) · [Complete BibTeX](https://frontierrltheory.com/downloads/sources.bib) · [Part 1](data/sources.bib) · [Part 2](data/sources-02.bib) · [Verification](VERIFICATION.md) · [Contributing](CONTRIBUTING.md)
+[Full edition ZIP](https://frontierrltheory.com/downloads/frontierrl-2026.21.zip) · [Latest complete JSON](https://frontierrltheory.com/downloads/catalogue.json) · [Question index](data/catalogue.json) · [Complete BibTeX](https://frontierrltheory.com/downloads/sources.bib) · [Part 1](data/sources.bib) · [Part 2](data/sources-02.bib) · [Verification](VERIFICATION.md) · [Contributing](CONTRIBUTING.md)
 
 Joining the two BibTeX parts in order with one blank line between them reproduces the complete download. The ZIP includes the complete schema 1 catalogue. From edition 2026.7, the GitHub index uses schema 2. It lists each question’s path and SHA-256 digest alongside the digest of the complete catalogue. Every revision and its sources remain available in this repository.
 

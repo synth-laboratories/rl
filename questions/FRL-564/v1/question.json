@@ -1,0 +1,86 @@
+{
+  "edition": "2026.21",
+  "posed": "2026-11-07",
+  "question": {
+    "boundary": "The check reveals the verifier’s exact label. Whether that label agrees with a separate human judgment is outside the model. Neither policy can change the generator or use a candidate’s content to decide what to check.",
+    "id": "FRL-564",
+    "lead": "A cheap score ranks candidate answers. A paid check reveals whether an answer passes. How much extra work can it take to find one passing answer without knowing how reliable each score is?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mi>C</mi><mo>⋆</mo></msup><mo>=</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mi>A</mi></munder><mtext> </mtext><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>g</mi><mo separator=\"true\">,</mo><mi>v</mi><mo>&gt;</mo><mn>0</mn></mrow></munder><mtext> </mtext><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>D</mi><mo separator=\"true\">,</mo><mi>h</mi></mrow></munder><mfrac><mrow><msub><mi mathvariant=\"double-struck\">E</mi><mrow><mi>D</mi><mo separator=\"true\">,</mo><mi>h</mi><mo separator=\"true\">,</mo><mi>A</mi></mrow></msub><mo stretchy=\"false\">[</mo><mi>J</mi><mo stretchy=\"false\">(</mo><mi>A</mi><mo stretchy=\"false\">(</mo><mi>g</mi><mo separator=\"true\">,</mo><mi>v</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo></mrow><mrow><msup><mi>J</mi><mo>⋆</mo></msup><mo stretchy=\"false\">(</mo><mi>D</mi><mo separator=\"true\">,</mo><mi>h</mi><mo separator=\"true\">;</mo><mi>g</mi><mo separator=\"true\">,</mo><mi>v</mi><mo stretchy=\"false\">)</mo></mrow></mfrac></mrow><annotation encoding=\"application/x-tex\">C^\\star=\\inf_A\\ \\sup_{g,v&gt;0}\\ \\sup_{D,h}\\frac{\\mathbb E_{D,h,A}[J(A(g,v))]}{J^\\star(D,h;g,v)}</annotation></semantics></math>",
+    "meaning": "Determine this universal constant. A ranges over randomized policies that receive the two prices before starting. The inner supremum covers every real score law and nondecreasing pass probability with positive mean. The expectation includes both sampling and policy randomness.",
+    "page": 10,
+    "paper": "dughmiverifysearch",
+    "progress": [
+      {
+        "id": "FRL-564-E1",
+        "note": "For known D and h the minimum expected cost is v/τ for the threshold solving v E[(h(R)−τ)₊]=gτ. Checking a candidate immediately when its pass probability reaches τ attains the optimum even against policies that store earlier candidates.",
+        "page": 4,
+        "paper": "dughmiverifysearch",
+        "where": "Theorem 3.2, pp. 4–5, and Appendix C, Lemma C.2, pp. 20–21"
+      },
+      {
+        "id": "FRL-564-E2",
+        "note": "ADAP pays at most 154 times the distribution-aware optimum in expectation for every feasible nondecreasing h and every positive cost pair. The guarantee supplies a universal upper bound without identifying its sharp value.",
+        "page": 5,
+        "paper": "dughmiverifysearch",
+        "where": "Theorem 4.2, p. 5"
+      },
+      {
+        "id": "FRL-564-E3",
+        "note": "For binary concept classes containing the all-zero function, centered star number gives bounds up to constant factors with the stated cost conditions. With unrestricted correctness functions the lower bound can scale with the verification-to-generation cost ratio. These results leave the sharp constant over nondecreasing probabilistic functions undetermined.",
+        "page": 9,
+        "paper": "dughmiverifysearch",
+        "where": "Theorems 6.2–6.3 and Remark 6.4, pp. 9–10"
+      },
+      {
+        "id": "FRL-564-E4",
+        "note": "Planner regret for selecting a fixed-budget configuration is bounded by differences in forecast errors, with a finite-sample version for exchangeable calibration and evaluation tasks. This benchmark compares terminal success probabilities across allocations when the verifier can itself err.",
+        "page": 6,
+        "paper": "iyengarcomputeverify",
+        "where": "Proposition 4, p. 6, Appendix A.6, p. 21, and Limitations, p. 15"
+      }
+    ],
+    "related": [
+      "FRL-270",
+      "FRL-376",
+      "FRL-520"
+    ],
+    "revision": 1,
+    "setup": "A search starts with an empty pool. At one fixed prompt, new candidates are independent draws from the same unknown law. Each has a real score R with law D and a hidden verifier bit V. The function h(r)=Pr(V=1 | R=r) is nondecreasing with positive mean. Generating and scoring a candidate costs g and reveals only its score. A policy can keep any number of candidates. For price v it can check a retained candidate once, immediately learn its bit and remove it from the pool. Both prices are fixed, positive and known. A policy may use the candidate indices, observed scores, past decisions, revealed bits and its own randomness. It returns the first verified positive. J is total spending including the last check, infinite if the search never succeeds. J★ is the smallest expected cost with the same access when D and h are known.",
+    "status": "Open question",
+    "tex": "C^\\star=\\inf_A\\ \\sup_{g,v>0}\\ \\sup_{D,h}\\frac{\\mathbb E_{D,h,A}[J(A(g,v))]}{J^\\star(D,h;g,v)}",
+    "title": "What is the sharp cost ratio for finding one verified answer?",
+    "topic": "Exploration",
+    "where": "Section 7, p. 10, final sentence. Definitions 2.1–2.2 on p. 4 and Assumption 4.1 on p. 5 specify the model class. Definition 3.1 and Theorem 3.2 on pp. 4–5 specify the benchmark.",
+    "year": 2026
+  },
+  "source_versions": {
+    "dughmiverifysearch": "2026-11-07",
+    "iyengarcomputeverify": "2026-10-16"
+  },
+  "sources": {
+    "dughmiverifysearch": {
+      "authors": [
+        "Shaddin Dughmi",
+        "Mahdi Haghifam",
+        "Yusuf Hakan Kalayci"
+      ],
+      "edition": "arXiv 2605.17609v3",
+      "pages": 30,
+      "sha256": "f24a80a264fbaba2550307726f2a4e074a22793db410dfeb522e410b85bc83e0",
+      "title": "Adaptive Generate-Rank-Verify: Inference-Time Search with Costly Verification",
+      "url": "https://arxiv.org/pdf/2605.17609v3",
+      "year": 2026
+    },
+    "iyengarcomputeverify": {
+      "authors": [
+        "Srinivasan Iyengar"
+      ],
+      "edition": "arXiv 2610.23255v1",
+      "pages": 27,
+      "sha256": "c14cd3166bdbe5cbdcc485af999db38bc63b9230c76a96f53872d5ef25882f4b",
+      "title": "Sample, Mix, or Verify? Allocating Test-Time Compute under Imperfect Verifiers",
+      "url": "https://arxiv.org/pdf/2610.23255v1",
+      "year": 2026
+    }
+  }
+}

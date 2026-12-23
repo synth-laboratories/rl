@@ -1,0 +1,95 @@
+{
+  "context": {
+    "label": "Camera-ready formulation · September 2026, p. 7",
+    "url": "https://raw.githubusercontent.com/Chi-Shan0707/cp-irl/4553b426876222a6b16cd0029bf954425a806bd0/paper/main.pdf#page=7"
+  },
+  "edition": "2026.21",
+  "posed": "2026-09-30",
+  "question": {
+    "boundary": "The reward directions that add the same value to every policy have zero span. All policy comparisons in the objective share the supplied initial distribution. The expert is supplied as a complete policy and its optimality constraints range over every state. The required decision is deterministic and exact.",
+    "id": "FRL-562",
+    "lead": "Two rewards can make the same demonstration optimal. How far could the demonstrator’s actual reward be from an estimate, after removing arbitrary scale?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>s</mi><mi>max</mi><mo>⁡</mo></msub><mo stretchy=\"false\">(</mo><mi>π</mi><mo separator=\"true\">,</mo><mi>c</mi><mo stretchy=\"false\">)</mo><mo>=</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>θ</mi><mo>∈</mo><mi>K</mi><mo stretchy=\"false\">(</mo><mi>π</mi><mo stretchy=\"false\">)</mo><mo>:</mo><mtext> </mtext><mi mathvariant=\"normal\">∥</mi><mi>θ</mi><msub><mi mathvariant=\"normal\">∥</mi><mi>D</mi></msub><mo>=</mo><mn>1</mn></mrow></munder><mi mathvariant=\"normal\">∥</mi><mi>θ</mi><mo>−</mo><mi>c</mi><msub><mi mathvariant=\"normal\">∥</mi><mi>D</mi></msub><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>s</mi><mi>max</mi><mo>⁡</mo></msub><mo stretchy=\"false\">(</mo><mi>π</mi><mo separator=\"true\">,</mo><mi>c</mi><mo stretchy=\"false\">)</mo><mo>≥</mo><mi>b</mi><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">s_{\\max}(\\pi,c)=\\max_{\\theta\\in K(\\pi):\\,\\|\\theta\\|_D=1}\\|\\theta-c\\|_D,\\qquad s_{\\max}(\\pi,c)\\ge b.</annotation></semantics></math>",
+    "meaning": "Is there a deterministic algorithm that decides the displayed inequality on every promised input in time polynomial in its total bit length, with d part of the input? Equality counts as yes. This is a rational threshold version of Chi’s general complexity question.",
+    "page": 7,
+    "paper": "chiconformalreward",
+    "progress": [
+      {
+        "id": "FRL-562-E1",
+        "note": "A linear program computes the minimum distance to the unnormalized compatible cone. With a supplied width bound on the normalized compatible set, Theorem 1 converts a calibrated radius into a containment guarantee under its assumptions.",
+        "page": 9,
+        "paper": "chiconformalreward",
+        "where": "Proposition 5, with §4.2 on p. 4 and Theorem 1 on p. 5"
+      },
+      {
+        "id": "FRL-562-E2",
+        "note": "The author revision computes the exact farthest score in a one-state self-loop example with two reward features. The normalized compatible set is a line segment in that example.",
+        "page": 14,
+        "paper": "chiconformalrevision",
+        "where": "Appendix D, pp. 14–16, and Section 6 on p. 8"
+      },
+      {
+        "id": "FRL-562-E3",
+        "note": "For a general inverse optimization model, a conformal set intersects the compatible objectives with the stated coverage. A supplied Euclidean diameter bound yields a decision-quality guarantee.",
+        "page": 7,
+        "paper": "conformalinverseopt",
+        "where": "Theorems 2–3 and Assumption 2 on p. 3"
+      }
+    ],
+    "related": [
+      "FRL-511",
+      "FRL-512",
+      "FRL-524"
+    ],
+    "revision": 1,
+    "setup": "Take a known finite tabular discounted MDP with rational transition probabilities, a rational initial-state distribution, a rational discount β∈[0,1), and a rational feature map φ(s,a)∈ℝᵈ. For any real coefficient vector θ∈ℝᵈ let J_θ(σ) be expected discounted return from the given initial distribution under policy σ and reward φ(s,a)ᵀθ. Write ‖θ‖_D=max_σ J_θ(σ)−min_σ J_θ(σ). The input includes a deterministic stationary expert policy π, a rational center c with ‖c‖_D=1, and a rational threshold b∈[0,2]. Let K(π) consist of all θ for which π is optimal from every state, with ties permitted. Promise that K(π) contains a vector of positive span. The rational tables, policy, dimension, center and threshold are supplied in binary. The center need not make the expert optimal.",
+    "status": "Open question",
+    "tex": "s_{\\max}(\\pi,c)=\\max_{\\theta\\in K(\\pi):\\,\\|\\theta\\|_D=1}\\|\\theta-c\\|_D,\\qquad s_{\\max}(\\pi,c)\\ge b.",
+    "title": "Can we compute the farthest compatible reward score efficiently?",
+    "topic": "Imitation learning",
+    "where": "Section 6, discussion of computational complexity. Section 4.3, pp. 4–5, defines the normalized set and displays the maximum on p. 5.",
+    "year": 2026
+  },
+  "source_versions": {
+    "chiconformalrevision": "2026-10-06",
+    "chiconformalreward": "2026-12",
+    "conformalinverseopt": "2024-12"
+  },
+  "sources": {
+    "chiconformalrevision": {
+      "authors": [
+        "Yuhan Chi"
+      ],
+      "edition": "Post-acceptance author revision",
+      "pages": 16,
+      "sha256": "f83c02894cd25bc8c072911c258333d3426b5543040110c019defc5f5af248e6",
+      "title": "Calibrating What Behavior Can Identify: Conformal Reward Sets for Inverse Reinforcement Learning",
+      "url": "https://chi-shan0707.github.io/cp-irl/paper/main.pdf",
+      "year": 2026
+    },
+    "chiconformalreward": {
+      "authors": [
+        "Yuhan Chi"
+      ],
+      "edition": "NeurIPS 2026 PUDM workshop · accepted manuscript",
+      "pages": 13,
+      "sha256": "79fd2a882937df7396c370db13e06e1a58c7737903f09de4bd8fdae5e44f5e45",
+      "title": "Calibrating What Behavior Can Identify: Conformal Reward Sets for Inverse Reinforcement Learning",
+      "url": "https://chi-shan0707.github.io/cp-irl/paper/main_full9_revised.pdf",
+      "year": 2026
+    },
+    "conformalinverseopt": {
+      "authors": [
+        "Bo Lin",
+        "Erick Delage",
+        "Timothy C. Y. Chan"
+      ],
+      "edition": "NeurIPS 2024 proceedings",
+      "pages": 31,
+      "sha256": "d4ab00bc9512b8f2736efa90499dbf84d85e1dad13ee97a29e3e3009a3da02c4",
+      "title": "Conformal Inverse Optimization",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/7423902b5534e2b267438c85444a54b1-Paper-Conference.pdf",
+      "year": 2024
+    }
+  }
+}
