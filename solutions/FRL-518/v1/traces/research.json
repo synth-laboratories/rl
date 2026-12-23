@@ -1,0 +1,119 @@
+{
+  "articles": {
+    "exercise.md": "bd5b028f4c64e683cb46305202fc2fbbc174757a182faf46fb3968ceea512a2b",
+    "manuscript.md": "e1cc7f0171f06ad55714be45f649891ad52b4067ba208254600f02393a079e09",
+    "review/literature.md": "9c5b00c46802c8f40203702cc8ce9442ed2ccda5356a6757b9985b02eb05d48a",
+    "review/scope.md": "bb7623f3881982d78de9725b57dcf88df6b1af84d34d9d73e8590a490f41971d",
+    "summary.md": "9db9f5b2718e1e07e09d15850e6839b1077b9ed5e17a7fc7a25a9342e873f9c9"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "explorationgames",
+      "sha256": "6d10b4bc7e0f601fceaeb5966b8030f0f3cc08ce7a3a04f252733c0e9be91c30"
+    },
+    {
+      "paper": "heterojudgerank",
+      "sha256": "db23336444452b60eaa8d6c1055e112b06367b1f746bd824cfa5e0c2b614def7"
+    },
+    {
+      "paper": "noisyrankren",
+      "sha256": "c6ff7094473187794bde05eeb07e65c51dc1a6a6637a96d22bd7255ef28145ab"
+    },
+    {
+      "paper": "rankseveraloracles",
+      "sha256": "44b954bcdc1ec64e1c246dcaeed906b04a92509ae382261cc4356a6e5a295e66"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks finite inequalities, with stopped information bounds as premises. Perturbation, tree exchange, probability limits and the uniform label-search example are written. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Separate model session with the same pinned compiler and dependencies. Rerun locally on a second file copy. All listed type and axiom checks matched.",
+      "source_sha256": "b0cd677a7106df0dab48a2b8c19b375d9f9cc1f12b6cdf9133b81614d1cff5c0"
+    },
+    "inputs": [
+      "b0cd677a7106df0dab48a2b8c19b375d9f9cc1f12b6cdf9133b81614d1cff5c0"
+    ],
+    "released_source_sha256": "b0cd677a7106df0dab48a2b8c19b375d9f9cc1f12b6cdf9133b81614d1cff5c0"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "formalization": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "research": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "review": "gpt-6.2-sol"
+  },
+  "problem": "FRL-518",
+  "question_source_pdf_sha256": "44b954bcdc1ec64e1c246dcaeed906b04a92509ae382261cc4356a6e5a295e66",
+  "research": [
+    {
+      "commit": "bd9f899dc57dea816ce26eb99ab080c0abec9bdc",
+      "file_sha256": "0e0b32bfd8d49800571846f3892a18bdc2e25954a256e34b1a3f427146bc1aa7",
+      "recorded_utc": "2026-12-23T00:41:48+00:00",
+      "stage": "archived revision 1"
+    },
+    {
+      "stage": "selection",
+      "work": "Every candidate ranking procedure must be correct at every admissible array. The expected cost is minimized separately at each array."
+    },
+    {
+      "stage": "argument",
+      "work": "Pool adjacent rows to obtain alternatives of finite limiting information cost. Use a maximum spanning tree to express the rate in unsigned gaps and verify proposed orders with a safe fallback."
+    },
+    {
+      "stage": "formalization",
+      "work": "Check 15 declarations, including FrontierRL.Judges518.lower. Lean checks finite inequalities, with stopped information bounds as premises. Perturbation, tree exchange, probability limits and the uniform label-search example are written."
+    },
+    {
+      "stage": "exposition and review",
+      "work": "Reviewers compared the proposed argument with the archived statement and examined earlier work and the exercise. The assessments summarize those reviews. Editorial clarifications to the cited comparisons, qualifications and exposition followed. File hashes identify the texts as released. Human review remains pending."
+    }
+  ],
+  "review": [
+    {
+      "assessment": "Every candidate ranking procedure must be correct at every admissible array. The expected cost is minimized separately at each array.",
+      "date": "2026-12-23",
+      "limitations": "A single procedure can incur additional cost to discover the useful judge. The quantifier over procedures matters.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "statement"
+    },
+    {
+      "assessment": "Jin and coauthors supply the judge-averaged benchmark. Earlier adjacent-gap results permit a broader class of alternatives. Other worker models tie accuracy across tasks.",
+      "date": "2026-12-23",
+      "limitations": "The conclusion compares to an explicit version of the authors' question. It does not assert a simultaneous instance-optimal ranking rule.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "earlier work"
+    },
+    {
+      "assessment": "A separate model session reproduced the 15 declarations against their pinned Lean types, with the reported axiom sets. A subsequent local compilation reproduced the compiler record.",
+      "date": "2026-12-23",
+      "limitations": "The replays share the local Lean compiler and mathlib installation. They test the declarations. Their interpretation requires mathematical review.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "independent replay"
+    },
+    {
+      "assessment": "The review examined deterministic probabilities, the pooling of two rows, the ordered cut charges, the third-item contrast, verification of wrong guesses and the fallback policy.",
+      "date": "2026-12-23",
+      "limitations": "Lean checks finite inequalities, with stopped information bounds as premises. Perturbation, tree exchange, probability limits and the uniform label-search example are written.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "mathematics and teaching"
+    }
+  ],
+  "version": 1
+}

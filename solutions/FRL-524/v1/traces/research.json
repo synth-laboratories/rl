@@ -1,0 +1,119 @@
+{
+  "articles": {
+    "exercise.md": "b1148d5c3ab1b588883b7df14474bde4ccf291f829ca8183efab4b6c05defd35",
+    "manuscript.md": "8b26d3dd0b160da8d95ac78b0439f6a20457d59d2169ec5f545d64b9ead63b4a",
+    "review/literature.md": "c19541949b0acb4f4711fd320def5e4892e547a0c6e1a67067b86ad2620d0f79",
+    "review/scope.md": "77d7773b5f08b324c0f6320b55e01fc552fe910dbc6bbc9f11161e52088aaac2",
+    "summary.md": "89d4aa03458828b4fa9b8e0f749d8f474c7bae2a1d585e50d892819a01a55c25"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "choiceevaluation",
+      "sha256": "14ec84fe3ba3d51c4fe4c5bf8a8c44776770b178efb9e11f338888121be84ee5"
+    },
+    {
+      "paper": "dynamicchoicepessimism",
+      "sha256": "ad6da7ccc5ba7d0055572257fe941796c1584c82c44186aa612c044c4df3375b"
+    },
+    {
+      "paper": "ermdynamicchoice",
+      "sha256": "3ebe87499f86cb2d065650fc5789566786ef95bd0d7924953454db8b2c8bbf8f"
+    },
+    {
+      "paper": "fastinverse",
+      "sha256": "11ff9bcef3c0815154f97e837fbb5c042554010102fcd7a9347dab3091cb14c1"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. The formal lower obstruction and supporting upper inequalities require written probability and regression arguments. The initial reference decision is the rare event within one trajectory. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Separate model session with the same pinned compiler and dependencies. Rerun locally on a second file copy. All listed type and axiom checks matched.",
+      "source_sha256": "07f69b06aad5361efd2a0c89a52bb2f9ae0fe841df0cee0fbb0967726b47f78b"
+    },
+    "inputs": [
+      "07f69b06aad5361efd2a0c89a52bb2f9ae0fe841df0cee0fbb0967726b47f78b"
+    ],
+    "released_source_sha256": "07f69b06aad5361efd2a0c89a52bb2f9ae0fe841df0cee0fbb0967726b47f78b"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "formalization": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "research": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "review": "gpt-6.2-sol"
+  },
+  "problem": "FRL-524",
+  "question_source_pdf_sha256": "ad6da7ccc5ba7d0055572257fe941796c1584c82c44186aa612c044c4df3375b",
+  "research": [
+    {
+      "commit": "bd9f899dc57dea816ce26eb99ab080c0abec9bdc",
+      "file_sha256": "fad230bf8eee90e247d07d4b46d123bac73742468974ed2e2bb07e872fde20dd",
+      "recorded_utc": "2026-12-23T00:41:48+00:00",
+      "stage": "archived revision 1"
+    },
+    {
+      "stage": "selection",
+      "work": "The empirical norm, common function class, zero-reward reference action and undiscounted endpoint are retained in two instances that differ in one unobserved reward."
+    },
+    {
+      "stage": "argument",
+      "work": "Assign the same continuation to both instances and compare their first actions. Estimate square-root probabilities for the converse, then control the conversion to log odds."
+    },
+    {
+      "stage": "formalization",
+      "work": "Check 17 declarations, including FrontierRL.Anchor524.uniform_obstruction. The formal lower obstruction and supporting upper inequalities require written probability and regression arguments. The initial reference decision is the rare event within one trajectory."
+    },
+    {
+      "stage": "exposition and review",
+      "work": "Reviewers compared the proposed argument with the archived statement and examined earlier work and the exercise. The assessments summarize those reviews. Editorial clarifications to the cited comparisons, qualifications and exposition followed. File hashes identify the texts as released. Human review remains pending."
+    }
+  ],
+  "review": [
+    {
+      "assessment": "The empirical norm, common function class, zero-reward reference action and undiscounted endpoint are retained in two instances that differ in one unobserved reward.",
+      "date": "2026-12-23",
+      "limitations": "The question concerns a uniform reward bound. Suboptimality of a policy and fixed-discount reward recovery are separate targets.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "statement"
+    },
+    {
+      "assessment": "The source gives a larger exponential multiplier and asks whether it can be improved. Earlier inverse-control examples and concentration results constrain the scope of the comparison.",
+      "date": "2026-12-23",
+      "limitations": "Only the exponential rate is matched. Polynomial and logarithmic factors can differ.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "earlier work"
+    },
+    {
+      "assessment": "A separate model session reproduced the 17 declarations against their pinned Lean types, with the reported axiom sets. A subsequent local compilation reproduced the compiler record.",
+      "date": "2026-12-23",
+      "limitations": "The replays share the local Lean compiler and mathlib installation. They test the declarations. Their interpretation requires mathematical review.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "independent replay"
+    },
+    {
+      "assessment": "The reader checked the common event across whole trajectories, the empirical radius, the estimator coupling, the likelihood argument and the exercise about the initial reference decision.",
+      "date": "2026-12-23",
+      "limitations": "The formal lower obstruction and supporting upper inequalities require written probability and regression arguments. The initial reference decision is the rare event within one trajectory.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "mathematics and teaching"
+    }
+  ],
+  "version": 1
+}

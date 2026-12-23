@@ -1,0 +1,111 @@
+{
+  "articles": {
+    "exercise.md": "c5d267a2356f09b31401cf20d120893dd9714c397e4cfb8aa452f64fecf23c40",
+    "manuscript.md": "609a9bd0c591ba10d8a207487aefb651cf67e436d12366cfbb2becfc68438bf9",
+    "review/literature.md": "d3a923130ada8ac58977f8b04189f993309a8aeb72e1649690bf260caf8c2b7d",
+    "review/scope.md": "1ff8aa241e1ed0a1b2ae750b4565ea51e60117b7badebf16de40c7def9e0c903",
+    "summary.md": "067095257905ef52cb7b73839489aa2620d12377a349509b3f04154de979e277"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "paidcontextbandits",
+      "sha256": "0e6b70e418d6b50f0d5f660a8ea4043fe44208e884f018534a28b8c1eb4e59a7"
+    },
+    {
+      "paper": "spbmatching",
+      "sha256": "2f8a2dae5425e06c381af670b4e00d20f99d1a2e47f314c7ad882e48bf3545e2"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks deterministic optimization and trace bounds. Conditional expectations, calibration concentration, the exact arithmetic implementation and lower bounds are written. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Separate model session with the same pinned compiler and dependencies. Rerun locally on a second file copy. All listed type and axiom checks matched.",
+      "source_sha256": "02bcfeba2fc5c5f4b346e22f65a0e738e27ec4ea2de92e5caa1a9683ee14f2b8"
+    },
+    "inputs": [
+      "02bcfeba2fc5c5f4b346e22f65a0e738e27ec4ea2de92e5caa1a9683ee14f2b8"
+    ],
+    "released_source_sha256": "02bcfeba2fc5c5f4b346e22f65a0e738e27ec4ea2de92e5caa1a9683ee14f2b8"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "formalization": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "research": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "review": "gpt-6.2-sol"
+  },
+  "problem": "FRL-520",
+  "question_source_pdf_sha256": "0e6b70e418d6b50f0d5f660a8ea4043fe44208e884f018534a28b8c1eb4e59a7",
+  "research": [
+    {
+      "commit": "bd9f899dc57dea816ce26eb99ab080c0abec9bdc",
+      "file_sha256": "a24eb70aeda6411abca1c4a5fc556121c825fe1dfd7213b734a2b3e3c3d5609c",
+      "recorded_utc": "2026-12-23T00:41:48+00:00",
+      "stage": "archived revision 1"
+    },
+    {
+      "stage": "selection",
+      "work": "The learner has a known finite context law, a fixed positive observation price and a known horizon. The rule uses exact importance weighting and a common regularization coefficient."
+    },
+    {
+      "stage": "argument",
+      "work": "Use signed projections to monitor uncertain pairs, even for a rare context. Combine observations paid for at real contexts with auxiliary comparisons on the same fitted estimates."
+    },
+    {
+      "stage": "formalization",
+      "work": "Check 26 declarations, including FrontierRL.Paid520.signed_comparisons. Lean checks deterministic optimization and trace bounds. Conditional expectations, calibration concentration, the exact arithmetic implementation and lower bounds are written."
+    },
+    {
+      "stage": "exposition and review",
+      "work": "Reviewers compared the proposed argument with the archived statement and examined earlier work and the exercise. The assessments summarize those reviews. Editorial clarifications to the cited comparisons, qualifications and exposition followed. File hashes identify the texts as released. Human review remains pending."
+    }
+  ],
+  "review": [
+    {
+      "assessment": "The learner has a known finite context law, a fixed positive observation price and a known horizon. The rule uses exact importance weighting and a common regularization coefficient.",
+      "date": "2026-12-23",
+      "limitations": "The stochastic claim requires a positive gap. Computation can depend on support size even when the regret constants are uniform.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "statement"
+    },
+    {
+      "assessment": "Baudry and coauthors separate aggregate and local matching. Prior noncontextual horizon rates, covariance identities and query-cost techniques help identify the precise remaining combination.",
+      "date": "2026-12-23",
+      "limitations": "An update using a separate clock for every context would impose a stronger condition. The dependence on price is not optimized.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "earlier work"
+    },
+    {
+      "assessment": "A separate model session reproduced the 26 declarations against their pinned Lean types, with the reported axiom sets. A subsequent local compilation reproduced the compiler record.",
+      "date": "2026-12-23",
+      "limitations": "The replays share the local Lean compiler and mathlib installation. They test the declarations. Their interpretation requires mathematical review.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "independent replay"
+    },
+    {
+      "assessment": "The independent reading checked the signed comparisons, calibration cap, distinction between pointwise and integrated variance, changing leaders and the rare-context exercise.",
+      "date": "2026-12-23",
+      "limitations": "Lean checks deterministic optimization and trace bounds. Conditional expectations, calibration concentration, the exact arithmetic implementation and lower bounds are written.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "mathematics and teaching"
+    }
+  ],
+  "version": 1
+}

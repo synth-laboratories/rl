@@ -1,0 +1,119 @@
+{
+  "articles": {
+    "exercise.md": "6bbfea0c5460a3454eb0f73dc062738f759dc9eef031a81e7cda11b406554d3e",
+    "manuscript.md": "1b18bad3d27eb25d5d9f9c7979b3db2a6eca4c90ec45a51704d9b59ed7abda01",
+    "review/literature.md": "3c4e3a5b65e75171764f8dca27300c356134c3a9cecf7f08e6301007a7144eeb",
+    "review/scope.md": "2f41c2d9ce55e99259a5dd29f5f8d2954a5323daeac2a1073d717dd262a3a1ac",
+    "summary.md": "14e8575b050636e85004ec0556f1cb2e9c734889f61075c9c43cfbc059fa082f"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "agarwalpolicytheory",
+      "sha256": "4200e3b5cc1f0849dab3cc50883d3ed98e24a8388a4b8852c0579be48bc458db"
+    },
+    {
+      "paper": "barzdukasmixtures",
+      "sha256": "ee62830fa6268c3157febb79a5d7206a7a3ed16c263c752e58aaaaa7b5570810"
+    },
+    {
+      "paper": "gradient",
+      "sha256": "5afa9725299089f7aa087d0c7448d67249ae55a4195154c9d0211a128fcd6f54"
+    },
+    {
+      "paper": "waltonbanditflow",
+      "sha256": "81b0aa1b5cbf8e969b89a119fe5e4b5d5b01cfdd062f2d03469424a32066ad60"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. The formal result assumes the specified smooth flow. Its global existence argument and the timing corollary are written. Numerical integration is a consistency check. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Separate model session with the same pinned compiler and dependencies. Rerun locally on a second file copy. All listed type and axiom checks matched.",
+      "source_sha256": "18706837cd76be465bfa6fd7b0ac08617cd08aebc64137de3f7b380804fe7ce7"
+    },
+    "inputs": [
+      "18706837cd76be465bfa6fd7b0ac08617cd08aebc64137de3f7b380804fe7ce7"
+    ],
+    "released_source_sha256": "18706837cd76be465bfa6fd7b0ac08617cd08aebc64137de3f7b380804fe7ce7"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "formalization": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "research": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "review": "gpt-6.2-sol"
+  },
+  "problem": "FRL-523",
+  "question_source_pdf_sha256": "ee62830fa6268c3157febb79a5d7206a7a3ed16c263c752e58aaaaa7b5570810",
+  "research": [
+    {
+      "commit": "bd9f899dc57dea816ce26eb99ab080c0abec9bdc",
+      "file_sha256": "652a71a367b5a3a42ac9255fe94068b774677da16fe75dab3432629954b06481",
+      "recorded_utc": "2026-12-23T00:41:48+00:00",
+      "stage": "archived revision 1"
+    },
+    {
+      "stage": "selection",
+      "work": "The limit concerns continuous Euclidean softmax gradient flow, fixed rewards, at least two maximizers and at least one inferior action."
+    },
+    {
+      "stage": "argument",
+      "work": "Use preserved differences of reciprocal weights together with a product identity to identify survivors. In one three-action family integrate the time needed to double the odds."
+    },
+    {
+      "stage": "formalization",
+      "work": "Check 7 declarations, including FrontierRL.Mixture523.fullSplit. The formal result assumes the specified smooth flow. Its global existence argument and the timing corollary are written. Numerical integration is a consistency check."
+    },
+    {
+      "stage": "exposition and review",
+      "work": "Reviewers compared the proposed argument with the archived statement and examined earlier work and the exercise. The assessments summarize those reviews. Editorial clarifications to the cited comparisons, qualifications and exposition followed. File hashes identify the texts as released. Human review remains pending."
+    }
+  ],
+  "review": [
+    {
+      "assessment": "The limit concerns continuous Euclidean softmax gradient flow, fixed rewards, at least two maximizers and at least one inferior action.",
+      "date": "2026-12-23",
+      "limitations": "The stated time prediction uses three specified actions. Arbitrary discrete or sampled training can behave differently.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "statement"
+    },
+    {
+      "assessment": "The derivation completes the reciprocal-coordinate argument in Barzdukas and coauthors. Young and Wells discuss qualitative selection. Zombori and coauthors give a related discrete allocation law and conservation argument.",
+      "date": "2026-12-23",
+      "limitations": "The contribution is a short completion for the specified limit. These earlier results preclude a blanket claim of novelty.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "earlier work"
+    },
+    {
+      "assessment": "A separate model session reproduced the 7 declarations against their pinned Lean types, with the reported axiom sets. A subsequent local compilation reproduced the compiler record.",
+      "date": "2026-12-23",
+      "limitations": "The replays share the local Lean compiler and mathlib installation. They test the declarations. Their interpretation requires mathematical review.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "independent replay"
+    },
+    {
+      "assessment": "The reader checked the limiting split, reciprocal differences, the three-action timing calculation, the numerical rounding and the exercise.",
+      "date": "2026-12-23",
+      "limitations": "The formal result assumes the specified smooth flow. Its global existence argument and the timing corollary are written. Numerical integration is a consistency check.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "mathematics and teaching"
+    }
+  ],
+  "version": 1
+}

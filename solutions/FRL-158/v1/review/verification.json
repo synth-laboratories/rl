@@ -1,0 +1,136 @@
+{
+  "axioms": {
+    "FrontierRL.Broom158.bellman": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Broom158.broom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Broom158.coupon_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Broom158.crown_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Broom158.equal_size": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Broom158.expected_delta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Broom158.first": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Broom158.formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Broom158.geometric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Broom158.inclusion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Broom158.negative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Broom158.path": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Broom158.positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Broom158.scale_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Broom158.smallest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Broom158.subdivision": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Broom158.threshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "binary_sha256_on_review_host": "9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+  "checks": {
+    "FrontierRL.Broom158.bellman": "∀ {n k j : ℝ}, 0 < n → 0 ≤ j → (∀ i, 2*hit n j i = hit n j (i-1) + hit n j (i+1)) ∧ (∀ i, 2*time n k j i = 2 + time n k j (i-1) + time n k j (i+1)) ∧ (j+1)*hit n j n = hit n j (n-1) + j ∧ (j+1)*time n k j n = time n k j (n-1) + 2*k+1-j",
+    "FrontierRL.Broom158.broom": "∀ {n : ℕ}, 64 ≤ n → delta n (4*n) < 0",
+    "FrontierRL.Broom158.coupon_step": "∀ a b : ℕ, b ≤ a → (a:ℝ) - b ≤ (a:ℝ) * (harmonic a - harmonic b)",
+    "FrontierRL.Broom158.crown_budget": "∀ {n M : ℝ}, 512 ≤ n → M ≤ (6+n/16)*harmonic 64 → M ≤ 3*n/8 ∧ 5/8 ≤ 1-M/n",
+    "FrontierRL.Broom158.equal_size": "∀ r : ℕ, ∃ n m k : ℕ, r ≤ n ∧ r ≤ m ∧ 0 < k ∧ n+k = m+1 ∧ delta n k < 0 ∧ 0 < delta m 1",
+    "FrontierRL.Broom158.expected_delta": "∀ {A Ω : Type} [MeasurableSpace Ω] (μ : Measure Ω) (n : ℝ) (s : List A) (u v : A) (x y : Ω → A → ℝ), (∀ w i, 0 ≤ x w i) → (∀ w i, 0 ≤ y w i) → (∀ t, t.Sublist (u::v::s) → Integrable (fun w => earliest (x w) t) μ) → (∀ t, t.Sublist (u::v::s) → Integrable (fun w => earliest (y w) t) μ) → table n s u v (fun t => meanHit μ y t - meanHit μ x t) → meanPeak μ y (u::v::s) - meanPeak μ x (u::v::s) = delta n s.length",
+    "FrontierRL.Broom158.first": "∀ {n k : ℝ} (j : ℕ), hit n j 1 = success n j ∧ 1 + time n k j 1 = duration n k j",
+    "FrontierRL.Broom158.formula": "∀ {n : ℝ}, 0 < n → ∀ {k : ℕ}, 0 < k → delta n k = 2*(n+harmonic k) - 2 * (coeff n k 1 * R k 1 (n+1) - coeff n k (3/2) * R k 1 (n+2/3))",
+    "FrontierRL.Broom158.geometric": "∀ {n x y : ℝ}, 0 < n → 2*n*x = 1 + (n-1)*x → 5*n*y = 2 + 2*(n-1)*y → x = 1/(n+1) ∧ x-y = avgGain n",
+    "FrontierRL.Broom158.inclusion": "∀ {A : Type} (v : A → ℝ), (∀ i, 0 ≤ v i) → ∀ s : List A, signed s (earliest v) = -peak v s",
+    "FrontierRL.Broom158.negative": "∀ {Ω : Type} [MeasurableSpace Ω] (μ : Measure Ω) {n : ℝ}, 512 ≤ n → ∀ (G N : Ω → ℕ) (D : Ω → ℝ), Integrable (fun w => cost n (126+4*n) (N w) (D w)) μ → (∀ w, 9*n^2 ≤ D w) → (∫ w, (N w:ℝ) ∂μ) ≤ n + (6+n/16)*harmonic 64 → ∀ B : Set Ω, (∀ w ∈ B, N w = G w) → (5/8) * avgGain n ≤ (∫ w, B.indicator (fun x => splitGain (G x)) w ∂μ) → response μ n (126+4*n) N D ≤ -n/16",
+    "FrontierRL.Broom158.path": "∀ {n : ℝ}, 5 ≤ n → 0 < delta n 1",
+    "FrontierRL.Broom158.positive": "∀ {Ω : Type} [MeasurableSpace Ω] (μ : Measure Ω) {m : ℝ}, 2560 ≤ m → ∀ (G N : Ω → ℕ) (D : Ω → ℝ), (∀ w, 1 ≤ G w ∧ G w ≤ N w) → (∀ w, D w ≤ m^2 + 252*m + 1512) → (m ≤ ∫ w, (N w:ℝ) ∂μ) → Integrable (fun w => cost m 126 (N w) (D w)) μ → Integrable (fun w => (1/2:ℝ)^(G w)) μ → Integrable (fun w => splitGain (G w)) μ → (∫ w, (1/2:ℝ)^(G w) ∂μ) = 1/(m+1) → (∫ w, splitGain (G w) ∂μ) = avgGain m → 0 < response μ m 126 N D",
+    "FrontierRL.Broom158.scale_pos": "∀ {n K a U : ℝ}, 2 ≤ n → K ≤ n → regimes n K a U → 0 < U ∧ (5+2*(n+K)) * ((5*n+2)/(3*(n+1)*(3*n+2))) + U * avgGain n < n+a",
+    "FrontierRL.Broom158.smallest": "delta 1 1 = 1/3",
+    "FrontierRL.Broom158.subdivision": "∀ r : ℕ, ∃ n m k : ℕ, r ≤ n ∧ 512 ≤ n ∧ m = 5*n ∧ n = 16*k ∧ n + (126+64*k) = m + 126 ∧ 4 + m + 126 ≤ 5*r + 2765",
+    "FrontierRL.Broom158.threshold": "∀ {Ω : Type} [MeasurableSpace Ω] (μ : Measure Ω) {n K a U : ℝ}, 2 ≤ n → 0 ≤ K → K ≤ n → regimes n K a U → ∀ (G N : Ω → ℕ) (D : Ω → ℝ), (∀ w, 1 ≤ G w ∧ G w ≤ N w) → (∀ w, D w ≤ U) → (n+a ≤ ∫ w, (N w:ℝ) ∂μ) → Integrable (fun w => cost n K (N w) (D w)) μ → Integrable (fun w => terminalGain (G w)) μ → Integrable (fun w => splitGain (G w)) μ → (∫ w, terminalGain (G w) ∂μ) = (5*n+2)/(3*(n+1)*(3*n+2)) → (∫ w, splitGain (G w) ∂μ) = avgGain n → 0 < response μ n K N D"
+  },
+  "command": [
+    "lean",
+    "--trust=0",
+    "-M3600",
+    "-j2",
+    "-DwarningAsError=true",
+    "Solution.lean"
+  ],
+  "date": "2026-12-23",
+  "exit_code": 0,
+  "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "mathlib_manifest_sha256": "d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8",
+  "package_revisions": {
+    "Cli": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+    "LeanSearchClient": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+    "Qq": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+    "aesop": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+    "batteries": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+    "importGraph": "d768126816be17600904726ca7976b185786e6b9",
+    "plausible": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+    "proofwidgets": "556caed0eadb7901e068131d1be208dd907d07a2"
+  },
+  "platform": "macOS arm64",
+  "source_sha256": "b053dae2ebca16d02f7ed0a42e42a6209d8cd2d4fbd88b58c64f85aa397ee138",
+  "stderr": "",
+  "stdout": "'FrontierRL.Broom158.bellman' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Broom158.first' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Broom158.formula' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Broom158.broom' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Broom158.path' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Broom158.equal_size' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Broom158.inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Broom158.expected_delta' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Broom158.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Broom158.coupon_step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Broom158.crown_budget' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Broom158.negative' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Broom158.positive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Broom158.subdivision' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Broom158.smallest' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Broom158.scale_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Broom158.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

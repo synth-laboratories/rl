@@ -1,0 +1,100 @@
+{
+  "axioms": {
+    "FrontierRL.Greedy070.admissible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Greedy070.clock_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Greedy070.deviation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Greedy070.equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Greedy070.every_rule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Greedy070.exploitation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Greedy070.mixed_dim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Greedy070.self_response": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Greedy070.stay_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Greedy070.strict_necessary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Greedy070.true_mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "binary_sha256_on_review_host": "9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+  "checks": {
+    "FrontierRL.Greedy070.admissible": "∀ {η : ℝ}, 64 ≤ η → 0 < a η ∧ a η < 1/2 ∧ 0 < p η ∧ p η ≤ 1/2 ∧ 0 < q η ∧ q η ≤ 1/32 ∧ 0 < o η ∧ η ≤ Z η ∧ Z η ≤ η+1",
+    "FrontierRL.Greedy070.clock_bounds": "∀ {η : ℝ}, 64 ≤ η → 2 ≤ T η ∧ (T η:ℝ)*q η ≤ 1/16 ∧ exp (η-6) ≤ 32*(η+1)*(T η:ℝ)",
+    "FrontierRL.Greedy070.deviation": "∀ {η : ℝ}, 64 ≤ η → game η (η/Z η) (q η/Z η) (o η/Z η) 0 1 0 ≤ -3",
+    "FrontierRL.Greedy070.equilibrium": "∀ {η : ℝ}, 64 ≤ η → value η (η/Z η) (q η/Z η) (o η/Z η) = log (Z η) ∧ ∀ x y z : ℝ, 0 ≤ x → 0 ≤ y → 0 ≤ z → x+y+z=1 → value η x y z ≤ log (Z η)",
+    "FrontierRL.Greedy070.every_rule": "∀ {η : ℝ}, 64 ≤ η → ∀ {x y z : ℝ}, 0 ≤ x → 0 ≤ y → 0 ≤ z → x + y + z = 1 → (response η x y z ∨ x = η / Z η) → 1/4 < prefixMass η x ∧ ∀ w : ℕ → Bool, ∀ k, likelihood (2*q η) w k < likelihood (q η) w k",
+    "FrontierRL.Greedy070.exploitation": "∀ {η : ℝ}, 64 ≤ η → 3 ≤ exploit η",
+    "FrontierRL.Greedy070.mixed_dim": "∀ u : ℕ → ℝ, (∀ j, 0 ≤ u j ∧ u j ≤ 1) → ∀ k, mixed u k ≤ 2 * log ((k:ℝ)+1)",
+    "FrontierRL.Greedy070.self_response": "∀ {η : ℝ}, 64 ≤ η → ∀ {x y z : ℝ}, 0 ≤ x → 0 ≤ y → 0 ≤ z → x+y+z = 1 → (∀ X Y W : ℝ, 0 ≤ X → 0 ≤ Y → 0 ≤ W → X+Y+W = 1 → game η X Y W x y z ≤ game η x y z x y z) → response η x y z",
+    "FrontierRL.Greedy070.stay_bound": "∀ {η : ℝ}, 64 ≤ η → 1-4*q η ≤ stay η",
+    "FrontierRL.Greedy070.strict_necessary": "∀ {η : ℝ}, 64 ≤ η → ∀ {f D : ℝ}, 0 < f → D ≤ 2*log ((T η:ℝ)+1) → ((T η:ℝ)-2) * (exploit η / η) ≤ f * (D + log 4) * log (8 * T η) → exp (η-6) ≤ 64 * (η+1) * η^3 * f",
+    "FrontierRL.Greedy070.true_mass": "∀ {η : ℝ}, 64 ≤ η → ∀ {x y z : ℝ}, 0 ≤ x → 0 ≤ y → 0 ≤ z → x + y + z = 1 → response η x y z → 1/2 ≤ x"
+  },
+  "command": [
+    "lean",
+    "--trust=0",
+    "-M3600",
+    "-j2",
+    "-DwarningAsError=true",
+    "Solution.lean"
+  ],
+  "date": "2026-12-23",
+  "exit_code": 0,
+  "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "mathlib_manifest_sha256": "d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8",
+  "package_revisions": {
+    "Cli": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+    "LeanSearchClient": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+    "Qq": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+    "aesop": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+    "batteries": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+    "importGraph": "d768126816be17600904726ca7976b185786e6b9",
+    "plausible": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+    "proofwidgets": "556caed0eadb7901e068131d1be208dd907d07a2"
+  },
+  "platform": "macOS arm64",
+  "source_sha256": "73cd53298aff500e1c9170433c274d4b196f857d77d5f29fa7fb5a5976b19515",
+  "stderr": "",
+  "stdout": "'FrontierRL.Greedy070.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Greedy070.clock_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Greedy070.equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Greedy070.exploitation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Greedy070.true_mass' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Greedy070.mixed_dim' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Greedy070.stay_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Greedy070.every_rule' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Greedy070.strict_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Greedy070.self_response' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Greedy070.deviation' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

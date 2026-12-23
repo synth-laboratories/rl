@@ -1,0 +1,115 @@
+{
+  "articles": {
+    "exercise.md": "0ee640cb51ea5f2424cb3a20dbdb1d0ac11219f514c70bf56027db103920bb06",
+    "manuscript.md": "df81b615daa70f477466336884073aefcc9fdf381ffff253294d92db4fa71e72",
+    "review/literature.md": "63e292dd9b0fcb0ecff62004d132deda4d2faf8345f0955d99522e25d1f712cb",
+    "review/scope.md": "9fd35d168f5d16491e9bc29a35a4e28b7c1ee39607c780f3d572c39bcf75d623",
+    "summary.md": "880c3291d59d5786bfb2308d13a92ec2e7b700393b05fec3bcfa1955b564802a"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "capacityconvex",
+      "sha256": "86ee04e75399530b3b2c0eac31c9a0ff0b7635144a3f8a8cb66a60d7273d3685"
+    },
+    {
+      "paper": "capacityenergy",
+      "sha256": "4f66bfb8376c4fb2ac261154d17a9d15413141a5e69754738f790927b0edce8a"
+    },
+    {
+      "paper": "delaycapacity",
+      "sha256": "2d19ae2a7ef8a479ea26f6184580097b5ca3407c5f17c7115003c934bae86f07"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. The manuscript supplies the feedback and expectation interpretation. Correctness depends on using exactly the specified delay protocol. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Separate model session with the same pinned compiler and dependencies. Rerun locally on a second file copy. All listed type and axiom checks matched.",
+      "source_sha256": "6911b9904f5216c3e1c11d1a51b91357c3d4859be1c6bf8f878e4dc1b6c92f2b"
+    },
+    "inputs": [
+      "6911b9904f5216c3e1c11d1a51b91357c3d4859be1c6bf8f878e4dc1b6c92f2b"
+    ],
+    "released_source_sha256": "6911b9904f5216c3e1c11d1a51b91357c3d4859be1c6bf8f878e4dc1b6c92f2b"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "formalization": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "research": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "review": "gpt-6.2-sol"
+  },
+  "problem": "FRL-476",
+  "question_source_pdf_sha256": "2d19ae2a7ef8a479ea26f6184580097b5ca3407c5f17c7115003c934bae86f07",
+  "research": [
+    {
+      "commit": "a4a569020748453351122bf0f5bde008bee23422",
+      "file_sha256": "61c6c62b45cad8ed34681beca8893bc86ae75b8d1d4d70e82420e2f6cf83178b",
+      "recorded_utc": "2026-12-22T17:48:20+00:00",
+      "stage": "archived revision 1"
+    },
+    {
+      "stage": "selection",
+      "work": "The rule uses the current delay announcement and past observations for an oblivious sequence. It enforces the tracking cap for every positive capacity."
+    },
+    {
+      "stage": "argument",
+      "work": "Compare delayed bandit estimates with lane schedules that keep every admitted report through release. Control the loss of rejected observations and account for dependence after conditioning."
+    },
+    {
+      "stage": "formalization",
+      "work": "Check 28 declarations, including FrontierRL.Slot476.Lanes.arbitrary_capacity. The manuscript supplies the feedback and expectation interpretation. Correctness depends on using exactly the specified delay protocol."
+    },
+    {
+      "stage": "exposition and review",
+      "work": "Reviewers compared the proposed argument with the archived statement and examined earlier work and the exercise. The assessments summarize those reviews. Editorial clarifications to the cited comparisons, qualifications and exposition followed. File hashes identify the texts as released. Human review remains pending."
+    }
+  ],
+  "review": [
+    {
+      "assessment": "The rule uses the current delay announcement and past observations for an oblivious sequence. It enforces the tracking cap for every positive capacity.",
+      "date": "2026-12-23",
+      "limitations": "The registered question asks for an upper bound. It permits observing the current delay before the play.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "statement"
+    },
+    {
+      "assessment": "Ryabchenko, Attias and Roy give the fixed-delay benchmark and a more general bound with a small-capacity loss. Later continuous-oracle results differ in feedback and capacity assumptions.",
+      "date": "2026-12-23",
+      "limitations": "The version where current delays are hidden requires separate analysis. No matching lower bound is asserted.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "earlier work"
+    },
+    {
+      "assessment": "A separate model session reproduced the 28 declarations against their pinned Lean types, with the reported axiom sets. A subsequent local compilation reproduced the compiler record.",
+      "date": "2026-12-23",
+      "limitations": "The replays share the local Lean compiler and mathlib installation. They test the declarations. Their interpretation requires mathematical review.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "independent replay"
+    },
+    {
+      "assessment": "The review checked the timing of release, full-capacity admission, the effects of selection on the history, the two cost bounds and the constant in the combined result.",
+      "date": "2026-12-23",
+      "limitations": "The manuscript supplies the feedback and expectation interpretation. Correctness depends on using exactly the specified delay protocol.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "mathematics and teaching"
+    }
+  ],
+  "version": 1
+}

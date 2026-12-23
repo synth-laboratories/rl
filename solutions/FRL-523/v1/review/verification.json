@@ -1,0 +1,76 @@
+{
+  "axioms": {
+    "FrontierRL.Mixture523.clockLimit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Mixture523.fullSplit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Mixture523.identify": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Mixture523.inferior_rate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Mixture523.partial_gradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Mixture523.reward_rate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Mixture523.tie_rate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "binary_sha256_on_review_host": "9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+  "checks": {
+    "FrontierRL.Mixture523.clockLimit": "∀ {ι : Type} [Fintype ι] [Nonempty ι] {r : ι → ℝ} {e : ι → ℝ → ℝ} {u j : ι}, Flow r e → Choice r e u j → Tendsto (clock r e u j) atTop atTop",
+    "FrontierRL.Mixture523.fullSplit": "∀ {ι : Type} [Fintype ι] [Nonempty ι] {r : ι → ℝ} {e : ι → ℝ → ℝ}, Flow r e → (∃ i k, r i < r k) → ∃ u j, Choice r e u j ∧ (∀ i, r i = r u → Tendsto (v e i) atTop (𝓝 (v e i 0 - v e u 0))) ∧ (∀ i, r i < r u → Tendsto (v e i) atTop atTop) ∧ (∀ i, Tendsto (w e i) atTop (𝓝 ((if r i = r u ∧ e i 0 = e u 0 then (1:ℝ) else 0) / (winners r e u).card)))",
+    "FrontierRL.Mixture523.identify": "∀ {ι : Type} [Fintype ι] [Nonempty ι] [DecidableEq ι] {r : ι → ℝ} {e : ι → ℝ → ℝ}, Euclidean r e ↔ Flow r e",
+    "FrontierRL.Mixture523.inferior_rate": "∀ {ι : Type} [Fintype ι] [Nonempty ι] {r : ι → ℝ} {e : ι → ℝ → ℝ} {u j : ι}, Flow r e → Choice r e u j → ∀ i : ι, r i < r u → Tendsto (fun t => t*w e i t) atTop (𝓝 (((winners r e u).card:ℝ)/(((winners r e u).card+(others r u).card:ℝ)*(r u-r i))))",
+    "FrontierRL.Mixture523.partial_gradient": "∀ {ι : Type} [Fintype ι] [Nonempty ι] [DecidableEq ι] (r : ι → ℝ) (e : ι → ℝ → ℝ) (i : ι) (t : ℝ), objectiveLine r e t i 0 = J r e t ∧ HasDerivAt (objectiveLine r e t i) (w e i t*(r i-J r e t)) 0",
+    "FrontierRL.Mixture523.reward_rate": "∀ {ι : Type} [Fintype ι] [Nonempty ι] {r : ι → ℝ} {e : ι → ℝ → ℝ} {u j : ι}, Flow r e → Choice r e u j → Tendsto (fun t => t*(r u-J r e t)) atTop (𝓝 (((winners r e u).card:ℝ)*(others r u).card/((winners r e u).card+(others r u).card:ℝ)))",
+    "FrontierRL.Mixture523.tie_rate": "∀ {ι : Type} [Fintype ι] [Nonempty ι] {r : ι → ℝ} {e : ι → ℝ → ℝ} {u j : ι}, Flow r e → Choice r e u j → ∀ i : ι, r i = r u → e i 0 < e u 0 → 0 < amplitude r e u i ∧ Tendsto (fun t => t^(others r u).card * w e i t^((winners r e u).card+(others r u).card)) atTop (𝓝 (amplitude r e u i))"
+  },
+  "command": [
+    "lean",
+    "--trust=0",
+    "-M3600",
+    "-j2",
+    "-DwarningAsError=true",
+    "Solution.lean"
+  ],
+  "date": "2026-12-23",
+  "exit_code": 0,
+  "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "mathlib_manifest_sha256": "d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8",
+  "package_revisions": {
+    "Cli": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+    "LeanSearchClient": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+    "Qq": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+    "aesop": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+    "batteries": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+    "importGraph": "d768126816be17600904726ca7976b185786e6b9",
+    "plausible": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+    "proofwidgets": "556caed0eadb7901e068131d1be208dd907d07a2"
+  },
+  "platform": "macOS arm64",
+  "source_sha256": "18706837cd76be465bfa6fd7b0ac08617cd08aebc64137de3f7b380804fe7ce7",
+  "stderr": "",
+  "stdout": "'FrontierRL.Mixture523.fullSplit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Mixture523.clockLimit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Mixture523.partial_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Mixture523.identify' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Mixture523.reward_rate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Mixture523.inferior_rate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Mixture523.tie_rate' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

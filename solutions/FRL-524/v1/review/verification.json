@@ -1,0 +1,136 @@
+{
+  "axioms": {
+    "FrontierRL.Anchor524.action_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Anchor524.common_mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Anchor524.discounted_event": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Anchor524.discounted_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Anchor524.full_test": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Anchor524.impossible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Anchor524.likelihood_error": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Anchor524.lower_floor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Anchor524.net_slack": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Anchor524.odds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Anchor524.rest_normal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Anchor524.score_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Anchor524.tail_estimate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Anchor524.test_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Anchor524.uniform_obstruction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Anchor524.val_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Anchor524.weight_normal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "binary_sha256_on_review_host": "9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+  "checks": {
+    "FrontierRL.Anchor524.action_control": "∀ {A : Type} [Fintype A] (u v : Law A), ∑ a, |u.p a - v.p a| ≤ 2 * dist u v",
+    "FrontierRL.Anchor524.common_mass": "∀ (m : ℕ) {b : ℝ}, 0 ≤ b → 3/4 ≤ common m b",
+    "FrontierRL.Anchor524.discounted_event": "∀ {γ b : ℝ}, 0 ≤ γ → γ ≤ 1 → 0 ≤ b → ∀ j k : ℕ, (k:ℝ) ≤ 2 * exp (horizon γ (j+1) - 10) → 3/4 ≤ go (b + γ * suffix γ j) ^ k",
+    "FrontierRL.Anchor524.discounted_loss": "∀ {γ : ℝ}, 0 ≤ γ → γ ≤ 1 → ∀ j, horizon γ j - suffix γ j ≤ allowance (horizon γ j)",
+    "FrontierRL.Anchor524.full_test": "∀ {m : ℕ} (μ : Batch m → Measure ℝ) [∀ x, IsProbabilityMeasure (μ x)] (R : Batch m → ℝ), (∀ x, through x → R x < 1/2) → 3/8 ≤ batchRisk μ R 0 ∨ 3/8 ≤ batchRisk μ R 1",
+    "FrontierRL.Anchor524.impossible": "∀ {C c : ℝ}, 0 < C → c < 1/2 → ∀ g : ℕ → ℝ, (∀ h, 0 < g h) → (∀ᶠ h : ℕ in atTop, 1 + g h ≤ exp (c * h)) → ∀ᶠ m : ℕ in atTop, 2 ≤ n m ∧ ∀ (μ : Measure ℝ) [IsProbabilityMeasure μ], 3/8 ≤ riskFloor μ m 0 (radius C (g (H m)) m) ∨ 3/8 ≤ riskFloor μ m 1 (radius C (g (H m)) m)",
+    "FrontierRL.Anchor524.likelihood_error": "∀ {A : Type} [Fintype A] {I : Type} [Fintype I] [DecidableEq I] {J : Type} [Fintype J] [Nonempty J] (u : I → Law A) (v : J → I → Law A) (j : (I → A) → J) {d : ℝ}, 0 < d → ∀ a : ℝ, (∀ x t, sample (v t) x ≤ sample (v (j x)) x) → (∃ t, ∀ x, log (sample u x) - log (sample (v t) x) ≤ a) → ∑ x ∈ Finset.univ.filter (fun x => 2*log ((Fintype.card J:ℝ)/d) + a ≤ discrepancy u (v (j x))), sample u x ≤ d",
+    "FrontierRL.Anchor524.lower_floor": "∀ {A : Type} [Fintype A] [Nonempty A] (r : A → ℝ) {t : ℝ}, (∀ a, 0 ≤ r a ∧ r a ≤ t) → ∀ a, 1 / (√(Fintype.card A:ℝ) * exp (t/2)) ≤ √((choice r).p a)",
+    "FrontierRL.Anchor524.net_slack": "∀ {A : Type} [Fintype A] {I : Type} [Fintype I] [Nonempty A] (r s : I → A → ℝ) {e : ℝ}, (∀ i a, |r i a-s i a| ≤ e) → ∀ x, log (sample (fun i => choice (r i)) x) - log (sample (fun i => choice (s i)) x) ≤ (Fintype.card I:ℝ)*(2*e)",
+    "FrontierRL.Anchor524.odds": "∀ {A : Type} [Fintype A] [Nonempty A] (r : A → ℝ) (z : A), r z = 0 → ∀ a, score (choice r) z a = r a",
+    "FrontierRL.Anchor524.rest_normal": "∀ (j : ℕ) (live : Bool), ∑ w, rest j live w = 1",
+    "FrontierRL.Anchor524.score_control": "∀ {A : Type} [Fintype A] (u v : Law A) {l : ℝ}, 0 < l → (∀ a, l ≤ √(u.p a)) → (∀ a, l ≤ √(v.p a)) → ∀ z a, |score u z a - score v z a| ≤ 4*dist u v/l",
+    "FrontierRL.Anchor524.tail_estimate": "∀ (j : ℕ), (j:ℝ) - 6 + (2*j+6 : ℝ)*(2/3:ℝ)^j ≤ tail j",
+    "FrontierRL.Anchor524.test_bound": "∀ (μ : Measure ℝ) [IsProbabilityMeasure μ] (m : ℕ) {C g : ℝ}, 0 < C → 0 ≤ g → riskFloor μ m 0 (radius C g m) ≤ 1/4 → riskFloor μ m 1 (radius C g m) ≤ 1/4 → exp ((m:ℝ)/2) ≤ 18 * C * (H m:ℝ)^3 * (1+g)",
+    "FrontierRL.Anchor524.uniform_obstruction": "∀ {C : ℝ}, 0 < C → ∀ g : ℕ → ℝ, (∀ h, 0 < g h) → ∀ (μ : ∀ m, Batch m → Measure ℝ) [∀ m x, IsProbabilityMeasure (μ m x)] (R : ∀ m, Batch m → ℝ), (∀ m x, through x → R m x = radius C (g (H m)) m) → (∀ m, 2 ≤ n m → batchRisk (μ m) (R m) 0 ≤ 1/4) → (∀ m, 2 ≤ n m → batchRisk (μ m) (R m) 1 ≤ 1/4) → ∀ {c : ℝ}, c < 1/2 → ∀ᶠ h : ℕ in atTop, c < log (g h) / h",
+    "FrontierRL.Anchor524.val_control": "∀ {A : Type} [Fintype A] (u v : Law A) {l t : ℝ}, 0 < l → (∀ a, l ≤ √(u.p a)) → (∀ a, l ≤ √(v.p a)) → ∀ z, (∀ a, |score u z a| ≤ t) → |val u z - val v z| ≤ 4*dist u v/l + 2*t*dist u v",
+    "FrontierRL.Anchor524.weight_normal": "∀ (m : ℕ) (p : ℝ), ∑ x, weight m p x = 1"
+  },
+  "command": [
+    "lean",
+    "--trust=0",
+    "-M3600",
+    "-j2",
+    "-DwarningAsError=true",
+    "Solution.lean"
+  ],
+  "date": "2026-12-23",
+  "exit_code": 0,
+  "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "mathlib_manifest_sha256": "d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8",
+  "package_revisions": {
+    "Cli": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+    "LeanSearchClient": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+    "Qq": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+    "aesop": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+    "batteries": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+    "importGraph": "d768126816be17600904726ca7976b185786e6b9",
+    "plausible": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+    "proofwidgets": "556caed0eadb7901e068131d1be208dd907d07a2"
+  },
+  "platform": "macOS arm64",
+  "source_sha256": "07f69b06aad5361efd2a0c89a52bb2f9ae0fe841df0cee0fbb0967726b47f78b",
+  "stderr": "",
+  "stdout": "'FrontierRL.Anchor524.tail_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Anchor524.common_mass' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Anchor524.test_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Anchor524.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Anchor524.rest_normal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Anchor524.weight_normal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Anchor524.full_test' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Anchor524.uniform_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Anchor524.score_control' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Anchor524.action_control' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Anchor524.val_control' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Anchor524.likelihood_error' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Anchor524.odds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Anchor524.lower_floor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Anchor524.net_slack' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Anchor524.discounted_loss' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Anchor524.discounted_event' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

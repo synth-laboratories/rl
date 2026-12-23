@@ -1,0 +1,31 @@
+{
+  "authorship": "model-generated",
+  "checked_declarations": 28,
+  "claim": "Yes. If the current delay is announced before each play, the learner reaches the target regret bound with any positive number of tracking slots. It can run without knowing the horizon or total delay.",
+  "comparison": "Lean checks both bandit bounds, including the constant 141 for arbitrary capacity. The learner keeps admitted observations until release. The case with unknown current delays remains separate.",
+  "credits": {
+    "compute": [
+      "OpenAI (inference)",
+      "Synth Laboratories (local compute)"
+    ],
+    "model_design": [
+      "OpenAI (Codex, GPT-6.2 Sol)"
+    ]
+  },
+  "date": "2026-12-23",
+  "directory": "solutions/FRL-476/v1",
+  "human_technical_review": "pending",
+  "id": "FRL-476",
+  "lean_checked": true,
+  "priority": "unestablished",
+  "question_file": "questions/FRL-476/v1/question.json",
+  "question_revision": 1,
+  "question_sha256": "61c6c62b45cad8ed34681beca8893bc86ae75b8d1d4d70e82420e2f6cf83178b",
+  "reader_confirmation": "unrecorded",
+  "source_sha256": "6911b9904f5216c3e1c11d1a51b91357c3d4859be1c6bf8f878e4dc1b6c92f2b",
+  "theorem": "FrontierRL.Slot476.Lanes.arbitrary_capacity",
+  "title": "Can a delayed-feedback bandit learn with only a few tracking slots?",
+  "trace_coverage": "Stage records with redactions",
+  "verdict": "Upper bound",
+  "version": 1
+}

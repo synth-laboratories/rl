@@ -1,0 +1,124 @@
+{
+  "axioms": {
+    "FrontierRL.RowGame484.Box.attain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.RowGame484.Box.classification": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.RowGame484.Box.equality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.RowGame484.Box.strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.RowGame484.Box.transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.RowGame484.Box.weights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.RowGame484.bayesValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.RowGame484.four_rows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.RowGame484.game": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.RowGame484.history": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.RowGame484.informed_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.RowGame484.mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.RowGame484.oracleBest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.RowGame484.robustValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.RowGame484.strictGap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "binary_sha256_on_review_host": "9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+  "checks": {
+    "FrontierRL.RowGame484.Box.attain": "∀ {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι] (G : Intervals ι), ∃ p q, Prob p ∧ q ∈ cube ι ∧ policyValue G = worst G p ∧ priorValue G = first G q",
+    "FrontierRL.RowGame484.Box.classification": "∀ {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι] (G : Intervals ι), priorValue G < policyValue G ↔ ¬HasBest G",
+    "FrontierRL.RowGame484.Box.equality": "∀ {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι] (G : Intervals ι), priorValue G = policyValue G ↔ HasBest G",
+    "FrontierRL.RowGame484.Box.strict": "∀ {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι] (G : Intervals ι), ∀ {p q : ι → ℝ}, Prob p → q ∈ cube ι → 0 < worst G p → first G q < worst G p",
+    "FrontierRL.RowGame484.Box.transfer": "∀ {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι] (G : Intervals ι), ∀ p q : ι → ℝ, avg (w q) (difference G p) = avg (w q) (fun ω => peak (returns G ω)) - avg p (means G q)",
+    "FrontierRL.RowGame484.Box.weights": "∀ {ι : Type} [Fintype ι] [DecidableEq ι] {q : ι → ℝ}, q ∈ cube ι → Prob (w q)",
+    "FrontierRL.RowGame484.bayesValue": "(⨆ d : Prior, ⨅ p : Policy, loss p d) = 1/4",
+    "FrontierRL.RowGame484.four_rows": "∀ (π : Plan) (d : FullPrior), bayesLoss π d = loss π.first d.1",
+    "FrontierRL.RowGame484.game": "(⨆ d : FullPrior, ⨅ π : Plan, bayesLoss π d) = 1/4 ∧ (⨅ π : Plan, ⨆ d : FullPrior, bayesLoss π d) = 1/2",
+    "FrontierRL.RowGame484.history": "∀ (π : Plan) (k : World), execute π k = utility π.first k.1",
+    "FrontierRL.RowGame484.informed_value": "∀ k : World, IsGreatest (Set.range fun π => execute π k) (oracle k.1)",
+    "FrontierRL.RowGame484.mean": "∀ s : Row, (∫ v, x v ∂law s) = m s",
+    "FrontierRL.RowGame484.oracleBest": "∀ v : ℝ × ℝ, IsGreatest (Set.range fun p => utility p v) (oracle v)",
+    "FrontierRL.RowGame484.robustValue": "(⨅ p : Policy, ⨆ d : Prior, loss p d) = 1/2",
+    "FrontierRL.RowGame484.strictGap": "(⨆ d : Prior, ⨅ p : Policy, loss p d) < (⨅ p : Policy, ⨆ d : Prior, loss p d)"
+  },
+  "command": [
+    "lean",
+    "--trust=0",
+    "-M3600",
+    "-j2",
+    "-DwarningAsError=true",
+    "Solution.lean"
+  ],
+  "date": "2026-12-23",
+  "exit_code": 0,
+  "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "mathlib_manifest_sha256": "d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8",
+  "package_revisions": {
+    "Cli": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+    "LeanSearchClient": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+    "Qq": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+    "aesop": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+    "batteries": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+    "importGraph": "d768126816be17600904726ca7976b185786e6b9",
+    "plausible": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+    "proofwidgets": "556caed0eadb7901e068131d1be208dd907d07a2"
+  },
+  "platform": "macOS arm64",
+  "source_sha256": "2e30b7743b41f2ac100eded0dd975a5db3c6fa8bd015071bb32c9a950b380ea3",
+  "stderr": "",
+  "stdout": "'FrontierRL.RowGame484.mean' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.RowGame484.oracleBest' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.RowGame484.strictGap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.RowGame484.bayesValue' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.RowGame484.robustValue' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.RowGame484.history' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.RowGame484.informed_value' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.RowGame484.four_rows' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.RowGame484.game' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.RowGame484.Box.weights' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.RowGame484.Box.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.RowGame484.Box.strict' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.RowGame484.Box.attain' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.RowGame484.Box.classification' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.RowGame484.Box.equality' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

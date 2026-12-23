@@ -1,0 +1,111 @@
+{
+  "articles": {
+    "exercise.md": "f96a3884996120f319045deba16595911dc7f10f4e3245d7d4de4caf7d6ab85b",
+    "manuscript.md": "f4248ef14a205b51e5ac1698dde74a90788478514d42b9733e065dadf4c8c52f",
+    "review/literature.md": "e3e17db90124f2e178a27d348c4e2479618ce98fd5802d648b6d16df0dc19a2a",
+    "review/scope.md": "73eb7837aa94159fbf026bed25d6662e8c14d3613a012d587b662a7322659961",
+    "summary.md": "fdce5217138ad369b20caa50e9ec7ef205d035bc9e2256b3048b1feb6ee22ef1"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "exploitablemodels",
+      "sha256": "5ba0da6beda9cd9fbce907eeea71b7ba9d05b3892e4ebc6398ebec6b7c793c78"
+    },
+    {
+      "paper": "hackorder",
+      "sha256": "d9a8567f6d5bc9fa23754b93391b02aac7750c29240b86a89c5248b048cbe8fc"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean verifies the structural criterion. The written elimination procedure gives a finite input-only sign formula, potentially very large. Human review should assess the closed-form interpretation. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Separate model session with the same pinned compiler and dependencies. Rerun locally on a second file copy. All listed type and axiom checks matched.",
+      "source_sha256": "38dd0bd6cfd0c85ff284e18e14b516d89c3944c2dc4c39493c7de9f440dc12cf"
+    },
+    "inputs": [
+      "38dd0bd6cfd0c85ff284e18e14b516d89c3944c2dc4c39493c7de9f440dc12cf"
+    ],
+    "released_source_sha256": "38dd0bd6cfd0c85ff284e18e14b516d89c3944c2dc4c39493c7de9f440dc12cf"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "formalization": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "research": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "review": "gpt-6.2-sol"
+  },
+  "problem": "FRL-508",
+  "question_source_pdf_sha256": "5ba0da6beda9cd9fbce907eeea71b7ba9d05b3892e4ebc6398ebec6b7c793c78",
+  "research": [
+    {
+      "commit": "bd9f899dc57dea816ce26eb99ab080c0abec9bdc",
+      "file_sha256": "455455eb0aa481c8a94d2d253410f99741930120e099a9a7b5841885ae120267",
+      "recorded_utc": "2026-12-23T00:41:48+00:00",
+      "stage": "archived revision 1"
+    },
+    {
+      "stage": "selection",
+      "work": "The problem fixes a finite family of stationary randomized policies. Both transition laws may vary and both return vectors must be nonconstant."
+    },
+    {
+      "stage": "argument",
+      "work": "Detect a reachable tie with a third policy of a different value. Determine when the tied policies have distinct return functions and use a small change of dynamics to separate them."
+    },
+    {
+      "stage": "formalization",
+      "work": "Check 14 declarations, including FrontierRL.Model508.model_criterion. Lean verifies the structural criterion. The written elimination procedure gives a finite input-only sign formula, potentially very large. Human review should assess the closed-form interpretation."
+    },
+    {
+      "stage": "exposition and review",
+      "work": "Reviewers compared the proposed argument with the archived statement and examined earlier work and the exercise. The assessments summarize those reviews. Editorial clarifications to the cited comparisons, qualifications and exposition followed. File hashes identify the texts as released. Human review remains pending."
+    }
+  ],
+  "review": [
+    {
+      "assessment": "The problem fixes a finite family of stationary randomized policies. Both transition laws may vary and both return vectors must be nonconstant.",
+      "date": "2026-12-23",
+      "limitations": "Changing an unreachable row alone need not split a tie. The reachability and policy-domain conditions are material.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "statement"
+    },
+    {
+      "assessment": "Bhamidipaty and coauthors ask for structural conditions. Earlier reward-order results often vary rewards under fixed dynamics. The direction of variation matters here.",
+      "date": "2026-12-23",
+      "limitations": "The original question in isolation can be read more broadly than the archived version, in particular for nonstationary policies.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "earlier work"
+    },
+    {
+      "assessment": "A separate model session reproduced the 14 declarations against their pinned Lean types, with the reported axiom sets. A subsequent local compilation reproduced the compiler record.",
+      "date": "2026-12-23",
+      "limitations": "The replays share the local Lean compiler and mathlib installation. They test the declarations. Their interpretation requires mathematical review.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "independent replay"
+    },
+    {
+      "assessment": "The reader checked the zero-discount case, the constant-reward obstruction, the witness for a nontrivial difference and why a perturbation preserves strict comparisons.",
+      "date": "2026-12-23",
+      "limitations": "Lean verifies the structural criterion. The written elimination procedure gives a finite input-only sign formula, potentially very large. Human review should assess the closed-form interpretation.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "mathematics and teaching"
+    }
+  ],
+  "version": 1
+}

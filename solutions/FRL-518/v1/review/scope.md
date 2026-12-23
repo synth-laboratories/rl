@@ -1,0 +1,15 @@
+# What the proof establishes · FRL-518
+
+This is an answer to the specified pointwise problem. The two sides have the same gap dependence up to logarithms. Every procedure must be correct on the entire stated class. Its expected cost is evaluated at just one instance. The factor from searching for the right judge can be much larger under a simultaneous guarantee.
+
+The main [Lean declaration](../lean/Solution.lean) is `FrontierRL.Judges518.lower`. The verification record covers 15 target declarations. The correspondence between the formal definitions and the original model remains open to human review.
+
+- The key quantifier is the infimum over universally correct algorithms at a fixed instance. The upper family takes no true-instance advice as input and contains only finite guesses and dyadic numbers. Each member works on every admissible problem. A search lower bound in the manuscript shows why the rate cannot be read as a simultaneous claim.
+- A direct swap of labels can lead to infinite Bernoulli divergence for a deterministic entry. Pool both rows and columns before applying a strict perturbation. The limiting alternatives have support wherever the original distribution does. The limit is taken with fixed finite expected query counts.
+- The pointwise lower bound gives no charge to a query disjoint from the pair in the limit. For the natural-number implementation, subtracting one from position zero can overcount existing edges in the support set. This is harmless. Any query meets at most four possible cuts.
+- The maximum tree removes reliance on signs unavailable from an unsigned gap array. The witnesses can point in either direction. For a wrong proposed order, some consecutive pair in that order is inverted. Any fixed witness of the corresponding orientation then has nonpositive contrast, even if its opponent's rank changes.
+- Lean checks pooled rows and equalities, the unsigned distance comparison for all rank intervals, the direct and external Bernoulli costs, the charge for every query of the pooled matrix and finite counting. The lower bound takes the stopped change-of-measure inequalities against pooled matrices as premises. One matrix per query type can be supplied, so queries from the same judge reuse a matrix. Strict perturbation, admissibility of the alternatives, the stopped chain rule and spanning-tree exchange remain in writing.
+- The upper targets include the contrast test, the scalar exponent underlying binomial concentration, deterministic stage sizes, summable errors and the expected cost constant for every finite truncation. Binomial tails, universal correctness, fallback termination, passage to the infinite expectation and the label-search example are written arguments.
+- Deterministic rows, an unknown reliable judge and alternatives that change the order of other items are important tests. The fallback and the summable stage errors protect against bad guesses.
+
+The lower declaration takes the stopped information bounds as inputs. The expected_cost declaration controls the cost of a finite truncation. Section 3 of the manuscript passes to the full expectation.

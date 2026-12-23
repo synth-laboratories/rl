@@ -1,0 +1,190 @@
+{
+  "axioms": {
+    "FrontierRL.Paid520.average_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Paid520.centered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Paid520.certificate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Paid520.charges": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Paid520.exists_fit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Paid520.global_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Paid520.hull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Paid520.leverage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Paid520.local_match": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Paid520.observed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Paid520.paid_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Paid520.pair_margin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Paid520.pointwise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Paid520.projected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Paid520.projected_size": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Paid520.projected_variance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Paid520.real_variance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Paid520.residual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Paid520.residual_coordinate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Paid520.signed_comparisons": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Paid520.stochastic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Paid520.trace_id": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Paid520.unique_fit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Paid520.vertices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Paid520.weighted_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Paid520.weighted_trace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "binary_sha256_on_review_host": "9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+  "checks": {
+    "FrontierRL.Paid520.average_cost": "∀ {β g h V : ℝ}, Rule β g h → ∀ k n : ℕ, V ≤ k*(n*(ratio β g)^3 / budget β g h) → 8*k/β * V + 6*k*budget β g h ≤ (8*(k:ℝ)^2*n+6*k)*budget β g h",
+    "FrontierRL.Paid520.centered": "∀ {K : ℕ} (p : Root K) (a j : Fin K) (x Z : Fin K → ℝ) (B β g ρ : ℝ), 0 < β → 0 ≤ g → diff p a x Z B β g |Z j| ρ ≤ (∑ i, (p.r i^2 - if i = a then 1 else 0)*(x i-Z i)) + (K:ℝ)*(16*(ratio β g)^3/β)*(∑ i, (Z i^2-4*B/ρ))",
+    "FrontierRL.Paid520.certificate": "∀ {G Δ R B : ℝ}, 1 ≤ B → 0 < Δ → Δ ≤ 2 → |G-Δ| ≤ 2*R → 4*R < G → Δ/(12*B) ≤ min 1 (G/(8*B)) ∧ G/2 ≤ Δ ∧ Δ ≤ 3*G/2 ∧ Δ/6 ≤ Δ-2*min 1 (G/(8*B))*√B ∧ 2*min 1 (G/(8*B))*B ≤ G/4",
+    "FrontierRL.Paid520.charges": "∀ {K : ℕ} {β g h B c : ℝ}, Rule β g h → 1 ≤ B → 32*B ≤ β → 0 ≤ c → ∀ d : Fin K → ℝ, (∀ i, 0 ≤ d i) → c*(∑ i, localQuery B β g h (d i)) ≤ 64*c*K*B*budget β g h",
+    "FrontierRL.Paid520.exists_fit": "∀ {K : ℕ}, 0 < K → ∀ {β : ℝ}, 0 < β → ∀ L : Fin K → ℝ, ∃ p : Root K, Fit p β L",
+    "FrontierRL.Paid520.global_bound": "∀ {n : ℕ} {β g h : ℕ → ℝ}, (∀ i < n, Rule (β i) (g i) (h i)) → (∀ i < n, β (i+1) = β i+h i) → ∀ {ε : ℝ}, 0 < ε → ε ≤ 1 → (∑ i ∈ range n, budget (β i) (g i) (h i)) ≤ β n-β 0 ∧ β n*√(β n) ≤ β 0*√(β 0) + 7*n ∧ (∑ i ∈ range n, budget (β i) (g i) (h i)) ≤ ε*(∑ i ∈ range n, (ratio (β i) (g i))^2) + (18/ε^2)*(log (β n)-log (β 0))",
+    "FrontierRL.Paid520.hull": "∀ {d : ℕ}, 0 < d → ∀ {r : ℝ}, 0 < r → ∀ y : Fin d → ℝ, (∑ i, |y i|) ≤ r → ∃ w v : Fin d → ℝ, (∀ i, 0 ≤ w i ∧ 0 ≤ v i) ∧ (∑ i, (w i+v i)) = 1 ∧ ∀ (z : ℝ) (s : Fin d → ℝ), (∑ i, (w i*(z+r*s i)+v i*(z-r*s i))) = z+∑ i, y i*s i",
+    "FrontierRL.Paid520.leverage": "∀ {m d : ℕ} {D p : Fin m → ℝ} {X : Fin m → Fin d → ℝ} {z u v : Fin d → ℝ} {ρ B : ℝ}, 0 < B → 0 < ρ → (∀ i, 0 ≤ D i) → (∀ i, ρ ≤ p i) → dual (D*p) X z u → dual D X z v → dot z v ≤ 4*B → ∀ (i : Fin m) {a b : Fin d → ℝ}, dual (D*p) X (X i) a → dual D X (X i) b → dot (X i) b ≤ B → |dot (X i) u| ≤ 2*B/ρ ∧ inner (D*p) X u u ≤ 4*B/ρ",
+    "FrontierRL.Paid520.local_match": "∀ {β g h B w k2 : ℝ}, Rule β g h → 1 ≤ B → (32*B)^2 ≤ β → 0 ≤ w → w ≤ ratio β g → 0 ≤ k2 → k2 ≤ B^2 → 32*B/(β+g) ≤ buy B β g h w k2 ∧ buy B β g h w k2 ≤ 33*B*budget β g h ∧ buy B β g h w k2 ≤ 1/8 ∧ w^3 * budget β g h ≤ (ratio β g)^3 * buy B β g h w k2 ∧ k2 * budget β g h ≤ B * buy B β g h w k2",
+    "FrontierRL.Paid520.observed": "∀ {m d : ℕ} {D p : Fin m → ℝ} {X : Fin m → Fin d → ℝ} {z u : Fin d → ℝ}, dual (D*p) X z u → (∀ i, 0 ≤ D i) → ∀ (θ : Fin d → ℝ) (first second : Fin m → ℝ), (∀ i, first i = p i * dot (X i) θ) → (∀ i, second i ≤ p i) → (∑ i, D i * (dot (X i) u * first i)) = dot z θ ∧ (∑ i, D i * (dot (X i) u ^ 2 * second i)) ≤ inner (D*p) X u u",
+    "FrontierRL.Paid520.paid_step": "∀ {K : ℕ} {β g h M : ℝ} {L Z : Fin K → ℝ} {p q : Root K} {j : Fin K}, 0 < β → 0 ≤ g → 0 ≤ h → h ≤ β → Fit p β L → Fit q (β+h) (L+Z) → (∀ i, i ≠ j → g ≤ L i - L j) → (∀ i, |Z i| ≤ M) → 16*M ≤ β+g → expected p Z - (objective q (β+h) (L+Z) - objective p β L) ≤ K*(16*(β/(β+g))^3*M^2/β) + 6*K*(β/(β+g))*h",
+    "FrontierRL.Paid520.pair_margin": "∀ {G R J Δ y : ℝ}, 1 ≤ J → 0 ≤ R → |G-Δ| ≤ 2*R → 4*J*R < G → |y-G/J| ≤ 2*R → Δ/(3*J) ≤ y",
+    "FrontierRL.Paid520.pointwise": "∀ {K n : ℕ} {B : ℝ} {β g h : ℕ → ℝ} (s : Trace K n B β g h), 0 < β 0 → 0 ≤ B → ∀ {A : ℝ}, (∀ i, |s.L 0 i| ≤ A) → ∀ (x : ℕ → Fin K → ℝ) (a : Fin K), excess s x a ≤ initialCost K A (β 0) + coefficient B K * Q β g h n + noise s x a",
+    "FrontierRL.Paid520.projected": "∀ {d : ℕ} {G τ g z : ℝ}, 0 < d → 0 ≤ g → 0 ≤ z → 0 < G → ∀ A F H : Fin d → ℝ, (∀ i, |A i| ≤ 1) → G ≤ ∑ i, A i*F i → (∑ i, A i*H i) ≤ z → (∀ i, g ≤ max 0 (probeScore d G τ (F i) (H i))) → (∀ i, g ≤ max 0 (probeScore d G τ (-F i) (-H i))) → g ≤ z",
+    "FrontierRL.Paid520.projected_size": "∀ {D G B vv fv : ℝ}, 0 < D → 0 ≤ B → G^2 ≤ B*D → vv ≤ B → ∀ n : ℕ, (G^2/D + (n:ℝ)^2*(vv-fv^2/D)) / ((n:ℝ)+1)^2 ≤ B",
+    "FrontierRL.Paid520.projected_variance": "∀ {d m : ℕ} {D p : Fin m → ℝ} {X : Fin m → Fin d → ℝ} {z u v : Fin d → ℝ} {B b : ℝ}, 0 < b → 0 < B → (∀ i, 0 ≤ D i) → ∑ i, D i = 1 → dual (D*p) X z u → dual D X z v → (∀ i, (dot (X i) v)^2 * b ≤ B*p i) → inner (D*p) X u u ≤ B/b",
+    "FrontierRL.Paid520.real_variance": "∀ {d m : ℕ} {D p w H : Fin m → ℝ} {X U : Fin m → Fin d → ℝ} {V : Fin d → Fin d → ℝ} {b u : ℝ}, 0 < b → (∀ i, 0 ≤ D i) → (∀ i, 0 ≤ p i) → (∀ i, 0 ≤ w i) → (∀ i, dual (D*p) X (X i) (U i)) → (∀ j, dual (D*p) X (basis j) (V j)) → (∀ i, H i ≤ inner (D*p) X (U i) (U i)) → (∀ i, (w i)^3 * b ≤ u^3*p i) → (∑ i, D i*((w i)^3 * H i)) ≤ d*u^3/b",
+    "FrontierRL.Paid520.residual": "∀ {K : ℕ} {β : ℝ} {L : Fin K → ℝ} {p : Root K}, Fit p β L → ∀ q : Root K, objective q β L - objective p β L = ∑ i, β * (q.r i-p.r i)^2 / p.r i",
+    "FrontierRL.Paid520.residual_coordinate": "∀ {xv vv xx : ℝ}, 0 < vv → xx ≤ vv → xv^2 ≤ xx*vv → |xv/vv| ≤ 1",
+    "FrontierRL.Paid520.signed_comparisons": "∀ {m n : ℕ} {B : ℝ} {β g h : ℕ → ℝ}, 0 < m → ∀ s : Fin m → Trace 2 n B β g h, 1 ≤ β 0 → 0 ≤ B → ∀ {A : ℝ}, (∀ v i, |(s v).L 0 i| ≤ A) → ∀ x : Fin m → Fin 2 → ℝ, ∀ {Δ J : ℝ}, 0 < Δ → 0 < J → (∀ v, Δ/(3*J) ≤ x v 1 - x v 0) → (∀ t < n, ∃ v, (s v).L t 1 - (s v).L t 0 ≤ g t) → ∀ {ε : ℝ}, 0 < ε → ε ≤ 1 → ε*(m*coefficient B 2) ≤ Δ/(12*J) → Q β g h n ≤ (12*J*ε/Δ) * (m*initialCost 2 A (β 0) + ∑ v, noise (s v) (fun _ => x v) 0) + (36/ε^2)*log ((n:ℝ)+1)",
+    "FrontierRL.Paid520.stochastic": "∀ {K n : ℕ} {B : ℝ} {β g h : ℕ → ℝ} {m : ℕ}, 0 < m → ∀ s : Fin m → Trace K n B β g h, 1 ≤ β 0 → 0 ≤ B → ∀ {A : ℝ}, (∀ v i, |(s v).L 0 i| ≤ A) → ∀ (x : Fin m → Fin K → ℝ) (a : Fin m → Fin K) {Δ : ℝ}, 0 < Δ → (∀ v, separated (x v) (a v) (Δ/6)) → covered s a → ∀ {ε : ℝ}, 0 < ε → ε ≤ 1 → ε*(m*coefficient B K) ≤ Δ/24 → Q β g h n ≤ (24*ε/Δ) * (m*initialCost K A (β 0) + ∑ v, noise (s v) (fun _ => x v) (a v)) + (36/ε^2)*log ((n:ℝ)+1)",
+    "FrontierRL.Paid520.trace_id": "∀ {d m : ℕ} {μ : Fin m → ℝ} {X U : Fin m → Fin d → ℝ} {V : Fin d → Fin d → ℝ}, (∀ i, dual μ X (X i) (U i)) → (∀ j, dual μ X (basis j) (V j)) → ∑ i, μ i*inner μ X (U i) (U i) = (d:ℝ)",
+    "FrontierRL.Paid520.unique_fit": "∀ {K : ℕ} {β : ℝ}, 0 < β → ∀ {L : Fin K → ℝ} {p q : Root K}, Fit p β L → Fit q β L → p = q",
+    "FrontierRL.Paid520.vertices": "∀ {K m : ℕ} {β g Δ : ℝ}, 0 < β → 0 ≤ g → 0 < Δ → ∀ (p : Fin m → Root K) (L x : Fin m → Fin K → ℝ) (a : Fin m → Fin K), (∀ v, Fit (p v) β (L v)) → (∀ v, separated (x v) (a v) (Δ/6)) → ∀ {w : Fin m → ℝ}, (∀ v, 0 ≤ w v) → ∑ v, w v = 1 → ∀ i : Fin K, (∀ v, 0 < w v → i ≠ a v) → ∑ v, w v*(L v i-L v (a v)) ≤ g → Δ/12*(β/(β+g))^2 ≤ ∑ v, gap (p v) (x v) (a v)",
+    "FrontierRL.Paid520.weighted_step": "∀ {K : ℕ} {β g h : ℝ} {L Z w : Fin K → ℝ} {p q : Root K} {j : Fin K}, Rule β g h → Fit p β L → Fit q (β+h) (L+Z) → LocalFit β g L w j → (∀ i, 16*|Z i| ≤ β+g) → expected p Z - (objective q (β+h) (L+Z) - objective p β L) ≤ 8*K/β * weightedError w Z + 6*K*budget β g h",
+    "FrontierRL.Paid520.weighted_trace": "∀ {K n : ℕ} {B : ℝ} {β g h : ℕ → ℝ} (s : Trace K n B β g h) (w : ℕ → Fin K → ℝ), (∀ i < n, LocalFit (β i) (g i) (s.L i) (w i) (s.j i)) → 0 < β 0 → ∀ {A : ℝ}, (∀ i, |s.L 0 i| ≤ A) → ∀ (x : ℕ → Fin K → ℝ) (a : Fin K) (d : ℕ), excess s x a ≤ initialCost K A (β 0) + (8*(K:ℝ)^2*d+6*K)*Q β g h n + ∑ t ∈ range n, localNoise s w x a d t"
+  },
+  "command": [
+    "lean",
+    "--trust=0",
+    "-M3600",
+    "-j2",
+    "-DwarningAsError=true",
+    "Solution.lean"
+  ],
+  "date": "2026-12-23",
+  "exit_code": 0,
+  "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "mathlib_manifest_sha256": "d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8",
+  "package_revisions": {
+    "Cli": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+    "LeanSearchClient": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+    "Qq": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+    "aesop": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+    "batteries": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+    "importGraph": "d768126816be17600904726ca7976b185786e6b9",
+    "plausible": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+    "proofwidgets": "556caed0eadb7901e068131d1be208dd907d07a2"
+  },
+  "platform": "macOS arm64",
+  "source_sha256": "02bcfeba2fc5c5f4b346e22f65a0e738e27ec4ea2de92e5caa1a9683ee14f2b8",
+  "stderr": "",
+  "stdout": "'FrontierRL.Paid520.exists_fit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Paid520.unique_fit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Paid520.residual' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Paid520.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Paid520.hull' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Paid520.vertices' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Paid520.paid_step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Paid520.charges' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Paid520.global_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Paid520.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Paid520.stochastic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Paid520.leverage' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Paid520.observed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Paid520.centered' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Paid520.projected' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Paid520.residual_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Paid520.projected_size' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Paid520.pair_margin' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Paid520.local_match' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Paid520.projected_variance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Paid520.trace_id' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Paid520.real_variance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Paid520.weighted_step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Paid520.average_cost' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Paid520.weighted_trace' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Paid520.signed_comparisons' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

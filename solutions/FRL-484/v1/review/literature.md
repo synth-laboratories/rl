@@ -1,0 +1,13 @@
+# Prior work check · FRL-484
+
+The question appeared in the [EWRL 2022 paper, p. 6](https://ewrl.wordpress.com/wp-content/uploads/2022/09/minimax-brl-ewrl.pdf#page=6). [Kleine Buening et al., AISTATS 2023, p. 5](https://proceedings.mlr.press/v206/buening23a/buening23a.pdf#page=5) explicitly ask about Dirichlet-product priors. Equation (7) and Appendix A.2 provide the loss conventions. Their finite-family value theorem allows all priors on the finite model class. Their computational comparison of priors does not establish equality for the uncountable product family.
+
+Three important comparisons are [Sion](https://msp.org/pjm/1958/8-1/pjm-v8-n1-p14-s.pdf#page=5), [Lattimore and Szepesvári](https://proceedings.mlr.press/v99/lattimore19a/lattimore19a.pdf#page=5) and the [compact-environment duality theorem](https://arxiv.org/pdf/2410.16013v1#page=3). Allowing all finitely supported or all Borel priors permits dependence across rows. The reversal mixture in the manuscript shows exactly how such convexification removes this example.
+
+The 23 December 2026 searches included independent-arm least-favorable priors, prophet inequalities, the exact open-question wording, later minimax-Bayes work, AI solutions and formal proof repositories. The extremal bound on the maximum of two independent bounded variables is elementary and could be familiar outside RL. No priority claim is made for that inequality. No competing resolution of this specified problem was identified in the checked material. Attribution beyond these comparisons is provisional.
+
+For the policy-first linear program see [Randomized Minmax Regret for Combinatorial Optimization Under Uncertainty, §4, Lemmas 5–6](https://arxiv.org/pdf/1401.7043#page=14). The dual allows dependence across rows. The independent prior-first comparison merits further review in the value-of-information and distributionally robust optimization literature. The utility observation assumes known rewards and unrestricted rows as in [§2 and Eq. (26)](https://proceedings.mlr.press/v206/buening23a/buening23a.pdf#page=12). Existence of an equilibrium calls for separate attention to the open parameter domain.
+
+[Song, Wang and Zhou](https://arxiv.org/pdf/2605.24345#page=19) study worst-case Bayesian regret rates in a discounted setting. The question here asks for equality of two values with a single kernel drawn before a finite episode.
+
+[Stoye, Example 4a](https://stoye.economics.cornell.edu/docs/ARE.pdf#page=22) discusses independent beta distributions and an equally weighted reversal of two treatment means in a treatment choice problem. That experiment supplies sample data before the decision. The reversal idea therefore has a precedent outside reinforcement learning.

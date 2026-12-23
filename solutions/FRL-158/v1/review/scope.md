@@ -1,0 +1,11 @@
+# What the proof establishes · FRL-158
+
+The first construction supplies every required radius. The formal sign theorem uses an algebraic expression for the change in cover time. The proof connects that expression to the finite walks using a first-hit table. The second construction additionally controls the whole degree sequence. Its formal sign checks use the probabilistic inequalities derived in the manuscript.
+
+The main [Lean declaration](../lean/Solution.lean) is `FrontierRL.Broom158.equal_size`. The verification record covers 17 target declarations. The correspondence between the formal definitions and the original model remains open to human review.
+
+- The first-hit table includes time spent stepping into a nontarget leaf. An excursion from the hub into the triangle with no targeted endpoints lasts three steps in expectation. Hitting a targeted vertex stops the clock immediately. These conventions determine the signs.
+- The main cancellation hazard is the empty set of remote targets. It must remain for one local target. Only the entry with no targets of either kind is removed.
+- The same three marks remain leaves in the two original trees and the degree labels at the frontier match. The added edge is a nonedge in the originals. The resistance is that in the original tree and is exactly two.
+- Lean verifies the stem equations and the exit quantities, the expectation inclusion-exclusion step for integrable hitting times, the recursive sum, both signs and equal sizes. The specialization of the table to a particular finite Markov chain and the marked isomorphism are in writing. The extension checks geometric sums, excursion coefficients, the coupon potential drop, arithmetic for subdivision counts and both expected-sign bounds given the specified excursion inequalities. The probability coupling, elementary tree identity, stopping arguments, degree counts and limiting statement still use the written proof.
+- The exact one-sided threshold also has Lean targets. They cover the terminal-gain monotonicity used inside the cost bound, all three algebraic cases and the expectation comparison assuming the stated inequalities on departures and return costs. The single-edge case at length one uses the exact alternating sum. Deriving the inequalities from the tree and interpreting the expected cost still require the manuscript.

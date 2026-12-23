@@ -1,0 +1,142 @@
+{
+  "axioms": {
+    "FrontierRL.Robust511.endpoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Robust511.enough_data": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Robust511.envelope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Robust511.evaluate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Robust511.exploration": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Robust511.final_data": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Robust511.kl_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Robust511.minimax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Robust511.normalize": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Robust511.penalty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Robust511.policy_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Robust511.projection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Robust511.radius_separation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Robust511.recover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Robust511.sample_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Robust511.selection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Robust511.step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Robust511.telescope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "binary_sha256_on_review_host": "9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+  "checks": {
+    "FrontierRL.Robust511.endpoint": "∀ {n : ℕ} {R η budget ε B : ℝ}, 0 < n → 0 < η → R+n*budget ≤ η*n*ε → ∀ E L U : ℕ → ℝ, E 0 ≤ R → 0 ≤ E n → (∀ i ∈ range n, B-ε/2 ≤ U i) → (∀ i ∈ range n, L i ≤ B+ε/2) → (∀ i ∈ range n, 2*η*(U i-L i)+(E (i+1)-E i) ≤ budget) → |average n L-B| ≤ ε",
+    "FrontierRL.Robust511.enough_data": "∀ {H d τ M N : ℝ}, 0 < H → 0 < d → 0 < τ → 65536 ≤ M → H ≤ M → d ≤ M → M^20 ≤ N*τ^2 → 6*H*(H*(τ/(128*H^3*d)) + 100*(32*H^3*d*M^6/τ)*M^3/N) ≤ τ/(8*H*d)",
+    "FrontierRL.Robust511.envelope": "∀ {p p' g c c' μ τ : ℝ}, 0 ≤ μ → |p'-p| ≤ 2*τ → |c'-c| ≤ 2*τ → c ≤ g → p-μ*g-2*(1+μ)*τ ≤ p'-μ*c' ∧ (g-5*τ ≤ c → p'-μ*c' ≤ p-μ*g+(2+7*μ)*τ)",
+    "FrontierRL.Robust511.evaluate": "∀ {S A : Type} [Fintype S] [Fintype A] {n : ℕ} {s₀ : S} {P : ℕ → S → A → S → ℝ} (x : Flow n s₀ P) (V : ℕ → S → ℝ) (r b : QFun S A), (∀ s, V n s = 0) → ∀ ρ : ℝ, J x b ≤ ρ → (∀ h < n, ∀ s, |∑ a, x.policy h s a * excess P V r h s a| ≤ ∑ a, x.policy h s a * b h s a) → |J x r - V 0 s₀| ≤ ρ",
+    "FrontierRL.Robust511.exploration": "∀ {S A : Type} [Fintype S] [Fintype A] {n : ℕ} {s₀ : S} {P : ℕ → S → A → S → ℝ} (x y : Flow n s₀ P) (V : ℕ → S → ℝ) (f z : QFun S A), (∀ s, V n s = 0) → ∀ c ζ : ℝ, (∀ h < n, ∀ s a, excess P V f h s a ≤ 0) → (∀ h < n, ∀ s a, 0 < y.policy h s a → -2*(c+ζ*z h s a) ≤ excess P V f h s a) → (∀ h < n, ∀ s a, f h s a ≤ c+ζ*z h s a) → J x f ≤ 3*(n*c + ζ * J y z)",
+    "FrontierRL.Robust511.final_data": "∀ {N : ℕ} (k : ℕ → ℝ) {f H c ζ M : ℝ}, 0 < N → 0 ≤ ζ → 0 ≤ H → (∑ i ∈ range N, k i ≤ 100*M^3) → (∀ i ∈ range N, f ≤ 2*H * (3*(H*c + ζ * k i))) → f ≤ 6*H*(H*c + 100*ζ*M^3/(N:ℝ))",
+    "FrontierRL.Robust511.kl_sum": "∀ {A : Type} [Fintype A] (f g : A → ℝ), (∀ a, 0 < f a) → (∀ a, 1/8 ≤ g a) → (∑ a, f a = ∑ a, g a) → ∀ e : ℝ, (∑ a, (f a - g a)^2 = e^2) → ∑ a, f a * log (f a/g a) ≤ 8*e^2",
+    "FrontierRL.Robust511.minimax": "∀ {A : Set ℝ} {p q : ℝ}, p ∈ A → -q ∈ A → (∀ x ∈ A, -q ≤ x ∧ x ≤ p) → (∀ x ∈ A, |center p q - x| ≤ radius p q) ∧ ∀ y r : ℝ, (∀ x ∈ A, |y-x| ≤ r) → radius p q ≤ r",
+    "FrontierRL.Robust511.normalize": "∀ {A : Type} [Fintype A] (w v : A → ℝ), (∀ a, 0 ≤ v a) → ∀ {l : ℝ}, 0 < l → l ≤ ∑ a, w a → l ≤ ∑ a, v a → ∑ a, |w a / (∑ i, w i) - v a / (∑ i, v i)| ≤ 2 * (∑ a, |w a - v a|)/l",
+    "FrontierRL.Robust511.penalty": "∀ {X I : Type} (objective : X → ℝ) (row : I → X → ℝ) (H ξ z B : ℝ) (x s y : X), 0 ≤ H → 0 < ξ → 0 ≤ z → (∀ i, row i x ≤ z) → (∀ i, row i s ≤ -ξ) → (∀ i, row i y = mix ξ z (row i x) (row i s)) → objective y = mix ξ z (objective x) (objective s) → objective x - objective s ≤ 4*H → (∀ a, (∀ i, row i a ≤ 0) → objective a ≤ B) → (∀ i, row i y ≤ 0) ∧ objective x - (4*H/ξ)*z ≤ B",
+    "FrontierRL.Robust511.policy_gap": "∀ {S A : Type} [Fintype S] [Fintype A] {n : ℕ} {s₀ : S} {P : ℕ → S → A → S → ℝ} (x y : Flow n s₀ P) (V : ℕ → S → ℝ) (r b : QFun S A), (∀ s, V n s = 0) → ∀ ρ ℓ : ℝ, J x b ≤ ρ → J y b ≤ ρ → (∀ h < n, ∀ s a, excess P V r h s a ≤ b h s a) → (∀ h < n, ∀ s a, 0 < y.policy h s a → -b h s a - ℓ ≤ excess P V r h s a) → J x r - J y r ≤ 2*ρ+n*ℓ",
+    "FrontierRL.Robust511.projection": "∀ {E : Type} [NormedAddCommGroup E] (v u y : E) {e : ℝ}, ‖v‖ ≤ 1 → ‖u‖ ≤ 1 → ‖y‖ ≤ 1 → ‖u-y‖ ≤ e → ‖v-y‖^2 ≤ ‖v-u‖^2 + 4*e",
+    "FrontierRL.Robust511.radius_separation": "∀ {ε : ℝ}, 0 < ε → ε ≤ 1/8 → ∀ {p q : ℝ}, (∀ x y, admissiblePair (8*ε) x y → x ≤ p) → (∀ x y, admissiblePair (8*ε) x y → -q ≤ x) → 1/2 + 2*ε < radius p q",
+    "FrontierRL.Robust511.recover": "∀ {p q u v ε : ℝ}, -q ≤ p → |u-p| ≤ ε → |v-q| ≤ ε → |max 0 (radius u v) - radius p q| ≤ ε ∧ ∀ x, -q ≤ x → x ≤ p → |center u v - x| ≤ radius p q+ε",
+    "FrontierRL.Robust511.sample_lower": "∀ {ε ξ δ N : ℝ}, 0 < δ → δ ≤ 1/4 → (1-2*δ) * log ((1-δ)/δ) ≤ N * (8*(8*ξ*ε)^2) → log (1/δ) ≤ 2048 * N * ξ^2 * ε^2",
+    "FrontierRL.Robust511.selection": "∀ {g c a ce ae τ : ℝ}, g ≤ a+τ → |ce-c| ≤ 2*τ → |ae-a| ≤ 2*τ → ae ≤ ce → g-5*τ ≤ c",
+    "FrontierRL.Robust511.step": "∀ {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (w v d y : E) (η e : ℝ), 0 ≤ η → ‖v-y‖^2 ≤ ‖v-(w+η • d)‖^2 + e → 2*η*inner ℝ (v-w) d ≤ ‖v-w‖^2 - ‖v-y‖^2 + η^2*‖d‖^2 + e",
+    "FrontierRL.Robust511.telescope": "∀ {S A : Type} [Fintype S] [Fintype A] {n : ℕ} {s₀ : S} {P : ℕ → S → A → S → ℝ} (x : Flow n s₀ P) (V : ℕ → S → ℝ) (r : QFun S A), (∀ s, V n s = 0) → J x (excess P V r) = J x r - V 0 s₀"
+  },
+  "command": [
+    "lean",
+    "--trust=0",
+    "-M3600",
+    "-j2",
+    "-DwarningAsError=true",
+    "Solution.lean"
+  ],
+  "date": "2026-12-23",
+  "exit_code": 0,
+  "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "mathlib_manifest_sha256": "d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8",
+  "package_revisions": {
+    "Cli": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+    "LeanSearchClient": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+    "Qq": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+    "aesop": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+    "batteries": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+    "importGraph": "d768126816be17600904726ca7976b185786e6b9",
+    "plausible": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+    "proofwidgets": "556caed0eadb7901e068131d1be208dd907d07a2"
+  },
+  "platform": "macOS arm64",
+  "source_sha256": "6d6d5fdddcee4823670700cdef781602e2e8d8437af7daabb06ea1baa7c78792",
+  "stderr": "",
+  "stdout": "'FrontierRL.Robust511.penalty' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Robust511.selection' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Robust511.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Robust511.step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Robust511.projection' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Robust511.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Robust511.minimax' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Robust511.recover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Robust511.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Robust511.policy_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Robust511.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Robust511.exploration' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Robust511.final_data' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Robust511.enough_data' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Robust511.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Robust511.radius_separation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Robust511.kl_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Robust511.sample_lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

@@ -1,0 +1,124 @@
+{
+  "axioms": {
+    "FrontierRL.Judges518.adjacent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Judges518.certificate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Judges518.cut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Judges518.direct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Judges518.expected_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Judges518.external": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Judges518.lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Judges518.packing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Judges518.pooled_rows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Judges518.query": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Judges518.smaller_bit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Judges518.square_tail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Judges518.stage_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Judges518.tail_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Judges518.within_cut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "binary_sha256_on_review_host": "9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+  "checks": {
+    "FrontierRL.Judges518.adjacent": "∀ {P : ℕ → ℕ → ℝ}, Rows P → ∀ e k : ℕ, |√(P e k)-√(P (e+1) k)| ≤ distance P e (e+1) k ∧ |√(1-P e k)-√(1-P (e+1) k)| ≤ distance P e (e+1) k",
+    "FrontierRL.Judges518.certificate": "∀ {x y u v b : ℝ}, |u-x| < b/4 → |v-y| < b/4 → (b ≤ x-y → b/2 < u-v) ∧ (x ≤ y → u-v < b/2)",
+    "FrontierRL.Judges518.cut": "∀ {P : ℕ → ℕ → ℝ}, Rows P → ∀ {i e j : ℕ}, i ≤ e → e < j → ∀ k : ℕ, distance P e (e+1) k ≤ distance P i j k ∨ distance P e (e+1) k ≤ distance P i j j",
+    "FrontierRL.Judges518.direct": "∀ {x D : ℝ}, 1/2 ≤ x → x ≤ 1 → |√(1-x)-√(1/2)| ≤ D → kl x (1/2) ≤ 8*D^2",
+    "FrontierRL.Judges518.expected_cost": "∀ {N δ L W : ℝ}, 1 ≤ N → 0 < δ → δ ≤ 1 → 0 ≤ L → 0 ≤ W → ∀ n : ℕ, 272*L*W + (∑ j ∈ range n, (272*(2:ℝ)^(j+1)*L*W)*failure N δ j) ≤ 544*L*W",
+    "FrontierRL.Judges518.external": "∀ {x y D : ℝ}, 0 ≤ x → x ≤ 1 → 0 ≤ y → y ≤ 1 → |√x-√y| ≤ D → |√(1-x)-√(1-y)| ≤ D → kl x ((x+y)/2) ≤ 2*D^2",
+    "FrontierRL.Judges518.lower": "∀ {ι : Type} (cuts : Finset ℕ) (queries : Finset ι) (P : ι → ℕ → ℕ → ℝ) (x y : ι → ℕ) (n : ι → ℝ) (D : ℕ → ℝ) (b : ℝ), (∀ q ∈ queries, Rows (P q)) → (∀ q ∈ queries, x q ≠ y q) → (∀ q ∈ queries, 0 ≤ n q) → (∀ e ∈ cuts, 0 < D e) → (∀ e ∈ cuts, ∀ q ∈ queries, ∀ k, distance (P q) e (e+1) k ≤ D e) → (∀ e ∈ cuts, b ≤ ∑ q ∈ queries, n q*kl (P q (x q) (y q)) (pool (P q) e (x q) (y q))) → b * (∑ e ∈ cuts, 1/(D e)^2) ≤ 32 * ∑ q ∈ queries, n q",
+    "FrontierRL.Judges518.packing": "∀ {ι : Type} (E : Finset ℕ) (queries : Finset ι) (x y : ι → ℕ) (n : ι → ℝ) (D : ℕ → ℝ) (b : ℝ), (∀ q ∈ queries, 0 ≤ n q) → (∀ e ∈ E, 0 < D e) → (∀ e ∈ E, b ≤ 8 * (D e)^2 * ∑ q ∈ queries, charged e (x q) (y q) (n q)) → b * (∑ e ∈ E, 1/(D e)^2) ≤ 32 * ∑ q ∈ queries, n q",
+    "FrontierRL.Judges518.pooled_rows": "∀ {P : ℕ → ℕ → ℝ}, Rows P → ∀ e : ℕ, Rows (pool P e) ∧ ∀ j, pool P e e j = pool P e (e+1) j",
+    "FrontierRL.Judges518.query": "∀ {P : ℕ → ℕ → ℝ}, Rows P → ∀ {D : ℝ} {e i j : ℕ} {n : ℝ}, 0 ≤ n → (∀ k, distance P e (e+1) k ≤ D) → i ≠ j → n*kl (P i j) (pool P e i j) ≤ 8*D^2*charged e i j n",
+    "FrontierRL.Judges518.smaller_bit": "∀ {x y : ℝ}, 1/2 ≤ x → x ≤ y → y ≤ 1 → |√x-√y| ≤ |√(1-x)-√(1-y)|",
+    "FrontierRL.Judges518.square_tail": "∀ {x y : ℝ}, 0 ≤ x → x ≤ 1 → 0 < y → y < 1 → (√x-√y)^2 + (√(1-x)-√(1-y))^2 ≤ kl x y",
+    "FrontierRL.Judges518.stage_bound": "∀ (E : Finset ℕ) (D b count : ℕ → ℝ) {a : ℝ}, 1 ≤ a → (∀ e ∈ E, 0 < b e ∧ b e ≤ 1 ∧ D e/2 < b e ∧ b e ≤ D e) → (∀ e ∈ E, count e ≤ 16*a/(b e)^2+1) → 4 * ∑ e ∈ E, count e ≤ 272*a * ∑ e ∈ E, 1/(D e)^2",
+    "FrontierRL.Judges518.tail_cost": "∀ {N δ : ℝ}, 1 ≤ N → 0 < δ → δ ≤ 1 → ∀ n : ℕ, (∑ j ∈ range n, (2:ℝ)^(j+1)*failure N δ j) ≤ δ ∧ (∑ j ∈ range n, failure N δ j) ≤ δ/2",
+    "FrontierRL.Judges518.within_cut": "∀ {x y g : ℝ}, 0 ≤ x → 0 ≤ y → x ≤ g → y ≤ g → |compressed x-compressed y| ≤ compressed 0-compressed g"
+  },
+  "command": [
+    "lean",
+    "--trust=0",
+    "-M3600",
+    "-j2",
+    "-DwarningAsError=true",
+    "Solution.lean"
+  ],
+  "date": "2026-12-23",
+  "exit_code": 0,
+  "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "mathlib_manifest_sha256": "d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8",
+  "package_revisions": {
+    "Cli": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+    "LeanSearchClient": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+    "Qq": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+    "aesop": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+    "batteries": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+    "importGraph": "d768126816be17600904726ca7976b185786e6b9",
+    "plausible": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+    "proofwidgets": "556caed0eadb7901e068131d1be208dd907d07a2"
+  },
+  "platform": "macOS arm64",
+  "source_sha256": "b0cd677a7106df0dab48a2b8c19b375d9f9cc1f12b6cdf9133b81614d1cff5c0",
+  "stderr": "",
+  "stdout": "'FrontierRL.Judges518.pooled_rows' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Judges518.external' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Judges518.direct' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Judges518.packing' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Judges518.within_cut' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Judges518.smaller_bit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Judges518.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Judges518.cut' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Judges518.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Judges518.query' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Judges518.lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Judges518.square_tail' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Judges518.stage_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Judges518.tail_cost' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Judges518.expected_cost' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

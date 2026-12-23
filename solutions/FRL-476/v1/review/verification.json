@@ -1,0 +1,202 @@
+{
+  "axioms": {
+    "FrontierRL.Slot476.Lanes.Same.admitted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Slot476.Lanes.Same.probabilities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Slot476.Lanes.Same.propensity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Slot476.Lanes.account": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Slot476.Lanes.arbitrary_capacity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Slot476.Lanes.cancel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Slot476.Lanes.capacity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Slot476.Lanes.chronological": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Slot476.Lanes.congestion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Slot476.Lanes.couple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Slot476.Lanes.cross_moment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Slot476.Lanes.epoch_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Slot476.Lanes.fit_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Slot476.Lanes.inverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Slot476.Lanes.online_action": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Slot476.Lanes.online_delays": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Slot476.Lanes.outliers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Slot476.Lanes.price_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Slot476.Lanes.sensitivity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Slot476.bandit_feedback": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Slot476.completed_prefix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Slot476.no_release": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Slot476.on_release": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Slot476.online": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Slot476.play_bias": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Slot476.regret_one_slot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Slot476.safe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Slot476.selection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "binary_sha256_on_review_host": "9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+  "checks": {
+    "FrontierRL.Slot476.Lanes.Same.admitted": "∀ {P Q : Plan} {t : ℕ}, Same P Q t → ∀ {b b' : Coins}, (∀ i ≤ t, b i = b' i) → (take P t b ↔ take Q t b')",
+    "FrontierRL.Slot476.Lanes.Same.probabilities": "∀ {P Q : Plan} {t : ℕ}, Same P Q t → offer P t = offer Q t",
+    "FrontierRL.Slot476.Lanes.Same.propensity": "∀ {P Q : Plan} {t : ℕ}, Same P Q t → prob P t = prob Q t",
+    "FrontierRL.Slot476.Lanes.account": "∀ {K : ℕ} (G : Game K) {N : ℕ} {E : Expect}, Independent E (offer G.P) N → ∀ i : Fin K, G.F ⊆ range N → ∀ U : Finset ℕ, G.F ⊆ U → Closed G.P U → (∑ t ∈ G.F, (selectedLoss G E N t - G.x t i)) ≤ overhead G + (96*√K/G.M.A)*(U.card+delay G.P U/(G.P.C:ℝ)) + (4/G.M.B)*delay G.P U",
+    "FrontierRL.Slot476.Lanes.arbitrary_capacity": "∀ {K : ℕ} (hk : 1 < K) (x : ℕ → Fin K → ℝ) (hx : ∀ i, unitLoss (x i)) (C : ℕ) (hc : 0 < C) (d : ℕ → ℕ) (i : Fin K) (N : ℕ), performance hk (always C hc d) x hx N i ≤ 141*√(K*((N:ℝ)+(∑ t ∈ range N, (d t:ℝ))/C) + (∑ t ∈ range N, (d t:ℝ))*log K)",
+    "FrontierRL.Slot476.Lanes.cancel": "∀ {K : ℕ} (k : Kernel K) (hk : 0 < K) {n s : ℕ}, s < n → causal k → (∀ j, s < j → j < n → blind s (k j)) → ∀ (i : Fin K) {f : Acts K → ℝ}, blind s f → paths k hk n (fun a => f a * ratio k s i a) = paths k hk n f",
+    "FrontierRL.Slot476.Lanes.capacity": "∀ (P : Plan) (b : Coins) (t : ℕ), ((insert t (pending P.d t)).filter (fun s => P.keep s ∧ take P s b)).card ≤ P.C",
+    "FrontierRL.Slot476.Lanes.chronological": "∀ {K : ℕ} (hk : 1 < K) (P : Plan) (x : ℕ → Fin K → ℝ) (hx : ∀ i, unitLoss (x i)) (N : ℕ) {t : ℕ}, t ∈ upto P N → playedLoss hk P x hx N t = incurred hk P x hx N t",
+    "FrontierRL.Slot476.Lanes.congestion": "∀ (P : Plan) (t : ℕ), ∑ i ∈ room P t, offer P i ≤ 1/2 ∧ offer P t / 2 ≤ prob P t ∧ 0 < prob P t",
+    "FrontierRL.Slot476.Lanes.couple": "∀ {K : ℕ} (G : Game K) {t N : ℕ}, t < N → ∀ b : Coins, G.M.B * (mean G N t b-mean G N t (selected G.P t b)) ≤ 2*allPrice G.P t b",
+    "FrontierRL.Slot476.Lanes.cross_moment": "∀ {K : ℕ} (G : Game K) (b : Coins) {s t N : ℕ}, s < t → t ≤ s+G.P.d s → t < N → run G b N (fun a => pair (policy G b t a) (Y G b s a) (Y G b t a)) ≤ wt G.P s b * wt G.P t b",
+    "FrontierRL.Slot476.Lanes.epoch_cost": "∀ {K : ℕ} (G : Game K) {N : ℕ} {E : Expect}, Independent E (offer G.P) N → ∀ i : Fin K, G.F ⊆ range N → ∀ U : Finset ℕ, G.F ⊆ U → Closed G.P U → regretCost G E N i ≤ overhead G + 96*√K/G.M.A*(U.card + delay G.P U/G.P.C) + (17/4)/G.M.B * delay G.P U",
+    "FrontierRL.Slot476.Lanes.fit_exists": "∀ {K : ℕ} (M : Mix), 0 < K → ∀ L : Fin K → ℝ, ∃ p : Weights K, fitted M p L",
+    "FrontierRL.Slot476.Lanes.inverse": "∀ (P : Plan) (U : Finset ℕ), Closed P U → (∑ t ∈ U, 1/prob P t) ≤ 48 * work P U",
+    "FrontierRL.Slot476.Lanes.online_action": "∀ {P Q : Plan} {t K : ℕ} (hk : 1 < K) (x x' : ℕ → Fin K → ℝ) (hx : ∀ i, unitLoss (x i)) (hx' : ∀ i, unitLoss (x' i)), Same P Q t → ∀ {b b' : Coins}, (∀ i < t, b i = b' i) → ∀ a a' : Acts K, (∀ s < t, P.keep s → take P s b → s+P.d s < t → a s = a' s ∧ x s (a s) = x' s (a' s)) → agent hk P x hx b t a = agent hk Q x' hx' b' t a'",
+    "FrontierRL.Slot476.Lanes.online_delays": "∀ K C : ℕ, ∀ hc : 0 < C, ∀ {d d' : ℕ → ℕ} {t : ℕ}, (∀ j ≤ t, d j = d' j) → Same (always C hc d) (always C hc d') t ∧ Same (trimmed K C hc d) (trimmed K C hc d') t",
+    "FrontierRL.Slot476.Lanes.outliers": "∀ {K : ℕ} (hk : 1 < K) (x : ℕ → Fin K → ℝ) (hx : ∀ t, unitLoss (x t)) (C : ℕ) (hc : 0 < C) (d : ℕ → ℕ) (i : Fin K) (N : ℕ) (S : Finset ℕ), performance hk (trimmed K C hc d) x hx N i ≤ 142*(omissions S N + √(other (item K C d) S N))",
+    "FrontierRL.Slot476.Lanes.price_sum": "∀ (P : Plan) (U : Finset ℕ), Closed P U → ∀ F : Finset ℕ, F ⊆ U → ∑ t ∈ F, price P t ≤ delay P U /16",
+    "FrontierRL.Slot476.Lanes.sensitivity": "∀ {K : ℕ} (M : Mix) {p q : Weights K} {L R : Fin K → ℝ}, fitted M p L → fitted M q (L+R) → (∀ i, 0 ≤ R i) → ∀ i : Fin K, M.A*(p.p i-q.p i) ≤ 2*p.p i*√(p.p i)*R i ∧ M.B*(p.p i-q.p i) ≤ p.p i*R i",
+    "FrontierRL.Slot476.bandit_feedback": "∀ {K : ℕ} (w : Weights K) (i : Fin K) (u v : Fin K → ℝ), u i = v i → ∀ a : ℝ, advance a u w i = advance a v w i",
+    "FrontierRL.Slot476.completed_prefix": "∀ {d : ℕ → ℕ} {t : ℕ} {F : Finset ℕ}, (∀ i ∈ F, i+d i < t) → ∀ b : Coins, completed d F b ⊆ completed d F (force d t b) ∧ ∀ i ∈ completed d F (force d t b) \\ completed d F b, b i = true ∧ ∃ s ∈ pending d t, b s = true ∧ s < i ∧ ∀ j ∈ completed d F b, j ≤ s",
+    "FrontierRL.Slot476.no_release": "∀ {t K : ℕ} (hk : 0 < K) (α : ℕ → ℝ) (x : ℕ → Fin K → ℝ) (d : ℕ → ℕ) (F : Finset ℕ) (b : Coins), (∀ i ∈ F, accepted d i b → i+d i ≠ t) → live hk α x d F b (t+1) = live hk α x d F b t",
+    "FrontierRL.Slot476.on_release": "∀ {t K : ℕ} (hk : 0 < K) (α : ℕ → ℝ) (x : ℕ → Fin K → ℝ) (d : ℕ → ℕ) (F : Finset ℕ) (b : Coins) {i : ℕ}, i ∈ F → accepted d i b → i+d i = t → live hk α x d F b (t+1) = evolve (live hk α x d F b t) (α i) (x i) ∧ live hk α x d F b t = live hk α x d F b i",
+    "FrontierRL.Slot476.online": "∀ {t : ℕ} {d d' : ℕ → ℕ} {b b' : Coins} (N : ℕ) (L : ℝ), (∀ i ≤ t, d i = d' i) → (∀ i ≤ t, b i = b' i) → level d (t+1) = level d' (t+1) ∧ prop (proposal L d) d t = prop (proposal L d') d' t ∧ (accepted d t b ↔ accepted d' t b') ∧ (∀ e, (t ∈ times d N e ↔ t ∈ times d' N e))",
+    "FrontierRL.Slot476.play_bias": "∀ {E : Expect} {q : ℕ → ℝ} {N t K : ℕ} (hk : 0 < K) (x : ℕ → Fin K → ℝ), Independent E q N → ∀ d : ℕ → ℕ, t < N → (∀ i, 0 < q i) → (∀ i ≤ t, q i/2 ≤ prop q d i) → ∀ {η : ℝ}, 0 ≤ η → ∀ F : Finset ℕ, (∀ i, unitLoss (x i)) → E (played hk x η q d F t) - E (fun b => if accepted d t b then played hk x η q d F t b else 0)/prop q d t ≤ 2*η * ∑ s ∈ pending d t, q s * ((t:ℝ)-s)",
+    "FrontierRL.Slot476.regret_one_slot": "∀ {N K : ℕ} (hk : 1 < K), 0 < N → ∀ (d : ℕ → ℕ) (x : ℕ → Fin K → ℝ), (∀ i, unitLoss (x i)) → ∀ a : Fin K, (∑ i ∈ range N, schedule (proposal (width N) d) N (actual (Nat.zero_lt_of_lt hk) x N d (width N) i)) - ∑ i ∈ range N, x i a ≤ 10*√((2*width N+1)*K*log K*((N:ℝ)+∑ i ∈ range N, (d i:ℝ)))",
+    "FrontierRL.Slot476.safe": "∀ {d : ℕ → ℕ} {t s : ℕ} {b : Coins}, accepted d s b → accepted d t b → s < t → s + d s < t",
+    "FrontierRL.Slot476.selection": "∀ {E : Expect} {q : ℕ → ℝ} {N t : ℕ}, Independent E q N → ∀ d : ℕ → ℕ, t < N → ∀ f : Coins → ℝ, E (fun b => if accepted d t b then f b else 0) = prop q d t * E (fun b => f (force d t b))"
+  },
+  "command": [
+    "lean",
+    "--trust=0",
+    "-M3600",
+    "-j2",
+    "-DwarningAsError=true",
+    "Solution.lean"
+  ],
+  "date": "2026-12-23",
+  "exit_code": 0,
+  "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "mathlib_manifest_sha256": "d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8",
+  "package_revisions": {
+    "Cli": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+    "LeanSearchClient": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+    "Qq": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+    "aesop": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+    "batteries": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+    "importGraph": "d768126816be17600904726ca7976b185786e6b9",
+    "plausible": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+    "proofwidgets": "556caed0eadb7901e068131d1be208dd907d07a2"
+  },
+  "platform": "macOS arm64",
+  "source_sha256": "6911b9904f5216c3e1c11d1a51b91357c3d4859be1c6bf8f878e4dc1b6c92f2b",
+  "stderr": "",
+  "stdout": "'FrontierRL.Slot476.online' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Slot476.safe' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Slot476.bandit_feedback' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Slot476.no_release' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Slot476.on_release' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Slot476.selection' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Slot476.completed_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Slot476.play_bias' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Slot476.regret_one_slot' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Slot476.Lanes.congestion' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Slot476.Lanes.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Slot476.Lanes.price_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Slot476.Lanes.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Slot476.Lanes.fit_exists' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Slot476.Lanes.sensitivity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Slot476.Lanes.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Slot476.Lanes.cross_moment' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Slot476.Lanes.account' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Slot476.Lanes.couple' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Slot476.Lanes.epoch_cost' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Slot476.Lanes.chronological' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Slot476.Lanes.online_action' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Slot476.Lanes.online_delays' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Slot476.Lanes.Same.probabilities' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Slot476.Lanes.Same.admitted' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Slot476.Lanes.Same.propensity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Slot476.Lanes.arbitrary_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Slot476.Lanes.outliers' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

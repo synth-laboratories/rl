@@ -1,0 +1,118 @@
+{
+  "axioms": {
+    "FrontierRL.Model508.active_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Model508.bellman": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Model508.break_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Model508.characterize": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Model508.criterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Model508.full_refinement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Model508.mdp_paths": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Model508.model_criterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Model508.necessity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Model508.probes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Model508.quadratic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Model508.realize": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Model508.structural": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Model508.triple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "binary_sha256_on_review_host": "9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+  "checks": {
+    "FrontierRL.Model508.active_iff": "∀ {S A I : Type} [Fintype S] [Fintype A] (d : Task S A I) [DecidableEq S] [DecidableEq A] , 0 < d.γ → ∀ i j, active (returns d) i j ↔ ¬forced d i j",
+    "FrontierRL.Model508.bellman": "∀ {S A I : Type} [Fintype S] [Fintype A] (d : Task S A I) (P : Kernel S A) [DecidableEq S] (i : I) (s : S), V d P i s = reward d i s + d.γ * ∑ a, d.π i s a * ∑ t, P.p s a t * V d P i t",
+    "FrontierRL.Model508.break_one": "∀ {X I : Type} {J : X → I → ℝ} {ok : X → Prop} [Fintype I], Paths J ok → ∀ {x : X}, ok x → ∀ {i j : I}, active J i j → ∃ y, ok y ∧ keeps J x y ∧ J y i ≠ J y j",
+    "FrontierRL.Model508.characterize": "∀ {S A I : Type} [Fintype S] [Fintype A] (d : Task S A I) (P : Kernel S A) [DecidableEq S] (i : I) (v : S → ℝ), (∀ s, v s = reward d i s + d.γ * ∑ a, d.π i s a * ∑ t, P.p s a t * v t) → V d P i = v",
+    "FrontierRL.Model508.criterion": "∀ {X I : Type} {J : X → I → ℝ} {ok : X → Prop} [Fintype I], Paths J ok → (pair J ok ↔ frontier J ok)",
+    "FrontierRL.Model508.full_refinement": "∀ {X I : Type} {J : X → I → ℝ} {ok : X → Prop} [Fintype I], Paths J ok → ∀ {x : X}, ok x → ∃ y, ok y ∧ keeps J x y ∧ ∀ i j, active J i j → J y i ≠ J y j",
+    "FrontierRL.Model508.mdp_paths": "∀ {S A I : Type} [Fintype S] [Fintype A] (d : Task S A I) [DecidableEq S], Paths (returns d) (legal d)",
+    "FrontierRL.Model508.model_criterion": "∀ {S A I : Type} [Fintype S] [Fintype A] (d : Task S A I) [DecidableEq S] [DecidableEq A] [Fintype I], pair (returns d) (legal d) ↔ candidate d",
+    "FrontierRL.Model508.necessity": "∀ {X I : Type} {J : X → I → ℝ} {ok : X → Prop}, pair J ok → frontier J ok",
+    "FrontierRL.Model508.probes": "∀ {S A I : Type} [Fintype S] [Fintype A] (d : Task S A I) [DecidableEq S] [DecidableEq A] , 0 < d.γ → ∀ i j, probesAgree d i j ↔ forced d i j",
+    "FrontierRL.Model508.quadratic": "∀ {γ t : ℝ}, 0 < γ → γ < 1 → 0 < t → switchReturn γ t t - switchReturn γ t (2*t) = t^2 * γ^2 / ((1-γ)*(1-γ+2*γ*t)*(1-γ+3*γ*t)) ∧ switchReturn γ t (2*t) < switchReturn γ t t",
+    "FrontierRL.Model508.realize": "∀ {S A I : Type} [Fintype S] [Fintype A] (d : Task S A I) (F : S → Row S A → Prop), (∀ s x y, F s x → F s y → F s (rowMix x y)) → (graphOK d F ↔ ∃ U : Kernel S A, legal d U ∧ ∀ s, F s (row U s))",
+    "FrontierRL.Model508.structural": "∀ {S A I : Type} [Fintype S] [Fintype A] (d : Task S A I) [DecidableEq S] [DecidableEq A] [Fintype I], pair (returns d) (legal d) ↔ 0 < d.γ ∧ ∃ U, legal d U ∧ ∃ i j k, ¬forced d i j ∧ result d U i = result d U j ∧ result d U i ≠ result d U k",
+    "FrontierRL.Model508.triple": "∀ {S A I : Type} [Fintype S] [Fintype A] (d : Task S A I) [DecidableEq S] (i j k : I) (v w z : S → ℝ), graphOK d (localFit d i j k v w z) ↔ ∃ U, legal d U ∧ V d U i = v ∧ V d U j = w ∧ V d U k = z"
+  },
+  "command": [
+    "lean",
+    "--trust=0",
+    "-M3600",
+    "-j2",
+    "-DwarningAsError=true",
+    "Solution.lean"
+  ],
+  "date": "2026-12-23",
+  "exit_code": 0,
+  "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "mathlib_manifest_sha256": "d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8",
+  "package_revisions": {
+    "Cli": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+    "LeanSearchClient": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+    "Qq": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+    "aesop": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+    "batteries": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+    "importGraph": "d768126816be17600904726ca7976b185786e6b9",
+    "plausible": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+    "proofwidgets": "556caed0eadb7901e068131d1be208dd907d07a2"
+  },
+  "platform": "macOS arm64",
+  "source_sha256": "38dd0bd6cfd0c85ff284e18e14b516d89c3944c2dc4c39493c7de9f440dc12cf",
+  "stderr": "",
+  "stdout": "'FrontierRL.Model508.necessity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Model508.break_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Model508.full_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Model508.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Model508.bellman' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Model508.characterize' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Model508.mdp_paths' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Model508.probes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Model508.active_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Model508.structural' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Model508.realize' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Model508.triple' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Model508.model_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Model508.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

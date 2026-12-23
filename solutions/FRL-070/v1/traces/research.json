@@ -1,0 +1,115 @@
+{
+  "articles": {
+    "exercise.md": "87b3e1f390be793eabaf568d39558d53715c937a49244efef7ce3ca3f6be8ae9",
+    "manuscript.md": "e16de458246a2c01ab11b6b2b78010af00f40a1f7a7f3fec6472b643e835e5d5",
+    "review/literature.md": "fbc2035c0e446dc7c76f37d6c3be5544c002dd156b88262d0d00f9859d2eac10",
+    "review/scope.md": "c4da2c0603b7962aaff4f304c74344bedda21301583125b880fce511ef24e0cb",
+    "summary.md": "8bc8bb8be3da9314c6672a5863f9421e9313de39a1614de90e49dd9b1728885d"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "greedypreferencewang",
+      "sha256": "df9af5418fadcbefcbbb6f3ee5c71298a894131b8ce20b9d5ec958e39609ba3d"
+    },
+    {
+      "paper": "greedypreferencewu",
+      "sha256": "6f350668d50a7734535080ff5b7c4f05ae9ca5adf8aeaa29bbe2ee0c2124f259"
+    },
+    {
+      "paper": "preferencenan",
+      "sha256": "622d61b371109f71724fb822a9bc312efdeeb14b796770178ef142672780cf8b"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. The bridge from the scalar mass and payoff bounds to the adaptive process is written. The small-confidence normalization endpoint is a separate observation. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Separate model session with the same pinned compiler and dependencies. Rerun locally on a second file copy. All listed type and axiom checks matched.",
+      "source_sha256": "73cd53298aff500e1c9170433c274d4b196f857d77d5f29fa7fb5a5976b19515"
+    },
+    "inputs": [
+      "73cd53298aff500e1c9170433c274d4b196f857d77d5f29fa7fb5a5976b19515"
+    ],
+    "released_source_sha256": "73cd53298aff500e1c9170433c274d4b196f857d77d5f29fa7fb5a5976b19515"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "formalization": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "research": [
+      "OpenAI Codex (variant unrecorded)"
+    ],
+    "review": "gpt-6.2-sol"
+  },
+  "problem": "FRL-070",
+  "question_source_pdf_sha256": "6f350668d50a7734535080ff5b7c4f05ae9ca5adf8aeaa29bbe2ee0c2124f259",
+  "research": [
+    {
+      "commit": "30fe00b429d423ca7be4f71935aa91a5b62a6027",
+      "file_sha256": "715376935ac1db0c705e0657698398699fd9fd14fee71c77a98c3a3b51cabe13",
+      "recorded_utc": "2026-12-21T17:58:43+00:00",
+      "stage": "archived revision 1"
+    },
+    {
+      "stage": "selection",
+      "work": "The fixed-reference learner uses likelihood maximization and the registered regularized payoff. The example tolerates every permitted likelihood tie rule."
+    },
+    {
+      "stage": "argument",
+      "work": "Compare two reciprocal models on three actions. A common comparison favors the incorrect model even when its outcome is likely under both. A third action permits a profitable deviation."
+    },
+    {
+      "stage": "formalization",
+      "work": "Check 11 declarations, including FrontierRL.Greedy070.every_rule. The bridge from the scalar mass and payoff bounds to the adaptive process is written. The small-confidence normalization endpoint is a separate observation."
+    },
+    {
+      "stage": "exposition and review",
+      "work": "Reviewers compared the proposed argument with the archived statement and examined earlier work and the exercise. The assessments summarize those reviews. Editorial clarifications to the cited comparisons, qualifications and exposition followed. File hashes identify the texts as released. Human review remains pending."
+    }
+  ],
+  "review": [
+    {
+      "assessment": "The fixed-reference learner uses likelihood maximization and the registered regularized payoff. The example tolerates every permitted likelihood tie rule.",
+      "date": "2026-12-23",
+      "limitations": "Fixing confidence at three quarters suffices to rule out the proposed uniform guarantee. The event has probability greater than one quarter.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "statement"
+    },
+    {
+      "assessment": "Wu and colleagues pose the cost question. Wang, Hong and Wang give an upper bound. Earlier lower bounds for other samplers and results with bilinear features impose different conditions.",
+      "date": "2026-12-23",
+      "limitations": "A feature-diverse second sampler changes which comparisons are rare. No lower bound for all preference algorithms is claimed.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "earlier work"
+    },
+    {
+      "assessment": "A separate model session reproduced the 11 declarations against their pinned Lean types, with the reported axiom sets. A subsequent local compilation reproduced the compiler record.",
+      "date": "2026-12-23",
+      "limitations": "The replays share the local Lean compiler and mathlib installation. They test the declarations. Their interpretation requires mathematical review.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "independent replay"
+    },
+    {
+      "assessment": "The review checked the uninformative first round, the possibility of an initially correct fit, strict likelihood on the relevant prefixes, the deviation payoff and the exercise probabilities.",
+      "date": "2026-12-23",
+      "limitations": "The bridge from the scalar mass and payoff bounds to the adaptive process is written. The small-confidence normalization endpoint is a separate observation.",
+      "reviewer": "gpt-6.2-sol",
+      "role": "mathematics and teaching"
+    }
+  ],
+  "version": 1
+}

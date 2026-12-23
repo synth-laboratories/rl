@@ -4,7 +4,7 @@
 
 Edition 2026.21 · Reviewed 23 Dec 2026
 
-The 564 questions come from the reinforcement learning literature. **518** have no listed answer, **35** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 564 questions come from the reinforcement learning literature. **508** have no listed answer, **45** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -102,6 +102,12 @@ Yes. Choosing the best scores is NP-hard even with three decisions, two actions 
 
 [One-pager](solutions/FRL-054/v1/summary.md) · [Paper](solutions/FRL-054/v1/manuscript.md) · [Lean](solutions/FRL-054/v1/lean/Solution.lean) · [Prior work](solutions/FRL-054/v1/review/literature.md)
 
+[**FRL-070 · Must greedy preference learning pay an exponential cost?**](solutions/FRL-070/v1/) · Lower bound
+
+Yes. With a fixed reference sampler, just three actions and two possible preference models can force an exponential cost. Even breaking every likelihood tie in favor of the truth cannot prevent it.
+
+[One-pager](solutions/FRL-070/v1/summary.md) · [Paper](solutions/FRL-070/v1/manuscript.md) · [Lean](solutions/FRL-070/v1/lean/Solution.lean) · [Prior work](solutions/FRL-070/v1/review/literature.md)
+
 [**FRL-084 · Efficient control from one score per episode**](solutions/FRL-084/v1/) · Proof
 
 Yes. A learner can match the optimal leading regret rate in polynomial time after a large polynomial startup. Lean checks the regret bound. The bit-time proof is written.
@@ -113,6 +119,12 @@ Yes. A learner can match the optimal leading regret rate in polynomial time afte
 A worse feature space is stable exactly when every action preserves it and each retained eigenvalue profile has a larger dot product with itself than with any distinct omitted profile.
 
 [One-pager](solutions/FRL-086/v1/summary.md) · [Paper](solutions/FRL-086/v1/manuscript.md) · [Lean](solutions/FRL-086/v1/lean/Solution.lean) · [Prior work](solutions/FRL-086/v1/review/literature.md)
+
+[**FRL-158 · Can the same local shortcut help on one map and hurt on another?**](solutions/FRL-158/v1/) · Construction
+
+Yes. At every observation radius, two trees of equal size can look identical around the start and shortcut endpoints, yet the edge speeds up coverage on one and slows it down on the other. Even their degree counts can agree.
+
+[One-pager](solutions/FRL-158/v1/summary.md) · [Paper](solutions/FRL-158/v1/manuscript.md) · [Lean](solutions/FRL-158/v1/lean/Solution.lean) · [Prior work](solutions/FRL-158/v1/review/literature.md)
 
 [**FRL-194 · A three-step cycle in ordinary cross-entropy policy updates**](solutions/FRL-194/v1/) · Disproof
 
@@ -210,6 +222,18 @@ No. In a two-state chain with two candidates, every exact fit sequence converges
 
 [One-pager](solutions/FRL-453/v1/summary.md) · [Paper](solutions/FRL-453/v1/manuscript.md) · [Lean](solutions/FRL-453/v1/lean/Solution.lean) · [Prior work](solutions/FRL-453/v1/review/literature.md)
 
+[**FRL-476 · Can a delayed-feedback bandit learn with only a few tracking slots?**](solutions/FRL-476/v1/) · Upper bound
+
+Yes. If the current delay is announced before each play, the learner reaches the target regret bound with any positive number of tracking slots. It can run without knowing the horizon or total delay.
+
+[One-pager](solutions/FRL-476/v1/summary.md) · [Paper](solutions/FRL-476/v1/manuscript.md) · [Lean](solutions/FRL-476/v1/lean/Solution.lean) · [Prior work](solutions/FRL-476/v1/review/literature.md)
+
+[**FRL-484 · Does the Bayesian regret game have a value for Dirichlet-product priors?**](solutions/FRL-484/v1/) · Counterexample
+
+No. With two states and two actions, committing to the prior first gives worst-case regret ¼. Committing to the policy first gives ½. Mixing the independent priors can erase the gap.
+
+[One-pager](solutions/FRL-484/v1/summary.md) · [Paper](solutions/FRL-484/v1/manuscript.md) · [Lean](solutions/FRL-484/v1/lean/Solution.lean) · [Prior work](solutions/FRL-484/v1/review/literature.md)
+
 [**FRL-494 · Can hybrid imitation retain the sample guarantee of behavior cloning?**](solutions/FRL-494/v1/) · Counterexample
 
 No. With n demonstrations and n interactive rounds, drawing a fresh policy at each step can cost at least a quarter of the reward. Drawing once per episode from the same weights loses at most 1/(4n) on the same family.
@@ -222,9 +246,47 @@ No. In two rooms, the chance of being at the requested goal falls from 41/64 to 
 
 [One-pager](solutions/FRL-499/v1/summary.md) · [Paper](solutions/FRL-499/v1/manuscript.md) · [Lean](solutions/FRL-499/v1/lean/Solution.lean) · [Prior work](solutions/FRL-499/v1/review/literature.md)
 
-**Model design** · OpenAI (GPT-6.3 Astra, GPT-6.2 Sol)
+[**FRL-508 · When can a new world model break ties without reversing a ranking?**](solutions/FRL-508/v1/) · Characterization
+
+Look for a model where every state is reachable, two policies tie and a third earns a different return. At positive discount the tie can break precisely when the policies differ and their one-step reward vectors are not the same constant vector. At zero discount no ranking changes.
+
+[One-pager](solutions/FRL-508/v1/summary.md) · [Paper](solutions/FRL-508/v1/manuscript.md) · [Lean](solutions/FRL-508/v1/lean/Solution.lean) · [Prior work](solutions/FRL-508/v1/review/literature.md)
+
+[**FRL-511 · Can robust policy comparison scale with feature dimension?**](solutions/FRL-511/v1/) · Upper and lower bounds
+
+Yes. In a linear model, the learner can estimate both the center and radius of the policy comparison interval without a cost that grows with the number of states. One exploration dataset per expert environment can serve both endpoints.
+
+[One-pager](solutions/FRL-511/v1/summary.md) · [Paper](solutions/FRL-511/v1/manuscript.md) · [Lean](solutions/FRL-511/v1/lean/Solution.lean) · [Prior work](solutions/FRL-511/v1/review/literature.md)
+
+[**FRL-518 · How many comparisons are needed to rank items with several noisy judges?**](solutions/FRL-518/v1/) · Matching bounds
+
+The cost at a fixed instance is governed, up to logarithms, by the best way to distinguish each pair of neighbors. Even a near tie can be cheap if the two items perform very differently against a third.
+
+[One-pager](solutions/FRL-518/v1/summary.md) · [Paper](solutions/FRL-518/v1/manuscript.md) · [Lean](solutions/FRL-518/v1/lean/Solution.lean) · [Prior work](solutions/FRL-518/v1/review/literature.md)
+
+[**FRL-520 · Can paid-feedback bandits learn logarithmically without a rare-context penalty?**](solutions/FRL-520/v1/) · Upper and lower bounds
+
+Yes. With a fixed positive query price, one rule achieves logarithmic expected regret for fixed losses with a gap and a worst-case rate of T²ᐟ³ against an oblivious adversary. The constants stay uniform as the rarest context becomes less likely.
+
+[One-pager](solutions/FRL-520/v1/summary.md) · [Paper](solutions/FRL-520/v1/manuscript.md) · [Lean](solutions/FRL-520/v1/lean/Solution.lean) · [Prior work](solutions/FRL-520/v1/review/literature.md)
+
+[**FRL-523 · Which tied actions keep positive probability under softmax gradient flow?**](solutions/FRL-523/v1/) · Characterization
+
+When at least one action pays less, only the reward maximizers with the highest initial logit survive. They split the limiting probability equally. Even a tiny lead can decide the outcome.
+
+[One-pager](solutions/FRL-523/v1/summary.md) · [Paper](solutions/FRL-523/v1/manuscript.md) · [Lean](solutions/FRL-523/v1/lean/Solution.lean) · [Prior work](solutions/FRL-523/v1/review/literature.md)
+
+[**FRL-524 · Can rewards be recovered from dynamic choices without exponential horizon cost?**](solutions/FRL-524/v1/) · Lower and upper bounds
+
+No. Two rewards can differ by one even when exponentially many demonstrations look the same. The sharp exponential factor in the stated reward error bound is exp(H/2).
+
+[One-pager](solutions/FRL-524/v1/summary.md) · [Paper](solutions/FRL-524/v1/manuscript.md) · [Lean](solutions/FRL-524/v1/lean/Solution.lean) · [Prior work](solutions/FRL-524/v1/review/literature.md)
+
+**Model design** · OpenAI (Codex, GPT-6.3 Astra, GPT-6.2 Sol)
 
 **Compute** · OpenAI (inference), Synth Laboratories (local compute)
+
+The research record for each submission gives the available model attribution.
 
 ## Published elsewhere
 
@@ -315,7 +377,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-067](questions/FRL-067/v1/) | [Do parallel walks still speed up coverage without reversibility?](questions/FRL-067/v1/) | Markov chains | Open question |
 | [FRL-068](questions/FRL-068/v1/) | [How much data reveals the long-run variance of rewards?](questions/FRL-068/v1/) | Markov chains | Open question |
 | [FRL-069](questions/FRL-069/v1/) | [How much do repeated demonstrations reveal about hidden rewards?](questions/FRL-069/v1/) | Imitation learning | Open question |
-| [FRL-070](questions/FRL-070/v1/) | [Must greedy preference learning pay an exponential cost?](questions/FRL-070/v1/) | Learning theory | Open question |
+| [FRL-070](questions/FRL-070/v1/) | [Must greedy preference learning pay an exponential cost?](questions/FRL-070/v1/) | Learning theory | [Lean submission](solutions/FRL-070/v1/) |
 | [FRL-071](questions/FRL-071/v1/) | [How many noisy payoffs reveal which actions an equilibrium uses?](questions/FRL-071/v1/) | Learning theory | Open question |
 | [FRL-072](questions/FRL-072/v1/) | [Can independent players learn a strict equilibrium at the optimal rate?](questions/FRL-072/v1/) | Learning theory | Open question |
 | [FRL-073](questions/FRL-073/v1/) | [Does Thompson sampling stay fast when a game has several equilibria?](questions/FRL-073/v1/) | Learning theory | Open question |
@@ -403,7 +465,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-155](questions/FRL-155/v2/) | [Can a learner ignore distractions that persist across steps?](questions/FRL-155/v2/) | Representation learning | Open question |
 | [FRL-156](questions/FRL-156/v1/) | [Can values for different goals reveal the transition law?](questions/FRL-156/v1/) | Representation learning | Conjecture |
 | [FRL-157](questions/FRL-157/v1/) | [Is choosing shortcuts that minimize cover time NP-hard?](questions/FRL-157/v1/) | Exploration | Conjecture |
-| [FRL-158](questions/FRL-158/v1/) | [Can the same local shortcut help on one map and hurt on another?](questions/FRL-158/v1/) | Markov chains | Open question |
+| [FRL-158](questions/FRL-158/v1/) | [Can the same local shortcut help on one map and hurt on another?](questions/FRL-158/v1/) | Markov chains | [Lean submission](solutions/FRL-158/v1/) |
 | [FRL-159](questions/FRL-159/v1/) | [When do skill values converge if they also set switching costs?](questions/FRL-159/v1/) | Optimization | Open question |
 | [FRL-160](questions/FRL-160/v1/) | [Can exploration before seeing any rewards avoid a burn-in cost?](questions/FRL-160/v1/) | Exploration | Open question |
 | [FRL-161](questions/FRL-161/v1/) | [Can each hidden context cost just one factor of the state–action count?](questions/FRL-161/v1/) | Partial observability | Open question |
@@ -721,7 +783,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-473](questions/FRL-473/v1/) | [Does randomized selfish KL-UCB achieve logarithmic regret with multiple players?](questions/FRL-473/v1/) | Exploration | Conjecture |
 | [FRL-474](questions/FRL-474/v1/) | [Can reward-only adversarial multiplayer bandits improve the player-count exponent?](questions/FRL-474/v1/) | Learning theory | Open question |
 | [FRL-475](questions/FRL-475/v1/) | [Can reward-only multiplayer bandits adapt to stochastic and adversarial rewards?](questions/FRL-475/v1/) | Learning theory | Open question |
-| [FRL-476](questions/FRL-476/v1/) | [Can a delayed-feedback bandit learn with only a few tracking slots?](questions/FRL-476/v1/) | Exploration | Open question |
+| [FRL-476](questions/FRL-476/v1/) | [Can a delayed-feedback bandit learn with only a few tracking slots?](questions/FRL-476/v1/) | Exploration | [Lean submission](solutions/FRL-476/v1/) |
 | [FRL-477](questions/FRL-477/v1/) | [Can an adaptive bandit-feedback adversary multiply realizable mistakes by the label count?](questions/FRL-477/v1/) | Learning theory | Open question |
 | [FRL-478](questions/FRL-478/v1/) | [Can randomization halve worst-case expert mistakes to within a square-root error?](questions/FRL-478/v1/) | Learning theory | Open question |
 | [FRL-479](questions/FRL-479/v1/) | [Can weak consistency queries make transductive prediction efficient in the VC dimension?](questions/FRL-479/v1/) | Learning theory | Open question |
@@ -729,7 +791,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-481](questions/FRL-481/v1/) | [How does replay change the data and update costs of rescaled Q-learning?](questions/FRL-481/v1/) | Learning theory | Open question |
 | [FRL-482](questions/FRL-482/v1/) | [Can state-only logs separate trace and reset learning exponentially?](questions/FRL-482/v1/) | Learning theory | Open question |
 | [FRL-483](questions/FRL-483/v1/) | [Can reward-agnostic hybrid RL eliminate its sample burn-in?](questions/FRL-483/v1/) | Exploration | Open question |
-| [FRL-484](questions/FRL-484/v1/) | [Does the Bayesian regret game have a value for Dirichlet-product priors?](questions/FRL-484/v1/) | Learning theory | Open question |
+| [FRL-484](questions/FRL-484/v1/) | [Does the Bayesian regret game have a value for Dirichlet-product priors?](questions/FRL-484/v1/) | Learning theory | [Lean submission](solutions/FRL-484/v1/) |
 | [FRL-485](questions/FRL-485/v1/) | [Is the excess cost bound for robust linear control sharp?](questions/FRL-485/v1/) | Learning theory | Conjecture |
 | [FRL-486](questions/FRL-486/v1/) | [Can learning across visible mixtures of environments match the regret lower bound?](questions/FRL-486/v1/) | Learning theory | Open question |
 | [FRL-487](questions/FRL-487/v1/) | [Can adaptive example ordering save arbitrarily many binary mistakes?](questions/FRL-487/v1/) | Learning theory | Open question |
@@ -753,23 +815,23 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-505](questions/FRL-505/v1/) | [Can a shared representation tolerate entire outlier tasks?](questions/FRL-505/v1/) | Representation learning | Open question |
 | [FRL-506](questions/FRL-506/v1/) | [Can we decide the exact worst-case value across hidden environments?](questions/FRL-506/v1/) | Planning | Open question |
 | [FRL-507](questions/FRL-507/v1/) | [Do independent arm means rule out open-ended learning?](questions/FRL-507/v1/) | Exploration | Conjecture |
-| [FRL-508](questions/FRL-508/v1/) | [When can a new world model break ties without reversing a ranking?](questions/FRL-508/v1/) | Planning | Open question |
+| [FRL-508](questions/FRL-508/v1/) | [When can a new world model break ties without reversing a ranking?](questions/FRL-508/v1/) | Planning | [Lean submission](solutions/FRL-508/v1/) |
 | [FRL-509](questions/FRL-509/v1/) | [How fast can regret grow when terminal rewards are hidden?](questions/FRL-509/v1/) | Learning theory | Open question |
 | [FRL-510](questions/FRL-510/v1/) | [Do non-Gaussian rewards preserve the action-count variance bound?](questions/FRL-510/v1/) | Learning theory | Open question |
-| [FRL-511](questions/FRL-511/v1/) | [Can robust policy comparison scale with feature dimension?](questions/FRL-511/v1/) | Imitation learning | Open question |
+| [FRL-511](questions/FRL-511/v1/) | [Can robust policy comparison scale with feature dimension?](questions/FRL-511/v1/) | Imitation learning | [Lean submission](solutions/FRL-511/v1/) |
 | [FRL-512](questions/FRL-512/v1/) | [How many samples recover the feasible set of optimal action values?](questions/FRL-512/v1/) | Imitation learning | Open question |
 | [FRL-513](questions/FRL-513/v1/) | [Does the Lee–Bareinboim test find every observation that can always be dropped?](questions/FRL-513/v1/) | Partial observability | Open question |
 | [FRL-514](questions/FRL-514/v1/) | [Can contextual linear bandits pay only √d per unit of corruption?](questions/FRL-514/v1/) | Learning theory | Open question |
 | [FRL-515](questions/FRL-515/v1/) | [Can generalized linear bandits pay a curvature-free corruption penalty?](questions/FRL-515/v1/) | Learning theory | Conjecture |
 | [FRL-516](questions/FRL-516/v1/) | [Can low Bellman–Eluder dimension give regret linear in total corruption?](questions/FRL-516/v1/) | Learning theory | Open question |
 | [FRL-517](questions/FRL-517/v1/) | [Can delayed reports preserve the optimal horizon dependence?](questions/FRL-517/v1/) | Learning theory | Open question |
-| [FRL-518](questions/FRL-518/v1/) | [How many comparisons are needed to rank items with several noisy judges?](questions/FRL-518/v1/) | Learning theory | Open question |
+| [FRL-518](questions/FRL-518/v1/) | [How many comparisons are needed to rank items with several noisy judges?](questions/FRL-518/v1/) | Learning theory | [Lean submission](solutions/FRL-518/v1/) |
 | [FRL-519](questions/FRL-519/v1/) | [Can actions that only tie for best make contextual learning efficient?](questions/FRL-519/v1/) | Exploration | Conjecture |
-| [FRL-520](questions/FRL-520/v1/) | [Can paid-feedback bandits learn logarithmically without a rare-context penalty?](questions/FRL-520/v1/) | Exploration | Open question |
+| [FRL-520](questions/FRL-520/v1/) | [Can paid-feedback bandits learn logarithmically without a rare-context penalty?](questions/FRL-520/v1/) | Exploration | [Lean submission](solutions/FRL-520/v1/) |
 | [FRL-521](questions/FRL-521/v1/) | [Can tabular RL keep local gap guarantees under unknown corruption?](questions/FRL-521/v1/) | Learning theory | Open question |
 | [FRL-522](questions/FRL-522/v1/) | [What is the sharp corruption penalty for Matérn bandits?](questions/FRL-522/v1/) | Learning theory | Open question |
-| [FRL-523](questions/FRL-523/v1/) | [Which tied actions keep positive probability under softmax gradient flow?](questions/FRL-523/v1/) | Optimization | Open question |
-| [FRL-524](questions/FRL-524/v1/) | [Can rewards be recovered from dynamic choices without exponential horizon cost?](questions/FRL-524/v1/) | Learning theory | Open question |
+| [FRL-523](questions/FRL-523/v1/) | [Which tied actions keep positive probability under softmax gradient flow?](questions/FRL-523/v1/) | Optimization | [Lean submission](solutions/FRL-523/v1/) |
+| [FRL-524](questions/FRL-524/v1/) | [Can rewards be recovered from dynamic choices without exponential horizon cost?](questions/FRL-524/v1/) | Learning theory | [Lean submission](solutions/FRL-524/v1/) |
 | [FRL-525](questions/FRL-525/v1/) | [Can exact truthfulness coexist with low regret under noisy rewards?](questions/FRL-525/v1/) | Learning theory | Open question |
 | [FRL-526](questions/FRL-526/v1/) | [Can OptGTM keep the square-root dependence on the number of arms?](questions/FRL-526/v1/) | Learning theory | Conjecture |
 | [FRL-527](questions/FRL-527/v1/) | [Do forward–backward representations converge under exact refitting?](questions/FRL-527/v1/) | Successor representations | Open question |

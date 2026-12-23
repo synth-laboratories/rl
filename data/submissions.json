@@ -466,6 +466,37 @@
   },
   {
     "authorship": "model-generated",
+    "checked_declarations": 11,
+    "claim": "Yes. With a fixed reference sampler, just three actions and two possible preference models can force an exponential cost. Even breaking every likelihood tie in favor of the truth cannot prevent it.",
+    "comparison": "The bad event has probability above ¼, enough to defeat a ¾ guarantee. Lean checks the likelihood and payoff inequalities. The manuscript links them to the sampling rule.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "OpenAI (Codex, GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-23",
+    "directory": "solutions/FRL-070/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-070",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-070/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "715376935ac1db0c705e0657698398699fd9fd14fee71c77a98c3a3b51cabe13",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "73cd53298aff500e1c9170433c274d4b196f857d77d5f29fa7fb5a5976b19515",
+    "theorem": "FrontierRL.Greedy070.every_rule",
+    "title": "Must greedy preference learning pay an exponential cost?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Lower bound",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
     "checked_declarations": 9,
     "claim": "Yes. A learner can match the optimal leading regret rate in polynomial time after a large polynomial startup. Lean checks the regret bound. The bit-time proof is written.",
     "comparison": "The learner sees the whole state and action path and one total. It assumes independent rewards given that path. The proof allows unknown dynamics that change with the stage.",
@@ -524,6 +555,37 @@
     "title": "A test for stable but suboptimal predictive features",
     "trace_coverage": "Stage records with redactions",
     "verdict": "Characterization",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 17,
+    "claim": "Yes. At every observation radius, two trees of equal size can look identical around the start and shortcut endpoints, yet the edge speeds up coverage on one and slows it down on the other. Even their degree counts can agree.",
+    "comparison": "Lean checks the sign calculations and size identities. The manuscript derives the hitting-time table for the actual walks and verifies the marked neighborhoods.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "OpenAI (Codex, GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-23",
+    "directory": "solutions/FRL-158/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-158",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-158/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "7a6fb264302e643a021c12ec34ae20aaa66df96b7d75e4b003c5316bcd5e9a79",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "b053dae2ebca16d02f7ed0a42e42a6209d8cd2d4fbd88b58c64f85aa397ee138",
+    "theorem": "FrontierRL.Broom158.equal_size",
+    "title": "Can the same local shortcut help on one map and hurt on another?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Construction",
     "version": 1
   },
   {
@@ -1024,6 +1086,68 @@
   },
   {
     "authorship": "model-generated",
+    "checked_declarations": 28,
+    "claim": "Yes. If the current delay is announced before each play, the learner reaches the target regret bound with any positive number of tracking slots. It can run without knowing the horizon or total delay.",
+    "comparison": "Lean checks both bandit bounds, including the constant 141 for arbitrary capacity. The learner keeps admitted observations until release. The case with unknown current delays remains separate.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "OpenAI (Codex, GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-23",
+    "directory": "solutions/FRL-476/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-476",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-476/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "61c6c62b45cad8ed34681beca8893bc86ae75b8d1d4d70e82420e2f6cf83178b",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "6911b9904f5216c3e1c11d1a51b91357c3d4859be1c6bf8f878e4dc1b6c92f2b",
+    "theorem": "FrontierRL.Slot476.Lanes.arbitrary_capacity",
+    "title": "Can a delayed-feedback bandit learn with only a few tracking slots?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Upper bound",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 15,
+    "claim": "No. With two states and two actions, committing to the prior first gives worst-case regret ¼. Committing to the policy first gives ½. Mixing the independent priors can erase the gap.",
+    "comparison": "Lean checks both values for the two-decision example and the interval criterion. The written argument connects the criterion to general two-decision models with independent Dirichlet rows.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "OpenAI (Codex, GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-23",
+    "directory": "solutions/FRL-484/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-484",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-484/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "384c7bdd93618c25ccd2585a74a4ae15e84126397075e8baeb9bfbebacb9d733",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "2e30b7743b41f2ac100eded0dd975a5db3c6fa8bd015071bb32c9a950b380ea3",
+    "theorem": "FrontierRL.RowGame484.game",
+    "title": "Does the Bayesian regret game have a value for Dirichlet-product priors?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Counterexample",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
     "checked_declarations": 10,
     "claim": "No. With n demonstrations and n interactive rounds, drawing a fresh policy at each step can cost at least a quarter of the reward. Drawing once per episode from the same weights loses at most 1/(4n) on the same family.",
     "comparison": "Lean checks the separation for every training history. The written proof predicts the learning curve in this game and gives matching worst-case bounds up to constants when interactive rounds are no more numerous than demonstrations.",
@@ -1082,6 +1206,192 @@
     "title": "Can we guarantee improvement after one hindsight-based greedy update?",
     "trace_coverage": "Stage records with redactions",
     "verdict": "Counterexample",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 14,
+    "claim": "Look for a model where every state is reachable, two policies tie and a third earns a different return. At positive discount the tie can break precisely when the policies differ and their one-step reward vectors are not the same constant vector. At zero discount no ranking changes.",
+    "comparison": "For a finite list of stationary randomized policies, Lean checks the structural criterion. The written argument expands it into polynomial sign tests on the task data. The expression can be large.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "OpenAI (Codex, GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-23",
+    "directory": "solutions/FRL-508/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-508",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-508/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "455455eb0aa481c8a94d2d253410f99741930120e099a9a7b5841885ae120267",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "38dd0bd6cfd0c85ff284e18e14b516d89c3944c2dc4c39493c7de9f440dc12cf",
+    "theorem": "FrontierRL.Model508.model_criterion",
+    "title": "When can a new world model break ties without reversing a ranking?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Characterization",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 18,
+    "claim": "Yes. In a linear model, the learner can estimate both the center and radius of the policy comparison interval without a cost that grows with the number of states. One exploration dataset per expert environment can serve both endpoints.",
+    "comparison": "The learner plans and pays for independent policy batches. Lean checks the interval argument and key inequalities. The uniform confidence proof for reusing data is written. A one-stage family gives a lower bound at fixed dimension.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "OpenAI (Codex, GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-23",
+    "directory": "solutions/FRL-511/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-511",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-511/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "74b0ff00868740a81a91362172238af8c69e9828f57cd9e83f5d2449bda69b31",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "6d6d5fdddcee4823670700cdef781602e2e8d8437af7daabb06ea1baa7c78792",
+    "theorem": "FrontierRL.Robust511.recover",
+    "title": "Can robust policy comparison scale with feature dimension?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Upper and lower bounds",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 15,
+    "claim": "The cost at a fixed instance is governed, up to logarithms, by the best way to distinguish each pair of neighbors. Even a near tie can be cheap if the two items perform very differently against a third.",
+    "comparison": "Every procedure must work on every instance. The fastest procedure may differ from one instance to the next. Lean checks the counting argument and finite cost bounds. The manuscript supplies the stopping and tree arguments.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "OpenAI (Codex, GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-23",
+    "directory": "solutions/FRL-518/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-518",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-518/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "0e0b32bfd8d49800571846f3892a18bdc2e25954a256e34b1a3f427146bc1aa7",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "b0cd677a7106df0dab48a2b8c19b375d9f9cc1f12b6cdf9133b81614d1cff5c0",
+    "theorem": "FrontierRL.Judges518.lower",
+    "title": "How many comparisons are needed to rank items with several noisy judges?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Matching bounds",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 26,
+    "claim": "Yes. With a fixed positive query price, one rule achieves logarithmic expected regret for fixed losses with a gap and a worst-case rate of T²ᐟ³ against an oblivious adversary. The constants stay uniform as the rarest context becomes less likely.",
+    "comparison": "The learner knows the finite context law. Query probabilities depend on the arm and context, with a shared regularization coefficient. Lean checks the optimization and trace inequalities. The probability argument is written.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "OpenAI (Codex, GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-23",
+    "directory": "solutions/FRL-520/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-520",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-520/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "a24eb70aeda6411abca1c4a5fc556121c825fe1dfd7213b734a2b3e3c3d5609c",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "02bcfeba2fc5c5f4b346e22f65a0e738e27ec4ea2de92e5caa1a9683ee14f2b8",
+    "theorem": "FrontierRL.Paid520.signed_comparisons",
+    "title": "Can paid-feedback bandits learn logarithmically without a rare-context penalty?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Upper and lower bounds",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 7,
+    "claim": "When at least one action pays less, only the reward maximizers with the highest initial logit survive. They split the limiting probability equally. Even a tiny lead can decide the outcome.",
+    "comparison": "A short completion of the original appendix. Young and Wells describe the effect, and Zombori et al. prove the related two-level selection rule. Lean checks the allocation and rate limits for the specified flow.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "OpenAI (Codex, GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-23",
+    "directory": "solutions/FRL-523/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-523",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-523/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "652a71a367b5a3a42ac9255fe94068b774677da16fe75dab3432629954b06481",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "18706837cd76be465bfa6fd7b0ac08617cd08aebc64137de3f7b380804fe7ce7",
+    "theorem": "FrontierRL.Mixture523.fullSplit",
+    "title": "Which tied actions keep positive probability under softmax gradient flow?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Characterization",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 17,
+    "claim": "No. Two rewards can differ by one even when exponentially many demonstrations look the same. The sharp exponential factor in the stated reward error bound is exp(H/2).",
+    "comparison": "The lower bound uses a rare reference action and a shared class in both worlds. Lean checks the testing obstruction and parts of the estimation argument. The manuscript proves the matching upper rate.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "OpenAI (Codex, GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-23",
+    "directory": "solutions/FRL-524/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-524",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-524/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "fad230bf8eee90e247d07d4b46d123bac73742468974ed2e2bb07e872fde20dd",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "07f69b06aad5361efd2a0c89a52bb2f9ae0fe841df0cee0fbb0967726b47f78b",
+    "theorem": "FrontierRL.Anchor524.uniform_obstruction",
+    "title": "Can rewards be recovered from dynamic choices without exponential horizon cost?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Lower and upper bounds",
     "version": 1
   }
 ]

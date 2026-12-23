@@ -1,0 +1,11 @@
+# Prior work check · FRL-158
+
+[Si, Problem 2](https://arxiv.org/pdf/2608.27474v1#page=25) asks for the equal-order strengthening. Theorem 1.1 and §3 give the opposite-sign construction using a common clique and paths of different lengths. Theorem 3.2 gives an identity with arbitrary remote graphs. The general target-hit method already appears in §2. [Si, Theorem 5.1](https://arxiv.org/pdf/2608.27474v1#page=20) treats a related path with two pendant endpoints. Here a third marked leaf at the hub serves as the start, with a remote tree on the remaining edge. The proposed additional step is a tree with a distant fan of leaves, an exact evaluation for it, and matching the order by a single long path.
+
+[Barlow et al.](https://arxiv.org/pdf/1001.0609v2#page=4) discuss a worst-start comparison. [Jinnai et al.](https://proceedings.mlr.press/v97/jinnai19b/jinnai19b.pdf#page=4) study shortcut selection via global spectral information. Neither solves the equal-order fixed-start question. The [source review](../../../../questions/FRL-158/v1) distinguishes these objects.
+
+Searches on 23 December 2026 included the exact paper, local shortcuts, fixed-start cover time, opposing effects, matched graph size and subsequent solutions. No earlier equal-order construction was located in the checked material. Unindexed responses to the original preprint could change this assessment. No priority claim is made.
+
+## Degree sequence extension
+
+The discrete excursion identity in the second construction is [Si, Theorem 3.2, equation (3.15)](https://arxiv.org/pdf/2608.27474v1#page=9) in the case of a single remote departure edge. Given the remote excursion paths through discovery, its artificial time is a sum of $N$ independent unit-rate exponential waiting times. Its mean is $N$ and its two conditional Laplace transforms are $2^{-N}$ and $(2/5)^N$. Also $m=L+3$ and $J=D$ in Si's notation. The discrete derivation is provided to make this dependence transparent. The proposed advance here is to control the terms jointly for a distant tree and to move subdivisions between branches while preserving the degree sequence. The harmonic potential and tree hitting-time estimates themselves are standard arguments.
