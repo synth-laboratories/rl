@@ -1,0 +1,100 @@
+{
+  "context": {
+    "label": "ICML 2021 RL Theory Workshop, Remark 2, PDF p. 4",
+    "url": "https://lyang36.github.io/icml2021_rltheory/camera_ready/40.pdf#page=4"
+  },
+  "edition": "2026.24",
+  "posed": "2021-07-24",
+  "question": {
+    "boundary": "This specialization asks for the whole episode budget at the stated scale in the small-gap regime. It permits any exploration and planning algorithm and uses one post-revealed reward, fixed in advance. The exploration algorithm is given the gap bound.",
+    "id": "FRL-588",
+    "lead": "An agent collects trajectories before seeing what earns reward. If it knows a lower bound on every positive action gap, can it plan accurately with an episode budget that grows only quadratically with the horizon, up to logarithms?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>K</mi><mo>≤</mo><mrow><mo fence=\"true\">⌈</mo><mi>C</mi><mfrac><mrow><msup><mi>H</mi><mn>2</mn></msup><mi>S</mi><mi>A</mi></mrow><mrow><mi>ρ</mi><mi>ϵ</mi></mrow></mfrac><msup><mrow><mo fence=\"true\">[</mo><mi>log</mi><mo>⁡</mo><mrow><mo fence=\"true\">(</mo><mfrac><mrow><mi>e</mi><mi>S</mi><mi>A</mi><mi>H</mi></mrow><mrow><mi>ρ</mi><mi>ϵ</mi><mi>δ</mi></mrow></mfrac><mo fence=\"true\">)</mo></mrow><mo fence=\"true\">]</mo></mrow><mi>b</mi></msup><mo fence=\"true\">⌉</mo></mrow><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi>Pr</mi><mo>⁡</mo><mrow><mo fence=\"true\">(</mo><msubsup><mi>V</mi><mn>1</mn><mo>∗</mo></msubsup><mo stretchy=\"false\">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo stretchy=\"false\">)</mo><mo>−</mo><msubsup><mi>V</mi><mn>1</mn><mover accent=\"true\"><mi>π</mi><mo stretchy=\"true\">^</mo></mover></msubsup><mo stretchy=\"false\">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>ϵ</mi><mo fence=\"true\">)</mo></mrow><mo>≥</mo><mn>1</mn><mo>−</mo><mi>δ</mi></mrow><annotation encoding=\"application/x-tex\">K\\le\\left\\lceil C\\frac{H^2SA}{\\rho\\epsilon}\\left[\\log\\left(\\frac{eSAH}{\\rho\\epsilon\\delta}\\right)\\right]^b\\right\\rceil,\\qquad \\Pr\\left(V_1^*(x_1)-V_1^{\\widehat\\pi}(x_1)\\le\\epsilon\\right)\\ge1-\\delta</annotation></semantics></math>",
+    "meaning": "Do one algorithm and universal constants positive C and nonnegative b satisfy both bounds for every stated parameter choice and every admissible transition kernel and reward table fixed before exploration? The success probability includes exploratory data and any randomness in constructing the returned policy. Each fixed table has its own success event.",
+    "page": 8,
+    "paper": "gaptae",
+    "progress": [
+      {
+        "id": "FRL-588-E1",
+        "note": "The upper bound is H³SA/(ρε) + H⁴S²A/ε up to logarithms for the value of the policy mixture that draws a component during execution. Theorem 2 states a quadratic-horizon lower bound under separate small-gap and confidence cutoffs. Appendix C leaves the induced bandit accuracy and the gap condition across all stages unclear.",
+        "page": 5,
+        "paper": "gaptae",
+        "where": "Theorem 1 and Algorithm 2, Appendix B Theorem 4 on p. 20, and Theorem 2 with Appendix C on pp. 21–22"
+      },
+      {
+        "id": "FRL-588-E2",
+        "note": "The leading rate is H³SA/ε² simultaneously for a polynomial-size class of fixed reward tables with stage-dependent dynamics, in a small-accuracy regime governed by a minimum sample requirement. The rate is gap-independent.",
+        "page": 13,
+        "paper": "rewardagnosticli",
+        "where": "Section 4, Theorem 1 and equations (44)–(46)"
+      },
+      {
+        "id": "FRL-588-E3",
+        "note": "For a polynomial-size reward class the bound is H³SA/ε² + H⁴S²A/ε up to logarithms. Their separate reward-free lower bound requires simultaneous accuracy over arbitrary rewards and permits stage-dependent dynamics.",
+        "page": 4,
+        "paper": "improvedrewardagnostic",
+        "where": "Section 3.1, Propositions 3.1–3.2"
+      }
+    ],
+    "related": [
+      "FRL-434",
+      "FRL-160",
+      "FRL-555",
+      "FRL-531"
+    ],
+    "revision": 1,
+    "setup": "Consider an episodic tabular MDP with S ≥ 5 states, A ≥ 2 actions, fixed known start state x₁, horizon H ≥ 2 + ⌈log_A S⌉, and unknown time-homogeneous transitions. One deterministic reward table rₕ(s,a) in [0,1] is fixed before exploration. The learner knows a bound ρ in (0, 1/(HS)]. At every state and stage, the gap Vₕ*(s) − Qₕ*(s,a) under this reward is either zero or at least ρ, including states unreachable at that stage from x₁. Take ε in (0,ρ) and δ in (0,1/4]. Exploration receives the public parameters, observes states and transitions over K complete episodes from x₁, and receives no rewards or reward information beyond ρ. The full table is then revealed and the learner returns a possibly randomized policy without further interaction. Its value averages the H-step sum over transitions and execution randomness, including a fresh policy draw at episode start if the returned policy is a mixture.",
+    "status": "Open question",
+    "tex": "K\\le\\left\\lceil C\\frac{H^2SA}{\\rho\\epsilon}\\left[\\log\\left(\\frac{eSAH}{\\rho\\epsilon\\delta}\\right)\\right]^b\\right\\rceil,\\qquad \\Pr\\left(V_1^*(x_1)-V_1^{\\widehat\\pi}(x_1)\\le\\epsilon\\right)\\ge1-\\delta",
+    "title": "Can hidden-reward exploration achieve a quadratic horizon cost with a known gap?",
+    "topic": "Exploration",
+    "where": "Section 5, The H Dependence, PDF p. 8 and PMLR p. 4116. Section 2, equations (2.1)–(2.3) and footnotes 4–5, defines the setting. See also ICML 2021 RL Theory Workshop Remark 2, PDF p. 4.",
+    "year": 2021
+  },
+  "source_versions": {
+    "gaptae": "2022-03-28",
+    "improvedrewardagnostic": "2026-05-15",
+    "rewardagnosticli": "2024-05-23"
+  },
+  "sources": {
+    "gaptae": {
+      "authors": [
+        "Jingfeng Wu",
+        "Vladimir Braverman",
+        "Lin F. Yang"
+      ],
+      "edition": "AISTATS 2022 · PMLR 151",
+      "pages": 23,
+      "sha256": "351709fe1a07f599a4388bd22ebed4c447abf2c9607ff1b227c97a59b5a978c3",
+      "title": "Gap-Dependent Unsupervised Exploration for Reinforcement Learning",
+      "url": "https://proceedings.mlr.press/v151/wu22b/wu22b.pdf",
+      "year": 2022
+    },
+    "improvedrewardagnostic": {
+      "authors": [
+        "Oran Ridel",
+        "Alon Cohen"
+      ],
+      "edition": "arXiv 2602.16363v2",
+      "pages": 28,
+      "sha256": "0994b8121f558c7f337afc07075677d7216b51cf32f1fb8710b63578e7a8a11f",
+      "title": "Improved Bounds for Reward-Agnostic and Reward-Free Exploration",
+      "url": "https://arxiv.org/pdf/2602.16363v2",
+      "year": 2026
+    },
+    "rewardagnosticli": {
+      "authors": [
+        "Gen Li",
+        "Yuling Yan",
+        "Yuxin Chen",
+        "Jianqing Fan"
+      ],
+      "edition": "arXiv 2304.07278v2",
+      "pages": 35,
+      "sha256": "b05525c1801b3e8a94ae52d4a3570e577279b8933f7b187293072fc3add90581",
+      "title": "Minimax-Optimal Reward-Agnostic Exploration in Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2304.07278v2",
+      "year": 2024
+    }
+  }
+}

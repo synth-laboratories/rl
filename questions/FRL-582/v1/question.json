@@ -1,0 +1,102 @@
+{
+  "context": {
+    "label": "ArXiv v1, 17 March 2026, Section 7, second paragraph on randomized inspections, p. 8",
+    "url": "https://arxiv.org/pdf/2603.17212v1#page=8"
+  },
+  "edition": "2026.24",
+  "posed": "2026-03-17",
+  "question": {
+    "boundary": "This is the utility-maximizing branch with one possible follow-up check, signal-dependent refined laws and the weak likelihood-ratio promise. The threshold test compares exact utility over real contracts. The provider's action is chosen endogenously.",
+    "id": "FRL-582",
+    "lead": "A provider chooses how much effort to spend without telling the customer. After seeing a coarse score, the customer can pay for a second noisy evaluation that may lower the transfer. Can the customer efficiently decide what utility this contract can achieve?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>C</mi><mo>∈</mo><mi mathvariant=\"script\">C</mi></mrow></munder><mi>U</mi><mo stretchy=\"false\">(</mo><mi>C</mi><mo stretchy=\"false\">)</mo><mo>≥</mo><mi>τ</mi></mrow><annotation encoding=\"application/x-tex\">\\max_{C\\in\\mathcal{C}} U(C)\\ge\\tau</annotation></semantics></math>",
+    "meaning": "Can one deterministic algorithm decide the displayed inequality for every input in time polynomial in its bit length? The feasible set 𝒞 consists of all committed contracts satisfying the transfer cap. The contract variables are allowed to take real values.",
+    "page": 8,
+    "paper": "saigadaptiveaidelegation",
+    "progress": [
+      {
+        "id": "FRL-582-E1",
+        "note": "Fixing the inspection probabilities leaves a linear program in the transfers. Theorem 5.3 gives attainment with committed negative inspection, and Theorem 5.4 shows that deterministic inspection can induce the same set of actions. Corollary 5.2 computes the supremum when commitment is retained and the transfer cap is removed. Theorem 5.5 gives constant-factor approximation hardness for the variants without inspection commitment.",
+        "page": 6,
+        "paper": "saigadaptiveaidelegation",
+        "where": "Section 3, p. 3, Section 5.2, p. 6, Section 5.3, p. 7, and Appendix D.1, p. 13"
+      },
+      {
+        "id": "FRL-582-E2",
+        "note": "A related model admits additive approximation when inspection-set costs are submodular and available by value query. The inspection tests whether the chosen hidden action belongs to a selected set.",
+        "page": 23,
+        "paper": "ezrabeyondhiddenactions",
+        "where": "Section 7, Theorem 7.3, p. 23"
+      },
+      {
+        "id": "FRL-582-E3",
+        "note": "An anytime contract preserves incentives for a choice between two routers across customer stopping rules. Its computational result uses a given representation of signal histories.",
+        "page": 6,
+        "paper": "velasevicanytime",
+        "where": "Section 4, Theorems 1–2, pp. 5–6, and Section 4.1, p. 6"
+      }
+    ],
+    "related": [
+      "FRL-525",
+      "FRL-526",
+      "FRL-564",
+      "FRL-575"
+    ],
+    "revision": 1,
+    "setup": "The input gives finite probability tables, weakly ordered nonnegative provider action costs, nonnegative inspection costs, customer rewards and a threshold τ. All numbers are rational with binary-encoded numerators and denominators, and all table dimensions may grow. Action i draws a coarse signal k from row i of q⁰ and then a refined outcome j from row i of qᵏ. Each table has nonnegative rows that sum to one. Each satisfies weak monotone likelihood ratios in the given row and column orders. For any two ordered rows i before i′ and columns a before b, the product of entries (i,a) and (i′,b) is at least the product of entries (i,b) and (i′,a). Before the action, the customer commits to inspection probabilities pₖ in [0,1], skip transfers sₖ ≥ 0 and inspected transfers tₖⱼ between zero and sₖ for every k and j. After observing k, the customer inspects with probability pₖ using a separate random draw. It pays sₖ if it skips inspection, or pays the inspection cost to see j and then transfers tₖⱼ. The provider maximizes expected transfer minus action cost, with ties favoring the customer. The customer counts the reward of (k,j) even when j is unobserved. For contract C, let U(C) be expected customer reward minus expected transfers and inspection costs at the induced action.",
+    "status": "Open question",
+    "tex": "\\max_{C\\in\\mathcal{C}} U(C)\\ge\\tau",
+    "title": "Can we decide in polynomial time whether a committed negative-inspection contract meets a utility threshold?",
+    "topic": "Optimization",
+    "where": "Section 7, second paragraph on randomized inspections, p. 8. See Section 2, p. 3, for the model, Section 5.2, p. 6, for committed negative inspection, and Appendix D.1, p. 13, for the joint optimization program. The question also appears on PDF p. 8 of arXiv v1 and the ICML 2026 proceedings.",
+    "year": 2026
+  },
+  "source_versions": {
+    "ezrabeyondhiddenactions": "2025-11-26",
+    "saigadaptiveaidelegation": "2026-07-02",
+    "velasevicanytime": "2026-10-16"
+  },
+  "sources": {
+    "ezrabeyondhiddenactions": {
+      "authors": [
+        "Tomer Ezra",
+        "Stefano Leonardi",
+        "Matteo Russo"
+      ],
+      "edition": "arXiv 2402.16553v2",
+      "pages": 33,
+      "sha256": "44499e2a5c2e2ad796193433fd0e4c034f089b0b2a416dac4f37a150f6b97bf4",
+      "title": "Contract Design Beyond Hidden-Actions",
+      "url": "https://arxiv.org/pdf/2402.16553v2",
+      "year": 2025
+    },
+    "saigadaptiveaidelegation": {
+      "authors": [
+        "Eden Saig",
+        "Tamar Garbuz",
+        "Ariel D. Procaccia",
+        "Inbal Talgam-Cohen",
+        "Jamie Tucker-Foltz"
+      ],
+      "edition": "arXiv 2603.17212v2",
+      "pages": 33,
+      "sha256": "217edcc64e1f59b77dfda765374dabb3cc8d8f70258ec0443b0bd9dd2b1c807f",
+      "title": "Adaptive Contracts for Cost-Effective AI Delegation",
+      "url": "https://arxiv.org/pdf/2603.17212v2",
+      "year": 2026
+    },
+    "velasevicanytime": {
+      "authors": [
+        "Boris Velasevic",
+        "Eden Saig",
+        "Eric Mazumdar"
+      ],
+      "edition": "arXiv 2610.22781v1",
+      "pages": 19,
+      "sha256": "3d5243ee5a295d1554cc93e13dcdb74cbcf984e2eec903acbf362e90f4c0a449",
+      "title": "Anytime Contracts for AI Services",
+      "url": "https://arxiv.org/pdf/2610.22781v1",
+      "year": 2026
+    }
+  }
+}

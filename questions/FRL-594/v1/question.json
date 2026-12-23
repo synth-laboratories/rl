@@ -1,0 +1,126 @@
+{
+  "context": {
+    "label": "Related analysis · REINFORCE with reward to go, Theorem 5.1",
+    "url": "https://api2.openreview.net/notes/attachment?id=vXGcU6mvA0&name=pdf#page=9"
+  },
+  "edition": "2026.24",
+  "posed": "2021-03-04",
+  "question": {
+    "boundary": "The adaptation specifies a fixed starting state, observation of the final successor, the Euclidean logit update, available inputs to the bonus and schedule, and the probability of near-optimality. Prior returns may influence later paths through changes in the actor. The total episode budget is uniform, including in MDPs with small gaps or rare transitions. The question concerns the specified full-score update and leaves computation between batches unrestricted.",
+    "id": "FRL-594",
+    "lead": "A learner observes each path through an environment and receives one total score at the end. Can a REINFORCE update using that score and an exploration bonus learn a near-optimal policy efficiently?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>B</mi><mi>k</mi></msub><mo>≤</mo><mi>P</mi><mo stretchy=\"false\">(</mo><mi>S</mi><mo separator=\"true\">,</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>H</mi><mo separator=\"true\">,</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>ε</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><munder><mrow><mi>Pr</mi><mo>⁡</mo></mrow><mi>M</mi></munder><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msup><mi>J</mi><mo>⋆</mo></msup><mo>−</mo><mi>J</mi><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>π</mi><mo stretchy=\"true\">^</mo></mover><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>ε</mi><mo fence=\"true\">)</mo></mrow><mo>≥</mo><mn>2</mn><mi mathvariant=\"normal\">/</mi><mn>3.</mn></mrow><annotation encoding=\"application/x-tex\">\\sum_k B_k\\le P(S,A,H,1/\\varepsilon),\\qquad \\Pr_M\\!\\left(J^\\star-J(\\widehat\\pi)\\le\\varepsilon\\right)\\ge 2/3.</annotation></semantics></math>",
+    "meaning": "For expected unbonused return J from the fixed start and optimal value J⋆, does one rule and one polynomial P satisfy the displayed guarantees for every admitted MDP M and every ε∈(0,1)? The episode cap holds almost surely. Output selection uses the training transcript and no extra episodes.",
+    "page": 4,
+    "paper": "trajectoryefroni",
+    "progress": [
+      {
+        "id": "FRL-594-E1",
+        "note": "UCBVI-TS achieves polynomial regret from episode totals by fitting rewards, estimating transitions and planning in the empirical MDP.",
+        "page": 6,
+        "paper": "trajectoryefroni",
+        "where": "Section 5.2, Algorithm 3 and Theorem 5"
+      },
+      {
+        "id": "FRL-594-E2",
+        "note": "Tabular REPO gives a polynomial regret guarantee from episode totals using reward regression, estimated dynamics, perturbed values and mirror descent on an ensemble of policies.",
+        "page": 26,
+        "paper": "aggregatecassel",
+        "where": "Appendix C.1, Algorithm 4 and Theorem 20"
+      },
+      {
+        "id": "FRL-594-E3",
+        "note": "The policy optimization method for unknown transitions gives polynomial regret from aggregate losses. It uses occupancy-normalized loss estimates, an estimated bonus-to-go and a multiplicative-weights update.",
+        "page": 7,
+        "paper": "lancewickitotal",
+        "where": "Section 5, Algorithm 2 and Theorem 5.1"
+      },
+      {
+        "id": "FRL-594-E4",
+        "note": "Finite-horizon REINFORCE with observed rewards-to-go converges almost surely. Its average suboptimality bound applies to the tail after a sufficiently large time without a uniform polynomial episode budget.",
+        "page": 9,
+        "paper": "reinforceanyrate",
+        "where": "Theorem 5.2, p. 9, Algorithm 2 and equation (15), p. 8, and Appendix E, Theorem E.3, p. 34"
+      }
+    ],
+    "related": [
+      "FRL-084",
+      "FRL-139",
+      "FRL-292",
+      "FRL-565",
+      "FRL-573",
+      "FRL-578"
+    ],
+    "revision": 1,
+    "setup": "Take a finite episodic tabular MDP with S states, A actions, horizon H and a fixed known start. Transitions and local reward laws are unknown and time-independent. Each reward lies in [0,1] and is sampled afresh from its state and action law, independently of the successor given that pair. The learner sees states as it acts, the terminal successor and only the sum Y of the episode's rewards. It resets only between episodes. Start with zero logits, one per stage, state and action. Before each batch, choose a nonnegative bonus table, a finite nonnegative scalar step size and a positive integer batch size Bₖ, or stop. These decisions may use only S, A, H, ε, the known start, a private seed independent of the MDP and its randomness, and prior state and action paths. Every bonus entry is bounded by a single polynomial in S, A, H and 1/ε for every history. Freeze the actor and bonus table during each batch. Each episode contributes the sum of its log-policy gradients at the deployed logits, multiplied by Y plus the sum of the table bonuses along its path. The actor changes only by adding the batch mean of those vectors times the chosen step size to its logits. From the training transcript and its seed the learner chooses mixture weights over the trained iterates. At evaluation, draw one iterate according to these weights per episode and use it throughout that episode.",
+    "status": "Conjecture",
+    "tex": "\\sum_k B_k\\le P(S,A,H,1/\\varepsilon),\\qquad \\Pr_M\\!\\left(J^\\star-J(\\widehat\\pi)\\le\\varepsilon\\right)\\ge 2/3.",
+    "title": "Can REINFORCE with an exploration bonus learn from episode totals in polynomially many episodes?",
+    "topic": "Learning theory",
+    "where": "Section 3, Policy Gradient Approach for RL with Trajectory Feedback, final paragraph, p. 4. Section 2, equation (2), defines the feedback.",
+    "year": 2021
+  },
+  "source_versions": {
+    "aggregatecassel": "2024-05-14",
+    "lancewickitotal": "2025-07",
+    "reinforceanyrate": "2025-12",
+    "trajectoryefroni": "2021-03-04"
+  },
+  "sources": {
+    "aggregatecassel": {
+      "authors": [
+        "Asaf Cassel",
+        "Haipeng Luo",
+        "Aviv Rosenberg",
+        "Dmitry Sotnikov"
+      ],
+      "edition": "arXiv 2405.07637v2",
+      "pages": 35,
+      "sha256": "7480cfc9d7545637341aaa0712ae6eced486e8cc995625e6f8feb3ec316f0b95",
+      "title": "Near-Optimal Regret in Linear MDPs with Aggregate Bandit Feedback",
+      "url": "https://arxiv.org/pdf/2405.07637v2",
+      "year": 2024
+    },
+    "lancewickitotal": {
+      "authors": [
+        "Tal Lancewicki",
+        "Yishay Mansour"
+      ],
+      "edition": "ICML 2025",
+      "pages": 25,
+      "sha256": "74411a2573f986f5369cdc6061fcb0e74d3d4e6685ce63f8d9863cc426a264fe",
+      "title": "Near-optimal Regret Using Policy Optimization in Online MDPs with Aggregate Bandit Feedback",
+      "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/lancewicki25a/lancewicki25a.pdf",
+      "year": 2025
+    },
+    "reinforceanyrate": {
+      "authors": [
+        "Samuel Robertson",
+        "Thang D. Chu",
+        "Bo Dai",
+        "Dale Schuurmans",
+        "Csaba Szepesvári",
+        "Jincheng Mei"
+      ],
+      "edition": "NeurIPS 2025",
+      "pages": 44,
+      "sha256": "e68b9cb457b9e91f188360f39f1b0f01aa07596a3f7d9060d8fc12d848dd4370",
+      "title": "REINFORCE Converges to Optimal Policies with Any Learning Rate",
+      "url": "https://papers.neurips.cc/paper_files/paper/2025/file/17a84369cf6e2803101294b5d74dd92c-Paper-Conference.pdf",
+      "year": 2025
+    },
+    "trajectoryefroni": {
+      "authors": [
+        "Yonathan Efroni",
+        "Nadav Merlis",
+        "Shie Mannor"
+      ],
+      "edition": "arXiv 2008.06036v2",
+      "pages": 35,
+      "sha256": "7dd8b7000a95417a7b285a97d833c49e6939b22946c5c697576d6b252250b359",
+      "title": "Reinforcement Learning with Trajectory Feedback",
+      "url": "https://arxiv.org/pdf/2008.06036v2",
+      "year": 2021
+    }
+  }
+}

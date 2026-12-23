@@ -1,0 +1,61 @@
+{
+  "edition": "2026.24",
+  "posed": "2026-11-23",
+  "question": {
+    "boundary": "The adaptation isolates log K in both screening conditions while retaining the iterated logarithm for the unknown margin. Validity includes environments in which every strategy falls below the target. Abstention counts as failure for success. Performance is the conditional win probability immediately after the final practice game. The procedure selects among existing strategies.",
+    "id": "FRL-593",
+    "lead": "Practice reveals how well a strategy plays and lets the opponent adapt. How many games suffice to find a strategy that will still meet a win probability target on its next play?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>N</mi><mo>≥</mo><mi>C</mi><mi>B</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi>K</mi><mi>M</mi><mo>+</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>ε</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi mathvariant=\"normal\">Δ</mi><mi mathvariant=\"normal\">/</mi><mi>λ</mi><mo>≥</mo><mi>C</mi><mi>B</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msub><mi>K</mi><mi>max</mi><mo>⁡</mo></msub><mi>M</mi><mo>+</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>ε</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">N\\ge CB\\bigl(KM+1/\\varepsilon\\bigr),\\qquad \\Delta/\\lambda\\ge CB\\bigl(K_{\\max}M+1/\\varepsilon\\bigr).</annotation></semantics></math>",
+    "meaning": "Is there a universal constant C and a family of adaptive rules given only K, N, q and ε with the following guarantees? In every persistent environment, the probability of recommending a strategy whose next-game win probability at stopping is below q is at most ε. For every Δ, λ and partition G satisfying both displayed conditions, in every environment in the success class the rule recommends a strategy whose next-game win probability at stopping is at least q with probability at least 1−ε. Take Δ/λ to be infinite at λ=0.",
+    "page": 18,
+    "paper": "lyuxuadaptiveselection",
+    "progress": [
+      {
+        "id": "FRL-593-E1",
+        "note": "Screen-then-SPAR gives both guarantees with log(K/ε)+log log B in place of M in both conditions, without knowing the margin, deterioration rate or partition.",
+        "page": 13,
+        "paper": "lyuxuadaptiveselection",
+        "where": "Section 4.2, Theorem 4.1 and equations (4.1)–(4.2)"
+      },
+      {
+        "id": "FRL-593-E2",
+        "note": "In a two-round game the practice budget must be at least (B/32)(K log(1/ε)+1/ε). No finite budget suffices in that game if Δ/λ is below (B/32)(Kₘₐₓ log(1/ε)+1/ε). The minimax comparator may know Δ, λ and the partition.",
+        "page": 14,
+        "paper": "lyuxuadaptiveselection",
+        "where": "Section 4.3, Theorem 4.2 and equation (4.3)"
+      }
+    ],
+    "related": [
+      "FRL-050",
+      "FRL-215",
+      "FRL-348",
+      "FRL-503",
+      "FRL-504"
+    ],
+    "revision": 1,
+    "setup": "Fix K≥2 strategies, a practice budget N≥1, a win probability target q∈(1/2,1), and an error tolerance ε∈(0,1/16]. Each strategy is a fixed rule for playing one game. The player chooses Aₙ in game n and observes the public record Oₙ, which includes Aₙ and reveals the win or loss. Given the player's history, private seed and next choice j, the law of the next record is the environment's kernel at the public history and j. The opponent can infer information from the public record. It receives no direct access to the seed or separate signal that practice has ended. Let Vₙ(j) be the next-game win probability from this kernel at choice j, after n games. The player stops at time τ≤N and recommends a strategy or abstains. Call an environment persistent if under every procedure, almost surely, whenever games t+1 through t+k all play j, Vₜ₊ᵣ(j) strictly below q implies Vₜ₊ₛ(j)≤q for all indices r and s between 0 and k with r strictly smaller than s. For positive Δ≤(1−q)/8, λ≥0 and a partition G of the strategies, the success class further requires some V₀(j)≥q+Δ. Under every procedure, almost surely, each Vₙ(j) can decrease by at most λ per game played in j’s group and cannot decrease on other games. Let Kₘₐₓ be the largest group size, B = q(1−q)/Δ² and M = log(1/ε)+log log B.",
+    "status": "Open question",
+    "tex": "N\\ge CB\\bigl(KM+1/\\varepsilon\\bigr),\\qquad \\Delta/\\lambda\\ge CB\\bigl(K_{\\max}M+1/\\varepsilon\\bigr).",
+    "title": "Can the log K screening factor be removed against an adaptive opponent?",
+    "topic": "Exploration",
+    "where": "Section 7, first paragraph, p. 18. Definition 1.1 and Sections 2.1–2.3, pp. 2–3 and 7–9, define the experiment. Theorems 4.1 and 4.2, pp. 13–14, give the bounds.",
+    "year": 2026
+  },
+  "source_versions": {
+    "lyuxuadaptiveselection": "2026-11-23"
+  },
+  "sources": {
+    "lyuxuadaptiveselection": {
+      "authors": [
+        "Zhongyuan Lyu",
+        "Xiaocong Xu"
+      ],
+      "edition": "arXiv 2611.30006v1",
+      "pages": 50,
+      "sha256": "fbbf31d040340a49fd0900677d51a392f7e8fa2b990003d9aab357885e688950",
+      "title": "Sequential Selection against an Adaptive Opponent",
+      "url": "https://arxiv.org/pdf/2611.30006v1",
+      "year": 2026
+    }
+  }
+}

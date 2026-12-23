@@ -1,0 +1,111 @@
+{
+  "context": {
+    "label": "Minimax dependence on the number of contexts · arXiv v1, Section 5, p. 14",
+    "url": "https://arxiv.org/pdf/2210.03528v1#page=14"
+  },
+  "edition": "2026.24",
+  "posed": "2022-10-05",
+  "question": {
+    "boundary": "The question concerns policy learning with stationary arm laws, no side observations and unrestricted computation. The source leaves the scaling of the other parameters with context count unspecified. Ruling out a polynomial bound would answer one part of the question and could still leave the exponential rate open. At fixed horizon and fixed remaining parameters, the source gives an upper bound independent of the context count.",
+    "id": "FRL-587",
+    "lead": "Each episode starts with a hidden reward model. Early rewards can help a policy choose later arms. How does the number of possible models affect the episodes needed to learn that policy?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mi>N</mi><mo>⋆</mo></msup><mo stretchy=\"false\">(</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>H</mi><mo separator=\"true\">,</mo><mi>M</mi><mo separator=\"true\">,</mo><mi mathvariant=\"script\">Z</mi><mo separator=\"true\">,</mo><mi>ϵ</mi><mo separator=\"true\">,</mo><mi>δ</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>inf</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><mi>N</mi><mo>:</mo><mi mathvariant=\"normal\">∃</mi><mrow><mi mathvariant=\"sans-serif\">A</mi><mi mathvariant=\"sans-serif\">l</mi><mi mathvariant=\"sans-serif\">g</mi></mrow><mtext> </mtext><mi mathvariant=\"normal\">∀</mi><mi>B</mi><mo>∈</mo><mi mathvariant=\"script\">B</mi><mo stretchy=\"false\">(</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>H</mi><mo separator=\"true\">,</mo><mi>M</mi><mo separator=\"true\">,</mo><mi mathvariant=\"script\">Z</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mtext> </mtext><munder><mrow><mi>Pr</mi><mo>⁡</mo></mrow><mi>B</mi></munder><mo stretchy=\"false\">[</mo><msubsup><mi>V</mi><mi>B</mi><mo>⋆</mo></msubsup><mo>−</mo><msub><mi>V</mi><mi>B</mi></msub><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>π</mi><mo stretchy=\"true\">^</mo></mover><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>ϵ</mi><mo stretchy=\"false\">]</mo><mo>≥</mo><mn>1</mn><mo>−</mo><mi>δ</mi><mo stretchy=\"false\">}</mo></mrow><annotation encoding=\"application/x-tex\">N^\\star(A,H,M,\\mathcal{Z},\\epsilon,\\delta)=\\inf\\{N:\\exists\\mathsf{Alg}\\ \\forall B\\in\\mathcal{B}(A,H,M,\\mathcal{Z}),\\ \\Pr_B[V_B^\\star-V_B(\\widehat\\pi)\\le\\epsilon]\\ge1-\\delta\\}</annotation></semantics></math>",
+    "meaning": "Determine the joint dependence of this worst-case episode budget on M, A, H, accuracy and confidence. For each fixed alphabet, can a single polynomial in M, A, H, inverse accuracy and log inverse confidence bound the budget? If exponential context dependence is necessary, what growth regime makes it necessary, and what is the dependence there?",
+    "page": 9,
+    "paper": "kwonlatentidentity",
+    "progress": [
+      {
+        "id": "FRL-587-E1",
+        "note": "The bound has fixed-degree polynomial dependence on the arm count. For H≥2M−1 its additional estimation term raises inverse accuracy to the power 4M−2. The short-horizon branch trades a different exponential term against an inverse-weight estimation term.",
+        "page": 7,
+        "paper": "kwonlatentidentity",
+        "where": "Theorem 3.8, p. 7, and Remark 3.9, p. 8."
+      },
+      {
+        "id": "FRL-587-E2",
+        "note": "Specializing to one state gives an alternative upper bound quadratic in inverse accuracy up to logarithms. It includes a factor A raised to d and polynomial factors in d, H and Z raised to d, where d=min(2M−1,H).",
+        "page": 7,
+        "paper": "contextrewardmixing",
+        "where": "Theorem 4.4, PDF p. 7."
+      },
+      {
+        "id": "FRL-587-E3",
+        "note": "The lower bound for reward-mixing MDPs uses distinct observable states at successive stages and state-specific reward laws. That construction does not provide a lower bound for stationary arms.",
+        "page": 8,
+        "paper": "contextrewardmixing",
+        "where": "Theorem 5.4, PDF p. 8, and Appendix D.4, PDF pp. 25–26."
+      },
+      {
+        "id": "FRL-587-E4",
+        "note": "Known separation between reward vectors and sufficiently long episodes permit a polynomial recovery bound involving the inverse of the least context weight. Neither separation nor a minimum weight is assumed here.",
+        "page": 20,
+        "paper": "kwonlatentsupp",
+        "where": "Supplement §E.2, p. 20, printed p. 32"
+      }
+    ],
+    "related": [
+      "FRL-016",
+      "FRL-161",
+      "FRL-305",
+      "FRL-570",
+      "FRL-571"
+    ],
+    "revision": 1,
+    "setup": "The learner is given A arms, a horizon H≥2, the number M≥2 of latent contexts, a common finite reward alphabet ℤ in [−1,1] of fixed size Z, accuracy ε strictly between zero and one, and confidence error δ strictly between zero and one half. At the start of each episode the environment draws a fresh unobserved context from unknown mixing weights and fixes it for all H pulls. Given this context, the chosen arm and the observed past, the reward is a fresh draw from that arm’s unknown stationary law in the context. Contexts may have identical laws or arbitrarily small weights. Training actions may use all observed history across and within episodes. After at most N complete episodes the learner returns a policy that uses only actions and rewards observed within a fresh episode. For an instance B in the stated class ℬ(A,H,M,ℤ), write Vᴮ(π) for the expected sum of H rewards, averaged over the fresh mixture draw and policy randomness, and Vᴮ⋆ for the best such value. The probability in the display is over training data and learner randomness.",
+    "status": "Open question",
+    "tex": "N^\\star(A,H,M,\\mathcal{Z},\\epsilon,\\delta)=\\inf\\{N:\\exists\\mathsf{Alg}\\ \\forall B\\in\\mathcal{B}(A,H,M,\\mathcal{Z}),\\ \\Pr_B[V_B^\\star-V_B(\\widehat\\pi)\\le\\epsilon]\\ge1-\\delta\\}",
+    "title": "How does the number of latent contexts affect minimax episode complexity?",
+    "topic": "Partial observability",
+    "where": "Section 5, Lower Bounds, PDF p. 9. Definition 2.1 and Assumption 2.2 give the model on p. 3.",
+    "year": 2022
+  },
+  "source_versions": {
+    "contextrewardmixing": "2023-07",
+    "kwonlatentidentity": "2022-11",
+    "kwonlatentsupp": "2022-11"
+  },
+  "sources": {
+    "contextrewardmixing": {
+      "authors": [
+        "Jeongyeol Kwon",
+        "Yonathan Efroni",
+        "Constantine Caramanis",
+        "Shie Mannor"
+      ],
+      "edition": "ICML 2023",
+      "pages": 26,
+      "sha256": "eb6e272b2853660f082c4dd10dd0252860f169fab74fe740fd378ac89f6f4453",
+      "title": "Reward-Mixing MDPs with Few Latent Contexts are Learnable",
+      "url": "https://proceedings.mlr.press/v202/kwon23b/kwon23b.pdf",
+      "year": 2023
+    },
+    "kwonlatentidentity": {
+      "authors": [
+        "Jeongyeol Kwon",
+        "Yonathan Efroni",
+        "Constantine Caramanis",
+        "Shie Mannor"
+      ],
+      "edition": "NeurIPS 2022",
+      "pages": 12,
+      "sha256": "c3ccce9c39cbbe81556f8ade897d432df0989201b42d1591b0f833d5b0780581",
+      "title": "Tractable Optimality in Episodic Latent MABs",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/95a6fcdc0c8458baa9c6e14736a644f8-Paper-Conference.pdf",
+      "year": 2022
+    },
+    "kwonlatentsupp": {
+      "authors": [
+        "Jeongyeol Kwon",
+        "Yonathan Efroni",
+        "Constantine Caramanis",
+        "Shie Mannor"
+      ],
+      "edition": "NeurIPS 2022 supplement",
+      "pages": 25,
+      "sha256": "6ff825ab76ff797178b8242228d2f82c862009d8e6dfc582ac99dca4980903f3",
+      "title": "Tractable Optimality in Episodic Latent MABs, Supplementary Material",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/95a6fcdc0c8458baa9c6e14736a644f8-Supplemental-Conference.pdf",
+      "year": 2022
+    }
+  }
+}

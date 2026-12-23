@@ -1,0 +1,145 @@
+{
+  "edition": "2026.24",
+  "posed": "2021-03-01",
+  "question": {
+    "boundary": "This specializes the authors' torus question to dimension two and counts the initial site as a visit, as in Ding's follow-up. The increment is a passive trajectory coverage statistic for raising a cumulative per-site sampling quota.",
+    "id": "FRL-589",
+    "lead": "The last site to be discovered has only one visit when a random walk first covers a square torus. How much longer does the same walk take to visit every site at least twice?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi mathvariant=\"double-struck\">E</mi><mrow><mo stretchy=\"false\">(</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>0</mn><mo stretchy=\"false\">)</mo></mrow></msub><mo stretchy=\"false\">[</mo><msub><mi>τ</mi><mn>2</mn></msub><mo>−</mo><msub><mi>τ</mi><mn>1</mn></msub><mo stretchy=\"false\">]</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>τ</mi><mi>j</mi></msub><mo>=</mo><mi>inf</mi><mo>⁡</mo><mrow><mo fence=\"true\">{</mo><mi>t</mi><mo>∈</mo><msub><mi mathvariant=\"double-struck\">Z</mi><mrow><mo>≥</mo><mn>0</mn></mrow></msub><mo>∣</mo><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mi>v</mi></munder><msub><mi>N</mi><mi>t</mi></msub><mo stretchy=\"false\">(</mo><mi>v</mi><mo stretchy=\"false\">)</mo><mo>≥</mo><mi>j</mi><mo fence=\"true\">}</mo></mrow><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi>j</mi><mo>∈</mo><mo stretchy=\"false\">{</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn><mo stretchy=\"false\">}</mo></mrow><annotation encoding=\"application/x-tex\">\\mathbb E_{(0,0)}[\\tau_2-\\tau_1],\\qquad \\tau_j=\\inf\\left\\{t\\in\\mathbb Z_{\\ge0}\\mid\\min_v N_t(v)\\ge j\\right\\},\\quad j\\in\\{1,2\\}</annotation></semantics></math>",
+    "meaning": "Determine the asymptotic order of the expected increment as L tends to infinity, up to absolute multiplicative constants. The known upper bound is O(L²(log L)³ᐟ²). The expected first cover is asymptotic to (4/π)L²(log L)², so the two total expected cover times already share their leading term.",
+    "page": 21,
+    "paper": "kcovertime",
+    "progress": [
+      {
+        "id": "FRL-589-E1",
+        "note": "The expected second-cover increment on the square torus is O(L²(log L)³ᐟ²). The continuous-time result counts visits at jumps. Independent mean-one holding times give the same expected increment in jump counts.",
+        "page": 69,
+        "paper": "localtimeprocesses",
+        "where": "Theorem 3.2.1, Corollary 3.2.2 and Remark 3.2.2.1, PDF p. 69 and printed p. 58. See equation (1.1) for visit counts."
+      },
+      {
+        "id": "FRL-589-E2",
+        "note": "The first-cover time on the same discrete torus has a known second-order term in probability. This result quantifies the time to the first cover.",
+        "page": 2,
+        "paper": "abesecondordercover",
+        "where": "Theorem 1.1 on p. 2 and the first-cover background in Section 1 on p. 1"
+      },
+      {
+        "id": "FRL-589-E3",
+        "note": "For a fixed visit quota at every vertex, the expected total time to meet all quotas decreases as the walk's holding probability decreases uniformly.",
+        "page": 2,
+        "paper": "multicovermonotone",
+        "where": "Theorem 1.1"
+      },
+      {
+        "id": "FRL-589-E4",
+        "note": "The expected first cover time is asymptotic to (4/π)L²(log L)². The extra time to reach a second visit everywhere depends on which sites still have a single visit at the first cover.",
+        "page": 2,
+        "paper": "planartoruscover",
+        "where": "Theorem 1.1 and preceding concentration result"
+      },
+      {
+        "id": "FRL-589-E5",
+        "note": "This preprint reports a first-cover limit law with fluctuations of order L² log L. A limit for the first cover alone does not determine the expected time between covers.",
+        "page": 4,
+        "paper": "zhoutoruslimit",
+        "where": "Introduction, Eq. (Intro.2), and discrete time on p. 5"
+      }
+    ],
+    "related": [
+      "FRL-235",
+      "FRL-264",
+      "FRL-545"
+    ],
+    "revision": 1,
+    "setup": "For each integer L ≥ 3, run simple random walk on the square torus (ℤ/Lℤ)² from (0,0). Each transition moves uniformly to one of the four nearest neighbors. Let Nₜ(v) count visits to v from X₀ through Xₜ, including the starting observation. For j equal to one or two, let τⱼ be the first transition count at which every site has at least j visits. Use the same path and cumulative visit counts for both stopping times.",
+    "status": "Open question",
+    "tex": "\\mathbb E_{(0,0)}[\\tau_2-\\tau_1],\\qquad \\tau_j=\\inf\\left\\{t\\in\\mathbb Z_{\\ge0}\\mid\\min_v N_t(v)\\ge j\\right\\},\\quad j\\in\\{1,2\\}",
+    "title": "How many extra steps does a walk need to visit every site of a square torus twice?",
+    "topic": "Markov chains",
+    "where": "Section 6, final paragraph, PDF p. 21 and PMLR p. 478. Definition 4 on p. 6 defines the cover stopping time at a fixed visit quota.",
+    "year": 2021
+  },
+  "source_versions": {
+    "abesecondordercover": "2020-04-19",
+    "kcovertime": "2021-03",
+    "localtimeprocesses": "2026-05-15",
+    "multicovermonotone": "2026-12-02",
+    "planartoruscover": "2004-09",
+    "zhoutoruslimit": "2026-10-01"
+  },
+  "sources": {
+    "abesecondordercover": {
+      "authors": [
+        "Yoshihiro Abe"
+      ],
+      "edition": "arXiv 1709.08151v3",
+      "pages": 56,
+      "sha256": "24f7bd8772b31c1ca136bc2d27147ef1197302b10aa661dcbd6c0be917ebd416",
+      "title": "Second order term of cover time for planar simple random walk",
+      "url": "https://arxiv.org/pdf/1709.08151v3",
+      "year": 2020
+    },
+    "kcovertime": {
+      "authors": [
+        "Siu On Chan",
+        "Qinghua Ding",
+        "Sing Hei Li"
+      ],
+      "edition": "ALT 2021",
+      "pages": 23,
+      "sha256": "3acc7e881b09084ec54be1823e23b2290055c9ce8b12054f1654e89c7d19f737",
+      "title": "Learning and Testing Irreducible Markov Chains via the k-Cover Time",
+      "url": "https://proceedings.mlr.press/v132/chan21a/chan21a.pdf",
+      "year": 2021
+    },
+    "localtimeprocesses": {
+      "authors": [
+        "Qinghua (Devon) Ding"
+      ],
+      "edition": "UC Berkeley PhD thesis, 2026",
+      "pages": 232,
+      "sha256": "a6610a1e76d5111d0e1aec12e1ab902969f8900c6f0a80c66f7f344676c053f4",
+      "title": "Aspects of Local Time Processes with Applications",
+      "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2026/EECS-2026-169.pdf",
+      "year": 2026
+    },
+    "multicovermonotone": {
+      "authors": [
+        "Mark Holmes",
+        "Yuval Peres"
+      ],
+      "edition": "arXiv 2612.04666v1",
+      "pages": 10,
+      "sha256": "b74dd2fd740cf7d616af08c1e3a95891c2baf49da49d0c91b9d8015f8b81a8c8",
+      "title": "Monotonicity of multiple-cover times under uniform speed-up",
+      "url": "https://arxiv.org/pdf/2612.04666v1",
+      "year": 2026
+    },
+    "planartoruscover": {
+      "authors": [
+        "Amir Dembo",
+        "Yuval Peres",
+        "Jay Rosen",
+        "Ofer Zeitouni"
+      ],
+      "edition": "Annals of Mathematics 160(2)",
+      "pages": 32,
+      "sha256": "46a397f92475c5057edda929dbbd74d8ae5aa23e2e5fdf7a85650e46387be2ee",
+      "title": "Cover times for Brownian motion and random walks in two dimensions",
+      "url": "https://annals.math.princeton.edu/wp-content/uploads/annals-v160-n2-p02.pdf",
+      "year": 2004
+    },
+    "zhoutoruslimit": {
+      "authors": [
+        "Yechi Zhou"
+      ],
+      "edition": "arXiv 2610.01852v1",
+      "pages": 203,
+      "sha256": "575b3db5fbdc607e69f6233b78cba440968517766588fb51084fcef645f16a83",
+      "title": "A limit law for the cover time of the two-dimensional discrete torus",
+      "url": "https://arxiv.org/pdf/2610.01852v1",
+      "year": 2026
+    }
+  }
+}

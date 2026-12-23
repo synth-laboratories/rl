@@ -1,0 +1,102 @@
+{
+  "edition": "2026.24",
+  "posed": "2026-12-18",
+  "question": {
+    "boundary": "Strong truthfulness holds at a returned design for exactly the costs with 0 ≤ λ strictly below Λ(s,r). It requires the costly-source profile to be a strict equilibrium with positive welfare strictly above every other mixed profile. The design uses one shared pointwise score, one independent audit draw and unchanged reports. Admissibility, including positive semidefiniteness, is exact even when the tolerance is approximate.",
+    "id": "FRL-583",
+    "lead": "Two reviewers can buy a high-quality signal or use cheaper ones. A principal can compare their reports with a cheap audit signal. Can the principal efficiently design both the score and the audit to support costly evaluation?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">Λ</mi><mo stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>r</mi><mo stretchy=\"false\">)</mo><mo>≥</mo><msup><mi mathvariant=\"normal\">Λ</mi><mo>∗</mo></msup><mo>−</mo><mi>ε</mi></mrow><annotation encoding=\"application/x-tex\">\\Lambda(s,r)\\ge\\Lambda^*-\\varepsilon</annotation></semantics></math>",
+    "meaning": "Can one algorithm return an exactly admissible score and audit satisfying this bound for every input and rational ε strictly between zero and one, in time polynomial in the input bit length and 1/ε? The output may use rationals or real algebraic entries encoded by integer polynomials and rational isolating intervals. Output length counts toward the time bound.",
+    "page": 11,
+    "paper": "yuzhangspeakeasy",
+    "progress": [
+      {
+        "id": "FRL-583-E1",
+        "note": "The source identifies the exact strict cost threshold and computes an optimal audit by linear programming when the expected-score matrix is fixed.",
+        "page": 5,
+        "paper": "yuzhangspeakeasy",
+        "where": "Section 3.1, Lemma 3.3 and Theorem 3.4, Eqs. (2)–(3), p. 5, and Appendix A"
+      },
+      {
+        "id": "FRL-583-E2",
+        "note": "Full-profile samples suffice to estimate the fixed-score audit optimum. With a fixed score and audit and a positive potential gap, the expected fraction of truthful source choices tends to one as time and then inverse temperature increase in the specified log-linear process.",
+        "page": 6,
+        "paper": "yuzhangspeakeasy",
+        "where": "Proposition 3.6 and Theorem 3.7, p. 6"
+      },
+      {
+        "id": "FRL-583-E3",
+        "note": "With a principal-observed cheap signal, conditioned correlated agreement gives information monotonicity for specified reporting classes under screening assumptions.",
+        "page": 6,
+        "paper": "zhangpangzhucontaminated",
+        "where": "Section 4.1, Theorem 4.3 and Proposition 4.6, p. 6"
+      },
+      {
+        "id": "FRL-583-E4",
+        "note": "A linear program optimizes bounded proper scores for a finite family of information structures, and a fully polynomial approximation scheme covers specified further families. Payments are based on a reported posterior and the realized state.",
+        "page": 9,
+        "paper": "chenyupartialscore",
+        "where": "Section 3.2, Theorem 3.3, p. 9, and Section 3.3, Theorem 3.4, p. 10"
+      }
+    ],
+    "related": [
+      "FRL-518",
+      "FRL-525",
+      "FRL-557",
+      "FRL-575"
+    ],
+    "revision": 1,
+    "setup": "Take a finite signal alphabet Ω, one costly source 0 and d ≥ 1 cheap sources in C. The input consists of rational marginals Pᵢⱼ for pairs (Xᵢ,Yⱼ), promised to come from one joint law. Xᵢ and Yᵢ are the two reviewers' signals and Zₖ is the principal's cheap signal. Swapping Xᵢ with Yᵢ for any one source, while fixing all other coordinates, preserves the law. So does swapping Yₖ with Zₖ for any one cheap source. The principal announces one symmetric score s valued in [0,1] and one distribution r over C. Each reviewer simultaneously chooses a source before seeing its signal and reports it unchanged. Only source 0 costs λ ≥ 0. The principal independently draws k from r, without disclosing it before the choices. Its signal can be correlated with the reports. Each reviewer receives the score against the peer's report minus the score against Zₖ, less the cost of the chosen source. Let A(i,j) be the expected score under Pᵢⱼ. Require A to be positive semidefinite. Let A(i,r) average A(i,k) over k from r. For each cheap i, form A(0,0) − A(0,r) + A(i,r) − max{A(i,0), A(i,i)}. The tolerance Λ(s,r) is the smallest of these margins. Write Λ* for the supremum over admissible designs.",
+    "status": "Open question",
+    "tex": "\\Lambda(s,r)\\ge\\Lambda^*-\\varepsilon",
+    "title": "Can a peer audit and its scoring rule be optimized together?",
+    "topic": "Optimization",
+    "where": "Section 6, second paragraph, p. 11. Sections 2–3.1, pp. 3–5, define the source-selection game and strict tolerance. Proposition 3.6 on p. 6 uses the bounded-score convention.",
+    "year": 2026
+  },
+  "source_versions": {
+    "chenyupartialscore": "2024-10-11",
+    "yuzhangspeakeasy": "2026-12-18",
+    "zhangpangzhucontaminated": "2025-12"
+  },
+  "sources": {
+    "chenyupartialscore": {
+      "authors": [
+        "Yiling Chen",
+        "Fang-Yi Yu"
+      ],
+      "edition": "arXiv 2107.07420v3",
+      "pages": 29,
+      "sha256": "a3a26b23a611b023d9e036559c28be0d43867c7ba458b7ce10d0690ef158ca0f",
+      "title": "Optimal Scoring Rule Design under Partial Knowledge",
+      "url": "https://arxiv.org/pdf/2107.07420v3",
+      "year": 2024
+    },
+    "yuzhangspeakeasy": {
+      "authors": [
+        "Fang-Yi Yu",
+        "Yuang Zhang"
+      ],
+      "edition": "arXiv 2612.31719v1",
+      "pages": 29,
+      "sha256": "58335b09f34c31242212e5f261d3a7c3210a15aad9f1e2dd43fdb8bd1fc5fa4a",
+      "title": "Speakeasy: Auditing Cheap Signals in Peer Prediction",
+      "url": "https://arxiv.org/pdf/2612.31719v1",
+      "year": 2026
+    },
+    "zhangpangzhucontaminated": {
+      "authors": [
+        "Yichi Zhang",
+        "Jinlong Pang",
+        "Zhaowei Zhu",
+        "Yang Liu"
+      ],
+      "edition": "NeurIPS 2025",
+      "pages": 39,
+      "sha256": "f185f1c4b69f7e1aaa32acd5a1b078980746c5315d3e6a30050e461a0e5319f6",
+      "title": "Evaluating LLM-Contaminated Crowdsourcing Data Without Ground Truth",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/623f3d87442bd220ecab3e8a5e4dcda6-Paper-Conference.pdf",
+      "year": 2025
+    }
+  }
+}

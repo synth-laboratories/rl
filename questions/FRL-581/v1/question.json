@@ -1,0 +1,136 @@
+{
+  "edition": "2026.24",
+  "posed": "2024-09-22",
+  "question": {
+    "boundary": "Agrawal, Prashanth and Maguluri ask for a finite-sample analysis of regenerative estimators. This version fixes the complete-cycle ratio, the return-time bound, and a proposed minimax comparison, including budgets too short to see a return.",
+    "id": "FRL-581",
+    "lead": "A single log may contain several complete trips from one state back to itself. Can those trips alone estimate the variability of long-run rewards as accurately as any method using the full log?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mover accent=\"true\"><mi>κ</mi><mo stretchy=\"true\">~</mo></mover></munder><msub><mi>R</mi><mrow><mi>n</mi><mo separator=\"true\">,</mo><mi>h</mi></mrow></msub><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>κ</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">)</mo><mtext> </mtext><mo>≍</mo><mtext> </mtext><msub><mi>R</mi><mrow><mi>n</mi><mo separator=\"true\">,</mo><mi>h</mi></mrow></msub><mo stretchy=\"false\">(</mo><msub><mover accent=\"true\"><mi>κ</mi><mo stretchy=\"true\">^</mo></mover><mi>n</mi></msub><mo stretchy=\"false\">)</mo><mtext> </mtext><mo>≍</mo><mtext> </mtext><msup><mi>h</mi><mn>2</mn></msup><mi>min</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><mn>1</mn><mo separator=\"true\">,</mo><mi>h</mi><mi mathvariant=\"normal\">/</mi><mi>n</mi><mo stretchy=\"false\">}</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\inf_{\\widetilde\\kappa}R_{n,h}(\\widetilde\\kappa)\\ \\asymp\\ R_{n,h}(\\widehat\\kappa_n)\\ \\asymp\\ h^2\\min\\{1,h/n\\}.</annotation></semantics></math>",
+    "meaning": "Do these comparisons hold with positive universal constants for every n ≥ 1 and h ≥ 2? The upper bound must hold for the displayed estimator across all finite state spaces and initial states. The infimum ranges over all estimators given the state set, the specified return state, h and the observed record, with no additional samples or resets. A lower bound on a two-state subclass, even with the reward function known, would suffice.",
+    "page": 25,
+    "paper": "chainvariance",
+    "progress": [
+      {
+        "id": "FRL-581-E1",
+        "note": "Glynn and Iglehart specify the regenerative variance estimator and derive a fixed-budget joint asymptotic normal law for it and the mean estimator. This is a weak limit, without a finite-sample MSE constant.",
+        "page": 8,
+        "paper": "glynniglehartreg",
+        "where": "§3, pp. 47–50, and Theorem (2.8), p. 46"
+      },
+      {
+        "id": "FRL-581-E2",
+        "note": "The authors obtain all-n O(1/n) MSE for their tuned stochastic-approximation estimator. The guarantee uses other chain parameters and concerns a different statistic.",
+        "page": 9,
+        "paper": "chainvariance",
+        "where": "Theorem 2.1 and §6, arXiv v2"
+      },
+      {
+        "id": "FRL-581-E3",
+        "note": "The same complete-cycle variance statistic has an almost-sure rate for a fixed regenerative law started at regeneration. Their class-uniform minimax result is for the long-run mean.",
+        "page": 17,
+        "paper": "banerjeealquierreg",
+        "where": "§7, Theorem 7.1 and Eq. (7.2), p. 17, with §8.11. §6, Theorem 6.1, treats the mean."
+      },
+      {
+        "id": "FRL-581-E4",
+        "note": "A related cycle estimator normalized by the full observation time has a pointwise bias bound and a central limit theorem under moment and Cramér conditions.",
+        "page": 21,
+        "paper": "bertailclemenconreg",
+        "where": "Working paper §4.1, Eq. (7) and Proposition 4.1, PDF pp. 20–21 (printed pp. 18–19)."
+      },
+      {
+        "id": "FRL-581-E5",
+        "note": "Ergodic and unbiased Poisson estimators use coupled Markov chains. The variance rate upon averaging independent replicates has a different data-access model from a single observed log.",
+        "page": 16,
+        "paper": "doucpoissonvariance",
+        "where": "§§4.2–4.3, pp. 15–20, arXiv v5"
+      }
+    ],
+    "related": [
+      "FRL-068",
+      "FRL-180",
+      "FRL-172",
+      "FRL-580"
+    ],
+    "revision": 1,
+    "setup": "Observe an unknown finite irreducible aperiodic Markov chain with at least two states, from any starting state. See X₀ through Xₙ and rewards f(Xₜ) for t from 0 through n−1, where |f|≤1. Specify a state s before sampling. Start at its first visit and keep each complete trip back to s ending by n. For trip j write Lⱼ for its length in transitions and Yⱼ for its total reward, including the departure time and excluding the return time. Put W=∑Lⱼ. If W is positive, estimate the mean by μ̂=∑Yⱼ/W and the long-run variance by κ̂=∑(Yⱼ−μ̂Lⱼ)²/W. Otherwise return zero. The target κ is the limit of the stationary variance of the sum of m consecutive rewards divided by m. Fix h≥2. From every state the expected time of the first strictly positive visit to s is at most h. This includes a return when starting from s. Let Rₙ,ₕ be the worst expected squared error over all such chains, rewards, specified states and initial states.",
+    "status": "Open question",
+    "tex": "\\inf_{\\widetilde\\kappa}R_{n,h}(\\widetilde\\kappa)\\ \\asymp\\ R_{n,h}(\\widehat\\kappa_n)\\ \\asymp\\ h^2\\min\\{1,h/n\\}.",
+    "title": "Are complete return cycles enough for optimal variance estimation?",
+    "topic": "Markov chains",
+    "where": "Section 1.2, regenerative simulation, p. 5, and §6, fourth direction, p. 25",
+    "year": 2024
+  },
+  "source_versions": {
+    "banerjeealquierreg": "2026-10-21",
+    "bertailclemenconreg": "2005",
+    "chainvariance": "2024-09-22",
+    "doucpoissonvariance": "2025-12-09",
+    "glynniglehartreg": "1987"
+  },
+  "sources": {
+    "banerjeealquierreg": {
+      "authors": [
+        "Imon Banerjee",
+        "Pierre Alquier"
+      ],
+      "edition": "arXiv 2610.30119v1",
+      "pages": 44,
+      "sha256": "c856d1052aede8b980b55c5ac2ec9522e217745e3b3a575ebc6a8dfaf48bb18c",
+      "title": "Self-normalized Bernstein Inequalities for Regenerative Processes and Applications to Learning Without Independence",
+      "url": "https://arxiv.org/pdf/2610.30119v1",
+      "year": 2026
+    },
+    "bertailclemenconreg": {
+      "authors": [
+        "Patrice Bertail",
+        "Stéphan Clémençon"
+      ],
+      "edition": "CREST Working Paper 2005-13",
+      "pages": 61,
+      "sha256": "b90174172e3bb9fa482084bfb7e29945dd8c093aeb147711a909ce0ec983c186",
+      "title": "Regeneration-based statistics for Harris recurrent Markov chains",
+      "url": "https://crest.science/RePEc/wpstorage/2005-13.pdf",
+      "year": 2005
+    },
+    "chainvariance": {
+      "authors": [
+        "Shubhada Agrawal",
+        "Prashanth L. A.",
+        "Siva Theja Maguluri"
+      ],
+      "edition": "arXiv 2409.05733v2",
+      "pages": 62,
+      "sha256": "349d49b88c884127c71e0b8c76713962bcd856a3fdd5c21cb15a54a81c067dbb",
+      "title": "Markov Chain Variance Estimation: A Stochastic Approximation Approach",
+      "url": "https://arxiv.org/pdf/2409.05733v2",
+      "year": 2024
+    },
+    "doucpoissonvariance": {
+      "authors": [
+        "Randal Douc",
+        "Pierre E. Jacob",
+        "Anthony Lee",
+        "Dootika Vats"
+      ],
+      "edition": "arXiv 2206.05691v5",
+      "pages": 77,
+      "sha256": "537a5cf66a824004745b8253e0dcdbd40998bf6164e79899c0c2dc6090943419",
+      "title": "Solving the Poisson Equation Using Coupled Markov Chains",
+      "url": "https://arxiv.org/pdf/2206.05691v5",
+      "year": 2025
+    },
+    "glynniglehartreg": {
+      "authors": [
+        "Peter W. Glynn",
+        "Donald L. Iglehart"
+      ],
+      "edition": "Annals of Operations Research 8, pp. 41–55",
+      "pages": 15,
+      "sha256": "45e8c16d5da4b7aeb4bce68fcad4e91b67c07260a9e02415f747e4e5e1ad3df8",
+      "title": "A Joint Central Limit Theorem for the Sample Mean and Regenerative Variance Estimator",
+      "url": "https://web.stanford.edu/~glynn/papers/1987/GI87a.pdf",
+      "year": 1987
+    }
+  }
+}

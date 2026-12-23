@@ -1,0 +1,124 @@
+{
+  "context": {
+    "label": "ArXiv v1, 8 August 2022, Section 6, final paragraph, p. 10",
+    "url": "https://arxiv.org/pdf/2208.04433v1#page=10"
+  },
+  "edition": "2026.24",
+  "posed": "2022-08-08",
+  "question": {
+    "boundary": "The question specializes nonbinary truthful convergence to three labels, the categorical covariance signs and two unit-rate Hedge learners. The mechanism sees only report pairs. The target concerns eventual realized play on the full label set and allows an arbitrary shared naming convention.",
+    "id": "FRL-586",
+    "lead": "Two raters learn how to report private signals from payments based only on their reports. Can one scoring rule make both settle on truthful reporting up to the same relabeling?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><mi>k</mi><mo>≥</mo><mn>1</mn><mtext> </mtext><mi mathvariant=\"normal\">∃</mi><mo stretchy=\"false\">(</mo><msub><mi>M</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mtext> </mtext><mi mathvariant=\"normal\">∀</mi><mi>P</mi><mspace width=\"1em\"/><munder><mrow><mi>Pr</mi><mo>⁡</mo></mrow><mi>P</mi></munder><mo stretchy=\"false\">[</mo><mi mathvariant=\"normal\">∃</mi><mi>T</mi><mo>&lt;</mo><mi mathvariant=\"normal\">∞</mi><mtext> </mtext><mi mathvariant=\"normal\">∃</mi><mi>π</mi><mo>∈</mo><mi mathvariant=\"normal\">Sym</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>D</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><mi mathvariant=\"normal\">∀</mi><mi>t</mi><mo>≥</mo><mi>T</mi><mo separator=\"true\">,</mo><mtext> </mtext><msub><mi>F</mi><mi>t</mi></msub><mo>=</mo><msub><mi>G</mi><mi>t</mi></msub><mo>=</mo><mi>π</mi><mo stretchy=\"false\">]</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">\\exists k\\ge1\\ \\exists(M_t)\\ \\forall P\\quad \\Pr_P[\\exists T&lt;\\infty\\ \\exists\\pi\\in\\operatorname{Sym}(D)\\ \\forall t\\ge T,\\ F_t=G_t=\\pi]=1</annotation></semantics></math>",
+    "meaning": "Does a single finite window and sequence of scoring maps work for every admitted signal law? With probability one, the realized maps must eventually equal the same permutation on all three labels. The permutation and the stabilization time may depend on the realized history.",
+    "page": 10,
+    "paper": "fenglearningpeers",
+    "progress": [
+      {
+        "id": "FRL-586-E1",
+        "note": "With binary signals, sequential correlated agreement gives almost-sure stabilization under the paper's correlation condition for specified cumulative-reward learners, including fixed-rate Hedge. The theorem uses a summable bound on departures from a uniquely leading option. Theorem 3.1 shows that general no-regret play does not ensure stabilization.",
+        "page": 7,
+        "paper": "fenglearningpeers",
+        "where": "Definition 2.3, p. 4, Theorem 3.1, p. 5, Theorem 4.1, p. 7, and Appendix D.1, p. 22"
+      },
+      {
+        "id": "FRL-586-E2",
+        "note": "In categorical worlds a multisignal agreement mechanism is strongly truthful and strictly proper. General correlated agreement gives informed truthfulness for broader laws. Those guarantees compare the expected scores of fixed strategies across tasks.",
+        "page": 12,
+        "paper": "shnayderinformedpeers",
+        "where": "Theorem 4.4, p. 12, and Theorem 5.2, p. 14"
+      },
+      {
+        "id": "FRL-586-E3",
+        "note": "Cheap-source audits can give high long-run expected truthful frequency for asynchronous log-linear learners when there is a positive potential gap. The theorem concerns expected stage payoffs and uses an additional audit signal.",
+        "page": 6,
+        "paper": "yuzhangspeakeasy",
+        "where": "Theorem 3.7, p. 6, and Section 5.2, pp. 9–11"
+      },
+      {
+        "id": "FRL-586-E4",
+        "note": "Under the categorical sign condition, a common relabelling maximizes expected score among pairs of fixed deterministic maps. This leaves the behavior of two adaptive Hedge learners unresolved.",
+        "page": 6,
+        "paper": "knowledgefreepeers",
+        "where": "Proposition 3.3"
+      }
+    ],
+    "related": [
+      "FRL-518",
+      "FRL-525",
+      "FRL-557",
+      "FRL-560",
+      "FRL-575"
+    ],
+    "revision": 1,
+    "setup": "Let D={1,2,3}. At each round t, the signal pair (Xₜ,Yₜ) is drawn independently from the same unknown full-support law P on D². The smallest diagonal probability exceeds the largest off-diagonal probability. Also require P(i,j) minus the product of the corresponding marginal probabilities to be positive on the diagonal and negative off it. For one finite integer k ≥ 1, a mechanism consists of deterministic maps Mₜ taking the last min(k,t) ordered report pairs to two scores in [−1,1], which may differ by rater. The maps may vary with t. Choose the mechanism before P. Before seeing the current signals, the raters draw Fₜ and Gₜ from the 27 maps D→D. The draws are independent conditional on the full joint past and use fresh private randomness independent of the signal stream. They report Fₜ(Xₜ) and Gₜ(Yₜ) simultaneously, and both reports then become public. Each rater uses only its own past signals and the past report pairs to score each candidate map. In every past scoring window, substitute that candidate map on every one of the rater's own signals and hold all peer reports fixed. Each rater uses unit-rate Hedge, drawing maps with probabilities proportional to the exponential of these cumulative counterfactual scores, which start at zero.",
+    "status": "Open question",
+    "tex": "\\exists k\\ge1\\ \\exists(M_t)\\ \\forall P\\quad \\Pr_P[\\exists T<\\infty\\ \\exists\\pi\\in\\operatorname{Sym}(D)\\ \\forall t\\ge T,\\ F_t=G_t=\\pi]=1",
+    "title": "Can peer scores make learning raters settle on a common relabeling of three signals?",
+    "topic": "Learning theory",
+    "where": "Section 6, final paragraph, p. 10. See Section 2 and Definition 2.3, pp. 3–4, Section 3, p. 5, for counterfactual rewards, and Section 5 and Appendix D.1, pp. 10 and 21–22, for Hedge.",
+    "year": 2022
+  },
+  "source_versions": {
+    "fenglearningpeers": "2026-11-14",
+    "knowledgefreepeers": "2026-12-09",
+    "shnayderinformedpeers": "2016-06-17",
+    "yuzhangspeakeasy": "2026-12-18"
+  },
+  "sources": {
+    "fenglearningpeers": {
+      "authors": [
+        "Shi Feng",
+        "Fang-Yi Yu",
+        "Yiling Chen"
+      ],
+      "edition": "arXiv 2208.04433v4",
+      "pages": 38,
+      "sha256": "d220e899d8fc627885d4160dc0f374a8e2801ec0c006564df48d7df0ddd16d4a",
+      "title": "Peer Prediction for Learning Agents",
+      "url": "https://arxiv.org/pdf/2208.04433v4",
+      "year": 2026
+    },
+    "knowledgefreepeers": {
+      "authors": [
+        "Leon Witt",
+        "Togrul Abbasli",
+        "Kentaroh Toyoda",
+        "Wojciech Samek",
+        "Lucy Klinger"
+      ],
+      "edition": "arXiv 2605.04747v2",
+      "pages": 35,
+      "sha256": "c81b04e92b4bed65a7664babb17549ecac6d0deaf0b4425ef9cab57d209d5e3f",
+      "title": "Knowledge-Free Correlated Agreement for Incentivizing Federated Learning",
+      "url": "https://arxiv.org/pdf/2605.04747v2",
+      "year": 2026
+    },
+    "shnayderinformedpeers": {
+      "authors": [
+        "Victor Shnayder",
+        "Arpit Agarwal",
+        "Rafael Frongillo",
+        "David C. Parkes"
+      ],
+      "edition": "arXiv 1603.03151v2",
+      "pages": 25,
+      "sha256": "a80732e5fdb9f719663a1ec61c3b58f92beb3a67d2bfd560efe4aaecd6396bf4",
+      "title": "Informed Truthfulness in Multi-Task Peer Prediction",
+      "url": "https://arxiv.org/pdf/1603.03151v2",
+      "year": 2016
+    },
+    "yuzhangspeakeasy": {
+      "authors": [
+        "Fang-Yi Yu",
+        "Yuang Zhang"
+      ],
+      "edition": "arXiv 2612.31719v1",
+      "pages": 29,
+      "sha256": "58335b09f34c31242212e5f261d3a7c3210a15aad9f1e2dd43fdb8bd1fc5fa4a",
+      "title": "Speakeasy: Auditing Cheap Signals in Peer Prediction",
+      "url": "https://arxiv.org/pdf/2612.31719v1",
+      "year": 2026
+    }
+  }
+}

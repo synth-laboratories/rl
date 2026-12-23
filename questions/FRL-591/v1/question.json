@@ -1,0 +1,121 @@
+{
+  "edition": "2026.24",
+  "posed": "2025-05-21",
+  "question": {
+    "boundary": "The authors conjecture a matching lower bound for their corruption term. This version specializes to unregularized policy loss, known budget, two features, diameter one, and no privacy. Only labels may be replaced.",
+    "id": "FRL-591",
+    "lead": "An offline learner uses human comparisons to choose an action in each context. If only a fraction of comparison labels can be wrong, how much does weak coverage of some reward directions amplify their effect on the learned policy?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi mathvariant=\"normal\">lim inf</mi><mo>⁡</mo></mrow><mrow><mi>n</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><msub><mi>R</mi><mi>n</mi></msub><mo stretchy=\"false\">(</mo><mi>α</mi><mo separator=\"true\">,</mo><mi>ξ</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><mo>≥</mo><mtext> </mtext><mi>c</mi><mtext> </mtext><mfrac><mi>α</mi><mi>ξ</mi></mfrac><mspace width=\"2em\"/><mo stretchy=\"false\">(</mo><mn>0</mn><mo>&lt;</mo><mi>ξ</mi><mo>≤</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>16</mn><mo separator=\"true\">,</mo><mtext>  </mtext><mn>0</mn><mo>&lt;</mo><mi>α</mi><mo>≤</mo><mi>ξ</mi><mi mathvariant=\"normal\">/</mi><mn>8</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\liminf_{n\\to\\infty} R_n(\\alpha,\\xi)\\ \\ge\\ c\\,\\frac{\\alpha}{\\xi}\\qquad(0&lt;\\xi\\le1/16,\\ \\ 0&lt;\\alpha\\le\\xi/8).</annotation></semantics></math>",
+    "meaning": "Does one positive constant c work for all the displayed pairs of parameters? The probability includes the sample, any randomization by the adversary and the learner’s choice of policy. Randomness in actions of a given policy is averaged inside its value.",
+    "page": 13,
+    "paper": "zhourobustalign",
+    "progress": [
+      {
+        "id": "FRL-591-E1",
+        "note": "The uniform-coverage policy bound has a corruption term of order α/ξ at fixed reward norm, and its sampling term vanishes in the large-sample regime. The paper states optimality of the additional inverse-coverage factor as a conjecture.",
+        "page": 7,
+        "paper": "zhourobustalign",
+        "where": "§6.1, Theorem 6.2, p. 7, with the nonprivate discussion in §7, pp. 8–9"
+      },
+      {
+        "id": "FRL-591-E2",
+        "note": "A related minimax lower bound grows with dimension and corruption when the logged feedback is a numerical reward. It does not state the joint α,ξ lower bound for ordered Bradley–Terry pairs in this conjecture.",
+        "page": 5,
+        "paper": "zhangcorruptedoffline",
+        "where": "§3, Theorems 3.1–3.2, pp. 4–5 of arXiv v1"
+      },
+      {
+        "id": "FRL-591-E3",
+        "note": "A robust upper bound for offline trajectory preferences under uniform coverage allows replacement of trajectory features as well as labels. Its model and guarantee do not give a label-only inverse-coverage lower bound for contextual policies.",
+        "page": 8,
+        "paper": "mandalcorruptedrlhf",
+        "where": "§3, Proposition 3.5, arXiv v2 p. 8"
+      },
+      {
+        "id": "FRL-591-E4",
+        "note": "For a population mixture model of corruption the authors compare privatization before and after corruption. Their bounds depend on comparator coverage. Here the adversary has an exact count of replaceable labels.",
+        "page": 8,
+        "paper": "wengrobustalign",
+        "where": "Theorem 5.2, p. 8"
+      }
+    ],
+    "related": [
+      "FRL-059",
+      "FRL-163",
+      "FRL-514",
+      "FRL-515",
+      "FRL-579"
+    ],
+    "revision": 1,
+    "setup": "Use finite contextual bandits with known features and sampling distribution. A clean row draws a context, two independent actions a₀,a₁ from the known behavior policy there, and a binary comparison Y. Let X be the feature vector of a₁ minus that of a₀. The probability of Y=1 given the inputs is 1/(1+exp(−θᵀX)). Each feature vector in two dimensions has norm at most one and the distance between features of actions in the same context is at most one. The two coordinates of θ sum to zero and its norm is at most one. The smallest eigenvalue of E[XXᵀ] is at least ξ. After inspecting all n independent rows an adversary may change at most ⌊αn⌋ comparison bits. Contexts and actions stay fixed. The learner knows the design and may know α and ξ. It returns a possibly stochastic policy using any available actions. The reward is θ dotted with the feature vector. The loss is expected reward under an optimal policy minus expected reward under the returned policy, averaging over contexts and actions. Define Rₙ as the infimum over learning rules of the smallest r for which the probability of loss above r is at most 1/3 uniformly over all such instances and adversaries.",
+    "status": "Conjecture",
+    "tex": "\\liminf_{n\\to\\infty} R_n(\\alpha,\\xi)\\ \\ge\\ c\\,\\frac{\\alpha}{\\xi}\\qquad(0<\\xi\\le1/16,\\ \\ 0<\\alpha\\le\\xi/8).",
+    "title": "Can weak coverage amplify corrupted comparisons by its inverse?",
+    "topic": "Learning theory",
+    "where": "Appendix C, dependence on the corruption fraction, p. 13",
+    "year": 2025
+  },
+  "source_versions": {
+    "mandalcorruptedrlhf": "2026-06-29",
+    "wengrobustalign": "2026-06-25",
+    "zhangcorruptedoffline": "2021-06-11",
+    "zhourobustalign": "2025-05-21"
+  },
+  "sources": {
+    "mandalcorruptedrlhf": {
+      "authors": [
+        "Debmalya Mandal",
+        "Andi Nika",
+        "Parameswaran Kamalaruban",
+        "Adish Singla",
+        "Goran Radanovic"
+      ],
+      "edition": "arXiv 2402.06734v2",
+      "pages": 50,
+      "sha256": "d54bced7eaca3930335a7c2d53ddef6514afa3c7d31c2c8b98785a5d632cfac2",
+      "title": "Corruption Robust Offline Reinforcement Learning with Human Feedback",
+      "url": "https://arxiv.org/pdf/2402.06734v2",
+      "year": 2026
+    },
+    "wengrobustalign": {
+      "authors": [
+        "Wenqian Weng",
+        "Yi He",
+        "Xingyu Zhou"
+      ],
+      "edition": "arXiv 2512.23816v2",
+      "pages": 24,
+      "sha256": "9d416d110cb7a082b5953e34a71057c59b7b0a117a835804038a4f4edd580ba0",
+      "title": "Improved Bounds for Private and Robust Alignment",
+      "url": "https://arxiv.org/pdf/2512.23816v2",
+      "year": 2026
+    },
+    "zhangcorruptedoffline": {
+      "authors": [
+        "Xuezhou Zhang",
+        "Yiding Chen",
+        "Jerry Zhu",
+        "Wen Sun"
+      ],
+      "edition": "arXiv 2106.06630v1",
+      "pages": 20,
+      "sha256": "093116efd6e7e3a31c93c6a73dca26c04bd5f64ba141c0de8d27649209304983",
+      "title": "Corruption-Robust Offline Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2106.06630v1",
+      "year": 2021
+    },
+    "zhourobustalign": {
+      "authors": [
+        "Xingyu Zhou",
+        "Yulian Wu",
+        "Francesco Orabona"
+      ],
+      "edition": "arXiv 2505.15694v1",
+      "pages": 23,
+      "sha256": "778a394fe9b1b9ff9f723aeb5fd761f9b985cc8637c978c74904a0495ff02f5c",
+      "title": "A Unified Theoretical Analysis of Private and Robust Offline Alignment: from RLHF to DPO",
+      "url": "https://arxiv.org/pdf/2505.15694v1",
+      "year": 2025
+    }
+  }
+}

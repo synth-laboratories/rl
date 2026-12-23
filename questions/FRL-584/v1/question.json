@@ -1,0 +1,80 @@
+{
+  "edition": "2026.24",
+  "posed": "2026-10-06",
+  "question": {
+    "boundary": "The authors ask to improve the dependence on the number of prompts. This version fixes zero target regularization, one pooled fit per fresh batch and the original upper bound’s budget range. Each prefix query costs one unit. Separate prompt-specific fits and prompt selection change the question.",
+    "id": "FRL-584",
+    "lead": "A learner sees a fresh prompt and can ask a noisy verifier about one prefix of its response. Can a critic trained jointly across prompts attain the regret rate suggested by the lower bound?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>f</mi><mo separator=\"true\">,</mo><mi mathvariant=\"sans-serif\">N</mi></mrow></munder><msub><mi mathvariant=\"double-struck\">E</mi><mrow><mi>f</mi><mo separator=\"true\">,</mo><mi mathvariant=\"sans-serif\">N</mi></mrow></msub><msub><mi mathvariant=\"script\">R</mi><mn>0</mn></msub><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>P</mi><mo stretchy=\"true\">^</mo></mover><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>C</mi><mo stretchy=\"false\">[</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>e</mi><mo>+</mo><mi>n</mi><mo>+</mo><mi>M</mi><mo stretchy=\"false\">)</mo><msup><mo stretchy=\"false\">]</mo><mi>a</mi></msup><mo stretchy=\"false\">(</mo><mi>n</mi><mi mathvariant=\"normal\">/</mi><mi>M</mi><msup><mo stretchy=\"false\">)</mo><mrow><mo>−</mo><mo stretchy=\"false\">(</mo><mi>γ</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><mn>2</mn><mi>γ</mi><mo>+</mo><mn>1</mn><mo stretchy=\"false\">)</mo></mrow></msup></mrow><annotation encoding=\"application/x-tex\">\\sup_{f,\\mathsf{N}}\\mathbb{E}_{f,\\mathsf{N}}\\mathcal{R}_0(\\widehat{P})\\le C[\\log(e+n+M)]^a(n/M)^{-(\\gamma-1)/(2\\gamma+1)}</annotation></semantics></math>",
+    "meaning": "Do finite positive C and finite nonnegative a depending only on the fixed structural parameters and σ, and a tuning rule depending only on those parameters and M and n, give this bound for every M≥1 and every budget n≥M raised to the power 2+d/(2α)? The tuning rule must use at most n queries. The supremum ranges over the stated rewards and conditional noise laws. The expected loss averages, over uniform prompts and training randomness, the difference between maximum true reward and the reward of the returned policy.",
+    "page": 10,
+    "paper": "nishikawahierreward",
+    "progress": [
+      {
+        "id": "FRL-584-E1",
+        "note": "The preprint’s tuning achieves the displayed inverse-budget exponent with effective budget n divided by M raised to the power 2+d/(2α), up to logarithms.",
+        "page": 7,
+        "paper": "nishikawahierreward",
+        "where": "Theorem 3 and equation (7), p. 7. See also Appendix D.1, p. 35."
+      },
+      {
+        "id": "FRL-584-E2",
+        "note": "For fixed positive noise and λ at least Λα,d, the minimax lower bound under the same feedback protocol has effective budget n/M and the displayed exponent. It applies even with unrestricted learners.",
+        "page": 8,
+        "paper": "nishikawahierreward",
+        "where": "Theorem 4, equation (11) and the following comparison, p. 8."
+      },
+      {
+        "id": "FRL-584-E3",
+        "note": "The ICML result bounds inference-time regret for a multistep procedure with noisy point evaluations of complete responses and Besov regularity.",
+        "page": 8,
+        "paper": "nishikawabesovalign",
+        "where": "Section 5.2, Theorem 10 and Lemma 11, PDF p. 8."
+      }
+    ],
+    "related": [
+      "FRL-139",
+      "FRL-175",
+      "FRL-376",
+      "FRL-573"
+    ],
+    "revision": 1,
+    "setup": "Use the hierarchical reward family in Definition 1 and Assumption 2. Fix the known structural parameters, including response dimension d, Hölder exponent α, smoothness bound λ at least the threshold Λα,d in equation (86), and level-weight exponent γ greater than one. Each prompt has its own unknown reward primitives. The prompts share unknown zoom depths and known weights proportional to i⁻ᵞ. Each query receives a fresh independent uniform prompt among M prompts, generates one response from its current Gibbs actor and queries one dyadic prefix cube containing that response. The oracle returns the uniform average of true reward over that cube plus noise. Conditional on the past, the prompt and the queried cube, the noise has mean zero and is σ-sub-Gaussian for a fixed known positive σ. The learner cannot choose or reject prompts. Use the zero-regularization branch of Algorithm 1 with lookahead one, the prescribed mask, clipping width two and no refinement. In each fresh batch fit one exact unweighted least-squares critic on all records, including early stops, over the full windowed Transformer class in Appendix D.1 with input length dH+3 for H exploration iterations. Use the same class throughout each run and return the last Gibbs actor, with positive actor temperature. Permit retuning the class size, batch schedule and mask and temperature constants within those rules, with a fixed measurable tie rule for the least-squares fit.",
+    "status": "Open question",
+    "tex": "\\sup_{f,\\mathsf{N}}\\mathbb{E}_{f,\\mathsf{N}}\\mathcal{R}_0(\\widehat{P})\\le C[\\log(e+n+M)]^a(n/M)^{-(\\gamma-1)/(2\\gamma+1)}",
+    "title": "Can a shared Transformer critic attain the per-prompt regret rate?",
+    "topic": "Learning theory",
+    "where": "Section 6, Limitations and Future Work, p. 10. Theorems 3–4 and the comparison appear on pp. 7–8.",
+    "year": 2026
+  },
+  "source_versions": {
+    "nishikawabesovalign": "2026-07-06",
+    "nishikawahierreward": "2026-10-06"
+  },
+  "sources": {
+    "nishikawabesovalign": {
+      "authors": [
+        "Naoki Nishikawa",
+        "Taiji Suzuki"
+      ],
+      "edition": "ICML 2026",
+      "pages": 50,
+      "sha256": "0321822f68ddfc3f12c7c7f82587da8631e8e731959b523f3e8efb714f81cf78",
+      "title": "Inference-time Alignment with Rewards in Besov Spaces: Provable Advantages of Feature Learning and Multi-Step Policy Updates",
+      "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/nishikawa26a/nishikawa26a.pdf",
+      "year": 2026
+    },
+    "nishikawahierreward": {
+      "authors": [
+        "Naoki Nishikawa",
+        "Taiji Suzuki"
+      ],
+      "edition": "arXiv 2610.08561v1",
+      "pages": 50,
+      "sha256": "b3e73b6d82dc8ec5e031dc125110cb7ae861e8781895e5cade74f21a99840e02",
+      "title": "Reinforcement Learning for Hierarchical Reasoning Rewards: Minimax-Optimal Rates with Transformers",
+      "url": "https://arxiv.org/pdf/2610.08561v1",
+      "year": 2026
+    }
+  }
+}
