@@ -1,0 +1,109 @@
+{
+  "edition": "2026.20",
+  "posed": "2026-05-18",
+  "question": {
+    "boundary": "All steps count. The walker recalculates the nearest unvisited set after every move and makes each intervention along a shortest path to that set. The bound is uniform over graphs and starts at fixed Δ and ε.",
+    "id": "FRL-545",
+    "lead": "An exploration rule can keep directing its rare steering moves toward the nearest undiscovered state. Can this simple priority attain the near-linear bounds known for more general strategies?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>s</mi><mo>∈</mo><mi>V</mi><mo stretchy=\"false\">(</mo><mi>G</mi><mo stretchy=\"false\">)</mo></mrow></munder><msub><mi>T</mi><mrow><mi mathvariant=\"normal\">g</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">d</mi><mi mathvariant=\"normal\">y</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>G</mi><mo separator=\"true\">,</mo><mi>s</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><msub><mi>C</mi><mrow><mi mathvariant=\"normal\">Δ</mi><mo separator=\"true\">,</mo><mi>ε</mi><mo separator=\"true\">,</mo><mi>η</mi></mrow></msub><mtext> </mtext><msup><mi>n</mi><mrow><mn>1</mn><mo>+</mo><mi>η</mi></mrow></msup></mrow><annotation encoding=\"application/x-tex\">\\max_{s\\in V(G)}T_{\\mathrm{greedy}}(G,s)\\le C_{\\Delta,\\varepsilon,\\eta}\\, n^{1+\\eta}</annotation></semantics></math>",
+    "meaning": "For each fixed Δ, ε and η positive, is there a finite constant C such that this holds for every such graph? The authors also ask about linear time and leave the tie rule open. This version uses a uniform choice among eligible neighbors.",
+    "page": 3,
+    "paper": "infrequent",
+    "progress": [
+      {
+        "id": "FRL-545-E1",
+        "note": "A general adaptive intervention strategy attains near-linear expected coverage at each fixed degree cap and positive intervention rate.",
+        "page": 2,
+        "paper": "infrequent",
+        "where": "Theorem 3"
+      },
+      {
+        "id": "FRL-545-E2",
+        "note": "If the walker can optimize over all history-dependent steering strategies before taking the worst start, the bound improves to order Δ n log³(n)/ε. The specified greedy rule lacks this guarantee.",
+        "page": 2,
+        "paper": "steerdegree",
+        "where": "Corollary 1.3"
+      },
+      {
+        "id": "FRL-545-E3",
+        "note": "The best expected time to hit one fixed target is at most twice the edge count divided by ε. The proof steers toward that target. During coverage the target changes.",
+        "page": 3,
+        "paper": "infrequent",
+        "where": "Proposition 4"
+      },
+      {
+        "id": "FRL-545-E4",
+        "note": "A different adaptive strategy achieves linear cover time in graphs of uniform polynomial volume growth.",
+        "page": 3,
+        "paper": "infrequent",
+        "where": "Proposition 5"
+      },
+      {
+        "id": "FRL-545-E5",
+        "note": "Optimal adaptive steering achieves linear expected coverage on bounded-degree regular expanders. The guarantee leaves the performance of the nearest-unvisited rule open.",
+        "page": 4,
+        "paper": "steering",
+        "where": "Corollary 1.7"
+      }
+    ],
+    "related": [
+      "FRL-043",
+      "FRL-044",
+      "FRL-264",
+      "FRL-334",
+      "FRL-544"
+    ],
+    "revision": 1,
+    "setup": "Fix a degree cap Δ and an intervention probability ε in (0,1). Let G be any finite connected simple undirected graph with n vertices and maximum degree at most Δ. The walker knows G and remembers all visited vertices. Independently at each step it moves to a uniformly random neighbor with probability 1−ε. On an intervention step an eligible neighbor reduces by one the graph distance to the set of as-yet unvisited vertices. Choose uniformly among the eligible neighbors and stop once no vertices remain. Write T_greedy(G,s) for the expected number of steps to stop from s.",
+    "status": "Open question",
+    "tex": "\\max_{s\\in V(G)}T_{\\mathrm{greedy}}(G,s)\\le C_{\\Delta,\\varepsilon,\\eta}\\, n^{1+\\eta}",
+    "title": "Can a walk cover a graph quickly by aiming for the nearest unvisited vertex?",
+    "topic": "Markov chains",
+    "where": "Section 1, paragraph following Proposition 4",
+    "year": 2026
+  },
+  "source_versions": {
+    "infrequent": "2026-05-18",
+    "steerdegree": "2026-07-27",
+    "steering": "2026-01"
+  },
+  "sources": {
+    "infrequent": {
+      "authors": [
+        "Boris Bukh",
+        "Quentin Dubroff"
+      ],
+      "edition": "arXiv 2605.18712v1",
+      "pages": 15,
+      "sha256": "e36221193e5fd70f1eec6e3cb24ad232c440110f4ee5c6fd78d20dbd0a79dfc8",
+      "title": "Faster random walks via infrequent steering",
+      "url": "https://arxiv.org/pdf/2605.18712v1",
+      "year": 2026
+    },
+    "steerdegree": {
+      "authors": [
+        "Nathan Tung",
+        "Richard Ueltzen"
+      ],
+      "edition": "arXiv 2607.25016v1",
+      "pages": 8,
+      "sha256": "5fac5186d315cb130a2eb1035eda73362e0567c695d815894cd03df75cdaed3e",
+      "title": "On Efficient Graph Covers and Steered Random Walks",
+      "url": "https://arxiv.org/pdf/2607.25016v1",
+      "year": 2026
+    },
+    "steering": {
+      "authors": [
+        "Sam Olesker-Taylor",
+        "Thomas Sauerwald",
+        "John Sylvester"
+      ],
+      "edition": "SODA 2026 · Accepted manuscript",
+      "pages": 14,
+      "sha256": "c8487f0dfff0d1934e3b5946f681f47db70e82f64bbdd9505165a1da8244aa63",
+      "title": "Time-Biased Random Walks and Robustness of Expanders",
+      "url": "https://api.repository.cam.ac.uk/server/api/core/bitstreams/32740bdd-e2af-42e8-bf37-f5063283bc87/content",
+      "year": 2026
+    }
+  }
+}

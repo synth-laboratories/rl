@@ -1,0 +1,137 @@
+{
+  "context": {
+    "label": "Abbring and Daljord · final paragraph",
+    "url": "https://arxiv.org/pdf/1905.07048v1#page=9"
+  },
+  "edition": "2026.20",
+  "posed": "2019-05-16",
+  "question": {
+    "boundary": "The authors ask about genericity in the model parameters. This version fixes Lebesgue measure, strictly positive transitions, a strict interior true bias triple and the conclusion for every induced stationary law. The condition on transition rows applies to every pair within each payoff group. Genericity in the larger space of unrestricted datasets would give a different statement.",
+    "id": "FRL-532",
+    "lead": "A partially naive decision maker underestimates how strongly her future selves will favor immediate rewards. A pattern of choices can reflect her current preferences, her expectations or her rewards.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>I</mi><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">∣</mi><msub><mi>X</mi><mi>e</mi></msub><mi mathvariant=\"normal\">∣</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">∣</mi><msub><mi>X</mi><mi>r</mi></msub><mi mathvariant=\"normal\">∣</mi><mo>≥</mo><mn>4</mn><mspace width=\"1em\"/><mo>⟹</mo><mspace width=\"1em\"/><mi mathvariant=\"normal\">∣</mi><msub><mrow><mi mathvariant=\"normal\">I</mi><mi mathvariant=\"normal\">D</mi></mrow><mrow><mi>β</mi><mo separator=\"true\">,</mo><mover accent=\"true\"><mi>β</mi><mo stretchy=\"true\">~</mo></mover><mo separator=\"true\">,</mo><mi>δ</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>p</mi><mo separator=\"true\">,</mo><mi>Q</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">∣</mi><mo>=</mo><mn>1</mn><mspace width=\"1em\"/><mtext>generically</mtext></mrow><annotation encoding=\"application/x-tex\">I(|X_e|-1)|X_r|\\ge 4\\quad\\Longrightarrow\\quad|\\mathrm{ID}_{\\beta,\\widetilde\\beta,\\delta}(p,Q)|=1\\quad\\text{generically}</annotation></semantics></math>",
+    "meaning": "For each fixed choice of cardinalities satisfying the displayed condition, does global identification hold for Lebesgue almost every admissible tuple of free payoff entries, free transition coordinates and true discount parameters? Use natural coordinates in the corresponding affine space. For each such tuple require the conclusion for every stationary perception-perfect choice law it generates, when one exists. The identified set comprises every triple for which some normalized payoffs with the same exclusion and some stationary perception-perfect behavior rationalize p at the same Q. Allow alternative triples with positive β ≤ β̃ ≤ 1 and δ strictly between zero and one.",
+    "page": 9,
+    "paper": "abbringfangcomment",
+    "progress": [
+      {
+        "id": "FRL-532-E1",
+        "note": "The comment counts the distinct exclusions after differencing and shows why the original argument over almost all unrestricted data vectors does not establish generic identification on model-generated data.",
+        "page": 4,
+        "paper": "abbringfangcomment",
+        "where": "Section 1 and footnote 7, followed by Section 2"
+      },
+      {
+        "id": "FRL-532-E2",
+        "note": "The original argument uses variation in transitions at common immediate payoffs. The later comment corrects the equation count and challenges the original genericity argument.",
+        "page": 14,
+        "paper": "fangwang",
+        "where": "Assumption 5 and Proposition 2, pp. 14–15, and Definitions 2–3 on pp. 5–6"
+      },
+      {
+        "id": "FRL-532-E3",
+        "note": "For stationary sophisticated preferences with β̃=β, exclusion restrictions yield a finite polynomial-root bound under the stated conditions. The footnote distinguishes the unresolved partially naive model.",
+        "page": 19,
+        "paper": "abbringpresentbias",
+        "where": "Section 4.3, Theorem 5, and p. 3 footnote 1"
+      },
+      {
+        "id": "FRL-532-E4",
+        "note": "Point identification uses a finite horizon, a terminal condition and variation across choice periods. The published result concerns a sophisticated agent.",
+        "page": 15,
+        "paper": "tsubotahyperbolicddc",
+        "where": "Theorem 1, and Theorem 2 on PDF p. 24"
+      },
+      {
+        "id": "FRL-532-E5",
+        "note": "A three-period model with its own exclusion restrictions and observations of subjective transition beliefs yields a sharp identified set for the three partially sophisticated discount parameters.",
+        "page": 23,
+        "paper": "mahajantimeinconsistent",
+        "where": "Section 3.3, Proposition 4"
+      }
+    ],
+    "related": [
+      "FRL-149",
+      "FRL-524",
+      "FRL-533"
+    ],
+    "revision": 1,
+    "setup": "Consider a stationary infinite-horizon logit decision model with actions {0,…,I} and finite observed states Xᵣ×Xₑ, each factor of size at least two. Fix the reference payoff at zero. The other deterministic flow payoffs depend on xᵣ only. Payoff shocks are independent unit-scale type-I extreme values. All entries of the known action-specific transition matrices Q are strictly positive. At each xᵣ, any two distinct xₑ values give different next-state laws for at least one action. Each self discounts a payoff j periods ahead, j ≥ 1, by βδʲ. It believes its future selves will use β̃ instead of β and correctly predict that same bias for later selves. Use stationary perception-perfect behavior as in Fang and Wang. The perceived future profile must be optimal for the believed bias given that profile. Current choice uses the actual bias given the perceived future profile. All three true parameters lie strictly between zero and one, and β is strictly smaller than β̃. Observe exact conditional choice probabilities p and exact transitions.",
+    "status": "Open question",
+    "tex": "I(|X_e|-1)|X_r|\\ge 4\\quad\\Longrightarrow\\quad|\\mathrm{ID}_{\\beta,\\widetilde\\beta,\\delta}(p,Q)|=1\\quad\\text{generically}",
+    "title": "Do choices reveal both present bias and beliefs about future impatience?",
+    "topic": "Learning theory",
+    "where": "Section 3, final paragraph, pp. 9–10, and International Economic Review p. 570",
+    "year": 2019
+  },
+  "source_versions": {
+    "abbringfangcomment": "2019-07-03",
+    "abbringpresentbias": "2025-07-09",
+    "fangwang": "2015-05",
+    "mahajantimeinconsistent": "2026-02",
+    "tsubotahyperbolicddc": "2024-10-31"
+  },
+  "sources": {
+    "abbringfangcomment": {
+      "authors": [
+        "Jaap H. Abbring",
+        "Øystein Daljord"
+      ],
+      "edition": "arXiv 1905.07048v2 · International Economic Review 61(2), 2020",
+      "pages": 11,
+      "sha256": "eda4c56e3a653cb4fa1e27bd9487acd1323c51ac5fce1c8dcf538d4b1841e4e8",
+      "title": "A Comment on “Estimating Dynamic Discrete Choice Models with Hyperbolic Discounting” by Hanming Fang and Yang Wang",
+      "url": "https://arxiv.org/pdf/1905.07048v2",
+      "year": 2019
+    },
+    "abbringpresentbias": {
+      "authors": [
+        "Jaap H. Abbring",
+        "Øystein Daljord",
+        "Fedor Iskhakov"
+      ],
+      "edition": "arXiv 2507.07286v1",
+      "pages": 31,
+      "sha256": "75fc4d1638d75487f7e4e42508e2233cfbed0dd7abb32e9a0ab7dad355e5bb2c",
+      "title": "Identifying Present-Biased Discount Functions in Dynamic Discrete Choice Models",
+      "url": "https://arxiv.org/pdf/2507.07286v1",
+      "year": 2025
+    },
+    "fangwang": {
+      "authors": [
+        "Hanming Fang",
+        "Yang Wang"
+      ],
+      "edition": "International Economic Review 56(2) · author copy",
+      "pages": 32,
+      "sha256": "c8aba1c433330b96b6f893adc439bb2eeba6f62b9f9f44395dcfe1e53a9b0e0b",
+      "title": "Estimating Dynamic Discrete Choice Models with Hyperbolic Discounting, with an Application to Mammography Decisions",
+      "url": "https://bpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/3/517/files/2018/11/Fang_et_al-2015-International_Economic_Review-27c2ltk.pdf",
+      "year": 2015
+    },
+    "mahajantimeinconsistent": {
+      "authors": [
+        "Aprajit Mahajan",
+        "Christian Michel",
+        "Alessandro Tarozzi"
+      ],
+      "edition": "Review of Economic Studies · author PDF · DOI 10.1093/restud/rdag018",
+      "pages": 44,
+      "sha256": "a0f2863cfd37eb1dbea4f44cb0b2355e5ba3b9887ec4bb9c240c04874a3d2b7a",
+      "title": "Identification of Time-Inconsistent Models: The Case of Insecticide-Treated Nets",
+      "url": "https://www.restud.com/wp-content/uploads/2026/02/restud.pdf",
+      "year": 2026
+    },
+    "tsubotahyperbolicddc": {
+      "authors": [
+        "Taiga Tsubota"
+      ],
+      "edition": "arXiv 2111.10721v4",
+      "pages": 25,
+      "sha256": "ab96ff1a8d418d78da46dfee4b80bfb3fe0526dccea9c59716d6816222807900",
+      "title": "Identifying Dynamic Discrete Choice Models with Hyperbolic Discounting",
+      "url": "https://arxiv.org/pdf/2111.10721v4",
+      "year": 2024
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "edition": "2026.20",
+  "posed": "2025-08-05",
+  "question": {
+    "boundary": "The degree cap applies within each tree. Degrees in the union may be larger. The covering walk can use future snapshots.",
+    "id": "FRL-548",
+    "lead": "Each snapshot is a tree with a degree cap, but different trees can expose entirely different edges. How fast can an offline navigator cover the resulting network?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><mi>C</mi><mo>&lt;</mo><mi mathvariant=\"normal\">∞</mi><mo>:</mo><mspace width=\"1em\"/><mi>Pr</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><msub><mi>T</mi><mrow><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">x</mi><mi mathvariant=\"normal\">p</mi></mrow></msub><mo>≤</mo><mi>C</mi><mi>n</mi><msqrt><msub><mi>d</mi><mi>n</mi></msub></msqrt><mo stretchy=\"false\">)</mo><mo>⟶</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">\\exists C&lt;\\infty:\\quad \\Pr(T_{\\mathrm{exp}}\\le C n\\sqrt{d_n})\\longrightarrow 1</annotation></semantics></math>",
+    "meaning": "Does the same constant C work for every sequence of degree caps and snapshot laws as n tends to infinity?",
+    "page": 7,
+    "paper": "baguleyrandomtrees",
+    "progress": [
+      {
+        "id": "FRL-548-E1",
+        "note": "With high probability, an optimal walk finishes in O(n√n) steps under every snapshot law. This reaches the proposed order when d grows in proportion to n.",
+        "page": 4,
+        "paper": "baguleyrandomtrees",
+        "where": "Theorem 1.1"
+      },
+      {
+        "id": "FRL-548-E2",
+        "note": "For odd degree caps at least five and suitable orders there are snapshot laws for which the time exceeds n times the square root of the cap divided by fifty with high probability.",
+        "page": 35,
+        "paper": "baguleyrandomtrees",
+        "where": "Theorem 5.12"
+      },
+      {
+        "id": "FRL-548-E3",
+        "note": "For independent connected snapshots of maximum degree d, the exploration time is at most of order d n log³(n) in expectation and with high probability. Their Conjecture 1.2 restates the square-root target for trees.",
+        "page": 5,
+        "paper": "bastideiid",
+        "where": "Theorem 1.6 and Corollary A.3, p. 25"
+      },
+      {
+        "id": "FRL-548-E4",
+        "note": "A bound linear in the number of edges in the union applies when that union is sparse enough. A degree cap within snapshots need not impose that condition.",
+        "page": 4,
+        "paper": "baguleyrandomtrees",
+        "where": "Theorem 1.2"
+      },
+      {
+        "id": "FRL-548-E5",
+        "note": "For any sequence of connected snapshots with maximum degree d, a polynomial-time algorithm needs at most order n d log³(1+n/d) steps. At fixed d, this still allows logarithmic overhead.",
+        "page": 2,
+        "paper": "meintrupexploration",
+        "where": "Theorem 1 and Proposition 2"
+      }
+    ],
+    "related": [
+      "FRL-064",
+      "FRL-334",
+      "FRL-421",
+      "FRL-549"
+    ],
+    "revision": 1,
+    "setup": "For each n, choose any probability law on labeled spanning trees on [n]. An infinite sequence of snapshots is sampled independently from this law. In time step i a walker can wait or traverse one edge of snapshot i. The whole sequence is available for planning. Write T_exp for the smallest number of steps needed to visit every vertex, allowing the optimal walk to choose its start. For each n, let d_n be a bound between 2 and n−1 on the maximum degree of every tree in the support.",
+    "status": "Conjecture",
+    "tex": "\\exists C<\\infty:\\quad \\Pr(T_{\\mathrm{exp}}\\le C n\\sqrt{d_n})\\longrightarrow 1",
+    "title": "Can a walker cover changing trees in O(n√d) steps?",
+    "topic": "Planning",
+    "where": "Section 1.3, Conjecture 1.3, pp. 7–8",
+    "year": 2025
+  },
+  "source_versions": {
+    "baguleyrandomtrees": "2025-08-05",
+    "bastideiid": "2026-10-19",
+    "meintrupexploration": "2026-12-21"
+  },
+  "sources": {
+    "baguleyrandomtrees": {
+      "authors": [
+        "Samuel Baguley",
+        "Andreas Göbel",
+        "Nicolas Klodt",
+        "George Skretas",
+        "John Sylvester",
+        "Viktor Zamaraev"
+      ],
+      "edition": "arXiv 2508.03361v1",
+      "pages": 42,
+      "sha256": "2f613eea29de4b57e829decb43500139c593a9eac2de0c55c9bc1f2ebbc80fa8",
+      "title": "Temporal Exploration of Random Spanning Tree Models",
+      "url": "https://arxiv.org/pdf/2508.03361v1",
+      "year": 2025
+    },
+    "bastideiid": {
+      "authors": [
+        "Paul Bastide",
+        "Carla Groenland",
+        "Lukas Michel",
+        "Clément Rambaud",
+        "Paulina Smolarova"
+      ],
+      "edition": "arXiv 2511.22604v2",
+      "pages": 27,
+      "sha256": "158974e5a0be65d48a01a2f55291401986a461637f2f8d4c5b68a52c92adac79",
+      "title": "Improved exploration of temporal graphs",
+      "url": "https://arxiv.org/pdf/2511.22604v2",
+      "year": 2026
+    },
+    "meintrupexploration": {
+      "authors": [
+        "Johannes Meintrup"
+      ],
+      "edition": "arXiv 2612.34952v1",
+      "pages": 10,
+      "sha256": "fbad3e20a7f4b97561839641191d2a9b189d1324239aa226d52e360cbd5b26ab",
+      "title": "Nearly Tight Bounds for Temporal Exploration",
+      "url": "https://arxiv.org/pdf/2612.34952v1",
+      "year": 2026
+    }
+  }
+}

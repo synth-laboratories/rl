@@ -2,9 +2,9 @@
 
 [Research library](https://frontierrltheory.com/) · [Open questions](https://frontierrltheory.com/?scope=open#questions) · [Bandits](https://frontierrltheory.com/?topic=Bandits#questions) · [Reward learning](https://frontierrltheory.com/?topic=Reward+learning#questions) · [Results](https://frontierrltheory.com/results) · [Data](https://frontierrltheory.com/data)
 
-Edition 2026.19 · Reviewed 23 Dec 2026
+Edition 2026.20 · Reviewed 23 Dec 2026
 
-The 526 questions come from the reinforcement learning literature. **480** have no listed answer, **35** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 557 questions come from the reinforcement learning literature. **511** have no listed answer, **35** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -772,12 +772,43 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-524](questions/FRL-524/v1/) | [Can rewards be recovered from dynamic choices without exponential horizon cost?](questions/FRL-524/v1/) | Learning theory | Open question |
 | [FRL-525](questions/FRL-525/v1/) | [Can exact truthfulness coexist with low regret under noisy rewards?](questions/FRL-525/v1/) | Learning theory | Open question |
 | [FRL-526](questions/FRL-526/v1/) | [Can OptGTM keep the square-root dependence on the number of arms?](questions/FRL-526/v1/) | Learning theory | Conjecture |
+| [FRL-527](questions/FRL-527/v1/) | [Do forward–backward representations converge under exact refitting?](questions/FRL-527/v1/) | Successor representations | Open question |
+| [FRL-528](questions/FRL-528/v1/) | [Do particle updates for joint returns approach a stationary set?](questions/FRL-528/v1/) | Successor representations | Open question |
+| [FRL-529](questions/FRL-529/v1/) | [Can source data scale quadratically with a state-dependent task shift?](questions/FRL-529/v1/) | Representation learning | Open question |
+| [FRL-530](questions/FRL-530/v1/) | [Can transfer of both state and action features beat a quartic source cost?](questions/FRL-530/v1/) | Representation learning | Open question |
+| [FRL-531](questions/FRL-531/v1/) | [Can active reward learning skip its initial tour of the environments?](questions/FRL-531/v1/) | Imitation learning | Open question |
+| [FRL-532](questions/FRL-532/v1/) | [Do choices reveal both present bias and beliefs about future impatience?](questions/FRL-532/v1/) | Learning theory | Open question |
+| [FRL-533](questions/FRL-533/v1/) | [Can equal immediate rewards isolate discount factors in continuous states?](questions/FRL-533/v1/) | Learning theory | Conjecture |
+| [FRL-534](questions/FRL-534/v1/) | [Can greedy Bradley–Terry learning avoid an exponential regret factor?](questions/FRL-534/v1/) | Learning theory | Open question |
+| [FRL-535](questions/FRL-535/v1/) | [Must rescaled softmax action probabilities fail to converge?](questions/FRL-535/v1/) | Optimization | Conjecture |
+| [FRL-536](questions/FRL-536/v1/) | [How costly are small errors when bandit feedback can be revised?](questions/FRL-536/v1/) | Learning theory | Open question |
+| [FRL-537](questions/FRL-537/v1/) | [Can a few tracking slots preserve the regret bound for delayed gradients?](questions/FRL-537/v1/) | Optimization | Open question |
+| [FRL-538](questions/FRL-538/v1/) | [Can local queries recover the full-information rate as prices fall?](questions/FRL-538/v1/) | Exploration | Open question |
+| [FRL-539](questions/FRL-539/v1/) | [Can information-directed duels find the winner at optimal expected cost?](questions/FRL-539/v1/) | Learning theory | Open question |
+| [FRL-540](questions/FRL-540/v1/) | [Can top-k certification count only items within one confidence radius?](questions/FRL-540/v1/) | Learning theory | Open question |
+| [FRL-541](questions/FRL-541/v1/) | [Can a finite prior be least favorable for three or more Gaussian arms?](questions/FRL-541/v1/) | Learning theory | Conjecture |
+| [FRL-542](questions/FRL-542/v1/) | [Does a polynomial warm start make Thompson sampling incentive compatible?](questions/FRL-542/v1/) | Learning theory | Open question |
+| [FRL-543](questions/FRL-543/v1/) | [Can incentive-compatible exploration sample every arm at polynomial regret?](questions/FRL-543/v1/) | Learning theory | Open question |
+| [FRL-544](questions/FRL-544/v1/) | [Can a vanishing amount of control make exploration linear?](questions/FRL-544/v1/) | Markov chains | Open question |
+| [FRL-545](questions/FRL-545/v1/) | [Can a walk cover a graph quickly by aiming for the nearest unvisited vertex?](questions/FRL-545/v1/) | Markov chains | Open question |
+| [FRL-546](questions/FRL-546/v1/) | [Must a shortcut change the cover time from every starting point?](questions/FRL-546/v1/) | Markov chains | Conjecture |
+| [FRL-547](questions/FRL-547/v1/) | [Must a shortcut change the worst-case cover time?](questions/FRL-547/v1/) | Markov chains | Conjecture |
+| [FRL-548](questions/FRL-548/v1/) | [Can a walker cover changing trees in O(n√d) steps?](questions/FRL-548/v1/) | Planning | Conjecture |
+| [FRL-549](questions/FRL-549/v1/) | [Is the earliest new discovery always a good choice on changing trees?](questions/FRL-549/v1/) | Planning | Conjecture |
+| [FRL-550](questions/FRL-550/v1/) | [Does Delayed Q-learning keep its mistake bound with grouped states?](questions/FRL-550/v1/) | Representation learning | Open question |
+| [FRL-551](questions/FRL-551/v1/) | [What does one fixed location cost in a tightly packed bandit?](questions/FRL-551/v1/) | Exploration | Open question |
+| [FRL-552](questions/FRL-552/v1/) | [How much regret does learning each user’s favorite cost in dueling bandits?](questions/FRL-552/v1/) | Learning theory | Open question |
+| [FRL-553](questions/FRL-553/v1/) | [Does self-play policy gradient converge with weak KL regularization?](questions/FRL-553/v1/) | Optimization | Open question |
+| [FRL-554](questions/FRL-554/v1/) | [Is the lower bound for horizon-free tabular regret sharp?](questions/FRL-554/v1/) | Learning theory | Open question |
+| [FRL-555](questions/FRL-555/v1/) | [Can one dataset serve all reward weights at quadratic horizon cost?](questions/FRL-555/v1/) | Exploration | Open question |
+| [FRL-556](questions/FRL-556/v1/) | [Can a dueling bandit adapt to an unknown zooming dimension?](questions/FRL-556/v1/) | Learning theory | Open question |
+| [FRL-557](questions/FRL-557/v1/) | [Does strict truthfulness force √(NT) regret with N forecasters?](questions/FRL-557/v1/) | Learning theory | Conjecture |
 
 Open questions and conjectures reflect a dated literature search. A conjecture includes a proposed answer by the original authors. A preprint claim means that a public manuscript reports an answer under the recorded assumptions and proof review is pending. Further evidence may change any label.
 
 The [reward learning guide](https://frontierrltheory.com/paths.html#reward-learning) groups questions on incomplete supervision, reward noise and reward hacking. [FRL-295](questions/FRL-295/v2/) records an external AI-generated claim about KL-regularized planning. The report addresses the narrower linear-inequality question, while the authors’ broader regularization problem extends beyond that case. Its source digest covers the raw Markdown file in the cited commit. Schema 1 treats that unpaginated report as one document, with a section in the evidence locator.
 
-[Full edition ZIP](https://frontierrltheory.com/downloads/frontierrl-2026.19.zip) · [Latest complete JSON](https://frontierrltheory.com/downloads/catalogue.json) · [Question index](data/catalogue.json) · [Complete BibTeX](https://frontierrltheory.com/downloads/sources.bib) · [Part 1](data/sources.bib) · [Part 2](data/sources-02.bib) · [Verification](VERIFICATION.md) · [Contributing](CONTRIBUTING.md)
+[Full edition ZIP](https://frontierrltheory.com/downloads/frontierrl-2026.20.zip) · [Latest complete JSON](https://frontierrltheory.com/downloads/catalogue.json) · [Question index](data/catalogue.json) · [Complete BibTeX](https://frontierrltheory.com/downloads/sources.bib) · [Part 1](data/sources.bib) · [Part 2](data/sources-02.bib) · [Verification](VERIFICATION.md) · [Contributing](CONTRIBUTING.md)
 
 Joining the two BibTeX parts in order with one blank line between them reproduces the complete download. The ZIP includes the complete schema 1 catalogue. From edition 2026.7, the GitHub index uses schema 2. It lists each question’s path and SHA-256 digest alongside the digest of the complete catalogue. Every revision and its sources remain available in this repository.
 

@@ -1,0 +1,117 @@
+{
+  "edition": "2026.20",
+  "posed": "2026-11-09",
+  "question": {
+    "boundary": "Capacity applies pathwise to pending indices. The learner can track the current round and abandon prior indices, and an abandoned index can supply only its acknowledgment.",
+    "id": "FRL-537",
+    "lead": "Delayed gradient descent can tolerate long delays when their total is small. How many pending gradients must a learner keep eligible for delivery to retain that guarantee?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">[</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><msub><mi>f</mi><mi>t</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo>−</mo><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>∈</mo><mi>K</mi></mrow></munder><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><msub><mi>f</mi><mi>t</mi></msub><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\">]</mo></mrow><mo>≤</mo><mi>A</mi><mi>G</mi><mi>D</mi><msqrt><mrow><mi>T</mi><mo>+</mo><msub><mi>d</mi><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">t</mi></mrow></msub></mrow></msqrt><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathbb E\\!\\left[\\sum_{t=1}^T f_t(x_t)-\\min_{x\\in K}\\sum_{t=1}^T f_t(x)\\right]\\le A GD\\sqrt{T+d_{\\rm tot}}.</annotation></semantics></math>",
+    "meaning": "Do universal constants C and A and a learner obeying the hard capacity C yield the displayed expected regret for all dimensions, domains, horizons, convex loss sequences and delay arrays? The expectation is over the learner’s randomness. The target allows advance knowledge of the total delay and uses the paper’s semi-clairvoyant, preemptive gradient protocol.",
+    "page": 9,
+    "paper": "capacityconvex",
+    "progress": [
+      {
+        "id": "FRL-537-E1",
+        "note": "The expected bound is available at C ≥ ln T+1. Two slots suffice when a common delay is known.",
+        "page": 9,
+        "paper": "capacityconvex",
+        "where": "Theorem 5.1 and Small capacities"
+      },
+      {
+        "id": "FRL-537-E2",
+        "note": "Without a capacity limit, the curvature-adaptive bound for convex losses includes GD√((T+d_tot) log log T) and an additive GD σ_max log log T. Here σ_max counts peak outstanding feedback.",
+        "page": 8,
+        "paper": "universaldelayedoco",
+        "where": "Theorem 4.2 and Assumption 1 on p. 3"
+      },
+      {
+        "id": "FRL-537-E3",
+        "note": "For a known common delay, constant capacity is sufficient for the finite expert problem with a full loss vector for each tracked round. The information and action spaces differ from the gradient problem.",
+        "page": 9,
+        "paper": "delaycapacity",
+        "where": "Theorem 3.2 and Section 6, p. 15"
+      },
+      {
+        "id": "FRL-537-E4",
+        "note": "Hard capacity can worsen a continuous one-point lower bound. A separate one-point algorithm improves delay dependence at logarithmic capacity. Both use scalar function values.",
+        "page": 8,
+        "paper": "capacityenergy",
+        "where": "Theorem 10 and Theorem 6 on p. 6"
+      }
+    ],
+    "related": [
+      "FRL-476",
+      "FRL-517",
+      "FRL-536"
+    ],
+    "revision": 1,
+    "setup": "Let K be a supplied nonempty compact convex domain in Euclidean space with diameter at most D. An oblivious adversary fixes T differentiable convex losses fₜ with gradient norms at most G and integer delays 0 ≤ dₜ ≤ T−t. The learner is given T, D, G and the sum d_tot of all delays. In round t it plays xₜ in K, may permanently discard any tracked indices, and may add t if a tracking slot is available. At most C indices may be tracked at any moment. Admissions precede all arrivals at the end of the round. For each s with s+dₛ=t the environment sends the index s and sends the gradient ∇fₛ(xₛ) only if s is still tracked. An arriving tracked index then leaves the tracking set. The learner sees the empty acknowledgment for every other arrival. Its only information about individual delays comes from arrivals.",
+    "status": "Open question",
+    "tex": "\\mathbb E\\!\\left[\\sum_{t=1}^T f_t(x_t)-\\min_{x\\in K}\\sum_{t=1}^T f_t(x)\\right]\\le A GD\\sqrt{T+d_{\\rm tot}}.",
+    "title": "Can a few tracking slots preserve the regret bound for delayed gradients?",
+    "topic": "Optimization",
+    "where": "Section 5, Small capacities",
+    "year": 2026
+  },
+  "source_versions": {
+    "capacityconvex": "2026-11-09",
+    "capacityenergy": "2026-08-17",
+    "delaycapacity": "2025-06-26",
+    "universaldelayedoco": "2026-10-20"
+  },
+  "sources": {
+    "capacityconvex": {
+      "authors": [
+        "Alexander Ryabchenko",
+        "Idan Attias",
+        "Daniel M. Roy"
+      ],
+      "edition": "arXiv 2606.11711v2",
+      "pages": 27,
+      "sha256": "86ee04e75399530b3b2c0eac31c9a0ff0b7635144a3f8a8cb66a60d7273d3685",
+      "title": "Capacity-Constrained Online Convex Optimization with Delayed Feedback",
+      "url": "https://arxiv.org/pdf/2606.11711v2",
+      "year": 2026
+    },
+    "capacityenergy": {
+      "authors": [
+        "Anling Xiang",
+        "Yuwen Yang",
+        "Yang Shen"
+      ],
+      "edition": "arXiv 2608.16216v1",
+      "pages": 19,
+      "sha256": "4f66bfb8376c4fb2ac261154d17a9d15413141a5e69754738f790927b0edce8a",
+      "title": "Beyond Peak Backlog: Conditional Energy and Temporal Geometry in Capacity-Constrained Delayed Bandit Optimization",
+      "url": "https://arxiv.org/pdf/2608.16216v1",
+      "year": 2026
+    },
+    "delaycapacity": {
+      "authors": [
+        "Alexander Ryabchenko",
+        "Idan Attias",
+        "Daniel M. Roy"
+      ],
+      "edition": "arXiv 2503.19856v2",
+      "pages": 42,
+      "sha256": "2d19ae2a7ef8a479ea26f6184580097b5ca3407c5f17c7115003c934bae86f07",
+      "title": "Capacity-Constrained Online Learning with Delays: Scheduling Frameworks and Regret Trade-offs",
+      "url": "https://arxiv.org/pdf/2503.19856v2",
+      "year": 2025
+    },
+    "universaldelayedoco": {
+      "authors": [
+        "Hao Qiu",
+        "Andrew Jacobsen",
+        "Emmanuel Esposito",
+        "Mengxiao Zhang"
+      ],
+      "edition": "arXiv 2610.28058v1",
+      "pages": 34,
+      "sha256": "faa70c0da799921282a35f18329a4b04e15da6ea9f3bdbe659073e849d94a775",
+      "title": "Universal Online Convex Optimization With Delayed Feedback",
+      "url": "https://arxiv.org/pdf/2610.28058v1",
+      "year": 2026
+    }
+  }
+}

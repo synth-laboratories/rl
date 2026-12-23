@@ -1,0 +1,100 @@
+{
+  "edition": "2026.20",
+  "posed": "2026-09-08",
+  "question": {
+    "boundary": "The authors ask for a smoother transition to the full-information rate. This version fixes a class of local queries and requires the stochastic guarantee at the same time. The learner sees the played loss only if it pays for that observation or the price is zero.",
+    "id": "FRL-538",
+    "lead": "Cheap observations bring a paid contextual bandit close to full information. Can the learner get the benefit of that extra information while keeping query decisions sensitive to each arm and context?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msubsup><mi>R</mi><mi>T</mi><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">d</mi><mi mathvariant=\"normal\">v</mi></mrow></msubsup><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mo stretchy=\"false\">(</mo><mi>c</mi><mi>K</mi><mi>d</mi><msup><mo stretchy=\"false\">)</mo><mrow><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>3</mn></mrow></msup><msup><mi>T</mi><mrow><mn>2</mn><mi mathvariant=\"normal\">/</mi><mn>3</mn></mrow></msup><mo>+</mo><msqrt><mrow><mo stretchy=\"false\">(</mo><mi>d</mi><mo>+</mo><mi>c</mi><mi>K</mi><mi>B</mi><mo stretchy=\"false\">)</mo><mi>T</mi></mrow></msqrt><mo>+</mo><mi>B</mi><mo fence=\"true\">)</mo></mrow><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">R_T^{\\rm adv}\\le\\widetilde O\\!\\left((cKd)^{1/3}T^{2/3}+\\sqrt{(d+cKB)T}+B\\right).</annotation></semantics></math>",
+    "meaning": "Can one rule achieve the displayed adversarial bound together with stochastic regret Õ(K(d+cB)/min{Δ,1}+cKd/min{Δ,1}²+B)? Allow only logarithmic factors in T, K and d, uniformly over prices and context laws subject to B. For a positive price, set z equal to qₜ(a|x) raised to the power 2−α. For a single most probable arm, breaking ties by index, replace q by min(q,1−q) before taking that power. Query each arm independently given history and context with probability min{1,uₜz+vₜ}, using nonnegative predictable scalars uₜ and vₜ shared across contexts and arms. At zero price query every arm. The scalars and the entire learning-rate schedule may adapt to the past and known inputs.",
+    "page": 14,
+    "paper": "paidcontextbandits",
+    "progress": [
+      {
+        "id": "FRL-538-E1",
+        "note": "The aggregate exact-importance-weighted method has the desired price dependence in its leading adversarial terms. Its queries use a common rate and its stochastic bound depends explicitly on the least context mass.",
+        "page": 9,
+        "paper": "paidcontextbandits",
+        "where": "Theorem 4.1 and Theorem B.1 in Appendix B"
+      },
+      {
+        "id": "FRL-538-E2",
+        "note": "The local cumulative-entropy method removes inverse context mass from its stochastic bound. Its unified adversarial tuning pays an extra square-root K in the term that remains as c approaches zero. At c=0 a separate tuning removes that factor.",
+        "page": 11,
+        "paper": "paidcontextbandits",
+        "where": "Theorem 4.2, Remark C.4 and Section 5.1 on p. 14"
+      },
+      {
+        "id": "FRL-538-E3",
+        "note": "An adversarial algorithm with a supplied finite class competes with that policy class and adapts to the query costs. Its complexity uses the log of the policy-class size and it gives no corresponding local-FTRL stochastic guarantee.",
+        "page": 4,
+        "paper": "gongpaidfeedback",
+        "where": "Theorem 2.1 and Section 2.1, p. 3"
+      },
+      {
+        "id": "FRL-538-E4",
+        "note": "Exact paid-query algorithms can simultaneously attain logarithmic stochastic regret and the two-thirds adversarial horizon exponent without contexts.",
+        "page": 29,
+        "paper": "spbmatching",
+        "where": "Appendix G, Corollary 17"
+      }
+    ],
+    "related": [
+      "FRL-520",
+      "FRL-376",
+      "FRL-536"
+    ],
+    "revision": 1,
+    "setup": "In each of T ≥ 3 rounds, draw Xₜ independently from a supplied finite-support distribution on ℝᵈ with positive definite second-moment matrix Σ. There are 2 ≤ K ≤ T arms, and the conditional mean loss of arm a is ⟨Xₜ,θₜ,ₐ⟩ in [−1,1]. After seeing Xₜ the learner plays an arm and may independently query any subset of arms at known price c ≥ 0 per query. Only queried arms deliver observations in [−1,1], with conditional mean equal to the current loss given the history, context and that arm being queried. The comparator at each x minimizes Σₜ ⟨x,θₜ,ₐ⟩ over arms, summing over all T rounds. Regret is expected excess loss against that fixed rule at the realized contexts, plus expected query cost. Let B be max |xᵀΣ⁻¹y| over support points. The environment either fixes the loss-parameter sequence before play or uses a single fixed parameter for each arm with a unique best arm at every context and positive minimum gap Δ. The learner knows the horizon and context law. The learner must use the same rule in both regimes without being given the regime or Δ. Use the Tsallis follow-the-regularized-leader policy qₜ at exponent α=1−1/log T on cumulative estimated losses, with a single predictable positive inverse learning rate per round. Use exact expectations under the context law. The estimate for arm a is zero without a query. Otherwise it is its observation times Mₜ,ₐ⁻¹Xₜ, where Mₜ,ₐ is the conditional expectation of XXᵀ times the query probability for that arm given X and the past, averaged over a fresh context. Require each Mₜ,ₐ to be invertible.",
+    "status": "Open question",
+    "tex": "R_T^{\\rm adv}\\le\\widetilde O\\!\\left((cKd)^{1/3}T^{2/3}+\\sqrt{(d+cKB)T}+B\\right).",
+    "title": "Can local queries recover the full-information rate as prices fall?",
+    "topic": "Exploration",
+    "where": "Section 5.1, Adversarial regime",
+    "year": 2026
+  },
+  "source_versions": {
+    "gongpaidfeedback": "2026-07",
+    "paidcontextbandits": "2026-09-08",
+    "spbmatching": "2025-02-16"
+  },
+  "sources": {
+    "gongpaidfeedback": {
+      "authors": [
+        "Xueping Gong",
+        "Jiheng Zhang"
+      ],
+      "edition": "ICML 2026, PMLR 306",
+      "pages": 32,
+      "sha256": "5d30ced568a0e959956906c41ac6df76b52201a9d14f6afbacf23797935e874f",
+      "title": "The Cost of Information: Phase Transitions in Contextual Bandits with Paid Observations",
+      "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/gong26i/gong26i.pdf",
+      "year": 2026
+    },
+    "paidcontextbandits": {
+      "authors": [
+        "Dorian Baudry",
+        "Nathan Boyer",
+        "Patrick Rebeschini"
+      ],
+      "edition": "arXiv 2510.07424v3",
+      "pages": 49,
+      "sha256": "0e6b70e418d6b50f0d5f660a8ea4043fe44208e884f018534a28b8c1eb4e59a7",
+      "title": "Linear contextual bandits with paid observations",
+      "url": "https://arxiv.org/pdf/2510.07424v3",
+      "year": 2026
+    },
+    "spbmatching": {
+      "authors": [
+        "Taira Tsuchiya",
+        "Shinji Ito"
+      ],
+      "edition": "arXiv 2405.20028v2",
+      "pages": 38,
+      "sha256": "2f8a2dae5425e06c381af670b4e00d20f99d1a2e47f314c7ad882e48bf3545e2",
+      "title": "A Simple and Adaptive Learning Rate for FTRL in Online Learning with Minimax Regret of Θ(T^(2/3)) and its Application to Best-of-Both-Worlds",
+      "url": "https://arxiv.org/pdf/2405.20028v2",
+      "year": 2025
+    }
+  }
+}

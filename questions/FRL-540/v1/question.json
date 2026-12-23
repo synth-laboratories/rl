@@ -1,0 +1,114 @@
+{
+  "edition": "2026.20",
+  "posed": "2026-01-28",
+  "question": {
+    "boundary": "The budget counts exact scalar reveals after the intervals have been supplied. Its guarantee is conditional on all intervals being valid and uniform over the permitted value vectors. The strict boundary gap avoids a tie in set membership.",
+    "id": "FRL-540",
+    "lead": "Noisy measurements screen a list of items before costly exact reviews. Oettershagen’s upper bound counts items within four confidence radii of the threshold. Can one radius suffice?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Q</mi><mo stretchy=\"false\">(</mo><mi>v</mi><mo separator=\"true\">;</mo><mi>L</mi><mo separator=\"true\">,</mo><mi>U</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>C</mi><mtext> </mtext><mi>m</mi><mo stretchy=\"false\">(</mo><mi>ε</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi>m</mi><mo stretchy=\"false\">(</mo><mi>r</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">∣</mo><mo stretchy=\"false\">{</mo><mi>i</mi><mo>:</mo><mi mathvariant=\"normal\">∣</mi><msub><mi>v</mi><mi>i</mi></msub><mo>−</mo><msup><mi>t</mi><mo>⋆</mo></msup><mi mathvariant=\"normal\">∣</mi><mo>≤</mo><mi>r</mi><mo stretchy=\"false\">}</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">∣</mo></mrow><annotation encoding=\"application/x-tex\">Q(v;L,U)\\le C\\,m(\\varepsilon),\\qquad m(r)=\\bigl|\\{i:|v_i-t^\\star|\\le r\\}\\bigr|</annotation></semantics></math>",
+    "meaning": "Is there one adaptive certification algorithm and an absolute constant C that always return the exact top-k set within the displayed number of exact queries for every n, k, interval family and admissible value vector? If the algorithm uses randomness, require this guarantee almost surely. The algorithm sees the intervals, k and its exact query answers.",
+    "page": 10,
+    "paper": "oettershagentopk",
+    "progress": [
+      {
+        "id": "FRL-540-E1",
+        "note": "Adaptive certification uses at most m(4ε) exact queries on the simultaneous coverage event. The lower bound of order m(ε) comes from a worst-case family. The two counts can differ substantially across instances.",
+        "page": 7,
+        "paper": "oettershagentopk",
+        "where": "Theorem 5, with Lemma 1 on p. 4 and Theorems 4 and 7 on pp. 6 and 8"
+      },
+      {
+        "id": "FRL-540-E2",
+        "note": "Minimum-cost certificates for a minimum-weight matroid basis can be computed using all exact weights. Their online guarantee studies the task of verifying a basis supplied to the algorithm.",
+        "page": 13,
+        "paper": "diwanmatroidverify",
+        "where": "Theorem 20 and Section 5.1, including Lemma 22 on p. 14"
+      },
+      {
+        "id": "FRL-540-E3",
+        "note": "For empirical expected shortfall, a hindsight certificate can use far fewer evaluations than an online procedure. Each query reveals one scenario value within a row. Here it reveals a whole item’s score.",
+        "page": 19,
+        "paper": "suitangcas",
+        "where": "Proposition C.1 and Appendix H on p. 28"
+      },
+      {
+        "id": "FRL-540-E4",
+        "note": "Exact best-k selection under strong stochastic transitivity and a stochastic triangle inequality has gap-dependent query bounds when each observation is a noisy duel.",
+        "page": 7,
+        "paper": "renbestkselect",
+        "where": "Theorem 8, with the exact-selection lower bound in Theorem 6 on p. 6"
+      }
+    ],
+    "related": [
+      "FRL-518",
+      "FRL-350",
+      "FRL-539"
+    ],
+    "revision": 1,
+    "setup": "There are n items with unknown values vᵢ in [0,1]. The learner must identify the set of the k largest values, where k is positive and strictly smaller than n and the kth largest value t⋆ strictly exceeds the next. The learner starts with one closed interval [Lᵢ,Uᵢ] for each vᵢ. All intervals contain their values. In the two-oracle model the intervals come from weak samples, and this question starts on their simultaneous coverage event. After that stage each query reveals the exact value of one selected item, at unit cost. Define ε as the largest interval half-width and m(r) as the number of true values within absolute distance r of t⋆.",
+    "status": "Open question",
+    "tex": "Q(v;L,U)\\le C\\,m(\\varepsilon),\\qquad m(r)=\\bigl|\\{i:|v_i-t^\\star|\\le r\\}\\bigr|",
+    "title": "Can top-k certification count only items within one confidence radius?",
+    "topic": "Learning theory",
+    "where": "Section 7, with the same question in Section 9 on p. 12",
+    "year": 2026
+  },
+  "source_versions": {
+    "diwanmatroidverify": "2026-04-08",
+    "oettershagentopk": "2026-01-28",
+    "renbestkselect": "2020-07",
+    "suitangcas": "2026-10-10"
+  },
+  "sources": {
+    "diwanmatroidverify": {
+      "authors": [
+        "Haya Diwan",
+        "Lisa Hellerstein",
+        "Nicole Megow",
+        "Jens Schlöter"
+      ],
+      "edition": "arXiv 2512.17116v2",
+      "pages": 31,
+      "sha256": "917b5c74e4596819d6a38a80325a0e321e48e8cb9016ebaecaffe951f5f3fcf9",
+      "title": "Optimal Verification of a Minimum-Weight Basis in an Uncertainty Matroid",
+      "url": "https://arxiv.org/pdf/2512.17116v2",
+      "year": 2026
+    },
+    "oettershagentopk": {
+      "authors": [
+        "Lutz Oettershagen"
+      ],
+      "edition": "arXiv 2601.20989v1",
+      "pages": 15,
+      "sha256": "9c003ed9e422b2571a1c7bc935d55ba238af3bf8072e92f7229e56d0ec1fb629",
+      "title": "Top-k on a Budget: Adaptive Ranking with Weak and Strong Oracles",
+      "url": "https://arxiv.org/pdf/2601.20989v1",
+      "year": 2026
+    },
+    "renbestkselect": {
+      "authors": [
+        "Wenbo Ren",
+        "Jia Liu",
+        "Ness B. Shroff"
+      ],
+      "edition": "ICML 2020, PMLR 119",
+      "pages": 22,
+      "sha256": "d3d474f4dfae763697b7e7d9abf0d18289277ce3bfc8df7283bdd6245788a410",
+      "title": "The Sample Complexity of Best-k Items Selection from Pairwise Comparisons",
+      "url": "https://proceedings.mlr.press/v119/ren20a/ren20a.pdf",
+      "year": 2020
+    },
+    "suitangcas": {
+      "authors": [
+        "Yuhe Sui",
+        "Yingzhi Tang"
+      ],
+      "edition": "arXiv 2610.14996v1",
+      "pages": 32,
+      "sha256": "a33f266ad6d3ba81665614f74b567d7eae8eac3db2ef93b9207069520b5b3bae",
+      "title": "Certify the Decision, Not Every Score: Exact Top-k Selection from Few Evaluations",
+      "url": "https://arxiv.org/pdf/2610.14996v1",
+      "year": 2026
+    }
+  }
+}

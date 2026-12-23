@@ -1,0 +1,117 @@
+{
+  "context": {
+    "label": "Original formulation · May 2022 preprint, p. 8",
+    "url": "https://arxiv.org/pdf/2205.14571v1#page=8"
+  },
+  "edition": "2026.20",
+  "posed": "2022-05-29",
+  "question": {
+    "boundary": "The authors ask for matching structural dependence. This version targets a quadratic factor in a, under explicit per-transition accounting. The paper states the comparison in generative accesses and describes collecting samples across pairs of sources. It does not separately itemize all the steps needed to reach the sampled states. The original preprint asks the general question. The cubic comparison is from the revised result.",
+    "id": "FRL-529",
+    "lead": "A target task can reuse representations from earlier tasks even if a different source task explains each possible next state. The known guarantee pays cubically in the largest coefficient in these state-specific linear combinations before the learner starts collecting target experience.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>N</mi><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">r</mi><mtext> </mtext><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">u</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">e</mi></mrow></msub><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msup><mi>A</mi><mn>4</mn></msup><msup><mi>a</mi><mn>2</mn></msup><msup><mi>d</mi><mn>5</mn></msup><msup><mi>H</mi><mn>7</mn></msup><msup><mi>K</mi><mn>2</mn></msup><mi>T</mi><msup><mi>ψ</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup><mtext> </mtext><mo stretchy=\"false\">[</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"normal\">Φ</mi><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo><mo>+</mo><mi>K</mi><mi>log</mi><mo>⁡</mo><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"normal\">Υ</mi><mi mathvariant=\"normal\">∣</mi><mo stretchy=\"false\">]</mo><mo fence=\"true\">)</mo></mrow><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>R</mi><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">g</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">t</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi>b</mi><msup><mi>H</mi><mn>2</mn></msup><msup><mi>d</mi><mrow><mn>3</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><msqrt><mrow><mi>T</mi><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo></mrow></msqrt><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">N_{\\rm per\\ source}\\le\\widetilde O\\!\\left(A^4a^2d^5H^7K^2T\\psi^{-2}\\,[\\log(|\\Phi|/\\delta)+K\\log|\\Upsilon|]\\right),\\qquad R_{\\rm target}(T)\\le\\widetilde O\\!\\left(bH^2d^{3/2}\\sqrt{T\\log(1/\\delta)}\\right)</annotation></semantics></math>",
+    "meaning": "Is there one algorithm with both bounds for all such inputs and δ in (0,1/2), measuring regret against a target-optimal policy with probability at least 1−δ? Here |Υ| is the largest transition-measure class size among the sources. Count each source reset query at one stage as a call. A separate allowance of Õ(A⁹d¹⁶H²²ψ⁻⁴ log(|Φ||Υ|/δ)) exploratory episodes per source is available for the initial reward-free learning phase. After that phase charge every transition, including those used to reach a state before a reset, to the displayed budget of its source.",
+    "page": 8,
+    "paper": "reptransfer",
+    "progress": [
+      {
+        "id": "FRL-529-E1",
+        "note": "Theorem 3 states the target regret with cubic dependence on the largest coefficient, using the paper’s count of generative accesses per source. Appendix I describes the separate exploratory policy phase and the cross-source queries.",
+        "page": 8,
+        "paper": "reptransfer",
+        "where": "Theorem 3 and its proof on pp. 54–55"
+      },
+      {
+        "id": "FRL-529-E2",
+        "note": "For the pointwise span model, the authors show that distinguishing two source instances and identifying their differing target feature representations can require quadratically many source samples. This does not establish sufficiency at the stated target regret.",
+        "page": 33,
+        "paper": "samtransferlimits",
+        "where": "Appendix G, Assumption 8 and Theorem 12"
+      },
+      {
+        "id": "FRL-529-E3",
+        "note": "A quadratic dependence is possible for a different coefficient defined using bases of subspaces. The algorithm estimates individual state–action pairs in a tabular model and relies on spectral regularity.",
+        "page": 37,
+        "paper": "samtransferlimits",
+        "where": "Appendix G, Theorem 14, with Definition 5 on p. 35"
+      },
+      {
+        "id": "FRL-529-E4",
+        "note": "With positive raw-state occupancy in every source and bounded target occupancy density, the authors’ online-source bound has a quadratic coefficient term and an additional inverse raw-reachability factor. The target question keeps the weaker source feature-covariance assumption.",
+        "page": 11,
+        "paper": "reptransfer",
+        "where": "Theorem 7, Assumptions 4.1–4.2 and detailed bound in the proof on pp. 55–56"
+      },
+      {
+        "id": "FRL-529-E5",
+        "note": "An offline source transfer error bound varies with the effective occupancy density of fixed data. This bound leaves the source design and online target regret tradeoff in the question unspecified.",
+        "page": 7,
+        "paper": "boseofflinepenalty",
+        "where": "Theorem 1 and Algorithm 1"
+      }
+    ],
+    "related": [
+      "FRL-019",
+      "FRL-222",
+      "FRL-267",
+      "FRL-530"
+    ],
+    "revision": 1,
+    "setup": "Use Assumptions 2.1–2.2 and 3.1–3.3 of Agarwal et al. The learner faces K source MDPs and a target MDP on common layered state spaces, a finite action set of size A and horizon H. Their unknown transition kernels factor as φ_h(s,a)ᵀμ_{k,h}(s′) with a common d-dimensional feature map and separate transition measures. Source features and measures lie in the stated normalized, finite realizable classes Φ and Υ_k. In every source and at each stage, a policy reaches a feature covariance with minimum eigenvalue at least ψ. The target reward is supplied and bounded in [0,1]. For each stage and next state s′, target μ_{target,h}(s′) is a signed linear combination of source μ_{k,h}(s′) with coefficients α_{k,h}(s′). Write α_max for the maximum absolute coefficient and ᾱ for max_h ∑_k max_{s′}|α_{k,h}(s′)|. Use simultaneous public upper bounds a ≥ max(1,α_max) and b ≥ max(1,ᾱ) for one common set of coefficients. First the learner may query independent next states in source simulators at state-action-stage triples and collect source episodes as in the original pretraining protocol. It then learns through T ordinary target episodes and has no further source access.",
+    "status": "Open question",
+    "tex": "N_{\\rm per\\ source}\\le\\widetilde O\\!\\left(A^4a^2d^5H^7K^2T\\psi^{-2}\\,[\\log(|\\Phi|/\\delta)+K\\log|\\Upsilon|]\\right),\\qquad R_{\\rm target}(T)\\le\\widetilde O\\!\\left(bH^2d^{3/2}\\sqrt{T\\log(1/\\delta)}\\right)",
+    "title": "Can source data scale quadratically with a state-dependent task shift?",
+    "topic": "Representation learning",
+    "where": "Section 3.2, discussion after Theorem 3, with the span condition on p. 5 and simulator access on p. 6",
+    "year": 2022
+  },
+  "source_versions": {
+    "boseofflinepenalty": "2024-02-19",
+    "reptransfer": "2023-07",
+    "samtransferlimits": "2024-12"
+  },
+  "sources": {
+    "boseofflinepenalty": {
+      "authors": [
+        "Avinandan Bose",
+        "Simon Shaolei Du",
+        "Maryam Fazel"
+      ],
+      "edition": "arXiv 2402.12570v1",
+      "pages": 30,
+      "sha256": "41367991b7e13a1b6d1f7c3f092a0d9c90bd9fac9ef63ec6fb9375ad0af15488",
+      "title": "Offline Multi-task Transfer RL with Representational Penalization",
+      "url": "https://arxiv.org/pdf/2402.12570v1",
+      "year": 2024
+    },
+    "reptransfer": {
+      "authors": [
+        "Alekh Agarwal",
+        "Yuda Song",
+        "Wen Sun",
+        "Kaiwen Wang",
+        "Mengdi Wang",
+        "Xuezhou Zhang"
+      ],
+      "edition": "COLT 2023",
+      "pages": 74,
+      "sha256": "70323b71baa02e83eac7d6d29627e41d24350317dd5addfe57b091f505da6e5d",
+      "title": "Provable Benefits of Representational Transfer in Reinforcement Learning",
+      "url": "https://proceedings.mlr.press/v195/agarwal23b/agarwal23b.pdf",
+      "year": 2023
+    },
+    "samtransferlimits": {
+      "authors": [
+        "Tyler Sam",
+        "Yudong Chen",
+        "Christina Lee Yu"
+      ],
+      "edition": "NeurIPS 2024 proceedings (December 2024)",
+      "pages": 69,
+      "sha256": "ab89dfee1f54941784e23a742688d0b7887a1546a5fde53da3633a0a81912c5b",
+      "title": "The Limits of Transfer Reinforcement Learning with Latent Low-rank Structure",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/c3fa3a7d50b34732c6d08f6f66380d75-Paper-Conference.pdf",
+      "year": 2024
+    }
+  }
+}

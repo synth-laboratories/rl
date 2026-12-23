@@ -1,0 +1,119 @@
+{
+  "context": {
+    "label": "Original sharp-rate question · December 2026 preprint v1, p. 18",
+    "url": "https://arxiv.org/pdf/2612.21737v1#page=18"
+  },
+  "edition": "2026.20",
+  "posed": "2026-12-14",
+  "question": {
+    "boundary": "The objective is expected regret with an episode-wide reward bound. The target asks how small the logarithmic overhead can be in the leading term, with any fixed polynomial startup allowance in S and A and a bound uniform over H.",
+    "id": "FRL-554",
+    "lead": "When total episode reward is bounded by one, the best leading regret bounds for tabular learning are within logarithmic factors of the contextual-bandit rate. A lower bound shows that the leading term must grow faster than that rate by at least the square root of a triple logarithm on some instances.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><msub><mi>R</mi><mi>K</mi></msub><mo stretchy=\"false\">]</mo><mo>≤</mo><mi>C</mi><msqrt><mrow><mi>S</mi><mi>A</mi><mi>K</mi><mtext> </mtext><mi>L</mi><mo stretchy=\"false\">(</mo><mi>S</mi><mo stretchy=\"false\">)</mo></mrow></msqrt><mo>+</mo><mi>q</mi><mo stretchy=\"false\">(</mo><mi>S</mi><mo separator=\"true\">,</mo><mi>A</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\mathbb E[R_K]\\le C\\sqrt{SAK\\,L(S)}+q(S,A)</annotation></semantics></math>",
+    "meaning": "Can one algorithm achieve the bound for all S, A, H, K and all admitted MDPs, for a universal constant C and a fixed polynomial q independent of H and K? The additive allowance isolates the leading regret term. This is the upper-bound direction of the authors’ question about the sharp rate, on the known-reward case that already exhibits their lower bound.",
+    "page": 20,
+    "paper": "contextualseparation",
+    "progress": [
+      {
+        "id": "FRL-554-E1",
+        "note": "For each power of two m ≥ 2²⁰, Chen gives S and H with H⁸ ≤ S such that for every A ≥ 2, every sufficiently large K depending on m and A, and every learner, some instance forces regret of order at least √(SAK log log log S). It has a deterministic start and at most one payment per episode.",
+        "page": 2,
+        "paper": "contextualseparation",
+        "where": "Theorem 1.2, interpretation on p. 3, and Section 8 on p. 20"
+      },
+      {
+        "id": "FRL-554-E2",
+        "note": "The preprint reports a high-probability bound with no polynomial additive cost for known deterministic rewards. Its upper bound multiplies √(SAK) by the twentieth power of a logarithm that depends on S, A, K and confidence.",
+        "page": 2,
+        "paper": "sunburnin",
+        "where": "Theorem 1, Equation (2)"
+      },
+      {
+        "id": "FRL-554-E3",
+        "note": "The theorem states an upper bound with a logarithm outside √(SAK) and a squared logarithm multiplying S⁸A³. It assumes S ≥ 200, A ≥ 8 and a divisor m of H with H/m ≥ 440 S log S. The proof setup additionally uses H ≥ K.",
+        "page": 15,
+        "paper": "horizonoptimal",
+        "where": "Theorem 3, with assumptions repeated in Appendix D on p. 31"
+      },
+      {
+        "id": "FRL-554-E4",
+        "note": "For stage-dependent transitions and per-step bounded rewards, the leading term has no logarithmic factor and has polynomial dependence on H. This uses a different model and reward normalization.",
+        "page": 7,
+        "paper": "closeepisodicloggap",
+        "where": "Theorem 6.1"
+      }
+    ],
+    "related": [
+      "FRL-141",
+      "FRL-287",
+      "FRL-390",
+      "FRL-003"
+    ],
+    "revision": 1,
+    "setup": "Consider an episodic tabular MDP with S states, A actions and horizon H. The transition kernel is unknown and shared across stages. The nonnegative deterministic reward table is known and shared across stages. Every possible episode under every policy has total reward at most one. The learner knows S, A, H, the episode budget K and the initial-state law. Before each episode it chooses a policy using its own randomness and the previous episodes. The episode starts with an independent draw from that law. The policy may use the current state and within-episode history. Let R_K sum the differences between optimal expected return and the return expected under each selected policy on a fresh episode, averaging each over the initial law. The outer expectation averages over the training data and learner randomness. With natural logarithms set L(S) = max{1, log log log max{3,S}}.",
+    "status": "Open question",
+    "tex": "\\mathbb E[R_K]\\le C\\sqrt{SAK\\,L(S)}+q(S,A)",
+    "title": "Is the lower bound for horizon-free tabular regret sharp?",
+    "topic": "Learning theory",
+    "where": "Section 8, Discussion, with Theorem 1.2 on pp. 2–3",
+    "year": 2026
+  },
+  "source_versions": {
+    "closeepisodicloggap": "2026-10-29",
+    "contextualseparation": "2026-12-15",
+    "horizonoptimal": "2026-07-22",
+    "sunburnin": "2026-12-16"
+  },
+  "sources": {
+    "closeepisodicloggap": {
+      "authors": [
+        "Guy Zamir",
+        "Victor Boone",
+        "Matthew Zurek",
+        "Yudong Chen"
+      ],
+      "edition": "arXiv 2610.40165v1",
+      "pages": 40,
+      "sha256": "9a0a0bff936db62c66b4ee7b8931a3376f453ae9e4275069a26ee5721c94f29b",
+      "title": "Closing the Log Gap: Minimax-Optimal Regret for Episodic RL",
+      "url": "https://arxiv.org/pdf/2610.40165v1",
+      "year": 2026
+    },
+    "contextualseparation": {
+      "authors": [
+        "Yuanlong Chen"
+      ],
+      "edition": "arXiv 2612.21737v2",
+      "pages": 23,
+      "sha256": "4ef6950a0d3481988064ba484ea921f51a4e6f7bec3183cfcffa3412c7b8afc4",
+      "title": "Horizon-free tabular reinforcement learning is harder than contextual bandits",
+      "url": "https://arxiv.org/pdf/2612.21737v2",
+      "year": 2026
+    },
+    "horizonoptimal": {
+      "authors": [
+        "Runlong Zhou",
+        "Zihan Zhang",
+        "Maryam Fazel",
+        "Simon S. Du"
+      ],
+      "edition": "arXiv 2607.19854v1",
+      "pages": 78,
+      "sha256": "431004510744ff746049608f0f9ce53a4942aeabfd9ab205a32c854e9b03500f",
+      "title": "Asymptotically Optimal Regret for Reinforcement Learning without Horizon Dependence",
+      "url": "https://arxiv.org/pdf/2607.19854v1",
+      "year": 2026
+    },
+    "sunburnin": {
+      "authors": [
+        "Qian Sun"
+      ],
+      "edition": "Preprint, Zenodo 25289152",
+      "pages": 17,
+      "sha256": "4abb5a387ca4673690e87223c6d4b801e07859f55ecaee88ed26520abae63248",
+      "title": "Horizon-Free Regret for Tabular Reinforcement Learning without Polynomial Burn-In",
+      "url": "https://zenodo.org/records/25289152/files/horizon-free.pdf",
+      "year": 2026
+    }
+  }
+}

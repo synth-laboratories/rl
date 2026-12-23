@@ -1,0 +1,126 @@
+{
+  "context": {
+    "label": "First explicit horizon question · June 2021 revision, p. 8",
+    "url": "https://arxiv.org/pdf/2011.13034v2#page=8"
+  },
+  "edition": "2026.20",
+  "posed": "2021-06-08",
+  "question": {
+    "boundary": "The authors ask to remove one factor of H in the leading term. This version retains the lower-order term in their full upper bound. The remaining issue is the joint dependence on d and S when d is smaller than S. A challenge to the proof of the published lower bound leaves open how strong a dependence on d is necessary.",
+    "id": "FRL-555",
+    "lead": "One dataset can support decisions for many trade-offs between known objectives. Can an agent gather it in a number of episodes that scales quadratically with the horizon while retaining the gain from having few objectives?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>K</mi><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mfrac><mrow><mi>min</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>S</mi><mo stretchy=\"false\">}</mo><msup><mi>H</mi><mn>2</mn></msup><mi>S</mi><mi>A</mi></mrow><msup><mi>ε</mi><mn>2</mn></msup></mfrac><mo>+</mo><mfrac><mrow><msup><mi>H</mi><mn>2</mn></msup><msup><mi>S</mi><mn>2</mn></msup><mi>A</mi></mrow><mi>ε</mi></mfrac><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">K\\le\\widetilde O\\!\\left(\\frac{\\min\\{d,S\\}H^2SA}{\\varepsilon^2}+\\frac{H^2S^2 A}{\\varepsilon}\\right)</annotation></semantics></math>",
+    "meaning": "Can one algorithm use at most this many episodes and, with probability at least 1−δ over data collection and rule construction, return a policy within ε of optimal value at x₁ simultaneously for every w? Require this for every admitted MDP, every reward table and all ε,δ in (0,1). Hide only logarithms in S, A, d, H, 1/ε and 1/δ.",
+    "page": 8,
+    "paper": "wupickyfinal",
+    "progress": [
+      {
+        "id": "FRL-555-E1",
+        "note": "PF-UCB achieves the simultaneous guarantee with leading term Õ(min{d,S}H³SA/ε²) and an additional Õ(H²S²A/ε) term. The latter is unchanged in the proposed target.",
+        "page": 8,
+        "paper": "wupickyfinal",
+        "where": "Theorem 3, with the full bound in Appendix C, Theorem 8 on p. 26"
+      },
+      {
+        "id": "FRL-555-E2",
+        "note": "With stationary transitions and total reward at most one, a reward-free algorithm supports arbitrary reward tables. Rescaling to per-step units gives Õ(S²AH²/ε²) episodes, meeting the target when d≥S.",
+        "page": 2,
+        "paper": "zhangstationaryrfe",
+        "where": "Theorem 1 and Assumption 2 (p. 4)"
+      },
+      {
+        "id": "FRL-555-E3",
+        "note": "With a known list of M scalar rewards, one dataset suffices in Õ(SAH³ log(M)/ε²) episodes with no extra startup term. The model permits a general initial law and stage-dependent transitions.",
+        "page": 6,
+        "paper": "multirewardchen",
+        "where": "Theorem 1 and Corollary 1 (p. 41)"
+      },
+      {
+        "id": "FRL-555-E4",
+        "note": "Wang reports that the actions in Lemma 12 of Wu et al. differ by at most 2ε/d under its unit ℓ₁ normalization, challenging the claimed lower bound. Wang’s own rates apply to a discounted problem with direct state-action queries.",
+        "page": 4,
+        "paper": "wanggenerativemorl",
+        "where": "Table 1 and its dagger footnote, with Theorems 4.1 and 5.1 (pp. 7 and 12) and 6.4 (p. 14)"
+      },
+      {
+        "id": "FRL-555-E5",
+        "note": "An online algorithm uses a preference vector announced before each episode. Its regret bound applies to those announced weights. A learner in the exploration problem must build a rule for all weights before seeing any one of them.",
+        "page": 6,
+        "paper": "wupickyfinal",
+        "where": "Theorem 1"
+      }
+    ],
+    "related": [
+      "FRL-160",
+      "FRL-201",
+      "FRL-222",
+      "FRL-528",
+      "FRL-554"
+    ],
+    "revision": 1,
+    "setup": "Consider an episodic MDP with S states, A actions, horizon H and a fixed reset state x₁. An unknown transition kernel is shared across stages. The learner knows d deterministic reward components rₕ(s,a)∈[0,1]ᵈ that can vary by stage. It collects K complete episodes without knowing how the objectives will be weighted. From those data it must construct a rule returning a policy π(w) for each nonnegative vector w with unit ℓ₁ norm. No further interaction is allowed. The policy can be randomized and stage-dependent. Its value at x₁ is the expected sum of the scalar rewards w·rₕ(sₕ,aₕ), including any deployment randomness in the expectation. Rewards are bounded by one per step, so a return may reach H.",
+    "status": "Open question",
+    "tex": "K\\le\\widetilde O\\!\\left(\\frac{\\min\\{d,S\\}H^2SA}{\\varepsilon^2}+\\frac{H^2S^2 A}{\\varepsilon}\\right)",
+    "title": "Can one dataset serve all reward weights at quadratic horizon cost?",
+    "topic": "Exploration",
+    "where": "Section 4.2, Remark 3, with Sections 2 and 4 on pp. 3 and 7",
+    "year": 2021
+  },
+  "source_versions": {
+    "multirewardchen": "2026-09-29",
+    "wanggenerativemorl": "2026-11-03",
+    "wupickyfinal": "2021-10-27",
+    "zhangstationaryrfe": "2021-07"
+  },
+  "sources": {
+    "multirewardchen": {
+      "authors": [
+        "Zijun Chen",
+        "Zihan Zhang"
+      ],
+      "edition": "arXiv 2609.36486v1",
+      "pages": 42,
+      "sha256": "0e692571cba066c8c8e4202b952612ae8b60edd8783f2c724728f579a3d6c59d",
+      "title": "Optimal Multi-Reward Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2609.36486v1",
+      "year": 2026
+    },
+    "wanggenerativemorl": {
+      "authors": [
+        "Yue Wang"
+      ],
+      "edition": "arXiv 2611.05562v1",
+      "pages": 20,
+      "sha256": "fd11b9ff5bee12206dd0cc65b39c76b35147a0ac477fe8ee402804de6bd2061c",
+      "title": "Near-Minimax Sample Complexity for Multi-Objective Reinforcement Learning under Generative Models",
+      "url": "https://arxiv.org/pdf/2611.05562v1",
+      "year": 2026
+    },
+    "wupickyfinal": {
+      "authors": [
+        "Jingfeng Wu",
+        "Vladimir Braverman",
+        "Lin F. Yang"
+      ],
+      "edition": "arXiv 2011.13034v3",
+      "pages": 33,
+      "sha256": "69e054615640eab67bf9915f72b76bbba94843a659826c09abd2383ef954d142",
+      "title": "Accommodating Picky Customers: Regret Bound and Exploration Complexity for Multi-Objective Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2011.13034v3",
+      "year": 2021
+    },
+    "zhangstationaryrfe": {
+      "authors": [
+        "Zihan Zhang",
+        "Simon S. Du",
+        "Xiangyang Ji"
+      ],
+      "edition": "ICML 2021, PMLR 139",
+      "pages": 11,
+      "sha256": "a7518e9102fd15726f330a94d6e032f378d5a8efd221acf450a8d998d659dedd",
+      "title": "Nearly Optimal Reward-Free Reinforcement Learning",
+      "url": "https://proceedings.mlr.press/v139/zhang21e/zhang21e.pdf",
+      "year": 2021
+    }
+  }
+}

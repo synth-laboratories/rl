@@ -1,0 +1,78 @@
+{
+  "edition": "2026.20",
+  "posed": "2022-06-12",
+  "question": {
+    "boundary": "Regret includes every round through the fixed deadline, even when all arms have been sampled earlier. The bound concerns reward lost while collecting the data. The completion deadline itself may grow faster than any polynomial in 1/σ.",
+    "id": "FRL-543",
+    "lead": "It can take many rounds to persuade self-interested agents to try every arm. How much cumulative reward must the planner actually give up during that exploration?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">[</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>T</mi><mn>0</mn></msub></munderover><mo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>i</mi><mo>∈</mo><mo stretchy=\"false\">[</mo><mi>K</mi><mo stretchy=\"false\">]</mo></mrow></munder><msub><mi>μ</mi><mi>i</mi></msub><mo>−</mo><msub><mi>μ</mi><msub><mi>A</mi><mi>t</mi></msub></msub><mo fence=\"false\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo fence=\"true\">]</mo></mrow><mo>≤</mo><msub><mi>C</mi><mi>K</mi></msub><msup><mi>σ</mi><mrow><mo>−</mo><msub><mi>p</mi><mi>K</mi></msub></mrow></msup></mrow><annotation encoding=\"application/x-tex\">\\mathbb E\\!\\left[\\sum_{t=1}^{T_0}\\big(\\max_{i\\in[K]}\\mu_i-\\mu_{A_t}\\big)\\right]\\le C_K\\sigma^{-p_K}</annotation></semantics></math>",
+    "meaning": "For each fixed K, do finite constants Cₖ and pₖ exist such that every eligible prior permits a Bayesian incentive-compatible sampling protocol satisfying the displayed regret bound? The expectation includes the sampled means, reward noise, and the planner’s randomization. The cap T₀ may depend on the full prior.",
+    "page": 7,
+    "paper": "sellkepriceincentives",
+    "progress": [
+      {
+        "id": "FRL-543-E1",
+        "note": "The authors give a Bayesian incentive-compatible algorithm that collects the required observations by a fixed time. Its time bound involves prior-specific probabilities and expected gaps.",
+        "page": 19,
+        "paper": "sellkepriceincentives",
+        "where": "Theorem 5.6 and Theorem 8.1 on p. 25"
+      },
+      {
+        "id": "FRL-543-E2",
+        "note": "A lower bound on the deterministic number of rounds for collecting one sample can grow exponentially even with two Beta-prior arms. Remark 6.2 explains the limitation of that bound for Bayesian regret.",
+        "page": 20,
+        "paper": "sellkepriceincentives",
+        "where": "Theorem 6.1, Remark 6.2, and Corollary 6.7 on p. 23"
+      },
+      {
+        "id": "FRL-543-E3",
+        "note": "A black-box reduction attains incentive compatibility and regret guarantees with prior-dependent sampling and slowdown constants. The bounds retain dependence on additional probability and gap parameters of the prior.",
+        "page": 20,
+        "paper": "mansourbicbandit",
+        "where": "Theorems 5.1–5.2, pp. 20–21"
+      }
+    ],
+    "related": [
+      "FRL-542"
+    ],
+    "revision": 1,
+    "setup": "Fix K≥2 Bernoulli arms whose means μᵢ are drawn independently from laws Pᵢ on [0,1]. Conditional on the means, rewards are independent. Let σ² be the minimum prior variance and assume it is positive. For every pair i ≠ j there is positive probability that μⱼ falls strictly below the prior mean of arm i. This version also excludes priors supported on {x,1} for any x strictly below one, following the restriction in the authors’ exploration criterion. The planner and agents share the product prior. Each round a fresh risk-neutral agent knows the round number and the recommendation protocol, sees only the recommended arm, and chooses an arm. The planner sees all preceding arms and rewards. A protocol is Bayesian incentive compatible if at every round, conditional on any recommendation with positive probability and on prior agents following recommendations, following the recommendation maximizes the current agent’s expected reward. Evaluate regret when agents follow recommendations. A sampling protocol chooses a finite deterministic horizon T₀ from the prior and must collect at least one reward from every arm almost surely by T₀.",
+    "status": "Open question",
+    "tex": "\\mathbb E\\!\\left[\\sum_{t=1}^{T_0}\\big(\\max_{i\\in[K]}\\mu_i-\\mu_{A_t}\\big)\\right]\\le C_K\\sigma^{-p_K}",
+    "title": "Can incentive-compatible exploration sample every arm at polynomial regret?",
+    "topic": "Learning theory",
+    "where": "Section 1, Open questions, second question, with Section 3 and Section 6.1",
+    "year": 2022
+  },
+  "source_versions": {
+    "mansourbicbandit": "2019-05-02",
+    "sellkepriceincentives": "2022-06-12"
+  },
+  "sources": {
+    "mansourbicbandit": {
+      "authors": [
+        "Yishay Mansour",
+        "Aleksandrs Slivkins",
+        "Vasilis Syrgkanis"
+      ],
+      "edition": "arXiv 1502.04147v7",
+      "pages": 46,
+      "sha256": "d991ccdc0f50d279eb3d5cb775da015d3f8de85c521c3fbbdbf9e6f78b7fa030",
+      "title": "Bayesian Incentive-Compatible Bandit Exploration",
+      "url": "https://arxiv.org/pdf/1502.04147v7",
+      "year": 2019
+    },
+    "sellkepriceincentives": {
+      "authors": [
+        "Mark Sellke",
+        "Aleksandrs Slivkins"
+      ],
+      "edition": "arXiv 2002.00558v6 · Operations Research 71(5), 2023",
+      "pages": 48,
+      "sha256": "9c601dffc41a51b8d29a9db69f0fbec5fbc6f8b0741d8337630faa8ff19d774a",
+      "title": "The Price of Incentivizing Exploration: A Characterization via Thompson Sampling and Sample Complexity",
+      "url": "https://arxiv.org/pdf/2002.00558v6",
+      "year": 2022
+    }
+  }
+}

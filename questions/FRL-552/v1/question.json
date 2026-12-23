@@ -1,0 +1,101 @@
+{
+  "edition": "2026.20",
+  "posed": "2026-09-05",
+  "question": {
+    "boundary": "This version specifies a worst-case comparison at a promised gap for all distinct pairs, using product welfare. Taking its geometric mean changes the regret. Ahmed and Ghasemi’s later Borda formulation scores an arm against a range of alternatives and removes the need to identify a separate reference arm for each user.",
+    "id": "FRL-552",
+    "lead": "A single duel can elicit comparisons from every user. Can a learner use those comparisons to find each user’s reference arm and maximize welfare without paying the full cost of two separate learning problems?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>T</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><mrow><mo fence=\"true\">[</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>π</mi></munder><mi>W</mi><mo stretchy=\"false\">(</mo><mi>π</mi><mo stretchy=\"false\">)</mo><mo>−</mo><mstyle displaystyle=\"false\" scriptlevel=\"0\"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy=\"false\">(</mo><mi>W</mi><mo stretchy=\"false\">(</mo><msub><mi>π</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo>+</mo><mi>W</mi><mo stretchy=\"false\">(</mo><msubsup><mi>π</mi><mi>t</mi><mo mathvariant=\"normal\">′</mo></msubsup><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo fence=\"true\">]</mo></mrow><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi mathvariant=\"normal\">Δ</mi><mo>=</mo><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mi>d</mi><mo separator=\"true\">,</mo><mi>i</mi><mo mathvariant=\"normal\">≠</mo><mi>j</mi></mrow></munder><mi mathvariant=\"normal\">∣</mi><msub><mi>P</mi><mi>d</mi></msub><mo stretchy=\"false\">(</mo><mi>i</mi><mo separator=\"true\">,</mo><mi>j</mi><mo stretchy=\"false\">)</mo><mo>−</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn><mi mathvariant=\"normal\">∣</mi></mrow><annotation encoding=\"application/x-tex\">R_T=\\sum_{t=1}^T\\left[\\max_\\pi W(\\pi)-\\tfrac12(W(\\pi_t)+W(\\pi_t^\\prime))\\right],\\quad\\Delta=\\min_{d,i\\ne j}|P_d(i,j)-1/2|</annotation></semantics></math>",
+    "meaning": "Given K ≥ 2, D ≥ 1, T and a promised gap floor Δ₀ in (0,1/2], what is the minimax expected regret up to logarithmic factors in K, D, T and 1/Δ₀? Minimize over algorithms and take the worst case over preference matrices with Δ ≥ Δ₀. The learner knows the floor and these dimensions but neither the gaps nor the winners. Is a separate cost of order KD/Δ₀² necessary in the regimes where it dominates the other learning terms and stays below the trivial bound T?",
+    "page": 9,
+    "paper": "ahmedfairduels",
+    "progress": [
+      {
+        "id": "FRL-552-E1",
+        "note": "For even K and D at least four, the lower bound scales as T to the two-thirds power times the cube root of min(K,D). Its class has no prescribed gap floor and allows arbitrarily small margins. It leaves the price of identifying winners at a fixed floor open.",
+        "page": 5,
+        "paper": "ahmedfairduels",
+        "where": "Theorem 4.1 and Appendix A.1"
+      },
+      {
+        "id": "FRL-552-E2",
+        "note": "Identifying the winners first and exploring the relevant comparisons afterwards gives an upper bound with leading terms Õ(K D/Δ² + D^{2/3} K^{1/3}|A*|^{1/3} T^{2/3}), where A* is the set of distinct user winners. The full bounds include tuning and optimization terms.",
+        "page": 7,
+        "paper": "ahmedfairduels",
+        "where": "Theorems 4.2 and 4.3, pp. 7–8"
+      },
+      {
+        "id": "FRL-552-E3",
+        "note": "The stochastic fair bandit also optimizes a product over users and obtains regret bounds by observing each user’s direct reward for the selected arm. Its protocol supplies the utility samples without having to learn reference arms.",
+        "page": 7,
+        "paper": "hossainfairbandits",
+        "where": "Theorem 3"
+      },
+      {
+        "id": "FRL-552-E4",
+        "note": "For direct vector rewards and geometric-mean welfare, the stochastic bandit guarantees and lower bound depend on a different normalization and information structure.",
+        "page": 5,
+        "paper": "zhangfairewards",
+        "where": "Theorems 3.1–3.2, pp. 5–6"
+      }
+    ],
+    "related": [
+      "FRL-518",
+      "FRL-256",
+      "FRL-539"
+    ],
+    "revision": 1,
+    "setup": "There are K arms and D users. Each user d has an unknown stationary comparison matrix P_d with P_d(i,j)+P_d(j,i)=1 and P_d(i,i)=1/2. User d has a unique Condorcet winner a*_d. From previous comparisons a learner chooses two distributions π_t and π′_t on the arms, draws one arm independently from each, and receives one labeled Bernoulli comparison per user for the chosen pair. The bits are sampled independently across users conditional on the pair, with fresh comparison noise each round. Define s_d(i)=2P_d(i,a*_d) and let W(π) be the product across users of their expected scores under π. The learner starts without the identities of the winners.",
+    "status": "Open question",
+    "tex": "R_T=\\sum_{t=1}^T\\left[\\max_\\pi W(\\pi)-\\tfrac12(W(\\pi_t)+W(\\pi_t^\\prime))\\right],\\quad\\Delta=\\min_{d,i\\ne j}|P_d(i,j)-1/2|",
+    "title": "How much regret does learning each user’s favorite cost in dueling bandits?",
+    "topic": "Learning theory",
+    "where": "Section 4.3, Regret Bound Gap",
+    "year": 2026
+  },
+  "source_versions": {
+    "ahmedfairduels": "2026-09-05",
+    "hossainfairbandits": "2021-12",
+    "zhangfairewards": "2024-12"
+  },
+  "sources": {
+    "ahmedfairduels": {
+      "authors": [
+        "Maheed H. Ahmed",
+        "Mahsa Ghasemi"
+      ],
+      "edition": "arXiv 2605.01961v3",
+      "pages": 26,
+      "sha256": "8a3b4733705e0ec76ee8b43d0ce9472edf04bba6b0dfc0a60c959ab4810ade48",
+      "title": "Multi-User Dueling Bandits: A Fair Approach using Nash Social Welfare",
+      "url": "https://arxiv.org/pdf/2605.01961v3",
+      "year": 2026
+    },
+    "hossainfairbandits": {
+      "authors": [
+        "Safwan Hossain",
+        "Evi Micha",
+        "Nisarg Shah"
+      ],
+      "edition": "NeurIPS 2021",
+      "pages": 13,
+      "sha256": "4b15d5a471f6ecfe6c79b69d24af47dd3bbab3bf2c4c285530d6df6d71f1bf68",
+      "title": "Fair Algorithms for Multi-Agent Multi-Armed Bandits",
+      "url": "https://papers.nips.cc/paper_files/paper/2021/file/c96ebeee051996333b6d70b2da6191b0-Paper.pdf",
+      "year": 2021
+    },
+    "zhangfairewards": {
+      "authors": [
+        "Mengxiao Zhang",
+        "Ramiro Deo-Campo Vuong",
+        "Haipeng Luo"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 30,
+      "sha256": "047afe46dd50c2ad77fd535f1a91bb82a516b1ce6633715b0adbb395a3afcd14",
+      "title": "No-Regret Learning for Fair Multi-Agent Social Welfare Optimization",
+      "url": "https://papers.neurips.cc/paper_files/paper/2024/file/6a183ab792c56627d4c9dc45c1f5a616-Paper-Conference.pdf",
+      "year": 2024
+    }
+  }
+}

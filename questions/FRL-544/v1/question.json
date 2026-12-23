@@ -1,0 +1,125 @@
+{
+  "context": {
+    "label": "Original formulation · December 2024 preprint, p. 34",
+    "url": "https://arxiv.org/pdf/2412.13109v1#page=34"
+  },
+  "edition": "2026.20",
+  "posed": "2024-12-17",
+  "question": {
+    "boundary": "The graph may be chosen to favor the controller. The intervention rate is an independent per-step probability, and the objective is the expected time from the worst starting vertex.",
+    "id": "FRL-544",
+    "lead": "Occasional choices can speed up a random walk. As the number of available neighbors grows, could a controller that acts on a vanishing fraction of steps still make exploration linear?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>ε</mi><mi>k</mi></msub><mo>→</mo><mn>0</mn><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi>T</mi><mo stretchy=\"false\">(</mo><msub><mi>G</mi><mi>k</mi></msub><mo separator=\"true\">,</mo><msub><mi>ε</mi><mi>k</mi></msub><mo stretchy=\"false\">)</mo><mo>=</mo><mi>O</mi><mo stretchy=\"false\">(</mo><msub><mi>n</mi><mi>k</mi></msub><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\varepsilon_k\\to0,\\qquad T(G_k,\\varepsilon_k)=O(n_k)</annotation></semantics></math>",
+    "meaning": "Do there exist such a sequence of graphs and such intervention probabilities? The vertex counts may tend to infinity along any subsequence. Any cover requires at least nₖ−1 moves.",
+    "page": 12,
+    "paper": "steering",
+    "progress": [
+      {
+        "id": "FRL-544-E1",
+        "note": "If the intervention probability times the squared logarithm of the degree tends to zero, then the optimal expected cover time grows faster than the number of vertices.",
+        "page": 4,
+        "paper": "steering",
+        "where": "Theorem 1.9"
+      },
+      {
+        "id": "FRL-544-E2",
+        "note": "Fixed positive intervention rates suffice on bounded-degree regular expanders. Neither the degree nor the intervention rate varies as required here.",
+        "page": 4,
+        "paper": "steering",
+        "where": "Theorem 1.6 and Corollary 1.7"
+      },
+      {
+        "id": "FRL-544-E3",
+        "note": "For fixed degree cap and fixed positive intervention probability, an adaptive strategy gives a near-linear worst-start expectation. The result leaves the linear bound at vanishing intervention probability unresolved.",
+        "page": 2,
+        "paper": "infrequent",
+        "where": "Theorem 3"
+      },
+      {
+        "id": "FRL-544-E4",
+        "note": "On graphs of maximum degree Δ, adaptive steering gives an expected time of order at most Δ n log³(n)/ε. This allows a superlinear exploration time.",
+        "page": 2,
+        "paper": "steerdegree",
+        "where": "Corollary 1.3"
+      },
+      {
+        "id": "FRL-544-E5",
+        "note": "With no interventions, covering any simple graph in a fixed linear number of steps has exponentially small probability.",
+        "page": 1,
+        "paper": "dubrofflinearcov",
+        "where": "Theorem 1.1"
+      }
+    ],
+    "related": [
+      "FRL-043",
+      "FRL-063",
+      "FRL-066",
+      "FRL-545"
+    ],
+    "revision": 1,
+    "setup": "Consider a sequence of finite, connected, simple regular graphs Gₖ. Write nₖ for the number of vertices and dₖ for their common degree. Both must tend to infinity. The walker knows the graph, start and full history. At each step, an independent coin gives it control with probability εₖ in (0,1). On those steps it chooses a neighbor. Otherwise it moves to a uniformly random neighbor. Let T(Gₖ,εₖ) be the maximum over starts of the minimum expected time to visit every vertex, optimizing over adaptive strategies.",
+    "status": "Open question",
+    "tex": "\\varepsilon_k\\to0,\\qquad T(G_k,\\varepsilon_k)=O(n_k)",
+    "title": "Can a vanishing amount of control make exploration linear?",
+    "topic": "Markov chains",
+    "where": "Section 4, Problem 4.5",
+    "year": 2024
+  },
+  "source_versions": {
+    "dubrofflinearcov": "2021-11-19",
+    "infrequent": "2026-05-18",
+    "steerdegree": "2026-07-27",
+    "steering": "2026-01"
+  },
+  "sources": {
+    "dubrofflinearcov": {
+      "authors": [
+        "Quentin Dubroff",
+        "Jeff Kahn"
+      ],
+      "edition": "arXiv 2109.01237v2",
+      "pages": 20,
+      "sha256": "a1aea78afa2a036212f60d6717aa437654eb78c1d679246b48052134f05724d2",
+      "title": "Linear cover time is exponentially unlikely",
+      "url": "https://arxiv.org/pdf/2109.01237v2",
+      "year": 2021
+    },
+    "infrequent": {
+      "authors": [
+        "Boris Bukh",
+        "Quentin Dubroff"
+      ],
+      "edition": "arXiv 2605.18712v1",
+      "pages": 15,
+      "sha256": "e36221193e5fd70f1eec6e3cb24ad232c440110f4ee5c6fd78d20dbd0a79dfc8",
+      "title": "Faster random walks via infrequent steering",
+      "url": "https://arxiv.org/pdf/2605.18712v1",
+      "year": 2026
+    },
+    "steerdegree": {
+      "authors": [
+        "Nathan Tung",
+        "Richard Ueltzen"
+      ],
+      "edition": "arXiv 2607.25016v1",
+      "pages": 8,
+      "sha256": "5fac5186d315cb130a2eb1035eda73362e0567c695d815894cd03df75cdaed3e",
+      "title": "On Efficient Graph Covers and Steered Random Walks",
+      "url": "https://arxiv.org/pdf/2607.25016v1",
+      "year": 2026
+    },
+    "steering": {
+      "authors": [
+        "Sam Olesker-Taylor",
+        "Thomas Sauerwald",
+        "John Sylvester"
+      ],
+      "edition": "SODA 2026 · Accepted manuscript",
+      "pages": 14,
+      "sha256": "c8487f0dfff0d1934e3b5946f681f47db70e82f64bbdd9505165a1da8244aa63",
+      "title": "Time-Biased Random Walks and Robustness of Expanders",
+      "url": "https://api.repository.cam.ac.uk/server/api/core/bitstreams/32740bdd-e2af-42e8-bf37-f5063283bc87/content",
+      "year": 2026
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "edition": "2026.20",
+  "posed": "2026-08-19",
+  "question": {
+    "boundary": "The assertion concerns an absent edge inserted at weight one and the same start before and after insertion. An identity for a different weight or for a maximum over starts addresses a different comparison.",
+    "id": "FRL-546",
+    "lead": "A new edge can help a random walk discover distant vertices or make it revisit familiar ones. Can those effects exactly cancel in the mean?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>C</mi><mo stretchy=\"false\">(</mo><mi>G</mi><mo>+</mo><mi>u</mi><mi>v</mi><mo separator=\"true\">,</mo><mi>s</mi><mo stretchy=\"false\">)</mo><mo mathvariant=\"normal\">≠</mo><mi>C</mi><mo stretchy=\"false\">(</mo><mi>G</mi><mo separator=\"true\">,</mo><mi>s</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">C(G+uv,s)\\ne C(G,s)</annotation></semantics></math>",
+    "meaning": "Is the expected cover time always different after the edge is added, for every such graph, nonedge and start s? The starting point may be u or v. Either direction of change is allowed.",
+    "page": 24,
+    "paper": "nonlocalcovertime",
+    "progress": [
+      {
+        "id": "FRL-546-E1",
+        "note": "An exact rational census rules out equality on connected simple graphs through seven vertices and on trees with eight or nine vertices.",
+        "page": 25,
+        "paper": "nonlocalcovertime",
+        "where": "Theorem 6.4"
+      },
+      {
+        "id": "FRL-546-E2",
+        "note": "The fixed-start response can have either sign even when marked neighborhoods and several scalar statistics agree across two graphs.",
+        "page": 2,
+        "paper": "nonlocalcovertime",
+        "where": "Theorem 1.1"
+      },
+      {
+        "id": "FRL-546-E3",
+        "note": "As a function of the new conductance, the change from a fixed start is rational and nonconstant. That still allows a zero at the prescribed conductance of one.",
+        "page": 17,
+        "paper": "nonlocalcovertime",
+        "where": "Theorem 4.3, pp. 17–18, and Corollary 4.6, p. 20"
+      },
+      {
+        "id": "FRL-546-E4",
+        "note": "Even deciding whether one fixed-start expectation crosses a supplied rational threshold is #P-hard under polynomial-time Turing reductions. Here the comparison value comes from inserting a single edge.",
+        "page": 2,
+        "paper": "computingcovertime",
+        "where": "Theorem 1"
+      }
+    ],
+    "related": [
+      "FRL-157",
+      "FRL-158",
+      "FRL-547"
+    ],
+    "revision": 1,
+    "setup": "Take a finite connected simple undirected graph G and distinct nonadjacent vertices u and v. Every edge has unit weight. From a starting vertex s, simple random walk chooses a neighbor uniformly at each step. Let C(G,s) be the expected number of steps until every vertex has been visited, counting s as visited at time zero. Insert one unit edge uv and compare the same walk rule on the two graphs.",
+    "status": "Conjecture",
+    "tex": "C(G+uv,s)\\ne C(G,s)",
+    "title": "Must a shortcut change the cover time from every starting point?",
+    "topic": "Markov chains",
+    "where": "Conjecture 6.2, equation (6.2)",
+    "year": 2026
+  },
+  "source_versions": {
+    "computingcovertime": "2026-11-03",
+    "nonlocalcovertime": "2026-08-19"
+  },
+  "sources": {
+    "computingcovertime": {
+      "authors": [
+        "Ryan Aghazadeh"
+      ],
+      "edition": "arXiv 2610.38998v2",
+      "pages": 24,
+      "sha256": "a08dc3369fdcea83b4b70aa83703357320e0b88dc644d3256d180c2f5162adb4",
+      "title": "How Hard Is It to Compute Cover Time?",
+      "url": "https://arxiv.org/pdf/2610.38998v2",
+      "year": 2026
+    },
+    "nonlocalcovertime": {
+      "authors": [
+        "Ian Meng Si"
+      ],
+      "edition": "arXiv 2608.27474v1",
+      "pages": 26,
+      "sha256": "3594ba52dd56641fcefe7216be28dcb39fed8a8fa3b029a872a683880f610bbb",
+      "title": "Nonlocality of Cover-Time Changes Under Edge Addition",
+      "url": "https://arxiv.org/pdf/2608.27474v1",
+      "year": 2026
+    }
+  }
+}

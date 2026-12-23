@@ -1,0 +1,106 @@
+{
+  "context": {
+    "label": "Earlier question on recovering the true representation · February 2026, p. 5",
+    "url": "https://arxiv.org/pdf/2602.11399v1#page=5"
+  },
+  "edition": "2026.20",
+  "posed": "2026-07-08",
+  "question": {
+    "boundary": "The July revision asks about stable convergence of the coupled update. This finite version specifies a discrete task set, normalized backward features, exact joint least squares and a preference for the closest minimizer. It leaves open how a sampled optimizer behaves and whether a limit would be optimal for every reward.",
+    "id": "FRL-527",
+    "lead": "The same features predict which states a policy will visit and determine how it acts. Can the prediction and the policy settle together, even with an exact model and exact regression?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mo stretchy=\"false\">(</mo><msub><mi>F</mi><mi>k</mi></msub><mo separator=\"true\">,</mo><msub><mi>B</mi><mi>k</mi></msub><mo stretchy=\"false\">)</mo><mo>⟶</mo><mo stretchy=\"false\">(</mo><msub><mi>F</mi><mi mathvariant=\"normal\">∞</mi></msub><mo separator=\"true\">,</mo><msub><mi>B</mi><mi mathvariant=\"normal\">∞</mi></msub><mo stretchy=\"false\">)</mo><mspace width=\"1em\"/><mtext>with</mtext><mspace width=\"1em\"/><mo stretchy=\"false\">(</mo><msub><mi>F</mi><mi mathvariant=\"normal\">∞</mi></msub><mo separator=\"true\">,</mo><msub><mi>B</mi><mi mathvariant=\"normal\">∞</mi></msub><mo stretchy=\"false\">)</mo><mo>∈</mo><mi mathvariant=\"script\">R</mi><mo stretchy=\"false\">(</mo><msub><mi>F</mi><mi mathvariant=\"normal\">∞</mi></msub><mo separator=\"true\">,</mo><msub><mi>B</mi><mi mathvariant=\"normal\">∞</mi></msub><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">(F_k,B_k)\\longrightarrow(F_\\infty,B_\\infty)\\quad\\text{with}\\quad(F_\\infty,B_\\infty)\\in\\mathcal{R}(F_\\infty,B_\\infty)</annotation></semantics></math>",
+    "meaning": "For every such instance, initialization and sequence of allowed refits, do the factors converge to a pair fixed by the rule? Here ℛ(F,B) contains all next pairs permitted by that rule. A limit of the products alone would leave the action choice for a given task undetermined.",
+    "page": 6,
+    "paper": "zhengfb",
+    "progress": [
+      {
+        "id": "FRL-527-E1",
+        "note": "For a fixed task vector, two factorizations of the same prediction can select different actions and yield different targets. A contraction argument based on the product alone cannot cover both.",
+        "page": 6,
+        "paper": "zhengfb",
+        "where": "Proposition 3 and Appendix C.5, pp. 27–28"
+      },
+      {
+        "id": "FRL-527-E2",
+        "note": "One-step forward–backward learning uses a fixed behavior policy in the target. The prediction then has no effect on which policy supplies the next action.",
+        "page": 28,
+        "paper": "zhengfb",
+        "where": "Section 4.1, p. 6, and Appendix C.6"
+      },
+      {
+        "id": "FRL-527-E3",
+        "note": "The overparameterized stationary-point analysis gives consistency conditions and describes the case of a fixed backward feature map. These statements leave the convergence of the refit iterates open.",
+        "page": 22,
+        "paper": "touatifborig",
+        "where": "Theorems 13–14, Appendix B.1–B.2"
+      },
+      {
+        "id": "FRL-527-E4",
+        "note": "For successor-state prediction under a fixed policy, Proposition 35 characterizes the tabular forward-on-F, backward-on-B stationary representations in terms of truncated SVDs. Theorem 41 relates a symmetric transition case to Bellman–Newton updates.",
+        "page": 89,
+        "paper": "bliersuccessorstates",
+        "where": "Proposition 35, Appendix E, and Theorem 41 on p. 94"
+      }
+    ],
+    "related": [
+      "FRL-453",
+      "FRL-454",
+      "FRL-276",
+      "FRL-528"
+    ],
+    "revision": 1,
+    "setup": "Let X be the state–action pairs of a finite discounted MDP with transition law P, discount γ in (0,1) and a fixed order on actions. Fix positive probability weights d and ρ on X, a positive dimension r smaller than |X|, and a finite nonempty set Z of r-dimensional task vectors with positive weights q summing to one. Starting from any admissible pair, maintain r-dimensional vectors F(x,z) and B(y) subject to Σᵧ ρ(y)B(y)B(y)ᵀ=I. At iteration k let πₖ(s,z) be the first action maximizing Fₖ((s,a),z)ᵀz. The current prediction is Gₖ(x,z,y)=Fₖ(x,z)ᵀBₖ(y). Set Hₖ(x,z,y)=(1−γ)1{x=y}/ρ(y)+γ E[Gₖ((s′,πₖ(s′,z)),z,y) | x], where s′ is sampled from P given x. Jointly refit F and B over all admissible tables to minimize the mean square of F(x,z)ᵀB(y)−Hₖ(x,z,y) under independent weights d(x), q(z), ρ(y). Among global minimizers choose one minimizing the sum of squared changes in all entries of F and B. Allow any remaining tie.",
+    "status": "Open question",
+    "tex": "(F_k,B_k)\\longrightarrow(F_\\infty,B_\\infty)\\quad\\text{with}\\quad(F_\\infty,B_\\infty)\\in\\mathcal{R}(F_\\infty,B_\\infty)",
+    "title": "Do forward–backward representations converge under exact refitting?",
+    "topic": "Successor representations",
+    "where": "Section 3.3, Definition 1 and discussion after Proposition 3, with Equations (5)–(6) on pp. 4–5",
+    "year": 2026
+  },
+  "source_versions": {
+    "bliersuccessorstates": "2021-01-18",
+    "touatifborig": "2021-10-11",
+    "zhengfb": "2026-07-08"
+  },
+  "sources": {
+    "bliersuccessorstates": {
+      "authors": [
+        "Léonard Blier",
+        "Corentin Tallec",
+        "Yann Ollivier"
+      ],
+      "edition": "arXiv 2101.07123v1",
+      "pages": 106,
+      "sha256": "826296069d49316ce7495edfdfd29658d9b7c76ea9d195acf3c16750f5521673",
+      "title": "Learning Successor States and Goal-Dependent Values: A Mathematical Viewpoint",
+      "url": "https://arxiv.org/pdf/2101.07123v1",
+      "year": 2021
+    },
+    "touatifborig": {
+      "authors": [
+        "Ahmed Touati",
+        "Yann Ollivier"
+      ],
+      "edition": "arXiv 2103.07945v3",
+      "pages": 45,
+      "sha256": "067562d59d7038431e073224bda90264fce5fed3d9b1f66544af01bdefee1270",
+      "title": "Learning One Representation to Optimize All Rewards",
+      "url": "https://arxiv.org/pdf/2103.07945v3",
+      "year": 2021
+    },
+    "zhengfb": {
+      "authors": [
+        "Chongyi Zheng",
+        "Royina Karegoudra Jayanth",
+        "Benjamin Eysenbach"
+      ],
+      "edition": "arXiv 2602.11399v2",
+      "pages": 43,
+      "sha256": "5b4c6e5580e9d2f4f38e723d70edacaf958b385a6511a58366a37f2ab70465b1",
+      "title": "Can We Really Learn One Representation to Optimize All Rewards?",
+      "url": "https://arxiv.org/pdf/2602.11399v2",
+      "year": 2026
+    }
+  }
+}

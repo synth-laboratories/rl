@@ -1,0 +1,129 @@
+{
+  "context": {
+    "label": "Original formulation · October 2025 preprint, p. 14",
+    "url": "https://arxiv.org/pdf/2510.24700v1#page=14"
+  },
+  "edition": "2026.20",
+  "posed": "2025-10-28",
+  "question": {
+    "boundary": "This version tests the authors’ question for bounded latent rewards and a finite class under Bradley–Terry comparisons. The dimension evaluates each earlier pair at its own context as in Definition 3 of Wang, Hong and Wang. The reference can put arbitrarily little mass on a good action. The formulation for unrestricted preference games has a different objective.",
+    "id": "FRL-534",
+    "lead": "Under Bradley–Terry feedback a greedy learner can fit a reward model and sample comparisons against a fixed reference. Its logarithmic-in-rounds regret bound grows exponentially as the KL penalty weakens.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">g</mi></mrow><mrow><mi mathvariant=\"normal\">B</mi><mi mathvariant=\"normal\">T</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>f</mi><mo stretchy=\"false\">(</mo><mi>η</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi>d</mi><mo>+</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>N</mi><mi>T</mi><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi>log</mi><mo>⁡</mo><mi>f</mi><mo stretchy=\"false\">(</mo><mi>η</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>o</mi><mo stretchy=\"false\">(</mo><mi>η</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\mathrm{Reg}_{\\rm BT}(T)\\le f(\\eta)\\bigl(d+\\log(1/\\delta)\\bigr)\\log(NT/\\delta),\\quad \\log f(\\eta)=o(\\eta)</annotation></semantics></math>",
+    "meaning": "Does a single positive function f on the positive reals with the stated growth as η tends to infinity give this bound with probability at least 1−δ for every positive η, T ≥ 2, δ in (0,1), realizable instance and full-support reference? Require that probability for each measurable history-based rule for selecting a maximizing fit. The event may depend on the rule.",
+    "page": 21,
+    "paper": "greedypreferencewu",
+    "progress": [
+      {
+        "id": "FRL-534-E1",
+        "note": "The greedy fixed-reference procedure has logarithmic regret times a comparison dimension. The explicit dependence on the inverse penalty is of order η exp(2η).",
+        "page": 6,
+        "paper": "greedypreferencewu",
+        "where": "Definition 4 and Theorem 2, with explicit dependence in Appendix D.2, p. 31"
+      },
+      {
+        "id": "FRL-534-E2",
+        "note": "A second bound replaces dimension dependence with another logarithm in the number of rounds while keeping η exp(2η). The presented initialization uses a chosen reward fit in the first round.",
+        "page": 12,
+        "paper": "greedypreferencewang",
+        "where": "Theorem 3 and Algorithm 2 on p. 10"
+      },
+      {
+        "id": "FRL-534-E3",
+        "note": "BT-UCB gets a bound at most linear in η up to logarithms and class complexity by choosing the second action using comparison uncertainty.",
+        "page": 12,
+        "paper": "greedypreferencewang",
+        "where": "Corollary 3 and Appendix D.2.3, Eq. (36), p. 34"
+      },
+      {
+        "id": "FRL-534-E4",
+        "note": "A related greedy algorithm for generalized bilinear preferences has a bound linear in η up to logs and problem parameters for regularized best-response regret. Its second-action policy must meet a quantitative feature-coverage condition.",
+        "page": 8,
+        "paper": "leecoverage",
+        "where": "Theorem 4.2 and Assumption 4.1 on p. 7"
+      },
+      {
+        "id": "FRL-534-E5",
+        "note": "Iterative Nash preference optimization can require exponentially many comparisons for a general preference game. The update rule, preference model and equilibrium criterion differ from the latent-reward problem here.",
+        "page": 6,
+        "paper": "preferencenan",
+        "where": "Proposition 3.2, with the hard instance on p. 28"
+      }
+    ],
+    "related": [
+      "FRL-070"
+    ],
+    "revision": 1,
+    "setup": "Contexts are drawn independently from a fixed law. The action set is finite and the known reference policy has full support at every context. A supplied finite reward class R of size N contains the true reward r⋆ and all rewards take values in [0,1]. A comparison at context x between actions a and b has Bernoulli win probability σ(r⋆(x,a)−r⋆(x,b)), where σ is the logistic function. In round 1 both actions are sampled independently from the reference. Thereafter the learner fits any maximum-likelihood reward in R from past comparisons and samples the first action from the Gibbs policy given by exponentially tilting the reference with η times the fitted reward. It continues to sample the second action independently from the reference. The true value of a policy is its mean latent reward minus 1/η times its mean KL divergence to the reference. Regret sums the differences in this true value between the Gibbs policy for r⋆ and each deployed first policy. For each sequence of T comparison triples (xᵢ,aᵢ,bᵢ) and r,r′ in R, put h=r−r′ and gᵢ=h(xᵢ,aᵢ)−h(xᵢ,bᵢ). At round t take wₜ to be the supremum over r,r′ of |gₜ| divided by √(1+Σ gᵢ²), where the sum ranges over i strictly before t. The dimension d is the supremum over sequences of the sum of min(1,wₜ²) over all rounds.",
+    "status": "Open question",
+    "tex": "\\mathrm{Reg}_{\\rm BT}(T)\\le f(\\eta)\\bigl(d+\\log(1/\\delta)\\bigr)\\log(NT/\\delta),\\quad \\log f(\\eta)=o(\\eta)",
+    "title": "Can greedy Bradley–Terry learning avoid an exponential regret factor?",
+    "topic": "Learning theory",
+    "where": "Appendix A.2, first direction, with Theorem 2 on p. 6 and Remark 1 on p. 31",
+    "year": 2025
+  },
+  "source_versions": {
+    "greedypreferencewang": "2026-09-20",
+    "greedypreferencewu": "2025-12",
+    "leecoverage": "2026-06-16",
+    "preferencenan": "2026-10-23"
+  },
+  "sources": {
+    "greedypreferencewang": {
+      "authors": [
+        "Zichen Wang",
+        "Haoyang Hong",
+        "Huazheng Wang"
+      ],
+      "edition": "arXiv 2609.13564v2",
+      "pages": 37,
+      "sha256": "df9af5418fadcbefcbbb6f3ee5c71298a894131b8ce20b9d5ec958e39609ba3d",
+      "title": "When Greedy Sampling Explores: KL-Regularized Contextual Bandits without Eluder-Dimension Dependence",
+      "url": "https://arxiv.org/pdf/2609.13564v2",
+      "year": 2026
+    },
+    "greedypreferencewu": {
+      "authors": [
+        "Di Wu",
+        "Chengshuai Shi",
+        "Jing Yang",
+        "Cong Shen"
+      ],
+      "edition": "NeurIPS 2025",
+      "pages": 35,
+      "sha256": "6f350668d50a7734535080ff5b7c4f05ae9ca5adf8aeaa29bbe2ee0c2124f259",
+      "title": "Greedy Sampling Is Provably Efficient for RLHF",
+      "url": "https://papers.neurips.cc/paper_files/paper/2025/file/9b8b97be7dc3364562a576701599822f-Paper-Conference.pdf",
+      "year": 2025
+    },
+    "leecoverage": {
+      "authors": [
+        "Junghyun Lee",
+        "Minju Hong",
+        "Kwang-Sung Jun",
+        "Chulhee Yun",
+        "Se-Young Yun"
+      ],
+      "edition": "arXiv 2602.23116v3",
+      "pages": 48,
+      "sha256": "f7078310f083f415835cfc7f39b827cdbc5848768d7a1c429427b6fa626afb12",
+      "title": "Provably Efficient Regularized Online RLHF with Generalized Bilinear Preferences",
+      "url": "https://arxiv.org/pdf/2602.23116v3",
+      "year": 2026
+    },
+    "preferencenan": {
+      "authors": [
+        "Tianlong Nan",
+        "Xiaopeng Li",
+        "Christian Kroer",
+        "Tianyi Lin"
+      ],
+      "edition": "arXiv 2606.01382v3",
+      "pages": 59,
+      "sha256": "622d61b371109f71724fb822a9bc312efdeeb14b796770178ef142672780cf8b",
+      "title": "Efficient Exploration for Iterative Nash Preference Optimization",
+      "url": "https://arxiv.org/pdf/2606.01382v3",
+      "year": 2026
+    }
+  }
+}

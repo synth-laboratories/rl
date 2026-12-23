@@ -1,0 +1,119 @@
+{
+  "context": {
+    "label": "Original multi-arm conjecture in the January 2024 revision, p. 14",
+    "url": "https://arxiv.org/pdf/2112.06363v15#page=14"
+  },
+  "edition": "2026.20",
+  "posed": "2024-01-31",
+  "question": {
+    "boundary": "The target is exact attainment by a single prior for the running cumulative loss in the Gaussian diffusion model. The supporting vectors and weights may depend on K and the variance vector. Neither a prescribed number of atoms nor independence among coordinates of the prior is imposed.",
+    "id": "FRL-541",
+    "lead": "A least-favorable prior says which hidden reward means make a Bayesian bandit hardest to learn. Can finitely many such mean vectors already attain the worst risk in the diffusion limit?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><mtext> </mtext><msub><mi>m</mi><mo>∗</mo></msub><mo>∈</mo><msub><mi mathvariant=\"script\">P</mi><mrow><mi mathvariant=\"normal\">f</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">n</mi></mrow></msub><mo stretchy=\"false\">(</mo><msup><mi mathvariant=\"double-struck\">R</mi><mi>K</mi></msup><mo stretchy=\"false\">)</mo><mo>:</mo><mspace width=\"2em\"/><msup><mi>V</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mn>0</mn><mo separator=\"true\">;</mo><msub><mi>m</mi><mo>∗</mo></msub><mo stretchy=\"false\">)</mo><mo>=</mo><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>m</mi><mo>∈</mo><msub><mi mathvariant=\"script\">P</mi><mi>c</mi></msub><mo stretchy=\"false\">(</mo><msup><mi mathvariant=\"double-struck\">R</mi><mi>K</mi></msup><mo stretchy=\"false\">)</mo></mrow></munder><msup><mi>V</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mn>0</mn><mo separator=\"true\">;</mo><mi>m</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\exists\\,m_*\\in\\mathcal P_{\\mathrm{fin}}(\\mathbb R^K):\\qquad V^*(0;m_*)=\\sup_{m\\in\\mathcal P_c(\\mathbb R^K)}V^*(0;m)</annotation></semantics></math>",
+    "meaning": "For every such K and variance vector, does a finitely supported prior attain the supremum over all compactly supported priors? Here the subscript fin denotes finite support and c denotes compact support. The source conjectures discreteness. This formulation takes the support to be discrete in the topological sense and compact as in the Gaussian comparison in equation (5.8). A compact discrete support is finite. A countably atomic law with an accumulation point would fall outside this formulation.",
+    "page": 14,
+    "paper": "localbanditbayes",
+    "progress": [
+      {
+        "id": "FRL-541-E1",
+        "note": "For a specified prior under the stated regularity conditions, the finite Gaussian bandit Bayes risk converges to the viscosity solution. This characterizes policy optimization for a fixed prior.",
+        "page": 61,
+        "paper": "localbanditbayes",
+        "where": "Appendix G.1, Theorem 7, and equation (2.7), pp. 9–10"
+      },
+      {
+        "id": "FRL-541-E2",
+        "note": "For three equal-noise Gaussian arms, a numerical study of 20 batches assumes a symmetric three-point law on centered mean differences. It tests the resulting rule without proving exact attainment in the diffusion limit.",
+        "page": 14,
+        "paper": "kolnogorovgaussmulti",
+        "where": "Section 6, pp. 14–15 (journal pp. 163–164)"
+      },
+      {
+        "id": "FRL-541-E3",
+        "note": "For a single unknown arm and a known zero alternative, numerical optimization suggests two prior atoms. The comparison over compactly supported priors in Appendix C concerns the value of a supremum.",
+        "page": 14,
+        "paper": "localbanditbayes",
+        "where": "Section 2.4, one-armed Gaussian experiment and Appendix C equation (C.1) on p. 39"
+      },
+      {
+        "id": "FRL-541-E4",
+        "note": "With two arms, local minimax best-arm identification has a symmetric two-point least-favorable prior. Its loss is the final recommendation gap.",
+        "page": 8,
+        "paper": "adusumillineyman",
+        "where": "Theorem 1"
+      },
+      {
+        "id": "FRL-541-E5",
+        "note": "Sequential Gaussian games characterize the asymptotic minimax value for fixed-budget best-arm identification with multiple arms. That objective also measures final recommendation loss.",
+        "page": 17,
+        "paper": "katominimaxbayes",
+        "where": "Theorems 6.1–6.2, p. 17, and Corollary 6.3, p. 18"
+      }
+    ],
+    "related": [
+      "FRL-336",
+      "FRL-450",
+      "FRL-484"
+    ],
+    "revision": 1,
+    "setup": "Fix K ≥ 3 and known positive reward variances. Draw a local mean vector μ in K dimensions from a compactly supported Borel probability law m. In an n-round experiment each pull of arm i gives an independent Gaussian reward with mean μᵢ/√n and the specified variance of arm i, conditional on μ. A policy knows m, n and the variances. It can randomize using past observations. The comparator always plays an arm with highest true mean. Let V*(0,m) be the optimal Bayes risk for cumulative regret in the limiting diffusion experiment. Use the value in equation (2.7) at zero time, zero observations and zero cumulative rewards. The discrete experiment uses expected cumulative regret divided by √n.",
+    "status": "Conjecture",
+    "tex": "\\exists\\,m_*\\in\\mathcal P_{\\mathrm{fin}}(\\mathbb R^K):\\qquad V^*(0;m_*)=\\sup_{m\\in\\mathcal P_c(\\mathbb R^K)}V^*(0;m)",
+    "title": "Can a finite prior be least favorable for three or more Gaussian arms?",
+    "topic": "Learning theory",
+    "where": "Section 2.4, final paragraph following equations (2.9)–(2.10), with the Gaussian model in Section 2 and Appendix G.1",
+    "year": 2024
+  },
+  "source_versions": {
+    "adusumillineyman": "2022-08-25",
+    "katominimaxbayes": "2026-07-25",
+    "kolnogorovgaussmulti": "2025-06-26",
+    "localbanditbayes": "2025-05-03"
+  },
+  "sources": {
+    "adusumillineyman": {
+      "authors": [
+        "Karun Adusumilli"
+      ],
+      "edition": "arXiv 2204.05527v7",
+      "pages": 14,
+      "sha256": "755f007e7692da1087b41272ffd4b6fa7fa618b0d34ab8146348ea20b8b91369",
+      "title": "Neyman allocation is minimax optimal for best arm identification with two arms",
+      "url": "https://arxiv.org/pdf/2204.05527v7",
+      "year": 2022
+    },
+    "katominimaxbayes": {
+      "authors": [
+        "Masahiro Kato"
+      ],
+      "edition": "arXiv 2506.24007v6",
+      "pages": 123,
+      "sha256": "3bccc8c318bd24c4c17b8ceb4e3ecba690634275e7575d506429ae7b18b53010",
+      "title": "Minimax and Bayes Optimal Best-Arm Identification",
+      "url": "https://arxiv.org/pdf/2506.24007v6",
+      "year": 2026
+    },
+    "kolnogorovgaussmulti": {
+      "authors": [
+        "A. V. Kolnogorov"
+      ],
+      "edition": "Trudy Instituta Matematiki i Mekhaniki UrO RAN 31(3) · Russian edition",
+      "pages": 17,
+      "sha256": "82ceae39bde5db6885fe8e694c31df38a2bd73ba8496011a1eb45f42346eb189",
+      "title": "Minimax Approach to the Gaussian Multi-Armed Bandit",
+      "url": "https://m.mathnet.ru/php/getFT.phtml?jrnid=timm&paperid=2202&what=fullt&option_lang=rus",
+      "year": 2025
+    },
+    "localbanditbayes": {
+      "authors": [
+        "Karun Adusumilli"
+      ],
+      "edition": "arXiv 2112.06363v16",
+      "pages": 70,
+      "sha256": "252777baea43aa0e2de1a1b8e79254b16c07e809d7ddb469de2016b55bad3eb1",
+      "title": "Risk and Optimal Policies in Bandit Experiments",
+      "url": "https://arxiv.org/pdf/2112.06363v16",
+      "year": 2025
+    }
+  }
+}

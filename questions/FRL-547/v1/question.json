@@ -1,0 +1,99 @@
+{
+  "edition": "2026.20",
+  "posed": "2026-08-19",
+  "question": {
+    "boundary": "The two maxima may use different starting vertices. The conjecture concerns a single edge of unit weight.",
+    "id": "FRL-547",
+    "lead": "Adding a shortcut can change which vertex is hardest to start from. Can the worst expected time stay exactly the same?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>C</mi><mi>max</mi><mo>⁡</mo></msub><mo stretchy=\"false\">(</mo><mi>G</mi><mo>+</mo><mi>u</mi><mi>v</mi><mo stretchy=\"false\">)</mo><mo mathvariant=\"normal\">≠</mo><msub><mi>C</mi><mi>max</mi><mo>⁡</mo></msub><mo stretchy=\"false\">(</mo><mi>G</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">C_{\\max}(G+uv)\\ne C_{\\max}(G)</annotation></semantics></math>",
+    "meaning": "Does the inequality hold for every such graph and nonedge? The conjecture allows both increases and decreases in the maximum expected cover time.",
+    "page": 24,
+    "paper": "nonlocalcovertime",
+    "progress": [
+      {
+        "id": "FRL-547-E1",
+        "note": "An exact rational census rules out equality on connected simple graphs through seven vertices and on trees with eight or nine vertices.",
+        "page": 25,
+        "paper": "nonlocalcovertime",
+        "where": "Theorem 6.4"
+      },
+      {
+        "id": "FRL-547-E2",
+        "note": "The exact worst-start comparison allows the maximizing vertex to move. Small examples show that the maximum can move while the value increases or decreases.",
+        "page": 24,
+        "paper": "nonlocalcovertime",
+        "where": "Lemma 6.1 and subsequent examples"
+      },
+      {
+        "id": "FRL-547-E3",
+        "note": "After one edge insertion, the new worst-start expectation is at most four times the old one. This upper bound permits equality.",
+        "page": 4,
+        "paper": "covertimeevolution",
+        "where": "Proposition 1.4"
+      },
+      {
+        "id": "FRL-547-E4",
+        "note": "Comparing a single worst-start cover time to an input rational threshold is #P-hard under polynomial-time Turing reductions. The threshold here is supplied as input, without a one-edge comparison graph.",
+        "page": 2,
+        "paper": "computingcovertime",
+        "where": "Theorem 2"
+      }
+    ],
+    "related": [
+      "FRL-157",
+      "FRL-158",
+      "FRL-546"
+    ],
+    "revision": 1,
+    "setup": "Take a finite connected simple undirected graph G and distinct nonadjacent vertices u and v. Every edge has unit weight. From a starting vertex s, simple random walk chooses a neighbor uniformly at each step. Let C(G,s) be the expected number of steps until every vertex has been visited, counting s as visited at time zero. Insert one unit edge uv and compare the same walk rule on the two graphs. Put C_max(G) = max_s C(G,s), taking the maximum anew in each graph.",
+    "status": "Conjecture",
+    "tex": "C_{\\max}(G+uv)\\ne C_{\\max}(G)",
+    "title": "Must a shortcut change the worst-case cover time?",
+    "topic": "Markov chains",
+    "where": "Conjecture 6.3, equation (6.3)",
+    "year": 2026
+  },
+  "source_versions": {
+    "computingcovertime": "2026-11-03",
+    "covertimeevolution": "2010-08-17",
+    "nonlocalcovertime": "2026-08-19"
+  },
+  "sources": {
+    "computingcovertime": {
+      "authors": [
+        "Ryan Aghazadeh"
+      ],
+      "edition": "arXiv 2610.38998v2",
+      "pages": 24,
+      "sha256": "a08dc3369fdcea83b4b70aa83703357320e0b88dc644d3256d180c2f5162adb4",
+      "title": "How Hard Is It to Compute Cover Time?",
+      "url": "https://arxiv.org/pdf/2610.38998v2",
+      "year": 2026
+    },
+    "covertimeevolution": {
+      "authors": [
+        "Martin T. Barlow",
+        "Jian Ding",
+        "Asaf Nachmias",
+        "Yuval Peres"
+      ],
+      "edition": "arXiv 1001.0609v2",
+      "pages": 15,
+      "sha256": "807d606dba8ded113b9922e04874255f2648500568faa9cc63fa7b9c2651050a",
+      "title": "The evolution of the cover time",
+      "url": "https://arxiv.org/pdf/1001.0609v2",
+      "year": 2010
+    },
+    "nonlocalcovertime": {
+      "authors": [
+        "Ian Meng Si"
+      ],
+      "edition": "arXiv 2608.27474v1",
+      "pages": 26,
+      "sha256": "3594ba52dd56641fcefe7216be28dcb39fed8a8fa3b029a872a683880f610bbb",
+      "title": "Nonlocality of Cover-Time Changes Under Edge Addition",
+      "url": "https://arxiv.org/pdf/2608.27474v1",
+      "year": 2026
+    }
+  }
+}

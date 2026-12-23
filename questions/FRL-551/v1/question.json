@@ -1,0 +1,74 @@
+{
+  "edition": "2026.20",
+  "posed": "2026-12-20",
+  "question": {
+    "boundary": "The question concerns the interior of one odd-sized cluster and uses the strict separation benchmark throughout. The centered lattice serves as a limiting placement. The result would determine the fine-scale profile for this example.",
+    "id": "FRL-551",
+    "lead": "In a multiplayer bandit with proximity collisions, the value of sampling a location depends on where everyone else can play. For a one-dimensional tent reward, is the cost of using an interior location exactly its distance from the optimal lattice times the reward slope?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi mathvariant=\"normal\">Δ</mi><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">j</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>L</mi><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mi>j</mi><mo>∈</mo><mo stretchy=\"false\">{</mo><mo>−</mo><mi>m</mi><mo separator=\"true\">,</mo><mo>…</mo><mo separator=\"true\">,</mo><mi>m</mi><mo stretchy=\"false\">}</mo></mrow></munder><mi mathvariant=\"normal\">∣</mi><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>0</mn></msub><mo>−</mo><mi>j</mi><mi>ρ</mi><mi mathvariant=\"normal\">∣</mi><mspace width=\"1em\"/><mtext>if </mtext><mi mathvariant=\"normal\">∣</mi><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>0</mn></msub><mi mathvariant=\"normal\">∣</mi><mo>&lt;</mo><mo stretchy=\"false\">(</mo><mi>m</mi><mo>+</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn><mo stretchy=\"false\">)</mo><mi>ρ</mi></mrow><annotation encoding=\"application/x-tex\">\\Delta_{\\mathrm{proj}}(x)=L\\min_{j\\in\\{-m,\\ldots,m\\}}|x-x_0-j\\rho|\\quad\\text{if }|x-x_0|&lt;(m+1/2)\\rho</annotation></semantics></math>",
+    "meaning": "Does the stated equality hold for every interior point and every admissible m, L, and ρ? The minimum gives the distance from x to the nearest location in the centered lattice. The authors prove the upper bound in this region. The matching lower bound must account for arbitrary strict placements whose coordinates approach x.",
+    "page": 23,
+    "paper": "proximitybandits",
+    "progress": [
+      {
+        "id": "FRL-551-E1",
+        "note": "The supremum is N−Lρm(m+1). A translated lattice approached by strict placements gives an upper bound on the infimum defining the gap. Equality would require the matching lower bound.",
+        "page": 22,
+        "paper": "proximitybandits",
+        "where": "Example C.6, Benchmark and Points inside the cluster (starting on p. 21)"
+      },
+      {
+        "id": "FRL-551-E2",
+        "note": "Deleting the forced location gives the lower bound OPT for N agents minus OPT for N−1 agents minus μ(x). This bound can vanish at interior locations a positive distance from the lattice.",
+        "page": 21,
+        "paper": "proximitybandits",
+        "where": "Lemma C.3, marginal-value lower bound (starts on p. 20)"
+      },
+      {
+        "id": "FRL-551-E3",
+        "note": "For points within the support of one of N isolated tent peaks, the projected gap equals the slope times the distance to that peak. The proof uses the independent spacing of the support regions.",
+        "page": 21,
+        "paper": "proximitybandits",
+        "where": "Example C.5, N isolated sites"
+      },
+      {
+        "id": "FRL-551-E4",
+        "note": "Under the placement solver and movement assumptions of ConfigZoom, equality would bound the fine-scale covering number in this example. For sufficiently large horizons that would yield a regret upper bound of order √T up to logarithms.",
+        "page": 5,
+        "paper": "proximitybandits",
+        "where": "Theorem 5.2 and Definition 5.1"
+      }
+    ],
+    "related": [
+      "FRL-472",
+      "FRL-474",
+      "FRL-475"
+    ],
+    "revision": 1,
+    "setup": "Set x₀=1/2 and N=2m+1 for an integer m≥1. Choose positive L and ρ such that Nρ≤min{1/(4L),1/4}. Set μ(z)=max{0,1−L|z−x₀|} on [0,1]. A placement X=(x₁,…,x_N) of N agents is strict if all pairwise distances exceed ρ. Its value is F(X)=∑ᵢμ(xᵢ), and OPT is the supremum of F over strict placements. For ε≥0, let Pε be the closure in [0,1] of all locations appearing in a strict placement of value at least OPT−ε. Define Δproj(x)=inf{ε≥0:x∈Pε}.",
+    "status": "Open question",
+    "tex": "\\Delta_{\\mathrm{proj}}(x)=L\\min_{j\\in\\{-m,\\ldots,m\\}}|x-x_0-j\\rho|\\quad\\text{if }|x-x_0|<(m+1/2)\\rho",
+    "title": "What does one fixed location cost in a tightly packed bandit?",
+    "topic": "Exploration",
+    "where": "Appendix C, Example C.6, final paragraph of Profile and rates (setup pp. 21–22)",
+    "year": 2026
+  },
+  "source_versions": {
+    "proximitybandits": "2026-12-20"
+  },
+  "sources": {
+    "proximitybandits": {
+      "authors": [
+        "Amit Kiran Rege",
+        "Sourav Chakraborty",
+        "Lijun Chen"
+      ],
+      "edition": "arXiv 2612.32709v1",
+      "pages": 44,
+      "sha256": "e9494681857ef03b4a91c442b90a0e971b3c4d72a972456d2c7849280620bf8d",
+      "title": "Decentralized Lipschitz Bandits with Proximity Collisions",
+      "url": "https://arxiv.org/pdf/2612.32709v1",
+      "year": 2026
+    }
+  }
+}

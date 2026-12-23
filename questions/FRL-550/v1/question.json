@@ -1,0 +1,116 @@
+{
+  "edition": "2026.20",
+  "posed": "2018-07",
+  "question": {
+    "boundary": "The learner sees the labels generated along a continuing trajectory. A simulator that samples next labels from a fixed mixture of states within each group provides different data. The approximation scale and deterministic tie rule specify this version of the question.",
+    "id": "FRL-550",
+    "lead": "A state partition can keep optimal action values nearly unchanged while hiding transition differences within each group. Does Delayed Q-learning still learn efficiently when it sees only the group labels?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∣</mi><mo stretchy=\"false\">{</mo><mi>t</mi><mo>≥</mo><mn>0</mn><mo>:</mo><msup><mi>V</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><msub><mi>s</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo>−</mo><msup><mi>V</mi><msub><mi mathvariant=\"script\">A</mi><mi>t</mi></msub></msup><mo stretchy=\"false\">(</mo><msub><mi>s</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo>&gt;</mo><mi>ε</mi><mo stretchy=\"false\">}</mo><mi mathvariant=\"normal\">∣</mi><mo>≤</mo><mi>P</mi><mo stretchy=\"false\">(</mo><mi>n</mi><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">∣</mi><mi>A</mi><mi mathvariant=\"normal\">∣</mi><mo separator=\"true\">,</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>γ</mi><msup><mo stretchy=\"false\">)</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo separator=\"true\">,</mo><msup><mi>ε</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo separator=\"true\">,</mo><msup><mi>δ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">|\\{t\\ge0: V^*(s_t)-V^{\\mathcal A_t}(s_t)&gt;\\varepsilon\\}|\\le P(n,|A|,(1-\\gamma)^{-1},\\varepsilon^{-1},\\delta^{-1})</annotation></semantics></math>",
+    "meaning": "Do a universal positive constant c, a polynomial P and a rule for setting the two parameters exist such that this bound holds with probability at least 1−δ for every ground MDP, every supplied partition with η ≤ cε(1−γ)² and every initial state? Both ε and δ lie in (0,1). The continuation value at each step is the conditional expected return of the actual learning algorithm given its full current history, including internal counters, and the current ground state. The polynomial must be independent of the number of ground states.",
+    "page": 5,
+    "paper": "abellifelong",
+    "progress": [
+      {
+        "id": "FRL-550-E1",
+        "note": "Delayed Q-learning has a polynomial mistake bound on a continuing finite MDP with observed Markov states. The number of states in that result is the size of the actual Markov state space.",
+        "page": 4,
+        "paper": "strehlmodel",
+        "where": "Algorithm 1, pp. 3–4 and Theorem 1, p. 4"
+      },
+      {
+        "id": "FRL-550-E2",
+        "note": "Li analyzes Delayed Q-learning with a small approximately Q-preserving abstraction in its induced abstract MDP. The analysis runs the learner on the abstract MDP's transition kernel.",
+        "page": 200,
+        "paper": "lithesis",
+        "where": "Section 8.2.3, Corollary 1"
+      },
+      {
+        "id": "FRL-550-E3",
+        "note": "With round-robin tie breaking, R-Max can make arbitrarily many mistakes on projected observations. The corollary separates this observation model from running the learner on an induced MDP. The paper tests Delayed Q-learning empirically.",
+        "page": 5,
+        "paper": "abellifelong",
+        "where": "Theorem 3.5 and Corollary 3.5.1, pp. 5–6"
+      },
+      {
+        "id": "FRL-550-E4",
+        "note": "A different optimistic Q-learning algorithm gets a regret bound depending on the number of groups and the within-group optimal Q-value error. It uses stage-dependent tables in fixed-horizon episodes.",
+        "page": 5,
+        "paper": "dongaggregation",
+        "where": "Theorem 1, Eq. (13)"
+      }
+    ],
+    "related": [
+      "FRL-150",
+      "FRL-155"
+    ],
+    "revision": 1,
+    "setup": "Take a finite discounted MDP with states S, actions A, rewards in [0,1] and discount γ in (0,1). A supplied map φ assigns each state to one of n groups. For any two states in the same group and every action, their optimal Q-values differ by at most η. Run the Delayed Q-learning algorithm of Strehl et al., Algorithm 1, along one continuing trajectory from an arbitrary initial state. Index its table, counters and learning flags by group and action. At each step feed it the observed reward and the next group label. It acts greedily with a fixed action tie order and receives only group labels and rewards. Its batch size and acceptance threshold can depend on n, the action count, γ, the target accuracy ε and the failure probability δ.",
+    "status": "Open question",
+    "tex": "|\\{t\\ge0: V^*(s_t)-V^{\\mathcal A_t}(s_t)>\\varepsilon\\}|\\le P(n,|A|,(1-\\gamma)^{-1},\\varepsilon^{-1},\\delta^{-1})",
+    "title": "Does Delayed Q-learning keep its mistake bound with grouped states?",
+    "topic": "Representation learning",
+    "where": "Section 3.2, after Theorem 3.5, printed p. 14",
+    "year": 2018
+  },
+  "source_versions": {
+    "abellifelong": "2018-07",
+    "dongaggregation": "2020-02-19",
+    "lithesis": "2009-10",
+    "strehlmodel": "2006-06"
+  },
+  "sources": {
+    "abellifelong": {
+      "authors": [
+        "David Abel",
+        "Dilip Arumugam",
+        "Lucas Lehnert",
+        "Michael L. Littman"
+      ],
+      "edition": "ICML 2018, PMLR 80",
+      "pages": 10,
+      "sha256": "eb240d92cd93d3dfdf0c0e09c448772d42953bbc42cbee919b5f2cb3fc408b63",
+      "title": "State Abstractions for Lifelong Reinforcement Learning",
+      "url": "https://proceedings.mlr.press/v80/abel18a/abel18a.pdf",
+      "year": 2018
+    },
+    "dongaggregation": {
+      "authors": [
+        "Shi Dong",
+        "Benjamin Van Roy",
+        "Zhengyuan Zhou"
+      ],
+      "edition": "arXiv 1912.06366v2",
+      "pages": 18,
+      "sha256": "5c9321668922217c4f628cd63224dbedd1e56e45e7d18a93e9b8706e611fe9fe",
+      "title": "Provably Efficient Reinforcement Learning with Aggregated States",
+      "url": "https://arxiv.org/pdf/1912.06366v2",
+      "year": 2020
+    },
+    "lithesis": {
+      "authors": [
+        "Lihong Li"
+      ],
+      "edition": "Rutgers University dissertation, dated October 2009 on the PDF title page",
+      "pages": 282,
+      "sha256": "54b3f1f3905da7429b96a42fa89b704cec308d68b935ad4d9377a7043a196a24",
+      "title": "A Unifying Framework for Computational Reinforcement Learning Theory",
+      "url": "https://cs.brown.edu/~mlittman/theses/li.pdf",
+      "year": 2009
+    },
+    "strehlmodel": {
+      "authors": [
+        "Alexander L. Strehl",
+        "Lihong Li",
+        "Eric Wiewiora",
+        "John Langford",
+        "Michael L. Littman"
+      ],
+      "edition": "ICML 2006 proceedings",
+      "pages": 8,
+      "sha256": "66fdec568ce44f75ae825dc40cb63b9a537504595dd94b26ed9b46ee5850f7c4",
+      "title": "PAC Model-Free Reinforcement Learning",
+      "url": "https://www.hunch.net/~jl/projects/RL/Delayed_Q/icml06.pdf",
+      "year": 2006
+    }
+  }
+}

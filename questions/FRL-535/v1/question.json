@@ -1,0 +1,98 @@
+{
+  "context": {
+    "label": "Original formulation · December 2026 preprint v2.7, p. 69",
+    "url": "https://zenodo.org/records/25216467/files/bandit_sgb_v27_preprint.pdf#page=69"
+  },
+  "edition": "2026.20",
+  "posed": "2026-12-14",
+  "question": {
+    "boundary": "The question concerns pointwise expected probabilities. Almost-sure pull counts, expected cumulative regret and deterministic full-gradient trajectories address different quantities.",
+    "id": "FRL-535",
+    "lead": "An arm can be drawn logarithmically often even when its chance of being picked in a particular round has no stable leading coefficient. Does this happen at every positive learning rate on deterministic rewards?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>t</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mi>t</mi><mtext> </mtext><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><msub><mi>p</mi><mrow><mi>k</mi><mo separator=\"true\">,</mo><mi>t</mi></mrow></msub><mo stretchy=\"false\">]</mo><mspace width=\"1em\"/><mtext>fails to exist for every </mtext><mi>k</mi><mo>≥</mo><mn>2.</mn></mrow><annotation encoding=\"application/x-tex\">\\lim_{t\\to\\infty}t\\,\\mathbb E[p_{k,t}]\\quad\\text{fails to exist for every }k\\ge2.</annotation></semantics></math>",
+    "meaning": "Does the rescaled expected probability of each suboptimal action fail to converge for every positive step and every allowed gap vector? The unresolved part highlighted in the source is small η times the minimum gap.",
+    "page": 66,
+    "paper": "agrawalstarvation",
+    "progress": [
+      {
+        "id": "FRL-535-E1",
+        "note": "For two arms, the preprint reports persistent oscillation for every positive step on the deterministic zero-optimal-reward instance.",
+        "page": 51,
+        "paper": "agrawalstarvation",
+        "where": "Proposition H.1"
+      },
+      {
+        "id": "FRL-535-E2",
+        "note": "For general deterministic gaps the preprint reports nonconvergence for sufficiently large η times the minimum gap. The threshold depends on the number of arms and the gap ratio.",
+        "page": 69,
+        "paper": "agrawalstarvation",
+        "where": "Theorem 12"
+      },
+      {
+        "id": "FRL-535-E3",
+        "note": "For equal gaps and small ηΔ, the preprint bounds deviations of the scaled expected probability from its predicted constant. The bound leaves open whether the deviations persist.",
+        "page": 63,
+        "paper": "agrawalstarvation",
+        "where": "Proposition H.12 and Table 9 on p. 66"
+      },
+      {
+        "id": "FRL-535-E4",
+        "note": "For commensurable gaps and sufficiently small scaled steps, the sequence approaches a periodic function of log time. The result allows that function to be constant.",
+        "page": 63,
+        "paper": "agrawalstarvation",
+        "where": "Theorem 5, pp. 63–64"
+      },
+      {
+        "id": "FRL-535-E5",
+        "note": "An earlier conjecture predicts a fixed leading coefficient for reciprocal-time action probabilities after convergence and equal logarithmic regret contributions across suboptimal arms. A wrong coefficient would still leave open convergence to a different value.",
+        "page": 64,
+        "paper": "banditstepsizes",
+        "where": "Appendix G.3, Conjecture 3"
+      }
+    ],
+    "related": [
+      "FRL-176",
+      "FRL-523"
+    ],
+    "revision": 1,
+    "setup": "Take a finite K-armed bandit with K≥3. Arm 1 always pays zero and each other arm k always pays −Δₖ with Δₖ in (0,1]. Start all logits at zero. In round t let pₜ be their softmax, draw Aₜ from pₜ and observe the deterministic reward Yₜ of that arm. Update the logits by adding ηYₜ times the difference between the unit vector for Aₜ and pₜ. Use one fixed positive η throughout. Average over the action draws.",
+    "status": "Conjecture",
+    "tex": "\\lim_{t\\to\\infty}t\\,\\mathbb E[p_{k,t}]\\quad\\text{fails to exist for every }k\\ge2.",
+    "title": "Must rescaled softmax action probabilities fail to converge?",
+    "topic": "Optimization",
+    "where": "Appendix H.5, Conjecture 4",
+    "year": 2026
+  },
+  "source_versions": {
+    "agrawalstarvation": "2026-12-14",
+    "banditstepsizes": "2025-12"
+  },
+  "sources": {
+    "agrawalstarvation": {
+      "authors": [
+        "Siddharth Agrawal"
+      ],
+      "edition": "Preprint v2.8, Zenodo 25217284",
+      "pages": 84,
+      "sha256": "8647a916efc352d6e68c24b76076712135374803d3185b22f9b3c60d1d85f682",
+      "title": "The Starvation Law for Softmax Stochastic Gradient Bandits",
+      "url": "https://zenodo.org/records/25217284/files/bandit_sgb_28.pdf",
+      "year": 2026
+    },
+    "banditstepsizes": {
+      "authors": [
+        "Dorian Baudry",
+        "Emmeran Johnson",
+        "Simon Vary",
+        "Ciara Pike-Burke",
+        "Patrick Rebeschini"
+      ],
+      "edition": "NeurIPS 2025",
+      "pages": 68,
+      "sha256": "a3aff97fe2179c47fff61cc51453b84a082332e2a205f7fa2268cc68cba73b3d",
+      "title": "Does Stochastic Gradient really succeed for Bandits?",
+      "url": "https://papers.neurips.cc/paper_files/paper/2025/file/a4e683f0ce6b91e7fbdae9d32642d88f-Paper-Conference.pdf",
+      "year": 2025
+    }
+  }
+}

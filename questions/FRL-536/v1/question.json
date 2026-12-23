@@ -1,0 +1,108 @@
+{
+  "context": {
+    "label": "Original formulation · May 2024 preprint, p. 10",
+    "url": "https://arxiv.org/pdf/2405.16843v1#page=10"
+  },
+  "edition": "2026.20",
+  "posed": "2024-05-27",
+  "question": {
+    "boundary": "The pointwise Euclidean error cap, known parameters, exact correction deadline and short-window regime specify a version of the authors’ small-error question. Reports revise earlier losses and always retain their round labels. Regret uses the true losses and a fixed-arm hindsight comparator. The error budget includes every arm, although the learner observes only the played coordinate of each report.",
+    "id": "FRL-536",
+    "lead": "A bandit receives a preliminary loss estimate after every play and may get several revisions before the true loss arrives. How much regret can small errors in these estimates force?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mi mathvariant=\"script\">A</mi></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">ℓ</mi><mo separator=\"true\">,</mo><mi>z</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><mtext>admissible</mtext></mrow></munder><mrow><mo fence=\"true\">(</mo><msub><mi mathvariant=\"double-struck\">E</mi><mi mathvariant=\"script\">A</mi></msub><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><msub><mi mathvariant=\"normal\">ℓ</mi><mi>t</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>A</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo>−</mo><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mi>a</mi><mo>∈</mo><mo stretchy=\"false\">[</mo><mi>K</mi><mo stretchy=\"false\">]</mo></mrow></munder><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><msub><mi mathvariant=\"normal\">ℓ</mi><mi>t</mi></msub><mo stretchy=\"false\">(</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\inf_{\\mathcal{A}}\\sup_{(\\ell,z)\\,\\text{admissible}}\\left( \\mathbb E_{\\mathcal A}\\sum_{t=1}^{T}\\ell_t(A_t)-\\min_{a\\in[K]}\\sum_{t=1}^{T}\\ell_t(a)\\right)</annotation></semantics></math>",
+    "meaning": "What is the order of the displayed minimax expected regret up to factors polylogarithmic in K and T, uniformly over D, B and ε when T ≥ cK(1+D)⁴ for a sufficiently large universal constant c? In particular, can one improve the square-root dependence on KT+B at fixed budget B when the per-report cap ε is small?",
+    "page": 11,
+    "paper": "baronmansourevolving",
+    "progress": [
+      {
+        "id": "FRL-536-E1",
+        "note": "With a supplied bound on total inaccuracy and a short enough correction window, Evolving FTRL gives expected regret of order √(KT+B) up to logarithms. This upper bound also holds with a cap on each report error.",
+        "page": 9,
+        "paper": "baronmansourevolving",
+        "where": "Corollary 8, Section 3.1.2 (inaccuracy definition on p. 6 and Theorem 7 on p. 8)"
+      },
+      {
+        "id": "FRL-536-E2",
+        "note": "One preliminary hint per play with fixed-lag correction is a special case. For permanent corruption, a different bound is O(√(KT)+C), where C sums the immediate errors in the maximum norm. It does not price successive revisions.",
+        "page": 10,
+        "paper": "baronmansourevolving",
+        "where": "Section 4.1, paragraph after Corollary 11, and Section 4.2, Corollary 12"
+      },
+      {
+        "id": "FRL-536-E3",
+        "note": "For delayed losses, the regret guarantee pays for waiting without a numerical report and can improve by skipping a small number of long waits. Bounded-error preliminary estimates supply information during the wait.",
+        "page": 5,
+        "paper": "zimmertseldindelay",
+        "where": "Theorems 1–2, Sections 4.1–4.2"
+      },
+      {
+        "id": "FRL-536-E4",
+        "note": "With a finite intermediate state signal and fixed delay, lower bounds depend on how the signal maps to the final loss. A signal category does not impose a small pointwise error in the numerical report.",
+        "page": 7,
+        "paper": "intermediatelosses",
+        "where": "Theorems 5.2 and 5.5, and Section 2 (pp. 2–3)"
+      }
+    ],
+    "related": [
+      "FRL-168",
+      "FRL-325",
+      "FRL-517",
+      "FRL-537"
+    ],
+    "revision": 1,
+    "setup": "Fix K ≥ 2 arms, T rounds, an integer correction window D ≥ 1, an error cap ε ∈ (0,1), and an inaccuracy budget B ≥ 0. Before play, an oblivious adversary fixes true loss vectors ℓₛ ∈ [0,1]ᴷ and report vectors zₛ,ᵤ ∈ [0,1]ᴷ for s ≤ u ≤ T. After playing arm Aᵤ in round u, the learner receives zₛ,ᵤ(Aₛ) for every s ≤ u, labeled by s. Earlier reports remain available. Require zₛ,ᵤ = ℓₛ if u−s ≥ D and ‖zₛ,ᵤ−ℓₛ‖₂ ≤ ε otherwise. For each report let eₛ,ᵤ = ‖zₛ,ᵤ−ℓₛ‖₂. Sum eₛ,ᵤ/(1+eₛ,ᵤ) over 1 ≤ s ≤ u ≤ T−1 and require the sum to be at most B. Reports sent after the last play cannot influence any decision, so the budget ends at T−1. The learner knows K, T, D, ε and B.",
+    "status": "Open question",
+    "tex": "\\inf_{\\mathcal{A}}\\sup_{(\\ell,z)\\,\\text{admissible}}\\left( \\mathbb E_{\\mathcal A}\\sum_{t=1}^{T}\\ell_t(A_t)-\\min_{a\\in[K]}\\sum_{t=1}^{T}\\ell_t(a)\\right)",
+    "title": "How costly are small errors when bandit feedback can be revised?",
+    "topic": "Learning theory",
+    "where": "Section 5, first follow-up question",
+    "year": 2024
+  },
+  "source_versions": {
+    "baronmansourevolving": "2025-02",
+    "intermediatelosses": "2023-07",
+    "zimmertseldindelay": "2020-08"
+  },
+  "sources": {
+    "baronmansourevolving": {
+      "authors": [
+        "Yogev Bar-On",
+        "Yishay Mansour"
+      ],
+      "edition": "ALT 2025, PMLR 272:204–227",
+      "pages": 24,
+      "sha256": "651c50511ae1523163618701318a5328ccc4c85dff1bba9ebd89119dc019df77",
+      "title": "Non-stochastic Bandits With Evolving Observations",
+      "url": "https://raw.githubusercontent.com/mlresearch/v272/main/assets/bar-on25a/bar-on25a.pdf",
+      "year": 2025
+    },
+    "intermediatelosses": {
+      "authors": [
+        "Emmanuel Esposito",
+        "Saeed Masoudian",
+        "Hao Qiu",
+        "Dirk van der Hoeven",
+        "Nicolò Cesa-Bianchi",
+        "Yevgeny Seldin"
+      ],
+      "edition": "ICML 2023",
+      "pages": 22,
+      "sha256": "13e5cddad0db508399f7bdfbe4cd358307220f5b55c8728175f4803511e92b25",
+      "title": "Delayed Bandits: When Do Intermediate Observations Help?",
+      "url": "https://proceedings.mlr.press/v202/esposito23a/esposito23a.pdf",
+      "year": 2023
+    },
+    "zimmertseldindelay": {
+      "authors": [
+        "Julian Zimmert",
+        "Yevgeny Seldin"
+      ],
+      "edition": "AISTATS 2020, PMLR 108:3285–3294",
+      "pages": 9,
+      "sha256": "de9aef55357262027c73f985c38dc62ac331c3e3eea3e6cf859bb25b5941bc17",
+      "title": "An Optimal Algorithm for Adversarial Bandits with Arbitrary Delays",
+      "url": "https://proceedings.mlr.press/v108/zimmert20a/zimmert20a.pdf",
+      "year": 2020
+    }
+  }
+}

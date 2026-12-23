@@ -1,0 +1,143 @@
+{
+  "edition": "2026.20",
+  "posed": "2026-03-22",
+  "question": {
+    "boundary": "The authors ask whether the stability condition is necessary. This version sets the approximation error to zero and fixes the largest constant step covered by Proposition 3 in its stable regime. A guarantee for a smaller step or a proximal method would address a different update.",
+    "id": "FRL-553",
+    "lead": "A preference game can have a unique regularized equilibrium even when the policy is parameterized nonconvexly. Is a large regularization coefficient required for ordinary self-play policy gradient to reach it?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>θ</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi mathvariant=\"script\">T</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msub><mi>θ</mi><mi>t</mi></msub><mo>−</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>L</mi></mrow></mfrac><msub><mi mathvariant=\"normal\">∇</mi><mn>1</mn></msub><msub><mi>J</mi><mi>β</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>θ</mi><mi>t</mi></msub><mo separator=\"true\">,</mo><msub><mi>π</mi><msub><mi>θ</mi><mi>t</mi></msub></msub><mo stretchy=\"false\">)</mo><mo fence=\"true\">)</mo></mrow><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi>E</mi><mo stretchy=\"false\">(</mo><msub><mi>π</mi><msub><mi>θ</mi><mi>t</mi></msub></msub><mo stretchy=\"false\">)</mo><mo>→</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">\\theta_{t+1}=\\mathcal T\\!\\left(\\theta_t-\\frac{1}{2L}\\nabla_1 J_\\beta(\\theta_t,\\pi_{\\theta_t})\\right),\\qquad E(\\pi_{\\theta_t})\\to0</annotation></semantics></math>",
+    "meaning": "When βm is strictly below G², must the displayed iterates have vanishing exploitability under these assumptions? Hold the opponent fixed when differentiating, then use the updated policy as the opponent in the next round. The parameter update uses the exact gradient.",
+    "page": 6,
+    "paper": "tiapkinproximalnash",
+    "progress": [
+      {
+        "id": "FRL-553-E1",
+        "note": "Proposition 3 proves geometric deterministic convergence under βm≥G² when the PL approximation error is zero. Section 4.1 and Appendix E.1 report non-monotonic behavior at weak regularization, which alone leaves asymptotic convergence unsettled.",
+        "page": 32,
+        "paper": "tiapkinproximalnash",
+        "where": "Proposition 3, equation (26), Assumptions 2–5 in Appendix C and Appendix E.1 on p. 63"
+      },
+      {
+        "id": "FRL-553-E2",
+        "note": "Under the theorem’s conditions, adding a proximal outer loop allows the original regularization coefficient to be small. The inner problem uses additional regularization.",
+        "page": 8,
+        "paper": "tiapkinproximalnash",
+        "where": "Theorem 2"
+      },
+      {
+        "id": "FRL-553-E3",
+        "note": "The equilibrium minimizes the online IPO objective in the paper’s policy setting, and the expected gradient equals the self-play update direction. These identities do not give a last-iterate theorem for the fixed parameter-space steps above.",
+        "page": 5,
+        "paper": "calandrielloonlineipo",
+        "where": "Propositions 4.1–4.2"
+      },
+      {
+        "id": "FRL-553-E4",
+        "note": "Magnetic mirror descent gives last-iterate convergence with a regularization-dependent step in policy-space variational inequalities. The update and geometry differ from parameter-space self-play gradient.",
+        "page": 4,
+        "paper": "sokotamagnetic",
+        "where": "Theorem 3.4 and §4.1, pp. 4–5"
+      },
+      {
+        "id": "FRL-553-E5",
+        "note": "EGPO proves last-iterate convergence with exact extragradient updates under tabular softmax. The prediction and correction are separate steps.",
+        "page": 6,
+        "paper": "zhouegpo",
+        "where": "Theorem 1 and full statement Theorem 4 (p. 17)"
+      }
+    ],
+    "related": [
+      "FRL-070",
+      "FRL-059",
+      "FRL-534"
+    ],
+    "revision": 1,
+    "setup": "Prompts follow a fixed law ρ. For each prompt, preferences over a finite action set satisfy reciprocity. Write P(μ wins against π) for the mean win probability when both policies respond independently to the same prompt. Fix a full-support reference and a positive coefficient β. Define Vβ(π,μ) as P(μ wins against π) plus β times the mean KL divergence from π to the reference. The exploitability E(π) is Vβ(π,π) minus the minimum of Vβ(ν,π) over all response policies ν. For a differentiable policy map θ ↦ πθ on Euclidean space let Jβ(θ,μ)=Vβ(πθ,μ). Assume the root mean square over prompts of the policy ℓ₁ distance is at most G times the parameter distance. For each fixed opponent assume Jβ is L-smooth in θ. Let the map 𝒯 on parameters never increase E. At every θ in its range require the squared norm of the first-argument gradient at (θ,πθ) to be at least 2m E(πθ), for a positive constant m ≤ L. Start in that range.",
+    "status": "Open question",
+    "tex": "\\theta_{t+1}=\\mathcal T\\!\\left(\\theta_t-\\frac{1}{2L}\\nabla_1 J_\\beta(\\theta_t,\\pi_{\\theta_t})\\right),\\qquad E(\\pi_{\\theta_t})\\to0",
+    "title": "Does self-play policy gradient converge with weak KL regularization?",
+    "topic": "Optimization",
+    "where": "Section 4.1, discussion of the stability condition",
+    "year": 2026
+  },
+  "source_versions": {
+    "calandrielloonlineipo": "2024-07",
+    "sokotamagnetic": "2023-04-11",
+    "tiapkinproximalnash": "2026-03-22",
+    "zhouegpo": "2025-07-09"
+  },
+  "sources": {
+    "calandrielloonlineipo": {
+      "authors": [
+        "Daniele Calandriello",
+        "Zhaohan Daniel Guo",
+        "Remi Munos",
+        "Mark Rowland",
+        "Yunhao Tang",
+        "Bernardo Avila Pires",
+        "Pierre Harvey Richemond",
+        "Charline Le Lan",
+        "Michal Valko",
+        "Tianqi Liu",
+        "Rishabh Joshi",
+        "Zeyu Zheng",
+        "Bilal Piot"
+      ],
+      "edition": "ICML 2024",
+      "pages": 27,
+      "sha256": "a75a42cbda51341f8acbf2a4ec95c3638dad1d72f334cba67e4150168ed5c152",
+      "title": "Human Alignment of Large Language Models through Online Preference Optimisation",
+      "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/calandriello24a/calandriello24a.pdf",
+      "year": 2024
+    },
+    "sokotamagnetic": {
+      "authors": [
+        "Samuel Sokota",
+        "Ryan D'Orazio",
+        "J. Zico Kolter",
+        "Nicolas Loizou",
+        "Marc Lanctot",
+        "Ioannis Mitliagkas",
+        "Noam Brown",
+        "Christian Kroer"
+      ],
+      "edition": "arXiv 2206.05825v4",
+      "pages": 41,
+      "sha256": "cf9c8e4399c9444d8dee750560785f01800930f2712e1f5b9354df1fd8053145",
+      "title": "A Unified Approach to Reinforcement Learning, Quantal Response Equilibria, and Two-Player Zero-Sum Games",
+      "url": "https://arxiv.org/pdf/2206.05825v4",
+      "year": 2023
+    },
+    "tiapkinproximalnash": {
+      "authors": [
+        "Daniil Tiapkin",
+        "Daniele Calandriello",
+        "Denis Belomestny",
+        "Eric Moulines",
+        "Alexey Naumov",
+        "Kashif Rasul",
+        "Michal Valko",
+        "Pierre Menard"
+      ],
+      "edition": "arXiv 2505.19731v2",
+      "pages": 66,
+      "sha256": "caef9b1156aa264fd8115b266563e27ed786dc9ccb7ae926acb26bf80ebc584d",
+      "title": "Proximal Point Nash Learning from Human Feedback",
+      "url": "https://arxiv.org/pdf/2505.19731v2",
+      "year": 2026
+    },
+    "zhouegpo": {
+      "authors": [
+        "Runlong Zhou",
+        "Maryam Fazel",
+        "Simon S. Du"
+      ],
+      "edition": "arXiv 2503.08942v3",
+      "pages": 38,
+      "sha256": "c94bb5e7cdf958814b296b6b5bcb52f773a76ad92425a4276bf6753f56e97f20",
+      "title": "Extragradient Preference Optimization (EGPO): Beyond Last-Iterate Convergence for Nash Learning from Human Feedback",
+      "url": "https://arxiv.org/pdf/2503.08942v3",
+      "year": 2025
+    }
+  }
+}

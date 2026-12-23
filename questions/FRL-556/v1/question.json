@@ -1,0 +1,123 @@
+{
+  "edition": "2026.20",
+  "posed": "2026-08-11",
+  "question": {
+    "boundary": "This version asks for the high-probability regret guarantee of Theorem 5.4 with a known horizon and no memory constraint. It restricts the covering condition to radii at most the diameter of the cube. The literal all-positive-radii condition on p. 4 would require fewer than one ball at large radii whenever D is positive.",
+    "id": "FRL-556",
+    "lead": "Good actions can occupy a much simpler region than the full action space. Can a learner discover the size of that region from noisy comparisons and adapt its search accordingly?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>R</mi><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi mathvariant=\"normal\">Δ</mi><mo stretchy=\"false\">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo>+</mo><mi mathvariant=\"normal\">Δ</mi><mo stretchy=\"false\">(</mo><msub><mi>y</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mtext> </mtext><mo>≤</mo><mtext> </mtext><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msup><mi>T</mi><mrow><mo stretchy=\"false\">(</mo><mi>D</mi><mo>+</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><mi>D</mi><mo>+</mo><mn>2</mn><mo stretchy=\"false\">)</mo></mrow></msup><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">R(T)=\\sum_{t=1}^{T}\\bigl(\\Delta(x_t)+\\Delta(y_t)\\bigr)\\ \\le\\ \\widetilde O\\!\\left(T^{(D+1)/(D+2)}\\right)</annotation></semantics></math>",
+    "meaning": "Can a single algorithm guarantee this bound with probability at least 1−2δ for every T≥2 and δ in (0,1/2) for every such covering exponent D? Allow logarithms in T and 1/δ and constants depending on d, C and the slope bounds. Both chosen actions count toward regret.",
+    "page": 10,
+    "paper": "sharmalipschitzduel",
+    "progress": [
+      {
+        "id": "FRL-556-E1",
+        "note": "The authors report the target bound on an event of probability at least 1−2δ. Their algorithm ARC-DUELLI uses D to set the recursion depth.",
+        "page": 7,
+        "paper": "sharmalipschitzduel",
+        "where": "Theorem 5.4 and Lemma 5.1 (p. 6)"
+      },
+      {
+        "id": "FRL-556-E2",
+        "note": "For the linear link a reduction from scalar-feedback bandits transfers the lower-bound exponent. This comparison leaves adaptation to the unknown dimension under the full link class unresolved.",
+        "page": 8,
+        "paper": "sharmalipschitzduel",
+        "where": "Theorem 6.1 and Corollary 6.2"
+      },
+      {
+        "id": "FRL-556-E3",
+        "note": "Count-Adaptive BLiN adapts to the covering exponent and constant from observations of scalar rewards. Its feedback reveals information about an individual arm’s mean.",
+        "page": 2,
+        "paper": "fengadaptivemetric",
+        "where": "Theorem 1 and §1 (p. 1)"
+      },
+      {
+        "id": "FRL-556-E4",
+        "note": "Doubler transfers expected cardinal regret to duels for the linear link. Its analysis does not give the stated high-probability bound for the full bi-Lipschitz link class.",
+        "page": 4,
+        "paper": "ailoncardinalduels",
+        "where": "Theorem 3.1 and Corollary 3.2 (p. 5)"
+      },
+      {
+        "id": "FRL-556-E5",
+        "note": "HOO adapts in expectation to near-optimality geometry without a dimension input under its scalar-payoff and covering assumptions.",
+        "page": 16,
+        "paper": "bubeckxarmed",
+        "where": "Theorem 6 (printed p. 1670)"
+      }
+    ],
+    "related": [
+      "FRL-256",
+      "FRL-370",
+      "FRL-539"
+    ],
+    "revision": 1,
+    "setup": "The action space is the d-dimensional unit cube with the maximum norm. An unknown real utility f is 1-Lipschitz. In round t the learner chooses xₜ and yₜ from past observations and sees only a Bernoulli comparison with conditional mean ρ(f(xₜ)−f(yₜ)). The unknown link ρ maps [−1,1] to [0,1], satisfies ρ(−z)=1−ρ(z), and for z₁ strictly larger than z₂ its secant slope lies between positive constants λ and Γ. For a maximizer x⋆ put Δ(x)=ρ(f(x⋆)−f(x))−1/2. Suppose there are finite constants C≥1 and D≥0 such that for each ε in (0,1] the set of points with Δ(x)≤ε can be covered by at most Cε⁻ᴰ balls of radius ε. The learner receives the horizon T, confidence parameter δ and upper slope bound Γ. It is given none of λ, D or C.",
+    "status": "Open question",
+    "tex": "R(T)=\\sum_{t=1}^{T}\\bigl(\\Delta(x_t)+\\Delta(y_t)\\bigr)\\ \\le\\ \\widetilde O\\!\\left(T^{(D+1)/(D+2)}\\right)",
+    "title": "Can a dueling bandit adapt to an unknown zooming dimension?",
+    "topic": "Learning theory",
+    "where": "Section 8, first future direction",
+    "year": 2026
+  },
+  "source_versions": {
+    "ailoncardinalduels": "2014-06",
+    "bubeckxarmed": "2011-05",
+    "fengadaptivemetric": "2026-09-04",
+    "sharmalipschitzduel": "2026-08-11"
+  },
+  "sources": {
+    "ailoncardinalduels": {
+      "authors": [
+        "Nir Ailon",
+        "Zohar Karnin",
+        "Thorsten Joachims"
+      ],
+      "edition": "ICML 2014 proceedings",
+      "pages": 9,
+      "sha256": "30495fc69f094cee22ca940633f71c50feae199fa4970038505935f6ed33ddf4",
+      "title": "Reducing Dueling Bandits to Cardinal Bandits",
+      "url": "https://proceedings.mlr.press/v32/ailon14.pdf",
+      "year": 2014
+    },
+    "bubeckxarmed": {
+      "authors": [
+        "Sébastien Bubeck",
+        "Rémi Munos",
+        "Gilles Stoltz",
+        "Csaba Szepesvári"
+      ],
+      "edition": "JMLR 12, 2011",
+      "pages": 41,
+      "sha256": "dcbbc42ae1ddc5a21153594a542d593d85b4f18913d9776a16221e2e31be68ef",
+      "title": "X-Armed Bandits",
+      "url": "https://www.jmlr.org/papers/volume12/bubeck11a/bubeck11a.pdf",
+      "year": 2011
+    },
+    "fengadaptivemetric": {
+      "authors": [
+        "Yasong Feng"
+      ],
+      "edition": "arXiv 2609.05214v1",
+      "pages": 6,
+      "sha256": "982f89e1ff9ab83f18d856caa60ae0e61215334d09067e858c467f82314764ab",
+      "title": "Dimension-Adaptive Batched Lipschitz Narrowing Without Knowing the Zooming Dimension",
+      "url": "https://arxiv.org/pdf/2609.05214v1",
+      "year": 2026
+    },
+    "sharmalipschitzduel": {
+      "authors": [
+        "Mudit Sharma",
+        "Shweta Jain",
+        "Vaneet Aggarwal",
+        "Ganesh Ghalme"
+      ],
+      "edition": "arXiv 2604.00523v2",
+      "pages": 29,
+      "sha256": "cd929470215d844258adbc70990679e475472b7b4d4665d47b9f4ea3518a10a8",
+      "title": "Lipschitz Dueling Bandits over Continuous Action Spaces",
+      "url": "https://arxiv.org/pdf/2604.00523v2",
+      "year": 2026
+    }
+  }
+}

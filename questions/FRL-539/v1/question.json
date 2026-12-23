@@ -1,0 +1,115 @@
+{
+  "edition": "2026.20",
+  "posed": "2026-06-20",
+  "question": {
+    "boundary": "Keep the posterior sampling and comparison selection fixed. Only the stopping threshold may be chosen. The prior and unit costs specify one concrete Condorcet case of the authors’ general question.",
+    "id": "FRL-539",
+    "lead": "A pairwise contest can rule out a candidate even when neither contestant is the true winner. An information-directed rule uses such contests to test the most plausible rival. Can this specific rule attain the optimal asymptotic comparison count?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi mathvariant=\"normal\">lim sup</mi><mo>⁡</mo></mrow><mrow><mi>δ</mi><mo>↓</mo><mn>0</mn></mrow></munder><mfrac><mrow><msub><mi mathvariant=\"double-struck\">E</mi><mi>P</mi></msub><mo stretchy=\"false\">[</mo><msub><mi>τ</mi><mi>δ</mi></msub><mo stretchy=\"false\">]</mo></mrow><mrow><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo></mrow></mfrac><mo>≤</mo><mfrac><mn>1</mn><mrow><mi mathvariant=\"normal\">Γ</mi><mo stretchy=\"false\">(</mo><mi>P</mi><mo stretchy=\"false\">)</mo></mrow></mfrac></mrow><annotation encoding=\"application/x-tex\">\\limsup_{\\delta\\downarrow0}\\frac{\\mathbb E_P[\\tau_\\delta]}{\\log(1/\\delta)}\\le\\frac{1}{\\Gamma(P)}</annotation></semantics></math>",
+    "meaning": "Is there one threshold schedule depending only on K, elapsed comparisons and δ such that the rule stops almost surely at time τδ, returns a⋆ with probability at least 1−δ for every admissible matrix P and satisfies the displayed bound for each fixed P? To compute Γ(P), replace N by weights w on the unordered pairs in the score formula and use the true P. Take the minimum score among alternatives other than a⋆ and then maximize over nonnegative w summing to one. Here kl is Bernoulli relative entropy.",
+    "page": 15,
+    "paper": "wangyouends",
+    "progress": [
+      {
+        "id": "FRL-539-E1",
+        "note": "The paper specializes the restricted likelihood ratio and information-directed rule to Condorcet identification. Its numerical comparison uses a heuristic threshold and leaves the asymptotic guarantee open.",
+        "page": 12,
+        "paper": "wangyouends",
+        "where": "Section 3.3, Proposition 3 and Remark 5, and Section 4.3 on pp. 14–15"
+      },
+      {
+        "id": "FRL-539-E2",
+        "note": "Lemma 1 gives the comparison lower bound. A different algorithm tracks a target allocation and forces exploration. Its probability of stopping with a wrong answer is at most δ. Its asymptotic cost bound is almost sure, while the question asks about expected cost for ENDS.",
+        "page": 7,
+        "paper": "gharattackstop",
+        "where": "Theorems 2–3, with Lemma 1 and Theorem 1 on pp. 3–4"
+      },
+      {
+        "id": "FRL-539-E3",
+        "note": "Elimination gives finite-confidence comparison bounds that use the full gap matrix. These bounds address high-probability budget and do not determine the leading expected-cost coefficient of this sampling rule.",
+        "page": 8,
+        "paper": "saadcwcomplexity",
+        "where": "Theorem 2.1, with Proposition 3.1 and Theorem 3.2 on p. 9"
+      },
+      {
+        "id": "FRL-539-E4",
+        "note": "For Gaussian best-arm identification, the paper analyzes top-two sampling and gives an expected stopping bound under strong allocation convergence and a unique positive optimizer. Each sample there observes one arm.",
+        "page": 10,
+        "paper": "dualdirected",
+        "where": "Theorems 2 and 3, pp. 10 and 16"
+      }
+    ],
+    "related": [
+      "FRL-350",
+      "FRL-518",
+      "FRL-467",
+      "FRL-540"
+    ],
+    "revision": 1,
+    "setup": "There are K ≥ 2 labeled alternatives. Fix an error probability δ in (0,1). On querying an unordered pair {i,j}, the learner observes one independent Bernoulli comparison, with i beating j with an unknown probability pᵢⱼ in (0,1) and pⱼᵢ=1−pᵢⱼ. One alternative a⋆ beats every other with probability strictly above one half. Every comparison costs one. Use the following choice of the ENDS sampling rule from Algorithm 1. Query each pair once. At each later comparison draw all pair means independently from their Beta posteriors using one independent Beta(1,1) prior per unordered pair and filling in each reverse probability by complementation. With current pair counts Nᵢⱼ and any matrix q, put Sᵢ(q)=Σⱼ Nᵢⱼ kl(qᵢⱼ,max(qᵢⱼ,1/2)), summing over j≠i. Choose the alternative with the smallest Sᵢ on the posterior draw and the rival with the smallest Sᵢ among the others. If that rival is x, query a pair {x,j} with probability proportional to Nₓⱼ kl(qₓⱼ,max(qₓⱼ,1/2)) on the same draw. Break ties by a fixed label order. To stop, calculate the same scores using the empirical means, and return the alternative with the smallest score when the difference between the second-smallest and smallest scores reaches a deterministic threshold.",
+    "status": "Open question",
+    "tex": "\\limsup_{\\delta\\downarrow0}\\frac{\\mathbb E_P[\\tau_\\delta]}{\\log(1/\\delta)}\\le\\frac{1}{\\Gamma(P)}",
+    "title": "Can information-directed duels find the winner at optimal expected cost?",
+    "topic": "Learning theory",
+    "where": "Section 5, first open direction, specialized to Section 3.3",
+    "year": 2026
+  },
+  "source_versions": {
+    "dualdirected": "2025-05-27",
+    "gharattackstop": "2026-09-24",
+    "saadcwcomplexity": "2026-11-09",
+    "wangyouends": "2026-06-20"
+  },
+  "sources": {
+    "dualdirected": {
+      "authors": [
+        "Chao Qin",
+        "Wei You"
+      ],
+      "edition": "arXiv 2310.19319v3",
+      "pages": 68,
+      "sha256": "e90e77a7ed6c84f8f51ec8b2df4e377ca32c84e4e88e945d83546fcaccebd597",
+      "title": "Dual-Directed Algorithm Design for Efficient Pure Exploration",
+      "url": "https://arxiv.org/pdf/2310.19319v3",
+      "year": 2025
+    },
+    "gharattackstop": {
+      "authors": [
+        "Sarvesh Gharat",
+        "Nikhil Karamchandani",
+        "Jayakrishnan Nair"
+      ],
+      "edition": "arXiv 2609.30360v1",
+      "pages": 33,
+      "sha256": "2b713b15557bad0d9da693e6b8fdd20b921d2d2bab87396455737395fa14e8a5",
+      "title": "Cost-Aware Best-LLM Identification using Dueling Feedback",
+      "url": "https://arxiv.org/pdf/2609.30360v1",
+      "year": 2026
+    },
+    "saadcwcomplexity": {
+      "authors": [
+        "El Mehdi Saad",
+        "Victor Thuot",
+        "Nicolas Verzelen"
+      ],
+      "edition": "arXiv 2603.15189v2",
+      "pages": 92,
+      "sha256": "6709855ebef2ec0357a601c8074b2e6b998fcb8adf6b3f491fc32367c120e6e5",
+      "title": "The Sampling Complexity of Condorcet Winner Identification in Dueling Bandits",
+      "url": "https://arxiv.org/pdf/2603.15189v2",
+      "year": 2026
+    },
+    "wangyouends": {
+      "authors": [
+        "Qiaoqiao Wang",
+        "Wei You"
+      ],
+      "edition": "arXiv 2606.21889v1",
+      "pages": 17,
+      "sha256": "2e9fc4741365a412130f0915137b837a0a5cc28f62a450ab734bf94b7beaee9e",
+      "title": "Ranking-and-Selection with Multiple Correct Answers and Non-Answerable Estimates",
+      "url": "https://arxiv.org/pdf/2606.21889v1",
+      "year": 2026
+    }
+  }
+}

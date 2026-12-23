@@ -1,0 +1,96 @@
+{
+  "context": {
+    "label": "Preprint formulation · October 2024, p. 9",
+    "url": "https://arxiv.org/pdf/2410.21601v1#page=9"
+  },
+  "edition": "2026.20",
+  "posed": "2024-10-28",
+  "question": {
+    "boundary": "The authors ask about a quartic lower bound. This version tests whether a fixed power can be saved while retaining the stated target regret, with α at least one so both horizon conditions in the statement and proof apply. A negative answer would leave room for smaller improvements. A reduction that introduces polynomial dependence on S or A into target regret falls outside this comparison.",
+    "id": "FRL-530",
+    "lead": "A policy can learn a new task without paying for every state and action in that task if earlier tasks reveal useful low-rank features. For dynamics that factor separately across states and actions, the available transfer bound pays the fourth power of a coefficient that measures how hard those features are to recover from earlier tasks.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>N</mi><mrow><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">u</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">e</mi></mrow></msub><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msup><mi>d</mi><mn>10</mn></msup><msup><mi>μ</mi><mn>5</mn></msup><msup><mi>κ</mi><mn>4</mn></msup><mo stretchy=\"false\">(</mo><mi>S</mi><mo>+</mo><mi>A</mi><mo stretchy=\"false\">)</mo><msup><mi>M</mi><mn>2</mn></msup><msup><mi>H</mi><mn>4</mn></msup><msup><mover accent=\"true\"><mi>α</mi><mo>ˉ</mo></mover><mrow><mn>4</mn><mo>−</mo><mi>η</mi></mrow></msup><mi>T</mi><mo fence=\"true\">)</mo></mrow><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>R</mi><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">g</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">t</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msup><mi>d</mi><mn>3</mn></msup><msup><mi>M</mi><mn>3</mn></msup><msup><mi>H</mi><mrow><mn>3</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><msqrt><mi>T</mi></msqrt><mo fence=\"true\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">N_{\\rm source}\\le\\widetilde O\\!\\left(d^{10}\\mu^5\\kappa^4(S+A)M^2H^4\\bar\\alpha^{4-\\eta}T\\right),\\qquad R_{\\rm target}(T)\\le\\widetilde O\\!\\left(d^3M^3H^{3/2}\\sqrt T\\right)</annotation></semantics></math>",
+    "meaning": "For some universal η in (0,1), can one algorithm achieve both bounds throughout this family, with probability at least 1−δ for each δ in (0,1/2)? Count source queries across all sources. Target regret sums the expected value gaps against the target-optimal policy at the starting states of the K episodes. Permit logarithmic factors in the parameters and inverse confidence level.",
+    "page": 9,
+    "paper": "samtransferlimits",
+    "progress": [
+      {
+        "id": "FRL-530-E1",
+        "note": "Theorem 15 states this target regret with a total source budget proportional to the displayed expression with exponent four. Its proof starts with a budget per source.",
+        "page": 40,
+        "paper": "samtransferlimits",
+        "where": "Theorem 15 and Definition 6 on p. 39"
+      },
+      {
+        "id": "FRL-530-E2",
+        "note": "One-mode transfer can use a quadratic coefficient dependence, but its target regret retains a polynomial dependence on either state count or action count. The authors distinguish those rates from the question where target regret avoids both.",
+        "page": 9,
+        "paper": "samtransferlimits",
+        "where": "Section 6, with Theorems 2 and 10"
+      },
+      {
+        "id": "FRL-530-E3",
+        "note": "For a joint state-action feature and a different coefficient, two source instances require quadratically many source samples to distinguish. This does not give a quartic end-to-end lower bound for the two separately transferred factor spaces.",
+        "page": 35,
+        "paper": "samtransferlimits",
+        "where": "Theorem 13, with Assumptions 9–10 and Definition 5"
+      },
+      {
+        "id": "FRL-530-E4",
+        "note": "A shared joint feature and a pointwise span condition on transition measures give a different source-budget and target-regret tradeoff. Its two coefficient summaries do not quantify transfer of separate orthonormal state and action factors.",
+        "page": 8,
+        "paper": "reptransfer",
+        "where": "Theorem 3, with Assumptions 2.1–2.2 on pp. 4–5"
+      }
+    ],
+    "related": [
+      "FRL-019",
+      "FRL-222",
+      "FRL-267",
+      "FRL-529"
+    ],
+    "revision": 1,
+    "setup": "Use the finite-horizon transfer protocol of Sam, Chen and Yu. There are M source MDPs and one target MDP with common finite state set of size S, action set of size A and horizon H. First the learner may query source simulators at arbitrary state-action-stage triples for the deterministic stage reward and an independent next-state sample. The learner then plays K ordinary episodes, totaling T=KH steps, in the target without further source queries. Impose Assumptions 3, 11 and 12. Source transitions have Tucker rank (d,d,d) over next state, current state and action, while target transitions have ranks (d,d′,d′), with d′ ≤ dM. Reward matrices use the same current-state and action factors as their transitions. The source optimal Q-matrices have rank d and an entry bounded away from zero. As in Theorem 15, require all the stated source Q-matrices for policies within ε of optimal in value uniformly over states and stages, for every positive ε below √(H/T), to have rank d, incoherence bounded by μ and condition number bounded by κ. Each target current-state factor and each target action factor is a linear combination of the corresponding source factors with the common stage convention in Assumption 12. Let α be Definition 6’s larger of the two minimized maximum absolute coefficients, for current-state and action factors, with each minimization over admissible orthonormal bases and coefficient arrays. The learner is given an upper bound ᾱ ≥ α. Restrict to α ≥ 1 and T ≥ H/α².",
+    "status": "Open question",
+    "tex": "N_{\\rm source}\\le\\widetilde O\\!\\left(d^{10}\\mu^5\\kappa^4(S+A)M^2H^4\\bar\\alpha^{4-\\eta}T\\right),\\qquad R_{\\rm target}(T)\\le\\widetilde O\\!\\left(d^3M^3H^{3/2}\\sqrt T\\right)",
+    "title": "Can transfer of both state and action features beat a quartic source cost?",
+    "topic": "Representation learning",
+    "where": "Section 6, discussion of the fully factorized Tucker-rank case, with Definition 6 and Theorem 15 on pp. 39–40",
+    "year": 2024
+  },
+  "source_versions": {
+    "reptransfer": "2023-07",
+    "samtransferlimits": "2024-12"
+  },
+  "sources": {
+    "reptransfer": {
+      "authors": [
+        "Alekh Agarwal",
+        "Yuda Song",
+        "Wen Sun",
+        "Kaiwen Wang",
+        "Mengdi Wang",
+        "Xuezhou Zhang"
+      ],
+      "edition": "COLT 2023",
+      "pages": 74,
+      "sha256": "70323b71baa02e83eac7d6d29627e41d24350317dd5addfe57b091f505da6e5d",
+      "title": "Provable Benefits of Representational Transfer in Reinforcement Learning",
+      "url": "https://proceedings.mlr.press/v195/agarwal23b/agarwal23b.pdf",
+      "year": 2023
+    },
+    "samtransferlimits": {
+      "authors": [
+        "Tyler Sam",
+        "Yudong Chen",
+        "Christina Lee Yu"
+      ],
+      "edition": "NeurIPS 2024 proceedings (December 2024)",
+      "pages": 69,
+      "sha256": "ab89dfee1f54941784e23a742688d0b7887a1546a5fde53da3633a0a81912c5b",
+      "title": "The Limits of Transfer Reinforcement Learning with Latent Low-rank Structure",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/c3fa3a7d50b34732c6d08f6f66380d75-Paper-Conference.pdf",
+      "year": 2024
+    }
+  }
+}
