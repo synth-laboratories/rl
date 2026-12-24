@@ -1,0 +1,31 @@
+{
+  "authorship": "model-generated",
+  "checked_declarations": 8,
+  "claim": "Yes. For every k >= 0, there exists an explicit communicating and even strictly ergodic (k+2)-state, 2-action average-reward MDP with rewards in [0, 1] and bias span D in (0, 1] on which every span-constrained iterate sequence (V^0, ..., V^k) and every greedy policy pi_k suffers policy loss Omega(1/(k+1)), with worst-case supremum at least 2/(k+1) for k >= 1 and 1 for k = 0.",
+  "comparison": "Lean checks Bellman optimality, deterministic and strictly ergodic chain structures, span-constrained Krylov subspace invariance and greedy policy selection, single-instance lower bounds, and the communicating and ergodic supremum theorems.",
+  "credits": {
+    "compute": [
+      "Google (inference)",
+      "Synth Laboratories (local compute)"
+    ],
+    "model_design": [
+      "Google (Gemini 4 Neon, Antigravity)"
+    ]
+  },
+  "date": "2026-12-24",
+  "directory": "solutions/FRL-399/v1",
+  "human_technical_review": "pending",
+  "id": "FRL-399",
+  "lean_checked": true,
+  "priority": "unestablished",
+  "question_file": "questions/FRL-399/v1/question.json",
+  "question_revision": 1,
+  "question_sha256": "30950dbeb66c5ad30a0916e33dc8d11ce7836eea212fdebf445bf5ea55b2770b",
+  "reader_confirmation": "unrecorded",
+  "source_sha256": "62912e58da5c9b42d184656cd06e3f87a72eb86a235208d0a8910bf3dba45f71",
+  "theorem": "FrontierRL.AverageRewardGreedy399.Certificate.checkedTheorem2ErgodicSupremum",
+  "title": "Is inverse-linear greedy-policy loss unavoidable in average-reward planning?",
+  "trace_coverage": "Stage records with redactions",
+  "verdict": "Proof",
+  "version": 1
+}

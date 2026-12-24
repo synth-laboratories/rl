@@ -1,0 +1,74 @@
+{
+  "articles": {
+    "exercise.md": "c4a09e0fec48a07c448a73113da027866f8e8159e511da38b73523b790cce756",
+    "manuscript.md": "5c008fc94632d0b30f982bff7c66ecfe6ba4ae0da5fcc6d6fcf7dca295f0c2e5",
+    "review/literature.md": "ec0108d1d5b886da4070e1be44511b6765e9ecfa0a09a3160230ef9735c8cc2c",
+    "review/scope.md": "e60fb8edabed30efe5c9fa572bd51b09edcb3451f99708592f5eece256e0af48",
+    "summary.md": "f5c21fbb3342e5fa56a6b6eacb7cd0a69331662fb1b5d244a5a2b126207bb694"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "averagevioptimal",
+      "sha256": "548a0198263afaa3ecbfa8686bedf42f45ac81f979e21d31512c888709ee0e0d"
+    },
+    {
+      "paper": "multichainfixedpoint",
+      "sha256": "48ab3a807e46d7d471f875ce2459644b7f932262f7dfe9daadcb870b1ebd7b1e"
+    },
+    {
+      "paper": "sharpmodelaverage",
+      "sha256": "2b5971d15de97eefb919ab1cad52c6448b3ef355d01a72231d5ee4f3f6dbf998"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks Bellman optimality, deterministic and strictly ergodic chain structures, span-constrained Krylov subspace invariance and greedy policy selection, single-instance lower bounds, and the communicating and ergodic supremum theorems. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "62912e58da5c9b42d184656cd06e3f87a72eb86a235208d0a8910bf3dba45f71"
+    },
+    "inputs": [
+      "62912e58da5c9b42d184656cd06e3f87a72eb86a235208d0a8910bf3dba45f71"
+    ],
+    "released_source_sha256": "62912e58da5c9b42d184656cd06e3f87a72eb86a235208d0a8910bf3dba45f71"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-399",
+  "question_source_pdf_sha256": "48ab3a807e46d7d471f875ce2459644b7f932262f7dfe9daadcb870b1ebd7b1e",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 8 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

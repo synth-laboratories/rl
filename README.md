@@ -4,7 +4,7 @@
 
 Edition 2026.24 · Reviewed 23 Dec 2026
 
-The 594 questions come from the reinforcement learning literature. **479** have no listed answer, **104** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 594 questions come from the reinforcement learning literature. **477** have no listed answer, **106** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -641,6 +641,18 @@ Yes. Algorithm KO-OMD achieves the target dynamic-regret guarantee with explicit
 Yes. Algorithm B-LAE-GOpt deploys one deterministic Markov policy per pre-scheduled block with at most 66 H S A (1 + ln ln(K H)) switches, achieves high-probability regret O_tilde(sqrt(H^5 S^2 A K) + S^3 A^2 H^5 K^(1/4)), and runs in polynomial unit-cost arithmetic time.
 
 [One-pager](solutions/FRL-574/v1/summary.md) · [Paper](solutions/FRL-574/v1/manuscript.md) · [Lean](solutions/FRL-574/v1/lean/Solution.lean) · [Prior work](solutions/FRL-574/v1/review/literature.md)
+
+[**FRL-123 · Does first-visit Monte Carlo control converge at high discounts?**](solutions/FRL-123/v1/) · Disproof
+
+No. On an explicit 3-state finite MDP with 21 actions at s, uniformly bounded transition-dependent rewards, gamma = 99/100 >= 1/2, fixed full-support reset law mu_0, and exploration exponent theta = 3/5, Delattre-Fournier Algorithm 2 initialized at Q_0 = 0 fails to converge to V* with positive probability (sustaining a persistent suboptimality gap >= 9005/199).
+
+[One-pager](solutions/FRL-123/v1/summary.md) · [Paper](solutions/FRL-123/v1/manuscript.md) · [Lean](solutions/FRL-123/v1/lean/Solution.lean) · [Prior work](solutions/FRL-123/v1/review/literature.md)
+
+[**FRL-399 · Is inverse-linear greedy-policy loss unavoidable in average-reward planning?**](solutions/FRL-399/v1/) · Proof
+
+Yes. For every k >= 0, there exists an explicit communicating and even strictly ergodic (k+2)-state, 2-action average-reward MDP with rewards in [0, 1] and bias span D in (0, 1] on which every span-constrained iterate sequence (V^0, ..., V^k) and every greedy policy pi_k suffers policy loss Omega(1/(k+1)), with worst-case supremum at least 2/(k+1) for k >= 1 and 1 for k = 0.
+
+[One-pager](solutions/FRL-399/v1/summary.md) · [Paper](solutions/FRL-399/v1/manuscript.md) · [Lean](solutions/FRL-399/v1/lean/Solution.lean) · [Prior work](solutions/FRL-399/v1/review/literature.md)
 
 ## Published elsewhere
 

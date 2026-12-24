@@ -1,0 +1,78 @@
+{
+  "articles": {
+    "exercise.md": "4d1efae5123ecc3b3965fc8dbea49e00c2626ef563bf6d82345a0beb4104215f",
+    "manuscript.md": "46dd643f70e7fa13bd73b48b0635b33c0ca9ccab19ee63b6c330983be31b94bb",
+    "review/literature.md": "f4cce7e294be7fd5f67ab411f36780c52cd71e4b66c789fefe2374daa27e13be",
+    "review/scope.md": "c49ede0dc655d909a34f2478ff32c92d3d03f28537cd23d4647582e36349c2c7",
+    "summary.md": "f2cd743cd63e2415680336bda75821157e5621513a212ad9e9e2a5cd3dbc3e25"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "feedforwardcontrol",
+      "sha256": "c1d58dc2a5749fa349d7729f792a985e5db5accb585c4a3156ee63370e6cc954"
+    },
+    {
+      "paper": "firstvisitcontrol",
+      "sha256": "71220bfdfba6a402f296ad3c5eb9ddd2742b7238b5d6ce7c0434ae4206fe1c09"
+    },
+    {
+      "paper": "mcescounterexamples",
+      "sha256": "878307d1d6a0c94bccb5ef18a66290d7c5e08a145f0ec667c5eece9c3d7cf5c2"
+    },
+    {
+      "paper": "scaledmontecarlo",
+      "sha256": "45da40233d7ecce53fb5fece70b44a8f8bda1164e8d314730f9634f59984a4a6"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the 3-state asynchronous burst-crash MDP, optimal values and strict gap, initialization event positive probability, inductive lock-in on the good trajectory event, burst-crash martingale tail bounds, and the main positive-probability non-convergence disproof. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "88653772700fd07bbe50a4eb7126d2aea82a7ddc78a4777553b4a184919fec18"
+    },
+    "inputs": [
+      "88653772700fd07bbe50a4eb7126d2aea82a7ddc78a4777553b4a184919fec18"
+    ],
+    "released_source_sha256": "88653772700fd07bbe50a4eb7126d2aea82a7ddc78a4777553b4a184919fec18"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-123",
+  "question_source_pdf_sha256": "71220bfdfba6a402f296ad3c5eb9ddd2742b7238b5d6ce7c0434ae4206fe1c09",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 11 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

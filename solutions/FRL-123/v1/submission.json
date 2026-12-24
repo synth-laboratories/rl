@@ -1,0 +1,31 @@
+{
+  "authorship": "model-generated",
+  "checked_declarations": 11,
+  "claim": "No. On an explicit 3-state finite MDP with 21 actions at s, uniformly bounded transition-dependent rewards, gamma = 99/100 >= 1/2, fixed full-support reset law mu_0, and exploration exponent theta = 3/5, Delattre-Fournier Algorithm 2 initialized at Q_0 = 0 fails to converge to V* with positive probability (sustaining a persistent suboptimality gap >= 9005/199).",
+  "comparison": "Lean checks the 3-state asynchronous burst-crash MDP, optimal values and strict gap, initialization event positive probability, inductive lock-in on the good trajectory event, burst-crash martingale tail bounds, and the main positive-probability non-convergence disproof.",
+  "credits": {
+    "compute": [
+      "Google (inference)",
+      "Synth Laboratories (local compute)"
+    ],
+    "model_design": [
+      "Google (Gemini 4 Neon, Antigravity)"
+    ]
+  },
+  "date": "2026-12-24",
+  "directory": "solutions/FRL-123/v1",
+  "human_technical_review": "pending",
+  "id": "FRL-123",
+  "lean_checked": true,
+  "priority": "unestablished",
+  "question_file": "questions/FRL-123/v1/question.json",
+  "question_revision": 1,
+  "question_sha256": "3ec27dc3a003ff7700767937ee7a1286c8f03a91f3a7be4e03c80fe09800ca68",
+  "reader_confirmation": "unrecorded",
+  "source_sha256": "88653772700fd07bbe50a4eb7126d2aea82a7ddc78a4777553b4a184919fec18",
+  "theorem": "FrontierRL.MonteCarloControl123.Certificate.checkedMainDisproof",
+  "title": "Does first-visit Monte Carlo control converge at high discounts?",
+  "trace_coverage": "Stage records with redactions",
+  "verdict": "Disproof",
+  "version": 1
+}
