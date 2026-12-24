@@ -1,0 +1,66 @@
+{
+  "articles": {
+    "exercise.md": "5f68516bb4fd24ff00f0361746209d65e3d1b246efcdf8ad5691ea04c6d1664a",
+    "manuscript.md": "dd4b58a07c56c9c5303ae59845e73f5fd1b932c9b217aaea12c1e97e70c5bc0d",
+    "review/literature.md": "9f20cda206fefbb30bb1d04e7d481563d04d2099ddcdf56a1360af9a1583e31a",
+    "review/scope.md": "4ee0e9252d5b150a49bd7a801f9340210958c07fb21413f469a86a06da69bbe0",
+    "summary.md": "985ed13718040ec7a8a179240f210553a1e2e22d80830cadb348f20962b32f96"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "multijudgequantiles",
+      "sha256": "4e6d94c255cb46de9f8371ed8a317df96ec8e6e50fc2c2f4d86fcaf1a637b348"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the Lugosi-Mendelson and clipped median-of-means upper bounds, adaptive martingale and rearrangement lower bounds, and full two-sided sharp minimax theorem. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "747bd4cc83c9bba428a4d51ffb6673d96b0cb2b85f070930cacf25892315c35a"
+    },
+    "inputs": [
+      "747bd4cc83c9bba428a4d51ffb6673d96b0cb2b85f070930cacf25892315c35a"
+    ],
+    "released_source_sha256": "747bd4cc83c9bba428a4d51ffb6673d96b0cb2b85f070930cacf25892315c35a"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-560",
+  "question_source_pdf_sha256": "4e6d94c255cb46de9f8371ed8a317df96ec8e6e50fc2c2f4d86fcaf1a637b348",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 8 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

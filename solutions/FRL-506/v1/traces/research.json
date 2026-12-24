@@ -1,0 +1,86 @@
+{
+  "articles": {
+    "exercise.md": "f3d45c044602a02fc27fe4a3f18cc497339e3cf52dcde34cb13234d1f0130723",
+    "manuscript.md": "8ad25f4bbdf79c421074256c9fe7b88326f264d23574d47a148cf520fa931720",
+    "review/literature.md": "8d82fe254f250d81b96c58b669d54121e67ad6030c15ad3444f92a43192f5e2e",
+    "review/scope.md": "297f046e7cf875c9c2f378703ed5101862a177a4bab1e6bc1fbbe8bcce81688c",
+    "summary.md": "5412c18c5c0e4b76ea708660b2ae11f87eb47d20285b16fccc4191a5c72d037d"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "binaryhorizon",
+      "sha256": "53b58c01b8ea41c6e44e08281a4450afe71f62f713d718b39c831b1d57829550"
+    },
+    {
+      "paper": "memdp",
+      "sha256": "0e251ecbf29a34927bed1e7c066d412ce7b4c24a9799fabe0a5f73dfa74475ef"
+    },
+    {
+      "paper": "memdporigin",
+      "sha256": "d572122d2576510ce852834ce95cbd2555d3b9cd7c88096deeec77c694928ba8"
+    },
+    {
+      "paper": "memdpparity",
+      "sha256": "0eedf80a45c410058f3c6d9e4f37dddd8efaf9afdc435395d6bf2d753ab441cd"
+    },
+    {
+      "paper": "priors",
+      "sha256": "97a06e5825bc02b3f392d3b2e52fbfdf18ae64c9ad801b95d6e85bfdc76cf72d"
+    },
+    {
+      "paper": "robustpolytope",
+      "sha256": "bbaa27f0fd061a184546a2e5f7832ebaceed2b24721eb70a0fbe30536b302c80"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the valid reduction and parity equivalence, check-tree invariance and compensation, rank-one drift, halting soundness, non-halting completeness, and exact threshold variants. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "175c1d32980cd7d2740c75f3a8e3da983f89a2d6c2e4edbcff240c422885aa3c"
+    },
+    "inputs": [
+      "175c1d32980cd7d2740c75f3a8e3da983f89a2d6c2e4edbcff240c422885aa3c"
+    ],
+    "released_source_sha256": "175c1d32980cd7d2740c75f3a8e3da983f89a2d6c2e4edbcff240c422885aa3c"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-506",
+  "question_source_pdf_sha256": "0eedf80a45c410058f3c6d9e4f37dddd8efaf9afdc435395d6bf2d753ab441cd",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 8 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

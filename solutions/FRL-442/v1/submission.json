@@ -1,0 +1,31 @@
+{
+  "authorship": "model-generated",
+  "checked_declarations": 6,
+  "claim": "No. On an explicit 2-state, 2-action episodic MDP with non-commuting transitions and predictable per-pair Robbins-Monro gains, sampled Retrace is trapped near a spurious Filippov sliding equilibrium at distance > 31 from Q* with probability >= 1 - epsilon.",
+  "comparison": "Lean checks the exact episodic Retrace model, uniform non-commutation, rational LDL^T sliding coercivity, degree-4 polynomial Lyapunov drift, stopped supermartingale trapping, and Doob convergence to the spurious limit.",
+  "credits": {
+    "compute": [
+      "Google (inference)",
+      "Synth Laboratories (local compute)"
+    ],
+    "model_design": [
+      "Google (Gemini 4 Neon, Antigravity)"
+    ]
+  },
+  "date": "2026-12-24",
+  "directory": "solutions/FRL-442/v1",
+  "human_technical_review": "pending",
+  "id": "FRL-442",
+  "lean_checked": true,
+  "priority": "unestablished",
+  "question_file": "questions/FRL-442/v1/question.json",
+  "question_revision": 1,
+  "question_sha256": "9e72a1cb0345cb256ccb0d1f3bab4114d4032f7d9962f3c4d73f84c7c61f30dd",
+  "reader_confirmation": "unrecorded",
+  "source_sha256": "332b7eebf59b6179e2c1195dcb82a4b7a6ef30bfa4999d8fcf11ba1e7f97b839",
+  "theorem": "FrontierRL.RetraceCommutation442.Certificate.checkedMainDisproofArbitraryProbability",
+  "title": "Can sampled Retrace converge without commuting transition operators?",
+  "trace_coverage": "Stage records with redactions",
+  "verdict": "Disproof",
+  "version": 1
+}

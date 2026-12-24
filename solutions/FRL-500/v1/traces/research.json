@@ -1,0 +1,74 @@
+{
+  "articles": {
+    "exercise.md": "c0e76ecad6afc5476fdd441d56806d795fbfc6be94d29913fb738bd3c17d3228",
+    "manuscript.md": "ecbb848c44d9c1a565e902c7ea6e950a6bed74b914b69c0e3aa5d5b24b47773e",
+    "review/literature.md": "1f00c720e6c001b3d987d84cb14e6dcd4e91d89d3c347ac187f4315eca94199c",
+    "review/scope.md": "cc18a0c289f702f15f77a4e6be6462c5f3a5bd3e3c536d67ddca84d20578e6c5",
+    "summary.md": "1a300f6242be95803afc5f476c1ac10fd980eb4f7b13425d5d36ca4de698fb70"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "forwardcoverageprice",
+      "sha256": "e36a57d08ae6e728849713dc5860c00bc956901516dc697e5a3212923246c9bf"
+    },
+    {
+      "paper": "forwardklfast",
+      "sha256": "0509f362e88ac62760b98d76325b5c114db2e9da85fabc33fc138b7bf9581d3a"
+    },
+    {
+      "paper": "manyoptimaloffline",
+      "sha256": "488a87275c23ea5cf53d786618d204b2fe9f9360b52bfc577134b31dd36b80b4"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the three-regime upper bound, matching minimax lower bound, and exact fast-to-slow crossover scaling. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "f1ede9fd2de8e15f68c73841d18559dc8bc03f29f7b852064fbad136a58b124e"
+    },
+    "inputs": [
+      "f1ede9fd2de8e15f68c73841d18559dc8bc03f29f7b852064fbad136a58b124e"
+    ],
+    "released_source_sha256": "f1ede9fd2de8e15f68c73841d18559dc8bc03f29f7b852064fbad136a58b124e"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-500",
+  "question_source_pdf_sha256": "0509f362e88ac62760b98d76325b5c114db2e9da85fabc33fc138b7bf9581d3a",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 5 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

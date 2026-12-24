@@ -1,0 +1,78 @@
+{
+  "articles": {
+    "exercise.md": "f8164d353a3c900ca93d5804b4fe2ea1f9c4e8f3917ab605db017794c6e0bafa",
+    "manuscript.md": "4e762bd4c367ffcaaea1a365719457b8c28d238dc1334911c4372c4b70ab191e",
+    "review/literature.md": "d27548f923d3fbf827a6834b6ff7b24f7e5a5910ea7d38a42c2c77f375110142",
+    "review/scope.md": "bca69f18460462de0cec446fea7583aa251d0e508a499330955c2fc8a209571b",
+    "summary.md": "7c2ff985e5ae9dc58f41a93f0b070f672ee8e5e4b9de869fb1dbdd772c6aabca"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "aggregatecassel",
+      "sha256": "7480cfc9d7545637341aaa0712ae6eced486e8cc995625e6f8feb3ec316f0b95"
+    },
+    {
+      "paper": "lancewickitotal",
+      "sha256": "74411a2573f986f5369cdc6061fcb0e74d3d4e6685ce63f8d9863cc426a264fe"
+    },
+    {
+      "paper": "reinforceanyrate",
+      "sha256": "e68b9cb457b9e91f188360f39f1b0f01aa07596a3f7d9060d8fc12d848dd4370"
+    },
+    {
+      "paper": "trajectoryefroni",
+      "sha256": "7dd8b7000a95417a7b285a97d833c49e6939b22946c5c697576d6b252250b359"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks surgical laser isolation, steering accuracy, exploration coverage, shadow contraction, backward-induction readout, good-event probability, and the main polynomial-sample theorem. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "1afe39073639234c8310e2e1b1843495d47bc996350e149f3454f8aa08119a25"
+    },
+    "inputs": [
+      "1afe39073639234c8310e2e1b1843495d47bc996350e149f3454f8aa08119a25"
+    ],
+    "released_source_sha256": "1afe39073639234c8310e2e1b1843495d47bc996350e149f3454f8aa08119a25"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-594",
+  "question_source_pdf_sha256": "7dd8b7000a95417a7b285a97d833c49e6939b22946c5c697576d6b252250b359",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 7 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

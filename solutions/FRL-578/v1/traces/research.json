@@ -1,0 +1,66 @@
+{
+  "articles": {
+    "exercise.md": "ea1aabda0faf4bd70e1c4b8374bfa6c231bac7052feeced3206f9264a529aec2",
+    "manuscript.md": "c8841a59b2135067d7af04957880db30efa969f07ee964c8da28ecb29bb6e1b2",
+    "review/literature.md": "9ac4fcc97248400fe6d9f96af8ca57a5a63288213e39391ee6600c8a44b5e2b9",
+    "review/scope.md": "ffc8324aa953ef292e8a1170a29bffb9af9be10696f85e3c72bbdb2b2cb1133d",
+    "summary.md": "1235cee180fe3acfa3b70691dee85d0254f479133fbd36c33b33f7781ee7f2d9"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "agrawalstarvation",
+      "sha256": "8647a916efc352d6e68c24b76076712135374803d3185b22f9b3c60d1d85f682"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the warm-start and tube-survival bounds, ultrametric coupling, infinite-horizon ruin bound, regret-to-ruin reduction, and matching upper and lower regret exponents. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "be996bae92f15c7270d30a2cd73ebdbeb0121bc4ce8ee4a41629409f7ed5e581"
+    },
+    "inputs": [
+      "be996bae92f15c7270d30a2cd73ebdbeb0121bc4ce8ee4a41629409f7ed5e581"
+    ],
+    "released_source_sha256": "be996bae92f15c7270d30a2cd73ebdbeb0121bc4ce8ee4a41629409f7ed5e581"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-578",
+  "question_source_pdf_sha256": "8647a916efc352d6e68c24b76076712135374803d3185b22f9b3c60d1d85f682",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 7 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "articles": {
+    "exercise.md": "5957f0f5e6432ccf6e1f5920a5cc204d3d496da0b85aafbfc6cb16936f0d9f8a",
+    "manuscript.md": "d0fc66ada5244848d9539bdace22eb5979f183fdacc9f90269d65f9fec8fd241",
+    "review/literature.md": "7c14c8f01d3815548a7451c601196ea3547cfccf22ed6a39bc7de8d6354f9e95",
+    "review/scope.md": "232c88e267bd59c8d9acd23b474ed0bb7db9cde76745055e3f18fbc3e92b0de6",
+    "summary.md": "256233f6534106b1d86abd19174a21a333ba0334fd81f9ed63e761279f108804"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "genaltigraphrotting",
+      "sha256": "29fc13871b9927af99ef8eeea95aa6c8fbaf833931a03ff87356bd91fa4c6756"
+    },
+    {
+      "paper": "seznecraw",
+      "sha256": "1f18c8301c1f441cb92d9ada8b85b1af051b240c97de2c8fd95aceda1cae7f67"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the water-filling concentration, RAW-UCB upper bound, Gaussian Pinsker stationary lower bound, dyadic nonstationary lower bound, and main near-minimax theorem. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "06d5a049664e0c683050147fce2a36200a5638dc772af975907ef97911fc8b8f"
+    },
+    "inputs": [
+      "06d5a049664e0c683050147fce2a36200a5638dc772af975907ef97911fc8b8f"
+    ],
+    "released_source_sha256": "06d5a049664e0c683050147fce2a36200a5638dc772af975907ef97911fc8b8f"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-585",
+  "question_source_pdf_sha256": "29fc13871b9927af99ef8eeea95aa6c8fbaf833931a03ff87356bd91fa4c6756",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 7 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

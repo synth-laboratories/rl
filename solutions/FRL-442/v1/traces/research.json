@@ -1,0 +1,70 @@
+{
+  "articles": {
+    "exercise.md": "98ba9fac0e27046acd3fb31a56b23d3288ba33d4ef96b44680cc4029f371fca9",
+    "manuscript.md": "5f93b65e2905100a489131fc6acb0a47e47017e95c65eabf1647304d056ef530",
+    "review/literature.md": "4bb90d3d78e6b87f623456a5253b3dfea439732515a261b6a2a027ed945bc8da",
+    "review/scope.md": "161582b8e828d0e5292dd54c0f2d8a8c613458087a7575b6fa46809bb7101d01",
+    "summary.md": "95dbc59d3a439b25b6c004bcd34a6905c82315a645f7c3daf9db4847d91c93d4"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "daleytrajectory",
+      "sha256": "b8f8235ab2924c896557d0d14451c36aa56f7e215879aff52af46668d704c9d3"
+    },
+    {
+      "paper": "munosretraces",
+      "sha256": "ed375f75661da44733b15a4c5e5c56ecc88f53b139fa790bfab57ee566b747b6"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the exact episodic Retrace model, uniform non-commutation, rational LDL^T sliding coercivity, degree-4 polynomial Lyapunov drift, stopped supermartingale trapping, and Doob convergence to the spurious limit. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "332b7eebf59b6179e2c1195dcb82a4b7a6ef30bfa4999d8fcf11ba1e7f97b839"
+    },
+    "inputs": [
+      "332b7eebf59b6179e2c1195dcb82a4b7a6ef30bfa4999d8fcf11ba1e7f97b839"
+    ],
+    "released_source_sha256": "332b7eebf59b6179e2c1195dcb82a4b7a6ef30bfa4999d8fcf11ba1e7f97b839"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-442",
+  "question_source_pdf_sha256": "ed375f75661da44733b15a4c5e5c56ecc88f53b139fa790bfab57ee566b747b6",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 6 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

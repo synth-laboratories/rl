@@ -1,0 +1,78 @@
+{
+  "articles": {
+    "exercise.md": "3c5bed73ef1ca92a4906d13603cc281e42b1ca890f26f587eb44191a3fbf31ad",
+    "manuscript.md": "34f5d26444a8d96fde03dfb6ff3a5648c6bf9e80a8bbe3797b2f66fab2ec929d",
+    "review/literature.md": "15eb03944e5a08abf2fdb17074de2ffefb989f160d12b09d3b975e10efa338b0",
+    "review/scope.md": "2f3c083c31b94012f33495039fb2ae5f95082ecff0486085a4cc23f37cf6ac1e",
+    "summary.md": "248909807943a2bb0fb83d39fda9669221e1148609b3ee37b52859f22d56e96d"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "categoricallogits",
+      "sha256": "fd7e05e06ee3fc1d73fbea8cc9dca888da6009c9ab06fc9a8a657580cc330a60"
+    },
+    {
+      "paper": "cetdflows",
+      "sha256": "e240e5f15fb27a67d42fc0ed38c764f737c2dec8aed05301425e1ea90bacb146"
+    },
+    {
+      "paper": "geompolicy",
+      "sha256": "ea7753e47208bbd4c85045f0d1bf0f04fc8321c5d60189eff429dcfb8a712369"
+    },
+    {
+      "paper": "softmaxdamping",
+      "sha256": "804e8ae8391be7cb574bb19156dc52a61ba2a53b815d0de3296bf6cddefd3c12"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks all four exact upper and lower rate regimes and the universal Theta(k^(-2(1-b))) rate for zero successor probabilities. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "1f2fab683ef1919175e7ae8ccfb9747ac742f951cc779b18ea583b65d32438a3"
+    },
+    "inputs": [
+      "1f2fab683ef1919175e7ae8ccfb9747ac742f951cc779b18ea583b65d32438a3"
+    ],
+    "released_source_sha256": "1f2fab683ef1919175e7ae8ccfb9747ac742f951cc779b18ea583b65d32438a3"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-437",
+  "question_source_pdf_sha256": "ea7753e47208bbd4c85045f0d1bf0f04fc8321c5d60189eff429dcfb8a712369",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 5 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

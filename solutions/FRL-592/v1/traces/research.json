@@ -1,0 +1,74 @@
+{
+  "articles": {
+    "exercise.md": "3b058b8f6c9b2ea05b9a0db7d2905c86dc333cc9db1da4b81ac7eaeb3ae776e2",
+    "manuscript.md": "de55231a3efd874873ddca8cbff0316469709052716d196c557a457cf3f28b65",
+    "review/literature.md": "d14917fea0757b24426c52ab5f8d7dd70e0f2612cb0082c986cf9f6add8d1156",
+    "review/scope.md": "a927838aba3a508dff2fcac2bd8c385215b8ec3ebe1333c7616dd032015c39c6",
+    "summary.md": "5af47c0b1345086806790463aabe31748829e0469a947fc2cfa50a9643469416"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "goldbergerpair",
+      "sha256": "eed911c4b9505e5cbc70e73defc3bce3e47c0f1d349db6946be6b786fe9b8fbd"
+    },
+    {
+      "paper": "monotonew",
+      "sha256": "3269eba63f8f38a9dd5fb18ae3728562b233ad0e9a26b5b98e7d42c52de482c5"
+    },
+    {
+      "paper": "renbestkselect",
+      "sha256": "d3d474f4dfae763697b7e7d9abf0d18289277ce3bfc8df7283bdd6245788a410"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the base-algorithm guarantee, elimination-round guarantee, iterated-log convexity, PAC extreme and top-k reductions, and main shortlist-cost theorem. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "9684fe2d5e0cad6bdc39e4580925b7387cde8da9683613b4f6096af1600087fb"
+    },
+    "inputs": [
+      "9684fe2d5e0cad6bdc39e4580925b7387cde8da9683613b4f6096af1600087fb"
+    ],
+    "released_source_sha256": "9684fe2d5e0cad6bdc39e4580925b7387cde8da9683613b4f6096af1600087fb"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-592",
+  "question_source_pdf_sha256": "d3d474f4dfae763697b7e7d9abf0d18289277ce3bfc8df7283bdd6245788a410",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 6 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

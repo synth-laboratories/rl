@@ -1,0 +1,78 @@
+{
+  "articles": {
+    "exercise.md": "a38bfd81745dcf4971ee9212f073b670184a8df8b0afe2b2186a0b40907be814",
+    "manuscript.md": "03ecf618c4010d104634d20636bcf36fe5e36b1676baa223d2fcdebe217c0f32",
+    "review/literature.md": "13125f157905af8261d309a48ad65442e4565c5673c8042bf27038b9f9678ebf",
+    "review/scope.md": "39b36bbff5f22ddd3ba104c2d436387d52aac8e7953e5bd5d58410a7edb029b0",
+    "summary.md": "0ad95b762ddbb0559345db661714c03e79c236bf1e7f91baee785f6f27c08ce1"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "multirewardchen",
+      "sha256": "0e692571cba066c8c8e4202b952612ae8b60edd8783f2c724728f579a3d6c59d"
+    },
+    {
+      "paper": "wanggenerativemorl",
+      "sha256": "fd11b9ff5bee12206dd0cc65b39c76b35147a0ac477fe8ee402804de6bd2061c"
+    },
+    {
+      "paper": "wupickyfinal",
+      "sha256": "69e054615640eab67bf9915f72b76bbba94843a659826c09abd2383ef954d142"
+    },
+    {
+      "paper": "zhangstationaryrfe",
+      "sha256": "a7518e9102fd15726f330a94d6e032f378d5a8efd221acf450a8d998d659dedd"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the MDP model and law of total variance, domination and variance bounds, concentration and epsilon-net grids, log-inversion sample bound, and main preference-free MORL theorem. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "9a138b6e9cf382a7dee9c59682f17c6bb2db5fd80e69e647cf3aa91297fbd138"
+    },
+    "inputs": [
+      "9a138b6e9cf382a7dee9c59682f17c6bb2db5fd80e69e647cf3aa91297fbd138"
+    ],
+    "released_source_sha256": "9a138b6e9cf382a7dee9c59682f17c6bb2db5fd80e69e647cf3aa91297fbd138"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-555",
+  "question_source_pdf_sha256": "69e054615640eab67bf9915f72b76bbba94843a659826c09abd2383ef954d142",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 5 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

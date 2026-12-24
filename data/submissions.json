@@ -1087,6 +1087,37 @@
   {
     "authorship": "model-generated",
     "checked_declarations": 5,
+    "claim": "Cross-entropy TD successor learning exhibits four sharp rate regimes: 0, Theta(k^(-b)), Theta(k^(-2(1-b))), and Theta(k^(-min(b, 2(1-b)))) with crossover at b = 2/3, and zero successor entries always decay at Theta(k^(-2(1-b))).",
+    "comparison": "Lean checks all four exact upper and lower rate regimes and the universal Theta(k^(-2(1-b))) rate for zero successor probabilities.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-437/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-437",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-437/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "951deca211bb35b01a230f04801e4c0ea6203f4f0c825b79a9411f326febe63e",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "1f2fab683ef1919175e7ae8ccfb9747ac742f951cc779b18ea583b65d32438a3",
+    "theorem": "FrontierRL.SuccessorCE437.Certificate.checkedSharpFourRegimeRates",
+    "title": "How quickly does cross-entropy TD approach zero successor probabilities?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Sharp rate",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 5,
     "claim": "Yes. Exact naive Q(lambda) control converges geometrically to Q* on every finite discounted MDP for all lambda in [0, 1] whenever the persistent off-policy L1 mismatch satisfies lambda gamma epsilon < 2(1 - gamma)^2 (1 - lambda gamma).",
     "comparison": "Lean checks the finite-extremum resolvent identities, asymmetric Lyapunov contraction, and geometric convergence for both deterministic and stochastic greedy tie choices.",
     "credits": {
@@ -1113,6 +1144,37 @@
     "title": "Can naive Q-learning converge with long traces and persistent exploration?",
     "trace_coverage": "Stage records with redactions",
     "verdict": "Proof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 6,
+    "claim": "No. On an explicit 2-state, 2-action episodic MDP with non-commuting transitions and predictable per-pair Robbins-Monro gains, sampled Retrace is trapped near a spurious Filippov sliding equilibrium at distance > 31 from Q* with probability >= 1 - epsilon.",
+    "comparison": "Lean checks the exact episodic Retrace model, uniform non-commutation, rational LDL^T sliding coercivity, degree-4 polynomial Lyapunov drift, stopped supermartingale trapping, and Doob convergence to the spurious limit.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-442/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-442",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-442/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "9e72a1cb0345cb256ccb0d1f3bab4114d4032f7d9962f3c4d73f84c7c61f30dd",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "332b7eebf59b6179e2c1195dcb82a4b7a6ef30bfa4999d8fcf11ba1e7f97b839",
+    "theorem": "FrontierRL.RetraceCommutation442.Certificate.checkedMainDisproofArbitraryProbability",
+    "title": "Can sampled Retrace converge without commuting transition operators?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Disproof",
     "version": 1
   },
   {
@@ -1521,6 +1583,37 @@
   {
     "authorship": "model-generated",
     "checked_declarations": 10,
+    "claim": "The sharp minimax sample complexity of single-state expert imitation satisfies (1/427) Psi <= R(N, H, B, mu) <= 4 Psi with Psi = min(H, HB/N, mu H ln B / (N ln(mu + 1))) and zero polylogarithmic gap.",
+    "comparison": "Lean checks both the upper-bound algorithm and the matching minimax lower bound with explicit constants 1/427 and 4.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-495/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-495",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-495/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "62eff868ca7349882dd0f5c4ea087b9b8a35442f58f67d69dd4e67638e667c81",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "1058dc1b9f50e5bf0300fdac6f8dcbc6d979600ae4e5eb30779d35609e6df35a",
+    "theorem": "FrontierRL.Imitation495.Certificate.checkedSampleComplexity",
+    "title": "What is the optimal number of single-state expert labels for imitation?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Matching bounds",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 10,
     "claim": "No. In two rooms, the chance of being at the requested goal falls from 41/64 to 1/2 after one exact greedy update. The return drops for every positive Gaussian bandwidth.",
     "comparison": "Lean checks the two-room example and a comparison that holds the command weights fixed across actions. The written proof gives thresholds for the replay mix and discount, and sharp worst-case losses for this two-room model. Ji, Tan and Eysenbach reported a related route-selection failure, as did a Kerl reviewer.",
     "credits": {
@@ -1551,6 +1644,37 @@
   },
   {
     "authorship": "model-generated",
+    "checked_declarations": 5,
+    "claim": "Offline forward-KL learning achieves the sharp three-regime minimax rate M = min(1, sqrt(CSA/n), eta SAC^2/n) up to logarithmic factors, leaving the fast-rate regime at the exact crossover n ~ eta^2 C^3 SA.",
+    "comparison": "Lean checks the three-regime upper bound, matching minimax lower bound, and exact fast-to-slow crossover scaling.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-500/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-500",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-500/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "9aab058a66ac5286d773b3f7447584df651e9da7a529f9109a2769468031f9d9",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "f1ede9fd2de8e15f68c73841d18559dc8bc03f29f7b852064fbad136a58b124e",
+    "theorem": "FrontierRL.ForwardKL500.Certificate.checkedSharpMinimaxRate",
+    "title": "When does offline forward-KL learning leave the fast-rate regime?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Matching bounds",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
     "checked_declarations": 6,
     "claim": "No. A Bloch-sphere holonomy construction on C^(2M) with a spatial cliff forces cyclic forgetting of order (T/m) ln T, refuting any universal C T / m bound.",
     "comparison": "Lean checks the Bloch-sphere holonomy recursion, spatial cliff amplification, and Omega((T/m) ln T) forgetting lower bound.",
@@ -1576,6 +1700,37 @@
     "source_sha256": "6f65b0fee98801d4c73989fb6674a7f0315b06beb4cc154ff065548d8eece7af",
     "theorem": "FrontierRL.CyclicForgetting501.Certificate.checkedDisproof",
     "title": "Can repeated task cycles achieve the optimal forgetting rate?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Disproof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 8,
+    "claim": "No. Deciding the exact universal worst-case threshold V_uni >= lambda across finite rational multiple-environment MDPs is undecidable (Pi_1^0-complete) already at |E| = 16 environments and |A| = 2 actions for both reachability and parity objectives.",
+    "comparison": "Lean checks the valid reduction and parity equivalence, check-tree invariance and compensation, rank-one drift, halting soundness, non-halting completeness, and exact threshold variants.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-506/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-506",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-506/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "a04d708223d209ec37669fbd8378c662227e39ffbbc091a06eaa27dcad9ddab1",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "175c1d32980cd7d2740c75f3a8e3da983f89a2d6c2e4edbcff240c422885aa3c",
+    "theorem": "FrontierRL.MEMDPThreshold506.Certificate.checkedMainReductionTheorem",
+    "title": "Can we decide the exact worst-case value across hidden environments?",
     "trace_coverage": "Stage records with redactions",
     "verdict": "Disproof",
     "version": 1
@@ -1769,6 +1924,68 @@
   {
     "authorship": "model-generated",
     "checked_declarations": 7,
+    "claim": "No. At K = 2 under pure Gaussian noise, every truthful Nash-equilibrium mechanism (behavioral or arbitrarily correlated randomized) incurs linear regret at least Delta(1 - Delta) / (2(3 + Delta)) T (and sharp supremum Delta(1 - Delta) / (2(1 + Delta)) T).",
+    "comparison": "Lean checks the 3-point sub-Gaussian lemma, Gaussian convolution analyticity, backward-induction box collapse, Kuhn behavioral reduction, and Jittered Zigzag Bandit Dice linear regret lower bound.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-525/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-525",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-525/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "ddc587b834b450698fc2c525b261ea74ab1bc5797db4352ee8e2b951f048228d",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "c9060d7438a40ef64ca47ece1ff936e85e7842faed5f102e69209535bd98a12e",
+    "theorem": "FrontierRL.StrategicBandits525.Certificate.checkedRandomizedDisproof",
+    "title": "Can exact truthfulness coexist with low regret under noisy rewards?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Disproof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 5,
+    "claim": "Yes. A single deterministic preference-free exploration-and-planning algorithm (PF-UCB-B) serves all convex reward weights simultaneously using O_tilde((min(d, S) H^2 S A / epsilon^2) + (H^2 S^2 A / epsilon)) episodes with quadratic horizon dependence.",
+    "comparison": "Lean checks the MDP model and law of total variance, domination and variance bounds, concentration and epsilon-net grids, log-inversion sample bound, and main preference-free MORL theorem.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-555/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-555",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-555/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "04cb353f2807742dad30a337f8711e0b58ce1197215b278f2ed8768e254b50ff",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "9a138b6e9cf382a7dee9c59682f17c6bb2db5fd80e69e647cf3aa91297fbd138",
+    "theorem": "FrontierRL.PrefFreeMORL555.Certificate.checkedMainTheorem",
+    "title": "Can one dataset serve all reward weights at quadratic horizon cost?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Proof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 7,
     "claim": "No. Multi-scale silent-execution slot clogging forces linear regret at least (1 - C/M)(1 - 1/K) T for every K >= 2 and capacity C >= 1, refuting sublinear horizon- and delay-oblivious rationing.",
     "comparison": "Lean checks the zero-feedback coupling, pointwise averaging, and linear regret lower bound for both arbitrary probability-space and behavioral learners.",
     "credits": {
@@ -1795,6 +2012,68 @@
     "title": "Can a bandit ration feedback slots without knowing the horizon or delays?",
     "trace_coverage": "Stage records with redactions",
     "verdict": "Disproof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 8,
+    "claim": "The sharp minimax l_p confidence cost satisfies (1/1500) Psi_{p,delta} <= Q_{p,delta} <= 5600 Psi_{p,delta} uniformly over all K, J >= 1, p in [1, infinity], and delta in (0, 1/4] in the explicit large-budget regime.",
+    "comparison": "Lean checks the Lugosi-Mendelson and clipped median-of-means upper bounds, adaptive martingale and rearrangement lower bounds, and full two-sided sharp minimax theorem.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-560/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-560",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-560/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "3445a9951cffadbc011c248315fbb070673eb0c3627893081005abe4ebe73db7",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "747bd4cc83c9bba428a4d51ffb6673d96b0cb2b85f070930cacf25892315c35a",
+    "theorem": "FrontierRL.FRL560.Certificate.checkedMainTheorem",
+    "title": "What is the sharp confidence cost of estimating scores with several noisy judges?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Matching bounds",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 6,
+    "claim": "The sharp universal cost ratio for finding one verified answer is exactly C* = 2, with exact price-dependent ratio C*(g, v) = 1 + v / (g + v) for every g, v > 0.",
+    "comparison": "Lean checks the submartingale informed benchmark, randomized and deterministic Best-of-M upper bounds, Reciprocal Abel-Laplace lemma, null-environment lower bound, and exact values C*(g, v) and C* = 2.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-564/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-564",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-564/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "e8657b81ca553982baf2611c9c159568a02d51e6ebf6fb7bf70d57c8e8990094",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "c71fc48c1ac5730bedbbfb0fe508c9060c0654a27e541172b6aef87b82a9ac7f",
+    "theorem": "FrontierRL.VerifySearch564.Certificate.checkedExactUniversalRatio",
+    "title": "What is the sharp cost ratio for finding one verified answer?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Sharp constant",
     "version": 1
   },
   {
@@ -1954,6 +2233,37 @@
   },
   {
     "authorship": "model-generated",
+    "checked_declarations": 7,
+    "claim": "Both two-draw leave-one-out REINFORCE and two-draw group-mean centering obey the exact regret power law E[R_T] = Theta(T^(1 - Lambda / (K eta))) on every K-armed bandit (K >= 3) with strictly decreasing means and finite starvation constant Lambda.",
+    "comparison": "Lean checks the warm-start and tube-survival bounds, ultrametric coupling, infinite-horizon ruin bound, regret-to-ruin reduction, and matching upper and lower regret exponents.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-578/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-578",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-578/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "62f1cb04ba211f8bee1ea443f783a98097fbad20cf04e5827d64fb20a1950493",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "be996bae92f15c7270d30a2cd73ebdbeb0121bc4ce8ee4a41629409f7ed5e581",
+    "theorem": "FrontierRL.TwoDrawPG578.Certificate.checkedMainRegretExponent",
+    "title": "What is the regret exponent of policy gradient with two draws per update?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Sharp rate",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
     "checked_declarations": 151,
     "claim": "Yes. One label per fresh item beats a fixed odd group size above one at every matched budget in the binary model. This extends the earlier GameSetMatch case. In the broader vote model, the guarantee holds through 80% disagreement and this cap is sharp.",
     "comparison": "Lean checks the finite-budget conjecture, the sharp disagreement bound and nested odd majorities. The paper links the scoring rule to the formal trial law.",
@@ -2078,6 +2388,37 @@
   },
   {
     "authorship": "model-generated",
+    "checked_declarations": 7,
+    "claim": "Yes. RAW-UCB is nearly minimax across all shared-depletion-clock partitions with universal constants C = 1350 and logarithmic exponent b = 2/3 (and b = 1), matching the optimal rate uniformly.",
+    "comparison": "Lean checks the water-filling concentration, RAW-UCB upper bound, Gaussian Pinsker stationary lower bound, dyadic nonstationary lower bound, and main near-minimax theorem.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-585/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-585",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-585/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "6ffc4e3b6405bc984c6851ead217058f9777430f3238d4c86a9877c361bff6bd",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "06d5a049664e0c683050147fce2a36200a5638dc772af975907ef97911fc8b8f",
+    "theorem": "FrontierRL.RottingRAW585.Certificate.checkedMainConjecture",
+    "title": "Is RAW-UCB nearly minimax when related tasks share a depletion clock?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Proof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
     "checked_declarations": 61,
     "claim": "Yes. Repeated binary reports allow sublinear expected ranking loss at every fixed positive Poisson intensity. When that intensity falls with the number of items, the minimax expected loss per item vanishes exactly when the intensity times the square root of the item count diverges.",
     "comparison": "Lean checks the sparse binary comparison, including Pilliat’s two-worker example, and a lower bound for every Poisson intensity. The dense upper bound and the Gaussian and mixed designs use the written proof.",
@@ -2136,6 +2477,68 @@
     "title": "Can weak coverage amplify corrupted comparisons by its inverse?",
     "trace_coverage": "Stage records with redactions",
     "verdict": "Matching bounds",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 6,
+    "claim": "Yes. A single sequential randomized preference-comparison algorithm achieves expected sample complexity O(sum_i g_i^(-2) [log(k/delta) + log log(e^e / g_i)]) with confidence cost depending on shortlist size k rather than total pool size n.",
+    "comparison": "Lean checks the base-algorithm guarantee, elimination-round guarantee, iterated-log convexity, PAC extreme and top-k reductions, and main shortlist-cost theorem.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-592/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-592",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-592/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "d036b22404725c49afe41d1ccdd2381dde70f73d7eba8802c8c2c8cabddd0529",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "9684fe2d5e0cad6bdc39e4580925b7387cde8da9683613b4f6096af1600087fb",
+    "theorem": "FrontierRL.ShortlistCost592.Certificate.checkedMainShortlistCostTheorem",
+    "title": "Can adaptive preference queries make the confidence cost depend on shortlist size?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Proof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 7,
+    "claim": "Yes. A single deterministic, path-only controller driving exact full-score Euclidean softmax REINFORCE with an exploration bonus from episode totals learns an epsilon-optimal policy with probability at least 5/6 in polynomially many episodes on every finite tabular MDP.",
+    "comparison": "Lean checks surgical laser isolation, steering accuracy, exploration coverage, shadow contraction, backward-induction readout, good-event probability, and the main polynomial-sample theorem.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-594/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-594",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-594/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "7c89f2efb590f64d0ea7973c98ef1ebf899ff24cf9e90a5be280dbeada9ff47b",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "1afe39073639234c8310e2e1b1843495d47bc996350e149f3454f8aa08119a25",
+    "theorem": "FrontierRL.ReinforceBonus594.Certificate.checkedMainAffirmativeTheorem",
+    "title": "Can REINFORCE with an exploration bonus learn from episode totals in polynomially many episodes?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Proof",
     "version": 1
   }
 ]

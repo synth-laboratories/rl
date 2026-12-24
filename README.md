@@ -4,7 +4,7 @@
 
 Edition 2026.24 · Reviewed 23 Dec 2026
 
-The 594 questions come from the reinforcement learning literature. **514** have no listed answer, **69** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 594 questions come from the reinforcement learning literature. **501** have no listed answer, **82** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -431,6 +431,84 @@ No. Multi-scale silent-execution slot clogging forces linear regret at least (1 
 No (assuming P != NP). An explicit deterministic polynomial-time Karp reduction from Exact Cover by 3-Sets establishes strong NP-hardness with an inverse-quadratic promise gap 1/(6 m^2) over all real contracts.
 
 [One-pager](solutions/FRL-582/v1/summary.md) · [Paper](solutions/FRL-582/v1/manuscript.md) · [Lean](solutions/FRL-582/v1/lean/Solution.lean) · [Prior work](solutions/FRL-582/v1/review/literature.md)
+
+[**FRL-437 · How quickly does cross-entropy TD approach zero successor probabilities?**](solutions/FRL-437/v1/) · Sharp rate
+
+Cross-entropy TD successor learning exhibits four sharp rate regimes: 0, Theta(k^(-b)), Theta(k^(-2(1-b))), and Theta(k^(-min(b, 2(1-b)))) with crossover at b = 2/3, and zero successor entries always decay at Theta(k^(-2(1-b))).
+
+[One-pager](solutions/FRL-437/v1/summary.md) · [Paper](solutions/FRL-437/v1/manuscript.md) · [Lean](solutions/FRL-437/v1/lean/Solution.lean) · [Prior work](solutions/FRL-437/v1/review/literature.md)
+
+[**FRL-442 · Can sampled Retrace converge without commuting transition operators?**](solutions/FRL-442/v1/) · Disproof
+
+No. On an explicit 2-state, 2-action episodic MDP with non-commuting transitions and predictable per-pair Robbins-Monro gains, sampled Retrace is trapped near a spurious Filippov sliding equilibrium at distance > 31 from Q* with probability >= 1 - epsilon.
+
+[One-pager](solutions/FRL-442/v1/summary.md) · [Paper](solutions/FRL-442/v1/manuscript.md) · [Lean](solutions/FRL-442/v1/lean/Solution.lean) · [Prior work](solutions/FRL-442/v1/review/literature.md)
+
+[**FRL-495 · What is the optimal number of single-state expert labels for imitation?**](solutions/FRL-495/v1/) · Matching bounds
+
+The sharp minimax sample complexity of single-state expert imitation satisfies (1/427) Psi <= R(N, H, B, mu) <= 4 Psi with Psi = min(H, HB/N, mu H ln B / (N ln(mu + 1))) and zero polylogarithmic gap.
+
+[One-pager](solutions/FRL-495/v1/summary.md) · [Paper](solutions/FRL-495/v1/manuscript.md) · [Lean](solutions/FRL-495/v1/lean/Solution.lean) · [Prior work](solutions/FRL-495/v1/review/literature.md)
+
+[**FRL-500 · When does offline forward-KL learning leave the fast-rate regime?**](solutions/FRL-500/v1/) · Matching bounds
+
+Offline forward-KL learning achieves the sharp three-regime minimax rate M = min(1, sqrt(CSA/n), eta SAC^2/n) up to logarithmic factors, leaving the fast-rate regime at the exact crossover n ~ eta^2 C^3 SA.
+
+[One-pager](solutions/FRL-500/v1/summary.md) · [Paper](solutions/FRL-500/v1/manuscript.md) · [Lean](solutions/FRL-500/v1/lean/Solution.lean) · [Prior work](solutions/FRL-500/v1/review/literature.md)
+
+[**FRL-506 · Can we decide the exact worst-case value across hidden environments?**](solutions/FRL-506/v1/) · Disproof
+
+No. Deciding the exact universal worst-case threshold V_uni >= lambda across finite rational multiple-environment MDPs is undecidable (Pi_1^0-complete) already at |E| = 16 environments and |A| = 2 actions for both reachability and parity objectives.
+
+[One-pager](solutions/FRL-506/v1/summary.md) · [Paper](solutions/FRL-506/v1/manuscript.md) · [Lean](solutions/FRL-506/v1/lean/Solution.lean) · [Prior work](solutions/FRL-506/v1/review/literature.md)
+
+[**FRL-525 · Can exact truthfulness coexist with low regret under noisy rewards?**](solutions/FRL-525/v1/) · Disproof
+
+No. At K = 2 under pure Gaussian noise, every truthful Nash-equilibrium mechanism (behavioral or arbitrarily correlated randomized) incurs linear regret at least Delta(1 - Delta) / (2(3 + Delta)) T (and sharp supremum Delta(1 - Delta) / (2(1 + Delta)) T).
+
+[One-pager](solutions/FRL-525/v1/summary.md) · [Paper](solutions/FRL-525/v1/manuscript.md) · [Lean](solutions/FRL-525/v1/lean/Solution.lean) · [Prior work](solutions/FRL-525/v1/review/literature.md)
+
+[**FRL-555 · Can one dataset serve all reward weights at quadratic horizon cost?**](solutions/FRL-555/v1/) · Proof
+
+Yes. A single deterministic preference-free exploration-and-planning algorithm (PF-UCB-B) serves all convex reward weights simultaneously using O_tilde((min(d, S) H^2 S A / epsilon^2) + (H^2 S^2 A / epsilon)) episodes with quadratic horizon dependence.
+
+[One-pager](solutions/FRL-555/v1/summary.md) · [Paper](solutions/FRL-555/v1/manuscript.md) · [Lean](solutions/FRL-555/v1/lean/Solution.lean) · [Prior work](solutions/FRL-555/v1/review/literature.md)
+
+[**FRL-560 · What is the sharp confidence cost of estimating scores with several noisy judges?**](solutions/FRL-560/v1/) · Matching bounds
+
+The sharp minimax l_p confidence cost satisfies (1/1500) Psi_{p,delta} <= Q_{p,delta} <= 5600 Psi_{p,delta} uniformly over all K, J >= 1, p in [1, infinity], and delta in (0, 1/4] in the explicit large-budget regime.
+
+[One-pager](solutions/FRL-560/v1/summary.md) · [Paper](solutions/FRL-560/v1/manuscript.md) · [Lean](solutions/FRL-560/v1/lean/Solution.lean) · [Prior work](solutions/FRL-560/v1/review/literature.md)
+
+[**FRL-564 · What is the sharp cost ratio for finding one verified answer?**](solutions/FRL-564/v1/) · Sharp constant
+
+The sharp universal cost ratio for finding one verified answer is exactly C* = 2, with exact price-dependent ratio C*(g, v) = 1 + v / (g + v) for every g, v > 0.
+
+[One-pager](solutions/FRL-564/v1/summary.md) · [Paper](solutions/FRL-564/v1/manuscript.md) · [Lean](solutions/FRL-564/v1/lean/Solution.lean) · [Prior work](solutions/FRL-564/v1/review/literature.md)
+
+[**FRL-578 · What is the regret exponent of policy gradient with two draws per update?**](solutions/FRL-578/v1/) · Sharp rate
+
+Both two-draw leave-one-out REINFORCE and two-draw group-mean centering obey the exact regret power law E[R_T] = Theta(T^(1 - Lambda / (K eta))) on every K-armed bandit (K >= 3) with strictly decreasing means and finite starvation constant Lambda.
+
+[One-pager](solutions/FRL-578/v1/summary.md) · [Paper](solutions/FRL-578/v1/manuscript.md) · [Lean](solutions/FRL-578/v1/lean/Solution.lean) · [Prior work](solutions/FRL-578/v1/review/literature.md)
+
+[**FRL-585 · Is RAW-UCB nearly minimax when related tasks share a depletion clock?**](solutions/FRL-585/v1/) · Proof
+
+Yes. RAW-UCB is nearly minimax across all shared-depletion-clock partitions with universal constants C = 1350 and logarithmic exponent b = 2/3 (and b = 1), matching the optimal rate uniformly.
+
+[One-pager](solutions/FRL-585/v1/summary.md) · [Paper](solutions/FRL-585/v1/manuscript.md) · [Lean](solutions/FRL-585/v1/lean/Solution.lean) · [Prior work](solutions/FRL-585/v1/review/literature.md)
+
+[**FRL-592 · Can adaptive preference queries make the confidence cost depend on shortlist size?**](solutions/FRL-592/v1/) · Proof
+
+Yes. A single sequential randomized preference-comparison algorithm achieves expected sample complexity O(sum_i g_i^(-2) [log(k/delta) + log log(e^e / g_i)]) with confidence cost depending on shortlist size k rather than total pool size n.
+
+[One-pager](solutions/FRL-592/v1/summary.md) · [Paper](solutions/FRL-592/v1/manuscript.md) · [Lean](solutions/FRL-592/v1/lean/Solution.lean) · [Prior work](solutions/FRL-592/v1/review/literature.md)
+
+[**FRL-594 · Can REINFORCE with an exploration bonus learn from episode totals in polynomially many episodes?**](solutions/FRL-594/v1/) · Proof
+
+Yes. A single deterministic, path-only controller driving exact full-score Euclidean softmax REINFORCE with an exploration bonus from episode totals learns an epsilon-optimal policy with probability at least 5/6 in polynomially many episodes on every finite tabular MDP.
+
+[One-pager](solutions/FRL-594/v1/summary.md) · [Paper](solutions/FRL-594/v1/manuscript.md) · [Lean](solutions/FRL-594/v1/lean/Solution.lean) · [Prior work](solutions/FRL-594/v1/review/literature.md)
 
 ## Published elsewhere
 

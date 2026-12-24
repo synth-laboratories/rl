@@ -1,0 +1,70 @@
+{
+  "articles": {
+    "exercise.md": "cec8235704dc0bcf7ccff816c126aee8ee128235b40959d75b56cc5efe90890e",
+    "manuscript.md": "6b64b5ecb4b7962006df368a2d06b6153102cef7079f667476d76ff3178e97dd",
+    "review/literature.md": "c90a9864b391eb84073bcf9b8b175a23f5b88defac55ad8a4f1defda05bd3e62",
+    "review/scope.md": "146e5839ff56d6e994a1894813af5d8cb16ff400af1ef277b112f92c86035a62",
+    "summary.md": "1629151d0134ec0bbe4720ec48624b67ee62a45d2831296ae4ebffd3038daf56"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "cobravtwo",
+      "sha256": "06be78ad2739ba5ef6e62074df9761d9b3fb616ab3da97728da0b21245a8d969"
+    },
+    {
+      "paper": "strategiccontexts",
+      "sha256": "116c1fa55481adc3cd9eedba63e598fd0238ec596fd0a0a3bfc80a9a678812f6"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the 3-point sub-Gaussian lemma, Gaussian convolution analyticity, backward-induction box collapse, Kuhn behavioral reduction, and Jittered Zigzag Bandit Dice linear regret lower bound. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "c9060d7438a40ef64ca47ece1ff936e85e7842faed5f102e69209535bd98a12e"
+    },
+    "inputs": [
+      "c9060d7438a40ef64ca47ece1ff936e85e7842faed5f102e69209535bd98a12e"
+    ],
+    "released_source_sha256": "c9060d7438a40ef64ca47ece1ff936e85e7842faed5f102e69209535bd98a12e"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-525",
+  "question_source_pdf_sha256": "116c1fa55481adc3cd9eedba63e598fd0238ec596fd0a0a3bfc80a9a678812f6",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 7 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

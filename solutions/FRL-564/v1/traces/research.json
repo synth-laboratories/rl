@@ -1,0 +1,70 @@
+{
+  "articles": {
+    "exercise.md": "7d8c4a7ef8ef98281bace15a83f09a8796f3c2be4fa0aa557581076a32fbe28c",
+    "manuscript.md": "bc096ecb6c7c9a4116bc37fd9c98e57dd81cd771ae80696a19e3d98325d9e8ed",
+    "review/literature.md": "50c2d9f56d7d5f876999eb091401d5fc0ca14ee55f22aa2685f8a405a7bd7161",
+    "review/scope.md": "80b8b048b957015b21dd7f57b9cf04ae99f19b19947f4120aec26783d7fc58fb",
+    "summary.md": "8471ebb63d5f1642f9d38eadd578f5dec802d5c0c7a6a28742d3e6ed09910fa4"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "dughmiverifysearch",
+      "sha256": "f24a80a264fbaba2550307726f2a4e074a22793db410dfeb522e410b85bc83e0"
+    },
+    {
+      "paper": "iyengarcomputeverify",
+      "sha256": "c14cd3166bdbe5cbdcc485af999db38bc63b9230c76a96f53872d5ef25882f4b"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the submartingale informed benchmark, randomized and deterministic Best-of-M upper bounds, Reciprocal Abel-Laplace lemma, null-environment lower bound, and exact values C*(g, v) and C* = 2. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "c71fc48c1ac5730bedbbfb0fe508c9060c0654a27e541172b6aef87b82a9ac7f"
+    },
+    "inputs": [
+      "c71fc48c1ac5730bedbbfb0fe508c9060c0654a27e541172b6aef87b82a9ac7f"
+    ],
+    "released_source_sha256": "c71fc48c1ac5730bedbbfb0fe508c9060c0654a27e541172b6aef87b82a9ac7f"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-564",
+  "question_source_pdf_sha256": "f24a80a264fbaba2550307726f2a4e074a22793db410dfeb522e410b85bc83e0",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 6 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}
