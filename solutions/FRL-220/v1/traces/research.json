@@ -1,0 +1,82 @@
+{
+  "articles": {
+    "exercise.md": "431cf98c5274f8eaaca3a2447eb568725da4fbf68bd5b02d48ea6d054ae0a573",
+    "manuscript.md": "77b7b347ead376eb2e5679d9de48fa02d5c87f2e2742d40eac1f07dfc78f3182",
+    "review/literature.md": "b30a968f7e7535727ca17fd0cfb2e7a09453515d19b2e2b1e26d6c6fad10aee9",
+    "review/scope.md": "17301e0862ef93df822bfb864634bb2d5ad533ecd27930ef30a89fcf3d00b0ae",
+    "summary.md": "845143d96f6c653b1d234e81f60aa540cb2c21e9dc38685ceb492cf69668dc1f"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "dampedextragradient",
+      "sha256": "813dd12b487b2a8012dc20acb83f4b033eb99c61bd8ce01ae435646f9c75c0ba"
+    },
+    {
+      "paper": "lastdrori",
+      "sha256": "ed0dd4fd844cc63f40e4572859698cc867ffe50fe808366ed071d1d26a2708d8"
+    },
+    {
+      "paper": "perturbedminimax",
+      "sha256": "bb4345ab57ecccd8c603c835e8a2fedd74c80c5639e55fd570f4e1469b1193a6"
+    },
+    {
+      "paper": "timescaleminimax",
+      "sha256": "4cb0a5801693323af203178cdf0d62e3c5b0f98abfe33fc2f16019d8b1f71c9b"
+    },
+    {
+      "paper": "uedoptimisation",
+      "sha256": "23e1d8673fb1ba28f1374b53de44985aea650ed9e8eb4411c94fa63b94d2795b"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the smooth rational witness, deterministic escape invariant, and uniform gradient lower bound across all parameters. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "4e70756678031848268e1d0d1cc487b8ea51f4575c5f53465934e22f844b3fe0"
+    },
+    "inputs": [
+      "4e70756678031848268e1d0d1cc487b8ea51f4575c5f53465934e22f844b3fe0"
+    ],
+    "released_source_sha256": "4e70756678031848268e1d0d1cc487b8ea51f4575c5f53465934e22f844b3fe0"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-220",
+  "question_source_pdf_sha256": "23e1d8673fb1ba28f1374b53de44985aea650ed9e8eb4411c94fa63b94d2795b",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 7 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

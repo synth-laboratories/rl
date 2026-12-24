@@ -1,0 +1,74 @@
+{
+  "articles": {
+    "exercise.md": "3ddb966c6cde1164e9509613321cb171bd3a4e85bcd7e7fc53a8b5ae0817cb2f",
+    "manuscript.md": "c68c9fa25454aa8b9a1bcaf940403b58a8fd4101441d55f4ebf6e2e71f3e6c0e",
+    "review/literature.md": "16de8c8cbd1547f4c70059d45a4561afb92d1851850d438b6d21ca74f05cfcaf",
+    "review/scope.md": "22d079f3b67949feac9f414e30d3c747d35a2cbb49f27e254e2f8e3d897443a9",
+    "summary.md": "1e7e76bb3ba319cb3d68e8f42bd00bfa0909d0c490d3b802d1bc6c2d3300b1f6"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "ezrabeyondhiddenactions",
+      "sha256": "44499e2a5c2e2ad796193433fd0e4c034f089b0b2a416dac4f37a150f6b97bf4"
+    },
+    {
+      "paper": "saigadaptiveaidelegation",
+      "sha256": "217edcc64e1f59b77dfda765374dabb3cc8d8f70258ec0443b0bd9dd2b1c807f"
+    },
+    {
+      "paper": "velasevicanytime",
+      "sha256": "3d5243ee5a295d1554cc93e13dcdb74cbcf984e2eec903acbf362e90f4c0a449"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the single-signal penalty bounds, binary rounding stability, weak MLRP rational reduction validity, YES attainment, NO strict gap over all real contracts, and existential-reals quadratic formulation. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "704ae3de9013d93e94970534cbc951dd6f421cebed1f546917d26690e130df93"
+    },
+    "inputs": [
+      "704ae3de9013d93e94970534cbc951dd6f421cebed1f546917d26690e130df93"
+    ],
+    "released_source_sha256": "704ae3de9013d93e94970534cbc951dd6f421cebed1f546917d26690e130df93"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-582",
+  "question_source_pdf_sha256": "217edcc64e1f59b77dfda765374dabb3cc8d8f70258ec0443b0bd9dd2b1c807f",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 6 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

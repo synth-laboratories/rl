@@ -1,0 +1,78 @@
+{
+  "articles": {
+    "exercise.md": "3efc6300f4d513a5ba91967ae8d79fe1cf0d4f4dcd25857bfafeb68ae6efbc4a",
+    "manuscript.md": "f029d82c1559a376dbf219c929f90cc43fc60aaf7542ac814e035c0686d16ad5",
+    "review/literature.md": "3f07f352b06f1602868d47e4a60ce849888858f9d7a74e292fe25d4275133e99",
+    "review/scope.md": "061ed603de37682071443816bc72bb3f9cf3070acc7d806bed18b3c4f32bedca",
+    "summary.md": "d1aba4cb6f9205ffd9639e51ad0d855af8970b3ce9f219074e6caff28c9139b4"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "anchoredvi",
+      "sha256": "2e484ab590b5513462686695f0e18fd3378662ba3034bfc9f67e578181579738"
+    },
+    {
+      "paper": "contractionqueries",
+      "sha256": "f14e4938f45c0f7924469c18b0fc08315c9e5ad3faff6cc881e9abc2b2b8d31b"
+    },
+    {
+      "paper": "generaloraclelower",
+      "sha256": "437623ba33f70db644c4c948a40ba791db5439d8f1cf7c73eac998a6562501f4"
+    },
+    {
+      "paper": "multichainfixedpoint",
+      "sha256": "48ab3a807e46d7d471f875ce2459644b7f932262f7dfe9daadcb870b1ebd7b1e"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks Bellman contraction, the one-step halving and matching lemma, the chain-vs-absorbing residual bound, the online resisting oracle, Bernoulli bounds, and the main disproof in ENNReal. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "ce2d508b1c5e433b2eb8fcbff9b95291fb8ff3d1747e296894b36622297e04b9"
+    },
+    "inputs": [
+      "ce2d508b1c5e433b2eb8fcbff9b95291fb8ff3d1747e296894b36622297e04b9"
+    ],
+    "released_source_sha256": "ce2d508b1c5e433b2eb8fcbff9b95291fb8ff3d1747e296894b36622297e04b9"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-456",
+  "question_source_pdf_sha256": "2e484ab590b5513462686695f0e18fd3378662ba3034bfc9f67e578181579738",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 6 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

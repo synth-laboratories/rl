@@ -1,0 +1,78 @@
+{
+  "articles": {
+    "exercise.md": "92eb096a1b0b6ffe525404a9fec4ac9e01c8527660e83ac46f81d2ec49d7ce64",
+    "manuscript.md": "af8629fb4f317c24321c11c6ae14b0bcf57c57c4b3393157a8e1f083b2662a69",
+    "review/literature.md": "55f287ba740db296c0ef0f7c88817385fce7c33fb2daae82d0ecedbadb6ac33d",
+    "review/scope.md": "77cb41563d0bee442dbf62829687d097bd71aa84e3b51dab00ef826c065e4f69",
+    "summary.md": "cb8330d27a0d0504c057f4035f8996cd3d0f43c2606faffa6ace0784eb8dbc54"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "harutyunyantrace",
+      "sha256": "c8151ef86c19539052fe00e9fa12c41d6428bde0bc7b0b611b2688be86d7c420"
+    },
+    {
+      "paper": "kozunopeng",
+      "sha256": "db5d8856832625d702969d01a603809afea6e03d125b65b67dd31f38b1a71cb0"
+    },
+    {
+      "paper": "limitingkernel",
+      "sha256": "f7f03e4ef74f011867f84a4cd03aa054ca515275fa4cd3239020be6a64984529"
+    },
+    {
+      "paper": "munosretraces",
+      "sha256": "ed375f75661da44733b15a4c5e5c56ecc88f53b139fa790bfab57ee566b747b6"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the finite-extremum resolvent identities, asymmetric Lyapunov contraction, and geometric convergence for both deterministic and stochastic greedy tie choices. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "94fc7f999fa8fd040cf94921fc6c9f8fbe02337ec212c43060c6c0c4181186ac"
+    },
+    "inputs": [
+      "94fc7f999fa8fd040cf94921fc6c9f8fbe02337ec212c43060c6c0c4181186ac"
+    ],
+    "released_source_sha256": "94fc7f999fa8fd040cf94921fc6c9f8fbe02337ec212c43060c6c0c4181186ac"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-440",
+  "question_source_pdf_sha256": "c8151ef86c19539052fe00e9fa12c41d6428bde0bc7b0b611b2688be86d7c420",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 5 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

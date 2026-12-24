@@ -1,0 +1,90 @@
+{
+  "articles": {
+    "exercise.md": "95dc6e462f38c38c3ae0ae83acbea920e4aab11599e211e96659ee0259653da8",
+    "manuscript.md": "23236d0ff12f647de271bee44bbdee7b03f49abd0e80fb506adf2f38c1b762a7",
+    "review/literature.md": "fb66040172bc368cb2fcd1701f6e063b8f6c6bd84c59f4ec5b21599bd8fee139",
+    "review/scope.md": "d42d856dfc092d8cb53f267cfbed2a2b6155e3476071f07dbaab09e4abc82913",
+    "summary.md": "03156e52936ea03f2c61a40da1aaad14eebd53886f4e8b380b850cfe98499a78"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "classicalkaczmarz",
+      "sha256": "b437d736858f341c32038c335a9c9045b474a2fa14a4fc776da1e240d6f1124a"
+    },
+    {
+      "paper": "continualrandomrates",
+      "sha256": "c699857fa35bff22f3c818b713ffddd52221ca651a571f74c6fed4cf1a38e30c"
+    },
+    {
+      "paper": "cyclicforgetting",
+      "sha256": "5175a93e5319a4b4c098f00b9f58d646588aef1dda03e6af58932ea6971e2ecf"
+    },
+    {
+      "paper": "interpolationforgetting",
+      "sha256": "bba0d508171721b76738d6fb9ed4f5a4eedce665567fac3849d394706379f0b0"
+    },
+    {
+      "paper": "kaczmarzai",
+      "sha256": "9decd0b30f6ae45f37d01f9308ee27fc9fc931cc8e76476fed54e04163b8fa7f"
+    },
+    {
+      "paper": "linearforgetting",
+      "sha256": "4cf08a11ae40b1422cf22143a774f0bb09a98360855b8ff275c151200984799a"
+    },
+    {
+      "paper": "projectionpolynomial",
+      "sha256": "27a19d3ba529097c4e76683b304b5c66c28a85122cadbb7dc7721b45b7e2e867"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the Bloch-sphere holonomy recursion, spatial cliff amplification, and Omega((T/m) ln T) forgetting lower bound. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "6f65b0fee98801d4c73989fb6674a7f0315b06beb4cc154ff065548d8eece7af"
+    },
+    "inputs": [
+      "6f65b0fee98801d4c73989fb6674a7f0315b06beb4cc154ff065548d8eece7af"
+    ],
+    "released_source_sha256": "6f65b0fee98801d4c73989fb6674a7f0315b06beb4cc154ff065548d8eece7af"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-501",
+  "question_source_pdf_sha256": "5175a93e5319a4b4c098f00b9f58d646588aef1dda03e6af58932ea6971e2ecf",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 6 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

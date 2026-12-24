@@ -1,0 +1,78 @@
+{
+  "articles": {
+    "exercise.md": "4f4d2fedd3fd10a37d37e017ff4c6b64d0b20b665d89d7ae765c9434983b8b98",
+    "manuscript.md": "59f0e2f1481976edc80e7bdcd81c78398c8b1a79af34ce94e995b8bc9da50a63",
+    "review/literature.md": "4f44d57e5d9263ad5a0b65bac56ea057a7216d1e59d665fd249a0abc93b3f850",
+    "review/scope.md": "e43870e8fd8efcebb683564dadb4908591f2b10df2239d2fcb94e334def50cc6",
+    "summary.md": "23d091e78adb398a15749b1f6b9d992f57960859f4f79afc25b2b6b0d62e999a"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "capacityconvex",
+      "sha256": "86ee04e75399530b3b2c0eac31c9a0ff0b7635144a3f8a8cb66a60d7273d3685"
+    },
+    {
+      "paper": "capacityenergy",
+      "sha256": "4f66bfb8376c4fb2ac261154d17a9d15413141a5e69754738f790927b0edce8a"
+    },
+    {
+      "paper": "delaycapacity",
+      "sha256": "2d19ae2a7ef8a479ea26f6184580097b5ca3407c5f17c7115003c934bae86f07"
+    },
+    {
+      "paper": "zimmertseldindelay",
+      "sha256": "de9aef55357262027c73f985c38dc62ac331c3e3eea3e6cf859bb25b5941bc17"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the zero-feedback coupling, pointwise averaging, and linear regret lower bound for both arbitrary probability-space and behavioral learners. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "b50e7c39ef38a7874fa00abd0797f8371e2334f03ca8f5ae4fc5887386a23fe9"
+    },
+    "inputs": [
+      "b50e7c39ef38a7874fa00abd0797f8371e2334f03ca8f5ae4fc5887386a23fe9"
+    ],
+    "released_source_sha256": "b50e7c39ef38a7874fa00abd0797f8371e2334f03ca8f5ae4fc5887386a23fe9"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-559",
+  "question_source_pdf_sha256": "2d19ae2a7ef8a479ea26f6184580097b5ca3407c5f17c7115003c934bae86f07",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 7 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

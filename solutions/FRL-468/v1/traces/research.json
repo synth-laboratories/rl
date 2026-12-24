@@ -1,0 +1,74 @@
+{
+  "articles": {
+    "exercise.md": "e7f6e5542a09c2f09dbdce3c7c22ac278d2486079b5a091822b606f4d18c3c3d",
+    "manuscript.md": "f3db68ae352fff2361542db190971d4d181666a5429d08c5e278660043e92aee",
+    "review/literature.md": "85f0498dad3537dcadd885cf696ab461e548db8fd0d3f3ff6bc48e2ba14b06e8",
+    "review/scope.md": "8926ed765cdd21a2688cc5eb7859e230ba388bbe6b6b1fc133a4c2b785e62845",
+    "summary.md": "579dc7d7f936699a3f4ef42a15c734239018b7bd546f98db36617a1b3c8b3049"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "boundedmaillard",
+      "sha256": "08e7287a523266a22f1e96bb7b26ca76b254929f2bc78d51539aeb657a514b80"
+    },
+    {
+      "paper": "klucbswitch",
+      "sha256": "bbfb90c2af4877142303fe0517a62899c04d5e0d2f066c8af42201eadf1159a8"
+    },
+    {
+      "paper": "trueindexada",
+      "sha256": "3017e68e8a2fb558ebd2b977e4ce7adcc4c301ceadb36a9178a7ade4a81e4534"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the full measure-theoretic kInf construction, arm-trapping probability bound, and unbounded regret-ratio theorem. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "e19d6c8b3fb9396c3156721ce67c1cbace4552ad2a300f7dfaa72508a350acd9"
+    },
+    "inputs": [
+      "e19d6c8b3fb9396c3156721ce67c1cbace4552ad2a300f7dfaa72508a350acd9"
+    ],
+    "released_source_sha256": "e19d6c8b3fb9396c3156721ce67c1cbace4552ad2a300f7dfaa72508a350acd9"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-468",
+  "question_source_pdf_sha256": "08e7287a523266a22f1e96bb7b26ca76b254929f2bc78d51539aeb657a514b80",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 7 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

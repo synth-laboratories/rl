@@ -4,7 +4,7 @@
 
 Edition 2026.24 · Reviewed 23 Dec 2026
 
-The 594 questions come from the reinforcement learning literature. **527** have no listed answer, **56** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 594 questions come from the reinforcement learning literature. **514** have no listed answer, **69** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -353,6 +353,84 @@ Yes. A fraction α of altered labels can cause policy loss of order α divided b
 **Compute** · OpenAI (inference), Synth Laboratories (local compute)
 
 The research record for each submission gives the available model attribution.
+
+[**FRL-220 · Can adaptive level sampling make the final policy nearly stationary?**](solutions/FRL-220/v1/) · Disproof
+
+No. An explicit smooth rational one-dimensional witness q(x) = x^2 / (4(1+x^2)) escapes into (5/16, 1/2] with |Phi'(x_K)| > 1/5 for every choice of step sizes, batch sizes, and horizon.
+
+[One-pager](solutions/FRL-220/v1/summary.md) · [Paper](solutions/FRL-220/v1/manuscript.md) · [Lean](solutions/FRL-220/v1/lean/Solution.lean) · [Prior work](solutions/FRL-220/v1/review/literature.md)
+
+[**FRL-440 · Can naive Q-learning converge with long traces and persistent exploration?**](solutions/FRL-440/v1/) · Proof
+
+Yes. Exact naive Q(lambda) control converges geometrically to Q* on every finite discounted MDP for all lambda in [0, 1] whenever the persistent off-policy L1 mismatch satisfies lambda gamma epsilon < 2(1 - gamma)^2 (1 - lambda gamma).
+
+[One-pager](solutions/FRL-440/v1/summary.md) · [Paper](solutions/FRL-440/v1/manuscript.md) · [Lean](solutions/FRL-440/v1/lean/Solution.lean) · [Prior work](solutions/FRL-440/v1/review/literature.md)
+
+[**FRL-443 · Can regularized policy iteration preserve signed error cancellation after multiple evaluation steps?**](solutions/FRL-443/v1/) · Disproof
+
+No. A single universal 4-state, 2-action deterministic MDP with zero-mean period-2 evaluation errors refutes signed error cancellation for every finite evaluation depth m >= 2 (whereas m = 1 converges).
+
+[One-pager](solutions/FRL-443/v1/summary.md) · [Paper](solutions/FRL-443/v1/manuscript.md) · [Lean](solutions/FRL-443/v1/lean/Solution.lean) · [Prior work](solutions/FRL-443/v1/review/literature.md)
+
+[**FRL-450 · Does exact Bayesian best-arm search learn exponentially fast at almost every Gaussian instance?**](solutions/FRL-450/v1/) · Proof
+
+Yes. Exact finite-horizon Bayes-optimal three-arm Gaussian best-arm identification achieves exponential simple-regret decay liminf -(1/T) log R_mu(T) >= Delta_min^4 / (393216 Delta_max^2) > 0 at every pairwise-distinct mean vector, hence for Lebesgue-almost every mu in R^3.
+
+[One-pager](solutions/FRL-450/v1/summary.md) · [Paper](solutions/FRL-450/v1/manuscript.md) · [Lean](solutions/FRL-450/v1/lean/Solution.lean) · [Prior work](solutions/FRL-450/v1/review/literature.md)
+
+[**FRL-454 · Do TD-learned features converge to the leading transition subspace?**](solutions/FRL-454/v1/) · Disproof
+
+No. On an explicit minimal 3-state, 2-dimensional rational upper-triangular transition matrix satisfying Assumption 1, a non-leading subspace attracts a positive-measure open set of initializations.
+
+[One-pager](solutions/FRL-454/v1/summary.md) · [Paper](solutions/FRL-454/v1/manuscript.md) · [Lean](solutions/FRL-454/v1/lean/Solution.lean) · [Prior work](solutions/FRL-454/v1/review/literature.md)
+
+[**FRL-455 · Can harmonic stochastic approximation match the iterated-logarithm rate?**](solutions/FRL-455/v1/) · Proof
+
+Yes. Harmonic stochastic approximation for nonlinear nonsmooth kappa-contractions under an arbitrary norm and abstract measurable Markov noise achieves the almost-sure iterated-logarithm rate limsup n ||theta_n - theta_*||^2 / log log n <= C_* < infinity.
+
+[One-pager](solutions/FRL-455/v1/summary.md) · [Paper](solutions/FRL-455/v1/manuscript.md) · [Lean](solutions/FRL-455/v1/lean/Solution.lean) · [Prior work](solutions/FRL-455/v1/review/literature.md)
+
+[**FRL-456 · Can unrestricted Bellman queries beat the inverse-linear error rate?**](solutions/FRL-456/v1/) · Disproof
+
+No. For every deterministic adaptive k-query Bellman-oracle algorithm without span restrictions, an online resisting oracle forces worst-case residual k E_k >= (1/2)(1 - 1/(k+1))^(k+1) >= 1/8 and liminf k E_k >= 1/(2e) > 0.
+
+[One-pager](solutions/FRL-456/v1/summary.md) · [Paper](solutions/FRL-456/v1/manuscript.md) · [Lean](solutions/FRL-456/v1/lean/Solution.lean) · [Prior work](solutions/FRL-456/v1/review/literature.md)
+
+[**FRL-468 · Can KL-UCB-Switch violate the usual finite-time UCB regret bound?**](solutions/FRL-468/v1/) · Proof
+
+Yes. On a two-mean family with T = K^3 and n_0 = K^2, KL-UCB-Switch traps the optimal arm with probability above 1/8 when MOSS collapses, forcing a regret ratio of order K / log K -> infinity.
+
+[One-pager](solutions/FRL-468/v1/summary.md) · [Paper](solutions/FRL-468/v1/manuscript.md) · [Lean](solutions/FRL-468/v1/lean/Solution.lean) · [Prior work](solutions/FRL-468/v1/review/literature.md)
+
+[**FRL-478 · Can randomization halve worst-case expert mistakes to within a square-root error?**](solutions/FRL-478/v1/) · Disproof
+
+No. An Advice-Alternation Learner gives M_D(n, k) <= 2k + 2^(n-1) - 1 while a finite-uniform involution lower bound gives M(n, k) >= k + Omega(sqrt(k ln n)), refuting M(n, k) <= (1/2) M_D(n, k) + C sqrt(M_D(n, k)) for every finite constant C.
+
+[One-pager](solutions/FRL-478/v1/summary.md) · [Paper](solutions/FRL-478/v1/manuscript.md) · [Lean](solutions/FRL-478/v1/lean/Solution.lean) · [Prior work](solutions/FRL-478/v1/review/literature.md)
+
+[**FRL-480 · Can bigger buffers and batches make fixed-step linear TD arbitrarily accurate?**](solutions/FRL-480/v1/) · Proof
+
+Yes. Constant-step unprojected linear TD with a FIFO replay buffer achieves the sharper B^(-1/2) + L^(-1/2) RMS error rate, which implies the conjectured B^(-1/4) + L^(-1/4) bound.
+
+[One-pager](solutions/FRL-480/v1/summary.md) · [Paper](solutions/FRL-480/v1/manuscript.md) · [Lean](solutions/FRL-480/v1/lean/Solution.lean) · [Prior work](solutions/FRL-480/v1/review/literature.md)
+
+[**FRL-501 · Can repeated task cycles achieve the optimal forgetting rate?**](solutions/FRL-501/v1/) · Disproof
+
+No. A Bloch-sphere holonomy construction on C^(2M) with a spatial cliff forces cyclic forgetting of order (T/m) ln T, refuting any universal C T / m bound.
+
+[One-pager](solutions/FRL-501/v1/summary.md) · [Paper](solutions/FRL-501/v1/manuscript.md) · [Lean](solutions/FRL-501/v1/lean/Solution.lean) · [Prior work](solutions/FRL-501/v1/review/literature.md)
+
+[**FRL-559 · Can a bandit ration feedback slots without knowing the horizon or delays?**](solutions/FRL-559/v1/) · Disproof
+
+No. Multi-scale silent-execution slot clogging forces linear regret at least (1 - C/M)(1 - 1/K) T for every K >= 2 and capacity C >= 1, refuting sublinear horizon- and delay-oblivious rationing.
+
+[One-pager](solutions/FRL-559/v1/summary.md) · [Paper](solutions/FRL-559/v1/manuscript.md) · [Lean](solutions/FRL-559/v1/lean/Solution.lean) · [Prior work](solutions/FRL-559/v1/review/literature.md)
+
+[**FRL-582 · Can we decide in polynomial time whether a committed negative-inspection contract meets a utility threshold?**](solutions/FRL-582/v1/) · Disproof
+
+No (assuming P != NP). An explicit deterministic polynomial-time Karp reduction from Exact Cover by 3-Sets establishes strong NP-hardness with an inverse-quadratic promise gap 1/(6 m^2) over all real contracts.
+
+[One-pager](solutions/FRL-582/v1/summary.md) · [Paper](solutions/FRL-582/v1/manuscript.md) · [Lean](solutions/FRL-582/v1/lean/Solution.lean) · [Prior work](solutions/FRL-582/v1/review/literature.md)
 
 ## Published elsewhere
 

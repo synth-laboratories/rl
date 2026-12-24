@@ -1,0 +1,74 @@
+{
+  "articles": {
+    "exercise.md": "2dcb9ff767197fad44cc577d0648cf159373a28ec0710aca7f6760cdbd98348a",
+    "manuscript.md": "a0c43065a16381557a917d73263f536ce5fb4674f56f15f5a3419ad32536c3ae",
+    "review/literature.md": "c59797aa2a66c9d9d9049eb78b84d25e88e969e16bbc20969b537bc36064c656",
+    "review/scope.md": "d0171a06ad14f85f61bf878e7a864f1ec9f7908df74ce932c03f374161428675",
+    "summary.md": "6525b1c4dd3ce83db2036b0573700c24e33f83f259741fca4ebe518470730618"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "katominimaxbayes",
+      "sha256": "3bccc8c318bd24c4c17b8ceb4e3ecba690634275e7575d506429ae7b18b53010"
+    },
+    {
+      "paper": "komiyamabayesopt",
+      "sha256": "590a7e0c726176a40e75dbd1cefa44c87c7e2910eb014a5ede42727c37f4e90d"
+    },
+    {
+      "paper": "komiyamabayessimple",
+      "sha256": "f8fcd6059a306eb4713f294bbb38ffbab33248aa0bc7139c5ba8011d25f23bea"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the flat-prior Gaussian Bellman recursion, the deterministic count-cap theorem N_i(T) < (2/3)T, the exact two-arm reduction and margin bound, and the Lebesgue-almost-everywhere exponential decay theorem. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "d86e20e86ccebc9a39028801f552b48c8e9013dc65d5f5e6edd6a40cb73bc9b0"
+    },
+    "inputs": [
+      "d86e20e86ccebc9a39028801f552b48c8e9013dc65d5f5e6edd6a40cb73bc9b0"
+    ],
+    "released_source_sha256": "d86e20e86ccebc9a39028801f552b48c8e9013dc65d5f5e6edd6a40cb73bc9b0"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-450",
+  "question_source_pdf_sha256": "590a7e0c726176a40e75dbd1cefa44c87c7e2910eb014a5ede42727c37f4e90d",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 5 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

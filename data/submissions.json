@@ -683,6 +683,37 @@
   },
   {
     "authorship": "model-generated",
+    "checked_declarations": 7,
+    "claim": "No. An explicit smooth rational one-dimensional witness q(x) = x^2 / (4(1+x^2)) escapes into (5/16, 1/2] with |Phi'(x_K)| > 1/5 for every choice of step sizes, batch sizes, and horizon.",
+    "comparison": "Lean checks the smooth rational witness, deterministic escape invariant, and uniform gradient lower bound across all parameters.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-220/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-220",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-220/v2/question.json",
+    "question_revision": 2,
+    "question_sha256": "f300902ed192dd5292fbcd25d45e265ae62b0bd623f2c5ecf7c97e3af6f4f95f",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "4e70756678031848268e1d0d1cc487b8ea51f4575c5f53465934e22f844b3fe0",
+    "theorem": "FrontierRL.Curriculum220.Certificate.checkedDisproof",
+    "title": "Can adaptive level sampling make the final policy nearly stationary?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Disproof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
     "checked_declarations": 14,
     "claim": "No. With arbitrarily small transition noise, every accumulation point of the policy chooses the wrong switch at one command. At zero noise the agent learns the right switch in one update. The average score from the original starts still approaches the optimum.",
     "comparison": "Lean checks every limiting policy, the time scale of forgetting and the exact effect of starting more episodes at that command. The theorem concerns exact population updates with all segments relabeled by their achieved goal.",
@@ -1055,6 +1086,99 @@
   },
   {
     "authorship": "model-generated",
+    "checked_declarations": 5,
+    "claim": "Yes. Exact naive Q(lambda) control converges geometrically to Q* on every finite discounted MDP for all lambda in [0, 1] whenever the persistent off-policy L1 mismatch satisfies lambda gamma epsilon < 2(1 - gamma)^2 (1 - lambda gamma).",
+    "comparison": "Lean checks the finite-extremum resolvent identities, asymmetric Lyapunov contraction, and geometric convergence for both deterministic and stochastic greedy tie choices.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-440/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-440",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-440/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "4eff216850aa22e952a537325b48c16a632cee4bedc037641bab176e46b9be82",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "94fc7f999fa8fd040cf94921fc6c9f8fbe02337ec212c43060c6c0c4181186ac",
+    "theorem": "FrontierRL.NaiveQLambda440.Certificate.checkedAffirmativeResolution",
+    "title": "Can naive Q-learning converge with long traces and persistent exploration?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Proof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 8,
+    "claim": "No. A single universal 4-state, 2-action deterministic MDP with zero-mean period-2 evaluation errors refutes signed error cancellation for every finite evaluation depth m >= 2 (whereas m = 1 converges).",
+    "comparison": "Lean checks the universal 4-state MDP, exact period-2 zero-mean errors, m = 1 convergence, and persistent suboptimality for every finite m >= 2.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-443/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-443",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-443/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "77bab53488abf677068ed23307cd8367285b31d854596665f29fcc7d375766e6",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "8ae71c54bbd5fac063fa876e6cfaf844035aae806080e8208c88f50c0f60aa98",
+    "theorem": "FrontierRL.RegularizedPI443.Certificate.checkedDisproofGeneral",
+    "title": "Can regularized policy iteration preserve signed error cancellation after multiple evaluation steps?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Disproof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 5,
+    "claim": "Yes. Exact finite-horizon Bayes-optimal three-arm Gaussian best-arm identification achieves exponential simple-regret decay liminf -(1/T) log R_mu(T) >= Delta_min^4 / (393216 Delta_max^2) > 0 at every pairwise-distinct mean vector, hence for Lebesgue-almost every mu in R^3.",
+    "comparison": "Lean checks the flat-prior Gaussian Bellman recursion, the deterministic count-cap theorem N_i(T) < (2/3)T, the exact two-arm reduction and margin bound, and the Lebesgue-almost-everywhere exponential decay theorem.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-450/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-450",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-450/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "de9e6c2be09f568053b6fbcae994444b8ac239afb072465120e219b42b6e981d",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "d86e20e86ccebc9a39028801f552b48c8e9013dc65d5f5e6edd6a40cb73bc9b0",
+    "theorem": "FrontierRL.BayesBAI450.Certificate.checkedMainAlmostEverywhereConjecture",
+    "title": "Does exact Bayesian best-arm search learn exponentially fast at almost every Gaussian instance?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Proof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
     "checked_declarations": 12,
     "claim": "No finite library always suffices. With ternary weights and a fixed basis, every library can fail at a single state. When coverage is possible, the largest minimum grows linearly with the number of states.",
     "comparison": "Lean checks the exact minimum test, an impossible case at every discount, and a family needing exactly one entry per nonconstant direction. The broader real-weight comparison and the simple-spectrum extension are written arguments.",
@@ -1117,6 +1241,130 @@
   },
   {
     "authorship": "model-generated",
+    "checked_declarations": 5,
+    "claim": "No. On an explicit minimal 3-state, 2-dimensional rational upper-triangular transition matrix satisfying Assumption 1, a non-leading subspace attracts a positive-measure open set of initializations.",
+    "comparison": "Lean checks the rational 3-state transition matrix, sum-of-squares Assumption 1 certificate, integer Lyapunov matrix, Picard-Lindelof flow, and 6D positive-measure basin of attraction.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-454/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-454",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-454/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "4b1fe0ca71eb62c4b3e2666d370fc9466e40efff55224f5ed777a6f743fa4c20",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "2e316d6fa81f0a07bbc77311d293ebee0dcbe52913a427675fdcd12a19112bfe",
+    "theorem": "FrontierRL.BootstrappedTD454.Certificate.checkedDisproof",
+    "title": "Do TD-learned features converge to the leading transition subspace?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Disproof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 5,
+    "claim": "Yes. Harmonic stochastic approximation for nonlinear nonsmooth kappa-contractions under an arbitrary norm and abstract measurable Markov noise achieves the almost-sure iterated-logarithm rate limsup n ||theta_n - theta_*||^2 / log log n <= C_* < infinity.",
+    "comparison": "Lean checks the complete zero-prose-bridge almost-sure law of the iterated logarithm for arbitrary norms and abstract measurable Markov spaces.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-455/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-455",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-455/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "9186ef5c9ae31b4af339df71a414157aa8ea41e3c84fe5e75c69772d978ec82f",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "91097b067999af342a9640e5478b427b253bb32e7793172129b80b540b34513b",
+    "theorem": "FrontierRL.HarmonicSA455.Certificate.checkedHarmonicSALIL",
+    "title": "Can harmonic stochastic approximation match the iterated-logarithm rate?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Proof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 6,
+    "claim": "No. For every deterministic adaptive k-query Bellman-oracle algorithm without span restrictions, an online resisting oracle forces worst-case residual k E_k >= (1/2)(1 - 1/(k+1))^(k+1) >= 1/8 and liminf k E_k >= 1/(2e) > 0.",
+    "comparison": "Lean checks Bellman contraction, the one-step halving and matching lemma, the chain-vs-absorbing residual bound, the online resisting oracle, Bernoulli bounds, and the main disproof in ENNReal.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-456/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-456",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-456/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "50fb3ac1fb1a47e4375bda3b96e4d704c8dfbe20cdd2aa60b00d3a8a9728a32b",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "ce2d508b1c5e433b2eb8fcbff9b95291fb8ff3d1747e296894b36622297e04b9",
+    "theorem": "FrontierRL.BellmanQueries456.Certificate.checkedMainDisproof",
+    "title": "Can unrestricted Bellman queries beat the inverse-linear error rate?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Disproof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 7,
+    "claim": "Yes. On a two-mean family with T = K^3 and n_0 = K^2, KL-UCB-Switch traps the optimal arm with probability above 1/8 when MOSS collapses, forcing a regret ratio of order K / log K -> infinity.",
+    "comparison": "Lean checks the full measure-theoretic kInf construction, arm-trapping probability bound, and unbounded regret-ratio theorem.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-468/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-468",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-468/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "50b1ab62622311f20f425db89485f249048f947ce53b45493f706efe7af1e0d0",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "e19d6c8b3fb9396c3156721ce67c1cbace4552ad2a300f7dfaa72508a350acd9",
+    "theorem": "FrontierRL.KLUCBSwitch468.Certificate.checkedUnboundedSubUcbRatio",
+    "title": "Can KL-UCB-Switch violate the usual finite-time UCB regret bound?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Proof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
     "checked_declarations": 28,
     "claim": "Yes. If the current delay is announced before each play, the learner reaches the target regret bound with any positive number of tracking slots. It can run without knowing the horizon or total delay.",
     "comparison": "Lean checks both bandit bounds, including the constant 141 for arbitrary capacity. The learner keeps admitted observations until release. The case with unknown current delays remains separate.",
@@ -1144,6 +1392,68 @@
     "title": "Can a delayed-feedback bandit learn with only a few tracking slots?",
     "trace_coverage": "Stage records with redactions",
     "verdict": "Upper bound",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 6,
+    "claim": "No. An Advice-Alternation Learner gives M_D(n, k) <= 2k + 2^(n-1) - 1 while a finite-uniform involution lower bound gives M(n, k) >= k + Omega(sqrt(k ln n)), refuting M(n, k) <= (1/2) M_D(n, k) + C sqrt(M_D(n, k)) for every finite constant C.",
+    "comparison": "Lean checks the complement-paired Advice-Alternation upper bound, the finite-uniform stopping-time involution, the exact binomial partial-sum recurrence, elementary tail bounds, and the main disproof.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-478/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-478",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-478/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "5f3e066ac7e40e583bf69c59415eb1a29171423553e5dde2c0848864587e186d",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "01a55765d3b1e8959a77d2560c57b846ae18e67fd9885aad75652523e41c620e",
+    "theorem": "FrontierRL.ExpertHalving478.Certificate.checkedMainDisproof",
+    "title": "Can randomization halve worst-case expert mistakes to within a square-root error?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Disproof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 10,
+    "claim": "Yes. Constant-step unprojected linear TD with a FIFO replay buffer achieves the sharper B^(-1/2) + L^(-1/2) RMS error rate, which implies the conjectured B^(-1/4) + L^(-1/4) bound.",
+    "comparison": "Lean checks the full pathwise FIFO telescoping identity, mod-B block Holder bound, and main RMS rate theorem with zero prose bridge.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-480/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-480",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-480/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "8529d81c6420667d97cebd689d5156b92cb9d9766af318fdbbfd7dd812598811",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "0baf8a79f90ea90972529e77f8f7a7808ce18b51de8478cc43adb4abf6eb4d59",
+    "theorem": "FrontierRL.ReplayTD480.Certificate.checkedFRL480",
+    "title": "Can bigger buffers and batches make fixed-step linear TD arbitrarily accurate?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Proof",
     "version": 1
   },
   {
@@ -1237,6 +1547,37 @@
     "title": "Can we guarantee improvement after one hindsight-based greedy update?",
     "trace_coverage": "Stage records with redactions",
     "verdict": "Counterexample",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 6,
+    "claim": "No. A Bloch-sphere holonomy construction on C^(2M) with a spatial cliff forces cyclic forgetting of order (T/m) ln T, refuting any universal C T / m bound.",
+    "comparison": "Lean checks the Bloch-sphere holonomy recursion, spatial cliff amplification, and Omega((T/m) ln T) forgetting lower bound.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-501/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-501",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-501/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "46bc38012eaac7caf811d15046abd2e3678bc112b1d5c48afa237c701df27fc7",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "6f65b0fee98801d4c73989fb6674a7f0315b06beb4cc154ff065548d8eece7af",
+    "theorem": "FrontierRL.CyclicForgetting501.Certificate.checkedDisproof",
+    "title": "Can repeated task cycles achieve the optimal forgetting rate?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Disproof",
     "version": 1
   },
   {
@@ -1423,6 +1764,37 @@
     "title": "Can rewards be recovered from dynamic choices without exponential horizon cost?",
     "trace_coverage": "Stage records with redactions",
     "verdict": "Lower and upper bounds",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 7,
+    "claim": "No. Multi-scale silent-execution slot clogging forces linear regret at least (1 - C/M)(1 - 1/K) T for every K >= 2 and capacity C >= 1, refuting sublinear horizon- and delay-oblivious rationing.",
+    "comparison": "Lean checks the zero-feedback coupling, pointwise averaging, and linear regret lower bound for both arbitrary probability-space and behavioral learners.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-559/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-559",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-559/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "7534991d168c08f929aa549b4ec1c3422dae9062f7c5e6ec8404d309f380e6e9",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "b50e7c39ef38a7874fa00abd0797f8371e2334f03ca8f5ae4fc5887386a23fe9",
+    "theorem": "FrontierRL.DelayCapacity559.Certificate.checkedBehavioralDisproof",
+    "title": "Can a bandit ration feedback slots without knowing the horizon or delays?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Disproof",
     "version": 1
   },
   {
@@ -1671,6 +2043,37 @@
     "title": "Are complete return cycles enough for optimal variance estimation?",
     "trace_coverage": "Stage records with redactions",
     "verdict": "Matching bounds",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 6,
+    "claim": "No (assuming P != NP). An explicit deterministic polynomial-time Karp reduction from Exact Cover by 3-Sets establishes strong NP-hardness with an inverse-quadratic promise gap 1/(6 m^2) over all real contracts.",
+    "comparison": "Lean checks the single-signal penalty bounds, binary rounding stability, weak MLRP rational reduction validity, YES attainment, NO strict gap over all real contracts, and existential-reals quadratic formulation.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-582/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-582",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-582/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "c0b011250e61ddd248f3102c21635ddb3a249c5ed12f97de7dd835a84913054f",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "704ae3de9013d93e94970534cbc951dd6f421cebed1f546917d26690e130df93",
+    "theorem": "FrontierRL.CommittedNegativeInspection582.Certificate.checkedFullReductionTheorem",
+    "title": "Can we decide in polynomial time whether a committed negative-inspection contract meets a utility threshold?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Disproof",
     "version": 1
   },
   {

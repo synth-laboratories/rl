@@ -1,0 +1,31 @@
+{
+  "authorship": "model-generated",
+  "checked_declarations": 5,
+  "claim": "Yes. Exact finite-horizon Bayes-optimal three-arm Gaussian best-arm identification achieves exponential simple-regret decay liminf -(1/T) log R_mu(T) >= Delta_min^4 / (393216 Delta_max^2) > 0 at every pairwise-distinct mean vector, hence for Lebesgue-almost every mu in R^3.",
+  "comparison": "Lean checks the flat-prior Gaussian Bellman recursion, the deterministic count-cap theorem N_i(T) < (2/3)T, the exact two-arm reduction and margin bound, and the Lebesgue-almost-everywhere exponential decay theorem.",
+  "credits": {
+    "compute": [
+      "Google (inference)",
+      "Synth Laboratories (local compute)"
+    ],
+    "model_design": [
+      "Google (Gemini 4 Neon, Antigravity)"
+    ]
+  },
+  "date": "2026-12-24",
+  "directory": "solutions/FRL-450/v1",
+  "human_technical_review": "pending",
+  "id": "FRL-450",
+  "lean_checked": true,
+  "priority": "unestablished",
+  "question_file": "questions/FRL-450/v1/question.json",
+  "question_revision": 1,
+  "question_sha256": "de9e6c2be09f568053b6fbcae994444b8ac239afb072465120e219b42b6e981d",
+  "reader_confirmation": "unrecorded",
+  "source_sha256": "d86e20e86ccebc9a39028801f552b48c8e9013dc65d5f5e6edd6a40cb73bc9b0",
+  "theorem": "FrontierRL.BayesBAI450.Certificate.checkedMainAlmostEverywhereConjecture",
+  "title": "Does exact Bayesian best-arm search learn exponentially fast at almost every Gaussian instance?",
+  "trace_coverage": "Stage records with redactions",
+  "verdict": "Proof",
+  "version": 1
+}

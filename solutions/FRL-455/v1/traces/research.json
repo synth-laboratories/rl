@@ -1,0 +1,78 @@
+{
+  "articles": {
+    "exercise.md": "1befe31e6ba6555ab29748f1c06ad91fd4398c743353481f9ec78e2ccb37b99d",
+    "manuscript.md": "3849b8e2314a89d55a2fc8eea677fb3bea9f95534eb074cde686340bb6113a37",
+    "review/literature.md": "268f4dc5407d665ab303bf72f3ba76026d01fe98f6c1ae283c31d8935297345a",
+    "review/scope.md": "5da26f8fa090b5ee9e4fc256216c66bff76883a378b832a7083065948653110a",
+    "summary.md": "9deec2df93b673bd97cc4e665b374341bd5b849c8b39e618d5a6402006e0f51b"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "chenfengwanglil",
+      "sha256": "9f1dfe81c7de454e11f191abe40e4708f099bb9a3632461b78109dc2346532d3"
+    },
+    {
+      "paper": "qianmarkovmaximal",
+      "sha256": "dba7f4874821447364337c47d8d03a5117e948101fe22f79346bfa6a718f8adb"
+    },
+    {
+      "paper": "tdpoissonmoreau",
+      "sha256": "2c9065912e6957a144b42418cabd200b3cc7b215ac5442f09100f1559cc0688d"
+    },
+    {
+      "paper": "tdtadicrate",
+      "sha256": "7c8c81c5923b3539b60aa0a2a79a2a5a39b7345d8db796ed1f8b38679288edaa"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the complete zero-prose-bridge almost-sure law of the iterated logarithm for arbitrary norms and abstract measurable Markov spaces. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "91097b067999af342a9640e5478b427b253bb32e7793172129b80b540b34513b"
+    },
+    "inputs": [
+      "91097b067999af342a9640e5478b427b253bb32e7793172129b80b540b34513b"
+    ],
+    "released_source_sha256": "91097b067999af342a9640e5478b427b253bb32e7793172129b80b540b34513b"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-455",
+  "question_source_pdf_sha256": "2c9065912e6957a144b42418cabd200b3cc7b215ac5442f09100f1559cc0688d",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 5 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "articles": {
+    "exercise.md": "e2b3069fe25a450c3e65193d672765a1786442163ff0d604f75a337cd505f7d7",
+    "manuscript.md": "a729e1c960194c4fc227f6ba074e13d07e17a3354b0a47e8fe3f173eff9e842d",
+    "review/literature.md": "c592496c4ebadeba093d56b487a737a0b14977a168c8af166241f306071bc8d8",
+    "review/scope.md": "dfb853edb13665f99bd0a580d8ceb4b78f0ce7f8842b5fc3cfac94914c4879aa",
+    "summary.md": "b512e479828b4460567cb4af0e96375049c42cea2df85f566c4bed3775dfd048"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "auxiliarydynamics",
+      "sha256": "1da20da71decac815066738b7002cd6e79ce236d4883616642b32ef467730480"
+    },
+    {
+      "paper": "bootstrappedfeatures",
+      "sha256": "126b53105d8dd5e670a88c546c141b6b534ff2baa79d8a8f8a92640eba24b3e2"
+    },
+    {
+      "paper": "ojageneralflow",
+      "sha256": "12e245203cfc4ea6d6089d9771f71c916a144fada7f88f94ae0454428cce6bb3"
+    },
+    {
+      "paper": "tdrepdynamics",
+      "sha256": "b691555d272204298757779f624888ed7ceec20fd06a11d159ff872c19eb1d70"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the rational 3-state transition matrix, sum-of-squares Assumption 1 certificate, integer Lyapunov matrix, Picard-Lindelof flow, and 6D positive-measure basin of attraction. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "2e316d6fa81f0a07bbc77311d293ebee0dcbe52913a427675fdcd12a19112bfe"
+    },
+    "inputs": [
+      "2e316d6fa81f0a07bbc77311d293ebee0dcbe52913a427675fdcd12a19112bfe"
+    ],
+    "released_source_sha256": "2e316d6fa81f0a07bbc77311d293ebee0dcbe52913a427675fdcd12a19112bfe"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-454",
+  "question_source_pdf_sha256": "126b53105d8dd5e670a88c546c141b6b534ff2baa79d8a8f8a92640eba24b3e2",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 5 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

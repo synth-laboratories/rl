@@ -1,0 +1,74 @@
+{
+  "articles": {
+    "exercise.md": "b91c05563064ee68bf659d55f58663a20b32a1e102504c57e025e97e17b97b28",
+    "manuscript.md": "242ee0e38091c1ecd25744539d19fceef8ddc0a84ea320464c0a3c7af157018a",
+    "review/literature.md": "02a0e458f685c647245735ba179b67dea9de79daa909a42c3799332eed77a2fa",
+    "review/scope.md": "db318b45471f35a7c5be7323096c4cac4f2aa53b5594e02ba7212d2f18da4c6a",
+    "summary.md": "753f3f5d37f1b02e519865580cf93ae6694dc30e0c1c5a8eceddd9c0729d381b"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "binomialweightsexpert",
+      "sha256": "ca7ec0a76095fab0081478264cf93eac7d25b6b0860a6ae0acb8c7b43e74da2f"
+    },
+    {
+      "paper": "continuousbinning",
+      "sha256": "dbef8910e5be45229e67bbcc700618b65b1b45e7e9cc8ce54ee14af9a30d8127"
+    },
+    {
+      "paper": "expertmistakeremainder",
+      "sha256": "02ea2b07caedfa8a76a191ed9697fe33203d91f2c52edcd7b24a4f38825baf26"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the complement-paired Advice-Alternation upper bound, the finite-uniform stopping-time involution, the exact binomial partial-sum recurrence, elementary tail bounds, and the main disproof. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "01a55765d3b1e8959a77d2560c57b846ae18e67fd9885aad75652523e41c620e"
+    },
+    "inputs": [
+      "01a55765d3b1e8959a77d2560c57b846ae18e67fd9885aad75652523e41c620e"
+    ],
+    "released_source_sha256": "01a55765d3b1e8959a77d2560c57b846ae18e67fd9885aad75652523e41c620e"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-478",
+  "question_source_pdf_sha256": "02ea2b07caedfa8a76a191ed9697fe33203d91f2c52edcd7b24a4f38825baf26",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 6 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

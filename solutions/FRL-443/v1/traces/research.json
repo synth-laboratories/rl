@@ -1,0 +1,78 @@
+{
+  "articles": {
+    "exercise.md": "3a61ec4d50128dc7d8b13bb545783b4df386176a4d09c49518eac21cb8d311bd",
+    "manuscript.md": "cb8165a12cb273a41c5d4ac41ace56a09ff64516224c379128793cfb8c778306",
+    "review/literature.md": "dd53edbbee097c039748c76cfcbf6178d8c7d17740c5bdd78e79ad8f15243b62",
+    "review/scope.md": "11334155c54593b1004a7fdfa8af4453c20a4b217ed46b93a9ddd773c0b750ed",
+    "summary.md": "ff79130373a8edc756948b3ce0046434baef29576b3f5f64b493cf68965dc441"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "geistregmdp",
+      "sha256": "e8da991faaa26722d68a71f3facf09a4bb4a69cf839b32529783885fe41caaeb"
+    },
+    {
+      "paper": "kitamurageometric",
+      "sha256": "55025deea270b235d03480af1c0d2dc594c68cf05a285ca24219bc85f19afb92"
+    },
+    {
+      "paper": "tdpmdeval",
+      "sha256": "63794ba20497cbcc8ce5b9cf86725aa19f619f8a50be684e67f8f59c01a4c9c7"
+    },
+    {
+      "paper": "vieillardaverage",
+      "sha256": "9dff299cb2dfa60dbeaa0719f061ddb5de49cb1f93682f2df69945832230a8d9"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the universal 4-state MDP, exact period-2 zero-mean errors, m = 1 convergence, and persistent suboptimality for every finite m >= 2. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "8ae71c54bbd5fac063fa876e6cfaf844035aae806080e8208c88f50c0f60aa98"
+    },
+    "inputs": [
+      "8ae71c54bbd5fac063fa876e6cfaf844035aae806080e8208c88f50c0f60aa98"
+    ],
+    "released_source_sha256": "8ae71c54bbd5fac063fa876e6cfaf844035aae806080e8208c88f50c0f60aa98"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-443",
+  "question_source_pdf_sha256": "9dff299cb2dfa60dbeaa0719f061ddb5de49cb1f93682f2df69945832230a8d9",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 8 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

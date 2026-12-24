@@ -1,0 +1,86 @@
+{
+  "articles": {
+    "exercise.md": "265cd6adcbf4a84758090acb88d7eedefa7cf0ea3a5ac8b567d517c27eebcbe4",
+    "manuscript.md": "550901f5c39ff770d789b0f93f000e29b36f644c2a6e7a6d420ddb8709b3ddfb",
+    "review/literature.md": "83d2a5c034e30a3bed52b5dc52d6c3968aafc0fbf64307770570f81e6fae3bb9",
+    "review/scope.md": "6a85253ffdb3bbfedefe1273e3317f2afa264a67974fd71c5864f8e619c845ca",
+    "summary.md": "f30fb91f0a0419d0f8771d5212c7f24836b7db1ffbf9c28ce8a4e5fdd36e5a47"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "castrobuffer",
+      "sha256": "e04dd2509e28e5ea3754e58f6e27d713f7d3c0d6d864ac77c5d223e599e6007d"
+    },
+    {
+      "paper": "limtdreplay",
+      "sha256": "04395def389021dab41c3687cee2bbee7d932bcfd8ede33c295a293021dbc4d8"
+    },
+    {
+      "paper": "markovlsabias",
+      "sha256": "9d386288315aeb81d617e2a8f935231ce47c45a0ceac9fd89506099b0d6104f2"
+    },
+    {
+      "paper": "markovlsasrikant",
+      "sha256": "a05a314dcb8523745846be8d383945109c45816922fffc15a9758b43ece3c308"
+    },
+    {
+      "paper": "nakulmultiscale",
+      "sha256": "d488d15583e16c854b8643cc8d60830aad9bf53bd6da3de7478e8cccc1a1c047"
+    },
+    {
+      "paper": "patiltailtd",
+      "sha256": "0f77735a59a200fe82c610a65fb2294928beae6d8a4a6c7269b7703f34ff9de3"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the full pathwise FIFO telescoping identity, mod-B block Holder bound, and main RMS rate theorem with zero prose bridge. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "0baf8a79f90ea90972529e77f8f7a7808ce18b51de8478cc43adb4abf6eb4d59"
+    },
+    "inputs": [
+      "0baf8a79f90ea90972529e77f8f7a7808ce18b51de8478cc43adb4abf6eb4d59"
+    ],
+    "released_source_sha256": "0baf8a79f90ea90972529e77f8f7a7808ce18b51de8478cc43adb4abf6eb4d59"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-480",
+  "question_source_pdf_sha256": "04395def389021dab41c3687cee2bbee7d932bcfd8ede33c295a293021dbc4d8",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 10 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}
