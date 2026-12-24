@@ -1,0 +1,78 @@
+{
+  "articles": {
+    "exercise.md": "823b2f24238fd962a772e9d8d21cb0417a7bfafdc778cba2d43454579eebf65f",
+    "manuscript.md": "8d753310257cdbb84b2b90517cf92103f9ba2200941c1c66440d751abaf4a2b3",
+    "review/literature.md": "43f67fbc450a94fee143c094f43c5eb6e213a003099d0393ea075d1ebb28a5e6",
+    "review/scope.md": "3c3cbedc4c913165f2346f2731db9c43976ff50bb34aeb2fe146bbd99efcfa98",
+    "summary.md": "8394e1f3ceeecb11e6ff6e7021a9a38742e76c545a0aacdc0399e9b84fa6d03c"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "degennefixedexist",
+      "sha256": "091060e69e9b5390797a3c57b818a019c66ef7306dab55f3dd97f08e43e9dbaf"
+    },
+    {
+      "paper": "dualdirected",
+      "sha256": "e90e77a7ed6c84f8f51ec8b2df4e377ca32c84e4e88e945d83546fcaccebd597"
+    },
+    {
+      "paper": "goldbergerlimit",
+      "sha256": "596bcef7a862fc58d07e2149c4c6969b625ca17a1a40b7d9303425f16ae7ec5c"
+    },
+    {
+      "paper": "ouhammasign",
+      "sha256": "53b2aa1c9850bd3603c07a479e8179b781686b88a0b5314746a637936dca717d"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the exact K-stream coupling, consistent upper bound, sequential certification family attaining (1/2) min_i mu_i^2, hypercube Bayes lower bound, minimax ceiling 2K / (K + 1)^2, and main disproof. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "63115342537c131556ce652f4d277b5feb02e396ee13e4cc5092d1b1d19f4547"
+    },
+    "inputs": [
+      "63115342537c131556ce652f4d277b5feb02e396ee13e4cc5092d1b1d19f4547"
+    ],
+    "released_source_sha256": "63115342537c131556ce652f4d277b5feb02e396ee13e4cc5092d1b1d19f4547"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-348",
+  "question_source_pdf_sha256": "091060e69e9b5390797a3c57b818a019c66ef7306dab55f3dd97f08e43e9dbaf",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 7 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

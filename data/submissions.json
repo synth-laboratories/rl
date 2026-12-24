@@ -590,6 +590,68 @@
   },
   {
     "authorship": "model-generated",
+    "checked_declarations": 7,
+    "claim": "Yes. Proper non-adaptive end-to-end ERM using only terminal-state queries achieves n_s = n_q <= O((1/epsilon) (d log(d T |S| / epsilon) + log(1/delta))), uniformly bounded by one degree-3 polynomial in d, log(2|S|), 1/epsilon, log(1/delta), and log(2T).",
+    "comparison": "Lean checks the effective-alphabet restriction, self-contained Natarajan lemma, realizable ERM symmetrization, self-contained measurable projection theorem, threshold-parity Omega(log T) sharpness, and main theorem.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-140/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-140",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-140/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "5a710c9a388c233dd74fb996cec4b533c14229cef1c86d8b7d8fc63d836aaaf0",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "f08d078880890d5ac406b3767c38b1763ab8c89fd21dbe78d3844013f9f0c4ec",
+    "theorem": "FrontierRL.LongComputation140.Certificate.checkedMainTheorem",
+    "title": "Can a learner predict a long computation from polylogarithmically many state labels?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Proof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 7,
+    "claim": "Yes. Staged Proximal-Mirror Subspace-Tracking Clipped Ascent (SPMSCA) obeys the raw-reward clipped update rule with adaptive scalar steps and returns an epsilon-optimal policy with probability >= 1 - delta in poly(C_0, d, B_phi, B_*, 1/epsilon, log(1/delta)) samples and steps.",
+    "comparison": "Lean checks exact subspace tracking, proximal-mirror potential descent, canonical Markov-kernel product space concentration, uniform coverage preservation, last-iterate monotonicity, and main polynomial-complexity theorem.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-145/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-145",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-145/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "c92e1eadcf9919fa60d18cb76a7c2a0e9268839ffd21fc1012218edf4dce92d2",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "49e486ba73074d7cdd152a2ebd8a4e7784490e00b82b990e4be3d6699016a6d5",
+    "theorem": "FrontierRL.ClippedFineTuning145.Certificate.checkedMainTheorem",
+    "title": "Does good coverage make clipped fine-tuning efficient?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Proof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
     "checked_declarations": 17,
     "claim": "Yes. At every observation radius, two trees of equal size can look identical around the start and shortcut endpoints, yet the edge speeds up coverage on one and slows it down on the other. Even their degree counts can agree.",
     "comparison": "Lean checks the sign calculations and size identities. The manuscript derives the hitting-time table for the actual walks and verifies the marked neighborhoods.",
@@ -617,6 +679,37 @@
     "title": "Can the same local shortcut help on one map and hurt on another?",
     "trace_coverage": "Stage records with redactions",
     "verdict": "Construction",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 12,
+    "claim": "Unrestricted Bellman closure is equivalent to a semigroup quotient with unique affine-compatible representation; under weak or Wasserstein-p continuity every finite Bellman-closed statistic is a continuous function of finite exponential-polynomial moments, yielding a five-family scalar dichotomy.",
+    "comparison": "Lean checks the algebraic equivalence, axiom-free Borsuk-Ulam for all m >= 1, mixture cancellativity, translation-invariant ODE classification, weak and Wasserstein-p continuity theorems, five-family scalar dichotomy, and vector fiber-dimension drop.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-177/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-177",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-177/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "b648b030caf659bd3ec9d9d46327fa80b4104745f44adaae9087fac615e3a754",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "de670c74951508a373e2a9c6fec3b0fd3e6b1986643074fe16812dea77675364",
+    "theorem": "FrontierRL.BellmanClosed177.Certificate.checkedTheorem2ContinuousCharacterization",
+    "title": "Which finite return statistics have exact Bellman recursions?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Sharp characterization",
     "version": 1
   },
   {
@@ -989,6 +1082,99 @@
     "title": "Can clipped Gaussian Thompson sampling attain both optimal regret rates?",
     "trace_coverage": "Stage records with redactions",
     "verdict": "Proof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 6,
+    "claim": "Yes. There exists a unique symmetric Borel probability distribution D on R whose independent perturbations reproduce two-arm half-Tsallis FTRL exactly; D is infinitely divisible with a smooth even positive density and finite first moment.",
+    "comparison": "Lean checks the FTRL-FTPL quantile equivalence, normal-variance-mixture construction, branch-cut rotation, all five integer Bernstein positivity certificates in the kernel, Complete Bernstein representation, and existence-uniqueness theorem.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-344/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-344",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-344/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "cf48ed1558e692b747151cba3580b82e647031688c3c95add3b5aee593a7e7cd",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "bbc25c32752a44f13789fb2553effc8998c2d5850447dfe6b73ca2c9657b2964",
+    "theorem": "FrontierRL.TsallisFTPL344.Certificate.checkedMainExistenceUniqueness",
+    "title": "Can independent symmetric noise reproduce two-arm Tsallis exploration?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Proof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 7,
+    "claim": "No. For every K >= 2, the consistent pointwise supremum error exponent on unit-variance Gaussian thresholding bandits is (1/2) min_i mu_i^2, whereas every consistent fixed-budget learner suffers a hypercube minimax ceiling of at most 2K / (K + 1)^2 < 1/2.",
+    "comparison": "Lean checks the exact K-stream coupling, consistent upper bound, sequential certification family attaining (1/2) min_i mu_i^2, hypercube Bayes lower bound, minimax ceiling 2K / (K + 1)^2, and main disproof.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-348/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-348",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-348/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "b823ce8cd51ebc8b00ef504d285a42fcf90d70eda359259626e1d9cad2ec866f",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "63115342537c131556ce652f4d277b5feb02e396ee13e4cc5092d1b1d19f4547",
+    "theorem": "FrontierRL.Thresholding348.Certificate.checkedMainDisproof",
+    "title": "Can one fixed-budget learner attain the best error exponent on every thresholding instance?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Disproof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 7,
+    "claim": "No burn-in-free all-K bound holds (single-episode regret is Omega(R_* (S + A)) for signed rewards), whereas SM-OVO achieves minimax leading-term regret 130 R_* sqrt(S A K) Lambda_max + 102000 R_* S^2 A Lambda_max^2 depending on non-optimal horizon T_max only logarithmically.",
+    "comparison": "Lean checks the structural characterization, single-state and alternating-lock burn-in lower bounds, all-K disproof, concentration and feasibility, sign-free variance telescoping, and SM-OVO regret bound.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-387/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-387",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-387/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "100c0446f9cf869136a6290e0976e71811dc11a27523dc019ac657a3a13d23a0",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "7aab7905cd681093242bdb2abfb06b7c71f37f07d01c0b03a865972a9dc83e50",
+    "theorem": "FrontierRL.SignedSSP387.Certificate.checkedSMOVOUpperBound",
+    "title": "Can goal-reaching regret depend only on the optimal policy's return scale?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Sharp characterization",
     "version": 1
   },
   {

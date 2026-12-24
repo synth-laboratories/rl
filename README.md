@@ -4,7 +4,7 @@
 
 Edition 2026.24 · Reviewed 23 Dec 2026
 
-The 594 questions come from the reinforcement learning literature. **501** have no listed answer, **82** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 594 questions come from the reinforcement learning literature. **495** have no listed answer, **88** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -509,6 +509,42 @@ Yes. A single sequential randomized preference-comparison algorithm achieves exp
 Yes. A single deterministic, path-only controller driving exact full-score Euclidean softmax REINFORCE with an exploration bonus from episode totals learns an epsilon-optimal policy with probability at least 5/6 in polynomially many episodes on every finite tabular MDP.
 
 [One-pager](solutions/FRL-594/v1/summary.md) · [Paper](solutions/FRL-594/v1/manuscript.md) · [Lean](solutions/FRL-594/v1/lean/Solution.lean) · [Prior work](solutions/FRL-594/v1/review/literature.md)
+
+[**FRL-140 · Can a learner predict a long computation from polylogarithmically many state labels?**](solutions/FRL-140/v1/) · Proof
+
+Yes. Proper non-adaptive end-to-end ERM using only terminal-state queries achieves n_s = n_q <= O((1/epsilon) (d log(d T |S| / epsilon) + log(1/delta))), uniformly bounded by one degree-3 polynomial in d, log(2|S|), 1/epsilon, log(1/delta), and log(2T).
+
+[One-pager](solutions/FRL-140/v1/summary.md) · [Paper](solutions/FRL-140/v1/manuscript.md) · [Lean](solutions/FRL-140/v1/lean/Solution.lean) · [Prior work](solutions/FRL-140/v1/review/literature.md)
+
+[**FRL-145 · Does good coverage make clipped fine-tuning efficient?**](solutions/FRL-145/v1/) · Proof
+
+Yes. Staged Proximal-Mirror Subspace-Tracking Clipped Ascent (SPMSCA) obeys the raw-reward clipped update rule with adaptive scalar steps and returns an epsilon-optimal policy with probability >= 1 - delta in poly(C_0, d, B_phi, B_*, 1/epsilon, log(1/delta)) samples and steps.
+
+[One-pager](solutions/FRL-145/v1/summary.md) · [Paper](solutions/FRL-145/v1/manuscript.md) · [Lean](solutions/FRL-145/v1/lean/Solution.lean) · [Prior work](solutions/FRL-145/v1/review/literature.md)
+
+[**FRL-177 · Which finite return statistics have exact Bellman recursions?**](solutions/FRL-177/v1/) · Sharp characterization
+
+Unrestricted Bellman closure is equivalent to a semigroup quotient with unique affine-compatible representation; under weak or Wasserstein-p continuity every finite Bellman-closed statistic is a continuous function of finite exponential-polynomial moments, yielding a five-family scalar dichotomy.
+
+[One-pager](solutions/FRL-177/v1/summary.md) · [Paper](solutions/FRL-177/v1/manuscript.md) · [Lean](solutions/FRL-177/v1/lean/Solution.lean) · [Prior work](solutions/FRL-177/v1/review/literature.md)
+
+[**FRL-344 · Can independent symmetric noise reproduce two-arm Tsallis exploration?**](solutions/FRL-344/v1/) · Proof
+
+Yes. There exists a unique symmetric Borel probability distribution D on R whose independent perturbations reproduce two-arm half-Tsallis FTRL exactly; D is infinitely divisible with a smooth even positive density and finite first moment.
+
+[One-pager](solutions/FRL-344/v1/summary.md) · [Paper](solutions/FRL-344/v1/manuscript.md) · [Lean](solutions/FRL-344/v1/lean/Solution.lean) · [Prior work](solutions/FRL-344/v1/review/literature.md)
+
+[**FRL-348 · Can one fixed-budget learner attain the best error exponent on every thresholding instance?**](solutions/FRL-348/v1/) · Disproof
+
+No. For every K >= 2, the consistent pointwise supremum error exponent on unit-variance Gaussian thresholding bandits is (1/2) min_i mu_i^2, whereas every consistent fixed-budget learner suffers a hypercube minimax ceiling of at most 2K / (K + 1)^2 < 1/2.
+
+[One-pager](solutions/FRL-348/v1/summary.md) · [Paper](solutions/FRL-348/v1/manuscript.md) · [Lean](solutions/FRL-348/v1/lean/Solution.lean) · [Prior work](solutions/FRL-348/v1/review/literature.md)
+
+[**FRL-387 · Can goal-reaching regret depend only on the optimal policy's return scale?**](solutions/FRL-387/v1/) · Sharp characterization
+
+No burn-in-free all-K bound holds (single-episode regret is Omega(R_* (S + A)) for signed rewards), whereas SM-OVO achieves minimax leading-term regret 130 R_* sqrt(S A K) Lambda_max + 102000 R_* S^2 A Lambda_max^2 depending on non-optimal horizon T_max only logarithmically.
+
+[One-pager](solutions/FRL-387/v1/summary.md) · [Paper](solutions/FRL-387/v1/manuscript.md) · [Lean](solutions/FRL-387/v1/lean/Solution.lean) · [Prior work](solutions/FRL-387/v1/review/literature.md)
 
 ## Published elsewhere
 

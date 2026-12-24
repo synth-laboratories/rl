@@ -1,0 +1,74 @@
+{
+  "articles": {
+    "exercise.md": "6145d6fd26c291e03bfb323c9f438b9ee78b06462433efbbd6c987f976f48bf1",
+    "manuscript.md": "f133206d471b61dee00739ecf512e18813b0e2d63ff7189aa9f5e38240bc0949",
+    "review/literature.md": "1aec8a37fee2387c2ab16e0937bc8f7bcd852a34d74a548eb40c40df733bc24f",
+    "review/scope.md": "7c98acc6f3bcd22b669b42730a061849ea2d815e569ee52f3ecf21cd761926dc",
+    "summary.md": "38d53d29809595f7e6c1bd33152c2e9e3f8bf15b5aac67de3c3048732a1b6b92"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "closedloopclip",
+      "sha256": "724bf511b00a1bf481f7caac28c80efa4554e1a7e0a336b47efbcdd91781c8a3"
+    },
+    {
+      "paper": "coverageresets",
+      "sha256": "4d6deb8c21663685e4987d12820b36acf7244756fcc4611a6d608577cd4d067d"
+    },
+    {
+      "paper": "neuralppoclip",
+      "sha256": "e22ba15db27994afba139bdfd69d11b1fd3d771ddf5b07b4c2549b6241ca90be"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks exact subspace tracking, proximal-mirror potential descent, canonical Markov-kernel product space concentration, uniform coverage preservation, last-iterate monotonicity, and main polynomial-complexity theorem. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "49e486ba73074d7cdd152a2ebd8a4e7784490e00b82b990e4be3d6699016a6d5"
+    },
+    "inputs": [
+      "49e486ba73074d7cdd152a2ebd8a4e7784490e00b82b990e4be3d6699016a6d5"
+    ],
+    "released_source_sha256": "49e486ba73074d7cdd152a2ebd8a4e7784490e00b82b990e4be3d6699016a6d5"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-145",
+  "question_source_pdf_sha256": "4d6deb8c21663685e4987d12820b36acf7244756fcc4611a6d608577cd4d067d",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 7 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

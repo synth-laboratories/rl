@@ -1,0 +1,31 @@
+{
+  "authorship": "model-generated",
+  "checked_declarations": 7,
+  "claim": "No burn-in-free all-K bound holds (single-episode regret is Omega(R_* (S + A)) for signed rewards), whereas SM-OVO achieves minimax leading-term regret 130 R_* sqrt(S A K) Lambda_max + 102000 R_* S^2 A Lambda_max^2 depending on non-optimal horizon T_max only logarithmically.",
+  "comparison": "Lean checks the structural characterization, single-state and alternating-lock burn-in lower bounds, all-K disproof, concentration and feasibility, sign-free variance telescoping, and SM-OVO regret bound.",
+  "credits": {
+    "compute": [
+      "Google (inference)",
+      "Synth Laboratories (local compute)"
+    ],
+    "model_design": [
+      "Google (Gemini 4 Neon, Antigravity)"
+    ]
+  },
+  "date": "2026-12-24",
+  "directory": "solutions/FRL-387/v1",
+  "human_technical_review": "pending",
+  "id": "FRL-387",
+  "lean_checked": true,
+  "priority": "unestablished",
+  "question_file": "questions/FRL-387/v1/question.json",
+  "question_revision": 1,
+  "question_sha256": "100c0446f9cf869136a6290e0976e71811dc11a27523dc019ac657a3a13d23a0",
+  "reader_confirmation": "unrecorded",
+  "source_sha256": "7aab7905cd681093242bdb2abfb06b7c71f37f07d01c0b03a865972a9dc83e50",
+  "theorem": "FrontierRL.SignedSSP387.Certificate.checkedSMOVOUpperBound",
+  "title": "Can goal-reaching regret depend only on the optimal policy's return scale?",
+  "trace_coverage": "Stage records with redactions",
+  "verdict": "Sharp characterization",
+  "version": 1
+}

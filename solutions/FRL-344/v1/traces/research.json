@@ -1,0 +1,70 @@
+{
+  "articles": {
+    "exercise.md": "adf05a6754726a7b90c1ecb54c937ddba10c35bbd3735aacd5033f08ab02399d",
+    "manuscript.md": "ed1a1bc8c584e06ad55cb75324ee07cb79a8194e76905224d6c536c67ccf3963",
+    "review/literature.md": "760517b004a79fb4df426cf1e5e1b921935a32082295c643c8b578194af9e623",
+    "review/scope.md": "e14a75d667916b07d860c78e5cea60fecdc60e957a0779fd3304a0da7077c924",
+    "summary.md": "75f7bcca90d0f6bd015679ec90e4e09335bfb9279524ab5f657c3643f66846ad"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "kimperturb",
+      "sha256": "0d282c7f78595a6434c5047c253288b2221a296079ec77e4beebfe9c69fb0593"
+    },
+    {
+      "paper": "leeperturbed",
+      "sha256": "1cd4d51584c210cb8feb3a1c2659cb64538caa63f7237dd242eac126aaedc7c5"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the FTRL-FTPL quantile equivalence, normal-variance-mixture construction, branch-cut rotation, all five integer Bernstein positivity certificates in the kernel, Complete Bernstein representation, and existence-uniqueness theorem. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "bbc25c32752a44f13789fb2553effc8998c2d5850447dfe6b73ca2c9657b2964"
+    },
+    "inputs": [
+      "bbc25c32752a44f13789fb2553effc8998c2d5850447dfe6b73ca2c9657b2964"
+    ],
+    "released_source_sha256": "bbc25c32752a44f13789fb2553effc8998c2d5850447dfe6b73ca2c9657b2964"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-344",
+  "question_source_pdf_sha256": "1cd4d51584c210cb8feb3a1c2659cb64538caa63f7237dd242eac126aaedc7c5",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 6 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

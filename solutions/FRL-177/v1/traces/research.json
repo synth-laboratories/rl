@@ -1,0 +1,78 @@
+{
+  "articles": {
+    "exercise.md": "e08f3517b8ae4ff8fc1a6b4b71939f42ace441024d18a9c6f8e34d54e4eb35c8",
+    "manuscript.md": "c6101abe7ef8e0f72f58071bf8e2d6cc7b21549efd1a9c998905f7b7f0686fb6",
+    "review/literature.md": "659453be5b3169a2847a318e3416b8e1e785f017860139d59f0b94919a832b86",
+    "review/scope.md": "e053778b766fab5c9de8af597913ae9915ea97f252c3db958152496fd583a819",
+    "summary.md": "4ee740b81e8a947c82e9c6d99a91caaf947d6d55bd1fad1028ee7c3057fe4750"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "bellmanmoments",
+      "sha256": "cd37ad0d70ddc5361c87d29cf7d66eb22ad53273490b765648272df2aefddd6e"
+    },
+    {
+      "paper": "garivierrisk",
+      "sha256": "f8f0de1020ac7a242446c42e3467e685bc569d243d5225f03208d4c5bd8e4e46"
+    },
+    {
+      "paper": "marthesis",
+      "sha256": "8514129ccebde5684c6c5a22532f5eb899f29a29d0e62264caf5990f076ef603"
+    },
+    {
+      "paper": "statssamples",
+      "sha256": "4d31acc9410c51aa61e97a92625227c24770b69cfe253b9671c064edd384bf5f"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the algebraic equivalence, axiom-free Borsuk-Ulam for all m >= 1, mixture cancellativity, translation-invariant ODE classification, weak and Wasserstein-p continuity theorems, five-family scalar dichotomy, and vector fiber-dimension drop. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "de670c74951508a373e2a9c6fec3b0fd3e6b1986643074fe16812dea77675364"
+    },
+    "inputs": [
+      "de670c74951508a373e2a9c6fec3b0fd3e6b1986643074fe16812dea77675364"
+    ],
+    "released_source_sha256": "de670c74951508a373e2a9c6fec3b0fd3e6b1986643074fe16812dea77675364"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-177",
+  "question_source_pdf_sha256": "8514129ccebde5684c6c5a22532f5eb899f29a29d0e62264caf5990f076ef603",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 12 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

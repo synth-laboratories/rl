@@ -1,0 +1,74 @@
+{
+  "articles": {
+    "exercise.md": "8d54ee0bdcf2aace6d0159991f867fc712c5d669fec5f661e2ea166e34122be9",
+    "manuscript.md": "2af4db5585b3a4d9e5de70ef7f4f0aa4792af8887e78a85be21d5b292b3cc8f4",
+    "review/literature.md": "956d47dcb6f9a1e09a61ce903dd65b7f51632beaba0904451a800e00673e5bbc",
+    "review/scope.md": "587864ad5e1cc7bbc9e9738387627a8ebb257317ea2652c47fb0aa167254e517",
+    "summary.md": "856c5669e0aad31aa5a79691e0bd884d2e2e54d9c569732b84c72f7f92b760b7"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "chaincomplexity",
+      "sha256": "d6ebe7acee8bc58db88fee2ce1f5f4647e65fcadbaabb7d7b536f410e411a2a9"
+    },
+    {
+      "paper": "semiautomataqueries",
+      "sha256": "4f971f7565eb175b34fde245fb0da4c4bbbd77d8950937878ae84c0fa86c5769"
+    },
+    {
+      "paper": "sequencecurriculum",
+      "sha256": "2ccb427b8243b113af5fde3f7299958cad7606e6aa7240f0ddf013d26074369f"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the effective-alphabet restriction, self-contained Natarajan lemma, realizable ERM symmetrization, self-contained measurable projection theorem, threshold-parity Omega(log T) sharpness, and main theorem. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "f08d078880890d5ac406b3767c38b1763ab8c89fd21dbe78d3844013f9f0c4ec"
+    },
+    "inputs": [
+      "f08d078880890d5ac406b3767c38b1763ab8c89fd21dbe78d3844013f9f0c4ec"
+    ],
+    "released_source_sha256": "f08d078880890d5ac406b3767c38b1763ab8c89fd21dbe78d3844013f9f0c4ec"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-140",
+  "question_source_pdf_sha256": "2ccb427b8243b113af5fde3f7299958cad7606e6aa7240f0ddf013d26074369f",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 7 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}
