@@ -4,7 +4,7 @@
 
 Edition 2026.24 · Reviewed 23 Dec 2026
 
-The 594 questions come from the reinforcement learning literature. **490** have no listed answer, **93** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 594 questions come from the reinforcement learning literature. **486** have no listed answer, **97** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -575,6 +575,30 @@ Yes. Damped time-homogeneous maximum-coverage exploration paired with dual-bound
 No. A reverse-KL deterioration-floor obstruction forces Delta / lambda >= (45/16) B ln(K/epsilon) - 3 B ln 2 - 4 for every valid adaptive rule and every partition (even singleton groups K_max = 1), so the log K screening factor cannot be removed.
 
 [One-pager](solutions/FRL-593/v1/summary.md) · [Paper](solutions/FRL-593/v1/manuscript.md) · [Lean](solutions/FRL-593/v1/lean/Solution.lean) · [Prior work](solutions/FRL-593/v1/review/literature.md)
+
+[**FRL-562 · Can we compute the farthest compatible reward score efficiently?**](solutions/FRL-562/v1/) · Disproof
+
+No (assuming P != NP). Computing the farthest compatible reward score is strongly NP-complete and admits no FPTAS, via a direct polynomial-time reduction from 3SAT producing an explicit rational constant-gap MDP family.
+
+[One-pager](solutions/FRL-562/v1/summary.md) · [Paper](solutions/FRL-562/v1/manuscript.md) · [Lean](solutions/FRL-562/v1/lean/Solution.lean) · [Prior work](solutions/FRL-562/v1/review/literature.md)
+
+[**FRL-569 · Can we find the nearest change to a Pareto set efficiently?**](solutions/FRL-569/v1/) · Sharp characterization
+
+No polynomial-time algorithm in (K, d) exists under W[1] != FPT or ETH_R (and unconditionally P_R^0 != DNP_R^0), while for fixed d a tie-proof exact O_d(K^(d+1)) algorithm computes the minimum perturbation to the Pareto set.
+
+[One-pager](solutions/FRL-569/v1/summary.md) · [Paper](solutions/FRL-569/v1/manuscript.md) · [Lean](solutions/FRL-569/v1/lean/Solution.lean) · [Prior work](solutions/FRL-569/v1/review/literature.md)
+
+[**FRL-583 · Can a peer audit and its scoring rule be optimized together?**](solutions/FRL-583/v1/) · Disproof
+
+No (assuming P != NP). Joint optimization of a peer audit and its scoring rule is NP-hard with an inverse-polynomial gap Delta > 1/(9600 n^3), via an explicit exchangeable latent-mixture reduction from CLIQUE.
+
+[One-pager](solutions/FRL-583/v1/summary.md) · [Paper](solutions/FRL-583/v1/manuscript.md) · [Lean](solutions/FRL-583/v1/lean/Solution.lean) · [Prior work](solutions/FRL-583/v1/review/literature.md)
+
+[**FRL-586 · Can peer scores make learning raters settle on a common relabeling of three signals?**](solutions/FRL-586/v1/) · Proof
+
+Yes. An explicit bounded peer-prediction mechanism with k = 5 alternating super-exponential epochs drives Hedge raters on three signals to settle almost surely on a common relabeling.
+
+[One-pager](solutions/FRL-586/v1/summary.md) · [Paper](solutions/FRL-586/v1/manuscript.md) · [Lean](solutions/FRL-586/v1/lean/Solution.lean) · [Prior work](solutions/FRL-586/v1/review/literature.md)
 
 ## Published elsewhere
 

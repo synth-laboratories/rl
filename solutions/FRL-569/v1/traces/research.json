@@ -1,0 +1,82 @@
+{
+  "articles": {
+    "exercise.md": "c8646cfa296b3dc1e96824c8bad0c426217f8cc9f846bd578bb0bf7e975f31c1",
+    "manuscript.md": "9173e49a6fc0bb6fe349163abca284436964c0676a53856e662bfff9f592b59b",
+    "review/literature.md": "b0173b7c61bf9200498286384f51a2876e1c1cdec2777889c633521485bd32c2",
+    "review/scope.md": "0a094fb595b554c50892a7425369598e3dcbfe544656a38e9aa5cb9b4194ed37",
+    "summary.md": "2ae0c708e470f5ffad30746a813666306e2a1eef8f42ebb3457911e01c3bf2a6"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "creponpareto",
+      "sha256": "ad7254a055dd12469b842ccab7b9e05995dbcdd0e1da4a0071dd5a4c6acbe835"
+    },
+    {
+      "paper": "frappepreference",
+      "sha256": "91f10f08ff378bd4082622bb3b5c66193123f5cb9ce26d3332cdfa50b261fddd"
+    },
+    {
+      "paper": "koneconstrainedpareto",
+      "sha256": "23bdb9a3379208fa6362b6a528f132f46c1ba9b4e49f032f9511ed484f2ef668"
+    },
+    {
+      "paper": "psipslinear",
+      "sha256": "ab0aa96b3ef83cd89bf3f4be910a6c99aed1bc077611625096c10781985aac37"
+    },
+    {
+      "paper": "xueorderpareto",
+      "sha256": "0d9160e45cb8e3f68dc93be660bb02793c3db8c387bb208fa271cc1a65835b0e"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the variational decomposition, Multicolored Clique and direct 3SAT reductions, hardness and inapproximability corollaries, algebraic complexity barrier, tie-proof exact O_d(K^(d+1)) algorithm, and main resolution. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "c7c28bf7328283b91c1ed751912ec33a8c396c97f1aabecdea8728509f565427"
+    },
+    "inputs": [
+      "c7c28bf7328283b91c1ed751912ec33a8c396c97f1aabecdea8728509f565427"
+    ],
+    "released_source_sha256": "c7c28bf7328283b91c1ed751912ec33a8c396c97f1aabecdea8728509f565427"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-569",
+  "question_source_pdf_sha256": "ad7254a055dd12469b842ccab7b9e05995dbcdd0e1da4a0071dd5a4c6acbe835",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 7 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

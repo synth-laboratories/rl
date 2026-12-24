@@ -1,0 +1,74 @@
+{
+  "articles": {
+    "exercise.md": "ce24e71b42fafca0ebdf1577c16d344b1108e48166149f8edbea8a3d4f485014",
+    "manuscript.md": "462c9531098778263c590c683f9cbe284b6fdafc7fa403f91f425d936b1911fa",
+    "review/literature.md": "945357b906d4a9cc40d14f4b73ba142b9dce4b75ca2414d028e8e479666994d5",
+    "review/scope.md": "a2f9500d3f790f6340ad874b248ac328b3c55b6149e35646d9effc7fa54fd38d",
+    "summary.md": "b7f7a89c051486bb30409f85efb29ae89490ce9f72e5a46fc3c767bf7a1f91c5"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "chenyupartialscore",
+      "sha256": "a3a26b23a611b023d9e036559c28be0d43867c7ba458b7ce10d0690ef158ca0f"
+    },
+    {
+      "paper": "yuzhangspeakeasy",
+      "sha256": "58335b09f34c31242212e5f261d3a7c3210a15aad9f1e2dd43fdb8bd1fc5fa4a"
+    },
+    {
+      "paper": "zhangpangzhucontaminated",
+      "sha256": "f185f1c4b69f7e1aaa32acd5a1b078980746c5315d3e6a30050e461a0e5319f6"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the model and world lemmas, reduction instance and bounds, exact-PSD {0,1}-diagonal YES completeness, PSD-free NO soundness, and Lipschitz/dyadic CLIQUE reduction. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "7dc26c222840892891263e387573d626ba006bede5813f8ec98b146b205d5b4e"
+    },
+    "inputs": [
+      "7dc26c222840892891263e387573d626ba006bede5813f8ec98b146b205d5b4e"
+    ],
+    "released_source_sha256": "7dc26c222840892891263e387573d626ba006bede5813f8ec98b146b205d5b4e"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-583",
+  "question_source_pdf_sha256": "58335b09f34c31242212e5f261d3a7c3210a15aad9f1e2dd43fdb8bd1fc5fa4a",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 5 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

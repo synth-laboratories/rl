@@ -1,0 +1,74 @@
+{
+  "articles": {
+    "exercise.md": "140f228f5b99aef6a53cc52dc4efe1a64696b325a0bd6d921bafc5b9f6ae57ed",
+    "manuscript.md": "d0a379352836dd149fe994cc0ec7257679705fb09946f058ea8cd83246fd27f2",
+    "review/literature.md": "2608f18b38f5e07ba85edffb5b4d760a108303989b3eb05db09177a53b7abd98",
+    "review/scope.md": "f2f0831b99889764af75a7949b72f0f4dfea7ad098b7abe6b47f68c1e340598c",
+    "summary.md": "02e42c8970982a1f91c0a113ac141c10786e73aed7b6caff07cfb42ec13717d0"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "chiconformalrevision",
+      "sha256": "f83c02894cd25bc8c072911c258333d3426b5543040110c019defc5f5af248e6"
+    },
+    {
+      "paper": "chiconformalreward",
+      "sha256": "79fd2a882937df7396c370db13e06e1a58c7737903f09de4bd8fdae5e44f5e45"
+    },
+    {
+      "paper": "conformalinverseopt",
+      "sha256": "d4ab00bc9512b8f2736efa90499dbf84d85e1dad13ee97a29e3e3009a3da02c4"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the MDP Bellman and rank-one occupancy structure, reduction promise and 3SAT completeness/gap, attainment and NP decomposition, and inapproximability/main resolution. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "c315e03ae24b342c5ac15590d04303f1bee07ccd61d9a7ccf21727e73655ebd8"
+    },
+    "inputs": [
+      "c315e03ae24b342c5ac15590d04303f1bee07ccd61d9a7ccf21727e73655ebd8"
+    ],
+    "released_source_sha256": "c315e03ae24b342c5ac15590d04303f1bee07ccd61d9a7ccf21727e73655ebd8"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-562",
+  "question_source_pdf_sha256": "79fd2a882937df7396c370db13e06e1a58c7737903f09de4bd8fdae5e44f5e45",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 5 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

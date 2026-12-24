@@ -1,0 +1,78 @@
+{
+  "articles": {
+    "exercise.md": "cac70c2ebee3871f10d98a114445769322544af338a01b962d12b2ade733bbe8",
+    "manuscript.md": "f56dc9104078a397d7d685b6ff37cfd08f32aea8057a441360bf0641c0ed7752",
+    "review/literature.md": "77edce78803a257d6f281a515330877507a1c1c5ff3722e7e80b2991e38ee88c",
+    "review/scope.md": "cf17ec3a1bc0b69230273728a1f420281ababb6da1735d1e8a56f7476ef8f9c2",
+    "summary.md": "96ee168a83b87d5b79cb7246643ba99acb3328e0c097703b0403c8d76e967d60"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "fenglearningpeers",
+      "sha256": "d220e899d8fc627885d4160dc0f374a8e2801ec0c006564df48d7df0ddd16d4a"
+    },
+    {
+      "paper": "knowledgefreepeers",
+      "sha256": "c81b04e92b4bed65a7664babb17549ecac6d0deaf0b4425ef9cab57d209d5e3f"
+    },
+    {
+      "paper": "shnayderinformedpeers",
+      "sha256": "a80732e5fdb9f719663a1ec61c3b58f92beb3a67d2bfd560efe4aaecd6396bf4"
+    },
+    {
+      "paper": "yuzhangspeakeasy",
+      "sha256": "58335b09f34c31242212e5f261d3a7c3210a15aad9f1e2dd43fdb8bd1fc5fa4a"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks pathwise bijection dominance, Hedge and epoch factorization, Hoeffding and lattice anti-concentration, super-exponential growth and inductive lock-in, Ionescu-Tulcea almost-sure convergence, and the main theorem. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "7509e477ef9500009da0db688818c573cca1512cfd6b6228a8ae1dfe20b10c33"
+    },
+    "inputs": [
+      "7509e477ef9500009da0db688818c573cca1512cfd6b6228a8ae1dfe20b10c33"
+    ],
+    "released_source_sha256": "7509e477ef9500009da0db688818c573cca1512cfd6b6228a8ae1dfe20b10c33"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-586",
+  "question_source_pdf_sha256": "d220e899d8fc627885d4160dc0f374a8e2801ec0c006564df48d7df0ddd16d4a",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 6 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}
