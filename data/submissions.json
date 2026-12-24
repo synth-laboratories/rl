@@ -590,6 +590,37 @@
   },
   {
     "authorship": "model-generated",
+    "checked_declarations": 11,
+    "claim": "Yes. Whenever finite-stage game values converge uniformly to v on S, players can choose epsilon-optimal strategies whose expected cumulative payoff tracks t v(s) uniformly within (33/32) epsilon < 3 epsilon across all t in [0, 1].",
+    "comparison": "Lean checks minimax value equivalence, strict hyperplane separation and Caratheodory, 1-Lipschitz Shapley-operator and observable-state block-concatenation bounds, Theorem 1 and Corollary 1 under both frameworks, and behavioral realization under perfect recall.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-132/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-132",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-132/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "6dd47b45af03511704993cccf9cd8e3d6a1dcbd57aebdf29408bf5f892fd4047",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "cf057e754e49d6f1604c8410efded1c32ab08fbccc07fbf3acdc136c564c152a",
+    "theorem": "FrontierRL.SteadyPayoff132.Certificate.checkedTheorem1ROp",
+    "title": "Does convergence of game values let players earn their payoff steadily?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Proof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
     "checked_declarations": 8,
     "claim": "No. Exact episode-total feedback cannot match the step-labeled O_tilde(H sqrt(C log(|M|/delta) / n)) rate uniformly: the exact minimax rate is Theta_tilde(min(H, H sqrt(C log(|M|/delta)/n) + H^(3/2) C log(|M|/delta)/n)) with sharp uniform exponent alpha* = 5/4.",
     "comparison": "Lean checks the two-highway parity-switching bridge disproof, m-copy minimax lower bound, dyadic square-function and discrete Fourier transfers, variance-aware MLE upper bound, and sharp horizon-gap characterization.",
@@ -1830,6 +1861,37 @@
   },
   {
     "authorship": "model-generated",
+    "checked_declarations": 7,
+    "claim": "No. An explicit C-infinity mu-strongly convex L-smooth simplex-coupled family forces final suboptimality at least c_abs min(d - 3, n) L nu^2 / (mu^2 n^2 K^2) for every constant step size and every ordering sequence, ruling out dimension-free acceleration.",
+    "comparison": "Lean checks the balanced simplex block lower bound, global mu-strong convexity and L-smoothness, step-size trapping, excursion and geometric tail tiling, Theorem 1, Corollary 2, and direct existential negation.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-493/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-493",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-493/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "a6bb624f5f884fe1ddd7ab935ab61e4c09b9d6434ceb7225635252ddea3a22be",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "371902b4d46025353aa4a3e2dfa91cd38fb36d0c850ac61212124df53afa09ea",
+    "theorem": "FrontierRL.SGDOrdering493.Certificate.checkedNoDimensionFreeRule",
+    "title": "Can intelligent data ordering accelerate SGD without a dimension penalty?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Disproof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
     "checked_declarations": 10,
     "claim": "No. With n demonstrations and n interactive rounds, drawing a fresh policy at each step can cost at least a quarter of the reward. Drawing once per episode from the same weights loses at most 1/(4n) on the same family.",
     "comparison": "Lean checks the separation for every training history. The written proof predicts the learning curve in this game and gives matching worst-case bounds up to constants when interactive rounds are no more numerous than demonstrations.",
@@ -2570,6 +2632,37 @@
     "title": "How much does an evaluator’s short-term memory cost the learner?",
     "trace_coverage": "Stage records with redactions",
     "verdict": "Matching bounds",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 11,
+    "claim": "The sharp minimax cumulative regret order in T is Theta_tilde(sqrt(T)), proving that the T^(2/3) upper rate is not tight: DOUBLING-GAUGE-UCB achieves O(sqrt(T log(2T))) uniformly while every adaptive policy incurs at least (1/60) sqrt(T).",
+    "comparison": "Lean checks benchmark attainment, concave sandwich and radial gauge, max-volume simplex rounding, recursive minimization and certified Opt, 2K-tape concentration, uniform sqrt(T log(2T)) upper bound, (1/60) sqrt(T) lower bound, and T^(2/3) refutation.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-575/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-575",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-575/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "682f0d6c1f20205b53820ac4cfd7559e0cf78fe48f866645454b94fdaf3f0fe9",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "2bbb7ebeede674f4dd9f1f1f228b5fd282a5b425a83e13abcaf362f32c877476",
+    "theorem": "FrontierRL.ScoringRegret575.Certificate.checkedSharpMinimaxResolution",
+    "title": "How much profit is lost while learning to pay for accurate information?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Sharp characterization",
     "version": 1
   },
   {

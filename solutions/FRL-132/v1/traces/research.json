@@ -1,0 +1,74 @@
+{
+  "articles": {
+    "exercise.md": "0c0916143834dcf0765212fe50d7115e2ea362552c76edc7aec936510513bd23",
+    "manuscript.md": "79119e9b423a9ccfe99a53a9d1222038577cad944efe823efd76d52f8a8d8f7c",
+    "review/literature.md": "bdfb1dfb3dcf7c2cbc895545343e116523e432990c2162e6459be031cf5911d1",
+    "review/scope.md": "ce3b3e0b31d4ef1d9c4cf06811a67b2ac7da6ac6e79de2910fd93622467e1143",
+    "summary.md": "499f29fc4127fafec15da19cfa7ad06c68ac25349bf97adbabe122b970caf358"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "catonipayoff",
+      "sha256": "0ee9f271ab33ee1afb3597599a541eba9f418f84ebd5e408e9e33fe4dd8674cf"
+    },
+    {
+      "paper": "ragelpayoff",
+      "sha256": "11e318697006f6adaeaf66a93f7bdd7e05b96525d20be836f07848bbc6043272"
+    },
+    {
+      "paper": "sorinregularpayoff",
+      "sha256": "a80b0d121cac43fc89111d7b908e30c0a33639c6a6753f5005d53eb47ebb2331"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks minimax value equivalence, strict hyperplane separation and Caratheodory, 1-Lipschitz Shapley-operator and observable-state block-concatenation bounds, Theorem 1 and Corollary 1 under both frameworks, and behavioral realization under perfect recall. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "cf057e754e49d6f1604c8410efded1c32ab08fbccc07fbf3acdc136c564c152a"
+    },
+    "inputs": [
+      "cf057e754e49d6f1604c8410efded1c32ab08fbccc07fbf3acdc136c564c152a"
+    ],
+    "released_source_sha256": "cf057e754e49d6f1604c8410efded1c32ab08fbccc07fbf3acdc136c564c152a"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-132",
+  "question_source_pdf_sha256": "a80b0d121cac43fc89111d7b908e30c0a33639c6a6753f5005d53eb47ebb2331",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 11 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

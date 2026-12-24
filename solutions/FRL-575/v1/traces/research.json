@@ -1,0 +1,86 @@
+{
+  "articles": {
+    "exercise.md": "8322e4623075843c0ab565fa59f4e050bec9d32376fdf751688e0ac8eccfc5ac",
+    "manuscript.md": "f5d6b49968834396cbf5b82293146c8f50217da067adddc5eae531bb672a9975",
+    "review/literature.md": "af40f3358f7d4f722f126b071b74f90fecac6927c5854dec6535acf93906d59c",
+    "review/scope.md": "08e6488dab603d7b608bb94e6e3fa5167593e67bd005e20d24c58440253d5942",
+    "summary.md": "24c49ee5a4d4ce28e8d2e7e4cb7548ab58c41f3c48231cf50364b2a6603cbcd7"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "bacchiocchimonotonejumps",
+      "sha256": "de0367c6a91c46eaa7e32326366406830c7ef459a4834ea9112575976efe7d4d"
+    },
+    {
+      "paper": "chenwuinfoscore",
+      "sha256": "9a612ebd2709b73f4b02301bcc7f28b308813517925f4741e02432be72c80026"
+    },
+    {
+      "paper": "poianibinarycontract",
+      "sha256": "6a009a5cf01e36edec9441d2d009873bd8a6fa3bd1468593aa3adbd2c3911b90"
+    },
+    {
+      "paper": "wangscore",
+      "sha256": "3e2da9b95d9d903965023cce4e73dfbfdc08982825c32bf6e43d6a4d54d60df7"
+    },
+    {
+      "paper": "wucontractualrl",
+      "sha256": "1ef4809a0942d0127d55ea8ef430aa220cce528a9327b256fd75554601ce3cee"
+    },
+    {
+      "paper": "zhuonlinecontract",
+      "sha256": "0751eea4f42773815738babd3e2aa3da8435d92b829e1c7f8da9290d1d293d26"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks benchmark attainment, concave sandwich and radial gauge, max-volume simplex rounding, recursive minimization and certified Opt, 2K-tape concentration, uniform sqrt(T log(2T)) upper bound, (1/60) sqrt(T) lower bound, and T^(2/3) refutation. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "2bbb7ebeede674f4dd9f1f1f228b5fd282a5b425a83e13abcaf362f32c877476"
+    },
+    "inputs": [
+      "2bbb7ebeede674f4dd9f1f1f228b5fd282a5b425a83e13abcaf362f32c877476"
+    ],
+    "released_source_sha256": "2bbb7ebeede674f4dd9f1f1f228b5fd282a5b425a83e13abcaf362f32c877476"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-575",
+  "question_source_pdf_sha256": "9a612ebd2709b73f4b02301bcc7f28b308813517925f4741e02432be72c80026",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 11 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

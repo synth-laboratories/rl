@@ -1,0 +1,82 @@
+{
+  "articles": {
+    "exercise.md": "48930a4144cabb8e19918bc5902302fa1d6f6e2798e8d4f5181aadb6c068ecc8",
+    "manuscript.md": "5022ca9894158fd55175bf12de88128fa04957f15fb059e3eccb671484e2ef0a",
+    "review/literature.md": "ad8046fbc3c6527d6c73b06e059e55de2cef15a2231a9eb7f91a29824fe93795",
+    "review/scope.md": "0cf07257564beddd831dfb634697ce1ce388aa9a7bafae2996d42aacf5596226",
+    "summary.md": "d79d5a26f0b598f40b4349bae231956eb953774d515d8bb0f353ad3e1b9954a6"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "gradientbalance",
+      "sha256": "8cb9cdd9f9a8b1ac267a68e1d9ad8baeea2f5783e8b4907c072881d0f524d80e"
+    },
+    {
+      "paper": "lowrankthinning",
+      "sha256": "b13037cf3537bf2912ac8fd83eab071fead7a76de8c966085dd713f7b81a8f5d"
+    },
+    {
+      "paper": "optimalpermutation",
+      "sha256": "4cd0d9df484000676c821dc6d1cf3e440058513aa60953c6497d3daa6423032b"
+    },
+    {
+      "paper": "shuffletighter",
+      "sha256": "6009088eef8bcd0ccd175b90faf2b617d8799694881117a0ec16b4d02b1209f1"
+    },
+    {
+      "paper": "smallerepoch",
+      "sha256": "7c61009fa8de5bcd5e5a4fc4d6ffd97b666629b3abc15fad184231d5b5854a0a"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the balanced simplex block lower bound, global mu-strong convexity and L-smoothness, step-size trapping, excursion and geometric tail tiling, Theorem 1, Corollary 2, and direct existential negation. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "371902b4d46025353aa4a3e2dfa91cd38fb36d0c850ac61212124df53afa09ea"
+    },
+    "inputs": [
+      "371902b4d46025353aa4a3e2dfa91cd38fb36d0c850ac61212124df53afa09ea"
+    ],
+    "released_source_sha256": "371902b4d46025353aa4a3e2dfa91cd38fb36d0c850ac61212124df53afa09ea"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-493",
+  "question_source_pdf_sha256": "6009088eef8bcd0ccd175b90faf2b617d8799694881117a0ec16b4d02b1209f1",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 7 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

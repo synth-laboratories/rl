@@ -4,7 +4,7 @@
 
 Edition 2026.24 · Reviewed 23 Dec 2026
 
-The 594 questions come from the reinforcement learning literature. **486** have no listed answer, **97** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 594 questions come from the reinforcement learning literature. **483** have no listed answer, **100** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -599,6 +599,24 @@ No (assuming P != NP). Joint optimization of a peer audit and its scoring rule i
 Yes. An explicit bounded peer-prediction mechanism with k = 5 alternating super-exponential epochs drives Hedge raters on three signals to settle almost surely on a common relabeling.
 
 [One-pager](solutions/FRL-586/v1/summary.md) · [Paper](solutions/FRL-586/v1/manuscript.md) · [Lean](solutions/FRL-586/v1/lean/Solution.lean) · [Prior work](solutions/FRL-586/v1/review/literature.md)
+
+[**FRL-132 · Does convergence of game values let players earn their payoff steadily?**](solutions/FRL-132/v1/) · Proof
+
+Yes. Whenever finite-stage game values converge uniformly to v on S, players can choose epsilon-optimal strategies whose expected cumulative payoff tracks t v(s) uniformly within (33/32) epsilon < 3 epsilon across all t in [0, 1].
+
+[One-pager](solutions/FRL-132/v1/summary.md) · [Paper](solutions/FRL-132/v1/manuscript.md) · [Lean](solutions/FRL-132/v1/lean/Solution.lean) · [Prior work](solutions/FRL-132/v1/review/literature.md)
+
+[**FRL-493 · Can intelligent data ordering accelerate SGD without a dimension penalty?**](solutions/FRL-493/v1/) · Disproof
+
+No. An explicit C-infinity mu-strongly convex L-smooth simplex-coupled family forces final suboptimality at least c_abs min(d - 3, n) L nu^2 / (mu^2 n^2 K^2) for every constant step size and every ordering sequence, ruling out dimension-free acceleration.
+
+[One-pager](solutions/FRL-493/v1/summary.md) · [Paper](solutions/FRL-493/v1/manuscript.md) · [Lean](solutions/FRL-493/v1/lean/Solution.lean) · [Prior work](solutions/FRL-493/v1/review/literature.md)
+
+[**FRL-575 · How much profit is lost while learning to pay for accurate information?**](solutions/FRL-575/v1/) · Sharp characterization
+
+The sharp minimax cumulative regret order in T is Theta_tilde(sqrt(T)), proving that the T^(2/3) upper rate is not tight: DOUBLING-GAUGE-UCB achieves O(sqrt(T log(2T))) uniformly while every adaptive policy incurs at least (1/60) sqrt(T).
+
+[One-pager](solutions/FRL-575/v1/summary.md) · [Paper](solutions/FRL-575/v1/manuscript.md) · [Lean](solutions/FRL-575/v1/lean/Solution.lean) · [Prior work](solutions/FRL-575/v1/review/literature.md)
 
 ## Published elsewhere
 
