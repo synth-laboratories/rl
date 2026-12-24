@@ -1,0 +1,31 @@
+{
+  "authorship": "model-generated",
+  "checked_declarations": 7,
+  "claim": "Yes. Algorithm B-LAE-GOpt deploys one deterministic Markov policy per pre-scheduled block with at most 66 H S A (1 + ln ln(K H)) switches, achieves high-probability regret O_tilde(sqrt(H^5 S^2 A K) + S^3 A^2 H^5 K^(1/4)), and runs in polynomial unit-cost arithmetic time.",
+  "comparison": "Lean checks the exact integer-root pre-scheduled grid, O(T_FW) backward-pass Frank-Wolfe design, exact RREF Caratheodory compression, independent-tape concentration, Phase A absorbing-MDP transfer, fixed-iteration regularized Newton SqrtUpper, local action elimination, and the main theorem.",
+  "credits": {
+    "compute": [
+      "Google (inference)",
+      "Synth Laboratories (local compute)"
+    ],
+    "model_design": [
+      "Google (Gemini 4 Neon, Antigravity)"
+    ]
+  },
+  "date": "2026-12-24",
+  "directory": "solutions/FRL-574/v1",
+  "human_technical_review": "pending",
+  "id": "FRL-574",
+  "lean_checked": true,
+  "priority": "unestablished",
+  "question_file": "questions/FRL-574/v1/question.json",
+  "question_revision": 1,
+  "question_sha256": "96c6c9b9fcdb3ba6719f584aa7a60ee92b572cb815c3821543f21ab1aa8ea997",
+  "reader_confirmation": "unrecorded",
+  "source_sha256": "5de314bad4ef013b143c8654f85eec6dc5b51b5399cd039257aa53d000ceebbf",
+  "theorem": "FrontierRL.LowSwitch574.Certificate.checkedMainTheorem",
+  "title": "Can efficient planning match the regret of rarely switched deterministic policies?",
+  "trace_coverage": "Stage records with redactions",
+  "verdict": "Proof",
+  "version": 1
+}

@@ -591,6 +591,37 @@
   {
     "authorship": "model-generated",
     "checked_declarations": 11,
+    "claim": "Two rewards rank every feasible discounted trajectory identically iff their GDIFS return compacts admit a Bellman-conjugate strictly increasing homeomorphism; interval SCCs force affine-plus-potential rigidity (with sharp thresholds gamma >= 1/3 for single-state or successor-independent complete graphs and gamma >= 1/2 in full R), while for every gamma in (0, 1) the equivalence and rigid locus are non-semialgebraic via the Target Discounted-Sum problem.",
+    "comparison": "Lean checks global GDIFS Bellman conjugacy, the exact indifference subspace, one-point differentiability downstream interval rigidity, all three sharp gamma = 1/3 and 1/2 thresholds, finite-lookahead open polyhedral cones, and literal multivariate non-semialgebraicity for every gamma in (0, 1).",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-120/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-120",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-120/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "527247d24d816c0cd2a09084902a930cf94208d77562752e693ae423b2b57567",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "232e25479bd36d52d91235f452bbb44a81d474ebfa5b3ae10a4330f412c19c7f",
+    "theorem": "FrontierRL.RewardRanking120.Certificate.checkedTheorem1",
+    "title": "Which rewards rank every feasible trajectory the same way?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Sharp characterization",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 11,
     "claim": "Yes. Whenever finite-stage game values converge uniformly to v on S, players can choose epsilon-optimal strategies whose expected cumulative payoff tracks t v(s) uniformly within (33/32) epsilon < 3 epsilon across all t in [0, 1].",
     "comparison": "Lean checks minimax value equivalence, strict hyperplane separation and Caratheodory, 1-Lipschitz Shapley-operator and observable-state block-concatenation bounds, Theorem 1 and Corollary 1 under both frameworks, and behavioral realization under perfect recall.",
     "credits": {
@@ -2295,6 +2326,37 @@
   },
   {
     "authorship": "model-generated",
+    "checked_declarations": 4,
+    "claim": "No. On a 3-state cyclic MDP with rank r = 2 (and a 4-state, 2-action spanning-task extension), exact forward-backward refitting has no fixed points at all for any gamma in (0, 1) and follows an exact singleton period-6 limit cycle whose product G_k has period 3.",
+    "comparison": "Lean checks the empty fixed-point theorem on the 3-cycle, the unique period-6 orbit with step size sqrt(3), the 4-state 2-action multi-action period-6 cycle with strict action maximization, and direct existential negation for every gamma in (0, 1).",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-527/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-527",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-527/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "79481488b231405dfc7c17ddaa210f7c3ddc41be9b68ea678e61eebdf20887f6",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "82dcc9008b2fbb403ceed956b07f7e4c9805d5510ca21cbda587bff34f4b4a62",
+    "theorem": "FrontierRL.ForwardBackward527.Certificate.checkedMainDisproof",
+    "title": "Do forward–backward representations converge under exact refitting?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Disproof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
     "checked_declarations": 5,
     "claim": "Yes. A single deterministic preference-free exploration-and-planning algorithm (PF-UCB-B) serves all convex reward weights simultaneously using O_tilde((min(d, S) H^2 S A / epsilon^2) + (H^2 S^2 A / epsilon)) episodes with quadratic horizon dependence.",
     "comparison": "Lean checks the MDP model and law of total variance, domination and variance bounds, concentration and epsilon-net grids, log-inversion sample bound, and main preference-free MORL theorem.",
@@ -2446,6 +2508,37 @@
     "title": "What is the sharp cost ratio for finding one verified answer?",
     "trace_coverage": "Stage records with redactions",
     "verdict": "Sharp constant",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 9,
+    "claim": "Yes. Algorithm KO-OMD achieves the target dynamic-regret guarantee with explicit constant 320000 (ln T)^3 using only trajectory and exact episode-total feedback, without knowing V_1, Q, or the transition kernel.",
+    "comparison": "Lean checks the pathwise Kaczmarz predictor, concentration and x ln x Doob-martingale width bound, transition error, sign-split optimistic advantage estimator, shifted log-barrier OMD with analytic-center resets, and the main theorem against arbitrary randomized adaptive adversaries.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-565/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-565",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-565/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "5ca86079c69a94c7198c8ece2a4aaee98515bc52ef48ad02ae007d333664775a",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "b1af7cf527b905ab2a739406bb2119f8d9528faa6b10f098f775112cd515e7d4",
+    "theorem": "FrontierRL.EpisodeSlowLoss565.Certificate.checkedExistsLearner",
+    "title": "Can regret track slow loss changes with only episode totals?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Proof",
     "version": 1
   },
   {
@@ -2632,6 +2725,37 @@
     "title": "How much does an evaluator’s short-term memory cost the learner?",
     "trace_coverage": "Stage records with redactions",
     "verdict": "Matching bounds",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 7,
+    "claim": "Yes. Algorithm B-LAE-GOpt deploys one deterministic Markov policy per pre-scheduled block with at most 66 H S A (1 + ln ln(K H)) switches, achieves high-probability regret O_tilde(sqrt(H^5 S^2 A K) + S^3 A^2 H^5 K^(1/4)), and runs in polynomial unit-cost arithmetic time.",
+    "comparison": "Lean checks the exact integer-root pre-scheduled grid, O(T_FW) backward-pass Frank-Wolfe design, exact RREF Caratheodory compression, independent-tape concentration, Phase A absorbing-MDP transfer, fixed-iteration regularized Newton SqrtUpper, local action elimination, and the main theorem.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-574/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-574",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-574/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "96c6c9b9fcdb3ba6719f584aa7a60ee92b572cb815c3821543f21ab1aa8ea997",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "5de314bad4ef013b143c8654f85eec6dc5b51b5399cd039257aa53d000ceebbf",
+    "theorem": "FrontierRL.LowSwitch574.Certificate.checkedMainTheorem",
+    "title": "Can efficient planning match the regret of rarely switched deterministic policies?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Proof",
     "version": 1
   },
   {

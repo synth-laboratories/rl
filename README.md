@@ -4,7 +4,7 @@
 
 Edition 2026.24 · Reviewed 23 Dec 2026
 
-The 594 questions come from the reinforcement learning literature. **483** have no listed answer, **100** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 594 questions come from the reinforcement learning literature. **479** have no listed answer, **104** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -617,6 +617,30 @@ No. An explicit C-infinity mu-strongly convex L-smooth simplex-coupled family fo
 The sharp minimax cumulative regret order in T is Theta_tilde(sqrt(T)), proving that the T^(2/3) upper rate is not tight: DOUBLING-GAUGE-UCB achieves O(sqrt(T log(2T))) uniformly while every adaptive policy incurs at least (1/60) sqrt(T).
 
 [One-pager](solutions/FRL-575/v1/summary.md) · [Paper](solutions/FRL-575/v1/manuscript.md) · [Lean](solutions/FRL-575/v1/lean/Solution.lean) · [Prior work](solutions/FRL-575/v1/review/literature.md)
+
+[**FRL-120 · Which rewards rank every feasible trajectory the same way?**](solutions/FRL-120/v1/) · Sharp characterization
+
+Two rewards rank every feasible discounted trajectory identically iff their GDIFS return compacts admit a Bellman-conjugate strictly increasing homeomorphism; interval SCCs force affine-plus-potential rigidity (with sharp thresholds gamma >= 1/3 for single-state or successor-independent complete graphs and gamma >= 1/2 in full R), while for every gamma in (0, 1) the equivalence and rigid locus are non-semialgebraic via the Target Discounted-Sum problem.
+
+[One-pager](solutions/FRL-120/v1/summary.md) · [Paper](solutions/FRL-120/v1/manuscript.md) · [Lean](solutions/FRL-120/v1/lean/Solution.lean) · [Prior work](solutions/FRL-120/v1/review/literature.md)
+
+[**FRL-527 · Do forward–backward representations converge under exact refitting?**](solutions/FRL-527/v1/) · Disproof
+
+No. On a 3-state cyclic MDP with rank r = 2 (and a 4-state, 2-action spanning-task extension), exact forward-backward refitting has no fixed points at all for any gamma in (0, 1) and follows an exact singleton period-6 limit cycle whose product G_k has period 3.
+
+[One-pager](solutions/FRL-527/v1/summary.md) · [Paper](solutions/FRL-527/v1/manuscript.md) · [Lean](solutions/FRL-527/v1/lean/Solution.lean) · [Prior work](solutions/FRL-527/v1/review/literature.md)
+
+[**FRL-565 · Can regret track slow loss changes with only episode totals?**](solutions/FRL-565/v1/) · Proof
+
+Yes. Algorithm KO-OMD achieves the target dynamic-regret guarantee with explicit constant 320000 (ln T)^3 using only trajectory and exact episode-total feedback, without knowing V_1, Q, or the transition kernel.
+
+[One-pager](solutions/FRL-565/v1/summary.md) · [Paper](solutions/FRL-565/v1/manuscript.md) · [Lean](solutions/FRL-565/v1/lean/Solution.lean) · [Prior work](solutions/FRL-565/v1/review/literature.md)
+
+[**FRL-574 · Can efficient planning match the regret of rarely switched deterministic policies?**](solutions/FRL-574/v1/) · Proof
+
+Yes. Algorithm B-LAE-GOpt deploys one deterministic Markov policy per pre-scheduled block with at most 66 H S A (1 + ln ln(K H)) switches, achieves high-probability regret O_tilde(sqrt(H^5 S^2 A K) + S^3 A^2 H^5 K^(1/4)), and runs in polynomial unit-cost arithmetic time.
+
+[One-pager](solutions/FRL-574/v1/summary.md) · [Paper](solutions/FRL-574/v1/manuscript.md) · [Lean](solutions/FRL-574/v1/lean/Solution.lean) · [Prior work](solutions/FRL-574/v1/review/literature.md)
 
 ## Published elsewhere
 

@@ -1,0 +1,31 @@
+{
+  "authorship": "model-generated",
+  "checked_declarations": 9,
+  "claim": "Yes. Algorithm KO-OMD achieves the target dynamic-regret guarantee with explicit constant 320000 (ln T)^3 using only trajectory and exact episode-total feedback, without knowing V_1, Q, or the transition kernel.",
+  "comparison": "Lean checks the pathwise Kaczmarz predictor, concentration and x ln x Doob-martingale width bound, transition error, sign-split optimistic advantage estimator, shifted log-barrier OMD with analytic-center resets, and the main theorem against arbitrary randomized adaptive adversaries.",
+  "credits": {
+    "compute": [
+      "Google (inference)",
+      "Synth Laboratories (local compute)"
+    ],
+    "model_design": [
+      "Google (Gemini 4 Neon, Antigravity)"
+    ]
+  },
+  "date": "2026-12-24",
+  "directory": "solutions/FRL-565/v1",
+  "human_technical_review": "pending",
+  "id": "FRL-565",
+  "lean_checked": true,
+  "priority": "unestablished",
+  "question_file": "questions/FRL-565/v1/question.json",
+  "question_revision": 1,
+  "question_sha256": "5ca86079c69a94c7198c8ece2a4aaee98515bc52ef48ad02ae007d333664775a",
+  "reader_confirmation": "unrecorded",
+  "source_sha256": "b1af7cf527b905ab2a739406bb2119f8d9528faa6b10f098f775112cd515e7d4",
+  "theorem": "FrontierRL.EpisodeSlowLoss565.Certificate.checkedExistsLearner",
+  "title": "Can regret track slow loss changes with only episode totals?",
+  "trace_coverage": "Stage records with redactions",
+  "verdict": "Proof",
+  "version": 1
+}

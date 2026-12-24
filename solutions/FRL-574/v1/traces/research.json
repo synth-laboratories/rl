@@ -1,0 +1,78 @@
+{
+  "articles": {
+    "exercise.md": "cce9c593396a26572c9628ce88a65c14c4551922259a480b206f5efdb4451686",
+    "manuscript.md": "aff9c7f028f6821fbda8340030a9335e3c31291a6d6d55a376b6ef8a4144c109",
+    "review/literature.md": "5c53a67cd0eea628bb98eab03f46a7b433ee19132a902ef787f194c155d38b94",
+    "review/scope.md": "6944e2f29df07ebfc0d10ed430e88c411639550ea21616b501765a434fdaf9c2",
+    "summary.md": "633bb15f5dcf5f3e336f91d08f48e005a9081cb43d048b6339f501fe26e5db5a"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "federatedlowcost",
+      "sha256": "d76af8e426eb4796f760883bdae16d7393ac8298dcd25daa851d1c4686e87b2b"
+    },
+    {
+      "paper": "hudoubleoracle",
+      "sha256": "09b74dafb0f2b628d341a38c94847c6dc020d2a15ad96486bc30af7e187958b6"
+    },
+    {
+      "paper": "qiaodetswitch",
+      "sha256": "4ba6fefaff6d0ae97ac09adcd953bda52485d71c4ffdd9aa0f00383122814784"
+    },
+    {
+      "paper": "zhangfixedbatch",
+      "sha256": "5648f0b2aefcdb99d4fdac9a9f0379e4e5f0a5d8c1bbecbbf804685ba8e0c89a"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the exact integer-root pre-scheduled grid, O(T_FW) backward-pass Frank-Wolfe design, exact RREF Caratheodory compression, independent-tape concentration, Phase A absorbing-MDP transfer, fixed-iteration regularized Newton SqrtUpper, local action elimination, and the main theorem. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "5de314bad4ef013b143c8654f85eec6dc5b51b5399cd039257aa53d000ceebbf"
+    },
+    "inputs": [
+      "5de314bad4ef013b143c8654f85eec6dc5b51b5399cd039257aa53d000ceebbf"
+    ],
+    "released_source_sha256": "5de314bad4ef013b143c8654f85eec6dc5b51b5399cd039257aa53d000ceebbf"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-574",
+  "question_source_pdf_sha256": "4ba6fefaff6d0ae97ac09adcd953bda52485d71c4ffdd9aa0f00383122814784",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 7 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

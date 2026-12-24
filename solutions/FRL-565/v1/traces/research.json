@@ -1,0 +1,74 @@
+{
+  "articles": {
+    "exercise.md": "9d61ad0b56ea7f001564729266fb4e0c7c054788d4294e1f231ebd75c39d716b",
+    "manuscript.md": "f8b8624a091219f2c431ceea192c6ce9cacfc4ee16b8ca28eb74471725b0b7b9",
+    "review/literature.md": "d3e189c8967e9c1536c5b4d3ced21913fbb831c5bb8a4b885262d8191f9acd11",
+    "review/scope.md": "a75f9c35cc0e29b7e3bd2bf83a16716052780e4e538f3b8e2a5c66ea0b8f4450",
+    "summary.md": "1b63781ce35634eee192cf007ecd9a94bad669fba926a3881b472f0b61e8c96f"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "adaptiveaggregateloss",
+      "sha256": "3299642da8af16454bbd806c97c113f1ee902dc63845eaa215a527b5b5eada13"
+    },
+    {
+      "paper": "aggregatelevy",
+      "sha256": "f2ff1b10c69f477831a68b99927765dd749d034f964480acc22352300f566ac3"
+    },
+    {
+      "paper": "lipathgranularity",
+      "sha256": "2b177e268043916c33ac605fa0b6080bb318b498d98c436c683d04ff73d96e2a"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the pathwise Kaczmarz predictor, concentration and x ln x Doob-martingale width bound, transition error, sign-split optimistic advantage estimator, shifted log-barrier OMD with analytic-center resets, and the main theorem against arbitrary randomized adaptive adversaries. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "b1af7cf527b905ab2a739406bb2119f8d9528faa6b10f098f775112cd515e7d4"
+    },
+    "inputs": [
+      "b1af7cf527b905ab2a739406bb2119f8d9528faa6b10f098f775112cd515e7d4"
+    ],
+    "released_source_sha256": "b1af7cf527b905ab2a739406bb2119f8d9528faa6b10f098f775112cd515e7d4"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-565",
+  "question_source_pdf_sha256": "2b177e268043916c33ac605fa0b6080bb318b498d98c436c683d04ff73d96e2a",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 9 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}
