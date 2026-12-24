@@ -1,0 +1,74 @@
+{
+  "articles": {
+    "exercise.md": "46d92adacab1478acfa702ec1a8a9b1f3b7fd9fee6e9e95222d58a236223ffff",
+    "manuscript.md": "c24c7d89be7bde5245eff5d368a4f5db4eeda77e080e26878ef9fbc50d6292a3",
+    "review/literature.md": "25223341bbcfbced787cd3a8026ab0871c0cb66f756b81abcc2f997c235bd9b6",
+    "review/scope.md": "850acfff3de4346f70bd58076d6618249af3b2832b0b78729df91b445ba96637",
+    "summary.md": "43264656fd756b2e10875c710cb5656598a2aaa8176262a9089eaec6d580be74"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "multirewardchen",
+      "sha256": "0e692571cba066c8c8e4202b952612ae8b60edd8783f2c724728f579a3d6c59d"
+    },
+    {
+      "paper": "rewardagnosticli",
+      "sha256": "b05525c1801b3e8a94ae52d4a3570e577279b8933f7b187293072fc3add90581"
+    },
+    {
+      "paper": "rewardagnosticridel",
+      "sha256": "49c37dd0b1b698e0bcd4dc7752249787b9e0b9618e3ad1bdc1f9cc660779758b"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks monotone Bernstein Q-learning, inverse-count coverage and dyadic hitting bounds, Stack-of-Tapes decoupling, monotone VI-LCB pessimism, exact scale cancellation, and the uniform zero-burn-in theorem. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "27090d1e212b1f99fa5e44ad6a973521a2f8ad6b4cc9a9fb89e6e4dd1ba54369"
+    },
+    "inputs": [
+      "27090d1e212b1f99fa5e44ad6a973521a2f8ad6b4cc9a9fb89e6e4dd1ba54369"
+    ],
+    "released_source_sha256": "27090d1e212b1f99fa5e44ad6a973521a2f8ad6b4cc9a9fb89e6e4dd1ba54369"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-160",
+  "question_source_pdf_sha256": "b05525c1801b3e8a94ae52d4a3570e577279b8933f7b187293072fc3add90581",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 7 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

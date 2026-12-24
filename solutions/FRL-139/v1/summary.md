@@ -1,0 +1,42 @@
+# What does a learner lose when it sees only the exact episode total?
+
+**No — with a sharp two-regime characterization of the horizon gap.** Across all realizable finite-horizon offline reinforcement learning instances, sample sizes $n \ge 1$, and failure probabilities $\delta \in (0, 1)$, no learner observing only exact episode total rewards can universally match the step-labeled linear-$H$ error rate
+$$J(\pi^*) - J(\widehat{\pi}) \le \widetilde{O}\!\left(H\sqrt{\frac{C\log(|\mathcal{M}|/\delta)}{n}}\right).$$
+This impossibility holds even when the transition kernel $P^*$ is **known** (shared by all models in $\mathcal{M}$), $|\mathcal{M}| = 2$, single-policy state-action coverage satisfies $C \le 5$, and the behavior policy $\mu$ is uniform. On our explicit **Two-Highway Parity-Switching Bridge** family of horizon $H = 6 K^2 + 6 K + 12$ ($K \ge 6$), a step-labeled learner attains **$0$ suboptimality from $n = 1$ trajectory** with probability $1$, whereas every exact-total-reward learner suffers suboptimality at least $\frac{1}{6} H$ with probability strictly exceeding $\frac{1}{8}$ at $n = \lfloor \frac{\ln 2}{4} K \rfloor = \Theta(\sqrt{H})$, beating the linear-$H$ benchmark $\widetilde{O}(H^{3/4})$ by a polynomial factor of $\Omega(H^{1/4})$ (Theorem 1).
+
+Combining a multi-copy minimax lower bound (Theorem 2) with a matching upper bound achieved by **Pessimistic Exact-Reward-Consistent Transition-MLE** (Theorem 3), we settle the exact minimax suboptimality under exact episode-total feedback up to a single logarithmic factor across all $(H, C, |\mathcal{M}|, n, \delta)$:
+$$J(\pi^*) - J(\widehat{\pi}) = \widetilde{\Theta}\!\left(\min\!\left(H,\; H\sqrt{\frac{C\log(|\mathcal{M}|/\delta)}{n}} + \frac{H^{3/2} C\log(|\mathcal{M}|/\delta)}{n}\right)\right).$$
+Equivalently, achieving accuracy $\epsilon \in (0, H]$ requires
+$$n_{\mathrm{exact}}(\epsilon) = \widetilde{\Theta}\!\left(\frac{H^2 C\log(|\mathcal{M}|/\delta)}{\epsilon^2} + \frac{H^{3/2} C\log(|\mathcal{M}|/\delta)}{\epsilon}\right)$$
+trajectories. The sharp phase transition occurs at $n \asymp H C \log(|\mathcal{M}|/\delta)$ (equivalently $\epsilon \asymp \sqrt{H}$):
+- **Large-sample regime ($n \ge H C \log(4|\mathcal{M}|/\delta)$):** exact episode-total feedback **recovers** the linear-$H$ step-labeled rate $\widetilde{O}\bigl(H\sqrt{\frac{C\log(|\mathcal{M}|/\delta)}{n}}\bigr)$ (and under known transitions decays at the fast $1/n$ rate $\widetilde{O}\bigl(\frac{H^{3/2} C\log(|\mathcal{M}|/\delta)}{n}\bigr)$).
+- **Small-to-moderate sample regime ($C\log(|\mathcal{M}|/\delta) \ll n \ll H C \log(|\mathcal{M}|/\delta)$):** exact episode-total feedback pays a strict horizon penalty governed by $\widetilde{\Theta}\bigl(\min(H, \frac{H^{3/2} C\log(|\mathcal{M}|/\delta)}{n})\bigr)$, peaking at $n \asymp \sqrt{H}\, C\log(|\mathcal{M}|/\delta)$ with a $\Theta(H^{1/4})$ error gap and a $\Theta(\sqrt{H})$ sample-complexity gap for $\Theta(H)$ accuracy.
+- **Sharp uniform $\sqrt{1/n}$ exponent:** Among all bounds of the form $\widetilde{O}\bigl(H^\alpha \sqrt{\frac{C\log(|\mathcal{M}|/\delta)}{n}}\bigr)$ valid for every $n \ge 1$, the sharp exponent is **$\alpha^* = \frac{5}{4}$**—strictly larger than the step-labeled benchmark $\alpha = 1$ (Jia–Rakhlin–Xie, 2025, Eq. (21)), strictly smaller than the noisy-outcome minimax exponent $\alpha = 2$ (Ren–Xie, 2026), and improving by $H^{5/4}$ over the $H^{5/2}$ total-reward ARMOR analysis (Jia–Rakhlin–Xie, 2025).
+
+## Why exact totals lose $\Theta(\sqrt{H})$ samples—and no more
+
+Two complementary mechanisms pin down the exact $H^{3/2}/n$ term and the $\alpha^* = 5/4$ uniform exponent:
+
+1. **Lower bound (parity-cancelling highway switching):** In the Two-Highway Parity-Switching Bridge of horizon $H = 3 T = \Theta(K^2)$, a trajectory enters either an upper highway ($\mathsf{top}$) or a lower highway ($\mathsf{bot}$) during Phase 0 ($T - 1$ steps), crosses a length-$K$ walk bridge during Phase 1 ($T$ steps), and stays on its arrival highway during Phase 2 ($T - 1$ steps). Model $M_1$ rewards $\mathsf{top}$ in Phase 0 and $\mathsf{bot}$ in Phase 2, while $M_2$ reverses them. Whenever a trajectory starts and ends on the same highway, its Phase 0 and Phase 2 rewards sum to $T - 1$ in **both** models, producing identical exact episode totals. A parity invariant forces any highway switch to traverse the entire length-$K$ walk and bounce off a parity-flipping end gadget $K_a \to K_b \to K - 1$. Under the uniform behavior policy $\mu$, an unbiased random walk started at position $1$ hits $K_a$ before returning to its launch highway with Gambler's Ruin probability at most $1/K$, yielding an exact-total disagreement probability $\varepsilon \le \frac{2}{K} = O(H^{-1/2})$ while an optimal Markov policy marches deterministically across the bridge with constant coverage $C \le \frac{32}{7} < 5$ and value separation $\Delta \ge H / 6$.
+2. **Upper bound (dyadic square-function transfer and discrete Fourier exact-zero transfer):** Because step rewards are deterministic and exact totals are observed without noise, any reward-consistent model $M \in \widehat{\mathcal{M}}$ satisfies $\mathbb{P}_{P^*,\mu}(R^M(\tau) \ne R^*(\tau)) \le \varepsilon_n := \log(4|\mathcal{M}|/\delta)/n$. Unlike noisy-outcome regression (whose $L^2$ error decays at $1/\sqrt{n}$ and suffers an $H^2/\sqrt{n}$ penalty), zero-noise consistency bounds the $L^1$ norm of the Doob martingale $Y_t = \mathbb{E}_{P^*,\mu}[R^* - R^M \mid \mathcal{F}_t] - \mathbb{E}[R^* - R^M]$ directly by $2 H \varepsilon_n$. An elementary **Dyadic Stopping Square-Function Inequality** bounds $\mathbb{E}_\mu[\sqrt{\sum_h (A_h^\mu)^2}] = \widetilde{O}(H \varepsilon_n)$, and Cauchy–Schwarz across the $H$ layers transfers this to $\pi^*$ via single-policy coverage $C$ at the fast rate $\widetilde{O}(H^{3/2} C \varepsilon_n)$. To handle unknown transitions at the same sharp rate, we apply the same square-function engine to the $H$ complex phases $\omega^{m B(\tau)}$ ($\omega = e^{2\pi i / H}$) of a finite discrete Fourier indicator for hitting a high-Hellinger bad set, paired with variance-aware stopped telescoping and a self-bounding Law of Total Variance.
+
+## Quantitative separation on the Two-Highway Bridge ($C_0 = 5$, $|\mathcal{M}| = 2$, $\delta = 1/8$)
+
+At sample size $n = \lfloor \frac{\ln 2}{4} K \rfloor = \Theta(\sqrt{H})$, a step-labeled learner has $0$ error from $n = 1$ trajectory, while every exact-total learner fails with probability $> 1/8$ at error $H / 6$:
+
+| Width $K$ | Horizon $H = 6 K^2 + 6 K + 12$ | Samples $n$ | Exact-total error $\Delta = H / 6$ | Linear-$H$ rate $B_1 = H\sqrt{\frac{5\ln 16}{n}}$ | Ratio $\Delta / B_1$ | Uniform $H^{5/4}$ ratio $\Delta / (H^{1/4} B_1)$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| $256$ | $394{,}764$ | $44$ | $65{,}794$ | $221{,}584$ | $0.297\times$ | $0.01185$ |
+| $4{,}096$ | $100{,}687{,}884$ | $709$ | $16{,}781{,}314$ | $14{,}078{,}285$ | $1.192\times$ | $0.01190$ |
+| $65{,}536$ | $25{,}770{,}197{,}004$ | $11{,}356$ | $4{,}295{,}032{,}834$ | $900{,}369{,}129$ | $4.770\times$ | $0.01191$ |
+| $1{,}048{,}576$ | $6{,}597{,}076{,}058{,}124$ | $181{,}704$ | $1{,}099{,}512{,}676{,}354$ | $57{,}622{,}848{,}914$ | $19.081\times$ | $0.01191$ |
+
+## Feedback hierarchy under single-policy state-action coverage $C$
+
+| Feedback channel | Minimax suboptimality rate | Sharp uniform $\sqrt{1/n}$ exponent | Sample complexity for accuracy $\epsilon \in (0, H]$ |
+| :--- | :--- | :---: | :--- |
+| **Step-labeled** (per-layer / large-$n$ benchmark) | $\widetilde{\Theta}\!\left(H\sqrt{\frac{C\log(|\mathcal{M}|/\delta)}{n}}\right)$ | $1$ | $\widetilde{\Theta}\!\left(\frac{H^2 C\log(|\mathcal{M}|/\delta)}{\epsilon^2}\right)$ |
+| **Exact episode total** (this work) | $\widetilde{\Theta}\!\left(\min\!\left(H,\; H\sqrt{\frac{C\log(|\mathcal{M}|/\delta)}{n}} + \frac{H^{3/2} C\log(|\mathcal{M}|/\delta)}{n}\right)\right)$ | **$5/4$** | $\widetilde{\Theta}\!\left(\frac{H^2 C\log(|\mathcal{M}|/\delta)}{\epsilon^2} + \frac{H^{3/2} C\log(|\mathcal{M}|/\delta)}{\epsilon}\right)$ |
+| **Bounded unbiased noisy total** (Ren–Xie, 2026) | $\widetilde{\Theta}\!\left(H^2\sqrt{\frac{C\log(|\mathcal{M}|/\delta)}{n}}\right)$ | $2$ | $\widetilde{\Theta}\!\left(\frac{H^4 C\log(|\mathcal{M}|/\delta)}{\epsilon^2}\right)$ |
+
+[Full argument](manuscript.md) · [What Lean checks](review/scope.md) · [Earlier work](review/literature.md) · [Exercise](exercise.md)

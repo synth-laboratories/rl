@@ -1,0 +1,74 @@
+{
+  "articles": {
+    "exercise.md": "219bd77edc42010d30768a36a2def995a9442daf93d3381c2cbac5732ae88b72",
+    "manuscript.md": "2eee7a4ef0f1ce5dc24c5956a456a05557f6caeb63903151f68107c45b06c467",
+    "review/literature.md": "4e06d92fcc3efad396a7315575364009b24f164337b9cd55fac2e48287528087",
+    "review/scope.md": "748091e1c903823a6e600180a0e866558fe150db3e099ca66c441e95e4066fc9",
+    "summary.md": "baffae47f95a54f73883a33b23de7108256f76631b773177be432c7a3602f330"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "banditprice",
+      "sha256": "1cbe44fce19737cf14ef9f1a72bf46fa8f551afa6aac440e91d8c095550a6c25"
+    },
+    {
+      "paper": "itocardinality",
+      "sha256": "4058790900cf6637834fa554d55b4c6c393b1db29db2231c64290dfe9d75599f"
+    },
+    {
+      "paper": "johnexploration",
+      "sha256": "b14b8409b8e18bdd6cc7b95ce4fba5a18b6cd25dfa83192b5975af21fccf3389"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the Yao reduction, base simplex bound, deterministic quadratic polynomial code over F_p, stopped-prefix reverse-KL inequality, self-contained Bertrand's postulate, and main minimax lower bound. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "9e11cb65494272d124f9c328a819f01f5056d6a9acf0d8932fef2c0ae9962102"
+    },
+    "inputs": [
+      "9e11cb65494272d124f9c328a819f01f5056d6a9acf0d8932fef2c0ae9962102"
+    ],
+    "released_source_sha256": "9e11cb65494272d124f9c328a819f01f5056d6a9acf0d8932fef2c0ae9962102"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-330",
+  "question_source_pdf_sha256": "4058790900cf6637834fa554d55b4c6c393b1db29db2231c64290dfe9d75599f",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 7 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

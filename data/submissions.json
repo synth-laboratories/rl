@@ -590,6 +590,37 @@
   },
   {
     "authorship": "model-generated",
+    "checked_declarations": 8,
+    "claim": "No. Exact episode-total feedback cannot match the step-labeled O_tilde(H sqrt(C log(|M|/delta) / n)) rate uniformly: the exact minimax rate is Theta_tilde(min(H, H sqrt(C log(|M|/delta)/n) + H^(3/2) C log(|M|/delta)/n)) with sharp uniform exponent alpha* = 5/4.",
+    "comparison": "Lean checks the two-highway parity-switching bridge disproof, m-copy minimax lower bound, dyadic square-function and discrete Fourier transfers, variance-aware MLE upper bound, and sharp horizon-gap characterization.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-139/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-139",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-139/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "380023b87640b9bf016ed96cbcc6da82ba975a5097f8023fb2a90d0873527a08",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "fbca6dc1f8aa61c787f0fdb32b9c8ed546b099d7e77a7bc7e35e059ddd92f26d",
+    "theorem": "FrontierRL.EpisodeTotal139.Certificate.checkedCorollary4SharpHorizonGap",
+    "title": "What does a learner lose when it sees only the exact episode total?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Sharp characterization",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
     "checked_declarations": 7,
     "claim": "Yes. Proper non-adaptive end-to-end ERM using only terminal-state queries achieves n_s = n_q <= O((1/epsilon) (d log(d T |S| / epsilon) + log(1/delta))), uniformly bounded by one degree-3 polynomial in d, log(2|S|), 1/epsilon, log(1/delta), and log(2T).",
     "comparison": "Lean checks the effective-alphabet restriction, self-contained Natarajan lemma, realizable ERM symmetrization, self-contained measurable projection theorem, threshold-parity Omega(log T) sharpness, and main theorem.",
@@ -679,6 +710,37 @@
     "title": "Can the same local shortcut help on one map and hurt on another?",
     "trace_coverage": "Stage records with redactions",
     "verdict": "Construction",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 7,
+    "claim": "Yes. Unified Monotone Bernstein Q-Learning with dyadic bucketing and two-fold subsampling VI-LCB achieves reward-agnostic exploration in at most 1.5e12 (S A H^3 / epsilon^2) ln^2(eH) ln^2(SAHM / (epsilon delta)) total episodes with zero burn-in cost.",
+    "comparison": "Lean checks monotone Bernstein Q-learning, inverse-count coverage and dyadic hitting bounds, Stack-of-Tapes decoupling, monotone VI-LCB pessimism, exact scale cancellation, and the uniform zero-burn-in theorem.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-160/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-160",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-160/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "4c831e36f3f99a272cb7b263974e606d451506787e9bf53a488894092ebc5813",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "27090d1e212b1f99fa5e44ad6a973521a2f8ad6b4cc9a9fb89e6e4dd1ba54369",
+    "theorem": "FrontierRL.RewardAgnostic160.Certificate.checkedMainTheorem",
+    "title": "Can exploration before seeing any rewards avoid a burn-in cost?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Proof",
     "version": 1
   },
   {
@@ -1080,6 +1142,37 @@
     "source_sha256": "0932272bd371593603cf0488c1b9bf82971bd3a741684390ff40ada2adfc47c3",
     "theorem": "FrontierRL.MOTS321.Certificate.checkedSimultaneousOptimality",
     "title": "Can clipped Gaussian Thompson sampling attain both optimal regret rates?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Proof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 7,
+    "claim": "Yes. For every d >= 2 and d <= K <= 2^d, there exists a fixed full-rank K-arm set X in R^d such that liminf_{T -> infinity} R(d, K, T) / sqrt(T) >= (1/400) sqrt(d max(1, log(K/d))), matching Ito's upper bound.",
+    "comparison": "Lean checks the Yao reduction, base simplex bound, deterministic quadratic polynomial code over F_p, stopped-prefix reverse-KL inequality, self-contained Bertrand's postulate, and main minimax lower bound.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-330/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-330",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-330/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "7699da17054dfdcc7d03edf1edf714c313b716f5d009e06ba4583a07db9e434c",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "9e11cb65494272d124f9c328a819f01f5056d6a9acf0d8932fef2c0ae9962102",
+    "theorem": "FrontierRL.StructuredArms330.Certificate.checkedMainTheorem",
+    "title": "How does minimax regret depend on the number of structured arms?",
     "trace_coverage": "Stage records with redactions",
     "verdict": "Proof",
     "version": 1
@@ -2605,6 +2698,37 @@
   },
   {
     "authorship": "model-generated",
+    "checked_declarations": 7,
+    "claim": "Yes. Damped time-homogeneous maximum-coverage exploration paired with dual-bound empirical-Bernstein VI achieves epsilon-optimal planning for a post-revealed reward with known gap rho in at most ceil(10^6 (H^2 S A / (rho epsilon)) log^3(e S A H / (rho epsilon delta))) episodes.",
+    "comparison": "Lean checks the random-tape coupling, multiplicative AM-GM coverage exploration, universal policy-independent cumulative variance bound <= H^2, dual-bound width induction without per-step gap clipping, and main theorem.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-588/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-588",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-588/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "12e0cb9a727fd6a63d46c54420eec832bad12a6161be484a6b4254ad9e7241de",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "6ea9a7c41b451d1af16b4929e0c92480ff0b9c2994c38424cdced6bd274547b0",
+    "theorem": "FrontierRL.GapHiddenReward588.Certificate.checkedMainResolutionFRL588",
+    "title": "Can hidden-reward exploration achieve a quadratic horizon cost with a known gap?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Proof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
     "checked_declarations": 61,
     "claim": "Yes. Repeated binary reports allow sublinear expected ranking loss at every fixed positive Poisson intensity. When that intensity falls with the number of items, the minimax expected loss per item vanishes exactly when the intensity times the square root of the item count diverges.",
     "comparison": "Lean checks the sparse binary comparison, including Pilliat’s two-worker example, and a lower bound for every Poisson intensity. The dense upper bound and the Gaussian and mixed designs use the written proof.",
@@ -2694,6 +2818,37 @@
     "title": "Can adaptive preference queries make the confidence cost depend on shortlist size?",
     "trace_coverage": "Stage records with redactions",
     "verdict": "Proof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 6,
+    "claim": "No. A reverse-KL deterioration-floor obstruction forces Delta / lambda >= (45/16) B ln(K/epsilon) - 3 B ln 2 - 4 for every valid adaptive rule and every partition (even singleton groups K_max = 1), so the log K screening factor cannot be removed.",
+    "comparison": "Lean checks the calculus-free chi-square KL bound, cubic ramp telescoping identity, persistent deteriorating environment family, finite-sum adaptive KL chain rule, universal lower bound, and main disproof for any log base b > 1.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-24",
+    "directory": "solutions/FRL-593/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-593",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-593/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "6afb37a88b2eedb4171bd8dc7a547d7f3cc06e6a55b758f048802c27a0e41899",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "92b9e0635a702f22af4f58f89bc8ade2f94f2d4c7cb3f363ab6cad978ada0c60",
+    "theorem": "FrontierRL.AdaptiveSelection593.Certificate.checkedMainDisproof",
+    "title": "Can the log K screening factor be removed against an adaptive opponent?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Disproof",
     "version": 1
   },
   {

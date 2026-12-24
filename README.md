@@ -4,7 +4,7 @@
 
 Edition 2026.24 · Reviewed 23 Dec 2026
 
-The 594 questions come from the reinforcement learning literature. **495** have no listed answer, **88** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 594 questions come from the reinforcement learning literature. **490** have no listed answer, **93** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -545,6 +545,36 @@ No. For every K >= 2, the consistent pointwise supremum error exponent on unit-v
 No burn-in-free all-K bound holds (single-episode regret is Omega(R_* (S + A)) for signed rewards), whereas SM-OVO achieves minimax leading-term regret 130 R_* sqrt(S A K) Lambda_max + 102000 R_* S^2 A Lambda_max^2 depending on non-optimal horizon T_max only logarithmically.
 
 [One-pager](solutions/FRL-387/v1/summary.md) · [Paper](solutions/FRL-387/v1/manuscript.md) · [Lean](solutions/FRL-387/v1/lean/Solution.lean) · [Prior work](solutions/FRL-387/v1/review/literature.md)
+
+[**FRL-139 · What does a learner lose when it sees only the exact episode total?**](solutions/FRL-139/v1/) · Sharp characterization
+
+No. Exact episode-total feedback cannot match the step-labeled O_tilde(H sqrt(C log(|M|/delta) / n)) rate uniformly: the exact minimax rate is Theta_tilde(min(H, H sqrt(C log(|M|/delta)/n) + H^(3/2) C log(|M|/delta)/n)) with sharp uniform exponent alpha* = 5/4.
+
+[One-pager](solutions/FRL-139/v1/summary.md) · [Paper](solutions/FRL-139/v1/manuscript.md) · [Lean](solutions/FRL-139/v1/lean/Solution.lean) · [Prior work](solutions/FRL-139/v1/review/literature.md)
+
+[**FRL-160 · Can exploration before seeing any rewards avoid a burn-in cost?**](solutions/FRL-160/v1/) · Proof
+
+Yes. Unified Monotone Bernstein Q-Learning with dyadic bucketing and two-fold subsampling VI-LCB achieves reward-agnostic exploration in at most 1.5e12 (S A H^3 / epsilon^2) ln^2(eH) ln^2(SAHM / (epsilon delta)) total episodes with zero burn-in cost.
+
+[One-pager](solutions/FRL-160/v1/summary.md) · [Paper](solutions/FRL-160/v1/manuscript.md) · [Lean](solutions/FRL-160/v1/lean/Solution.lean) · [Prior work](solutions/FRL-160/v1/review/literature.md)
+
+[**FRL-330 · How does minimax regret depend on the number of structured arms?**](solutions/FRL-330/v1/) · Proof
+
+Yes. For every d >= 2 and d <= K <= 2^d, there exists a fixed full-rank K-arm set X in R^d such that liminf_{T -> infinity} R(d, K, T) / sqrt(T) >= (1/400) sqrt(d max(1, log(K/d))), matching Ito's upper bound.
+
+[One-pager](solutions/FRL-330/v1/summary.md) · [Paper](solutions/FRL-330/v1/manuscript.md) · [Lean](solutions/FRL-330/v1/lean/Solution.lean) · [Prior work](solutions/FRL-330/v1/review/literature.md)
+
+[**FRL-588 · Can hidden-reward exploration achieve a quadratic horizon cost with a known gap?**](solutions/FRL-588/v1/) · Proof
+
+Yes. Damped time-homogeneous maximum-coverage exploration paired with dual-bound empirical-Bernstein VI achieves epsilon-optimal planning for a post-revealed reward with known gap rho in at most ceil(10^6 (H^2 S A / (rho epsilon)) log^3(e S A H / (rho epsilon delta))) episodes.
+
+[One-pager](solutions/FRL-588/v1/summary.md) · [Paper](solutions/FRL-588/v1/manuscript.md) · [Lean](solutions/FRL-588/v1/lean/Solution.lean) · [Prior work](solutions/FRL-588/v1/review/literature.md)
+
+[**FRL-593 · Can the log K screening factor be removed against an adaptive opponent?**](solutions/FRL-593/v1/) · Disproof
+
+No. A reverse-KL deterioration-floor obstruction forces Delta / lambda >= (45/16) B ln(K/epsilon) - 3 B ln 2 - 4 for every valid adaptive rule and every partition (even singleton groups K_max = 1), so the log K screening factor cannot be removed.
+
+[One-pager](solutions/FRL-593/v1/summary.md) · [Paper](solutions/FRL-593/v1/manuscript.md) · [Lean](solutions/FRL-593/v1/lean/Solution.lean) · [Prior work](solutions/FRL-593/v1/review/literature.md)
 
 ## Published elsewhere
 

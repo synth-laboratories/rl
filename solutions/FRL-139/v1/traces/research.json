@@ -1,0 +1,74 @@
+{
+  "articles": {
+    "exercise.md": "bf8eae65cd20235bf4d52ce8641522b0fa67d84d83d8102eaec05d3053273c0e",
+    "manuscript.md": "b9bdf17dd79de8092aef0023443caf031d834b607c8d60299aa8fdc09404f2d9",
+    "review/literature.md": "6c841a75d649e2a26161fa97f7ecaadae06c02f6991ee5774921a52396a98e87",
+    "review/scope.md": "89aad3910541ab8c19700f40e4d1cd53a29ab943c3a7f372391f747bed1f459f",
+    "summary.md": "36db793fe9fdc53bc383af545a26d24839fe79528050b2c83a7016c881232ae6"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "noisyoutcome",
+      "sha256": "b19eb0ed4bcb88b26d72503226721b60dcdb4219bbdd6252850b38836479947e"
+    },
+    {
+      "paper": "stepbyverify",
+      "sha256": "1260bfc351b97c6b86c403744a785a77899161f3c1e2126f01a93d906aad8f68"
+    },
+    {
+      "paper": "trajectorybellman",
+      "sha256": "579061005ebe7eb0d1fd2e5941754ec61c59540b46093021ed51234f20566402"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the two-highway parity-switching bridge disproof, m-copy minimax lower bound, dyadic square-function and discrete Fourier transfers, variance-aware MLE upper bound, and sharp horizon-gap characterization. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "fbca6dc1f8aa61c787f0fdb32b9c8ed546b099d7e77a7bc7e35e059ddd92f26d"
+    },
+    "inputs": [
+      "fbca6dc1f8aa61c787f0fdb32b9c8ed546b099d7e77a7bc7e35e059ddd92f26d"
+    ],
+    "released_source_sha256": "fbca6dc1f8aa61c787f0fdb32b9c8ed546b099d7e77a7bc7e35e059ddd92f26d"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-139",
+  "question_source_pdf_sha256": "1260bfc351b97c6b86c403744a785a77899161f3c1e2126f01a93d906aad8f68",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 8 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}
