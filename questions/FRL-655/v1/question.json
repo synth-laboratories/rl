@@ -1,0 +1,96 @@
+{
+  "edition": "2026.26",
+  "posed": "2022-09-15",
+  "question": {
+    "boundary": "Random-order contention resolution schemes (RCRSs, bounded above by 1/2 on bipartite graphs) and vertex-arrival matching models are distinct from adversarial edge-arrival OCRSs.",
+    "id": "FRL-655",
+    "lead": "Online contention resolution schemes (OCRSs) for the matching polytope power edge-arrival prophet matching and posted-price mechanisms. Under adversarial edge arrival, optimal selectability is bounded in [0.344, 0.4] for general graphs and [0.349, 0.4] for bipartite graphs, while Ezra et al.'s scheme stops at 0.361. What are the exact optimal constants?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mn>0.344</mn><mo>≤</mo><msubsup><mi>c</mi><mrow><mi mathvariant=\"normal\">g</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">n</mi></mrow><mo>∗</mo></msubsup><mo>≤</mo><mn>0.4</mn><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mn>0.349</mn><mo>≤</mo><msubsup><mi>c</mi><mrow><mi mathvariant=\"normal\">b</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">p</mi></mrow><mo>∗</mo></msubsup><mo>≤</mo><mn>0.4</mn><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi mathvariant=\"double-struck\">P</mi><mo stretchy=\"false\">[</mo><mi>e</mi><mo>∈</mo><mi>M</mi><mo>∣</mo><msub><mi>A</mi><mi>e</mi></msub><mo>=</mo><mn>1</mn><mo stretchy=\"false\">]</mo><mo>≥</mo><mi>c</mi><mtext> </mtext><mi mathvariant=\"normal\">∀</mi><mi>e</mi><mo>∈</mo><mi>E</mi><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">0.344 \\le c_{\\mathrm{gen}}^* \\le 0.4,\\qquad 0.349 \\le c_{\\mathrm{bip}}^* \\le 0.4,\\qquad \\mathbb{P}[e \\in M \\mid A_e = 1] \\ge c\\ \\forall e \\in E.</annotation></semantics></math>",
+    "meaning": "Determine the exact optimal adversarial selectability constants c_gen^* in [0.344, 0.4] for general graphs and c_bip^* in [0.349, 0.4] for bipartite graphs, decide whether c_bip^* equals 0.4, and determine whether bipartite graphs admit strictly higher adversarial selectability than general graphs.",
+    "page": 10,
+    "paper": "macruryocrs",
+    "progress": [
+      {
+        "id": "FRL-655-E1",
+        "note": "Introduces Online Contention Resolution Schemes and establishes constant-selectable schemes for matroids, matchings, and knapsack polytopes.",
+        "page": 2,
+        "paper": "feldmanocrs",
+        "where": "Section 1, pp. 1–2 and 8"
+      },
+      {
+        "id": "FRL-655-E2",
+        "note": "Achieves 0.337 selectability for adversarial edge-arrival matching OCRSs and prophet matching inequalities, posing tight constants as an open problem.",
+        "page": 18,
+        "paper": "ezramatching",
+        "where": "Section 1, p. 7, and Section 7, p. 18"
+      },
+      {
+        "id": "FRL-655-E3",
+        "note": "Raises adversarial matching OCRS selectability to 0.344 (general) and 0.349 (bipartite) while proving Ezra et al.'s scheme cannot exceed 0.361 against the 0.4 universal upper bound.",
+        "page": 10,
+        "paper": "macruryocrs",
+        "where": "Theorems 2.4 and 2.6, pp. 10 and 14"
+      }
+    ],
+    "related": [
+      "FRL-628",
+      "FRL-650",
+      "FRL-652"
+    ],
+    "revision": 1,
+    "setup": "Let G = (V, E) be a graph and x in P_match(G) = {x in [0, 1]^E : ∑_{e∋v} x_e ≤ 1 for all v} be a fractional matching. Each edge e is independently active (A_e = 1) with probability x_e, and edges arrive in an order chosen by an oblivious adversary. Upon observing an active edge e, an OCRS irrevocably decides whether to add e to a valid matching M ⊆ E. The scheme is c-selectable if P[e in M | A_e = 1] ≥ c for every edge e in E.",
+    "status": "Open question",
+    "tex": "0.344 \\le c_{\\mathrm{gen}}^* \\le 0.4,\\qquad 0.349 \\le c_{\\mathrm{bip}}^* \\le 0.4,\\qquad \\mathbb{P}[e \\in M \\mid A_e = 1] \\ge c\\ \\forall e \\in E.",
+    "title": "What is the exact adversarial selectability constant of online contention resolution schemes for the matching polytope?",
+    "topic": "Planning",
+    "where": "Section 1, p. 2, and Theorems 2.4 and 2.6, pp. 10 and 14",
+    "year": 2022
+  },
+  "source_versions": {
+    "ezramatching": "2020-02-23",
+    "feldmanocrs": "2015-08-01",
+    "macruryocrs": "2022-09-15"
+  },
+  "sources": {
+    "ezramatching": {
+      "authors": [
+        "Tomer Ezra",
+        "Michal Feldman",
+        "Nick Gravin",
+        "Zhihao Gavin Tang"
+      ],
+      "edition": "arXiv 2002.09807v1",
+      "pages": 29,
+      "sha256": "b6bee6cebaf01d75fe9e0d937a6935d0b3be3583f122b4c5ee7ec1786b51febb",
+      "title": "Online Stochastic Max-Weight Matching: prophet inequality for vertex and edge arrival models",
+      "url": "https://arxiv.org/pdf/2002.09807v1",
+      "year": 2020
+    },
+    "feldmanocrs": {
+      "authors": [
+        "Moran Feldman",
+        "Ola Svensson",
+        "Rico Zenklusen"
+      ],
+      "edition": "arXiv 1508.00142v1",
+      "pages": 32,
+      "sha256": "96a89a340a8730d7df4f72ec917fdcd1553ab35492e6d0859ba3d84a5997f552",
+      "title": "Online Contention Resolution Schemes",
+      "url": "https://arxiv.org/pdf/1508.00142v1",
+      "year": 2015
+    },
+    "macruryocrs": {
+      "authors": [
+        "Calum MacRury",
+        "Will Ma",
+        "Nathaniel Grammel"
+      ],
+      "edition": "arXiv 2209.07520v1",
+      "pages": 38,
+      "sha256": "4220a2d16ca5104f6c994aa16a5a83c02b681df8391f46e8a55d1039c26912aa",
+      "title": "On (Random-order) Online Contention Resolution Schemes for the Matching Polytope of (Bipartite) Graphs",
+      "url": "https://arxiv.org/pdf/2209.07520v1",
+      "year": 2022
+    }
+  }
+}

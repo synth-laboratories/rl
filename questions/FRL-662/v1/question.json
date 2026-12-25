@@ -1,0 +1,61 @@
+{
+  "edition": "2026.26",
+  "posed": "2017-05-26",
+  "question": {
+    "boundary": "Finite full-information multi-scale experts with known horizon T are already solved at O(c_i √(T log(1/π_i))). Uniform-scale adversarial bandits (c_1 = … = c_K) reduce to standard EXP3 and Tsallis-INF.",
+    "id": "FRL-662",
+    "lead": "In full-information multi-scale experts with action-specific loss ranges [−c_i, c_i], multi-scale mirror descent achieves regret O(c_i √(T log(1/π_i))) scaling only with comparator i's own range. Under bandit feedback or countably infinite unbounded scales, current bounds leak penalties from much larger arms. What is the exact scale-adaptive frontier?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>T</mi></msub><mo stretchy=\"false\">(</mo><mi>i</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msub><mi>c</mi><mi>i</mi></msub><msqrt><mrow><mi>K</mi><mi>T</mi></mrow></msqrt><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mtext> (bandit)</mtext><mspace width=\"1em\"/><mtext>vs.</mtext><mspace width=\"1em\"/><mi mathvariant=\"normal\">Ω</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msqrt><mrow><msub><mi>c</mi><mi>i</mi></msub><mtext> </mtext><mi>T</mi><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>K</mi></munderover><msub><mi>c</mi><mi>j</mi></msub></mrow></msqrt><mo fence=\"true\">)</mo></mrow><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>R</mi><mi>T</mi></msub><mo stretchy=\"false\">(</mo><mi>k</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>O</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msub><mi>c</mi><mi>k</mi></msub><msqrt><mrow><mi>T</mi><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><msub><mi>π</mi><mi>k</mi></msub><mo stretchy=\"false\">)</mo></mrow></msqrt><mo fence=\"true\">)</mo></mrow><mtext> </mtext><mo stretchy=\"false\">(</mo><mi>k</mi><mo>∈</mo><mi mathvariant=\"double-struck\">N</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">R_T(i) \\le \\widetilde{O}\\bigl(c_i \\sqrt{K T}\\bigr)\\ \\text{(bandit)}\\quad \\text{vs.}\\quad \\Omega\\!\\left(\\sqrt{c_i\\, T \\sum_{j=1}^{K} c_j}\\right),\\qquad R_T(k) \\le O\\!\\left(c_k\\sqrt{T\\log(1/\\pi_k)}\\right)\\ (k\\in\\mathbb{N}).</annotation></semantics></math>",
+    "meaning": "Under bandit feedback with nonnegative (or signed) multi-scale losses, characterize the exact simultaneous minimax regret frontier R_T(i) across all arms i in [K]—deciding whether an anytime bandit algorithm can avoid coupling R_T(i) to larger scales c_j—and determine whether full-information countably infinite experts with sup_k c_k = ∞ admit O(c_k √(T log(1/π_k))) regret.",
+    "page": 8,
+    "paper": "bubeckmultiscale",
+    "progress": [
+      {
+        "id": "FRL-662-E1",
+        "note": "Establishes optimal O(c_i √(T log(1/π_i))) regret for finite full-information multi-scale experts and highlights gaps in posted-pricing bandit regret scaling.",
+        "page": 3,
+        "paper": "bubeckmultiscale",
+        "where": "Section 1, p. 3"
+      },
+      {
+        "id": "FRL-662-E2",
+        "note": "Derives multi-scale bandit bounds that couple small-scale comparator regret to larger arm scales and leaves tight bandit posted-pricing and infinite-scale rates open.",
+        "page": 8,
+        "paper": "bubeckmultiscale",
+        "where": "Section 2.2, pp. 8–9"
+      }
+    ],
+    "related": [
+      "FRL-623",
+      "FRL-658",
+      "FRL-663"
+    ],
+    "revision": 1,
+    "setup": "Consider multi-scale online learning over T rounds with K arms (or countably many arms i in N with prior π in Δ(N)), where arm i has known loss scale c_i greater than 0 (possibly spanning orders of magnitude). At round t, an oblivious adversary chooses losses ℓ_t(i) in [−c_i, c_i] (or nonnegative [0, c_i]). The learner picks arm I_t and seeks regret R_T(i) = E[∑_{t=1}^T (ℓ_t(I_t) − ℓ_t(i))] scaling with comparator i's own scale c_i rather than max_j c_j.",
+    "status": "Open question",
+    "tex": "R_T(i) \\le \\widetilde{O}\\bigl(c_i \\sqrt{K T}\\bigr)\\ \\text{(bandit)}\\quad \\text{vs.}\\quad \\Omega\\!\\left(\\sqrt{c_i\\, T \\sum_{j=1}^{K} c_j}\\right),\\qquad R_T(k) \\le O\\!\\left(c_k\\sqrt{T\\log(1/\\pi_k)}\\right)\\ (k\\in\\mathbb{N}).",
+    "title": "What is the exact scale-adaptive regret frontier for multi-scale adversarial bandits and countably infinite multi-scale experts?",
+    "topic": "Exploration",
+    "where": "Section 1, p. 3, and Section 2.2, pp. 8–9",
+    "year": 2017
+  },
+  "source_versions": {
+    "bubeckmultiscale": "2017-05-26"
+  },
+  "sources": {
+    "bubeckmultiscale": {
+      "authors": [
+        "Sébastien Bubeck",
+        "Nikhil R. Devanur",
+        "Zhiyi Huang",
+        "Rad Niazadeh"
+      ],
+      "edition": "arXiv 1705.09700v1",
+      "pages": 28,
+      "sha256": "35ff38b285a7825ce9ddf0037e98644fb5d08dbe33de6e7a2089848dd11b79a8",
+      "title": "Multi-scale Online Learning and its Applications to Online Auctions",
+      "url": "https://arxiv.org/pdf/1705.09700v1",
+      "year": 2017
+    }
+  }
+}

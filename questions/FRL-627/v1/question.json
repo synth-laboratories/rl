@@ -1,0 +1,75 @@
+{
+  "edition": "2026.26",
+  "posed": "2021-07-12",
+  "question": {
+    "boundary": "Algorithms that assume ε^*(μ) is given in advance, or that inflate the linear misspecification term from ε√d n to ε d n or ε√K n, do not resolve the question. Both fixed finite action sets and adversarially changing K-arm sets are of interest.",
+    "id": "FRL-627",
+    "lead": "Online regression reductions adapt to unknown misspecification ε in d-dimensional contextual linear bandits at rate Õ(d√n + ε√d n), matching the known-ε optimal bound. When K finite arms are fixed and ε is unknown and large, can one algorithm simultaneously fall back to Õ(√(Kn)) without paying any extra dimension penalty?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>n</mi></msub><mo stretchy=\"false\">(</mo><mi>μ</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi>min</mi><mo>⁡</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">{</mo><msqrt><mrow><mi>d</mi><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>K</mi></mrow></msqrt><mo>+</mo><msup><mi>ε</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mi>μ</mi><mo stretchy=\"false\">)</mo><msqrt><mi>d</mi></msqrt><mtext> </mtext><mi>n</mi><mo separator=\"true\">,</mo><mtext>  </mtext><msqrt><mrow><mi>K</mi><mi>n</mi></mrow></msqrt><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">}</mo><mo fence=\"true\">)</mo></mrow><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">R_n(\\mu) \\le \\widetilde{O}\\!\\left(\\min\\Bigl\\{\\sqrt{d n \\log K} + \\varepsilon^*(\\mu)\\sqrt{d}\\,n,\\;\\sqrt{K n}\\Bigr\\}\\right).</annotation></semantics></math>",
+    "meaning": "Without prior knowledge of ε^*(μ) in [0, 1], does there exist an algorithm that simultaneously achieves the displayed minimum of the optimal misspecified linear rate and the minimax K-arm rate for every feature set and reward vector μ, or does adapting to unknown ε enforce a strict Pareto separation between the ε = 0 linear rate and the large-ε fallback?",
+    "page": 2,
+    "paper": "fostermisspec",
+    "progress": [
+      {
+        "id": "FRL-627-E1",
+        "note": "Proves that G-optimal phased elimination achieves Õ(√(dn log K) + ε√d n) when ε is known and establishes matching lower bounds for misspecified linear bandits.",
+        "page": 3,
+        "paper": "featureapproxbandit",
+        "where": "Section 4 and Corollary 3.3, pp. 3–7"
+      },
+      {
+        "id": "FRL-627-E2",
+        "note": "Resolves adapting to unknown misspecification with changing action sets via online regression at rate Õ(d√n + ε√d n), without guaranteeing a simultaneous Õ(√(Kn)) tabular fallback.",
+        "page": 2,
+        "paper": "fostermisspec",
+        "where": "Section 1.1, p. 2, and Theorem 1, p. 5"
+      }
+    ],
+    "related": [
+      "FRL-389",
+      "FRL-514",
+      "FRL-637"
+    ],
+    "revision": 1,
+    "setup": "Consider a K-armed stochastic bandit over n rounds with known action features x_1, …, x_K in the unit Euclidean ball of R^d and mean rewards μ in [0, 1]^K. Define the unknown uniform linear misspecification level ε^*(μ) = inf_{θ in R^d} max_{a in [K]} |μ_a − ⟨x_a, θ⟩|. At each round t the learner pulls an arm A_t in [K] and observes Y_t = μ_{A_t} + η_t with 1-subgaussian noise. Regret is R_n(μ) = E[∑_{t=1}^n (max_a μ_a − μ_{A_t})].",
+    "status": "Open question",
+    "tex": "R_n(\\mu) \\le \\widetilde{O}\\!\\left(\\min\\Bigl\\{\\sqrt{d n \\log K} + \\varepsilon^*(\\mu)\\sqrt{d}\\,n,\\;\\sqrt{K n}\\Bigr\\}\\right).",
+    "title": "Can a linear bandit algorithm with unknown misspecification simultaneously match linear and finite-arm minimax regret?",
+    "topic": "Exploration",
+    "where": "Section 1.1, p. 2, and Theorem 1, p. 5",
+    "year": 2021
+  },
+  "source_versions": {
+    "featureapproxbandit": "2020-07",
+    "fostermisspec": "2021-07-12"
+  },
+  "sources": {
+    "featureapproxbandit": {
+      "authors": [
+        "Tor Lattimore",
+        "Csaba Szepesvári",
+        "Gellért Weisz"
+      ],
+      "edition": "ICML 2020",
+      "pages": 9,
+      "sha256": "e7311ae0769bcd4a0e55adf550a9fe2660cb356774e43bf44afb6b95adbaf42c",
+      "title": "Learning with Good Feature Representations in Bandits and in RL with a Generative Model",
+      "url": "https://proceedings.mlr.press/v119/lattimore20a/lattimore20a.pdf",
+      "year": 2020
+    },
+    "fostermisspec": {
+      "authors": [
+        "Dylan J. Foster",
+        "Claudio Gentile",
+        "Mehryar Mohri",
+        "Julian Zimmert"
+      ],
+      "edition": "arXiv 2107.05745v1",
+      "pages": 33,
+      "sha256": "cb0bebada6da3550dde4c91b6b2bbdb8714b1c9b26c0ea2cc5111787c39ec995",
+      "title": "Adapting to Misspecification in Contextual Bandits",
+      "url": "https://arxiv.org/pdf/2107.05745v1",
+      "year": 2021
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "edition": "2026.26",
+  "posed": "2020-11-11",
+  "question": {
+    "boundary": "Asymptotic T-to-infinity guarantees with unspecified instance-dependent burn-in times and algorithms augmented with explicit phased-elimination or forced-exploration wrappers do not settle the question for plain IDS.",
+    "id": "FRL-648",
+    "lead": "Frequentist information-directed sampling achieves minimax Õ(d√T) regret and, with specialized information gains, matches the asymptotic instance-optimal lower bound as T approaches infinity. Does plain frequentist IDS satisfy a non-asymptotic finite-time instance-dependent logarithmic regret bound in linear bandits?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><msub><mi>R</mi><mi>T</mi></msub><mo stretchy=\"false\">]</mo><mo>≤</mo><mi>O</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msup><mi>c</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">X</mi><mo separator=\"true\">,</mo><msup><mi>θ</mi><mo>∗</mo></msup><mo stretchy=\"false\">)</mo><mi>log</mi><mo>⁡</mo><mi>T</mi><mo>+</mo><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mi>K</mi><mo separator=\"true\">,</mo><msubsup><mi mathvariant=\"normal\">Δ</mi><mi>min</mi><mo>⁡</mo><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><mo stretchy=\"false\">)</mo><mo fence=\"true\">)</mo></mrow><mspace width=\"1em\"/><mtext>or</mtext><mspace width=\"1em\"/><mi>O</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mfrac><mrow><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>d</mi><mo stretchy=\"false\">)</mo><mi>log</mi><mo>⁡</mo><mi>T</mi></mrow><msub><mi mathvariant=\"normal\">Δ</mi><mi>min</mi><mo>⁡</mo></msub></mfrac><mo fence=\"true\">)</mo></mrow><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathbb{E}[R_T] \\le O\\!\\left(c^*(\\mathcal{X}, \\theta^*)\\log T + \\operatorname{poly}(d, \\log K, \\Delta_{\\min}^{-1})\\right)\\quad \\text{or}\\quad O\\!\\left(\\frac{\\operatorname{poly}(d)\\log T}{\\Delta_{\\min}}\\right).</annotation></semantics></math>",
+    "meaning": "Does plain frequentist IDS satisfy a non-asymptotic finite-time logarithmic regret bound of the displayed form for every finite-action linear bandit (X, θ^*) and every finite horizon T ≥ 1, or does there exist an instance on which plain IDS incurs super-logarithmic finite-time regret by over-exploring informative suboptimal arms?",
+    "page": 14,
+    "paper": "kirschnerids",
+    "progress": [
+      {
+        "id": "FRL-648-E1",
+        "note": "Proves asymptotic instance optimality and worst-case Õ(d√T) regret for frequentist IDS using an asymptotic-lower-bound information potential, leaving non-asymptotic regime-free bounds open.",
+        "page": 14,
+        "paper": "kirschnerids",
+        "where": "Section 3.1, p. 14"
+      },
+      {
+        "id": "FRL-648-E2",
+        "note": "Highlights extending non-asymptotic frequentist IDS analysis to finite-time instance-dependent and contextual linear settings as an open question.",
+        "page": 37,
+        "paper": "kirschnerids",
+        "where": "Section 6, Discussion, p. 37"
+      }
+    ],
+    "related": [
+      "FRL-167",
+      "FRL-350",
+      "FRL-640"
+    ],
+    "revision": 1,
+    "setup": "Consider a d-dimensional stochastic linear bandit with finite action set X ⊂ R^d of size K, unknown parameter θ^* in the unit Euclidean ball, Gaussian noise N(0, 1), unique optimal arm x^*, and positive suboptimality gaps Δ_x = ⟨x^* − x, θ^*⟩ for x ≠ x^*. At round t, plain frequentist IDS chooses p_t in Δ(X) minimizing the information ratio Ψ_t(p) = (∑_x p(x) Δ̂_t(x))² / (∑_x p(x) I_t(x)), where Δ̂_t(x) is the regularized least-squares gap upper bound and I_t(x) = log(1 + ||x||_{V_t^(−1)}²) is the arm information gain, without phased elimination or forced-exploration switches.",
+    "status": "Open question",
+    "tex": "\\mathbb{E}[R_T] \\le O\\!\\left(c^*(\\mathcal{X}, \\theta^*)\\log T + \\operatorname{poly}(d, \\log K, \\Delta_{\\min}^{-1})\\right)\\quad \\text{or}\\quad O\\!\\left(\\frac{\\operatorname{poly}(d)\\log T}{\\Delta_{\\min}}\\right).",
+    "title": "Does plain frequentist information-directed sampling achieve a non-asymptotic finite-time instance-dependent regret bound in linear bandits?",
+    "topic": "Exploration",
+    "where": "Section 3.1, p. 14, and Section 6, p. 37",
+    "year": 2020
+  },
+  "source_versions": {
+    "kirschnerids": "2020-11-11"
+  },
+  "sources": {
+    "kirschnerids": {
+      "authors": [
+        "Johannes Kirschner",
+        "Tor Lattimore",
+        "Claire Vernade",
+        "Csaba Szepesvári"
+      ],
+      "edition": "arXiv 2011.05944v1",
+      "pages": 54,
+      "sha256": "c62f545a058831f2fbe310f719e33e59b2c7a08e54fb74058a47bc72a6968c4f",
+      "title": "Asymptotically Optimal Information-Directed Sampling",
+      "url": "https://arxiv.org/pdf/2011.05944v1",
+      "year": 2020
+    }
+  }
+}

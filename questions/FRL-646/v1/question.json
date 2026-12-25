@@ -1,0 +1,95 @@
+{
+  "edition": "2026.26",
+  "posed": "2023-08-15",
+  "question": {
+    "boundary": "Single-queue multi-server systems (N = 1) are already settled at Θ̃(K/ε). Asymptotic large-T queue-length regret bounds that ignore the finite-time transient peak backlog do not resolve TCLQ.",
+    "id": "FRL-646",
+    "lead": "In single-queue multi-server queueing bandits with traffic slackness ε, the worst-case transient cost of learning (TCLQ) is tight at Θ̃(K/ε). For general multi-queue multi-server networks, known upper bounds incur loose polynomial factors in network size and 1/ε, and instance-dependent TCLQ bounds remain open. What is the exact network scaling?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mrow><mi mathvariant=\"normal\">T</mi><mi mathvariant=\"normal\">C</mi><mi mathvariant=\"normal\">L</mi><mi mathvariant=\"normal\">Q</mi></mrow><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">G</mi><mo separator=\"true\">,</mo><mi>ε</mi><mo stretchy=\"false\">)</mo><mo>:</mo><mo>=</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mi>π</mi></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mo stretchy=\"false\">(</mo><mi mathvariant=\"bold-italic\">λ</mi><mo separator=\"true\">,</mo><mi mathvariant=\"bold-italic\">μ</mi><mo stretchy=\"false\">)</mo><mo>∈</mo><mi mathvariant=\"script\">I</mi><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">G</mi><mo separator=\"true\">,</mo><mi>ε</mi><mo stretchy=\"false\">)</mo></mrow></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>T</mi><mo>≥</mo><mn>1</mn></mrow></munder><mfrac><mn>1</mn><mi>T</mi></mfrac><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><msub><mi mathvariant=\"double-struck\">E</mi><mi>π</mi></msub><mtext> ⁣</mtext><mrow><mo fence=\"true\">[</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>Q</mi><mi>i</mi></msub><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\">]</mo></mrow><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathrm{TCLQ}^*(\\mathcal{G}, \\varepsilon) := \\inf_{\\pi}\\sup_{(\\boldsymbol{\\lambda},\\boldsymbol{\\mu})\\in\\mathcal{I}(\\mathcal{G},\\varepsilon)} \\sup_{T\\ge 1}\\frac{1}{T}\\sum_{t=1}^{T}\\mathbb{E}_\\pi\\!\\left[\\sum_{i=1}^{N} Q_i(t)\\right].</annotation></semantics></math>",
+    "meaning": "For general multi-queue bipartite compatibility networks G with traffic slackness ε, determine the tight minimax scaling of TCLQ^*(G, ε) in (N, K, |E|, 1/ε)—specifically whether linear scaling Õ(|E|/ε) holds or multi-queue bottlenecks force a worse exponent in 1/ε—and characterize the instance-dependent TCLQ analogous to Lai–Robbins.",
+    "page": 10,
+    "paper": "freundtclq",
+    "progress": [
+      {
+        "id": "FRL-646-E1",
+        "note": "Introduces queueing bandits and highlights designing a single adaptive algorithm with optimal early-stage transient and late-stage queue-regret scaling as an open question.",
+        "page": 16,
+        "paper": "krishnasamyqueue",
+        "where": "Section 1, p. 5, Section 4, p. 16, and Section 7, p. 35"
+      },
+      {
+        "id": "FRL-646-E2",
+        "note": "Proves tight Θ̃(K/ε) worst-case TCLQ for single-queue systems and non-tight polynomial bounds for multi-queue networks, leaving exact network topology and instance-dependent scaling open.",
+        "page": 10,
+        "paper": "freundtclq",
+        "where": "Theorems 1–3, p. 10, and Theorem 4, p. 19"
+      },
+      {
+        "id": "FRL-646-E3",
+        "note": "Achieves rate-optimal Õ(T^(−1/2)) asymptotic queue-length regret in contextual queueing bandits while noting tight parameter-dependent lower bounds remain open.",
+        "page": 11,
+        "paper": "baequeue",
+        "where": "Section 5, Discussion, p. 11"
+      }
+    ],
+    "related": [
+      "FRL-636",
+      "FRL-651",
+      "FRL-662"
+    ],
+    "revision": 1,
+    "setup": "Consider a discrete-time queueing network with N queues, K servers, and bipartite compatibility graph G = ([N] ∪ [K], E). Jobs arrive independently to queue i with rate λ_i, and server j serves at most one compatible queue i with unknown service probability μ_{i,j} in [0, 1]. Assume the arrival vector λ lies strictly inside the stability region Λ(μ) with traffic slackness ε greater than 0. The transient cost of learning of policy π is TCLQ(π; λ, μ) = sup_{T ≥ 1} (1/T) ∑_{t=1}^T E_π[∑_{i=1}^N Q_i(t)].",
+    "status": "Open question",
+    "tex": "\\mathrm{TCLQ}^*(\\mathcal{G}, \\varepsilon) := \\inf_{\\pi}\\sup_{(\\boldsymbol{\\lambda},\\boldsymbol{\\mu})\\in\\mathcal{I}(\\mathcal{G},\\varepsilon)} \\sup_{T\\ge 1}\\frac{1}{T}\\sum_{t=1}^{T}\\mathbb{E}_\\pi\\!\\left[\\sum_{i=1}^{N} Q_i(t)\\right].",
+    "title": "What is the exact network-topology and instance-dependent scaling of the transient cost of learning in multi-queue queueing bandits?",
+    "topic": "Markov chains",
+    "where": "Section 3.3, Theorems 1–3, p. 10, and Section 4, Theorem 4, p. 19",
+    "year": 2023
+  },
+  "source_versions": {
+    "baequeue": "2026-06-08",
+    "freundtclq": "2023-08-15",
+    "krishnasamyqueue": "2016-04-21"
+  },
+  "sources": {
+    "baequeue": {
+      "authors": [
+        "Seoungbin Bae",
+        "Dabeen Lee"
+      ],
+      "edition": "arXiv 2606.09668v1",
+      "pages": 25,
+      "sha256": "aa348de1dde54fbb3c25f6f0d4a878c9670a58aa4dc17aa1842db7c2f6f2ddf8",
+      "title": "Algorithm for Contextual Queueing Bandits with Rate-Optimal Queue Length Regret",
+      "url": "https://arxiv.org/pdf/2606.09668v1",
+      "year": 2026
+    },
+    "freundtclq": {
+      "authors": [
+        "Daniel Freund",
+        "Thodoris Lykouris",
+        "Wentao Weng"
+      ],
+      "edition": "arXiv 2308.07817v1",
+      "pages": 52,
+      "sha256": "00c228eb7b1049bd5093417de74f69c660a245bd52ed30579124b03c03e1d14d",
+      "title": "The Transient Cost of Learning in Queueing Systems",
+      "url": "https://arxiv.org/pdf/2308.07817v1",
+      "year": 2023
+    },
+    "krishnasamyqueue": {
+      "authors": [
+        "Subhashini Krishnasamy",
+        "Rajat Sen",
+        "Ramesh Johari",
+        "Sanjay Shakkottai"
+      ],
+      "edition": "arXiv 1604.06377v1",
+      "pages": 37,
+      "sha256": "f9cb42d6c83548b94a91a291baa078facd7f4dfa27f202a95b2b73aab0d822d6",
+      "title": "Learning Unknown Service Rates in Queues: A Multi-Armed Bandit Approach",
+      "url": "https://arxiv.org/pdf/1604.06377v1",
+      "year": 2016
+    }
+  }
+}

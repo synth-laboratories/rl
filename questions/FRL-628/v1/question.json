@@ -1,0 +1,73 @@
+{
+  "edition": "2026.26",
+  "posed": "2007-11-25",
+  "question": {
+    "boundary": "Asymptotic N-to-infinity optimality for homogeneous populations with linear budget B = αN does not resolve finite-N heterogeneous worst-case approximation. General non-monotone restless bandits are already PSPACE-hard to approximate.",
+    "id": "FRL-628",
+    "lead": "General restless bandits are PSPACE-hard to approximate, whereas heterogeneous monotone and two-state feedback restless bandits admit a polynomial-time 2-approximation via the Whittle linear relaxation. Can any polynomial-time algorithm strictly beat factor 2, or is a constant barrier inherent?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mrow><mi mathvariant=\"normal\">A</mi><mi mathvariant=\"normal\">L</mi><mi mathvariant=\"normal\">G</mi></mrow><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">I</mi><mo stretchy=\"false\">)</mo><mo>≥</mo><mrow><mo fence=\"true\">(</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mi>c</mi><mo fence=\"true\">)</mo></mrow><mrow><mi mathvariant=\"normal\">O</mi><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">T</mi></mrow><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">I</mi><mo stretchy=\"false\">)</mo><mspace width=\"2em\"/><mtext>in </mtext><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mtext> ⁣</mtext><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">(</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mi mathvariant=\"normal\">∣</mi><msub><mi>S</mi><mi>i</mi></msub><mi mathvariant=\"normal\">∣</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">)</mo><mtext> time, </mtext><mi>c</mi><mo>&gt;</mo><mn>0.</mn></mrow><annotation encoding=\"application/x-tex\">\\mathrm{ALG}(\\mathcal{I}) \\ge \\left(\\frac{1}{2} + c\\right)\\mathrm{OPT}(\\mathcal{I}) \\qquad \\text{in }\\operatorname{poly}\\!\\Bigl(\\sum_{i=1}^{N}|S_i|\\Bigr)\\text{ time, } c &gt; 0.</annotation></semantics></math>",
+    "meaning": "Does there exist a universal constant c greater than 0 and a polynomial-time algorithm achieving a (2 − c')-approximation (or a PTAS) for all heterogeneous finite-N monotone or two-state feedback restless bandits, or are these subclasses APX-hard with an exact integrality or computational barrier at 2?",
+    "page": 11,
+    "paper": "guharmab",
+    "progress": [
+      {
+        "id": "FRL-628-E1",
+        "note": "Proves a polynomial-time 2-approximation for monotone restless bandits and a (2+ε)-approximation for feedback restless bandits via Lagrangian relaxation, leaving beating factor 2 open.",
+        "page": 11,
+        "paper": "guharmab",
+        "where": "Sections 3–5, pp. 4–11"
+      },
+      {
+        "id": "FRL-628-E2",
+        "note": "Establishes vanishing per-arm optimality loss O(τ/√N) in large-N regimes via receding-horizon fluid control, leaving worst-case finite-N heterogeneous approximation ratios at 2.",
+        "page": 13,
+        "paper": "narasimhagast",
+        "where": "Theorem 5, p. 13"
+      }
+    ],
+    "related": [
+      "FRL-378",
+      "FRL-655",
+      "FRL-660"
+    ],
+    "revision": 1,
+    "setup": "A heterogeneous finite-state monotone restless multi-armed bandit consists of N independent Markovian arms i in [N] with finite state spaces S_i, active and passive transition matrices P_i^(1) and P_i^(0), nonnegative rewards r_i(s), and activation budget B = 1 (or general B in [N]) per step. In the monotone and two-state feedback subclasses, each arm's belief or reward state satisfies stochastic monotonicity under passive evolution and resets upon observation. Let OPT be the optimal infinite-horizon average (or discounted) expected reward across all coupled policies.",
+    "status": "Open question",
+    "tex": "\\mathrm{ALG}(\\mathcal{I}) \\ge \\left(\\frac{1}{2} + c\\right)\\mathrm{OPT}(\\mathcal{I}) \\qquad \\text{in }\\operatorname{poly}\\!\\Bigl(\\sum_{i=1}^{N}|S_i|\\Bigr)\\text{ time, } c > 0.",
+    "title": "Can a polynomial-time algorithm beat the 2-approximation barrier for heterogeneous monotone restless multi-armed bandits?",
+    "topic": "Planning",
+    "where": "Section 5, Further Results and Open Questions, p. 11",
+    "year": 2007
+  },
+  "source_versions": {
+    "guharmab": "2007-11-25",
+    "narasimhagast": "2026-09-01"
+  },
+  "sources": {
+    "guharmab": {
+      "authors": [
+        "Sudipto Guha",
+        "Kamesh Munagala",
+        "Peng Shi"
+      ],
+      "edition": "arXiv 0711.3861v1",
+      "pages": 13,
+      "sha256": "0dd7b9c4058f9e424243ce9a265cb90234f805b4aaf15a2e7f6770e7fa5fd2b8",
+      "title": "Approximation Algorithms for Restless Bandit Problems",
+      "url": "https://arxiv.org/pdf/0711.3861v1",
+      "year": 2007
+    },
+    "narasimhagast": {
+      "authors": [
+        "Dheeraj Narasimha",
+        "Nicolas Gast"
+      ],
+      "edition": "arXiv 2511.08097v2",
+      "pages": 55,
+      "sha256": "dca21923b8854e6364f67b0358837b6a30ec6e66bb9743b61506a13edc842c06",
+      "title": "Model Predictive Control is almost Optimal for Heterogeneous Restless Multi-armed Bandits",
+      "url": "https://arxiv.org/pdf/2511.08097v2",
+      "year": 2026
+    }
+  }
+}

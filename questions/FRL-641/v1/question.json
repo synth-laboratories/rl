@@ -1,0 +1,93 @@
+{
+  "edition": "2026.26",
+  "posed": "2020-01-31",
+  "question": {
+    "boundary": "Fully observed LQR (C = I, V = 0) and adversarial nonstochastic disturbances with general convex losses are distinct settings. Algorithms requiring a known stabilizing controller or open-loop stability fall outside the general setting.",
+    "id": "FRL-641",
+    "lead": "For fully observed stochastic LQR, Õ(√T) regret is settled, whereas unknown partially observed LQG control attains Õ(T^(2/3)) generally and Õ(√T) only under restrictive stability or persistence-of-excitation assumptions. Can a tractable controller match Ziemann–Sandberg's Fisher-information lower bound across general stabilizable, detectable LQG systems?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">g</mi></mrow><mi>T</mi></msub><mo>:</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><mo stretchy=\"false\">(</mo><msub><mi>c</mi><mi>t</mi></msub><mo>−</mo><msup><mi>J</mi><mo>∗</mo></msup><mo stretchy=\"false\">)</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><msub><mi>d</mi><mi>x</mi></msub><mo separator=\"true\">,</mo><msub><mi>d</mi><mi>u</mi></msub><mo separator=\"true\">,</mo><msub><mi>d</mi><mi>y</mi></msub><mo stretchy=\"false\">)</mo><msqrt><mi>T</mi></msqrt><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mspace width=\"1em\"/><mtext>vs.</mtext><mspace width=\"1em\"/><mi mathvariant=\"normal\">Ω</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msup><mi>T</mi><mrow><mn>1</mn><mo>−</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><msup><mi>ρ</mi><mo>∗</mo></msup></mrow></msup><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathrm{Reg}_T := \\sum_{t=1}^{T}(c_t - J^*) \\le \\widetilde{O}\\bigl(\\operatorname{poly}(d_x, d_u, d_y)\\sqrt{T}\\bigr)\\quad \\text{vs.}\\quad \\Omega\\bigl(T^{1 - 1/\\rho^*}\\bigr).</annotation></semantics></math>",
+    "meaning": "Whenever the local Fisher-information matrix along the optimal LQG controller is non-singular, does there exist a computationally efficient algorithm achieving Õ(poly(d) √T) regret matching the system-theoretic Cramér–Rao lower bound without extra stability or persistence assumptions—and when Fisher singularities occur, what is the exact minimax regret rate over open-loop identifiable LQG classes?",
+    "page": 12,
+    "paper": "lalelqg",
+    "progress": [
+      {
+        "id": "FRL-641-E1",
+        "note": "Proves ExpCommit achieves Õ(T^(2/3)) regret for general unknown LQG systems via Markov-parameter identification, noting √T requires stronger closed-loop excitation.",
+        "page": 12,
+        "paper": "lalelqg",
+        "where": "Section 3–4 and Section 6, p. 12"
+      },
+      {
+        "id": "FRL-641-E2",
+        "note": "Establishes local minimax Cramér–Rao and Fisher-information regret lower bounds for adaptive LQG, leaving matching tractable upper bounds in system-theoretic quantities open.",
+        "page": 18,
+        "paper": "ziemannlqg",
+        "where": "Sections IV–VI and Conclusion, p. 18"
+      },
+      {
+        "id": "FRL-641-E3",
+        "note": "Classifies expected minimax regret on compact affine LQG parameter families as bounded, logarithmic, linear, or Θ(T^(1−1/ρ^*)) depending on Fisher-information degeneracy.",
+        "page": 5,
+        "paper": "liulqgfixed",
+        "where": "Theorems 1–2, p. 5, and Section 8, p. 14"
+      }
+    ],
+    "related": [
+      "FRL-128",
+      "FRL-403",
+      "FRL-625"
+    ],
+    "revision": 1,
+    "setup": "Consider a discrete-time stochastic LQG system x_{t+1} = A x_t + B u_t + w_t, y_t = C x_t + v_t with unobserved state x_t in R^(d_x), Gaussian process and observation noise covariances (W, V), unknown stabilizable and detectable matrices (A, B, C), and quadratic stage cost c_t = y_t^T Q y_t + u_t^T R u_t with Q, R positive definite. Regret Reg_T = ∑_{t=1}^T (c_t − J^*) is measured against the optimal steady-state Kalman-filter LQG controller K^* without assuming open-loop stability, a known stabilizing controller, or closed-loop persistence of excitation.",
+    "status": "Open question",
+    "tex": "\\mathrm{Reg}_T := \\sum_{t=1}^{T}(c_t - J^*) \\le \\widetilde{O}\\bigl(\\operatorname{poly}(d_x, d_u, d_y)\\sqrt{T}\\bigr)\\quad \\text{vs.}\\quad \\Omega\\bigl(T^{1 - 1/\\rho^*}\\bigr).",
+    "title": "Can a tractable adaptive LQG controller close the T^(2/3) to square-root regret gap without closed-loop persistence of excitation?",
+    "topic": "Partial observability",
+    "where": "Section 6, Conclusion and Future Work, p. 12",
+    "year": 2020
+  },
+  "source_versions": {
+    "lalelqg": "2020-01-31",
+    "liulqgfixed": "2026-11-01",
+    "ziemannlqg": "2022-01-05"
+  },
+  "sources": {
+    "lalelqg": {
+      "authors": [
+        "Sahin Lale",
+        "Kamyar Azizzadenesheli",
+        "Babak Hassibi",
+        "Anima Anandkumar"
+      ],
+      "edition": "arXiv 2002.00082v1",
+      "pages": 52,
+      "sha256": "79f2b4bce101688a128815ebf52b063c1c48a0b699c73a330b2bcd99f8e36000",
+      "title": "Regret Minimization in Partially Observable Linear Quadratic Control",
+      "url": "https://arxiv.org/pdf/2002.00082v1",
+      "year": 2020
+    },
+    "liulqgfixed": {
+      "authors": [
+        "Zhaobo Liu"
+      ],
+      "edition": "arXiv 2611.01739v1",
+      "pages": 23,
+      "sha256": "f968a1a259b43cf335f7e870af65b069185a6565c2be1b2ee026e00f72e7e463",
+      "title": "Minimax Regret Rates for Adaptive LQG Control on Fixed Parameter Sets",
+      "url": "https://arxiv.org/pdf/2611.01739v1",
+      "year": 2026
+    },
+    "ziemannlqg": {
+      "authors": [
+        "Ingvar Ziemann",
+        "Henrik Sandberg"
+      ],
+      "edition": "arXiv 2201.01680v1",
+      "pages": 38,
+      "sha256": "bf4ae9b80cfc1caa881f3939ec69bccfc8e83b6be49dba43c48c6c9b7702dfdf",
+      "title": "Regret Lower Bounds for Learning Linear Quadratic Gaussian Systems",
+      "url": "https://arxiv.org/pdf/2201.01680v1",
+      "year": 2022
+    }
+  }
+}

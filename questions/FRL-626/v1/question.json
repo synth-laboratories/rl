@@ -1,0 +1,74 @@
+{
+  "edition": "2026.26",
+  "posed": "2019-05-31",
+  "question": {
+    "boundary": "Nested inner-loop maximization, strict two-timescale step-size ratios going to zero, and entropy-regularized finite-horizon variants are excluded. The question concerns unregularized infinite-horizon linear feedback over the nonconvex stabilizing domain.",
+    "id": "FRL-626",
+    "lead": "Nested or two-timescale policy optimization converges globally to the Nash equilibrium of an infinite-horizon zero-sum linear-quadratic dynamic game. Can uncoupled single-timescale gradient descent-ascent remain stabilizing and converge globally from any feasible initialization?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mo stretchy=\"false\">(</mo><msub><mi>K</mi><mi>t</mi></msub><mo separator=\"true\">,</mo><msub><mi>L</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo>∈</mo><msub><mi mathvariant=\"script\">K</mi><mrow><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">b</mi></mrow></msub><mtext> </mtext><mi mathvariant=\"normal\">∀</mi><mi>t</mi><mo>≥</mo><mn>0</mn><mo separator=\"true\">,</mo><mspace width=\"2em\"/><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>t</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mo stretchy=\"false\">(</mo><msub><mi>K</mi><mi>t</mi></msub><mo separator=\"true\">,</mo><msub><mi>L</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo>=</mo><mo stretchy=\"false\">(</mo><msup><mi>K</mi><mo>∗</mo></msup><mo separator=\"true\">,</mo><msup><mi>L</mi><mo>∗</mo></msup><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">(K_t, L_t) \\in \\mathcal{K}_{\\mathrm{stab}}\\ \\forall t \\ge 0,\\qquad \\lim_{t\\to\\infty}(K_t, L_t) = (K^*, L^*).</annotation></semantics></math>",
+    "meaning": "Does there exist a problem-dependent single-timescale step-size schedule η such that simultaneous (or alternating) uncoupled policy GDA initialized at any stabilizing pair with finite worst-case inner cost stays inside K_stab and exhibits global last-iterate convergence to (K^*, L^*), or do well-posed zero-sum LQ games admit finite-time destabilization or persistent limit cycles for all η?",
+    "page": 10,
+    "paper": "zhanglqgames",
+    "progress": [
+      {
+        "id": "FRL-626-E1",
+        "note": "Proves global convergence and local linear rate for nested-loop policy gradient and natural policy gradient in zero-sum LQ games, relying on solving the inner maximization at each outer step.",
+        "page": 10,
+        "paper": "zhanglqgames",
+        "where": "Theorems 5.2 and 5.3, pp. 10–11"
+      },
+      {
+        "id": "FRL-626-E2",
+        "note": "Analyzes two-timescale gradient descent-ascent for smooth nonconvex-concave minimax problems, highlighting the timescale separation required without special hidden convexity.",
+        "page": 11,
+        "paper": "timescaleminimax",
+        "where": "Theorem 17 and Remark 18, p. 11"
+      }
+    ],
+    "related": [
+      "FRL-101",
+      "FRL-404",
+      "FRL-620"
+    ],
+    "revision": 1,
+    "setup": "Consider the infinite-horizon discrete-time zero-sum linear-quadratic game x_{t+1} = A x_t + B u_t + C v_t with positive-definite initial state covariance Σ_0 and linear state-feedback policies u_t = −K x_t, v_t = −L x_t minimizing and maximizing C(K, L) = E[∑_{t=0}^∞ (x_t^T Q x_t + u_t^T R_u u_t − v_t^T R_v v_t)] with Q, R_u, R_v positive definite. Assume a unique stabilizing saddle-point Nash equilibrium (K^*, L^*) in the open stabilizing set K_stab = {(K, L) : ρ(A − B K − C L) less than 1}. Uncoupled single-timescale policy GDA updates K_{t+1} = K_t − η ∇_K C(K_t, L_t) and L_{t+1} = L_t + η ∇_L C(K_t, L_t) using one shared step size η.",
+    "status": "Open question",
+    "tex": "(K_t, L_t) \\in \\mathcal{K}_{\\mathrm{stab}}\\ \\forall t \\ge 0,\\qquad \\lim_{t\\to\\infty}(K_t, L_t) = (K^*, L^*).",
+    "title": "Does uncoupled single-timescale policy gradient descent-ascent converge globally to the Nash equilibrium in zero-sum LQ dynamic games?",
+    "topic": "Optimization",
+    "where": "Section 5, Theorems 5.2–5.3, pp. 10–11",
+    "year": 2019
+  },
+  "source_versions": {
+    "timescaleminimax": "2025-01",
+    "zhanglqgames": "2019-05-31"
+  },
+  "sources": {
+    "timescaleminimax": {
+      "authors": [
+        "Tianyi Lin",
+        "Chi Jin",
+        "Michael I. Jordan"
+      ],
+      "edition": "Journal of Machine Learning Research 26",
+      "pages": 45,
+      "sha256": "4cb0a5801693323af203178cdf0d62e3c5b0f98abfe33fc2f16019d8b1f71c9b",
+      "title": "Two-Timescale Gradient Descent Ascent Algorithms for Nonconvex Minimax Optimization",
+      "url": "https://jmlr.org/papers/volume26/22-0863/22-0863.pdf",
+      "year": 2025
+    },
+    "zhanglqgames": {
+      "authors": [
+        "Kaiqing Zhang",
+        "Zhuoran Yang",
+        "Tamer Başar"
+      ],
+      "edition": "arXiv 1906.00729v1",
+      "pages": 53,
+      "sha256": "ab8458e3aabae50fb3c6e87de48eef9638db2f8c31178577a86b28f1ceef3349",
+      "title": "Policy Optimization Provably Converges to Nash Equilibria in Zero-Sum Linear Quadratic Games",
+      "url": "https://arxiv.org/pdf/1906.00729v1",
+      "year": 2019
+    }
+  }
+}

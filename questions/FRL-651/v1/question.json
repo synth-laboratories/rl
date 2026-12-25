@@ -1,0 +1,92 @@
+{
+  "edition": "2026.26",
+  "posed": "2011-10-21",
+  "question": {
+    "boundary": "Fixed-n heavy-traffic limits (ρ → 1 with n fixed) are settled for MaxWeight by Maguluri and Srikant but carry O(n²) pre-limit additive error. Recursive k-batching hits exponent 2^k/(2^k − 1) strictly above 1 for every finite k.",
+    "id": "FRL-651",
+    "lead": "The Shah–Tsitsiklis–Zhong conjecture posits that optimal total queue length in an n×n input-queued switch scales as Θ(n/(1−ρ)) up to logarithms across all system sizes n and loads ρ. October 2026 recursive k-batching drove the exponent of 1/(1−ρ) arbitrarily close to 1, yet exact exponent 1 uniformly over (n, ρ), general traffic, and MaxWeight remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">[</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo separator=\"true\">,</mo><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>Q</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">∞</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\">]</mo></mrow><mo>=</mo><mover accent=\"true\"><mi mathvariant=\"normal\">Θ</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mfrac><mi>n</mi><mrow><mn>1</mn><mo>−</mo><mi>ρ</mi></mrow></mfrac><mo fence=\"true\">)</mo></mrow><mspace width=\"2em\"/><mtext>uniformly over all </mtext><mi>n</mi><mo>≥</mo><mn>1</mn><mo separator=\"true\">,</mo><mtext> </mtext><mi>ρ</mi><mo>∈</mo><mo stretchy=\"false\">(</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathbb{E}\\!\\left[\\sum_{i,j=1}^{n} Q_{ij}(\\infty)\\right] = \\widetilde{\\Theta}\\!\\left(\\frac{n}{1 - \\rho}\\right)\\qquad \\text{uniformly over all } n \\ge 1,\\ \\rho \\in (0, 1).</annotation></semantics></math>",
+    "meaning": "Does there exist a scheduling policy (and in particular does the canonical MaxWeight matching policy) achieve Õ(n/(1−ρ)) expected total steady-state queue length uniformly across all pairs (n, ρ) in N × (0, 1) and all doubly substochastic arrival matrices Λ, hitting exact exponent 1 on 1/(1−ρ)?",
+    "page": 2,
+    "paper": "shahwaltonswitch",
+    "progress": [
+      {
+        "id": "FRL-651-E1",
+        "note": "Recalls the Shah–Tsitsiklis–Zhong conjecture of O(n/(1−ρ)) queue scaling and proves optimal scaling in restricted switched-network regimes.",
+        "page": 2,
+        "paper": "shahwaltonswitch",
+        "where": "Section 1, pp. 1–2, and Section 5, p. 26"
+      },
+      {
+        "id": "FRL-651-E2",
+        "note": "Proves MaxWeight achieves Θ(n/(1−ρ)) queue scaling in the traditional fixed-n heavy-traffic limit under uniform traffic, leaving uniform large-n scaling and general traffic open.",
+        "page": 9,
+        "paper": "maguluriswitch",
+        "where": "Sections 1–3, pp. 1–2 and 9, and Conclusion, p. 20"
+      },
+      {
+        "id": "FRL-651-E3",
+        "note": "Designs recursive k-level batching achieving O(n log(max(n, 1/(1−ρ))) / (1−ρ)^(2^k/(2^k−1))) under uniform traffic, approaching but not yet reaching exact exponent 1.",
+        "page": 4,
+        "paper": "ameenswitch",
+        "where": "Section 1, pp. 1–4, and Section 3.1, p. 7"
+      }
+    ],
+    "related": [
+      "FRL-646",
+      "FRL-661"
+    ],
+    "revision": 1,
+    "setup": "Consider a discrete-time n×n input-queued crossbar switch with n² queues Q_{ij}(t) in Z_{≥ 0}. Independent arrivals A_{ij}(t) have rate matrix Λ = (λ_{ij}) with bounded variances O(λ_{ij}) satisfying doubly substochastic load constraints max_i ∑_j λ_{ij} ≤ ρ and max_j ∑_i λ_{ij} ≤ ρ for ρ in (0, 1). Each slot, a policy selects a permutation matrix S(t) in P_n and updates Q_{ij}(t+1) = max(Q_{ij}(t) − S_{ij}(t), 0) + A_{ij}(t).",
+    "status": "Conjecture",
+    "tex": "\\mathbb{E}\\!\\left[\\sum_{i,j=1}^{n} Q_{ij}(\\infty)\\right] = \\widetilde{\\Theta}\\!\\left(\\frac{n}{1 - \\rho}\\right)\\qquad \\text{uniformly over all } n \\ge 1,\\ \\rho \\in (0, 1).",
+    "title": "Does an input-queued switch admit O(n/(1−ρ)) total queue-size scaling uniformly across all large-system heavy-traffic regimes?",
+    "topic": "Markov chains",
+    "where": "Section 1, p. 2, and Section 5, p. 26",
+    "year": 2011
+  },
+  "source_versions": {
+    "ameenswitch": "2026-10-27",
+    "maguluriswitch": "2015-03-19",
+    "shahwaltonswitch": "2011-10-21"
+  },
+  "sources": {
+    "ameenswitch": {
+      "authors": [
+        "Taha Ameen",
+        "Weina Wang"
+      ],
+      "edition": "arXiv 2610.37521v1",
+      "pages": 34,
+      "sha256": "42d1938ddcecc22c91f4311f3662e9e4adcdadcaee16bbbfd40ff2f0065a30c9",
+      "title": "Approaching Optimal Scaling of Queue Size for an Input-Queued Switch",
+      "url": "https://arxiv.org/pdf/2610.37521v1",
+      "year": 2026
+    },
+    "maguluriswitch": {
+      "authors": [
+        "Siva Theja Maguluri",
+        "R. Srikant"
+      ],
+      "edition": "arXiv 1503.05872v1",
+      "pages": 23,
+      "sha256": "f3296d0b7efedb5f071b1a7bd84da88d8758d13ab2df66550334e44072113ed7",
+      "title": "Queue Length Behavior in a Switch under the MaxWeight Algorithm",
+      "url": "https://arxiv.org/pdf/1503.05872v1",
+      "year": 2015
+    },
+    "shahwaltonswitch": {
+      "authors": [
+        "Devavrat Shah",
+        "Neil S. Walton",
+        "Yuan Zhong"
+      ],
+      "edition": "arXiv 1110.4697v1",
+      "pages": 36,
+      "sha256": "475374cc173a1651c17c146e5c06d2eba3b50440466345fcea83c76e714afe20",
+      "title": "Optimal queue-size scaling in switched networks",
+      "url": "https://arxiv.org/pdf/1110.4697v1",
+      "year": 2011
+    }
+  }
+}

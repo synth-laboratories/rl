@@ -1,0 +1,100 @@
+{
+  "edition": "2026.26",
+  "posed": "2021-07-07",
+  "question": {
+    "boundary": "Monotone or small-horizon games with classical smooth master equations are already settled quantitatively. General discrete-time computation of Lipschitz mean-field Nash equilibria is already PPAD-complete and excluded.",
+    "id": "FRL-638",
+    "lead": "Under Lasry–Lions or displacement monotonicity, smooth master equations give quantitative convergence rates from N-player closed-loop Nash equilibria to the unique mean-field equilibrium. Without monotonicity or uniqueness, compactness yields only qualitative weak subsequential limits. Do quantitative rates and general equilibrium selection principles hold?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mrow><mi mathvariant=\"normal\">d</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">t</mi></mrow><msub><mi>W</mi><mn>1</mn></msub></msub><mtext> ⁣</mtext><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi mathvariant=\"script\">L</mi><mo stretchy=\"false\">(</mo><msup><mi>μ</mi><mi>N</mi></msup><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mtext> </mtext><msub><mi mathvariant=\"script\">E</mi><mrow><mi mathvariant=\"normal\">M</mi><mi mathvariant=\"normal\">F</mi><mi mathvariant=\"normal\">G</mi></mrow></msub><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo>≤</mo><mi>C</mi><msup><mi>N</mi><mrow><mo>−</mo><mi>β</mi></mrow></msup><mspace width=\"2em\"/><mo stretchy=\"false\">(</mo><mi>β</mi><mo>&gt;</mo><mn>0</mn><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo></mrow><annotation encoding=\"application/x-tex\">\\mathrm{dist}_{W_1}\\!\\bigl(\\mathcal{L}(\\mu^N),\\, \\mathcal{E}_{\\mathrm{MFG}}\\bigr) \\le C N^{-\\beta} \\qquad (\\beta &gt; 0),</annotation></semantics></math>",
+    "meaning": "For smooth non-monotone N-player closed-loop differential games without uniqueness, does the 1-Wasserstein distance from N-player Nash empirical-measure laws to E_MFG decay at an explicit algebraic rate O(N^(−β)), and which weak mean-field equilibria can arise as limits of N-player Markovian approximate Nash equilibria?",
+    "page": 4,
+    "paper": "lackerclosedloop",
+    "progress": [
+      {
+        "id": "FRL-638-E1",
+        "note": "Proves every subsequential limit of N-player closed-loop approximate Nash equilibria with common noise is a weak MFG equilibrium, leaving rates and realizability of all weak equilibria open.",
+        "page": 4,
+        "paper": "lackerclosedloop",
+        "where": "Section 1, p. 4"
+      },
+      {
+        "id": "FRL-638-E2",
+        "note": "Surveys learning in mean-field games and highlights non-monotone multi-equilibrium convergence and finite-N approximation guarantees as central open challenges.",
+        "page": 37,
+        "paper": "laurieremfg",
+        "where": "Section 6, Conclusion and perspectives, p. 37"
+      },
+      {
+        "id": "FRL-638-E3",
+        "note": "Establishes independent policy mirror ascent convergence under contraction and regularization while leaving unregularized non-monotone stationary equilibria open.",
+        "page": 10,
+        "paper": "yardimmfg",
+        "where": "Section 5, Discussion, p. 10"
+      }
+    ],
+    "related": [
+      "FRL-115",
+      "FRL-634",
+      "FRL-642"
+    ],
+    "revision": 1,
+    "setup": "Consider a symmetric N-player stochastic differential game on [0, T] with dynamics dX_t^i = b(t, X_t^i, μ_t^N, α_t^i) dt + σ dW_t^i + σ_0 dW_t^0 driven by empirical measure μ_t^N = (1/N) ∑_{j=1}^N δ_{X_t^j}, non-degenerate idiosyncratic noise σ greater than 0, and smooth bounded Lipschitz costs that violate Lasry–Lions and displacement monotonicity so that the limiting set E_MFG of weak mean-field equilibria is non-singleton. Players use Markovian closed-loop feedback policies α_t^i = φ^i(t, X_t^1, …, X_t^N).",
+    "status": "Open question",
+    "tex": "\\mathrm{dist}_{W_1}\\!\\bigl(\\mathcal{L}(\\mu^N),\\, \\mathcal{E}_{\\mathrm{MFG}}\\bigr) \\le C N^{-\\beta} \\qquad (\\beta > 0),",
+    "title": "Do N-player closed-loop Nash equilibria of non-monotone mean-field games converge at a quantitative rate and select a canonical equilibrium?",
+    "topic": "Markov chains",
+    "where": "Section 1, p. 4",
+    "year": 2021
+  },
+  "source_versions": {
+    "lackerclosedloop": "2021-07-07",
+    "laurieremfg": "2022-05-25",
+    "yardimmfg": "2022-12-29"
+  },
+  "sources": {
+    "lackerclosedloop": {
+      "authors": [
+        "Daniel Lacker",
+        "Luc Le Flem"
+      ],
+      "edition": "arXiv 2107.03273v1",
+      "pages": 47,
+      "sha256": "b890edc297665a4a0f9e1afb895ab22fa0ab0089bd28153cb32ab6b8f01490ec",
+      "title": "Closed-loop convergence for mean field games with common noise",
+      "url": "https://arxiv.org/pdf/2107.03273v1",
+      "year": 2021
+    },
+    "laurieremfg": {
+      "authors": [
+        "Mathieu Laurière",
+        "Sarah Perrin",
+        "Julien Pérolat",
+        "Sertan Girgin",
+        "Paul Muller",
+        "Romuald Élie",
+        "Matthieu Geist",
+        "Olivier Pietquin"
+      ],
+      "edition": "arXiv 2205.12944v1",
+      "pages": 50,
+      "sha256": "0b2054c8bf30a1dc4262766d8d92010e281c7c15cae1ec87d8b357d834d34d5c",
+      "title": "Learning in Mean Field Games: A Survey",
+      "url": "https://arxiv.org/pdf/2205.12944v1",
+      "year": 2022
+    },
+    "yardimmfg": {
+      "authors": [
+        "Batuhan Yardim",
+        "Semih Cayci",
+        "Matthieu Geist",
+        "Niao He"
+      ],
+      "edition": "arXiv 2212.14449v1",
+      "pages": 43,
+      "sha256": "8cdb3a370bdb75a17edca5d466a9a926b2ce10d2af1d143cb109712416e6e810",
+      "title": "Policy Mirror Ascent for Efficient and Independent Learning in Mean Field Games",
+      "url": "https://arxiv.org/pdf/2212.14449v1",
+      "year": 2022
+    }
+  }
+}

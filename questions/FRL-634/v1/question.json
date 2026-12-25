@@ -1,0 +1,98 @@
+{
+  "edition": "2026.26",
+  "posed": "2022-04-08",
+  "question": {
+    "boundary": "Algorithms that use a shared public random seed to synchronize non-stationary policies, communicate between episodes, or assume two-player zero-sum payoffs are excluded.",
+    "id": "FRL-634",
+    "lead": "Computing stationary Markov coarse correlated equilibria in general-sum discounted Markov games is PPAD-hard, whereas non-stationary Markov CCE can be computed in polynomial time with shared randomness. Without shared randomness or communication, can radically uncoupled learners still reach approximate CCE or CE in polynomial time?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>i</mi><mo>∈</mo><mo stretchy=\"false\">[</mo><mi>m</mi><mo stretchy=\"false\">]</mo></mrow></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><msubsup><mi>π</mi><mi>i</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msubsup></munder><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msubsup><mi>V</mi><mi>i</mi><mrow><msubsup><mi>π</mi><mi>i</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msubsup><mo separator=\"true\">,</mo><msub><mi>σ</mi><mrow><mo>−</mo><mi>i</mi></mrow></msub></mrow></msubsup><mo stretchy=\"false\">(</mo><mi>ρ</mi><mo stretchy=\"false\">)</mo><mo>−</mo><msubsup><mi>V</mi><mi>i</mi><mi>σ</mi></msubsup><mo stretchy=\"false\">(</mo><mi>ρ</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo>≤</mo><mi>ε</mi><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi>T</mi><mo>≤</mo><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mtext> ⁣</mtext><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi>S</mi><mo separator=\"true\">,</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>m</mi><mo separator=\"true\">,</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>γ</mi><msup><mo stretchy=\"false\">)</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo separator=\"true\">,</mo><msup><mi>ε</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\max_{i\\in[m]}\\sup_{\\pi&#x27;_i}\\bigl(V_i^{\\pi&#x27;_i,\\sigma_{-i}}(\\rho) - V_i^{\\sigma}(\\rho)\\bigr) \\le \\varepsilon,\\qquad T \\le \\operatorname{poly}\\!\\bigl(S, A, m, (1-\\gamma)^{-1}, \\varepsilon^{-1}\\bigr).</annotation></semantics></math>",
+    "meaning": "Does there exist a radically uncoupled learning algorithm with polynomial per-step computation whose empirical play distribution σ is an ε-approximate CCE (or CE) after polynomially many steps in S, A, m, 1/(1−γ), and 1/ε, or do computational or information-theoretic barriers forbid polynomial-time radically uncoupled convergence?",
+    "page": 3,
+    "paper": "daskalakismarkov",
+    "progress": [
+      {
+        "id": "FRL-634-E1",
+        "note": "Proves computing stationary Markov CCE in general-sum discounted games is PPAD-hard while giving a polynomial-time non-stationary CCE algorithm that requires shared randomness.",
+        "page": 3,
+        "paper": "daskalakismarkov",
+        "where": "Section 1, pp. 2–6, and Theorem 3.1, p. 8"
+      },
+      {
+        "id": "FRL-634-E2",
+        "note": "Establishes decentralized regret minimization and equilibrium convergence in general-sum episodic Markov games under coordinated self-play schedules.",
+        "page": 4,
+        "paper": "erezmarkov",
+        "where": "Section 1, pp. 1–4"
+      },
+      {
+        "id": "FRL-634-E3",
+        "note": "Achieves uncoupled bandit-feedback last-iterate convergence in two-player zero-sum Markov games while highlighting general decentralized multi-agent convergence as open.",
+        "page": 5,
+        "paper": "caiuncoupled",
+        "where": "Section 1, p. 5, and Theorem 3, p. 10"
+      }
+    ],
+    "related": [
+      "FRL-060",
+      "FRL-090",
+      "FRL-653"
+    ],
+    "revision": 1,
+    "setup": "Consider an m-player infinite-horizon γ-discounted general-sum tabular Markov game with S states, action sets of size at most A, rewards in [0, 1], and initial state distribution ρ. Each player runs a radically uncoupled bandit-feedback dynamic, updating her strategy at step t solely from her own observed state s_t, her own chosen action a_{i,t}, and her own realized reward r_{i,t}, with no shared randomness, no communication, and no observation of opponents' actions or payoffs.",
+    "status": "Open question",
+    "tex": "\\max_{i\\in[m]}\\sup_{\\pi'_i}\\bigl(V_i^{\\pi'_i,\\sigma_{-i}}(\\rho) - V_i^{\\sigma}(\\rho)\\bigr) \\le \\varepsilon,\\qquad T \\le \\operatorname{poly}\\!\\bigl(S, A, m, (1-\\gamma)^{-1}, \\varepsilon^{-1}\\bigr).",
+    "title": "Can radically uncoupled learning converge in polynomial time to approximate CCE or CE in general-sum discounted Markov games?",
+    "topic": "Planning",
+    "where": "Section 1, pp. 2–6, and Section 5, p. 16",
+    "year": 2022
+  },
+  "source_versions": {
+    "caiuncoupled": "2023-03-05",
+    "daskalakismarkov": "2022-04-08",
+    "erezmarkov": "2022-07-28"
+  },
+  "sources": {
+    "caiuncoupled": {
+      "authors": [
+        "Yang Cai",
+        "Haipeng Luo",
+        "Chen-Yu Wei",
+        "Weiqiang Zheng"
+      ],
+      "edition": "arXiv 2303.02738v1",
+      "pages": 46,
+      "sha256": "685d063a318bc90c9743e45ceb4d188de6ba190660072940c872693f8a4f53b1",
+      "title": "Uncoupled and Convergent Learning in Two-Player Zero-Sum Markov Games with Bandit Feedback",
+      "url": "https://arxiv.org/pdf/2303.02738v1",
+      "year": 2023
+    },
+    "daskalakismarkov": {
+      "authors": [
+        "Constantinos Daskalakis",
+        "Noah Golowich",
+        "Kaiqing Zhang"
+      ],
+      "edition": "arXiv 2204.03991v1",
+      "pages": 51,
+      "sha256": "ffee64fe9c86b5495235759f68b38ed07588f9165f55167e9cef598a052dd918",
+      "title": "The Complexity of Markov Equilibrium in Stochastic Games",
+      "url": "https://arxiv.org/pdf/2204.03991v1",
+      "year": 2022
+    },
+    "erezmarkov": {
+      "authors": [
+        "Liad Erez",
+        "Tal Lancewicki",
+        "Uri Sherman",
+        "Tomer Koren",
+        "Yishay Mansour"
+      ],
+      "edition": "arXiv 2207.14211v1",
+      "pages": 36,
+      "sha256": "81618c8b46a7cefe9f7894d831df7f77b24c4408aa595bfa1be163261d0b42b9",
+      "title": "Regret Minimization and Convergence to Equilibria in General-sum Markov Games",
+      "url": "https://arxiv.org/pdf/2207.14211v1",
+      "year": 2022
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "edition": "2026.26",
+  "posed": "2026-07-03",
+  "question": {
+    "boundary": "Fixed action sets or orthogonality assumptions on A_t are excluded. The gap specifically concerns the d^(1/6) factor separating the blockwise misspecification upper bound from the Ω(d^(2/3) P_T^(1/3) T^(2/3)) lower bound.",
+    "id": "FRL-637",
+    "lead": "A July 2026 misspecification reduction broke the T^(3/4) barrier for non-stationary linear bandits with arbitrary time-varying decision sets, reaching Õ(d^(5/6) P_T^(1/3) T^(2/3)). Does the optimal minimax dimension exponent equal 2/3, or do changing decision sets force a strictly larger power of d?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">Ω</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msup><mi>d</mi><mrow><mn>2</mn><mi mathvariant=\"normal\">/</mi><mn>3</mn></mrow></msup><msubsup><mi>P</mi><mi>T</mi><mrow><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>3</mn></mrow></msubsup><msup><mi>T</mi><mrow><mn>2</mn><mi mathvariant=\"normal\">/</mi><mn>3</mn></mrow></msup><mo fence=\"true\">)</mo></mrow><mo>≤</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">g</mi></mrow></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mo stretchy=\"false\">{</mo><msub><mi>θ</mi><mi>t</mi></msub><mo stretchy=\"false\">}</mo><mo>:</mo><msub><mi>P</mi><mi>T</mi></msub></mrow></munder><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><msub><mrow><mi mathvariant=\"normal\">D</mi><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">g</mi></mrow><mi>T</mi></msub><mo stretchy=\"false\">]</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msup><mi>d</mi><mrow><mn>5</mn><mi mathvariant=\"normal\">/</mi><mn>6</mn></mrow></msup><msubsup><mi>P</mi><mi>T</mi><mrow><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>3</mn></mrow></msubsup><msup><mi>T</mi><mrow><mn>2</mn><mi mathvariant=\"normal\">/</mi><mn>3</mn></mrow></msup><mo fence=\"true\">)</mo></mrow><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\Omega\\!\\left(d^{2/3} P_T^{1/3} T^{2/3}\\right) \\le \\inf_{\\mathrm{alg}}\\sup_{\\{\\theta_t\\}:P_T} \\mathbb{E}[\\mathrm{DReg}_T] \\le \\widetilde{O}\\!\\left(d^{5/6} P_T^{1/3} T^{2/3}\\right).</annotation></semantics></math>",
+    "meaning": "Pin down the exact minimax dimension exponent α in [2/3, 5/6] for non-stationary linear bandits with arbitrary compact round-specific decision sets A_t, and determine whether a parameter-free algorithm (not knowing P_T) can attain Õ(d^(2/3) P_T^(1/3) T^(2/3)).",
+    "page": 17,
+    "paper": "hunonstatlinear",
+    "progress": [
+      {
+        "id": "FRL-637-E1",
+        "note": "Provides a parameter-free black-box non-stationarity wrapper via MASTER for linear and tabular learners without prior knowledge of P_T.",
+        "page": 15,
+        "paper": "weiluomaster",
+        "where": "Theorem 5, p. 15"
+      },
+      {
+        "id": "FRL-637-E2",
+        "note": "Proves Õ(d^(5/6) P_T^(1/3) T^(2/3)) dynamic regret for general time-varying decision sets via misspecification reductions and explicitly poses closing the d^(1/6) gap to d^(2/3).",
+        "page": 17,
+        "paper": "hunonstatlinear",
+        "where": "Theorem 2, p. 16, and Section 5, Conclusion, p. 17"
+      }
+    ],
+    "related": [
+      "FRL-627",
+      "FRL-636",
+      "FRL-648"
+    ],
+    "revision": 1,
+    "setup": "Consider a d-dimensional non-stationary linear bandit over T rounds. At each round t, an adversary reveals an arbitrary compact decision set A_t in the unit Euclidean ball of R^d, the learner selects x_t in A_t, and observes y_t = ⟨θ_t, x_t⟩ + η_t with conditionally 1-subgaussian noise η_t. The oblivious parameter path θ_1, …, θ_T in the unit ball obeys total variation budget ∑_{t=1}^{T−1} ||θ_{t+1} − θ_t||_2 ≤ P_T. Dynamic regret is DReg_T = ∑_{t=1}^T (max_{x in A_t} ⟨θ_t, x⟩ − ⟨θ_t, x_t⟩).",
+    "status": "Open question",
+    "tex": "\\Omega\\!\\left(d^{2/3} P_T^{1/3} T^{2/3}\\right) \\le \\inf_{\\mathrm{alg}}\\sup_{\\{\\theta_t\\}:P_T} \\mathbb{E}[\\mathrm{DReg}_T] \\le \\widetilde{O}\\!\\left(d^{5/6} P_T^{1/3} T^{2/3}\\right).",
+    "title": "What is the exact dimension exponent in dynamic regret for non-stationary linear bandits with general time-varying action sets?",
+    "topic": "Exploration",
+    "where": "Section 5, Conclusion, pp. 16–17",
+    "year": 2026
+  },
+  "source_versions": {
+    "hunonstatlinear": "2026-07-03",
+    "weiluomaster": "2021-02-10"
+  },
+  "sources": {
+    "hunonstatlinear": {
+      "authors": [
+        "Zihao Hu",
+        "Yuan Yao",
+        "Jiheng Zhang",
+        "Zhengyuan Zhou"
+      ],
+      "edition": "arXiv 2607.02891v1",
+      "pages": 22,
+      "sha256": "5593d1d5ac610cfce742b3696bf5205886a3cab631e9a89b86a55ea29e208c3c",
+      "title": "Dynamic Regret for Non-Stationary Linear Bandits via Misspecification Reductions",
+      "url": "https://arxiv.org/pdf/2607.02891v1",
+      "year": 2026
+    },
+    "weiluomaster": {
+      "authors": [
+        "Chen-Yu Wei",
+        "Haipeng Luo"
+      ],
+      "edition": "arXiv 2102.05406v1",
+      "pages": 37,
+      "sha256": "2b08731bf24f1baadb1ae6b091b4707f8f2851ad4edaad875acd8a552b1e6a7e",
+      "title": "Non-stationary Reinforcement Learning without Prior Knowledge: An Optimal Black-box Approach",
+      "url": "https://arxiv.org/pdf/2102.05406v1",
+      "year": 2021
+    }
+  }
+}

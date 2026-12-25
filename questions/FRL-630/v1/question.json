@@ -1,0 +1,135 @@
+{
+  "edition": "2026.26",
+  "posed": "2023-12-01",
+  "question": {
+    "boundary": "Positive KL regularization τ greater than 0 yields full-support strongly monotone games and solves a biased objective. Outputting a uniform mixture over all T historical checkpoints violates the single-loop last-iterate requirement.",
+    "id": "FRL-630",
+    "lead": "KL-regularized Nash learning from human feedback converges rapidly in the last iterate to a full-support regularized equilibrium, while unregularized self-play guarantees hold only for historical averages. Can a single-loop O(1)-memory algorithm match the Õ(A/ε²) average-iterate rate in the last iterate without regularization?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">[</mo><mrow><mi mathvariant=\"normal\">D</mi><mi mathvariant=\"normal\">u</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">y</mi><mi mathvariant=\"normal\">G</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">p</mi></mrow><mo stretchy=\"false\">(</mo><msub><mi>π</mi><mi>T</mi></msub><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">]</mo><mo>=</mo><mi mathvariant=\"double-struck\">E</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">[</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>y</mi><mo>∈</mo><mi mathvariant=\"script\">Y</mi></mrow></munder><mi mathvariant=\"script\">P</mi><mo stretchy=\"false\">(</mo><mi>y</mi><mo separator=\"true\">,</mo><msub><mi>π</mi><mi>T</mi></msub><mo stretchy=\"false\">)</mo><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo fence=\"true\">]</mo></mrow><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msqrt><mfrac><mi>A</mi><mi>T</mi></mfrac></msqrt><mo fence=\"true\">)</mo></mrow><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathbb{E}\\bigl[\\mathrm{DualityGap}(\\pi_T)\\bigr] = \\mathbb{E}\\!\\left[\\max_{y\\in\\mathcal{Y}} \\mathcal{P}(y, \\pi_T) - \\frac{1}{2}\\right] \\le \\widetilde{O}\\!\\left(\\sqrt{\\frac{A}{T}}\\right).</annotation></semantics></math>",
+    "meaning": "For arbitrary unregularized preference matrices including degenerate boundary Nash equilibria, does there exist a single-loop O(1)-memory bandit-feedback algorithm achieving the displayed Õ(√(A/T)) last-iterate duality gap uniformly without problem-dependent condition numbers, or is there a strict statistical separation between last-iterate and average-iterate sample complexity?",
+    "page": 19,
+    "paper": "munosnlhf",
+    "progress": [
+      {
+        "id": "FRL-630-E1",
+        "note": "Introduces Nash Learning from Human Feedback and proves last-iterate convergence for KL-regularized Nash-MD, leaving unregularized finite-sample last-iterate rates open.",
+        "page": 11,
+        "paper": "munosnlhf",
+        "where": "Section 7.2, p. 11, and Section 9, p. 19"
+      },
+      {
+        "id": "FRL-630-E2",
+        "note": "Proves minimax-optimal average-iterate guarantees for unregularized Self-Play Preference Optimization without establishing last-iterate convergence.",
+        "page": 6,
+        "paper": "swamyspo",
+        "where": "Theorem 3.3, p. 6, and Section 5, p. 10"
+      },
+      {
+        "id": "FRL-630-E3",
+        "note": "Establishes finite-sample guarantees for online iterative NLHF under KL regularization, relying on strong monotonicity from the regularization weight.",
+        "page": 15,
+        "paper": "yenlhf",
+        "where": "Sections 3–5 and Related Work, p. 15"
+      },
+      {
+        "id": "FRL-630-E4",
+        "note": "Proves exact-gradient extragradient last-iterate convergence for tabular preference optimization, leaving stochastic bandit-feedback unregularized boundary equilibria open.",
+        "page": 6,
+        "paper": "zhouegpo",
+        "where": "Theorem 1, p. 6"
+      }
+    ],
+    "related": [
+      "FRL-553",
+      "FRL-629",
+      "FRL-657"
+    ],
+    "revision": 1,
+    "setup": "Let Y be a finite response space of size A and P(y, y') in [0, 1] be a general skew-symmetric preference oracle with P(y, y') + P(y', y) = 1, possibly non-transitive and admitting non-unique or boundary Nash equilibria whose support is strictly smaller than Y. Over T online rounds, a single-loop algorithm with O(1) policy memory (no replay buffer or uniform averaging over past iterates) draws comparison pairs (y_t, y'_t) from its current policy π_t in Δ(Y) and observes Bernoulli(P(y_t, y'_t)). Evaluate the unregularized last-iterate duality gap DualityGap(π_T) = max_{y in Y} P(y, π_T) − 1/2.",
+    "status": "Open question",
+    "tex": "\\mathbb{E}\\bigl[\\mathrm{DualityGap}(\\pi_T)\\bigr] = \\mathbb{E}\\!\\left[\\max_{y\\in\\mathcal{Y}} \\mathcal{P}(y, \\pi_T) - \\frac{1}{2}\\right] \\le \\widetilde{O}\\!\\left(\\sqrt{\\frac{A}{T}}\\right).",
+    "title": "Can single-loop unregularized Nash learning from human feedback achieve optimal last-iterate sample complexity with degenerate-support equilibria?",
+    "topic": "Optimization",
+    "where": "Section 7.2, p. 11, and Section 9, Conclusion and future work, p. 19",
+    "year": 2023
+  },
+  "source_versions": {
+    "munosnlhf": "2023-12-01",
+    "swamyspo": "2024-01-08",
+    "yenlhf": "2024-02-11",
+    "zhouegpo": "2025-07-09"
+  },
+  "sources": {
+    "munosnlhf": {
+      "authors": [
+        "Rémi Munos",
+        "Michal Valko",
+        "Daniele Calandriello",
+        "Mohammad Gheshlaghi Azar",
+        "Mark Rowland",
+        "Zhaohan Daniel Guo",
+        "Yunhao Tang",
+        "Matthieu Geist",
+        "Thomas Mesnard",
+        "Andrea Michi",
+        "Marco Selvi",
+        "Sertan Girgin",
+        "Nikola Momchev",
+        "Olivier Bachem",
+        "Daniel J. Mankowitz",
+        "Doina Precup",
+        "Bilal Piot"
+      ],
+      "edition": "arXiv 2312.00886v1",
+      "pages": 28,
+      "sha256": "c854c30e29031781de081cb6db748778001baa81e56839a3eabfb1262dfaaf2e",
+      "title": "Nash Learning from Human Feedback",
+      "url": "https://arxiv.org/pdf/2312.00886v1",
+      "year": 2023
+    },
+    "swamyspo": {
+      "authors": [
+        "Gokul Swamy",
+        "Christoph Dann",
+        "Rahul Kidambi",
+        "Zhiwei Steven Wu",
+        "Alekh Agarwal"
+      ],
+      "edition": "arXiv 2401.04056v1",
+      "pages": 28,
+      "sha256": "a8c9edd12526b5e429bd34203014a477e6e632d92f3709e00bf7792198cdabb3",
+      "title": "A Minimaximalist Approach to Reinforcement Learning from Human Feedback",
+      "url": "https://arxiv.org/pdf/2401.04056v1",
+      "year": 2024
+    },
+    "yenlhf": {
+      "authors": [
+        "Chenlu Ye",
+        "Wei Xiong",
+        "Yuheng Zhang",
+        "Hanze Dong",
+        "Nan Jiang",
+        "Tong Zhang"
+      ],
+      "edition": "arXiv 2402.07314v1",
+      "pages": 31,
+      "sha256": "67474fddbb1711c51ff64fb8f31205bf5125ccf2a4992373c8cae3394d8892d1",
+      "title": "Online Iterative Reinforcement Learning from Human Feedback with General Preference Model",
+      "url": "https://arxiv.org/pdf/2402.07314v1",
+      "year": 2024
+    },
+    "zhouegpo": {
+      "authors": [
+        "Runlong Zhou",
+        "Maryam Fazel",
+        "Simon S. Du"
+      ],
+      "edition": "arXiv 2503.08942v3",
+      "pages": 38,
+      "sha256": "c94bb5e7cdf958814b296b6b5bcb52f773a76ad92425a4276bf6753f56e97f20",
+      "title": "Extragradient Preference Optimization (EGPO): Beyond Last-Iterate Convergence for Nash Learning from Human Feedback",
+      "url": "https://arxiv.org/pdf/2503.08942v3",
+      "year": 2025
+    }
+  }
+}

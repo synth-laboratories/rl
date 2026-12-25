@@ -1,0 +1,74 @@
+{
+  "edition": "2026.26",
+  "posed": "2021-06-05",
+  "question": {
+    "boundary": "Deterministic-transition MDPs and computationally intractable algorithms that enumerate all A^S policies or solve nonconvex global saddle points are excluded. Minimax regret minimization is a distinct objective.",
+    "id": "FRL-640",
+    "lead": "Fixed-confidence best-policy identification in communicating tabular MDPs and linear MDPs satisfies an exact information-theoretic lower bound T^*(M) log(1/δ), but computing the optimal exploration allocation requires solving a nonconvex max-min program over all alternative MDPs. Can a polynomial-time algorithm match T^*(M) up to a universal constant?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi mathvariant=\"normal\">lim sup</mi><mo>⁡</mo></mrow><mrow><mi>δ</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><msub><mi mathvariant=\"double-struck\">E</mi><mi>M</mi></msub><mo stretchy=\"false\">[</mo><msub><mi>τ</mi><mi>δ</mi></msub><mo stretchy=\"false\">]</mo></mrow><mrow><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo></mrow></mfrac><mo>≤</mo><mi>C</mi><mo>⋅</mo><msup><mi>T</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mi>M</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msup><mi>T</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mi>M</mi><msup><mo stretchy=\"false\">)</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>=</mo><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>ω</mi><mo>∈</mo><mi mathvariant=\"normal\">Ω</mi><mo stretchy=\"false\">(</mo><mi>M</mi><mo stretchy=\"false\">)</mo></mrow></munder><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><msup><mi>M</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mo>∈</mo><mrow><mi mathvariant=\"normal\">A</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">t</mi></mrow><mo stretchy=\"false\">(</mo><mi>M</mi><mo stretchy=\"false\">)</mo></mrow></munder><munder><mo>∑</mo><mrow><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi></mrow></munder><mi>ω</mi><mo stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><mrow><mi mathvariant=\"normal\">K</mi><mi mathvariant=\"normal\">L</mi></mrow><mo stretchy=\"false\">(</mo><msub><mi>P</mi><mi>M</mi></msub><mi mathvariant=\"normal\">∥</mi><msub><mi>P</mi><msup><mi>M</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup></msub><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\limsup_{\\delta\\to 0}\\frac{\\mathbb{E}_M[\\tau_\\delta]}{\\log(1/\\delta)} \\le C\\cdot T^*(M),\\qquad T^*(M)^{-1} = \\sup_{\\omega\\in\\Omega(M)}\\inf_{M&#x27;\\in\\mathrm{Alt}(M)}\\sum_{s,a}\\omega(s,a)\\,\\mathrm{KL}(P_M\\|P_{M&#x27;}).</annotation></semantics></math>",
+    "meaning": "Does there exist a polynomial-time (in S, A, 1/(1−γ) or d, 1/(1−γ)) δ-PAC algorithm attaining the displayed asymptotic instance-optimality bound for an absolute constant C (ideally C = 1) across all communicating tabular MDPs or linear MDPs, or is constant-factor approximation of T^*(M) computationally hard?",
+    "page": 4,
+    "paper": "almarjaninav",
+    "progress": [
+      {
+        "id": "FRL-640-E1",
+        "note": "Derives the exact navigation lower bound T^*(M) log(1/δ) for online BPI in communicating MDPs and shows tractable convex relaxations lose extra factors in S and 1/(1−γ).",
+        "page": 4,
+        "paper": "almarjaninav",
+        "where": "Lemma 1 and Section 3–4, pp. 4–8"
+      },
+      {
+        "id": "FRL-640-E2",
+        "note": "Derives the nonconvex instance-specific lower bound for fixed-confidence BPI in discounted linear MDPs and gives a tractable allocation algorithm with suboptimal multiplicative gaps.",
+        "page": 5,
+        "paper": "taupinbpi",
+        "where": "Theorems 1–3, pp. 5–7"
+      }
+    ],
+    "related": [
+      "FRL-272",
+      "FRL-334",
+      "FRL-648"
+    ],
+    "revision": 1,
+    "setup": "Consider fixed-confidence best-policy identification in an unknown discounted communicating tabular MDP M with S states, A actions, and unique optimal policy π^* (observed along a single controlled trajectory), or in a discounted d-dimensional linear MDP under a generative model. A δ-PAC learner stops at a random time τ_δ and outputs π^* with probability at least 1 − δ. Let Ω(M) be the polytope of feasible stationary occupancy allocations and Alt(M) be the set of alternative MDPs with a different optimal policy, defining characteristic time T^*(M).",
+    "status": "Open question",
+    "tex": "\\limsup_{\\delta\\to 0}\\frac{\\mathbb{E}_M[\\tau_\\delta]}{\\log(1/\\delta)} \\le C\\cdot T^*(M),\\qquad T^*(M)^{-1} = \\sup_{\\omega\\in\\Omega(M)}\\inf_{M'\\in\\mathrm{Alt}(M)}\\sum_{s,a}\\omega(s,a)\\,\\mathrm{KL}(P_M\\|P_{M'}).",
+    "title": "Is there a polynomial-time asymptotically instance-optimal algorithm for online best-policy identification in communicating or linear MDPs?",
+    "topic": "Exploration",
+    "where": "Section 3, Lemma 1 and navigation lower bound, pp. 4–5",
+    "year": 2021
+  },
+  "source_versions": {
+    "almarjaninav": "2021-06-05",
+    "taupinbpi": "2022-08-11"
+  },
+  "sources": {
+    "almarjaninav": {
+      "authors": [
+        "Aymen Al Marjani",
+        "Aurélien Garivier",
+        "Alexandre Proutière"
+      ],
+      "edition": "arXiv 2106.02847v1",
+      "pages": 40,
+      "sha256": "66d5010422975321cf8177db189aed20f10d2fa26dd6db622c1754e37f44c5b8",
+      "title": "Navigating to the Best Policy in Markov Decision Processes",
+      "url": "https://arxiv.org/pdf/2106.02847v1",
+      "year": 2021
+    },
+    "taupinbpi": {
+      "authors": [
+        "Jérôme Taupin",
+        "Yassir Jedra",
+        "Alexandre Proutière"
+      ],
+      "edition": "arXiv 2208.05633v1",
+      "pages": 30,
+      "sha256": "957595cf2d645cb8c9f6537b896e9af312a435a399e3f1ce62b7abd516a7e6bb",
+      "title": "Best Policy Identification in Linear MDPs",
+      "url": "https://arxiv.org/pdf/2208.05633v1",
+      "year": 2022
+    }
+  }
+}

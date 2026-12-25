@@ -1,0 +1,140 @@
+{
+  "edition": "2026.26",
+  "posed": "2026-12-17",
+  "question": {
+    "boundary": "Free-order (order-selection) prophet inequalities and i.i.d. prophet inequalities (whose optimal constant is Γ^* ≈ 0.7454) are already settled and distinct from uniformly random arrival order.",
+    "id": "FRL-650",
+    "lead": "A December 2026 result pinned the optimal non-adaptive prophet secretary competitive ratio inside (0.7221, 0.7223), while the best general upper bound stands at 0.7235 and general-graph matching prophet secretary remains at 1 − 1/e. Does adaptivity strictly help, and what is the exact adaptive constant?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mn>0.7221</mn><mo>&lt;</mo><msubsup><mi>α</mi><mrow><mi mathvariant=\"normal\">N</mi><mi mathvariant=\"normal\">A</mi></mrow><mo>∗</mo></msubsup><mo>&lt;</mo><mn>0.7223</mn><mo>≤</mo><msubsup><mi>α</mi><mrow><mi mathvariant=\"normal\">A</mi><mi mathvariant=\"normal\">D</mi></mrow><mo>∗</mo></msubsup><mo>≤</mo><mn>0.7235</mn><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msubsup><mi>α</mi><mrow><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">h</mi></mrow><mo>∗</mo></msubsup><mo>&gt;</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mtext> for general graphs</mtext><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">0.7221 &lt; \\alpha_{\\mathrm{NA}}^* &lt; 0.7223 \\le \\alpha_{\\mathrm{AD}}^* \\le 0.7235,\\qquad \\alpha_{\\mathrm{match}}^* &gt; 1 - e^{-1}\\ \\text{for general graphs}.</annotation></semantics></math>",
+    "meaning": "Determine whether adaptivity strictly improves the single-item prophet secretary competitive ratio (α_AD^* strictly greater than α_NA^*), determine the exact value of α_AD^* inside [0.7221, 0.7235], and determine whether general-graph edge-arrival prophet secretary matching beats 1 − 1/e by a positive constant.",
+    "page": 3,
+    "paper": "jiangprophet",
+    "progress": [
+      {
+        "id": "FRL-650-E1",
+        "note": "Introduces the prophet secretary problem and establishes the 1 − 1/e competitive ratio via time-varying thresholds.",
+        "page": 4,
+        "paper": "esfandiariprophet",
+        "where": "Section 1, pp. 1–4"
+      },
+      {
+        "id": "FRL-650-E2",
+        "note": "Breaks 1 − 1/e to 0.669 using blind strategies and proves an upper bound of 0.675 for blind algorithms.",
+        "page": 7,
+        "paper": "correablind",
+        "where": "Theorems 3 and 5, pp. 7–8, and Section 4.1, p. 10"
+      },
+      {
+        "id": "FRL-650-E3",
+        "note": "Separates random-order prophet secretary from order selection by proving the tightest general adaptive upper bound α_AD^* ≤ 0.7235.",
+        "page": 5,
+        "paper": "giambartolomeiprophet",
+        "where": "Section 1, pp. 5 and 7"
+      },
+      {
+        "id": "FRL-650-E4",
+        "note": "Reaches 0.688 for single-item prophet secretary and 0.641 for bipartite vertex-arrival matching while noting general matching prophet secretary remains open.",
+        "page": 2,
+        "paper": "chenprophetmatch",
+        "where": "Section 1, pp. 2 and 4"
+      },
+      {
+        "id": "FRL-650-E5",
+        "note": "Pinpoints the optimal non-adaptive prophet secretary competitive ratio inside (0.7221, 0.7223), narrowing the adaptive gap to [0.7221, 0.7235].",
+        "page": 3,
+        "paper": "jiangprophet",
+        "where": "Theorem 1.1, p. 3"
+      }
+    ],
+    "related": [
+      "FRL-652",
+      "FRL-655",
+      "FRL-660"
+    ],
+    "revision": 1,
+    "setup": "In the single-item prophet secretary problem, n independent nonnegative random variables X_1, …, X_n with known distributions D_1, …, D_n arrive at independent uniformly random times t_i in [0, 1]. Upon observing (i, t_i, X_i), an online stopping rule τ irrevocably accepts or rejects X_i, accepting at most one item. A non-adaptive rule uses thresholds θ_i(t) independent of past arrivals, while an adaptive rule may condition on the entire observed history. Write α_NA^* and α_AD^* for the optimal worst-case non-adaptive and adaptive competitive ratios inf E[X_τ] / E[max_i X_i].",
+    "status": "Open question",
+    "tex": "0.7221 < \\alpha_{\\mathrm{NA}}^* < 0.7223 \\le \\alpha_{\\mathrm{AD}}^* \\le 0.7235,\\qquad \\alpha_{\\mathrm{match}}^* > 1 - e^{-1}\\ \\text{for general graphs}.",
+    "title": "Does adaptivity strictly improve the competitive ratio of single-item prophet secretary beyond 0.7223, and can general matching prophet secretary beat 1 − 1/e?",
+    "topic": "Planning",
+    "where": "Section 1, Theorem 1.1, pp. 2–4",
+    "year": 2026
+  },
+  "source_versions": {
+    "chenprophetmatch": "2024-11-02",
+    "correablind": "2018-07-19",
+    "esfandiariprophet": "2015-07-05",
+    "giambartolomeiprophet": "2023-04-08",
+    "jiangprophet": "2026-12-17"
+  },
+  "sources": {
+    "chenprophetmatch": {
+      "authors": [
+        "Ziyun Chen",
+        "Zhiyi Huang",
+        "Dongchen Li",
+        "Zhihao Gavin Tang"
+      ],
+      "edition": "arXiv 2411.01191v1",
+      "pages": 35,
+      "sha256": "9df8cdd5fdc859f38fac81cc050743cec239072627d298e435b15fa5710185e9",
+      "title": "Prophet Secretary and Matching: the Significance of the Largest Item",
+      "url": "https://arxiv.org/pdf/2411.01191v1",
+      "year": 2024
+    },
+    "correablind": {
+      "authors": [
+        "Jose Correa",
+        "Raimundo Saona",
+        "Bruno Ziliotto"
+      ],
+      "edition": "arXiv 1807.07483v1",
+      "pages": 23,
+      "sha256": "0ab69894f887d973c12368cd2290e4a02520063e4a6b082e578aabc13ac62001",
+      "title": "Prophet Secretary Through Blind Strategies",
+      "url": "https://arxiv.org/pdf/1807.07483v1",
+      "year": 2018
+    },
+    "esfandiariprophet": {
+      "authors": [
+        "Hossein Esfandiari",
+        "MohammadTaghi Hajiaghayi",
+        "Vahid Liaghat",
+        "Morteza Monemizadeh"
+      ],
+      "edition": "arXiv 1507.01155v1",
+      "pages": 19,
+      "sha256": "70331b2a2dbfe8385b9750605d59621b3a1f11135b5563f5ad30c0cb842cd869",
+      "title": "Prophet Secretary",
+      "url": "https://arxiv.org/pdf/1507.01155v1",
+      "year": 2015
+    },
+    "giambartolomeiprophet": {
+      "authors": [
+        "Giordano Giambartolomei",
+        "Frederik Mallmann-Trenn",
+        "Raimundo Saona"
+      ],
+      "edition": "arXiv 2304.04024v1",
+      "pages": 36,
+      "sha256": "0bcaee588d1cb0f80b2543bd7f27640a366a403e578f71ec8a970c6bbe9253a2",
+      "title": "Prophet Inequalities: Separating Random Order from Order Selection",
+      "url": "https://arxiv.org/pdf/2304.04024v1",
+      "year": 2023
+    },
+    "jiangprophet": {
+      "authors": [
+        "Tianle Jiang",
+        "Haolong Li",
+        "Zhihao Gavin Tang",
+        "Xiaowei Wu"
+      ],
+      "edition": "arXiv 2612.29565v1",
+      "pages": 52,
+      "sha256": "5e10148e3ddd66b1b22eaaffe3a033342c2ba3fbb967aa6b6013e6d011a05b0c",
+      "title": "Optimal Non-Adaptive Algorithm for Prophet Secretary",
+      "url": "https://arxiv.org/pdf/2612.29565v1",
+      "year": 2026
+    }
+  }
+}

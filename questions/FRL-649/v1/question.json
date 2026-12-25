@@ -1,0 +1,79 @@
+{
+  "edition": "2026.26",
+  "posed": "2018-07-27",
+  "question": {
+    "boundary": "Parity games reduce to mean-payoff and simple stochastic games via exponential weights (−n)^pri(v) and already lie in QP, making them strictly easier than general mean-payoff games; algorithms polynomial only for fixed priority count d do not resolve the general problem.",
+    "id": "FRL-649",
+    "lead": "Parity games lie in UP intersect coUP and admit deterministic quasipolynomial-time algorithms, yet every known quasipolynomial method embeds a universal ordered tree of size n^(Ω(log d)). Does a polynomial-time algorithm exist outside the separating-automaton paradigm?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mrow><mi mathvariant=\"normal\">D</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">d</mi><mi mathvariant=\"normal\">e</mi></mrow><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msub><mi>v</mi><mn>0</mn></msub><mo>∈</mo><msub><mi>W</mi><mn>0</mn></msub><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo>∈</mo><mi mathvariant=\"sans-serif\">P</mi><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>T</mi><mrow><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">u</mi><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">e</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>G</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>n</mi><mo separator=\"true\">,</mo><mi>d</mi><mo stretchy=\"false\">)</mo><mspace width=\"1em\"/><mtext>vs.</mtext><mspace width=\"1em\"/><msup><mi>n</mi><mrow><mi mathvariant=\"normal\">Θ</mi><mo stretchy=\"false\">(</mo><mi>log</mi><mo>⁡</mo><mi>d</mi><mo stretchy=\"false\">)</mo></mrow></msup><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathrm{Decide}\\bigl(v_0 \\in W_0\\bigr) \\in \\mathsf{P},\\qquad T_{\\mathrm{compute}}(G) \\le \\operatorname{poly}(n, d)\\quad \\text{vs.}\\quad n^{\\Theta(\\log d)}.</annotation></semantics></math>",
+    "meaning": "Does there exist a polynomial-time algorithm running in poly(n, d) time that decides v_0 in W_0 for every finite parity game G = (V_0 ⊔ V_1, E, pri), breaking the n^(Ω(log d)) lower bound proved for all universal-tree and separating-safety-automaton algorithms?",
+    "page": 3,
+    "paper": "czerwinskiparity",
+    "progress": [
+      {
+        "id": "FRL-649-E1",
+        "note": "Refines the quasipolynomial-time parity game breakthrough into an ordered progress-measure algorithm in quasilinear space while noting exact complexity in P remains a major open problem.",
+        "page": 1,
+        "paper": "fearnleyparity",
+        "where": "Section 1, p. 1"
+      },
+      {
+        "id": "FRL-649-E2",
+        "note": "Unifies all known quasipolynomial parity-game solvers as separating safety automata and proves every separating automaton contains a universal ordered tree of quasipolynomial size.",
+        "page": 3,
+        "paper": "czerwinskiparity",
+        "where": "Section 1, pp. 2–3"
+      }
+    ],
+    "related": [
+      "FRL-598",
+      "FRL-599",
+      "FRL-656"
+    ],
+    "revision": 1,
+    "setup": "A parity game is a finite directed graph G = (V_0 ⊔ V_1, E, pri) with n vertices, every vertex having out-degree at least 1, partitioned between Player 0 (Even) and Player 1 (Odd), with priority map pri from V to {1, …, d}. Players alternate choosing outgoing edges from the current vertex's owner to form an infinite play v_0, v_1, …. Player 0 wins iff limsup_{t→∞} pri(v_t) is even. Positional determinacy partitions V into memoryless winning regions W_0 ⊔ W_1.",
+    "status": "Open question",
+    "tex": "\\mathrm{Decide}\\bigl(v_0 \\in W_0\\bigr) \\in \\mathsf{P},\\qquad T_{\\mathrm{compute}}(G) \\le \\operatorname{poly}(n, d)\\quad \\text{vs.}\\quad n^{\\Theta(\\log d)}.",
+    "title": "Can two-player parity games be solved in polynomial time, breaking the universal-tree quasipolynomial barrier?",
+    "topic": "Planning",
+    "where": "Section 1, p. 3, and Theorems 1–2",
+    "year": 2018
+  },
+  "source_versions": {
+    "czerwinskiparity": "2018-07-27",
+    "fearnleyparity": "2017-03-03"
+  },
+  "sources": {
+    "czerwinskiparity": {
+      "authors": [
+        "Wojciech Czerwiński",
+        "Laure Daviaud",
+        "Nathanaël Fijalkow",
+        "Marcin Jurdziński",
+        "Ranko Lazić",
+        "Paweł Parys"
+      ],
+      "edition": "arXiv 1807.10546v1",
+      "pages": 23,
+      "sha256": "d7aa2e2d80406c09f2f58072a91ac8b4c4df2d631a48bae5f0aeb6bff029a271",
+      "title": "Universal trees grow inside separating automata: Quasi-polynomial lower bounds for parity games",
+      "url": "https://arxiv.org/pdf/1807.10546v1",
+      "year": 2018
+    },
+    "fearnleyparity": {
+      "authors": [
+        "John Fearnley",
+        "Sanjay Jain",
+        "Sven Schewe",
+        "Frank Stephan",
+        "Dominik Wojtczak"
+      ],
+      "edition": "arXiv 1703.01296v1",
+      "pages": 22,
+      "sha256": "724ad0f6451142a2c71bd92dc20fb2470b80778bfa2f3682ea438de3276b7632",
+      "title": "An Ordered Approach to Solving Parity Games in Quasi Polynomial Time and Quasi Linear Space",
+      "url": "https://arxiv.org/pdf/1703.01296v1",
+      "year": 2017
+    }
+  }
+}

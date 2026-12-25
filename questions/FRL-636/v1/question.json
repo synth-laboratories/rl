@@ -1,0 +1,98 @@
+{
+  "edition": "2026.26",
+  "posed": "2020-10-07",
+  "question": {
+    "boundary": "The gap concerns the non-trivial regime Δ ≥ SAH/T with unnormalized stage rewards in [0, 1]. Stationary MDPs (Δ = 0) are already tight in H via reference-advantage decomposition.",
+    "id": "FRL-636",
+    "lead": "In non-stationary episodic tabular MDPs with variation budget Δ, model-free RestartQ-UCB matches the lower bound in states, actions, variation, and total steps T, yet leaves an H^(1/3) gap in the horizon H (and further overhead when Δ is unknown). Can a model-free learner close the H^(1/3) gap?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">Ω</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mo stretchy=\"false\">(</mo><mi>S</mi><mi>A</mi><mi mathvariant=\"normal\">Δ</mi><msup><mo stretchy=\"false\">)</mo><mrow><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>3</mn></mrow></msup><msup><mi>H</mi><mrow><mn>2</mn><mi mathvariant=\"normal\">/</mi><mn>3</mn></mrow></msup><msup><mi>T</mi><mrow><mn>2</mn><mi mathvariant=\"normal\">/</mi><mn>3</mn></mrow></msup><mo fence=\"true\">)</mo></mrow><mo>≤</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">g</mi></mrow></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi mathvariant=\"script\">M</mi><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">Δ</mi><mo stretchy=\"false\">)</mo></mrow></munder><mi mathvariant=\"double-struck\">E</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">[</mo><mi mathvariant=\"script\">R</mi><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">]</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mo stretchy=\"false\">(</mo><mi>S</mi><mi>A</mi><mi mathvariant=\"normal\">Δ</mi><msup><mo stretchy=\"false\">)</mo><mrow><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>3</mn></mrow></msup><mi>H</mi><msup><mi>T</mi><mrow><mn>2</mn><mi mathvariant=\"normal\">/</mi><mn>3</mn></mrow></msup><mo fence=\"true\">)</mo></mrow><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\Omega\\!\\left((SA\\Delta)^{1/3} H^{2/3} T^{2/3}\\right) \\le \\inf_{\\mathrm{alg}}\\sup_{\\mathcal{M}(\\Delta)} \\mathbb{E}\\bigl[\\mathcal{R}(T)\\bigr] \\le \\widetilde{O}\\!\\left((SA\\Delta)^{1/3} H T^{2/3}\\right).</annotation></semantics></math>",
+    "meaning": "Determine the exact minimax horizon exponent α in [2/3, 1] for non-stationary episodic tabular MDPs with variation budget Δ, and in particular determine whether a model-free algorithm without prior knowledge of Δ can achieve Õ((SAΔ)^(1/3) H^(2/3) T^(2/3)) dynamic regret or whether the lower bound can be tightened to H.",
+    "page": 9,
+    "paper": "maononstat",
+    "progress": [
+      {
+        "id": "FRL-636-E1",
+        "note": "Proves model-free RestartQ-UCB attains Õ(S^(1/3) A^(1/3) Δ^(1/3) H T^(2/3)) dynamic regret when Δ is known alongside a lower bound of Ω(S^(1/3) A^(1/3) Δ^(1/3) H^(2/3) T^(2/3)).",
+        "page": 9,
+        "paper": "maononstat",
+        "where": "Theorems 1–3, pp. 6 and 9–10"
+      },
+      {
+        "id": "FRL-636-E2",
+        "note": "Removes prior knowledge of Δ via the black-box MASTER reduction while preserving the underlying horizon dependence of the base stationary learner.",
+        "page": 10,
+        "paper": "weiluomaster",
+        "where": "Theorem 2, p. 5, Section 5, p. 10, and Theorem 28, p. 30"
+      },
+      {
+        "id": "FRL-636-E3",
+        "note": "Studies policy-based natural actor-critic methods in average-reward non-stationary MDPs, conjecturing that remaining rate gaps stem from analysis slack in drifting baselines.",
+        "page": 6,
+        "paper": "jalinonstat",
+        "where": "Section 3, p. 6"
+      }
+    ],
+    "related": [
+      "FRL-003",
+      "FRL-637",
+      "FRL-646"
+    ],
+    "revision": 1,
+    "setup": "Consider a non-stationary episodic tabular MDP over M episodes of horizon H (total steps T = M H), with S states, A actions, time-varying transitions P_h^m, and rewards r_h^m in [0, 1] subject to cumulative variation budget Δ = ∑_{m=1}^{M−1} ∑_{h=1}^H sup_{s,a} (|r_h^{m+1}(s,a) − r_h^m(s,a)| + ||P_h^{m+1}(·|s,a) − P_h^m(·|s,a)||_1). Dynamic regret is R(T) = ∑_{m=1}^M (V_1^{*,m}(s_1^m) − V_1^{π_m,m}(s_1^m)).",
+    "status": "Open question",
+    "tex": "\\Omega\\!\\left((SA\\Delta)^{1/3} H^{2/3} T^{2/3}\\right) \\le \\inf_{\\mathrm{alg}}\\sup_{\\mathcal{M}(\\Delta)} \\mathbb{E}\\bigl[\\mathcal{R}(T)\\bigr] \\le \\widetilde{O}\\!\\left((SA\\Delta)^{1/3} H T^{2/3}\\right).",
+    "title": "What is the exact horizon exponent in dynamic regret for model-free non-stationary episodic MDPs with unknown variation budget?",
+    "topic": "Exploration",
+    "where": "Theorems 1–3 and Section 5, pp. 6–10",
+    "year": 2020
+  },
+  "source_versions": {
+    "jalinonstat": "2025-04-23",
+    "maononstat": "2020-10-07",
+    "weiluomaster": "2021-02-10"
+  },
+  "sources": {
+    "jalinonstat": {
+      "authors": [
+        "Neharika Jali",
+        "Eshika Pathak",
+        "Pranay Sharma",
+        "Guannan Qu",
+        "Gauri Joshi"
+      ],
+      "edition": "arXiv 2504.16415v1",
+      "pages": 42,
+      "sha256": "db2d78a4c24081e51bf87cfdf02cb81fab5cb26d0c2c9c705610a3c15561e342",
+      "title": "Natural Policy Gradient for Average Reward Non-Stationary RL",
+      "url": "https://arxiv.org/pdf/2504.16415v1",
+      "year": 2025
+    },
+    "maononstat": {
+      "authors": [
+        "Weichao Mao",
+        "Kaiqing Zhang",
+        "Ruihao Zhu",
+        "David Simchi-Levi",
+        "Tamer Başar"
+      ],
+      "edition": "arXiv 2010.03161v1",
+      "pages": 29,
+      "sha256": "4de1508877c50378e8042c32972daaa2a5cb1df45df488d5c34860d58f6d6c4c",
+      "title": "Model-Free Non-Stationary RL: Near-Optimal Regret and Applications in Multi-Agent RL and Inventory Control",
+      "url": "https://arxiv.org/pdf/2010.03161v1",
+      "year": 2020
+    },
+    "weiluomaster": {
+      "authors": [
+        "Chen-Yu Wei",
+        "Haipeng Luo"
+      ],
+      "edition": "arXiv 2102.05406v1",
+      "pages": 37,
+      "sha256": "2b08731bf24f1baadb1ae6b091b4707f8f2851ad4edaad875acd8a552b1e6a7e",
+      "title": "Non-stationary Reinforcement Learning without Prior Knowledge: An Optimal Black-box Approach",
+      "url": "https://arxiv.org/pdf/2102.05406v1",
+      "year": 2021
+    }
+  }
+}

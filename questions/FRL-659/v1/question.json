@@ -1,0 +1,60 @@
+{
+  "edition": "2026.26",
+  "posed": "2018-10-26",
+  "question": {
+    "boundary": "Modified variants such as Predictive CFR+ (adding explicit optimism) and regularized CFR already achieve O(1/T) or linear rates and do not resolve vanilla alternating CFR+.",
+    "id": "FRL-659",
+    "lead": "Standard alternating CFR+ with linear iterate averaging routinely exhibits O(1/T) empirical convergence on large poker games, yet the best proved worst-case exploitability bound remains O(1/√T). Does vanilla alternating CFR+ achieve O(1/T) (or o(1/√T)) worst-case exploitability, or can a finite zero-sum game force Ω(1/√T)?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mrow><mi mathvariant=\"normal\">E</mi><mi mathvariant=\"normal\">x</mi><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">l</mi></mrow><mo stretchy=\"false\">(</mo><msub><mover accent=\"true\"><mi>x</mi><mo>ˉ</mo></mover><mi>T</mi></msub><mo separator=\"true\">,</mo><msub><mover accent=\"true\"><mi>y</mi><mo>ˉ</mo></mover><mi>T</mi></msub><mo stretchy=\"false\">)</mo><mo>:</mo><mo>=</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>∈</mo><mi mathvariant=\"script\">X</mi></mrow></munder><msup><mi>x</mi><mi mathvariant=\"normal\">⊤</mi></msup><mi>A</mi><msub><mover accent=\"true\"><mi>y</mi><mo>ˉ</mo></mover><mi>T</mi></msub><mo>−</mo><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mi>y</mi><mo>∈</mo><mi mathvariant=\"script\">Y</mi></mrow></munder><msubsup><mover accent=\"true\"><mi>x</mi><mo>ˉ</mo></mover><mi>T</mi><mi mathvariant=\"normal\">⊤</mi></msubsup><mi>A</mi><mi>y</mi><mo>∈</mo><mrow><mo fence=\"true\">[</mo><mi>O</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mfrac><mrow><mi>C</mi><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">G</mi><mo stretchy=\"false\">)</mo></mrow><mi>T</mi></mfrac><mo fence=\"true\">)</mo></mrow><mo separator=\"true\">,</mo><mtext> </mtext><mi>O</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mfrac><mn>1</mn><msqrt><mi>T</mi></msqrt></mfrac><mo fence=\"true\">)</mo></mrow><mo fence=\"true\">]</mo></mrow><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathrm{Expl}(\\bar{x}_T, \\bar{y}_T) := \\max_{x\\in\\mathcal{X}} x^\\top A \\bar{y}_T - \\min_{y\\in\\mathcal{Y}} \\bar{x}_T^\\top A y \\in \\left[O\\!\\left(\\frac{C(\\mathcal{G})}{T}\\right),\\ O\\!\\left(\\frac{1}{\\sqrt{T}}\\right)\\right].</annotation></semantics></math>",
+    "meaning": "For unmodified alternating CFR+ with linear averaging (without added prediction/optimism or regularization terms), determine whether worst-case exploitability decays as O(C(G)/T) (or o(1/√T)) on all finite two-player zero-sum extensive-form and matrix games, or construct a finite zero-sum game exhibiting Ω(1/√T) exploitability.",
+    "page": 6,
+    "paper": "burchcfrplus",
+    "progress": [
+      {
+        "id": "FRL-659-E1",
+        "note": "Repairs the original CFR+ convergence proof and establishes the O(1/√T) worst-case exploitability bound for alternating CFR+ with linear averaging.",
+        "page": 6,
+        "paper": "burchcfrplus",
+        "where": "Theorems 1–4, pp. 5–6"
+      },
+      {
+        "id": "FRL-659-E2",
+        "note": "Highlights the persistent gap between the proved O(1/√T) bound and the empirically observed O(1/T) convergence of alternating CFR+.",
+        "page": 7,
+        "paper": "burchcfrplus",
+        "where": "Section 1, p. 1, and Section 4, Conclusions, pp. 6–7"
+      }
+    ],
+    "related": [
+      "FRL-259",
+      "FRL-653",
+      "FRL-657"
+    ],
+    "revision": 1,
+    "setup": "Let G be a finite two-player zero-sum extensive-form game with perfect recall, sequence-form strategy polytopes X and Y, and payoff matrix A in [−1, 1]^(n_1×n_2). Standard alternating CFR+ maintains floored counterfactual regrets Q_I^t(a) = max(Q_I^(t−1)(a) + r_I^t(a), 0) at every information set I, plays local strategies proportional to Q_I^(t−1), alternates updating Player 1 and Player 2 within each iteration t, and outputs the linearly weighted average profile (x̄_T, ȳ_T) with exploitability Expl(x̄_T, ȳ_T) = max_{x in X} x^T A ȳ_T − min_{y in Y} x̄_T^T A y.",
+    "status": "Open question",
+    "tex": "\\mathrm{Expl}(\\bar{x}_T, \\bar{y}_T) := \\max_{x\\in\\mathcal{X}} x^\\top A \\bar{y}_T - \\min_{y\\in\\mathcal{Y}} \\bar{x}_T^\\top A y \\in \\left[O\\!\\left(\\frac{C(\\mathcal{G})}{T}\\right),\\ O\\!\\left(\\frac{1}{\\sqrt{T}}\\right)\\right].",
+    "title": "What is the exact worst-case exploitability rate of standard alternating CFR+ in two-player zero-sum extensive-form games?",
+    "topic": "Optimization",
+    "where": "Section 3, Theorem 4, and Section 4, Conclusions, pp. 5–7",
+    "year": 2018
+  },
+  "source_versions": {
+    "burchcfrplus": "2018-10-26"
+  },
+  "sources": {
+    "burchcfrplus": {
+      "authors": [
+        "Neil Burch",
+        "Matej Moravčík",
+        "Martin Schmid"
+      ],
+      "edition": "arXiv 1810.11542v1",
+      "pages": 14,
+      "sha256": "c6331fe8c59fdff0e90df753bd887da6e4aabd6f99a392ab7fe20be0f5ebe2f5",
+      "title": "Revisiting CFR+ and Alternating Updates",
+      "url": "https://arxiv.org/pdf/1810.11542v1",
+      "year": 2018
+    }
+  }
+}

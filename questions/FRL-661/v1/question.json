@@ -1,0 +1,93 @@
+{
+  "edition": "2026.26",
+  "posed": "2024-12-02",
+  "question": {
+    "boundary": "Finite-state MDPs and setwise-continuous or geometrically ergodic models are already settled. The gap isolates upgrading Fatou's inequality (ACOI) to exact equality (ACOE) under weak continuity alone.",
+    "id": "FRL-661",
+    "lead": "For Borel-space MDPs with unbounded inf-compact costs and weakly continuous transitions, the vanishing-discount method establishes the average-cost optimality inequality (ACOI) under mild relative-value boundedness, whereas upgrading ACOI to the exact average-cost optimality equation (ACOE) still requires strong equicontinuity or setwise-continuity hypotheses. What minimal conditions suffice?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mi>w</mi><mo>∗</mo></msup><mo>+</mo><mi>h</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi>a</mi><mo>∈</mo><mi>A</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo></mrow></munder><mtext> ⁣</mtext><mrow><mo fence=\"true\">{</mo><mi>c</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo separator=\"true\">,</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mo>+</mo><msub><mo>∫</mo><mi mathvariant=\"double-struck\">X</mi></msub><mi>h</mi><mo stretchy=\"false\">(</mo><mi>y</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><mi>q</mi><mo stretchy=\"false\">(</mo><mi>d</mi><mi>y</mi><mo>∣</mo><mi>x</mi><mo separator=\"true\">,</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\">}</mo></mrow><mspace width=\"2em\"/><mi mathvariant=\"normal\">∀</mi><mi>x</mi><mo>∈</mo><mi mathvariant=\"double-struck\">X</mi><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">w^* + h(x) = \\inf_{a\\in A(x)}\\!\\left\\{c(x, a) + \\int_{\\mathbb{X}} h(y)\\, q(dy \\mid x, a)\\right\\}\\qquad \\forall x \\in \\mathbb{X}.</annotation></semantics></math>",
+    "meaning": "Without assuming uniform equicontinuity of {u_α}, geometric ergodicity, or setwise transition continuity, identify necessary and sufficient weak-continuity and growth conditions guaranteeing that the exact average-cost optimality equation (ACOE) admits a finite lower-semicontinuous solution (w^*, h) and that relative value iteration converges—or construct a weakly continuous counterexample satisfying ACOI while violating ACOE.",
+    "page": 6,
+    "paper": "feinbergacoe",
+    "progress": [
+      {
+        "id": "FRL-661-E1",
+        "note": "Establishes the average-cost optimality inequality (ACOI) and existence of stationary optimal policies under weak continuity and K-inf-compactness.",
+        "page": 15,
+        "paper": "feinbergweak",
+        "where": "Theorems 5.2 and 5.6, pp. 15–18"
+      },
+      {
+        "id": "FRL-661-E2",
+        "note": "Derives sufficient equicontinuity conditions for the exact ACOE under weak continuity and verifies them for inventory control.",
+        "page": 5,
+        "paper": "feinbergliang",
+        "where": "Theorem 3.2, p. 5, and Theorem 4.5, p. 9"
+      },
+      {
+        "id": "FRL-661-E3",
+        "note": "Sharpens subsequence boundedness conditions for ACOI and ACOE in infinite-state weakly continuous MDPs, while exact ACOE still requires stronger regularity than ACOI.",
+        "page": 6,
+        "paper": "feinbergacoe",
+        "where": "Theorems 3.1–3.8, pp. 5–10"
+      }
+    ],
+    "related": [
+      "FRL-603",
+      "FRL-651"
+    ],
+    "revision": 1,
+    "setup": "Let (X, A, {A(x)}, q, c) be a discrete-time MDP on standard Borel spaces X and A with possibly noncompact action sets A(x), unbounded K-inf-compact nonnegative cost c(x, a), and weakly continuous transition kernel q(· | x, a). Let v_α(x) be the optimal α-discounted total cost, u_α(x) = v_α(x) − inf_y v_α(y) be the relative discounted value function, and w^* be the finite optimal long-run average cost.",
+    "status": "Open question",
+    "tex": "w^* + h(x) = \\inf_{a\\in A(x)}\\!\\left\\{c(x, a) + \\int_{\\mathbb{X}} h(y)\\, q(dy \\mid x, a)\\right\\}\\qquad \\forall x \\in \\mathbb{X}.",
+    "title": "What are the necessary and sufficient weak-continuity conditions for the average-cost optimality equation in unbounded-cost Borel-space MDPs?",
+    "topic": "Markov chains",
+    "where": "Section 3, Theorems 3.1–3.8, pp. 4–10",
+    "year": 2024
+  },
+  "source_versions": {
+    "feinbergacoe": "2024-12-02",
+    "feinbergliang": "2016-09-27",
+    "feinbergweak": "2012-02-19"
+  },
+  "sources": {
+    "feinbergacoe": {
+      "authors": [
+        "Eugene A. Feinberg",
+        "Pavlo O. Kasyanov",
+        "Liliia S. Paliichuk"
+      ],
+      "edition": "arXiv 2412.01594v1",
+      "pages": 13,
+      "sha256": "0b4c5660450eb54b7d9e3a6b534770b0869819469707505ae028b8f616142623",
+      "title": "Average-Cost MDPs with Infinite State and Action Sets: New Sufficient Conditions for Optimality Inequalities and Equations",
+      "url": "https://arxiv.org/pdf/2412.01594v1",
+      "year": 2024
+    },
+    "feinbergliang": {
+      "authors": [
+        "Eugene A. Feinberg",
+        "Yan Liang"
+      ],
+      "edition": "arXiv 1609.08252v1",
+      "pages": 18,
+      "sha256": "5c41d151ebfa939babfe3b692e23a3a8312356e368d3e973f69f08752d7f656a",
+      "title": "On the Optimality Equation for Average Cost Markov Decision Processes and its Validity for Inventory Control",
+      "url": "https://arxiv.org/pdf/1609.08252v1",
+      "year": 2016
+    },
+    "feinbergweak": {
+      "authors": [
+        "Eugene A. Feinberg",
+        "Pavlo O. Kasyanov",
+        "Nina V. Zadoianchuk"
+      ],
+      "edition": "arXiv 1202.4122v1",
+      "pages": 26,
+      "sha256": "3d7aafe12c35a32196b28cea9dfad03e7c733cddcd4f583e14d508c38f589fb8",
+      "title": "Average-Cost Markov Decision Processes with Weakly Continuous Transition Probabilities",
+      "url": "https://arxiv.org/pdf/1202.4122v1",
+      "year": 2012
+    }
+  }
+}

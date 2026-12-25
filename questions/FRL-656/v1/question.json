@@ -1,0 +1,60 @@
+{
+  "edition": "2026.26",
+  "posed": "2022-05-17",
+  "question": {
+    "boundary": "Unrestricted and linearly ambiguous probabilistic automata are already known to have undecidable emptiness, while isolated cut-point promise problems impose a spectral separation margin rather than bounded path ambiguity.",
+    "id": "FRL-656",
+    "lead": "The threshold emptiness problem for general probabilistic automata (blind POMDPs) is undecidable even at linear ambiguity, whereas 1-ambiguous automata lie in P and 2-ambiguous automata admit a quasipolynomial algorithm. Is emptiness decidable for fixed ambiguity k ≥ 3, and solvable in polynomial time for k = 2?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mrow><mi mathvariant=\"normal\">E</mi><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">s</mi></mrow><mi>k</mi></msub><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">A</mi><mo separator=\"true\">,</mo><mi>λ</mi><mo stretchy=\"false\">)</mo><mo>:</mo><mo>=</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi mathvariant=\"normal\">∃</mi><mi>w</mi><mo>∈</mo><msup><mi mathvariant=\"normal\">Σ</mi><mo>∗</mo></msup><mo>:</mo><mtext> </mtext><msub><mi mathvariant=\"double-struck\">P</mi><mi mathvariant=\"script\">A</mi></msub><mo stretchy=\"false\">(</mo><mi>w</mi><mo stretchy=\"false\">)</mo><mo>&gt;</mo><mi>λ</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi>k</mi><mo>=</mo><mn>2</mn><mo>∈</mo><mrow><mi mathvariant=\"sans-serif\">Q</mi><mi mathvariant=\"sans-serif\">P</mi></mrow><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi>k</mi><mo>≥</mo><mn>3</mn><mtext> open</mtext><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathrm{Emptiness}_k(\\mathcal{A}, \\lambda) := \\bigl(\\exists w \\in \\Sigma^*:\\ \\mathbb{P}_{\\mathcal{A}}(w) &gt; \\lambda\\bigr),\\qquad k=2 \\in \\mathsf{QP},\\quad k \\ge 3\\text{ open}.</annotation></semantics></math>",
+    "meaning": "For fixed integer k ≥ 3 (starting at k = 3), is the exact threshold emptiness problem Emptiness_k(A, λ) decidable for all rational k-ambiguous probabilistic automata, and for k = 2 can it be decided in polynomial time rather than quasipolynomial time?",
+    "page": 22,
+    "paper": "fijalkowambig",
+    "progress": [
+      {
+        "id": "FRL-656-E1",
+        "note": "Proves emptiness is in quasipolynomial time for 2-ambiguous probabilistic automata and notes subsequent undecidability for linearly ambiguous automata.",
+        "page": 6,
+        "paper": "fijalkowambig",
+        "where": "Section 1, pp. 1–6"
+      },
+      {
+        "id": "FRL-656-E2",
+        "note": "Highlights the exact complexity of emptiness for k-ambiguous probabilistic automata—polynomial time for k = 2 and decidability for fixed k ≥ 3—as the central open problem.",
+        "page": 22,
+        "paper": "fijalkowambig",
+        "where": "Section 7, Open Problems, p. 22"
+      }
+    ],
+    "related": [
+      "FRL-126",
+      "FRL-601",
+      "FRL-649"
+    ],
+    "revision": 1,
+    "setup": "A probabilistic automaton (equivalently a finite-horizon blind POMDP with terminal goal set F) is A = (Q, Σ, δ, q_0, F) with finite states Q, finite action alphabet Σ, rational row-stochastic transition matrices δ(a), initial state q_0, and accepting set F ⊆ Q. For any finite word w = a_1 … a_m in Σ^*, acceptance probability is P_A(w) = e_{q_0}^T δ(a_1) … δ(a_m) 1_F. The automaton is k-ambiguous if every word w admits at most k distinct nonzero-probability accepting paths from q_0 to F.",
+    "status": "Open question",
+    "tex": "\\mathrm{Emptiness}_k(\\mathcal{A}, \\lambda) := \\bigl(\\exists w \\in \\Sigma^*:\\ \\mathbb{P}_{\\mathcal{A}}(w) > \\lambda\\bigr),\\qquad k=2 \\in \\mathsf{QP},\\quad k \\ge 3\\text{ open}.",
+    "title": "Is emptiness decidable for k-ambiguous probabilistic automata when k ≥ 3, and in polynomial time when k = 2?",
+    "topic": "Partial observability",
+    "where": "Section 7, Open Problems, p. 22",
+    "year": 2022
+  },
+  "source_versions": {
+    "fijalkowambig": "2022-05-17"
+  },
+  "sources": {
+    "fijalkowambig": {
+      "authors": [
+        "Nathanaël Fijalkow",
+        "Cristian Riveros",
+        "James Worrell"
+      ],
+      "edition": "arXiv 2205.08175v1",
+      "pages": 25,
+      "sha256": "ce41b822f6dc9978001ac679056d9515b4449633b89d4281f5bebeed26e5087d",
+      "title": "Probabilistic Automata of Bounded Ambiguity",
+      "url": "https://arxiv.org/pdf/2205.08175v1",
+      "year": 2022
+    }
+  }
+}

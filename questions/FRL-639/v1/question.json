@@ -1,0 +1,75 @@
+{
+  "edition": "2026.26",
+  "posed": "2026-07",
+  "question": {
+    "boundary": "Worst-case undispersed adversarial thresholds incur Ω(T) regret even in one dimension and are excluded. Continuous globally Lipschitz bandits without jump discontinuities already have known zooming rates.",
+    "id": "FRL-639",
+    "lead": "Online data-driven algorithm design optimizes piecewise-Lipschitz utilities with algebraic discontinuity boundaries, where uniform β-dispersion suffices for sublinear full-information regret. What weaker geometric conditions are necessary and sufficient, and what is the minimax bandit regret in high dimension?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>T</mi></msub><mo>:</mo><mo>=</mo><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>θ</mi><mo>∈</mo><mi mathvariant=\"normal\">Θ</mi></mrow></munder><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><msub><mi>u</mi><mi>t</mi></msub><mo stretchy=\"false\">(</mo><mi>θ</mi><mo stretchy=\"false\">)</mo><mo>−</mo><mi mathvariant=\"double-struck\">E</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">[</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><msub><mi>u</mi><mi>t</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>θ</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo fence=\"true\">]</mo></mrow><mo>=</mo><mi>o</mi><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mspace width=\"1em\"/><mtext>or</mtext><mspace width=\"1em\"/><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msup><mi>T</mi><mrow><mn>1</mn><mo>−</mo><mi>β</mi></mrow></msup><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">R_T := \\sup_{\\theta\\in\\Theta}\\sum_{t=1}^{T} u_t(\\theta) - \\mathbb{E}\\!\\left[\\sum_{t=1}^{T} u_t(\\theta_t)\\right] = o(T)\\quad \\text{or}\\quad \\widetilde{O}\\bigl(T^{1-\\beta}\\bigr).</annotation></semantics></math>",
+    "meaning": "Characterize necessary and sufficient geometric or anti-concentration conditions (relaxing uniform β-dispersion) on discontinuity boundaries {B_t} for sublinear regret in online piecewise-Lipschitz optimization, and determine the tight minimax regret exponent under bandit feedback in dimension p without exponential-in-p discretization.",
+    "page": 2,
+    "paper": "balcancolt",
+    "progress": [
+      {
+        "id": "FRL-639-E1",
+        "note": "Formulates invited COLT 2026 open questions on extending anti-concentration and dispersion criteria for piecewise-Lipschitz online optimization and data-driven algorithm design.",
+        "page": 2,
+        "paper": "balcancolt",
+        "where": "Section 2, Open Questions, pp. 2–4"
+      },
+      {
+        "id": "FRL-639-E2",
+        "note": "Demonstrates sharp square-root regret for structured piecewise-linear utilities with monotone jumps in contract design, underscoring how discontinuity geometry controls learnability.",
+        "page": 10,
+        "paper": "bacchiocchimonotonejumps",
+        "where": "Theorem 1.1, p. 5, and Section 3.1, pp. 10–11"
+      }
+    ],
+    "related": [
+      "FRL-575",
+      "FRL-622",
+      "FRL-658"
+    ],
+    "revision": 1,
+    "setup": "Let Θ ⊂ R^p be a compact parameter space. Over T rounds, an adversary selects bounded utility functions u_1, …, u_T from Θ to [0, H] that are piecewise L-Lipschitz off at most K algebraic or hyperplane discontinuity boundaries B_t. At each round t the learner selects θ_t in Θ, obtains utility u_t(θ_t), and observes either full information or only the scalar bandit utility u_t(θ_t). Dispersion parameter β controls how many discontinuity sets B_t can intersect any ball of radius w.",
+    "status": "Open question",
+    "tex": "R_T := \\sup_{\\theta\\in\\Theta}\\sum_{t=1}^{T} u_t(\\theta) - \\mathbb{E}\\!\\left[\\sum_{t=1}^{T} u_t(\\theta_t)\\right] = o(T)\\quad \\text{or}\\quad \\widetilde{O}\\bigl(T^{1-\\beta}\\bigr).",
+    "title": "What geometric conditions characterize sublinear regret for online optimization of piecewise-Lipschitz functions under bandit feedback?",
+    "topic": "Learning theory",
+    "where": "Section 2, pp. 2–4",
+    "year": 2026
+  },
+  "source_versions": {
+    "bacchiocchimonotonejumps": "2026-07-20",
+    "balcancolt": "2026-07"
+  },
+  "sources": {
+    "bacchiocchimonotonejumps": {
+      "authors": [
+        "Francesco Bacchiocchi",
+        "Matteo Castiglioni",
+        "Alberto Marchesi",
+        "Nicola Gatti"
+      ],
+      "edition": "arXiv 2503.01701v2",
+      "pages": 34,
+      "sha256": "de0367c6a91c46eaa7e32326366406830c7ef459a4834ea9112575976efe7d4d",
+      "title": "Regret Minimization for Piecewise Linear Rewards: Contracts, Auctions, and Beyond",
+      "url": "https://arxiv.org/pdf/2503.01701v2",
+      "year": 2026
+    },
+    "balcancolt": {
+      "authors": [
+        "Maria-Florina Balcan",
+        "Wesley Pegden",
+        "Dravyansh Sharma"
+      ],
+      "edition": "COLT 2026 · PMLR 336",
+      "pages": 6,
+      "sha256": "3f5e02e88702068d4eed1fe809095114ced50a87a4078f15d4c31c45770e4913",
+      "title": "Invited Open Problem: Online Optimization of Piecewise-Lipschitz Functions with Applications to Data-Driven Algorithm Design",
+      "url": "https://raw.githubusercontent.com/mlresearch/v336/main/assets/balcan26a/balcan26a.pdf",
+      "year": 2026
+    }
+  }
+}

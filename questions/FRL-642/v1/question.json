@@ -1,0 +1,115 @@
+{
+  "edition": "2026.26",
+  "posed": "2021-11-22",
+  "question": {
+    "boundary": "Linear-quadratic controlled diffusions where the HJB equation reduces to finite-dimensional Riccati ODEs are excluded. Purely asymptotic consistency proofs assuming exact continuous trajectories do not settle the question.",
+    "id": "FRL-642",
+    "lead": "Continuous-time episodic RL achieves logarithmic or square-root regret for linear-quadratic diffusions, while Jia and Zhou's martingale q-learning characterizes optimal relaxed policies for general nonlinear diffusions without finite-sample guarantees. Can model-free continuous-time RL achieve non-asymptotic sublinear regret with explicit time-mesh complexity on nonlinear diffusions?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">g</mi></mrow><mo stretchy=\"false\">(</mo><mi>N</mi><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">Δ</mi><mi>t</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><msub><mi>d</mi><mrow><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">f</mi><mi mathvariant=\"normal\">f</mi></mrow></msub><mo separator=\"true\">,</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msup><mi>N</mi><mi>α</mi></msup><mo>+</mo><mi>N</mi><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">Δ</mi><mi>t</mi><msup><mo stretchy=\"false\">)</mo><mi>β</mi></msup><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo fence=\"true\">)</mo></mrow><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi>α</mi><mo>&lt;</mo><mn>1</mn><mo separator=\"true\">,</mo><mtext> </mtext><mi>β</mi><mo>&gt;</mo><mn>0.</mn></mrow><annotation encoding=\"application/x-tex\">\\mathrm{Reg}(N, \\Delta t) \\le \\widetilde{O}\\!\\left(\\operatorname{poly}(d_{\\mathrm{eff}}, T)\\bigl(N^{\\alpha} + N(\\Delta t)^{\\beta}\\bigr)\\right),\\qquad \\alpha &lt; 1,\\ \\beta &gt; 0.</annotation></semantics></math>",
+    "meaning": "For general nonlinear uniformly elliptic diffusions in a bounded-complexity function class, does there exist a model-free continuous-time RL algorithm (such as martingale q-learning or exploratory HJB policy iteration) guaranteeing a non-asymptotic sublinear regret bound with α less than 1 (ideally α = 1/2) and sharp mesh-discretization exponent β?",
+    "page": 31,
+    "paper": "jiazhoupg",
+    "progress": [
+      {
+        "id": "FRL-642-E1",
+        "note": "Establishes logarithmic episodic regret for continuous-time linear-quadratic RL and shows naive discrete-time reductions can incur linear regret.",
+        "page": 12,
+        "paper": "baseilq",
+        "where": "Theorem 2, p. 12, and Section 6, p. 17"
+      },
+      {
+        "id": "FRL-642-E2",
+        "note": "Develops continuous-time policy gradient and actor-critic theory for general diffusions while explicitly noting non-asymptotic episodic regret bounds remain wide open.",
+        "page": 31,
+        "paper": "jiazhoupg",
+        "where": "Section 6, p. 31"
+      },
+      {
+        "id": "FRL-642-E3",
+        "note": "Introduces the continuous-time little-q function and martingale orthogonality conditions for model-free q-learning without non-asymptotic regret or mesh-error rates.",
+        "page": 12,
+        "paper": "jiazhouq",
+        "where": "Sections 3–4, pp. 10–12"
+      },
+      {
+        "id": "FRL-642-E4",
+        "note": "Proves model-free sublinear regret for state-and-control-dependent continuous-time LQ diffusions, leaving general nonlinear function approximation open.",
+        "page": 15,
+        "paper": "fixedexploration",
+        "where": "Theorem 4.2, p. 15"
+      }
+    ],
+    "related": [
+      "FRL-218",
+      "FRL-250",
+      "FRL-638"
+    ],
+    "revision": 1,
+    "setup": "Consider an episodic continuous-time nonlinear Itô diffusion dX_t = b(t, X_t, u_t) dt + σ(t, X_t, u_t) dW_t on [0, T] with unknown smooth Lipschitz drift b, unknown uniformly elliptic volatility σ, and running and terminal rewards r, h belonging to a parametric or RKHS class of effective dimension d_eff. Over N episodes executed on a discrete time mesh of step size Δt = T/M, a model-free learner chooses piecewise-constant exploratory controls without estimating (b, σ) directly and accumulates regret Reg(N, Δt) = ∑_{n=1}^N (V^*(0, x_0) − V^{π_n}(0, x_0)).",
+    "status": "Open question",
+    "tex": "\\mathrm{Reg}(N, \\Delta t) \\le \\widetilde{O}\\!\\left(\\operatorname{poly}(d_{\\mathrm{eff}}, T)\\bigl(N^{\\alpha} + N(\\Delta t)^{\\beta}\\bigr)\\right),\\qquad \\alpha < 1,\\ \\beta > 0.",
+    "title": "Can model-free continuous-time q-learning achieve non-asymptotic sublinear regret on general nonlinear controlled diffusions?",
+    "topic": "Exploration",
+    "where": "Section 6, Conclusion, p. 31",
+    "year": 2021
+  },
+  "source_versions": {
+    "baseilq": "2020-06-27",
+    "fixedexploration": "2025-09-17",
+    "jiazhoupg": "2021-11-22",
+    "jiazhouq": "2022-07-02"
+  },
+  "sources": {
+    "baseilq": {
+      "authors": [
+        "Matteo Basei",
+        "Xin Guo",
+        "Anran Hu",
+        "Yufei Zhang"
+      ],
+      "edition": "arXiv 2006.15316v1",
+      "pages": 26,
+      "sha256": "d4c7d4a66e325e27264b8366dba7fba181c6dd5b58941df1a3edcdbabe323815",
+      "title": "Logarithmic regret for episodic continuous-time linear-quadratic reinforcement learning over a finite-time horizon",
+      "url": "https://arxiv.org/pdf/2006.15316v1",
+      "year": 2020
+    },
+    "fixedexploration": {
+      "authors": [
+        "Yilie Huang",
+        "Yanwei Jia",
+        "Xun Yu Zhou"
+      ],
+      "edition": "SIAM Journal on Control and Optimization 63(5), author manuscript",
+      "pages": 42,
+      "sha256": "df81da673e38da835696e4bb2b98e711e823a84ba89c4b445b7355e561bedbfe",
+      "title": "Sublinear Regret for a Class of Continuous-Time Linear–Quadratic Reinforcement Learning Problems",
+      "url": "https://yiliehuang.github.io/files/LQ_SICON_2025.pdf",
+      "year": 2025
+    },
+    "jiazhoupg": {
+      "authors": [
+        "Yanwei Jia",
+        "Xun Yu Zhou"
+      ],
+      "edition": "arXiv 2111.11232v1",
+      "pages": 40,
+      "sha256": "86238360482bae509ad4d7df013ee7276f7a78461932039f3fbe96bd07837240",
+      "title": "Policy Gradient and Actor-Critic Learning in Continuous Time and Space: Theory and Algorithms",
+      "url": "https://arxiv.org/pdf/2111.11232v1",
+      "year": 2021
+    },
+    "jiazhouq": {
+      "authors": [
+        "Yanwei Jia",
+        "Xun Yu Zhou"
+      ],
+      "edition": "arXiv 2207.00713v1",
+      "pages": 47,
+      "sha256": "69ee88f5fb68fc91ef9a31196aed0b536e2626df4c51d7f2590182673f90c67c",
+      "title": "q-Learning in Continuous Time",
+      "url": "https://arxiv.org/pdf/2207.00713v1",
+      "year": 2022
+    }
+  }
+}

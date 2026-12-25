@@ -1,0 +1,94 @@
+{
+  "edition": "2026.26",
+  "posed": "2020-02-12",
+  "question": {
+    "boundary": "Stochastic i.i.d. contexts are already solved by FALCON. Granting access to an online sequential square-loss regression oracle (whose complexity can far exceed log |F|) or to a context-distribution simulator falls outside the question.",
+    "id": "FRL-635",
+    "lead": "Under realizability, FALCON achieves optimal Õ(√(KT log |F|)) contextual bandit regret using only an offline least-squares oracle when contexts are i.i.d., whereas SquareCB handles adversarial contexts only via a stronger online regression oracle. Does an offline regression oracle suffice against adversarial contexts?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">[</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">(</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>a</mi><mo>∈</mo><mo stretchy=\"false\">[</mo><mi>K</mi><mo stretchy=\"false\">]</mo></mrow></munder><msup><mi>f</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo separator=\"true\">,</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mo>−</mo><msup><mi>f</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo separator=\"true\">,</mo><msub><mi>a</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">)</mo><mo fence=\"true\">]</mo></mrow><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msqrt><mrow><mi>K</mi><mi>T</mi><mi>log</mi><mo>⁡</mo><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"script\">F</mi><mi mathvariant=\"normal\">∣</mi></mrow></msqrt><mo fence=\"true\">)</mo></mrow><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathbb{E}\\!\\left[\\sum_{t=1}^{T}\\Bigl(\\max_{a\\in[K]} f^*(x_t, a) - f^*(x_t, a_t)\\Bigr)\\right] \\le \\widetilde{O}\\!\\left(\\sqrt{K T \\log|\\mathcal{F}|}\\right).</annotation></semantics></math>",
+    "meaning": "Does there exist a black-box reduction making poly(T, K) calls exclusively to an offline least-squares regression oracle over F that attains Õ(√(KT log |F|)) regret against arbitrary adversarial context sequences, or does an oracle-complexity lower bound separate offline ERM from online regression oracles?",
+    "page": 15,
+    "paper": "fostersquarecb",
+    "progress": [
+      {
+        "id": "FRL-635-E1",
+        "note": "Proves SquareCB reduces adversarial-context contextual bandits to an online regression oracle and leaves reducing adversarial contexts to an offline ERM oracle open.",
+        "page": 15,
+        "paper": "fostersquarecb",
+        "where": "Section 2.3, p. 8, and Section 5, p. 15"
+      },
+      {
+        "id": "FRL-635-E2",
+        "note": "Solves the offline regression oracle reduction under i.i.d. stochastic contexts via FALCON with Õ(√(KT log |F|)) regret, relying crucially on i.i.d. context distributions.",
+        "page": 8,
+        "paper": "simchilevifalcon",
+        "where": "Section 1, pp. 1–3, and Section 2.3, p. 8"
+      },
+      {
+        "id": "FRL-635-E3",
+        "note": "Develops disagreement-based instance-dependent contextual bandit guarantees using offline oracles under stochastic contexts while noting adversarial context interplay as open.",
+        "page": 8,
+        "paper": "fosterdisagree",
+        "where": "Section 1.1.4, p. 8, and Section 2.6, p. 22"
+      }
+    ],
+    "related": [
+      "FRL-118",
+      "FRL-558",
+      "FRL-627"
+    ],
+    "revision": 1,
+    "setup": "Consider a K-armed contextual bandit over T rounds with context space X, finite regression class F of functions X×[K] to [0, 1], and realizable mean rewards E[r_t(a) | x_t, H_{t−1}] = f^*(x_t, a) for some f^* in F. The context sequence x_1, …, x_T is chosen by an oblivious (or adaptive) adversary. The learner interacts with F solely via polynomially many calls to an offline weighted least-squares ERM oracle returning argmin_{f in F} ∑_i w_i (f(x_i, a_i) − r_i)².",
+    "status": "Open question",
+    "tex": "\\mathbb{E}\\!\\left[\\sum_{t=1}^{T}\\Bigl(\\max_{a\\in[K]} f^*(x_t, a) - f^*(x_t, a_t)\\Bigr)\\right] \\le \\widetilde{O}\\!\\left(\\sqrt{K T \\log|\\mathcal{F}|}\\right).",
+    "title": "Can an offline least-squares regression oracle achieve optimal contextual bandit regret under adversarial contexts?",
+    "topic": "Learning theory",
+    "where": "Section 2.3, p. 8, and Section 5, p. 15",
+    "year": 2020
+  },
+  "source_versions": {
+    "fosterdisagree": "2020-10-07",
+    "fostersquarecb": "2020-02-12",
+    "simchilevifalcon": "2020-03-28"
+  },
+  "sources": {
+    "fosterdisagree": {
+      "authors": [
+        "Dylan J. Foster",
+        "Alexander Rakhlin",
+        "David Simchi-Levi",
+        "Yunzong Xu"
+      ],
+      "edition": "arXiv 2010.03104v1",
+      "pages": 102,
+      "sha256": "c619da45705f8a7213475e122f818c94fe638ef772213cb97206594736676178",
+      "title": "Instance-Dependent Complexity of Contextual Bandits and Reinforcement Learning: A Disagreement-Based Perspective",
+      "url": "https://arxiv.org/pdf/2010.03104v1",
+      "year": 2020
+    },
+    "fostersquarecb": {
+      "authors": [
+        "Dylan J. Foster",
+        "Alexander Rakhlin"
+      ],
+      "edition": "arXiv 2002.04926v1",
+      "pages": 37,
+      "sha256": "6778fe8d2d2df35749be34453c442544938d888a8e7e45882a79d578219a9af9",
+      "title": "Beyond UCB: Optimal and Efficient Contextual Bandits with Regression Oracles",
+      "url": "https://arxiv.org/pdf/2002.04926v1",
+      "year": 2020
+    },
+    "simchilevifalcon": {
+      "authors": [
+        "David Simchi-Levi",
+        "Yunzong Xu"
+      ],
+      "edition": "arXiv 2003.12699v1",
+      "pages": 32,
+      "sha256": "0adaf4a796769ee2b9a0194ccdc39097152cbb71072e9d8d07f2daafec437031",
+      "title": "Bypassing the Monster: A Faster and Simpler Optimal Algorithm for Contextual Bandits under Realizability",
+      "url": "https://arxiv.org/pdf/2003.12699v1",
+      "year": 2020
+    }
+  }
+}

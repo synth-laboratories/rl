@@ -1,0 +1,73 @@
+{
+  "edition": "2026.26",
+  "posed": "2026-09-14",
+  "question": {
+    "boundary": "Average-iterate guarantees already match O(t^(−1/2)), deterministic (σ = 0) extragradient is tight at O(t^(−1/2)) and Halpern at O(t^(−1)), and multi-point variance-reduction oracles are excluded because online game players cannot replay opponents' randomness.",
+    "id": "FRL-657",
+    "lead": "With a two-point variance-reduced oracle, anytime stochastic monotone variational inequalities achieve the optimal O(t^(−1/2)) last-iterate rate. With a realistic single-call oracle (one noisy sample per step), September 2026 Halpern anchoring improved the constrained anytime rate from O(t^(−1/5)) to O(t^(−1/4)). Can single-call methods reach O(t^(−1/2))?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">Ω</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mfrac><mi>σ</mi><msqrt><mi>t</mi></msqrt></mfrac><mo fence=\"true\">)</mo></mrow><mo>≤</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mtext>1-call</mtext></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mo stretchy=\"false\">(</mo><mi>F</mi><mo separator=\"true\">,</mo><mi mathvariant=\"script\">Z</mi><mo stretchy=\"false\">)</mo></mrow></munder><mi mathvariant=\"double-struck\">E</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">[</mo><mi mathvariant=\"normal\">∥</mi><msub><mi mathvariant=\"script\">G</mi><mi>η</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>z</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><msub><mi mathvariant=\"normal\">∥</mi><mn>2</mn></msub><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">]</mo><mo>≤</mo><mi>O</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msup><mi>t</mi><mrow><mo>−</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>4</mn></mrow></msup><mo fence=\"true\">)</mo></mrow><mspace width=\"2em\"/><mi mathvariant=\"normal\">∀</mi><mi>t</mi><mo>≥</mo><mn>1.</mn></mrow><annotation encoding=\"application/x-tex\">\\Omega\\!\\left(\\frac{\\sigma}{\\sqrt{t}}\\right) \\le \\inf_{\\text{1-call}}\\sup_{(F,\\mathcal{Z})} \\mathbb{E}\\bigl[\\|\\mathcal{G}_\\eta(z_t)\\|_2\\bigr] \\le O\\!\\left(t^{-1/4}\\right)\\qquad \\forall t \\ge 1.</annotation></semantics></math>",
+    "meaning": "For constrained L-Lipschitz monotone variational inequalities without strong monotonicity or cocoercivity, determine the exact optimal anytime last-iterate convergence rate achievable with a single-call stochastic oracle—specifically whether Õ(t^(−1/2)) (or any rate faster than t^(−1/4)) is attainable or whether single-call noise enforces a strictly slower last-iterate floor.",
+    "page": 3,
+    "paper": "kimalacaoglu",
+    "progress": [
+      {
+        "id": "FRL-657-E1",
+        "note": "Establishes the tight O(1/√T) deterministic last-iterate convergence rate of extragradient and OGDA for constrained monotone variational inequalities.",
+        "page": 3,
+        "paper": "caiegvi",
+        "where": "Section 1, pp. 1–3"
+      },
+      {
+        "id": "FRL-657-E2",
+        "note": "Proves an anytime O(t^(−1/4)) last-iterate rate for constrained single-call stochastic Halpern anchoring while contrasting it with O(t^(−1/2)) for two-point variance reduction.",
+        "page": 3,
+        "paper": "kimalacaoglu",
+        "where": "Abstract, p. 1, and Section 1, pp. 3–4"
+      }
+    ],
+    "related": [
+      "FRL-101",
+      "FRL-626",
+      "FRL-630"
+    ],
+    "revision": 1,
+    "setup": "Let Z ⊆ R^d be a closed convex feasible set and F from Z to R^d be a monotone, L-Lipschitz operator with nonempty solution set Z^* (capturing constrained convex-concave games and primal-dual saddle points). At each step t ≥ 1, a single-call stochastic first-order oracle takes one query z_t in Z and returns one independent unbiased estimate g_t = F(z_t) + ξ_t with conditionally bounded variance σ² (no two-point common-randomness queries). Measure anytime last-iterate error by expected gradient-mapping norm E[||G_η(z_t)||_2] or restricted gap.",
+    "status": "Open question",
+    "tex": "\\Omega\\!\\left(\\frac{\\sigma}{\\sqrt{t}}\\right) \\le \\inf_{\\text{1-call}}\\sup_{(F,\\mathcal{Z})} \\mathbb{E}\\bigl[\\|\\mathcal{G}_\\eta(z_t)\\|_2\\bigr] \\le O\\!\\left(t^{-1/4}\\right)\\qquad \\forall t \\ge 1.",
+    "title": "What is the optimal anytime single-call last-iterate convergence rate for constrained stochastic monotone variational inequalities?",
+    "topic": "Optimization",
+    "where": "Section 1, pp. 1–4",
+    "year": 2026
+  },
+  "source_versions": {
+    "caiegvi": "2022-04-20",
+    "kimalacaoglu": "2026-09-14"
+  },
+  "sources": {
+    "caiegvi": {
+      "authors": [
+        "Yang Cai",
+        "Argyris Oikonomou",
+        "Weiqiang Zheng"
+      ],
+      "edition": "arXiv 2204.09228v1",
+      "pages": 51,
+      "sha256": "41a9d8453ade6ddfa36aad3a51b598385e97e2fdb660c124603ad093ee7f5afd",
+      "title": "Tight Last-Iterate Convergence of the Extragradient and the Optimistic Gradient Descent-Ascent Algorithm for Constrained Monotone Variational Inequalities",
+      "url": "https://arxiv.org/pdf/2204.09228v1",
+      "year": 2022
+    },
+    "kimalacaoglu": {
+      "authors": [
+        "Jun-Hyun Kim",
+        "Ahmet Alacaoglu"
+      ],
+      "edition": "arXiv 2609.15257v1",
+      "pages": 16,
+      "sha256": "81bfa36297714fa463a675f19c989464d971b65aed93241bf2c489eed8d7974e",
+      "title": "Improving the Last-Iterate Guarantees of Anytime Algorithms for Stochastic Monotone Variational Inequalities",
+      "url": "https://arxiv.org/pdf/2609.15257v1",
+      "year": 2026
+    }
+  }
+}

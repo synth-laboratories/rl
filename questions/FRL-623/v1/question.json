@@ -1,0 +1,93 @@
+{
+  "edition": "2026.26",
+  "posed": "2015-07",
+  "question": {
+    "boundary": "The bound must hold simultaneously for all U in D_d without prior knowledge of V_T(U) or the rank of U, and the learning-rate aggregation overhead must scale at most logarithmically in d rather than linearly in d. Commuting diagonal loss matrices reduce to the solved vector Squint setting.",
+    "id": "FRL-623",
+    "lead": "Plain Matrix Hedge enjoys logarithmic dimension dependence O(√(T ln d)) over the d×d spectraplex, while vector Squint achieves second-order variance and quantile adaptivity. Can an algorithm on density matrices achieve both simultaneously without paying polynomial factors in d?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>T</mi></msub><mo stretchy=\"false\">(</mo><mi>U</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>O</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msqrt><mrow><msub><mi>V</mi><mi>T</mi></msub><mo stretchy=\"false\">(</mo><mi>U</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msub><mi>D</mi><mrow><mi mathvariant=\"normal\">v</mi><mi mathvariant=\"normal\">N</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>U</mi><mi mathvariant=\"normal\">∥</mi><msup><mi>d</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><msub><mi>I</mi><mi>d</mi></msub><mo stretchy=\"false\">)</mo><mo>+</mo><mi>ln</mi><mo>⁡</mo><mi>ln</mi><mo>⁡</mo><mi>T</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo></mrow></msqrt><mo>+</mo><msub><mi>D</mi><mrow><mi mathvariant=\"normal\">v</mi><mi mathvariant=\"normal\">N</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>U</mi><mi mathvariant=\"normal\">∥</mi><msup><mi>d</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><msub><mi>I</mi><mi>d</mi></msub><mo stretchy=\"false\">)</mo><mo>+</mo><mi>ln</mi><mo>⁡</mo><mi>ln</mi><mo>⁡</mo><mi>T</mi><mo fence=\"true\">)</mo></mrow><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">R_T(U) \\le O\\!\\left(\\sqrt{V_T(U)\\bigl(D_{\\mathrm{vN}}(U \\| d^{-1}I_d) + \\ln\\ln T\\bigr)} + D_{\\mathrm{vN}}(U \\| d^{-1}I_d) + \\ln\\ln T\\right).</annotation></semantics></math>",
+    "meaning": "Does there exist an online learning algorithm over D_d (ideally running in polynomial time per round) that simultaneously guarantees the displayed second-order and quantum-quantile regret bound for every comparator U in D_d and every loss sequence with 0 ⪯ L_t ⪯ I_d, or does non-commutativity force super-logarithmic dependence on the ambient dimension d?",
+    "page": 12,
+    "paper": "koolenmatrix",
+    "progress": [
+      {
+        "id": "FRL-623-E1",
+        "note": "Establishes Matrix Exponentiated Gradient on the spectraplex using the Golden–Thompson inequality, achieving O(√(T ln d)) worst-case regret with fixed step size.",
+        "page": 15,
+        "paper": "tsudamatrix",
+        "where": "Section 4, Matrix Exponentiated Gradient bounds, pp. 13–15"
+      },
+      {
+        "id": "FRL-623-E2",
+        "note": "Solves second-order quantile regret for vector experts via Squint and notes that extending learning-rate aggregation beyond vector spaces incurs ambient dimension penalties.",
+        "page": 12,
+        "paper": "koolenmatrix",
+        "where": "Theorem 8 and Section 5, p. 12"
+      },
+      {
+        "id": "FRL-623-E3",
+        "note": "Develops matrix mirror-descent methods for bandit PCA on Hermitian density matrices while leaving tight adaptive variance-dependent matrix bounds open.",
+        "page": 11,
+        "paper": "kotlowskineu",
+        "where": "Section 5, Discussion, p. 11"
+      }
+    ],
+    "related": [
+      "FRL-605",
+      "FRL-622",
+      "FRL-662"
+    ],
+    "revision": 1,
+    "setup": "Let D_d = {W in S_+^d : tr(W) = 1} be the d×d spectraplex of symmetric positive semidefinite density matrices of unit trace. Over T rounds, the learner outputs W_t in D_d, an oblivious adversary reveals a symmetric loss matrix L_t with eigenvalues in [0, 1], and the learner suffers loss tr(W_t L_t). For any comparator U in D_d, let R_T(U) = ∑_{t=1}^T tr((W_t − U) L_t), let V_T(U) = ∑_{t=1}^T tr(U (tr(W_t L_t) I_d − L_t)²) be the second-order variance functional, and let D_vN(U || I_d/d) = tr(U(ln U + (ln d) I_d)) be the von Neumann relative entropy to the maximally mixed state.",
+    "status": "Open question",
+    "tex": "R_T(U) \\le O\\!\\left(\\sqrt{V_T(U)\\bigl(D_{\\mathrm{vN}}(U \\| d^{-1}I_d) + \\ln\\ln T\\bigr)} + D_{\\mathrm{vN}}(U \\| d^{-1}I_d) + \\ln\\ln T\\right).",
+    "title": "Can Matrix Hedge achieve dimension-free second-order variance and quantum-quantile regret on the spectraplex?",
+    "topic": "Learning theory",
+    "where": "Section 5, Conclusion and Future Work, p. 12",
+    "year": 2015
+  },
+  "source_versions": {
+    "koolenmatrix": "2015-07",
+    "kotlowskineu": "2019-06",
+    "tsudamatrix": "2005-06"
+  },
+  "sources": {
+    "koolenmatrix": {
+      "authors": [
+        "Wouter M. Koolen",
+        "Tim van Erven"
+      ],
+      "edition": "COLT 2015 · PMLR 40",
+      "pages": 21,
+      "sha256": "fef443bc9115f802e259ac56b35c00b531f90034f1ba629f52f75190e309b0b3",
+      "title": "Second-order Quantile Methods for Experts and Combinatorial Games",
+      "url": "https://proceedings.mlr.press/v40/Koolen15a.pdf",
+      "year": 2015
+    },
+    "kotlowskineu": {
+      "authors": [
+        "Wojciech Kotłowski",
+        "Gergely Neu"
+      ],
+      "edition": "COLT 2019 · PMLR 99",
+      "pages": 31,
+      "sha256": "fc3f282b8cd9dcef2c0388f67d4cdfad23a511e3e19a1d0854fcaac6e0bdbf4b",
+      "title": "Bandit Principal Component Analysis",
+      "url": "https://proceedings.mlr.press/v99/kotlowski19a/kotlowski19a.pdf",
+      "year": 2019
+    },
+    "tsudamatrix": {
+      "authors": [
+        "Koji Tsuda",
+        "Gunnar Rätsch",
+        "Manfred K. Warmuth"
+      ],
+      "edition": "JMLR 6",
+      "pages": 24,
+      "sha256": "51bf2c58f278d71b63d60924af5b7454d5f9e30c0f64ba5bee9f839ac28f22eb",
+      "title": "Matrix Exponentiated Gradient Updates for On-line Learning and Bregman Projection",
+      "url": "https://www.jmlr.org/papers/volume6/tsuda05a/tsuda05a.pdf",
+      "year": 2005
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "edition": "2026.26",
+  "posed": "2012-10-26",
+  "question": {
+    "boundary": "Static private states (M = I, N = I) were solved by Aumann and Maschler (1995), and one-sided Markov chain incomplete information (|L| = 1) was solved by Renault (2006). Complete-information absorbing games are a distinct setting.",
+    "id": "FRL-654",
+    "lead": "In static-state two-player zero-sum repeated games with incomplete information on both sides, Aumann and Maschler proved the infinitely repeated Maxmin equals cav_I vex_II u. When private states evolve as independent Markov chains, Gensbittel and Renault proved the limit value exists via the Mertens–Zamir system, yet whether Maxmin equals cav_I vex_II v̂ remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mrow><mi mathvariant=\"normal\">M</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">x</mi><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">n</mi></mrow><mo stretchy=\"false\">(</mo><mi>p</mi><mo separator=\"true\">,</mo><mi>q</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msub><mrow><mi mathvariant=\"normal\">cav</mi><mo>⁡</mo></mrow><mi>I</mi></msub><msub><mrow><mi mathvariant=\"normal\">vex</mi><mo>⁡</mo></mrow><mrow><mi>I</mi><mi>I</mi></mrow></msub><mover accent=\"true\"><mi>v</mi><mo stretchy=\"true\">^</mo></mover><mo stretchy=\"false\">(</mo><mi>p</mi><mo separator=\"true\">,</mo><mi>q</mi><mo stretchy=\"false\">)</mo><mspace width=\"2em\"/><mi mathvariant=\"normal\">∀</mi><mo stretchy=\"false\">(</mo><mi>p</mi><mo separator=\"true\">,</mo><mi>q</mi><mo stretchy=\"false\">)</mo><mo>∈</mo><mi mathvariant=\"normal\">Δ</mi><mo stretchy=\"false\">(</mo><mi>K</mi><mo stretchy=\"false\">)</mo><mo>×</mo><mi mathvariant=\"normal\">Δ</mi><mo stretchy=\"false\">(</mo><mi>L</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathrm{Maxmin}(p, q) = \\operatorname{cav}_I \\operatorname{vex}_{II} \\widehat{v}(p, q)\\qquad \\forall (p, q) \\in \\Delta(K) \\times \\Delta(L).</annotation></semantics></math>",
+    "meaning": "Does the uniform Maxmin value of every zero-sum Markov chain game with incomplete information on both sides equal cav_I vex_II v̂(p, q) (equivalently, can Player 1 guarantee cav_I vex_II v̂ and Player 2 defend it uniformly across long horizons), and can the Lipschitz constant 3 used to prove uniform convergence of non-revealing values be tightened?",
+    "page": 36,
+    "paper": "gensbittelrenault",
+    "progress": [
+      {
+        "id": "FRL-654-E1",
+        "note": "Proves existence of the asymptotic limit value for zero-sum Markov chain games with incomplete information on both sides and characterizes it via the Mertens–Zamir system applied to v̂.",
+        "page": 3,
+        "paper": "gensbittelrenault",
+        "where": "Abstract, p. 1, and Section 1, p. 3"
+      },
+      {
+        "id": "FRL-654-E2",
+        "note": "Explicitly leaves open whether the infinitely repeated Maxmin equals cav_I vex_II v̂ and whether Player 1 can uniformly guarantee this value when both players' Markov states evolve.",
+        "page": 36,
+        "paper": "gensbittelrenault",
+        "where": "Section 8, Open Questions, p. 36"
+      },
+      {
+        "id": "FRL-654-E3",
+        "note": "Resolves uniform equilibrium payoffs for complete-information multiplayer absorbing games while underscoring how dynamic state transitions complicate uniform guarantees.",
+        "page": 22,
+        "paper": "cardozoabsorbing",
+        "where": "Related work and scope, p. 22"
+      }
+    ],
+    "related": [
+      "FRL-132",
+      "FRL-596",
+      "FRL-634"
+    ],
+    "revision": 1,
+    "setup": "Consider a two-player zero-sum repeated Markov chain game with incomplete information on both sides: finite private state spaces K and L evolve independently according to known Markov transition matrices M and N with initial beliefs (p, q) in Δ(K) × Δ(L), finite action sets I and J are publicly observed, and stage payoffs depend on both private states and actions. Let v̂(p, q) denote the limit value of the auxiliary non-revealing dynamic game, and let Maxmin(p, q) be the highest long-run average payoff Player 1 can uniformly guarantee in the infinitely repeated game.",
+    "status": "Open question",
+    "tex": "\\mathrm{Maxmin}(p, q) = \\operatorname{cav}_I \\operatorname{vex}_{II} \\widehat{v}(p, q)\\qquad \\forall (p, q) \\in \\Delta(K) \\times \\Delta(L).",
+    "title": "Does the Maxmin value of a zero-sum Markov chain game with incomplete information on both sides equal cav_I vex_II of the non-revealing value?",
+    "topic": "Partial observability",
+    "where": "Section 8, Open Questions, p. 36",
+    "year": 2012
+  },
+  "source_versions": {
+    "cardozoabsorbing": "2026-12-17",
+    "gensbittelrenault": "2012-10-26"
+  },
+  "sources": {
+    "cardozoabsorbing": {
+      "authors": [
+        "Marcos Cardozo"
+      ],
+      "edition": "arXiv 2612.27766v1",
+      "pages": 22,
+      "sha256": "43555736c1b5e0f1851344bde60c0df456e7bb61856bcfd1be2cc9d9cb2ac024",
+      "title": "Uniform equilibrium in absorbing games with finitely many players",
+      "url": "https://arxiv.org/pdf/2612.27766v1",
+      "year": 2026
+    },
+    "gensbittelrenault": {
+      "authors": [
+        "Fabien Gensbittel",
+        "Jérôme Renault"
+      ],
+      "edition": "arXiv 1210.7221v1",
+      "pages": 39,
+      "sha256": "49bfc1e010baaefa25800a878a338ad8c22ebe8f44cf3b88365572fea2798420",
+      "title": "The value of Markov Chain Games with incomplete information on both sides",
+      "url": "https://arxiv.org/pdf/1210.7221v1",
+      "year": 2012
+    }
+  }
+}

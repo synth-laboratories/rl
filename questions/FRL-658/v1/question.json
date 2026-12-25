@@ -1,0 +1,74 @@
+{
+  "edition": "2026.26",
+  "posed": "2021-09-13",
+  "question": {
+    "boundary": "The Lipschitz case m = 1 is already closed at Θ̃(T^(2/3)). Parametric known-noise families (such as known logistic or Gaussian c.d.f.) yield Õ(d√T) and are excluded.",
+    "id": "FRL-658",
+    "lead": "In semiparametric contextual dynamic pricing with binary purchase feedback, Lipschitz (m = 1) unknown noise is settled at Θ̃(T^(2/3)). For m-times differentiable noise distributions (m ≥ 2), the best known upper bound is Õ(T^((2m+1)/(4m−1))) versus the nonparametric lower bound Ω(T^((m+1)/(2m+1))). What is the exact minimax exponent?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">Ω</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msup><mi>T</mi><mfrac><mrow><mi>m</mi><mo>+</mo><mn>1</mn></mrow><mrow><mn>2</mn><mi>m</mi><mo>+</mo><mn>1</mn></mrow></mfrac></msup><mo fence=\"true\">)</mo></mrow><mo>≤</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">g</mi></mrow></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mo stretchy=\"false\">(</mo><msup><mi>θ</mi><mo>∗</mo></msup><mo separator=\"true\">,</mo><mi>F</mi><mo>∈</mo><msup><mi mathvariant=\"script\">C</mi><mi>m</mi></msup><mo stretchy=\"false\">)</mo></mrow></munder><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><msub><mi>R</mi><mi>T</mi></msub><mo stretchy=\"false\">]</mo><mo>≤</mo><msub><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mi>d</mi></msub><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msup><mi>T</mi><mfrac><mrow><mn>2</mn><mi>m</mi><mo>+</mo><mn>1</mn></mrow><mrow><mn>4</mn><mi>m</mi><mo>−</mo><mn>1</mn></mrow></mfrac></msup><mo fence=\"true\">)</mo></mrow><mspace width=\"2em\"/><mo stretchy=\"false\">(</mo><mi>m</mi><mo>≥</mo><mn>2</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\Omega\\!\\left(T^{\\frac{m+1}{2m+1}}\\right) \\le \\inf_{\\mathrm{alg}}\\sup_{(\\theta^*, F\\in\\mathcal{C}^m)} \\mathbb{E}[R_T] \\le \\widetilde{O}_d\\!\\left(T^{\\frac{2m+1}{4m-1}}\\right)\\qquad (m \\ge 2).</annotation></semantics></math>",
+    "meaning": "For every smoothness order m ≥ 2, determine the exact minimax regret exponent γ^*(m) in [(m+1)/(2m+1), (2m+1)/(4m−1)]—specifically whether an online contextual pricing policy achieves the nonparametric optimal rate Õ_d(T^((m+1)/(2m+1))) despite jointly estimating θ^* and F from censored binary feedback.",
+    "page": 21,
+    "paper": "fandynpricing",
+    "progress": [
+      {
+        "id": "FRL-658-E1",
+        "note": "Proves Õ_d(T^((2m+1)/(4m−1))) regret for m-smooth semiparametric contextual dynamic pricing via kernel estimation of F and F', leaving tightness in m open.",
+        "page": 21,
+        "paper": "fandynpricing",
+        "where": "Remark 4.5, p. 17, and Section 6, p. 21"
+      },
+      {
+        "id": "FRL-658-E2",
+        "note": "Closes the minimax Lipschitz (m = 1) rate at Θ̃(T^(2/3)) for general valuation classes and notes open lower bounds beyond Lipschitz smoothness.",
+        "page": 24,
+        "paper": "gongpricing",
+        "where": "Section 6, Conclusion, p. 24"
+      }
+    ],
+    "related": [
+      "FRL-639",
+      "FRL-662",
+      "FRL-663"
+    ],
+    "revision": 1,
+    "setup": "Over T rounds, buyers arrive with i.i.d. bounded feature vectors x_t in R^d and unobserved valuations v_t = ⟨θ^*, x_t⟩ + ξ_t, where θ^* in R^d is unknown and the idiosyncratic noise ξ_t has an unknown m-times differentiable c.d.f. F in C^m(R) (m ≥ 2) yielding a regular revenue curve. The seller posts price p_t in [0, B] and observes only binary purchase feedback y_t = 1{v_t ≥ p_t}. Regret R_T compares expected revenue against the clairvoyant Bayes-optimal price p^*(x_t).",
+    "status": "Open question",
+    "tex": "\\Omega\\!\\left(T^{\\frac{m+1}{2m+1}}\\right) \\le \\inf_{\\mathrm{alg}}\\sup_{(\\theta^*, F\\in\\mathcal{C}^m)} \\mathbb{E}[R_T] \\le \\widetilde{O}_d\\!\\left(T^{\\frac{2m+1}{4m-1}}\\right)\\qquad (m \\ge 2).",
+    "title": "What is the exact minimax regret exponent for semiparametric contextual dynamic pricing with m-smooth unknown valuation noise?",
+    "topic": "Learning theory",
+    "where": "Theorem 4.1 and Section 6, Discussion, pp. 17 and 21",
+    "year": 2021
+  },
+  "source_versions": {
+    "fandynpricing": "2021-09-13",
+    "gongpricing": "2024-06-24"
+  },
+  "sources": {
+    "fandynpricing": {
+      "authors": [
+        "Jianqing Fan",
+        "Yongyi Guo",
+        "Mengxin Yu"
+      ],
+      "edition": "arXiv 2109.06368v1",
+      "pages": 60,
+      "sha256": "a4def98977b2da9e2d48cd4dadd18f9620c34d25267a7b952009b04dbba47ee2",
+      "title": "Policy Optimization Using Semi-parametric Models for Dynamic Pricing",
+      "url": "https://arxiv.org/pdf/2109.06368v1",
+      "year": 2021
+    },
+    "gongpricing": {
+      "authors": [
+        "Xueping Gong",
+        "Wei You",
+        "Jiheng Zhang"
+      ],
+      "edition": "arXiv 2406.17184v1",
+      "pages": 29,
+      "sha256": "c85cb22afc346f3ce286be0fe0d221a228fde22bf82bb04f61d954c7e9359c69",
+      "title": "Minimax Optimality in Contextual Dynamic Pricing with General Valuation Models",
+      "url": "https://arxiv.org/pdf/2406.17184v1",
+      "year": 2024
+    }
+  }
+}

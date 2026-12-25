@@ -1,0 +1,75 @@
+{
+  "edition": "2026.26",
+  "posed": "2020-02-17",
+  "question": {
+    "boundary": "Tree and forest precedence constraints admit exact polynomial-time policies, and correlated unconstrained Pandora's Box is settled at optimal factor 4. The open gap concerns general shared-prerequisite DAGs.",
+    "id": "FRL-660",
+    "lead": "Pandora's Box is solved exactly by Weitzman's index rule on unconstrained boxes and by generalized greedy indices on tree precedence constraints, while correlated Pandora's Box was settled at optimal factor 4 in 2025. For general DAG precedence constraints, tight polynomial-time approximability and the adaptivity gap remain open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msubsup><mi>α</mi><mrow><mi mathvariant=\"normal\">D</mi><mi mathvariant=\"normal\">A</mi><mi mathvariant=\"normal\">G</mi></mrow><mo>∗</mo></msubsup><mo>:</mo><mo>=</mo><mi>sup</mi><mo>⁡</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">{</mo><mi>α</mi><mo>:</mo><mi mathvariant=\"normal\">∃</mi><mtext> </mtext><mtext>poly-time </mtext><mi>α</mi><mtext>-approx.</mtext><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">}</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mrow><mi mathvariant=\"normal\">G</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">p</mi></mrow><mrow><mi mathvariant=\"normal\">D</mi><mi mathvariant=\"normal\">A</mi><mi mathvariant=\"normal\">G</mi></mrow></msub><mo>:</mo><mo>=</mo><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mi mathvariant=\"script\">I</mi></munder><mfrac><mrow><msub><mrow><mi mathvariant=\"normal\">O</mi><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">T</mi></mrow><mrow><mi mathvariant=\"normal\">A</mi><mi mathvariant=\"normal\">D</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">I</mi><mo stretchy=\"false\">)</mo></mrow><mrow><msub><mrow><mi mathvariant=\"normal\">O</mi><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">T</mi></mrow><mrow><mi mathvariant=\"normal\">N</mi><mi mathvariant=\"normal\">A</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">I</mi><mo stretchy=\"false\">)</mo></mrow></mfrac><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\alpha_{\\mathrm{DAG}}^* := \\sup\\bigl\\{\\alpha : \\exists\\,\\text{poly-time }\\alpha\\text{-approx.}\\bigr\\},\\qquad \\mathrm{Gap}_{\\mathrm{DAG}} := \\sup_{\\mathcal{I}}\\frac{\\mathrm{OPT}_{\\mathrm{AD}}(\\mathcal{I})}{\\mathrm{OPT}_{\\mathrm{NA}}(\\mathcal{I})}.</annotation></semantics></math>",
+    "meaning": "Determine the tight polynomial-time approximation ratio for Pandora's Box under general DAG precedence constraints (in particular whether AND-precedence DAGs admit a constant-factor approximation or incur super-constant hardness), and determine the exact adaptivity gap between fully adaptive and fixed-order policies on general DAGs.",
+    "page": 5,
+    "paper": "boodaghianspandora",
+    "progress": [
+      {
+        "id": "FRL-660-E1",
+        "note": "Solves tree-constrained Pandora's Box exactly in polynomial time while proving NP-hardness of general order and matroid constraints and leaving general DAG approximability and adaptivity gaps open.",
+        "page": 5,
+        "paper": "boodaghianspandora",
+        "where": "Theorems 1–4, pp. 3–5, and Corollary 1, p. 18"
+      },
+      {
+        "id": "FRL-660-E2",
+        "note": "Settles correlated Pandora's Box at an optimal 4-approximation via Min-Sum Set Cover while noting open constant-approximability connections to constrained search trees.",
+        "page": 7,
+        "paper": "bansalpandora",
+        "where": "Abstract, p. 1, and Section 1, p. 7"
+      }
+    ],
+    "related": [
+      "FRL-628",
+      "FRL-650",
+      "FRL-655"
+    ],
+    "revision": 1,
+    "setup": "We are given n independent boxes i in [n] with inspection costs c_i ≥ 0, known independent nonnegative reward distributions D_i, and a directed acyclic graph G = ([n], E) encoding precedence constraints (either AND-precedence requiring all in-neighbors to be inspected first, or OR-reachability requiring at least one). An adaptive policy π sequentially inspects available boxes or stops and claims max_{i in S(π)} X_i, maximizing expected net utility U(π) = E[max_{i in S(π)} X_i − ∑_{i in S(π)} c_i].",
+    "status": "Open question",
+    "tex": "\\alpha_{\\mathrm{DAG}}^* := \\sup\\bigl\\{\\alpha : \\exists\\,\\text{poly-time }\\alpha\\text{-approx.}\\bigr\\},\\qquad \\mathrm{Gap}_{\\mathrm{DAG}} := \\sup_{\\mathcal{I}}\\frac{\\mathrm{OPT}_{\\mathrm{AD}}(\\mathcal{I})}{\\mathrm{OPT}_{\\mathrm{NA}}(\\mathcal{I})}.",
+    "title": "What are the tight polynomial-time approximation ratio and adaptivity gap for Pandora's Box with general DAG precedence constraints?",
+    "topic": "Planning",
+    "where": "Section 1, Theorems 1–4, pp. 3–5, and Corollary 1, p. 18",
+    "year": 2020
+  },
+  "source_versions": {
+    "bansalpandora": "2025-09-21",
+    "boodaghianspandora": "2020-02-17"
+  },
+  "sources": {
+    "bansalpandora": {
+      "authors": [
+        "Nikhil Bansal",
+        "Zhiyi Huang",
+        "Zixuan Zhu"
+      ],
+      "edition": "arXiv 2509.17029v1",
+      "pages": 43,
+      "sha256": "f6a28ef8f028a30536a3e9a8746b3df32b66fc65f828a62a2ec4b109e44768d3",
+      "title": "Optimal 4-Approximation for the Correlated Pandora's Problem",
+      "url": "https://arxiv.org/pdf/2509.17029v1",
+      "year": 2025
+    },
+    "boodaghianspandora": {
+      "authors": [
+        "Shant Boodaghians",
+        "Federico Fusco",
+        "Philip Lazos",
+        "Stefano Leonardi"
+      ],
+      "edition": "arXiv 2002.06968v1",
+      "pages": 24,
+      "sha256": "9009f122a25d4f1ef60e7c85d3b85848e1d4179200b62300ff4c5da24ffcad59",
+      "title": "Pandora's Box Problem with Order Constraints",
+      "url": "https://arxiv.org/pdf/2002.06968v1",
+      "year": 2020
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "edition": "2026.26",
+  "posed": "2024-11-22",
+  "question": {
+    "boundary": "Single-agent IRL (m = 1) and generative-model uniform sampling over all joint state-action tuples are excluded. Entropy-regularized QRE assumptions that ensure unique log-policy inversion do not settle unregularized Nash/CCE ambiguity.",
+    "id": "FRL-645",
+    "lead": "Feasible reward set recovery in multi-agent inverse RL has been analyzed only under a generative model with entropy regularization. Using only trajectory rollouts without a simulator, can an algorithm recover the multi-agent feasible reward set without paying an exponential-in-players joint-action penalty, and when are unregularized strategic types identifiable?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>d</mi><mi>H</mi></msub><mtext> ⁣</mtext><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mover accent=\"true\"><mi mathvariant=\"script\">R</mi><mo stretchy=\"true\">^</mo></mover><mo separator=\"true\">,</mo><mtext> </mtext><msub><mi mathvariant=\"script\">R</mi><mi mathvariant=\"script\">G</mi></msub><mo stretchy=\"false\">(</mo><msup><mi mathvariant=\"bold-italic\">π</mi><mi>E</mi></msup><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo>≤</mo><mi>ε</mi><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi>N</mi><mo>+</mo><mi>K</mi><mo>≤</mo><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mtext> ⁣</mtext><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi>m</mi><mo separator=\"true\">,</mo><mi>S</mi><mo separator=\"true\">,</mo><msub><mi>A</mi><mi>max</mi><mo>⁡</mo></msub><mo separator=\"true\">,</mo><mi>H</mi><mo separator=\"true\">,</mo><msup><mi>ε</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><msup><mi>δ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">d_H\\!\\bigl(\\widehat{\\mathcal{R}},\\, \\mathcal{R}_{\\mathcal{G}}(\\boldsymbol{\\pi}^E)\\bigr) \\le \\varepsilon,\\qquad N + K \\le \\operatorname{poly}\\!\\bigl(m, S, A_{\\max}, H, \\varepsilon^{-1}, \\log\\delta^{-1}\\bigr).</annotation></semantics></math>",
+    "meaning": "Can a trajectory-based (non-generative) learner recover the multi-agent feasible reward set within Hausdorff error ε in sample complexity polynomial in m and A_max rather than the joint-action product ∏_i A_i, and what minimal active or multi-environment perturbations identify unregularized rewards and strategic type (competitive versus cooperative)?",
+    "page": 11,
+    "paper": "freihautmairl",
+    "progress": [
+      {
+        "id": "FRL-645-E1",
+        "note": "Characterizes feasible reward sets and transfer identifiability in single-agent constrained MDPs via convex duality and environment perturbations.",
+        "page": 5,
+        "paper": "schlaglocal",
+        "where": "Theorem 4.5, p. 5, and Theorem 4.12, p. 6"
+      },
+      {
+        "id": "FRL-645-E2",
+        "note": "Formalizes the multi-agent feasible reward set and derives generative-model sample complexity under entropy regularization, leaving non-generative rollouts and unregularized equilibria open.",
+        "page": 11,
+        "paper": "freihautmairl",
+        "where": "Section 5, p. 7, and Section 7, p. 11"
+      },
+      {
+        "id": "FRL-645-E3",
+        "note": "Studies reward learning in two-player strategic games and highlights principled exploration over dynamic multi-agent games as an open problem.",
+        "page": 13,
+        "paper": "strategicirl",
+        "where": "Section 6, Future directions, p. 13"
+      }
+    ],
+    "related": [
+      "FRL-148",
+      "FRL-178",
+      "FRL-634"
+    ],
+    "revision": 1,
+    "setup": "Let G = (S, (A_i)_{i=1}^m, P, H) be an m-player episodic tabular Markov game without rewards, where players follow an equilibrium joint policy π^E (Nash equilibrium, CCE, or regularized QRE) under unknown rewards R^* = (R_1^*, …, R_m^*) in [0, 1]. Let R_G(π^E) denote the multi-agent feasible reward set rationalizing π^E. The learner observes N expert trajectories from π^E and optionally K online rollout episodes (with no generative simulator resets) and outputs an estimate R̂ evaluated in Hausdorff distance d_H(R̂, R_G(π^E)) ≤ ε.",
+    "status": "Open question",
+    "tex": "d_H\\!\\bigl(\\widehat{\\mathcal{R}},\\, \\mathcal{R}_{\\mathcal{G}}(\\boldsymbol{\\pi}^E)\\bigr) \\le \\varepsilon,\\qquad N + K \\le \\operatorname{poly}\\!\\bigl(m, S, A_{\\max}, H, \\varepsilon^{-1}, \\log\\delta^{-1}\\bigr).",
+    "title": "What is the trajectory-based sample complexity and unregularized identifiability of feasible reward sets in multi-agent inverse RL?",
+    "topic": "Imitation learning",
+    "where": "Section 5, p. 7, and Section 7, Conclusion and future work, p. 11",
+    "year": 2024
+  },
+  "source_versions": {
+    "freihautmairl": "2024-11-22",
+    "schlaglocal": "2023-07",
+    "strategicirl": "2026-10-15"
+  },
+  "sources": {
+    "freihautmairl": {
+      "authors": [
+        "Till Freihaut",
+        "Giorgia Ramponi"
+      ],
+      "edition": "arXiv 2411.15046v1",
+      "pages": 30,
+      "sha256": "d5c8cf29dfdb278c816c7c8414fb95a6d585231a801e3e20761a1b8507aa3382",
+      "title": "On Feasible Rewards in Multi-Agent Inverse Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2411.15046v1",
+      "year": 2024
+    },
+    "schlaglocal": {
+      "authors": [
+        "Andreas Schlaginhaufen",
+        "Maryam Kamgarpour"
+      ],
+      "edition": "ICML 2023",
+      "pages": 28,
+      "sha256": "76881ac1f1ec48ec8fc7ee2cd45a1d3cbb220d9cfbfb912246400df19496779e",
+      "title": "Identifiability and Generalizability in Constrained Inverse Reinforcement Learning",
+      "url": "https://proceedings.mlr.press/v202/schlaginhaufen23a/schlaginhaufen23a.pdf",
+      "year": 2023
+    },
+    "strategicirl": {
+      "authors": [
+        "Antoine Bergerault",
+        "Cyrille Koné",
+        "Giorgia Ramponi"
+      ],
+      "edition": "arXiv 2610.21912v1",
+      "pages": 59,
+      "sha256": "8cf13f8abf1345326bbc3fa0a23843a059b7ef5d8de0efc43ebadd2b8f2bc937",
+      "title": "Learning Rewards in Strategic Games",
+      "url": "https://arxiv.org/pdf/2610.21912v1",
+      "year": 2026
+    }
+  }
+}

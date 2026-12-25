@@ -1,0 +1,72 @@
+{
+  "edition": "2026.26",
+  "posed": "2022-04-25",
+  "question": {
+    "boundary": "Quasipolynomial-time algorithms (such as Lipton–Markakis–Mehta's n^(O(log n / ε²))) and restricted game classes such as zero-sum or constant-rank games do not resolve general polynomial-time bimatrix approximability.",
+    "id": "FRL-653",
+    "lead": "Computing an exact Nash equilibrium of a bimatrix game is PPAD-complete, and under ETH for PPAD no PTAS exists below some small constant ε_0. On the algorithmic side, SODA 2023 tightened the 15-year Tsaknakis–Spirakis bound from 0.3393 to 1/3 + δ. Can any polynomial-time algorithm strictly break 1/3?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mi>ε</mi><mo>∗</mo></msup><mo>:</mo><mo>=</mo><mi>inf</mi><mo>⁡</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">{</mo><mi>ε</mi><mo>&gt;</mo><mn>0</mn><mo>:</mo><mi>ε</mi><mtext>-</mtext><mrow><mi mathvariant=\"normal\">N</mi><mi mathvariant=\"normal\">E</mi></mrow><mo stretchy=\"false\">(</mo><mi>R</mi><mo separator=\"true\">,</mo><mi>C</mi><mo stretchy=\"false\">)</mo><mo>∈</mo><mi mathvariant=\"sans-serif\">P</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">}</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>ε</mi><mn>0</mn></msub><mo>≤</mo><msup><mi>ε</mi><mo>∗</mo></msup><mo>≤</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\varepsilon^* := \\inf\\bigl\\{\\varepsilon &gt; 0 : \\varepsilon\\text{-}\\mathrm{NE}(R, C) \\in \\mathsf{P}\\bigr\\},\\qquad \\varepsilon_0 \\le \\varepsilon^* \\le \\frac{1}{3}.</annotation></semantics></math>",
+    "meaning": "Does there exist an absolute constant c greater than 0 and a polynomial-time algorithm computing a (1/3 − c)-approximate Nash equilibrium of every normalized n×n bimatrix game—and more generally what is the exact threshold ε^* and is constant-ε bimatrix Nash PPAD-hard without ETH?",
+    "page": 15,
+    "paper": "deligkasbimatrix",
+    "progress": [
+      {
+        "id": "FRL-653-E1",
+        "note": "Proves that under the Exponential Time Hypothesis for PPAD, there is a small absolute constant ε_0 greater than 0 below which computing an ε-Nash equilibrium requires n^(log^(1−o(1)) n) time.",
+        "page": 2,
+        "paper": "rubinsteinnash",
+        "where": "Section 1, pp. 1–2 and 8–9"
+      },
+      {
+        "id": "FRL-653-E2",
+        "note": "Lowers the best polynomial-time additive approximation for bimatrix Nash equilibria to 1/3 + δ for every δ greater than 0, conjecturing that breaking 1/3 requires radically new ideas.",
+        "page": 15,
+        "paper": "deligkasbimatrix",
+        "where": "Section 1, p. 2, and Section 6, p. 15"
+      }
+    ],
+    "related": [
+      "FRL-634",
+      "FRL-649",
+      "FRL-659"
+    ],
+    "revision": 1,
+    "setup": "Let (R, C) in [0, 1]^(n×n) × [0, 1]^(n×n) be a normalized two-player bimatrix game. A mixed strategy profile (x, y) in Δ_n × Δ_n is an ε-approximate Nash equilibrium if x^T R y ≥ max_i (R y)_i − ε and x^T C y ≥ max_j (x^T C)_j − ε. Let ε^* be the infimum of all ε greater than 0 for which an ε-approximate Nash equilibrium can be computed in poly(n) time for every normalized n×n bimatrix game.",
+    "status": "Open question",
+    "tex": "\\varepsilon^* := \\inf\\bigl\\{\\varepsilon > 0 : \\varepsilon\\text{-}\\mathrm{NE}(R, C) \\in \\mathsf{P}\\bigr\\},\\qquad \\varepsilon_0 \\le \\varepsilon^* \\le \\frac{1}{3}.",
+    "title": "Can a polynomial-time algorithm compute an ε-approximate Nash equilibrium of a two-player bimatrix game for some ε strictly below 1/3?",
+    "topic": "Planning",
+    "where": "Section 1, p. 2, and Section 6, p. 15",
+    "year": 2022
+  },
+  "source_versions": {
+    "deligkasbimatrix": "2022-04-25",
+    "rubinsteinnash": "2016-06-14"
+  },
+  "sources": {
+    "deligkasbimatrix": {
+      "authors": [
+        "Argyrios Deligkas",
+        "Michail Fasoulakis",
+        "Evangelos Markakis"
+      ],
+      "edition": "arXiv 2204.11525v1",
+      "pages": 16,
+      "sha256": "17bb077cbf7d05b4cc0703a226352c103574b1f635ca186fe5b0ae376201a7b3",
+      "title": "A Polynomial-Time Algorithm for 1/3-Approximate Nash Equilibria in Bimatrix Games",
+      "url": "https://arxiv.org/pdf/2204.11525v1",
+      "year": 2022
+    },
+    "rubinsteinnash": {
+      "authors": [
+        "Aviad Rubinstein"
+      ],
+      "edition": "arXiv 1606.04550v1",
+      "pages": 58,
+      "sha256": "0f7f8662ce5d5513f9a887a4a66ef6da2628a6179bc765547454290016a7edb9",
+      "title": "Settling the complexity of computing approximate two-player Nash equilibria",
+      "url": "https://arxiv.org/pdf/1606.04550v1",
+      "year": 2016
+    }
+  }
+}

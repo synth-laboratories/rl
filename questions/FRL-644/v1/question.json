@@ -1,0 +1,77 @@
+{
+  "edition": "2026.26",
+  "posed": "2021-02-22",
+  "question": {
+    "boundary": "Action-labeled demonstrations, known reward functions, and deterministic or non-aliasing inverse-dynamics assumptions are excluded. Model-based algorithms requiring global optimistic planning over a transition model class do not resolve the question.",
+    "id": "FRL-644",
+    "lead": "Imitation learning from state-only trajectories without expert actions is exponentially harder than passive behavior cloning, and the MobILE algorithm solves it statistically only via realizable transition-model learning and intractable optimistic model planning. Can a model-free algorithm solve ILfO with sharp horizon dependence?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mi>V</mi><msup><mi>π</mi><mi>e</mi></msup></msup><mo>−</mo><msup><mi>V</mi><mover accent=\"true\"><mi>π</mi><mo stretchy=\"true\">^</mo></mover></msup><mo>≤</mo><mi>ε</mi><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>N</mi><mi>e</mi></msub><mo separator=\"true\">,</mo><mtext> </mtext><mi>K</mi><mo>≤</mo><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>S</mi><mo separator=\"true\">,</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>H</mi><mo separator=\"true\">,</mo><msup><mi>ε</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy=\"false\">)</mo><mtext> or </mtext><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>H</mi><mo separator=\"true\">,</mo><msup><mi>ε</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy=\"false\">)</mo><mtext> (model-free)</mtext><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">V^{\\pi^e} - V^{\\widehat\\pi} \\le \\varepsilon,\\qquad N_e,\\, K \\le \\operatorname{poly}(S, A, H, \\varepsilon^{-1})\\ \\text{or}\\ \\operatorname{poly}(d, H, \\varepsilon^{-1})\\ \\text{(model-free)}.</annotation></semantics></math>",
+    "meaning": "Does there exist a model-free, computationally oracle-efficient ILfO algorithm achieving polynomial sample complexity in tabular or linear MDPs without requiring a realizable forward dynamics model class or inverse-dynamics uniqueness, and what is the exact minimax horizon exponent in (N_e, K) under normalized returns?",
+    "page": 11,
+    "paper": "kidambimobile",
+    "progress": [
+      {
+        "id": "FRL-644-E1",
+        "note": "Proves an exponential separation between passive ILfO and interactive ILfO and introduces model-based MobILE, leaving model-free oracle-efficient algorithms and tight horizon rates open.",
+        "page": 11,
+        "paper": "kidambimobile",
+        "where": "Sections 3–5 and Section 7, p. 11"
+      },
+      {
+        "id": "FRL-644-E2",
+        "note": "Establishes sharp horizon separations for action-labeled behavior cloning and interactive imitation learning, providing the benchmark that state-only ILfO has yet to match.",
+        "page": 6,
+        "paper": "valueinteraction",
+        "where": "Theorem 2, p. 6, and Theorem 5, p. 8"
+      }
+    ],
+    "related": [
+      "FRL-031",
+      "FRL-034",
+      "FRL-495"
+    ],
+    "revision": 1,
+    "setup": "Consider an episodic MDP with horizon H, unknown transitions P, unknown rewards with normalized episode return in [0, 1], and an unknown expert policy π^e. The learner receives N_e state-only expert trajectories (s_1, …, s_H) with no action labels and interacts online with the environment for K reward-free episodes. The goal is to output a policy whose return matches V^(π^e) within ε with probability at least 1 − δ without maintaining a realizable forward transition model class P.",
+    "status": "Open question",
+    "tex": "V^{\\pi^e} - V^{\\widehat\\pi} \\le \\varepsilon,\\qquad N_e,\\, K \\le \\operatorname{poly}(S, A, H, \\varepsilon^{-1})\\ \\text{or}\\ \\operatorname{poly}(d, H, \\varepsilon^{-1})\\ \\text{(model-free)}.",
+    "title": "Can a model-free oracle-efficient algorithm achieve polynomial sample complexity and sharp horizon scaling in imitation learning from observation alone?",
+    "topic": "Imitation learning",
+    "where": "Section 7, Conclusions and Future Work, p. 11",
+    "year": 2021
+  },
+  "source_versions": {
+    "kidambimobile": "2021-02-22",
+    "valueinteraction": "2021-12"
+  },
+  "sources": {
+    "kidambimobile": {
+      "authors": [
+        "Rahul Kidambi",
+        "Jonathan Chang",
+        "Wen Sun"
+      ],
+      "edition": "arXiv 2102.10769v1",
+      "pages": 25,
+      "sha256": "b9cdba9ed2419ddb447b13aa70a5cbe7d82a22c85b8773777d13ba306832ec92",
+      "title": "MobILE: Model-Based Imitation Learning From Observation Alone",
+      "url": "https://arxiv.org/pdf/2102.10769v1",
+      "year": 2021
+    },
+    "valueinteraction": {
+      "authors": [
+        "Nived Rajaraman",
+        "Yanjun Han",
+        "Lin F. Yang",
+        "Jingbo Liu",
+        "Jiantao Jiao",
+        "Kannan Ramchandran"
+      ],
+      "edition": "NeurIPS 2021",
+      "pages": 12,
+      "sha256": "38b8d860235b7e1f5056bbe665f6fac02df47c4528baf815de1fa7539d020110",
+      "title": "On the Value of Interaction and Function Approximation in Imitation Learning",
+      "url": "https://proceedings.neurips.cc/paper/2021/file/09dbc1177211571ef3e1ca961cc39363-Paper.pdf",
+      "year": 2021
+    }
+  }
+}

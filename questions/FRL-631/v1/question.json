@@ -1,0 +1,96 @@
+{
+  "edition": "2026.26",
+  "posed": "2022-12-16",
+  "question": {
+    "boundary": "One-step observable latent-state POMDPs enjoy nonnegative belief contractions in l_1 and are already quasipolynomially learnable; multi-step latent-state POMDPs are treated separately. This question targets general signed-operator low-rank PSRs where no latent Markov state space exists.",
+    "id": "FRL-631",
+    "lead": "Well-conditioned rank-d predictive state representations admit polynomial episode complexity via optimistic maximum likelihood and PSR-UCB, yet both rely on intractable nonconvex optimization oracles. Unlike latent-state POMDPs, PSR operators can have negative entries. Can an oracle-free algorithm learn general low-rank PSRs in quasipolynomial time?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mi>V</mi><mo>∗</mo></msup><mo>−</mo><msup><mi>V</mi><mover accent=\"true\"><mi>π</mi><mo stretchy=\"true\">^</mo></mover></msup><mo>≤</mo><mi>ε</mi><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>T</mi><mrow><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">u</mi><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">e</mi></mrow></msub><mo>≤</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>O</mi><mo separator=\"true\">,</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>U</mi><mo separator=\"true\">,</mo><mi>H</mi><mo separator=\"true\">,</mo><msup><mi>ε</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy=\"false\">)</mo><msup><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mrow><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><msup><mi>γ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>d</mi><mi>O</mi><mi>H</mi><mi mathvariant=\"normal\">/</mi><mi>ε</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo></mrow></msup><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>log</mi><mo>⁡</mo><msup><mi>δ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">V^* - V^{\\widehat\\pi} \\le \\varepsilon,\\qquad T_{\\mathrm{compute}} \\le \\bigl(\\operatorname{poly}(d, O, A, U, H, \\varepsilon^{-1})\\bigr)^{\\operatorname{poly}(\\gamma^{-1}, \\log(dOH/\\varepsilon))}\\operatorname{poly}(\\log\\delta^{-1}).</annotation></semantics></math>",
+    "meaning": "For fixed conditioning parameter γ (and test length), does there exist an oracle-free online algorithm achieving the displayed quasipolynomial runtime bound (or polynomial time) for every γ-well-conditioned rank-d PSR, or do signed observable operators trigger an exponential computational barrier beyond latent-state POMDPs?",
+    "page": 12,
+    "paper": "shortrecallpsr",
+    "progress": [
+      {
+        "id": "FRL-631-E1",
+        "note": "Unifies low-rank PSRs under B-stability and proves polynomial episode complexity for OMLE while requiring an intractable nonconvex likelihood optimization oracle.",
+        "page": 12,
+        "paper": "shortrecallpsr",
+        "where": "Sections 3–5, pp. 6–12"
+      },
+      {
+        "id": "FRL-631-E2",
+        "note": "Establishes polynomial episode complexity for UCB-style exploration in well-conditioned PSRs, again relying on an unimplemented optimistic planning oracle.",
+        "page": 7,
+        "paper": "psrucb",
+        "where": "Remark 1 and Theorem 1, p. 7"
+      },
+      {
+        "id": "FRL-631-E3",
+        "note": "Highlights computational efficiency of online partially observable RL beyond one-step observable latent-state models as a central open challenge.",
+        "page": 3,
+        "paper": "multistepomle",
+        "where": "Introduction, p. 3, and Section 6, p. 14"
+      }
+    ],
+    "related": [
+      "FRL-087",
+      "FRL-089",
+      "FRL-152"
+    ],
+    "revision": 1,
+    "setup": "Consider a finite-horizon rank-d predictive state representation (PSR) with observation alphabet size O, action count A, horizon H, core test sets of size at most U, and signed observable operator matrices M_h(o, a) in R^(d×d) satisfying B-stability (or γ-well-conditioning of core-test matrices, with inverse operator norm at most 1/γ). The learner interacts online across episodes with unknown operators and rewards in [0, 1] and must output an ε-optimal policy with probability at least 1 − δ without access to an external MLE or planning oracle.",
+    "status": "Open question",
+    "tex": "V^* - V^{\\widehat\\pi} \\le \\varepsilon,\\qquad T_{\\mathrm{compute}} \\le \\bigl(\\operatorname{poly}(d, O, A, U, H, \\varepsilon^{-1})\\bigr)^{\\operatorname{poly}(\\gamma^{-1}, \\log(dOH/\\varepsilon))}\\operatorname{poly}(\\log\\delta^{-1}).",
+    "title": "Can oracle-free online learning solve general well-conditioned low-rank predictive state representations in quasipolynomial time?",
+    "topic": "Partial observability",
+    "where": "Section 3 and Section 5, pp. 6–12",
+    "year": 2022
+  },
+  "source_versions": {
+    "multistepomle": "2022-06-28",
+    "psrucb": "2024-05",
+    "shortrecallpsr": "2022-12-16"
+  },
+  "sources": {
+    "multistepomle": {
+      "authors": [
+        "Qinghua Liu",
+        "Alan Chung",
+        "Csaba Szepesvári",
+        "Chi Jin"
+      ],
+      "edition": "COLT 2022",
+      "pages": 46,
+      "sha256": "4036a4775ba3af86a778c4496ee84b11dbbd3f7f2380101297f0e4a00de2f788",
+      "title": "When Is Partially Observable Reinforcement Learning Not Scary?",
+      "url": "https://proceedings.mlr.press/v178/liu22f/liu22f.pdf",
+      "year": 2022
+    },
+    "psrucb": {
+      "authors": [
+        "Ruiquan Huang",
+        "Yingbin Liang",
+        "Jing Yang"
+      ],
+      "edition": "ICLR 2024",
+      "pages": 43,
+      "sha256": "f0273feea54c928e27674bda39b4e8100191e5dd57d540249464762804edd4aa",
+      "title": "Provably Efficient UCB-type Algorithms For Learning Predictive State Representations",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/cbfa01fae7875353d954429795d954f5-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "shortrecallpsr": {
+      "authors": [
+        "Fan Chen",
+        "Yu Bai",
+        "Song Mei"
+      ],
+      "edition": "arXiv 2209.14990v2",
+      "pages": 50,
+      "sha256": "a25c6d5d7635ac9747552b63ba1e0692df34554be52e4c3b40ff78e8656661df",
+      "title": "Partially Observable RL with B-Stability: Unified Structural Condition and Sharp Sample-Efficient Algorithms",
+      "url": "https://arxiv.org/pdf/2209.14990v2",
+      "year": 2022
+    }
+  }
+}
