@@ -1,0 +1,98 @@
+{
+  "edition": "2026.28",
+  "posed": "2023-02-13",
+  "question": {
+    "boundary": "Single-cohort (M = 1) uncoupled algorithms without communication lower bounds, centralized joint-action estimators scaling with ∏_i |A_i|, and single-agent federated Q-learning converses do not settle the multi-player Markov-game communication frontier.",
+    "id": "FRL-693",
+    "lead": "Decentralized V-learning and independent linear Markov-game algorithms broke the exponential curse of multiagency for single-cohort CCE and Markov potential games. Pinning down the exact communication–sample Pareto frontier—achieving simultaneous 1/M cohort linear speedup, poly(m, H, S, A_max) sample complexity, and matching communication lower bounds—remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>K</mi><mrow><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">h</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">t</mi></mrow></msub><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">(</mo><mfrac><mrow><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>m</mi><mo separator=\"true\">,</mo><mi>H</mi><mo separator=\"true\">,</mo><mi>S</mi><mo separator=\"true\">,</mo><msub><mi>A</mi><mi>max</mi><mo>⁡</mo></msub><mo stretchy=\"false\">)</mo></mrow><mrow><mi>M</mi><mtext> </mtext><msup><mi>ε</mi><mn>2</mn></msup></mrow></mfrac><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">)</mo><mtext> with </mtext><mi>R</mi><mo>=</mo><mi>O</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>H</mi><mo stretchy=\"false\">)</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>M</mi><mi>K</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mtext> for Markov CE/NE</mtext><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">K_{\\mathrm{cohort}}=\\widetilde{O}\\!\\Bigl(\\frac{\\operatorname{poly}(m,H,S,A_{\\max})}{M\\,\\varepsilon^2}\\Bigr)\\ \\text{with}\\ R=O\\bigl(\\operatorname{poly}(H)\\log(MK)\\bigr)\\ \\text{for Markov CE/NE}.</annotation></semantics></math>",
+    "meaning": "Determine the exact information-theoretic communication–sample Pareto frontier (K_cohort, R, B) for learning ε-approximate Markov CE, CCE, and zero-sum or potential-game Markov Nash equilibria with polynomial-in-m sample complexity and 1/M linear speedup across M cohorts (and characterize dependence on γ_comm over peer-to-peer graphs). In particular, determine whether logarithmic-in-K communication suffices or multi-player equilibrium coordination imposes a strictly larger communication lower bound growing with m or 1/ε.",
+    "page": 12,
+    "paper": "wangmultiagency",
+    "progress": [
+      {
+        "id": "FRL-693-E1",
+        "note": "Establishes convergence of fully independent decentralized learning dynamics in infinite-horizon discounted Markov potential games without communication–sample lower bounds.",
+        "page": 12,
+        "paper": "maheshwarimpot",
+        "where": "Section 3, Theorem 3.3, p. 12, and Section 5, Conclusions, p. 15"
+      },
+      {
+        "id": "FRL-693-E2",
+        "note": "Breaks the curse of multiagency in decentralized MARL with function approximation for CCE while leaving sharper sample bounds and multi-cohort communication trade-offs open.",
+        "page": 12,
+        "paper": "wangmultiagency",
+        "where": "Section 1, p. 2, Section 4, Theorem 2, p. 6, and Section 6, Conclusion, pp. 11–12"
+      },
+      {
+        "id": "FRL-693-E3",
+        "note": "Refines sample complexity to Õ(ε^{−2}) for Markov games with independent linear function approximation without establishing multi-cohort linear speedup or communication lower bounds.",
+        "page": 9,
+        "paper": "dairefinedmg",
+        "where": "Section 3, Theorems 3.1–3.2, pp. 5–6, and Section 4, Theorems 4.1–4.2, p. 9"
+      }
+    ],
+    "related": [
+      "FRL-190",
+      "FRL-616",
+      "FRL-634",
+      "FRL-687"
+    ],
+    "revision": 1,
+    "setup": "Consider an m-player episodic Markov game G = (S, {A_i}_{i=1}^m, H, P, {r_i}_{i=1}^m) with A_max = max_i |A_i| (or per-player linear feature dimension d_i), played across M parallel decentralized cohorts or over a connected peer-to-peer graph G_comm (spectral gap γ_comm) for K episodes per cohort under a budget of R synchronization rounds (or B total bits). The objective is an ε-approximate Markov Coarse Correlated Equilibrium (CCE), Markov Correlated Equilibrium (CE), or Markov Nash Equilibrium (in zero-sum or Markov potential games) without exponential ∏_i |A_i| scaling.",
+    "status": "Open question",
+    "tex": "K_{\\mathrm{cohort}}=\\widetilde{O}\\!\\Bigl(\\frac{\\operatorname{poly}(m,H,S,A_{\\max})}{M\\,\\varepsilon^2}\\Bigr)\\ \\text{with}\\ R=O\\bigl(\\operatorname{poly}(H)\\log(MK)\\bigr)\\ \\text{for Markov CE/NE}.",
+    "title": "What is the exact communication–sample Pareto frontier for decentralized multi-agent Markov games with linear speedup and polynomial agent scaling?",
+    "topic": "Exploration",
+    "where": "Section 1, p. 2, and Section 6, Conclusion, pp. 11–12",
+    "year": 2023
+  },
+  "source_versions": {
+    "dairefinedmg": "2024-02-11",
+    "maheshwarimpot": "2022-05-29",
+    "wangmultiagency": "2023-02-13"
+  },
+  "sources": {
+    "dairefinedmg": {
+      "authors": [
+        "Yan Dai",
+        "Qiwen Cui",
+        "Simon S. Du"
+      ],
+      "edition": "arXiv 2402.07082v1",
+      "pages": 35,
+      "sha256": "7fbe8bcc4cf3a41ec2ed6e8d960e76cb737318a7d753c62ac9abb6216fd10bcc",
+      "title": "Refined Sample Complexity for Markov Games with Independent Linear Function Approximation",
+      "url": "https://arxiv.org/pdf/2402.07082v1",
+      "year": 2024
+    },
+    "maheshwarimpot": {
+      "authors": [
+        "Chinmay Maheshwari",
+        "Manxi Wu",
+        "Druv Pai",
+        "Shankar Sastry"
+      ],
+      "edition": "arXiv 2205.14590v1",
+      "pages": 42,
+      "sha256": "c89deb7d07dc505233800b5d1c96bee57301f8882192a46635f284601dd6356f",
+      "title": "Independent and Decentralized Learning in Markov Potential Games",
+      "url": "https://arxiv.org/pdf/2205.14590v1",
+      "year": 2022
+    },
+    "wangmultiagency": {
+      "authors": [
+        "Yuanhao Wang",
+        "Qinghua Liu",
+        "Yu Bai",
+        "Chi Jin"
+      ],
+      "edition": "arXiv 2302.06606v1",
+      "pages": 46,
+      "sha256": "665bcbd570247113527f8554be50b750f760976ed464131daa8d2ad9e0189e00",
+      "title": "Breaking the Curse of Multiagency: Provably Efficient Decentralized Multi-Agent RL with Function Approximation",
+      "url": "https://arxiv.org/pdf/2302.06606v1",
+      "year": 2023
+    }
+  }
+}

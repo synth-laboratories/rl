@@ -1,0 +1,117 @@
+{
+  "edition": "2026.28",
+  "posed": "2020-06-04",
+  "question": {
+    "boundary": "Bounds that scale inversely with the smallest nonzero singular value σ_r(Θ^*), specialized finite-arm or known-covariance guarantees, and upper bounds without matching lower bounds do not settle the minimax dimension-rank threshold.",
+    "id": "FRL-689",
+    "lead": "Rank-r d_1 × d_2 matrix bandits have Θ((d_1 + d_2)r) parameters, yet known polynomial-time algorithms incur Õ((d_1 + d_2)^{3/2} √(rT)) regret against Ω((d_1 + d_2)√(rT)) lower bounds. Closing this √(d_1 + d_2) dimension gap—and settling minimax lower bounds and computational-statistical gaps for order-N ≥ 3 tensor bandits—remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">Ω</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mo stretchy=\"false\">(</mo><msub><mi>d</mi><mn>1</mn></msub><mo>+</mo><msub><mi>d</mi><mn>2</mn></msub><mo stretchy=\"false\">)</mo><msqrt><mrow><mi>r</mi><mi>T</mi></mrow></msqrt><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mtext> </mtext><mo>≤</mo><mtext> </mtext><msup><mi>R</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><msub><mi>d</mi><mn>1</mn></msub><mo separator=\"true\">,</mo><msub><mi>d</mi><mn>2</mn></msub><mo separator=\"true\">,</mo><mi>r</mi><mo separator=\"true\">,</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><mo>≤</mo><mtext> </mtext><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mo stretchy=\"false\">(</mo><msub><mi>d</mi><mn>1</mn></msub><mo>+</mo><msub><mi>d</mi><mn>2</mn></msub><msup><mo stretchy=\"false\">)</mo><mrow><mn>3</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><msqrt><mrow><mi>r</mi><mi>T</mi></mrow></msqrt><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>y</mi><mi>t</mi></msub><mo>=</mo><mo stretchy=\"false\">⟨</mo><msup><mi mathvariant=\"normal\">Θ</mi><mo>∗</mo></msup><mo separator=\"true\">,</mo><msub><mi>X</mi><mi>t</mi></msub><mo stretchy=\"false\">⟩</mo><mo>+</mo><msub><mi>η</mi><mi>t</mi></msub><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\Omega\\bigl((d_1+d_2)\\sqrt{rT}\\bigr)\\ \\le\\ R^*(d_1,d_2,r,T)\\ \\le\\ \\widetilde{O}\\bigl((d_1+d_2)^{3/2}\\sqrt{rT}\\bigr),\\qquad y_t=\\langle\\Theta^*,X_t\\rangle+\\eta_t.</annotation></semantics></math>",
+    "meaning": "First, determine the exact minimax regret R^*(d_1, d_2, r, T) for low-rank matrix bandits without 1/σ_r(Θ^*) singular-value penalties, resolving whether the extra √(d_1 + d_2) factor in Õ((d_1 + d_2)^{3/2}√(rT)) is fundamental or removable. Second, establish matching information-theoretic minimax lower and upper bounds for order-N ≥ 3 Tucker-rank tensor bandits, and determine whether polynomial-time algorithms suffer a strict Tensor-PCA-like computational-statistical gap.",
+    "page": 8,
+    "paper": "lulowrankbandit",
+    "progress": [
+      {
+        "id": "FRL-689-E1",
+        "note": "Proves Õ((d_1 + d_2)^{3/2}√(rT)) regret for low-rank generalized linear bandits via LowLOC/LowGLOC while noting the √(d_1 + d_2) gap against known lower bounds.",
+        "page": 8,
+        "paper": "lulowrankbandit",
+        "where": "Section 4, Theorem 1, p. 4, Section 7, p. 8, and Section 9, p. 9"
+      },
+      {
+        "id": "FRL-689-E2",
+        "note": "Introduces stochastic low-rank tensor bandits with Tucker-rank upper bounds via epoch-greedy and explore-then-commit algorithms without matching multilinear lower bounds or adaptive UCB guarantees.",
+        "page": 9,
+        "paper": "haotensorbandit",
+        "where": "Section 4, Theorems 4.3 and 4.5, p. 7, and Section 6, Conclusion, p. 9"
+      },
+      {
+        "id": "FRL-689-E3",
+        "note": "Improves arm-set-dependent low-rank matrix bandit estimation via LowPopArt while highlighting geometry-dependent and general minimax regret lower bounds as open.",
+        "page": 8,
+        "paper": "janglowpopart",
+        "where": "Section 3, Theorem 3.2, p. 5, and Section 4, Theorem 4.1 and Open Question, pp. 7–8"
+      },
+      {
+        "id": "FRL-689-E4",
+        "note": "Extends low-rank matrix bandits to heavy-tailed rewards with finite (1 + δ) moments while inheriting the persistent dimension-rank gap.",
+        "page": 10,
+        "paper": "kangheavylowrank",
+        "where": "Section 4, Theorem 4.1, p. 5, and Section 5, Theorem 5.1, p. 10"
+      }
+    ],
+    "related": [
+      "FRL-276",
+      "FRL-643",
+      "FRL-684"
+    ],
+    "revision": 1,
+    "setup": "In stochastic low-rank matrix bandits, an unknown parameter matrix Θ^* in R^{d_1 × d_2} has rank r ≪ min(d_1, d_2) and bounded norm ‖Θ^*‖_F ≤ 1. At each round t = 1, …, T, the learner selects an arm X_t in a bounded matrix set X (or rank-1 bilinear arm x_t y_t^T) and observes y_t = ⟨Θ^*, X_t⟩ + η_t with 1-sub-Gaussian noise. In order-N ≥ 3 low-rank tensor bandits, Θ^* is generalized to a tensor T^* in R^{d_1 × … × d_N} of Tucker multilinear rank (r_1, …, r_N) with effective dimension d_eff = ∏_j r_j + ∑_j d_j r_j.",
+    "status": "Open question",
+    "tex": "\\Omega\\bigl((d_1+d_2)\\sqrt{rT}\\bigr)\\ \\le\\ R^*(d_1,d_2,r,T)\\ \\le\\ \\widetilde{O}\\bigl((d_1+d_2)^{3/2}\\sqrt{rT}\\bigr),\\qquad y_t=\\langle\\Theta^*,X_t\\rangle+\\eta_t.",
+    "title": "What is the exact minimax regret scaling in low-rank matrix bandits and higher-order low-rank tensor bandits?",
+    "topic": "Exploration",
+    "where": "Section 7, Lower Bound, p. 8, and Section 9, Conclusion & Future Work, p. 9",
+    "year": 2020
+  },
+  "source_versions": {
+    "haotensorbandit": "2020-07-31",
+    "janglowpopart": "2024-02-17",
+    "kangheavylowrank": "2024-04-26",
+    "lulowrankbandit": "2020-06-04"
+  },
+  "sources": {
+    "haotensorbandit": {
+      "authors": [
+        "Botao Hao",
+        "Jie Zhou",
+        "Zheng Wen",
+        "Will Wei Sun"
+      ],
+      "edition": "arXiv 2007.15788v1",
+      "pages": 17,
+      "sha256": "f08df94c888fcf7654036676961b1f5f83f8408893a2582fd0d281d79124dfdc",
+      "title": "Low-rank Tensor Bandits",
+      "url": "https://arxiv.org/pdf/2007.15788v1",
+      "year": 2020
+    },
+    "janglowpopart": {
+      "authors": [
+        "Kyoungseok Jang",
+        "Chicheng Zhang",
+        "Kwang-Sung Jun"
+      ],
+      "edition": "arXiv 2402.11156v1",
+      "pages": 33,
+      "sha256": "835fef068ef2c59fc296190a60348b38083beba6aa97fde0601d78a6ea312c27",
+      "title": "Efficient Low-Rank Matrix Estimation, Experimental Design, and Arm-Set-Dependent Low-Rank Bandits",
+      "url": "https://arxiv.org/pdf/2402.11156v1",
+      "year": 2024
+    },
+    "kangheavylowrank": {
+      "authors": [
+        "Yue Kang",
+        "Cho-Jui Hsieh",
+        "Thomas C. M. Lee"
+      ],
+      "edition": "arXiv 2404.17709v1",
+      "pages": 35,
+      "sha256": "866b7c95ecfd575a6dfb20db9788d258775ca972aa9a8abe0dbb468808d43a87",
+      "title": "Low-rank Matrix Bandits with Heavy-tailed Rewards",
+      "url": "https://arxiv.org/pdf/2404.17709v1",
+      "year": 2024
+    },
+    "lulowrankbandit": {
+      "authors": [
+        "Yangyi Lu",
+        "Amirhossein Meisami",
+        "Ambuj Tewari"
+      ],
+      "edition": "arXiv 2006.02948v1",
+      "pages": 25,
+      "sha256": "03cf4baa9ddbe168d8da1eee1f8e99e7b3611a481c1121f461383fed235b2573",
+      "title": "Low-Rank Generalized Linear Bandit Problems",
+      "url": "https://arxiv.org/pdf/2006.02948v1",
+      "year": 2020
+    }
+  }
+}

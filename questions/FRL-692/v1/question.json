@@ -1,0 +1,116 @@
+{
+  "edition": "2026.28",
+  "posed": "2026-11-03",
+  "question": {
+    "boundary": "Non-bootstrapped regression bounds (γ = 0), underparameterized d ≪ n linear TD convergence rates, and regularized or early-stopped neural TD bounds without zero-residual interpolation do not settle benign overfitting for bootstrapped TD.",
+    "id": "FRL-692",
+    "lead": "Effective-rank conditions tightly characterize benign overfitting for i.i.d. ridgeless regression and non-bootstrapped linear time series. When Bellman bootstrapping (γ strictly above 0) introduces an asymmetric cross-covariance Σ_1 and mismatched Σ_0 evaluation risk, no necessary-and-sufficient spectral characterization is known for overparameterized LSTD or TD(0).",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mover accent=\"true\"><mi>θ</mi><mo stretchy=\"true\">^</mo></mover><mrow><mi mathvariant=\"normal\">L</mi><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">T</mi><mi mathvariant=\"normal\">D</mi></mrow></msub><mo>=</mo><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">Φ</mi><mo>−</mo><mi>γ</mi><msup><mi mathvariant=\"normal\">Φ</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><msup><mo stretchy=\"false\">)</mo><mo lspace=\"0em\" rspace=\"0em\">†</mo></msup><mi>r</mi><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi mathvariant=\"script\">R</mi><mo stretchy=\"false\">(</mo><msub><mover accent=\"true\"><mi>θ</mi><mo stretchy=\"true\">^</mo></mover><mrow><mi mathvariant=\"normal\">L</mi><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">T</mi><mi mathvariant=\"normal\">D</mi></mrow></msub><mo stretchy=\"false\">)</mo><mo>=</mo><mi mathvariant=\"double-struck\">E</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">[</mo><mo stretchy=\"false\">(</mo><msub><mover accent=\"true\"><mi>θ</mi><mo stretchy=\"true\">^</mo></mover><mrow><mi mathvariant=\"normal\">L</mi><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">T</mi><mi mathvariant=\"normal\">D</mi></mrow></msub><mo>−</mo><msup><mi>θ</mi><mo>∗</mo></msup><msup><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">⊤</mi></msup><msub><mi mathvariant=\"normal\">Σ</mi><mn>0</mn></msub><mo stretchy=\"false\">(</mo><msub><mover accent=\"true\"><mi>θ</mi><mo stretchy=\"true\">^</mo></mover><mrow><mi mathvariant=\"normal\">L</mi><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">T</mi><mi mathvariant=\"normal\">D</mi></mrow></msub><mo>−</mo><msup><mi>θ</mi><mo>∗</mo></msup><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">]</mo><mo>→</mo><mn>0.</mn></mrow><annotation encoding=\"application/x-tex\">\\widehat{\\theta}_{\\mathrm{LSTD}} = (\\Phi-\\gamma\\Phi&#x27;)^{\\dagger} r,\\qquad \\mathcal{R}(\\widehat{\\theta}_{\\mathrm{LSTD}})=\\mathbb{E}\\bigl[(\\widehat{\\theta}_{\\mathrm{LSTD}}-\\theta^*)^{\\top}\\Sigma_0(\\widehat{\\theta}_{\\mathrm{LSTD}}-\\theta^*)\\bigr]\\to 0.</annotation></semantics></math>",
+    "meaning": "Establish exact necessary and sufficient spectral or effective-rank conditions jointly on (Σ_0, Σ_1, γ, τ_mix) under which minimum-norm interpolating LSTD and overparameterized multi-pass TD(0) exhibit benign overfitting (vanishing excess value-prediction risk despite zero empirical Bellman residual on noisy rewards). Determine whether bootstrapping (γ strictly above 0) strictly contracts, preserves, or expands the benign-overfitting covariance cone relative to i.i.d. regression.",
+    "page": 13,
+    "paper": "lifeaturetd",
+    "progress": [
+      {
+        "id": "FRL-692-E1",
+        "note": "Proves sharp necessary and sufficient effective-rank (r_k(Σ), R_k(Σ)) conditions for benign overfitting in i.i.d. minimum-norm linear regression.",
+        "page": 6,
+        "paper": "bartlettbenign",
+        "where": "Section 2, Theorem 4, pp. 6–7, and Section 5, p. 19"
+      },
+      {
+        "id": "FRL-692-E2",
+        "note": "Extends benign-overfitting excess-risk bounds to dependent time-series linear regression without Bellman bootstrapping.",
+        "page": 12,
+        "paper": "nakakitabenignts",
+        "where": "Section 3, Theorem 4, p. 7, Theorem 8, p. 12, and Section 4, p. 18"
+      },
+      {
+        "id": "FRL-692-E3",
+        "note": "Analyzes overparameterized minimum-norm recursive least squares for non-stationary online time series without bootstrapped targets.",
+        "page": 19,
+        "paper": "mijaresadaptivebo",
+        "where": "Section 4, Theorem 1, p. 19, and Section 6, Discussion, p. 27"
+      },
+      {
+        "id": "FRL-692-E4",
+        "note": "Analyzes feature evolution and prediction risk in overparameterized neural temporal-difference learning under bootstrapped targets, leaving sharp necessary-and-sufficient benign-overfitting spectra for interpolating LSTD/TD(0) open.",
+        "page": 13,
+        "paper": "lifeaturetd",
+        "where": "Section 5, Theorem 5.2, p. 7, Corollary 5.12, p. 12, and Section 6, Conclusion, p. 13"
+      }
+    ],
+    "related": [
+      "FRL-172",
+      "FRL-480",
+      "FRL-595"
+    ],
+    "revision": 1,
+    "setup": "Let (s_t, r_t, s_{t+1})_{t=1}^n be a stationary Markovian trajectory (mixing time τ_mix) with discount γ in (0, 1) and high-dimensional features φ : S → R^d in the overparameterized regime d ≫ n, stationary covariance Σ_0 = E_π[φ(s)φ(s)^T], and asymmetric one-step cross-covariance Σ_1 = E_π[φ(s)φ(s')^T]. Assume realizable value function V^π(s) = φ(s)^T θ^* with noisy rewards r_t = E[r_t | s_t] + ε_t (variance σ^2 strictly above 0). Consider the minimum-ℓ_2-norm interpolating LSTD estimator θ̂_LSTD = (Φ − γ Φ')^† r and its out-of-sample excess risk R(θ̂_LSTD) = E[(φ(s_new)^T (θ̂_LSTD − θ^*))^2].",
+    "status": "Open question",
+    "tex": "\\widehat{\\theta}_{\\mathrm{LSTD}} = (\\Phi-\\gamma\\Phi')^{\\dagger} r,\\qquad \\mathcal{R}(\\widehat{\\theta}_{\\mathrm{LSTD}})=\\mathbb{E}\\bigl[(\\widehat{\\theta}_{\\mathrm{LSTD}}-\\theta^*)^{\\top}\\Sigma_0(\\widehat{\\theta}_{\\mathrm{LSTD}}-\\theta^*)\\bigr]\\to 0.",
+    "title": "What are the necessary and sufficient effective-rank conditions for benign overfitting in bootstrapped Markovian linear TD(0) and overparameterized LSTD?",
+    "topic": "Learning theory",
+    "where": "Section 5, Corollary 5.12, p. 12, and Section 6, Conclusion, p. 13",
+    "year": 2026
+  },
+  "source_versions": {
+    "bartlettbenign": "2019-06-26",
+    "lifeaturetd": "2026-11-03",
+    "mijaresadaptivebo": "2026-01-29",
+    "nakakitabenignts": "2022-04-18"
+  },
+  "sources": {
+    "bartlettbenign": {
+      "authors": [
+        "Peter L. Bartlett",
+        "Philip M. Long",
+        "Gábor Lugosi",
+        "Alexander Tsigler"
+      ],
+      "edition": "arXiv 1906.11300v1",
+      "pages": 40,
+      "sha256": "267b7e0d0b786727310df80cf46dcde2f547aec8ca900b65dace9f6e4ac534b8",
+      "title": "Benign Overfitting in Linear Regression",
+      "url": "https://arxiv.org/pdf/1906.11300v1",
+      "year": 2019
+    },
+    "lifeaturetd": {
+      "authors": [
+        "Shangzhe Li",
+        "Dechen Zhang",
+        "Difan Zou",
+        "Weitong Zhang"
+      ],
+      "edition": "arXiv 2611.04158v1",
+      "pages": 76,
+      "sha256": "c746487d2b8d8d987229d6dcfcfc2f49ec04516e428f224546de34f3ebf20f0a",
+      "title": "On the Feature Evolution of Temporal Difference Learning",
+      "url": "https://arxiv.org/pdf/2611.04158v1",
+      "year": 2026
+    },
+    "mijaresadaptivebo": {
+      "authors": [
+        "Luis Ontaneda Mijares",
+        "Nick Firoozye"
+      ],
+      "edition": "arXiv 2601.22200v1",
+      "pages": 32,
+      "sha256": "92040b2567c57e76e904a90a72cd2f410cb6d6da09bd174c7695c28faaf2a4b9",
+      "title": "Adaptive Benign Overfitting (ABO): Overparameterized RLS for Online Learning in Non-stationary Time-series",
+      "url": "https://arxiv.org/pdf/2601.22200v1",
+      "year": 2026
+    },
+    "nakakitabenignts": {
+      "authors": [
+        "Shogo Nakakita",
+        "Masaaki Imaizumi"
+      ],
+      "edition": "arXiv 2204.08369v1",
+      "pages": 47,
+      "sha256": "27db68ad428235ab7b910e982d4f24e57c912a743f33851b9f0d80e267fd568a",
+      "title": "Benign Overfitting in Time Series Linear Models with Over-Parameterization",
+      "url": "https://arxiv.org/pdf/2204.08369v1",
+      "year": 2022
+    }
+  }
+}

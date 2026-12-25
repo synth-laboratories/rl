@@ -1,0 +1,157 @@
+{
+  "edition": "2026.28",
+  "posed": "2017-07-15",
+  "question": {
+    "boundary": "Partial EFX allocations leaving unallocated charity goods, relaxations such as EF2X or multiplicative approximate EFX, restricted valuation types, and nonexistence results for indivisible chores do not settle complete EFX for additive goods with n ≥ 4.",
+    "id": "FRL-681",
+    "lead": "Complete envy-free up to any good (EFX) allocations exist for three additive agents, and August 2026 machine-verified reductions reached four agents with up to nine goods, while EFX was disproved for additive chores in June 2026. Whether complete EFX allocations always exist for four or more additive agents over goods remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munderover><mo>⨆</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>X</mi><mi>i</mi></msub><mo>=</mo><mi>M</mi><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>v</mi><mi>i</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo stretchy=\"false\">)</mo><mo>≥</mo><msub><mi>v</mi><mi>i</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>X</mi><mi>j</mi></msub><mo>∖</mo><mo stretchy=\"false\">{</mo><mi>g</mi><mo stretchy=\"false\">}</mo><mo stretchy=\"false\">)</mo><mspace width=\"1em\"/><mi mathvariant=\"normal\">∀</mi><mtext> </mtext><mi>i</mi><mo separator=\"true\">,</mo><mi>j</mi><mo>∈</mo><mo stretchy=\"false\">[</mo><mi>n</mi><mo stretchy=\"false\">]</mo><mo separator=\"true\">,</mo><mtext> </mtext><mi mathvariant=\"normal\">∀</mi><mtext> </mtext><mi>g</mi><mo>∈</mo><msub><mi>X</mi><mi>j</mi></msub><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\bigsqcup_{i=1}^{n} X_i = M,\\qquad v_i(X_i) \\ge v_i(X_j \\setminus \\{g\\})\\quad \\forall\\,i,j\\in[n],\\ \\forall\\,g\\in X_j.</annotation></semantics></math>",
+    "meaning": "Does every fair-division instance with n = 4—and more generally arbitrary n ≥ 4—agents with nonnegative additive valuations over m indivisible goods admit a complete EFX allocation with zero unallocated goods? If not, what is the smallest (n, m) counterexample?",
+    "page": 2,
+    "paper": "plautroughgarden",
+    "progress": [
+      {
+        "id": "FRL-681-E1",
+        "note": "Proves EFX existence for two agents and for identical general valuations via leximin++, posing universal EFX existence for n ≥ 3 additive agents as an open question.",
+        "page": 2,
+        "paper": "plautroughgarden",
+        "where": "Section 1, p. 2, Table 1, p. 3, and Section 4, Theorem 4.2, p. 15"
+      },
+      {
+        "id": "FRL-681-E2",
+        "note": "Proves complete EFX allocations always exist for three additive agents while falsifying EFX-monotonicity and leaving n ≥ 4 open.",
+        "page": 2,
+        "paper": "chaudhuryefxthree",
+        "where": "Section 1, Theorem, pp. 2–3, and Section 5, Theorem 21, p. 21"
+      },
+      {
+        "id": "FRL-681-E3",
+        "note": "Establishes EFX allocations with at most one unallocated charity good for four additive agents and highlights allocating the final good as the immediate open problem.",
+        "page": 3,
+        "paper": "bergerefxalmost",
+        "where": "Section 1, Theorem 1, p. 3"
+      },
+      {
+        "id": "FRL-681-E4",
+        "note": "Proves complete EF2X allocations exist for four agents with cancelable valuations while noting complete EFX for four additive agents remains open.",
+        "page": 2,
+        "paper": "ashurieftwox",
+        "where": "Abstract, p. 1, and Section 1, p. 2"
+      },
+      {
+        "id": "FRL-681-E5",
+        "note": "Disproves EFX existence for indivisible additive chores for every n ≥ 4 even with tri-valued costs, sharpening the contrast with additive goods.",
+        "page": 4,
+        "paper": "hetaoefxchores",
+        "where": "Section 3, Theorem 1, p. 4, and Section 6, Open Problems, p. 26"
+      },
+      {
+        "id": "FRL-681-E6",
+        "note": "Proves complete strong EFX0 allocations exist for four additive agents and up to nine goods via reduction lemmas and machine-verified certificates, leaving m ≥ 10 and general n ≥ 4 open.",
+        "page": 2,
+        "paper": "alkassarefxnine",
+        "where": "Abstract, p. 1, and Section 2, Theorem 1, p. 2"
+      }
+    ],
+    "related": [
+      "FRL-667",
+      "FRL-671",
+      "FRL-683"
+    ],
+    "revision": 1,
+    "setup": "Let N = {1, …, n} be n agents and M = {g_1, …, g_m} be m indivisible goods, where each agent i has a nonnegative additive valuation v_i(S) = ∑_{g in S} v_i({g}). A complete allocation is a partition X = (X_1, …, X_n) of all m goods. The allocation X is envy-free up to any good (EFX) if for all i, j in N and every good g in X_j with v_i({g}) strictly positive (or every g in X_j for strong EFX0), v_i(X_i) ≥ v_i(X_j \\ {g}).",
+    "status": "Open question",
+    "tex": "\\bigsqcup_{i=1}^{n} X_i = M,\\qquad v_i(X_i) \\ge v_i(X_j \\setminus \\{g\\})\\quad \\forall\\,i,j\\in[n],\\ \\forall\\,g\\in X_j.",
+    "title": "Does every fair-division instance with n ≥ 4 additive agents and indivisible goods admit a complete EFX allocation?",
+    "topic": "Planning",
+    "where": "Section 1, p. 2, and Table 1, p. 3",
+    "year": 2017
+  },
+  "source_versions": {
+    "alkassarefxnine": "2026-08-09",
+    "ashurieftwox": "2024-11-29",
+    "bergerefxalmost": "2021-02-21",
+    "chaudhuryefxthree": "2020-02-12",
+    "hetaoefxchores": "2026-06-07",
+    "plautroughgarden": "2017-07-15"
+  },
+  "sources": {
+    "alkassarefxnine": {
+      "authors": [
+        "Eyad Alkassar",
+        "Mahmoud Fouz",
+        "Kurt Mehlhorn"
+      ],
+      "edition": "arXiv 2608.08590v1",
+      "pages": 13,
+      "sha256": "d8cceb94934d83422f1ca13df88a72c9c1c8aa604f6d5b70344ecd969645fb2a",
+      "title": "Complete EFX Allocations Exist for Four Additive Agents and Up to Nine Goods",
+      "url": "https://arxiv.org/pdf/2608.08590v1",
+      "year": 2026
+    },
+    "ashurieftwox": {
+      "authors": [
+        "Arash Ashuri",
+        "Vasilis Gkatzelis",
+        "Alkmini Sgouritsa"
+      ],
+      "edition": "arXiv 2412.00254v1",
+      "pages": 36,
+      "sha256": "e92074e7df065f3104a9d9889eb73201a838aa76a6034bfc8cfe16eccb705672",
+      "title": "EF2X Exists For Four Agents",
+      "url": "https://arxiv.org/pdf/2412.00254v1",
+      "year": 2024
+    },
+    "bergerefxalmost": {
+      "authors": [
+        "Ben Berger",
+        "Avi Cohen",
+        "Michal Feldman",
+        "Amos Fiat"
+      ],
+      "edition": "arXiv 2102.10654v1",
+      "pages": 46,
+      "sha256": "3fd2da55c36633463a90f32c87ef9f2f0c90b6a1417cb34c1cff1cf51dee7476",
+      "title": "(Almost Full) EFX Exists for Four Agents (and Beyond)",
+      "url": "https://arxiv.org/pdf/2102.10654v1",
+      "year": 2021
+    },
+    "chaudhuryefxthree": {
+      "authors": [
+        "Bhaskar Ray Chaudhury",
+        "Jugal Garg",
+        "Kurt Mehlhorn"
+      ],
+      "edition": "arXiv 2002.05119v1",
+      "pages": 28,
+      "sha256": "eb2d71fcc6cf334573f15395c43476ccada89e6dc84b6f6ef05d19dbab55cf7e",
+      "title": "EFX Exists for Three Agents",
+      "url": "https://arxiv.org/pdf/2002.05119v1",
+      "year": 2020
+    },
+    "hetaoefxchores": {
+      "authors": [
+        "Wentao He",
+        "Biaoshuai Tao"
+      ],
+      "edition": "arXiv 2606.08872v1",
+      "pages": 31,
+      "sha256": "f3ed304b3fc753d40a0a506c5a2292e05462591d8b95a83d29af92c45b4cefb0",
+      "title": "EFX for Additive Chores: Nonexistence, Pareto Incompatibility, and Bi-Valued Existence",
+      "url": "https://arxiv.org/pdf/2606.08872v1",
+      "year": 2026
+    },
+    "plautroughgarden": {
+      "authors": [
+        "Benjamin Plaut",
+        "Tim Roughgarden"
+      ],
+      "edition": "arXiv 1707.04769v1",
+      "pages": 27,
+      "sha256": "d3e07d73d8a3fff3da0781edce8658f07ebc2227188a5aaa0e71ec39fa0bbbd6",
+      "title": "Almost Envy-Freeness with General Valuations",
+      "url": "https://arxiv.org/pdf/1707.04769v1",
+      "year": 2017
+    }
+  }
+}

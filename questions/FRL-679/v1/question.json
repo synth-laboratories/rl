@@ -1,0 +1,152 @@
+{
+  "edition": "2026.28",
+  "posed": "2015-07-16",
+  "question": {
+    "boundary": "Proofs restricted to Ramanujan graphs, non-negatively curved graphs, random Cayley graphs, Abelian groups, or chains assuming a diverging non-equilibrium local Poincaré product do not settle arbitrary deterministic non-Abelian vertex-transitive expanders.",
+    "id": "FRL-679",
+    "lead": "Breakthroughs from 2015 through November 2026 proved total-variation cutoff for Ramanujan graphs, non-negatively curved chains, local product-condition chains, random Cayley graphs of all finite groups, and sparse Abelian groups. Whether every deterministic sequence of finite vertex-transitive bounded-degree spectral expanders exhibits cutoff remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></munder><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mn>1</mn><mo>−</mo><msub><mi>λ</mi><mn>2</mn></msub><mo stretchy=\"false\">(</mo><msub><mi>P</mi><mi>n</mi></msub><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo>&gt;</mo><mn>0</mn><mtext> </mtext><mo>⟹</mo><mtext> </mtext><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>n</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mfrac><mrow><msubsup><mi>t</mi><mrow><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">x</mi></mrow><mrow><mo stretchy=\"false\">(</mo><mi>n</mi><mo stretchy=\"false\">)</mo></mrow></msubsup><mo stretchy=\"false\">(</mo><mi>ε</mi><mo stretchy=\"false\">)</mo><mo>−</mo><msubsup><mi>t</mi><mrow><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">x</mi></mrow><mrow><mo stretchy=\"false\">(</mo><mi>n</mi><mo stretchy=\"false\">)</mo></mrow></msubsup><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>ε</mi><mo stretchy=\"false\">)</mo></mrow><mrow><msubsup><mi>t</mi><mrow><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">x</mi></mrow><mrow><mo stretchy=\"false\">(</mo><mi>n</mi><mo stretchy=\"false\">)</mo></mrow></msubsup><mo stretchy=\"false\">(</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>4</mn><mo stretchy=\"false\">)</mo></mrow></mfrac><mo>=</mo><mn>0</mn><mspace width=\"1em\"/><mi mathvariant=\"normal\">∀</mi><mtext> </mtext><mi>ε</mi><mo>∈</mo><mo stretchy=\"false\">(</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\inf_{n\\ge 1}\\bigl(1-\\lambda_2(P_n)\\bigr)&gt;0\\ \\Longrightarrow\\ \\lim_{n\\to\\infty}\\frac{t_{\\mathrm{mix}}^{(n)}(\\varepsilon)-t_{\\mathrm{mix}}^{(n)}(1-\\varepsilon)}{t_{\\mathrm{mix}}^{(n)}(1/4)}=0\\quad \\forall\\,\\varepsilon\\in(0,1/2).</annotation></semantics></math>",
+    "meaning": "Must the lazy or continuous-time simple random walk on every sequence of finite connected vertex-transitive bounded-degree spectral expanders exhibit total-variation cutoff? Equivalently, by Salez's sharp varentropy equivalence on expanders, must the varentropy Var(−log(|V(G_n)| P_n^t(o, X_t))) be o(t^2) along t of order t_mix^{(n)} for every such sequence?",
+    "page": 3,
+    "paper": "lubetzkyperesram",
+    "progress": [
+      {
+        "id": "FRL-679-E1",
+        "note": "Proves total-variation cutoff for simple random walk on every sequence of non-bipartite d-regular Ramanujan graphs while recalling Peres's 2004 conjecture for all vertex-transitive expanders.",
+        "page": 2,
+        "paper": "lubetzkyperesram",
+        "where": "Abstract, p. 1, Theorem 1, p. 2, and Section 1, p. 3"
+      },
+      {
+        "id": "FRL-679-E2",
+        "note": "Proves that cutoff on bounded-degree expanders is equivalent to o(t_mix^2) varentropy and highlights cutoff on transitive expanders as a central open problem.",
+        "page": 6,
+        "paper": "salezvarentropy",
+        "where": "Theorems 1–2, pp. 4–5, and Section 2, Conjecture 1, p. 6"
+      },
+      {
+        "id": "FRL-679-E3",
+        "note": "Establishes a sharp discrete cutoff criterion for all non-negatively curved Markov chains under the product condition via an approximate chain rule.",
+        "page": 5,
+        "paper": "pedrottisalezcurv",
+        "where": "Section 2, Theorem 1, p. 5"
+      },
+      {
+        "id": "FRL-679-E4",
+        "note": "Proves that the mixing window of any Markov process is universally O(1/γ_⋆) in terms of the non-equilibrium local Poincaré constant γ_⋆, repairing Peres's product condition without reversibility.",
+        "page": 4,
+        "paper": "pedrottisalezlocal",
+        "where": "Section 1, Conjecture 1, p. 3, and Section 2, Theorem 1, p. 4"
+      },
+      {
+        "id": "FRL-679-E5",
+        "note": "Resolves the Aldous–Diaconis conjecture by proving cutoff with high probability for random Cayley graphs of every finite group with logarithmically many random generators.",
+        "page": 3,
+        "paper": "zhurandomcayley",
+        "where": "Section 1, Conjecture 1.1, p. 1, and Theorems 1.2–1.3, pp. 3–4"
+      },
+      {
+        "id": "FRL-679-E6",
+        "note": "Proves equivalence between cutoff and the product condition for all logarithmically sparse Abelian group random walks, leaving deterministic non-Abelian transitive expanders open.",
+        "page": 3,
+        "paper": "blacharabelian",
+        "where": "Section 1, Theorem 1, p. 3, and Theorem 2, p. 4"
+      }
+    ],
+    "related": [
+      "FRL-004",
+      "FRL-065",
+      "FRL-181",
+      "FRL-425"
+    ],
+    "revision": 1,
+    "setup": "Let (G_n)_{n ≥ 1} be a sequence of finite, connected, undirected, vertex-transitive d-regular graphs with diverging size |V(G_n)| → ∞, uniformly bounded degree 3 ≤ d ≤ D, and uniform spectral expansion inf_n (1 − λ_2(P_n)) ≥ c for some constant c strictly above 0, where P_n is the transition matrix of the lazy (or continuous-time) simple random walk on G_n and π_n is uniform on V(G_n). Define the total-variation mixing time t_mix^{(n)}(ε) = min{t ≥ 0 : ‖P_n^t(x, ·) − π_n‖_TV ≤ ε}, which is independent of x by vertex-transitivity.",
+    "status": "Conjecture",
+    "tex": "\\inf_{n\\ge 1}\\bigl(1-\\lambda_2(P_n)\\bigr)>0\\ \\Longrightarrow\\ \\lim_{n\\to\\infty}\\frac{t_{\\mathrm{mix}}^{(n)}(\\varepsilon)-t_{\\mathrm{mix}}^{(n)}(1-\\varepsilon)}{t_{\\mathrm{mix}}^{(n)}(1/4)}=0\\quad \\forall\\,\\varepsilon\\in(0,1/2).",
+    "title": "Does simple random walk exhibit total-variation cutoff on every sequence of finite vertex-transitive bounded-degree spectral expanders?",
+    "topic": "Markov chains",
+    "where": "Abstract, p. 1, and Section 1, p. 3",
+    "year": 2015
+  },
+  "source_versions": {
+    "blacharabelian": "2026-11-17",
+    "lubetzkyperesram": "2015-07-16",
+    "pedrottisalezcurv": "2025-01-22",
+    "pedrottisalezlocal": "2026-07-06",
+    "salezvarentropy": "2023-07-19",
+    "zhurandomcayley": "2026-10-30"
+  },
+  "sources": {
+    "blacharabelian": {
+      "authors": [
+        "Guy Blachar",
+        "Jonathan Hermon",
+        "Justin Salez"
+      ],
+      "edition": "arXiv 2611.23180v1",
+      "pages": 21,
+      "sha256": "ef7f92187c01c8b8f4d55574b792e5f24fc93f905e673a33a4b06c6763816c56",
+      "title": "Cutoff on abelian groups",
+      "url": "https://arxiv.org/pdf/2611.23180v1",
+      "year": 2026
+    },
+    "lubetzkyperesram": {
+      "authors": [
+        "Eyal Lubetzky",
+        "Yuval Peres"
+      ],
+      "edition": "arXiv 1507.04725v1",
+      "pages": 21,
+      "sha256": "9b1151d87e5643414f5e8478646cb5fa885e4fe4b57ec6d7687d032bd369ea96",
+      "title": "Cutoff on all Ramanujan graphs",
+      "url": "https://arxiv.org/pdf/1507.04725v1",
+      "year": 2015
+    },
+    "pedrottisalezcurv": {
+      "authors": [
+        "Francesco Pedrotti",
+        "Justin Salez"
+      ],
+      "edition": "arXiv 2501.13079v1",
+      "pages": 19,
+      "sha256": "2dbf163c0aa786ebf4d73cbe4e600d2dab0faafc48b30339371f99d639df2a97",
+      "title": "A new cutoff criterion for non-negatively curved chains",
+      "url": "https://arxiv.org/pdf/2501.13079v1",
+      "year": 2025
+    },
+    "pedrottisalezlocal": {
+      "authors": [
+        "Francesco Pedrotti",
+        "Justin Salez"
+      ],
+      "edition": "arXiv 2607.05345v1",
+      "pages": 13,
+      "sha256": "7a558b5cc8896ce8ca4142dd33994f8ba17003fea5452cf8c1d9f0363128d7cb",
+      "title": "The local product condition implies cutoff",
+      "url": "https://arxiv.org/pdf/2607.05345v1",
+      "year": 2026
+    },
+    "salezvarentropy": {
+      "authors": [
+        "Justin Salez"
+      ],
+      "edition": "arXiv 2307.10066v1",
+      "pages": 13,
+      "sha256": "f19f6c3fd358954a5f5895ca2d8b56c9a5e887ee466c1927314da1fa47569b34",
+      "title": "The varentropy criterion is sharp on expanders",
+      "url": "https://arxiv.org/pdf/2307.10066v1",
+      "year": 2023
+    },
+    "zhurandomcayley": {
+      "authors": [
+        "Haoran Zhu"
+      ],
+      "edition": "arXiv 2610.41347v1",
+      "pages": 20,
+      "sha256": "13ee638e85c5ba7898b2bb6439dc580adee33d68e74f35a9a3590d9ae18a88d5",
+      "title": "Cutoff for random Cayley graphs of finite groups",
+      "url": "https://arxiv.org/pdf/2610.41347v1",
+      "year": 2026
+    }
+  }
+}

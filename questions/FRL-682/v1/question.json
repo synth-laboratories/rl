@@ -1,0 +1,114 @@
+{
+  "edition": "2026.28",
+  "posed": "2016-07-07",
+  "question": {
+    "boundary": "Polynomial mixing for q in {2, 3}, exponential slowdown for q ≥ 5, high-temperature uniqueness bounds away from β_c, and mean-field complete-graph Swendsen–Wang cutoff do not resolve the critical q = 4 two-dimensional lattice.",
+    "id": "FRL-682",
+    "lead": "On the critical two-dimensional torus (Z/nZ)^2, Glauber and Swendsen–Wang dynamics mix polynomially for q in {2, 3} and exponentially slowly for q ≥ 5, while at the continuous-transition boundary q = 4 only quasi-polynomial n^{O(log n)} bounds are known. Proving polynomial mixing at q = 4—and for all critical 2D FK models with q in (1, 4]—remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>q</mi><mo>=</mo><mn>4</mn><mo separator=\"true\">,</mo><mtext> </mtext><msub><mi>β</mi><mi>c</mi></msub><mo stretchy=\"false\">(</mo><mn>4</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mi>log</mi><mo>⁡</mo><mn>3</mn><mtext> </mtext><mo>⟹</mo><mtext> </mtext><msubsup><mi>t</mi><mrow><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">x</mi></mrow><mrow><mi mathvariant=\"normal\">G</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">u</mi><mi mathvariant=\"normal\">b</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">r</mi></mrow></msubsup><mo stretchy=\"false\">(</mo><msub><mi mathvariant=\"normal\">Λ</mi><mi>n</mi></msub><mo separator=\"true\">,</mo><mn>4</mn><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mtext> </mtext><msubsup><mi>t</mi><mrow><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">x</mi></mrow><mrow><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">W</mi></mrow></msubsup><mo stretchy=\"false\">(</mo><msub><mi mathvariant=\"normal\">Λ</mi><mi>n</mi></msub><mo separator=\"true\">,</mo><mn>4</mn><mo stretchy=\"false\">)</mo><mo>≤</mo><msup><mi>n</mi><mrow><mi>O</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo stretchy=\"false\">)</mo></mrow></msup><mspace width=\"1em\"/><mtext>vs. known </mtext><msup><mi>n</mi><mrow><mi>O</mi><mo stretchy=\"false\">(</mo><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy=\"false\">)</mo></mrow></msup><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">q=4,\\ \\beta_c(4)=\\log 3\\ \\Longrightarrow\\ t_{\\mathrm{mix}}^{\\mathrm{Glauber}}(\\Lambda_n,4),\\ t_{\\mathrm{mix}}^{\\mathrm{SW}}(\\Lambda_n,4) \\le n^{O(1)}\\quad \\text{vs.\\ known }n^{O(\\log n)}.</annotation></semantics></math>",
+    "meaning": "Do heat-bath Glauber dynamics and Swendsen–Wang dynamics for the critical 4-state Potts model on the two-dimensional torus (Z/nZ)^2 mix in polynomial time n^{O(1)}, closing the gap from the known quasi-polynomial n^{O(log n)} upper bound? More generally, does critical 2D random-cluster Glauber dynamics mix polynomially for every real q in (1, 4], and what are the sharp dynamical critical exponents?",
+    "page": 3,
+    "paper": "gheissaripotts",
+    "progress": [
+      {
+        "id": "FRL-682-E1",
+        "note": "Proves polynomial mixing for critical 2D Potts at q = 3, quasi-polynomial n^{O(log n)} mixing at q = 4, and exponential slowdown for large q on the torus, leaving polynomial mixing at q = 4 and exact critical exponents open.",
+        "page": 3,
+        "paper": "gheissaripotts",
+        "where": "Section 1, Theorems 1–3, pp. 3–4, and Section 1.1, p. 6"
+      },
+      {
+        "id": "FRL-682-E2",
+        "note": "Establishes quasi-polynomial n^{O(log n)} mixing of critical 2D Fortuin–Kasteleyn random-cluster Glauber dynamics on (Z/nZ)^2 for all q in (1, 4], noting power-law mixing remains open.",
+        "page": 2,
+        "paper": "gheissarifkquasi",
+        "where": "Abstract, p. 1, and Section 1, Theorem 1, pp. 2–3"
+      },
+      {
+        "id": "FRL-682-E3",
+        "note": "Establishes sharp total-variation cutoff for mean-field Swendsen–Wang dynamics on the complete graph for β strictly above q, highlighting the contrast with 2D critical slowdown.",
+        "page": 3,
+        "paper": "blancasongsw",
+        "where": "Section 1, Theorem 1.1, p. 3"
+      },
+      {
+        "id": "FRL-682-E4",
+        "note": "Proves rapid mixing of Potts Glauber dynamics throughout the high-temperature uniqueness regime on bounded-degree graphs and lattices while leaving the critical point β_c(q) unresolved.",
+        "page": 3,
+        "paper": "blancapottsuniq",
+        "where": "Section 1, Theorems 1.1–1.3, pp. 3–5"
+      }
+    ],
+    "related": [
+      "FRL-004",
+      "FRL-679",
+      "FRL-680"
+    ],
+    "revision": 1,
+    "setup": "Let Λ_n = (Z/nZ)^2 be the n × n two-dimensional discrete torus. Consider the ferromagnetic q-state Potts measure μ_{Λ_n, β_c, q}(σ) proportional to exp(β_c(q) ∑_{{u,v} in E} 1{σ_u = σ_v}) at the self-dual critical inverse temperature β_c(q) = log(1 + √q), together with its coupled Fortuin–Kasteleyn (FK) random-cluster measure π_{Λ_n, p_c, q}(ω) proportional to p_c^{|ω|}(1 − p_c)^{|E| − |ω|} q^{κ(ω)} at p_c(q) = √q/(1 + √q). Let gap^{-1} and t_mix denote the inverse spectral gap and total-variation mixing time of heat-bath Glauber dynamics and Swendsen–Wang cluster dynamics.",
+    "status": "Conjecture",
+    "tex": "q=4,\\ \\beta_c(4)=\\log 3\\ \\Longrightarrow\\ t_{\\mathrm{mix}}^{\\mathrm{Glauber}}(\\Lambda_n,4),\\ t_{\\mathrm{mix}}^{\\mathrm{SW}}(\\Lambda_n,4) \\le n^{O(1)}\\quad \\text{vs.\\ known }n^{O(\\log n)}.",
+    "title": "Do Glauber and Swendsen–Wang dynamics for the critical q = 4 two-dimensional Potts and random-cluster models mix in polynomial time?",
+    "topic": "Markov chains",
+    "where": "Section 1, Theorems 1–3, pp. 3–4, and p. 6",
+    "year": 2016
+  },
+  "source_versions": {
+    "blancapottsuniq": "2026-10-30",
+    "blancasongsw": "2025-07-28",
+    "gheissarifkquasi": "2016-11-03",
+    "gheissaripotts": "2016-07-07"
+  },
+  "sources": {
+    "blancapottsuniq": {
+      "authors": [
+        "Antonio Blanca",
+        "Reza Gheissari",
+        "Heehyun Park",
+        "Xusheng Zhang"
+      ],
+      "edition": "arXiv 2610.42059v1",
+      "pages": 53,
+      "sha256": "fc29cdb543ff0ef2c4bd75d10b64502ed0874e28d2b74852975f96d4aa59ff89",
+      "title": "Rapid mixing of Potts Glauber dynamics throughout uniqueness",
+      "url": "https://arxiv.org/pdf/2610.42059v1",
+      "year": 2026
+    },
+    "blancasongsw": {
+      "authors": [
+        "Antonio Blanca",
+        "Zhezheng Song"
+      ],
+      "edition": "arXiv 2507.20482v1",
+      "pages": 20,
+      "sha256": "1385725f76a06916be889e4b29c03d189dbbdca9d306759436f73c1c484c2f38",
+      "title": "Cutoff for the Swendsen-Wang dynamics on the complete graph",
+      "url": "https://arxiv.org/pdf/2507.20482v1",
+      "year": 2025
+    },
+    "gheissarifkquasi": {
+      "authors": [
+        "Reza Gheissari",
+        "Eyal Lubetzky"
+      ],
+      "edition": "arXiv 1611.01147v1",
+      "pages": 36,
+      "sha256": "c6bd0d7fb3568bd65704c704639f9ee30471b8429ed2c54eb96cb59f461d972b",
+      "title": "Quasi-polynomial mixing of critical 2D random cluster models",
+      "url": "https://arxiv.org/pdf/1611.01147v1",
+      "year": 2016
+    },
+    "gheissaripotts": {
+      "authors": [
+        "Reza Gheissari",
+        "Eyal Lubetzky"
+      ],
+      "edition": "arXiv 1607.02182v1",
+      "pages": 50,
+      "sha256": "30c521af5efa1345335056c1c22b04cc0250af192bb6d22d2588e18ad0078143",
+      "title": "Mixing times of critical 2D Potts models",
+      "url": "https://arxiv.org/pdf/1607.02182v1",
+      "year": 2016
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "edition": "2026.28",
+  "posed": "2023-02-10",
+  "question": {
+    "boundary": "Regular √n-efficient estimators requiring high-smoothness product-rate assumptions, unconfounded (ζ = 0) higher-order influence function bounds, and projected-risk bounds alone do not settle the low-smoothness ill-posed minimax phase diagram or adaptation to unknown ζ.",
+    "id": "FRL-686",
+    "lead": "Semiparametric proximal causal inference achieves √n-efficiency when outcome and treatment bridge functions are sufficiently smooth relative to conditional-operator ill-posedness. Pinning down the exact minimax rate across the full smoothness and ill-posedness phase diagram—and adapting to unknown ill-posedness degree—remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mo stretchy=\"false\">(</mo><msub><mi>T</mi><mi>a</mi></msub><msub><mi>h</mi><mn>0</mn></msub><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">(</mo><mi>Z</mi><mo separator=\"true\">,</mo><mi>X</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><mi>Y</mi><mo>∣</mo><mi>Z</mi><mo separator=\"true\">,</mo><mi>A</mi><mo>=</mo><mi>a</mi><mo separator=\"true\">,</mo><mi>X</mi><mo stretchy=\"false\">]</mo><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mo stretchy=\"false\">(</mo><msubsup><mi>T</mi><mi>a</mi><mo>∗</mo></msubsup><msub><mi>q</mi><mn>0</mn></msub><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">(</mo><mi>W</mi><mo separator=\"true\">,</mo><mi>X</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mi mathvariant=\"double-struck\">P</mi><mo stretchy=\"false\">(</mo><mi>A</mi><mo>=</mo><mi>a</mi><mo>∣</mo><mi>W</mi><mo separator=\"true\">,</mo><mi>X</mi><mo stretchy=\"false\">)</mo></mrow></mfrac><mo separator=\"true\">,</mo><mspace width=\"1em\"/><msub><mi>σ</mi><mi>k</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>T</mi><mi>a</mi></msub><mo stretchy=\"false\">)</mo><mo>≍</mo><msup><mi>k</mi><mrow><mo>−</mo><mi>ζ</mi><mi mathvariant=\"normal\">/</mi><mi>d</mi></mrow></msup><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">(T_a h_0)(Z,X)=\\mathbb{E}[Y\\mid Z,A=a,X],\\quad (T_a^* q_0)(W,X)=\\frac{1}{\\mathbb{P}(A=a\\mid W,X)},\\quad \\sigma_k(T_a)\\asymp k^{-\\zeta/d}.</annotation></semantics></math>",
+    "meaning": "Determine the exact minimax estimation rate inf_{ψ̂} sup_{(h_0, q_0, T)} E[(ψ̂ − ψ_0)^2]^{1/2} across all (s_h, s_q, ζ, d), including the exact √n-estimability elbow as a function of (s_h, s_q, ζ, d). Furthermore, determine whether a data-driven estimator can adapt to unknown (s_h, s_q, ζ) up to logarithmic factors, and characterize how the minimax rate scales with horizon H in longitudinal dynamic treatment regimes.",
+    "page": 9,
+    "paper": "bennettminimaxiv",
+    "progress": [
+      {
+        "id": "FRL-686-E1",
+        "note": "Establishes minimax sup-norm convergence rates and sieve adaptivity for nonparametric instrumental-variable regression under mild and severe ill-posedness.",
+        "page": 10,
+        "paper": "chenchristensennpiv",
+        "where": "Section 2.2.3, Theorem 2.1, p. 10, and Corollary 2.1, p. 11"
+      },
+      {
+        "id": "FRL-686-E2",
+        "note": "Derives nonparametric proximal identification, the efficient influence function, and doubly robust √n estimation under bridge-function completeness and regularity, noting longitudinal extensions as future work.",
+        "page": 14,
+        "paper": "cuiproximalcausal",
+        "where": "Section 3, Theorem 3.1, p. 14, and Section 8, Discussion, p. 26"
+      },
+      {
+        "id": "FRL-686-E3",
+        "note": "Introduces minimax learning estimators for outcome and treatment bridge functions without completeness, bounding finite-sample error via projected and ill-posedness measures.",
+        "page": 15,
+        "paper": "kallusnegcontrol",
+        "where": "Section 5, Theorems 1–2, pp. 14–15, and Section 8, p. 24"
+      },
+      {
+        "id": "FRL-686-E4",
+        "note": "Establishes L2 convergence guarantees for minimax IV regression without uniqueness or closedness under source conditions, explicitly leaving minimax rate optimality open.",
+        "page": 9,
+        "paper": "bennettminimaxiv",
+        "where": "Section 5, Theorems 1–2, pp. 8–9, and Section 6, Discussions, p. 10"
+      }
+    ],
+    "related": [
+      "FRL-146",
+      "FRL-441",
+      "FRL-595"
+    ],
+    "revision": 1,
+    "setup": "Observe n i.i.d. tuples (X_i, A_i, Z_i, W_i, Y_i) under unmeasured confounding U with treatment-inducing proxy Z and outcome-inducing proxy W. The average treatment effect ψ_0 = E[Y(1) − Y(0)] is identified via dual Fredholm bridge equations (T_a h_0)(Z, X) = E[Y | Z, A = a, X] and (T_a^* q_0)(W, X) = 1 / P(A = a | W, X). Assume h_0 and q_0 lie in d-dimensional Hölder or Sobolev balls of smoothness s_h, s_q strictly above 0 and the singular values of T_a decay as σ_k(T_a) ≍ k^{−ζ/d} (mild ill-posedness of degree ζ strictly above 0) or exponentially.",
+    "status": "Open question",
+    "tex": "(T_a h_0)(Z,X)=\\mathbb{E}[Y\\mid Z,A=a,X],\\quad (T_a^* q_0)(W,X)=\\frac{1}{\\mathbb{P}(A=a\\mid W,X)},\\quad \\sigma_k(T_a)\\asymp k^{-\\zeta/d}.",
+    "title": "What are the exact minimax and ill-posedness-adaptive convergence rates for proximal causal functional estimation in the low-smoothness regime?",
+    "topic": "Learning theory",
+    "where": "Section 5, Theorem 2, p. 9, and Section 6, Discussions, p. 10",
+    "year": 2023
+  },
+  "source_versions": {
+    "bennettminimaxiv": "2023-02-10",
+    "chenchristensennpiv": "2015-08-13",
+    "cuiproximalcausal": "2020-11-17",
+    "kallusnegcontrol": "2021-03-25"
+  },
+  "sources": {
+    "bennettminimaxiv": {
+      "authors": [
+        "Andrew Bennett",
+        "Nathan Kallus",
+        "Xiaojie Mao",
+        "Whitney Newey",
+        "Vasilis Syrgkanis",
+        "Masatoshi Uehara"
+      ],
+      "edition": "arXiv 2302.05404v1",
+      "pages": 26,
+      "sha256": "b9c09c951d6480c27ecd3612625e39871c7cbaa26b69b22a828f63aee5658ebc",
+      "title": "Minimax Instrumental Variable Regression and L2 Convergence Guarantees without Identification or Closedness",
+      "url": "https://arxiv.org/pdf/2302.05404v1",
+      "year": 2023
+    },
+    "chenchristensennpiv": {
+      "authors": [
+        "Xiaohong Chen",
+        "Timothy M. Christensen"
+      ],
+      "edition": "arXiv 1508.03365v1",
+      "pages": 93,
+      "sha256": "c2b1a5bdfb082c9064805743b32208a41307ecf352aad5e976c48c7942587a4c",
+      "title": "Optimal Sup-norm Rates, Adaptivity and Inference in Nonparametric Instrumental Variables Estimation",
+      "url": "https://arxiv.org/pdf/1508.03365v1",
+      "year": 2015
+    },
+    "cuiproximalcausal": {
+      "authors": [
+        "Yifan Cui",
+        "Hongming Pu",
+        "Xu Shi",
+        "Wang Miao",
+        "Eric Tchetgen Tchetgen"
+      ],
+      "edition": "arXiv 2011.08411v1",
+      "pages": 52,
+      "sha256": "74fb8b3fd08d990d119252b54cebd86e6cb4df5b310b468ad2592a10d943ea2b",
+      "title": "Semiparametric proximal causal inference",
+      "url": "https://arxiv.org/pdf/2011.08411v1",
+      "year": 2020
+    },
+    "kallusnegcontrol": {
+      "authors": [
+        "Nathan Kallus",
+        "Xiaojie Mao",
+        "Masatoshi Uehara"
+      ],
+      "edition": "arXiv 2103.14029v1",
+      "pages": 60,
+      "sha256": "84b147267fd6bf81b90f5a4c412bdcd7b405a2332762843c9b778a2489c403cb",
+      "title": "Causal Inference Under Unmeasured Confounding With Negative Controls: A Minimax Learning Approach",
+      "url": "https://arxiv.org/pdf/2103.14029v1",
+      "year": 2021
+    }
+  }
+}

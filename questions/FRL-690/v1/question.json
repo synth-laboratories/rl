@@ -1,0 +1,93 @@
+{
+  "edition": "2026.28",
+  "posed": "2025-02-11",
+  "question": {
+    "boundary": "Special-case correspondences for two-player zero-sum games, preference-potential games, or games with no local sources do not resolve games containing weak local sources or three-or-more-player games.",
+    "id": "FRL-690",
+    "lead": "In February 2025, Biggar and Papadimitriou disproved the conjectured one-to-one correspondence between replicator attractors and preference-graph sink equilibria via local sources, showing that absence of local sources suffices in two-player games. Characterizing escaping weak sources, multi-player games, and polynomial-time attractor computation remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mover accent=\"true\"><mi>x</mi><mo>˙</mo></mover><mrow><mi>i</mi><mo separator=\"true\">,</mo><mi>s</mi></mrow></msub><mo>=</mo><msub><mi>x</mi><mrow><mi>i</mi><mo separator=\"true\">,</mo><mi>s</mi></mrow></msub><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msub><mi>u</mi><mi>i</mi></msub><mo stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><msub><mi>x</mi><mrow><mo>−</mo><mi>i</mi></mrow></msub><mo stretchy=\"false\">)</mo><mo>−</mo><msub><mi>u</mi><mi>i</mi></msub><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mo stretchy=\"false\">{</mo><mtext>Conley sink chain components</mtext><mo stretchy=\"false\">}</mo><mtext> </mtext><mo>↔</mo><mtext> </mtext><mo stretchy=\"false\">{</mo><mtext>sink equilibria of </mtext><mi mathvariant=\"script\">G</mi><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">Γ</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">}</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\dot{x}_{i,s}=x_{i,s}\\bigl(u_i(s,x_{-i})-u_i(x)\\bigr),\\qquad \\{\\text{Conley sink chain components}\\}\\ \\leftrightarrow\\ \\{\\text{sink equilibria of }\\mathcal{G}(\\Gamma)\\}.</annotation></semantics></math>",
+    "meaning": "First, give an exact necessary and sufficient combinatorial or payoff characterization of when the Conley attractors of the replicator dynamic stand in one-to-one correspondence with sink equilibria—and more generally characterize all replicator attractors when weak local sources exist and when n ≥ 3 players interact. Second, determine whether computing the combinatorial structure of a game's replicator attractors (in particular, deciding if a weak local source in a two-player sink equilibrium is escaping) is polynomial-time solvable or computationally hard.",
+    "page": 19,
+    "paper": "biggarpapadimitriou",
+    "progress": [
+      {
+        "id": "FRL-690-E1",
+        "note": "Proves existence of replicator sink chain components containing sink equilibria in every finite game and conjectures a universal one-to-one correspondence.",
+        "page": 10,
+        "paper": "biggarshameschain",
+        "where": "Section 1, pp. 5–6, and Section 4, Theorem 4.1, p. 10"
+      },
+      {
+        "id": "FRL-690-E2",
+        "note": "Proves that every two-player zero-sum game has a unique, purely ordinal replicator attractor determined by its step-shaped sink component.",
+        "page": 14,
+        "paper": "biggarzerosum",
+        "where": "Section 5, Theorem 5.1, p. 14, and Section 7, Conjecture 7.1, p. 19"
+      },
+      {
+        "id": "FRL-690-E3",
+        "note": "Refutes the universal one-to-one correspondence via local sources, proves no local sources suffices in two-player games, and poses exact characterization of escaping weak sources, n ≥ 3 games, and polynomial-time attractor computation as open.",
+        "page": 19,
+        "paper": "biggarpapadimitriou",
+        "where": "Section 2, Theorem 2.3, p. 7, Section 3, Theorem 3.3, p. 13, and Section 5, pp. 19–20"
+      }
+    ],
+    "related": [
+      "FRL-188",
+      "FRL-240",
+      "FRL-241",
+      "FRL-626"
+    ],
+    "revision": 1,
+    "setup": "Let Γ = (N, {S_i}_{i=1}^n, {u_i}_{i=1}^n) be a finite n-player normal-form game with mixed-strategy polytope Δ = ∏_i Δ(S_i). The continuous-time replicator dynamic obeys ẋ_{i,s} = x_{i,s}(u_i(s, x_{−i}) − u_i(x)). Its topological long-run outcomes are the Conley sink chain components (attractors) of the flow. The preference (response) graph G(Γ) has vertices ∏_i S_i with directed edge p → p' whenever p, p' differ in one player i with u_i(p') strictly greater than u_i(p); its sink strongly connected components are the sink equilibria of Γ.",
+    "status": "Open question",
+    "tex": "\\dot{x}_{i,s}=x_{i,s}\\bigl(u_i(s,x_{-i})-u_i(x)\\bigr),\\qquad \\{\\text{Conley sink chain components}\\}\\ \\leftrightarrow\\ \\{\\text{sink equilibria of }\\mathcal{G}(\\Gamma)\\}.",
+    "title": "What is the exact necessary-and-sufficient characterization and computational complexity of replicator attractors beyond local sources?",
+    "topic": "Optimization",
+    "where": "Section 2, Theorem 2.3, p. 7, Section 3, Theorem 3.3, p. 13, and Section 5, Open Problems, pp. 19–20",
+    "year": 2025
+  },
+  "source_versions": {
+    "biggarpapadimitriou": "2025-02-11",
+    "biggarshameschain": "2022-09-30",
+    "biggarzerosum": "2023-02-01"
+  },
+  "sources": {
+    "biggarpapadimitriou": {
+      "authors": [
+        "Oliver Biggar",
+        "Christos Papadimitriou"
+      ],
+      "edition": "arXiv 2502.07975v1",
+      "pages": 24,
+      "sha256": "e71e2ed0969b807432ec847b0c0f8ff96f063009cee6d285608d7f34c77d53c7",
+      "title": "Sink equilibria and the attractors of learning in games",
+      "url": "https://arxiv.org/pdf/2502.07975v1",
+      "year": 2025
+    },
+    "biggarshameschain": {
+      "authors": [
+        "Oliver Biggar",
+        "Iman Shames"
+      ],
+      "edition": "arXiv 2209.15230v1",
+      "pages": 24,
+      "sha256": "d22abb3e820effef4603474b07392adcda31a53e4c640d3be4c1022e69692a89",
+      "title": "The Replicator Dynamic, Chain Components and the Response Graph",
+      "url": "https://arxiv.org/pdf/2209.15230v1",
+      "year": 2022
+    },
+    "biggarzerosum": {
+      "authors": [
+        "Oliver Biggar",
+        "Iman Shames"
+      ],
+      "edition": "arXiv 2302.00253v1",
+      "pages": 21,
+      "sha256": "fd870070b130bf18ef9726ba1ffa441f3859d5c86f28fea3f50a9013a282dc47",
+      "title": "The Attractor of the Replicator Dynamic in Zero-Sum Games",
+      "url": "https://arxiv.org/pdf/2302.00253v1",
+      "year": 2023
+    }
+  }
+}

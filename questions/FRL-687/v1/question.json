@@ -1,0 +1,139 @@
+{
+  "edition": "2026.28",
+  "posed": "2023-02-04",
+  "question": {
+    "boundary": "Synchronous generative-model bounds, homogeneous-transition settings with only behavioral heterogeneity, and algorithms whose error retains an irreducible O(E^2 ε_P^2) client-drift floor unless E = 1 do not settle the asynchronous heterogeneous frontier.",
+    "id": "FRL-687",
+    "lead": "Synchronous homogeneous generative federated Q-learning achieves an exact Θ(1/(1 − γ)) communication-round trade-off for linear speedup. For asynchronous single-trajectory Markovian federated TD and Q-learning under unknown transition heterogeneity ε_P, eliminating client-drift floors with matching communication lower bounds remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>m</mi><mo separator=\"true\">,</mo><msup><mi>m</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mo separator=\"true\">,</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi></mrow></munder><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">∥</mo><msup><mi>P</mi><mrow><mo stretchy=\"false\">(</mo><mi>m</mi><mo stretchy=\"false\">)</mo></mrow></msup><mo stretchy=\"false\">(</mo><mo>⋅</mo><mo>∣</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mo>−</mo><msup><mi>P</mi><mrow><mo stretchy=\"false\">(</mo><msup><mi>m</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mo stretchy=\"false\">)</mo></mrow></msup><mo stretchy=\"false\">(</mo><mo>⋅</mo><mo>∣</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi><mo stretchy=\"false\">)</mo><msub><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">∥</mo><mn>1</mn></msub><mo>≤</mo><msub><mi>ε</mi><mi>P</mi></msub><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi mathvariant=\"script\">E</mi><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">(</mo><mfrac><mn>1</mn><mrow><mi>M</mi><mi>T</mi></mrow></mfrac><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">)</mo><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi>R</mi><mo>=</mo><mover accent=\"true\"><mi mathvariant=\"normal\">Θ</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">(</mo><mfrac><msub><mi>τ</mi><mrow><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">x</mi></mrow></msub><mrow><mn>1</mn><mo>−</mo><mi>γ</mi></mrow></mfrac><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\max_{m,m&#x27;,s,a}\\bigl\\|P^{(m)}(\\cdot\\mid s,a)-P^{(m&#x27;)}(\\cdot\\mid s,a)\\bigr\\|_1\\le \\varepsilon_P,\\qquad \\mathcal{E}=\\widetilde{O}\\!\\Bigl(\\frac{1}{MT}\\Bigr),\\quad R=\\widetilde{\\Theta}\\!\\Bigl(\\frac{\\tau_{\\mathrm{mix}}}{1-\\gamma}\\Bigr).</annotation></semantics></math>",
+    "meaning": "First, does there exist a communication-efficient asynchronous Markovian federated TD or Q-learning algorithm that eliminates O(E^2 ε_P^2) client-drift bias without knowing ε_P, achieving simultaneous 1/M variance speedup and R = Õ(τ_mix/(1 − γ)) communication rounds? Second, what is the exact information-theoretic communication-round lower bound R_min(ε, γ, τ_mix, ε_P, M) under asynchronous Markovian sampling and environmental heterogeneity?",
+    "page": 12,
+    "paper": "wangfedtdhet",
+    "progress": [
+      {
+        "id": "FRL-687-E1",
+        "note": "Analyzes federated linear TD(0) under Markovian sampling and environmental heterogeneity, achieving linear speedup up to a heterogeneity bias floor and leaving drift elimination and sharp communication trade-offs open.",
+        "page": 12,
+        "paper": "wangfedtdhet",
+        "where": "Section 4, Theorems 1–2, pp. 6–9, and Section 7, Conclusion, pp. 12–13"
+      },
+      {
+        "id": "FRL-687-E2",
+        "note": "Proves linear speedup in federated synchronous and asynchronous Q-learning when agents share identical transition kernels under heterogeneous behavior policies.",
+        "page": 11,
+        "paper": "woofedqhet",
+        "where": "Section 3, Theorem 1, p. 7, and Section 4, Theorem 2, p. 11"
+      },
+      {
+        "id": "FRL-687-E3",
+        "note": "Establishes linear regret speedup with logarithmic communication cost for federated episodic Q-learning in homogeneous tabular MDPs.",
+        "page": 9,
+        "paper": "zhengfedqregret",
+        "where": "Section 4, Theorem 4.1, p. 9, and Section 5, Theorem 5.1, p. 11"
+      },
+      {
+        "id": "FRL-687-E4",
+        "note": "Settles the exact Θ(1/(1 − γ)) sample–communication trade-off in synchronous homogeneous generative-model federated Q-learning via Fed-DVR-Q and a matching converse.",
+        "page": 11,
+        "paper": "salgiachifedq",
+        "where": "Section 3, Theorem 1, p. 7, and Section 4, Theorem 2, pp. 10–11"
+      },
+      {
+        "id": "FRL-687-E5",
+        "note": "Studies robust federated Q-learning under environmental heterogeneity without establishing tight communication lower bounds or drift-free Markovian linear speedup.",
+        "page": 6,
+        "paper": "hwanghongfedrl",
+        "where": "Section III, Remark 1, p. 4, and Section IV, Theorem 1, p. 6"
+      }
+    ],
+    "related": [
+      "FRL-172",
+      "FRL-480",
+      "FRL-688",
+      "FRL-693"
+    ],
+    "revision": 1,
+    "setup": "Consider M federated agents interacting asynchronously along single Markovian trajectories (mixing time τ_mix) with distinct γ-discounted MDPs M_m = (S, A, P^{(m)}, r^{(m)}, γ) satisfying transition heterogeneity max_{m,m',s,a} ‖P^{(m)}(·|s,a) − P^{(m')}(·|s,a)‖_1 ≤ ε_P and reward heterogeneity at most ε_r. Agents execute E local steps per round and synchronize over R rounds with a central server using T samples per agent to estimate the average-environment linear TD fixed point θ̄^* or near-optimal policies.",
+    "status": "Open question",
+    "tex": "\\max_{m,m',s,a}\\bigl\\|P^{(m)}(\\cdot\\mid s,a)-P^{(m')}(\\cdot\\mid s,a)\\bigr\\|_1\\le \\varepsilon_P,\\qquad \\mathcal{E}=\\widetilde{O}\\!\\Bigl(\\frac{1}{MT}\\Bigr),\\quad R=\\widetilde{\\Theta}\\!\\Bigl(\\frac{\\tau_{\\mathrm{mix}}}{1-\\gamma}\\Bigr).",
+    "title": "What is the exact sample–communication trade-off for heterogeneity-adaptive linear speedup in asynchronous Markovian federated TD and Q-learning?",
+    "topic": "Optimization",
+    "where": "Section 4, Theorems 1–2, pp. 6–9, and Section 7, Conclusion, pp. 12–13",
+    "year": 2023
+  },
+  "source_versions": {
+    "hwanghongfedrl": "2025-07-19",
+    "salgiachifedq": "2024-08-30",
+    "wangfedtdhet": "2023-02-04",
+    "woofedqhet": "2023-05-18",
+    "zhengfedqregret": "2023-12-22"
+  },
+  "sources": {
+    "hwanghongfedrl": {
+      "authors": [
+        "Ukjo Hwang",
+        "Songnam Hong"
+      ],
+      "edition": "arXiv 2507.14487v1",
+      "pages": 14,
+      "sha256": "c941c6e1710ba676a9ff2876b31cc204c691aca697b1241fe02a1e36150e1771",
+      "title": "Federated Reinforcement Learning in Heterogeneous Environments",
+      "url": "https://arxiv.org/pdf/2507.14487v1",
+      "year": 2025
+    },
+    "salgiachifedq": {
+      "authors": [
+        "Sudeep Salgia",
+        "Yuejie Chi"
+      ],
+      "edition": "arXiv 2408.16981v1",
+      "pages": 49,
+      "sha256": "b8f34f6955d87528ad80090b7213abf7bd1ed5f298b427ae0c7f1da3f9f6582d",
+      "title": "The Sample-Communication Complexity Trade-off in Federated Q-Learning",
+      "url": "https://arxiv.org/pdf/2408.16981v1",
+      "year": 2024
+    },
+    "wangfedtdhet": {
+      "authors": [
+        "Han Wang",
+        "Aritra Mitra",
+        "Hamed Hassani",
+        "George J. Pappas",
+        "James Anderson"
+      ],
+      "edition": "arXiv 2302.02212v1",
+      "pages": 60,
+      "sha256": "a3e6f5228499ec4c0d8279cf962fe0eaba05699688d73e97d57c58b5d2fe6b59",
+      "title": "Federated Temporal Difference Learning with Linear Function Approximation under Environmental Heterogeneity",
+      "url": "https://arxiv.org/pdf/2302.02212v1",
+      "year": 2023
+    },
+    "woofedqhet": {
+      "authors": [
+        "Jiin Woo",
+        "Gauri Joshi",
+        "Yuejie Chi"
+      ],
+      "edition": "arXiv 2305.10697v1",
+      "pages": 66,
+      "sha256": "d64e97f449d68d30ce80d33a376f4a159009abed1b1f6a28dcc6ef1732dae241",
+      "title": "The Blessing of Heterogeneity in Federated Q-Learning: Linear Speedup and Beyond",
+      "url": "https://arxiv.org/pdf/2305.10697v1",
+      "year": 2023
+    },
+    "zhengfedqregret": {
+      "authors": [
+        "Zhong Zheng",
+        "Fengyu Gao",
+        "Lingzhou Xue",
+        "Jing Yang"
+      ],
+      "edition": "arXiv 2312.15023v1",
+      "pages": 51,
+      "sha256": "a7e6de4cdfcba41758fc7832a7a008cd29baed54c47056c500a602de619843b3",
+      "title": "Federated Q-Learning: Linear Regret Speedup with Low Communication Cost",
+      "url": "https://arxiv.org/pdf/2312.15023v1",
+      "year": 2023
+    }
+  }
+}

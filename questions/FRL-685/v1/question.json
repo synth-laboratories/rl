@@ -1,0 +1,93 @@
+{
+  "edition": "2026.28",
+  "posed": "2026-08-05",
+  "question": {
+    "boundary": "Tight rates restricted to regular, clustered, or sparse graph families, parametric exposure models, and fixed-design estimator optimization alone do not resolve general-graph joint minimax design risk, computational tractability, or adaptive separation.",
+    "id": "FRL-685",
+    "lead": "August–November 2026 papers initiated design-based minimax theory for network experiments via conflict graphs and sampling hypergraphs. Closing the gap between upper and lower minimax risk bounds on general graphs, computing minimax-optimal designs in polynomial time, and quantifying the gain from multi-wave adaptivity remain open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msubsup><mi mathvariant=\"script\">R</mi><mrow><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">t</mi></mrow><mo>∗</mo></msubsup><mo stretchy=\"false\">(</mo><mi>G</mi><mo separator=\"true\">,</mo><mi>τ</mi><mo stretchy=\"false\">)</mo><mo>:</mo><mo>=</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi>P</mi><mo>∈</mo><mi mathvariant=\"normal\">Δ</mi><mo stretchy=\"false\">(</mo><mo stretchy=\"false\">{</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><msup><mo stretchy=\"false\">}</mo><mi>n</mi></msup><mo stretchy=\"false\">)</mo></mrow></munder><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mover accent=\"true\"><mi>τ</mi><mo stretchy=\"true\">^</mo></mover></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>Y</mi><mo>∈</mo><mi mathvariant=\"script\">Y</mi><mo stretchy=\"false\">(</mo><mi>G</mi><mo stretchy=\"false\">)</mo></mrow></munder><msub><mi mathvariant=\"double-struck\">E</mi><mrow><mi>Z</mi><mo>∼</mo><mi>P</mi></mrow></msub><mtext> ⁣</mtext><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">[</mo><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>τ</mi><mo stretchy=\"true\">^</mo></mover><mo>−</mo><mi>τ</mi><mo stretchy=\"false\">(</mo><mi>Y</mi><mo stretchy=\"false\">)</mo><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">]</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathcal{R}_{\\mathrm{stat}}^*(G,\\tau) := \\inf_{P\\in\\Delta(\\{0,1\\}^n)}\\inf_{\\widehat{\\tau}}\\sup_{Y\\in\\mathcal{Y}(G)}\\mathbb{E}_{Z\\sim P}\\!\\bigl[(\\widehat{\\tau}- \\tau(Y))^2\\bigr].</annotation></semantics></math>",
+    "meaning": "First, identify a graph invariant characterizing R_stat^*(G, τ) up to universal constant factors across all interference graphs G (closing super-constant and degree-dependent gaps in current conflict-graph and hypergraph bounds), and determine whether an O(1)-minimax-optimal design P and estimator τ̂ can be computed in polynomial time or is computationally hard. Second, characterize the minimax risk separation between static designs and K-wave adaptive network experiments.",
+    "page": 25,
+    "paper": "kandirosnetwork",
+    "progress": [
+      {
+        "id": "FRL-685-E1",
+        "note": "Develops a conflict-graph design-based minimax theory for network experiments, obtaining general upper and lower bounds and conjecturing computational hardness of sharply evaluating or optimizing the minimax rate.",
+        "page": 25,
+        "paper": "kandirosnetwork",
+        "where": "Section 1, Corollary 1.1, p. 5, and Section 6, Conjectured Computational Hardness, pp. 24–26"
+      },
+      {
+        "id": "FRL-685-E2",
+        "note": "Characterizes minimax-optimal static linear estimators under bounded adversarial interference, separating Horvitz–Thompson from shrinkage estimators.",
+        "page": 6,
+        "paper": "delaruelobel",
+        "where": "Section 3, Theorem 3.5, p. 5, and Section 4, Theorem 4.1, p. 6"
+      },
+      {
+        "id": "FRL-685-E3",
+        "note": "Formulates joint design-and-estimator minimax risk via weighted sampling hypergraphs and highlights remaining open gaps on general graph families and unbiasedness costs.",
+        "page": 31,
+        "paper": "karwaairoldiminimax",
+        "where": "Section 6, Theorem 6.1.1, p. 21, Section 9, p. 31, and Section 10, Discussion, p. 34"
+      }
+    ],
+    "related": [
+      "FRL-131",
+      "FRL-243",
+      "FRL-691"
+    ],
+    "revision": 1,
+    "setup": "Let G = (V, E) be a known n-vertex interference graph. A treatment assignment Z in {0, 1}^n is drawn from a design P in Δ({0, 1}^n), and each unit i has deterministic potential outcome Y_i(Z) in [−1, 1] depending only on its closed neighborhood exposure Z_{N_G[i]}. For a linear causal estimand τ(Y) such as the Global Average Treatment Effect (1/n) ∑_i (Y_i(1) − Y_i(0)) or Direct Treatment Effect, define static minimax risk R_stat^*(G, τ) = inf_P inf_{τ̂} sup_{Y in Y(G)} E_P[(τ̂(Z, Y(Z)) − τ(Y))^2], and let R_{adapt,K}^*(G, τ) denote the risk of K-wave sequential adaptive designs.",
+    "status": "Open question",
+    "tex": "\\mathcal{R}_{\\mathrm{stat}}^*(G,\\tau) := \\inf_{P\\in\\Delta(\\{0,1\\}^n)}\\inf_{\\widehat{\\tau}}\\sup_{Y\\in\\mathcal{Y}(G)}\\mathbb{E}_{Z\\sim P}\\!\\bigl[(\\widehat{\\tau}- \\tau(Y))^2\\bigr].",
+    "title": "What graph invariant tightly characterizes design-based minimax risk under arbitrary network interference, and can optimal designs be computed efficiently?",
+    "topic": "Exploration",
+    "where": "Section 1, Corollary 1.1, p. 5, and Section 6, Conjectured Computational Hardness, pp. 24–26",
+    "year": 2026
+  },
+  "source_versions": {
+    "delaruelobel": "2026-11-01",
+    "kandirosnetwork": "2026-08-05",
+    "karwaairoldiminimax": "2026-11-05"
+  },
+  "sources": {
+    "delaruelobel": {
+      "authors": [
+        "Arthur Delarue",
+        "Ilan Lobel"
+      ],
+      "edition": "arXiv 2611.02048v1",
+      "pages": 31,
+      "sha256": "b26ec7ca5263cfe93169575ad1fa6c1606966b006f03e9c38d326a7cf38364d2",
+      "title": "Minimax-Optimal Static Estimators Under Interference",
+      "url": "https://arxiv.org/pdf/2611.02048v1",
+      "year": 2026
+    },
+    "kandirosnetwork": {
+      "authors": [
+        "Vardis Kandiros",
+        "Christopher Harshaw",
+        "Fredrik Sävje"
+      ],
+      "edition": "arXiv 2608.04909v1",
+      "pages": 98,
+      "sha256": "5b789adddc4a439e00e320521e065641c04157f2168c63dd9f14be9709bb3a20",
+      "title": "A Design-Based Minimax Theory for Network Experiments",
+      "url": "https://arxiv.org/pdf/2608.04909v1",
+      "year": 2026
+    },
+    "karwaairoldiminimax": {
+      "authors": [
+        "Vishesh Karwa",
+        "Edoardo M. Airoldi"
+      ],
+      "edition": "arXiv 2611.08560v1",
+      "pages": 133,
+      "sha256": "f639b6697eb6362f9f641cccdfad564a9dd0fe178dc0e9996580d6efe6dac0cc",
+      "title": "Minimax designs and estimators for causal inference under network interference",
+      "url": "https://arxiv.org/pdf/2611.08560v1",
+      "year": 2026
+    }
+  }
+}

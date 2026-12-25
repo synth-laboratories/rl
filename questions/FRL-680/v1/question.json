@@ -1,0 +1,95 @@
+{
+  "edition": "2026.28",
+  "posed": "2024-07-05",
+  "question": {
+    "boundary": "Rapid-mixing bounds requiring girth conditions, triangle-freeness, large maximum degree only above 1.809Δ, or non-Markovian approximate counting algorithms do not settle general-graph Glauber mixing down to Δ + 2.",
+    "id": "FRL-680",
+    "lead": "After 25 years at Vigoda's (11/6)Δ threshold, Carlson and Vigoda pushed general-graph rapid mixing for uniform proper q-colorings down to q ≥ 1.809Δ. Reaching the ergodicity threshold q ≥ Δ + 2—or even breaking the triangle-free barrier α*Δ ≈ 1.763Δ on general graphs—remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>q</mi><mo>≥</mo><mi mathvariant=\"normal\">Δ</mi><mo>+</mo><mn>2</mn><mtext> </mtext><mo>⟹</mo><mtext> </mtext><msubsup><mi>t</mi><mrow><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">x</mi></mrow><mrow><mi mathvariant=\"normal\">G</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">u</mi><mi mathvariant=\"normal\">b</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">r</mi></mrow></msubsup><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msub><mi mathvariant=\"normal\">Ω</mi><mi>q</mi></msub><mo stretchy=\"false\">(</mo><mi>G</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo>=</mo><msub><mi>O</mi><mi mathvariant=\"normal\">Δ</mi></msub><mo stretchy=\"false\">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy=\"false\">)</mo><mspace width=\"1em\"/><mtext>for all </mtext><mi>G</mi><mtext> with </mtext><mi mathvariant=\"normal\">Δ</mi><mo stretchy=\"false\">(</mo><mi>G</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mi mathvariant=\"normal\">Δ</mi><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">q\\ge \\Delta+2\\ \\Longrightarrow\\ t_{\\mathrm{mix}}^{\\mathrm{Glauber}}\\bigl(\\Omega_q(G)\\bigr)=O_{\\Delta}(n\\log n)\\quad \\text{for all }G\\text{ with }\\Delta(G)\\le \\Delta.</annotation></semantics></math>",
+    "meaning": "Does the single-site Glauber dynamics for proper q-colorings mix in polynomial time—and optimally in O_Δ(n log n) steps—on every n-vertex graph of maximum degree Δ whenever q ≥ Δ + 2? Even breaking the triangle-free threshold α*Δ ≈ 1.763Δ or reaching (1 + ε)Δ for arbitrary ε strictly above 0 on general graphs with triangles remains open.",
+    "page": 25,
+    "paper": "carlsonvigodaflip",
+    "progress": [
+      {
+        "id": "FRL-680-E1",
+        "note": "Introduces spectral independence in high-dimensional expanders to prove rapid mixing of Glauber dynamics throughout tree uniqueness for the 2-spin hardcore model.",
+        "page": 2,
+        "paper": "anarilouspectral",
+        "where": "Section 1, Theorems 1.1–1.3, pp. 2–3, and Section 6, p. 23"
+      },
+      {
+        "id": "FRL-680-E2",
+        "note": "Applies spectral independence to graph colorings, proving rapid mixing for q ≥ α*Δ + 1 (α* ≈ 1.763) on triangle-free graphs of bounded degree.",
+        "page": 3,
+        "paper": "chengalaniscolor",
+        "where": "Section 1, Theorem 1, pp. 2–3"
+      },
+      {
+        "id": "FRL-680-E3",
+        "note": "Breaks Vigoda's 25-year (11/6)Δ general-graph barrier via flip dynamics with a simple metric down to q ≥ 1.809Δ (Δ ≥ 125), stating improvement below 1.8Δ and toward Δ + 2 on general graphs as the major open question.",
+        "page": 25,
+        "paper": "carlsonvigodaflip",
+        "where": "Section 1, Theorem 1.1, p. 3, and Section 6, Conclusions, p. 25"
+      }
+    ],
+    "related": [
+      "FRL-065",
+      "FRL-425",
+      "FRL-682"
+    ],
+    "revision": 1,
+    "setup": "Let G = (V, E) be an arbitrary n-vertex undirected graph of maximum degree Δ ≥ 3, and let Ω_q(G) be the set of proper q-colorings σ : V → {1, …, q} with σ(u) ≠ σ(v) for all {u, v} in E. At each step, the single-site heat-bath Glauber dynamics picks a uniform vertex v in V and resamples σ(v) uniformly from the colors unused by its neighbors N_G(v), converging to the uniform distribution μ_G on Ω_q(G) whenever q ≥ Δ + 2.",
+    "status": "Conjecture",
+    "tex": "q\\ge \\Delta+2\\ \\Longrightarrow\\ t_{\\mathrm{mix}}^{\\mathrm{Glauber}}\\bigl(\\Omega_q(G)\\bigr)=O_{\\Delta}(n\\log n)\\quad \\text{for all }G\\text{ with }\\Delta(G)\\le \\Delta.",
+    "title": "Does single-site Glauber dynamics for uniform proper q-colorings mix rapidly on every bounded-degree graph whenever q ≥ Δ + 2?",
+    "topic": "Markov chains",
+    "where": "Section 1, Theorem 1.1, p. 3, and Section 6, Conclusions, p. 25",
+    "year": 2024
+  },
+  "source_versions": {
+    "anarilouspectral": "2020-01-02",
+    "carlsonvigodaflip": "2024-07-05",
+    "chengalaniscolor": "2020-07-16"
+  },
+  "sources": {
+    "anarilouspectral": {
+      "authors": [
+        "Nima Anari",
+        "Kuikui Liu",
+        "Shayan Oveis Gharan"
+      ],
+      "edition": "arXiv 2001.00303v1",
+      "pages": 31,
+      "sha256": "eb2550fdbe469239c7e1d51af020d002c41d85bb3d8857b39d0791e5e2ed93f0",
+      "title": "Spectral Independence in High-Dimensional Expanders and Applications to the Hardcore Model",
+      "url": "https://arxiv.org/pdf/2001.00303v1",
+      "year": 2020
+    },
+    "carlsonvigodaflip": {
+      "authors": [
+        "Charlie Carlson",
+        "Eric Vigoda"
+      ],
+      "edition": "arXiv 2407.04870v1",
+      "pages": 27,
+      "sha256": "bd2fe2e59e2d323132c3aed2b52875497a7496876c31089fc3aab0cefc320113",
+      "title": "Flip Dynamics for Sampling Colorings: Improving (11/6 − ε) Using a Simple Metric",
+      "url": "https://arxiv.org/pdf/2407.04870v1",
+      "year": 2024
+    },
+    "chengalaniscolor": {
+      "authors": [
+        "Zongchen Chen",
+        "Andreas Galanis",
+        "Daniel Štefankovič",
+        "Eric Vigoda"
+      ],
+      "edition": "arXiv 2007.08058v1",
+      "pages": 24,
+      "sha256": "bbc63437627123f0e18e4f6383b2d2041dbe740963859178ef1119830063c7c7",
+      "title": "Rapid Mixing for Colorings via Spectral Independence",
+      "url": "https://arxiv.org/pdf/2007.08058v1",
+      "year": 2020
+    }
+  }
+}

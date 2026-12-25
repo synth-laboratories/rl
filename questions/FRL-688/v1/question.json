@@ -1,0 +1,120 @@
+{
+  "edition": "2026.28",
+  "posed": "2022-06-01",
+  "question": {
+    "boundary": "Static i.i.d. optimization breakdown points, homogeneous-MDP Byzantine RL bounds (ε_P = 0), and asymptotic convergence guarantees without finite-sample minimax rates do not resolve heterogeneous Byzantine RL.",
+    "id": "FRL-688",
+    "lead": "In static heterogeneous distributed optimization, the exact Byzantine breakdown point is 1/(2 + B^2), and in homogeneous distributed RL asymptotic resilience and polynomial-gap finite-sample bounds are known. When omniscient Byzantine agents coexist with heterogeneous MDPs and sequential state visitation, the exact breakdown point and finite-sample minimax rate remain open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mi>α</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><msub><mi>ε</mi><mi>P</mi></msub><mo separator=\"true\">,</mo><mi>H</mi><mo separator=\"true\">,</mo><mi>S</mi><mo separator=\"true\">,</mo><mi>A</mi><mo stretchy=\"false\">)</mo><mtext> vs. </mtext><mfrac><mn>1</mn><mrow><mn>2</mn><mo>+</mo><msup><mi>B</mi><mn>2</mn></msup></mrow></mfrac><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msup><mi mathvariant=\"script\">E</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mi>M</mi><mo separator=\"true\">,</mo><mi>α</mi><mi>M</mi><mo separator=\"true\">,</mo><mi>K</mi><mo separator=\"true\">,</mo><mi>S</mi><mo separator=\"true\">,</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>H</mi><mo separator=\"true\">,</mo><msub><mi>ε</mi><mi>P</mi></msub><mo stretchy=\"false\">)</mo><mo>=</mo><mi mathvariant=\"normal\">Θ</mi><mo stretchy=\"false\">(</mo><mi>α</mi><mi>H</mi><mo stretchy=\"false\">)</mo><mtext> vs. </mtext><mi mathvariant=\"normal\">Θ</mi><mo stretchy=\"false\">(</mo><msqrt><mi>α</mi></msqrt><mi>H</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\alpha^*(\\varepsilon_P,H,S,A)\\ \\text{vs.}\\ \\frac{1}{2+B^2},\\qquad \\mathcal{E}^*(M,\\alpha M,K,S,A,H,\\varepsilon_P)=\\Theta(\\alpha H)\\ \\text{vs.}\\ \\Theta(\\sqrt{\\alpha}H).</annotation></semantics></math>",
+    "meaning": "First, determine the exact Byzantine breakdown point α^* as a function of MDP transition and Bellman heterogeneity parameters, and establish whether adaptive state-visitation shift strictly lowers α^* below the static optimization breakdown point 1/(2 + B^2). Second, for α strictly below α^*, determine the tight finite-sample minimax suboptimality and regret in (α, H, S, A, M, K, ε_P), including whether the irreducible corruption term scales linearly as Θ(α H) or as Θ(√α H).",
+    "page": 10,
+    "paper": "chenbyzantinerl",
+    "progress": [
+      {
+        "id": "FRL-688-E1",
+        "note": "Proposes Byzantine-robust online and offline distributed RL algorithms in homogeneous tabular MDPs via WEIGHTED-CLIQUE and explicitly leaves tight information-theoretic lower bounds open.",
+        "page": 10,
+        "paper": "chenbyzantinerl",
+        "where": "Section 3, Theorem 3.2, p. 4, Section 5, Theorem 5.2, p. 6, and Section 6, p. 10"
+      },
+      {
+        "id": "FRL-688-E2",
+        "note": "Establishes the exact breakdown point f/n strictly below 1/(2 + B^2) and matching error bounds for Byzantine-robust static distributed optimization under (G, B)-gradient dissimilarity.",
+        "page": 8,
+        "paper": "allouahbreakdown",
+        "where": "Section 4, Theorem 1, p. 5, and Section 5, Theorem 2, pp. 8–9"
+      },
+      {
+        "id": "FRL-688-E3",
+        "note": "Analyzes Byzantine-resilient decentralized multi-armed bandits over graphs, showing network outperformance under local neighborhood corruption redundancy.",
+        "page": 9,
+        "paper": "zhubyzantinemab",
+        "where": "Section IV, Theorems 1–5, pp. 8–9"
+      },
+      {
+        "id": "FRL-688-E4",
+        "note": "Proves almost-sure asymptotic convergence to optimal Q-values in homogeneous decentralized MARL using two-hop graph redundancy, without finite-sample minimax rates or MDP heterogeneity.",
+        "page": 6,
+        "paper": "leepanagoufrqd",
+        "where": "Section IV, Theorem 1, p. 6, and Section VI, Conclusion, p. 8"
+      }
+    ],
+    "related": [
+      "FRL-059",
+      "FRL-687",
+      "FRL-693"
+    ],
+    "revision": 1,
+    "setup": "In a distributed RL system of M agents, an unknown subset B of size f = α M are omniscient colluding Byzantine adversaries sending arbitrary corrupted trajectories, Bellman residuals, or value estimates. The remaining M − f honest agents interact with H-horizon tabular (or linear) MDPs M_m = (S, A, P^{(m)}, r^{(m)}, H) satisfying bounded inter-agent transition heterogeneity ε_P (or Bellman (G, B)-dissimilarity) over K episodes per agent. Let α^* be the supremum corruption fraction permitting suboptimality O(poly(H) ε_P) as K → ∞, and let E^*(M, f, K, S, A, H, ε_P) be the finite-sample minimax suboptimality.",
+    "status": "Open question",
+    "tex": "\\alpha^*(\\varepsilon_P,H,S,A)\\ \\text{vs.}\\ \\frac{1}{2+B^2},\\qquad \\mathcal{E}^*(M,\\alpha M,K,S,A,H,\\varepsilon_P)=\\Theta(\\alpha H)\\ \\text{vs.}\\ \\Theta(\\sqrt{\\alpha}H).",
+    "title": "What are the exact breakdown point and tight finite-sample minimax error for Byzantine-robust distributed RL under heterogeneous MDPs?",
+    "topic": "Optimization",
+    "where": "Section 3, Theorem 3.2, p. 4, and Section 6, Conclusion, p. 10",
+    "year": 2022
+  },
+  "source_versions": {
+    "allouahbreakdown": "2023-09-24",
+    "chenbyzantinerl": "2022-06-01",
+    "leepanagoufrqd": "2026-04-03",
+    "zhubyzantinemab": "2023-10-11"
+  },
+  "sources": {
+    "allouahbreakdown": {
+      "authors": [
+        "Youssef Allouah",
+        "Rachid Guerraoui",
+        "Nirupam Gupta",
+        "Rafaël Pinot",
+        "Geovani Rizk"
+      ],
+      "edition": "arXiv 2309.13591v1",
+      "pages": 33,
+      "sha256": "c036ebb5c8d2244410958eb6676f3a2bca579b8c3f406c46ec4119ab8480ad6d",
+      "title": "Robust Distributed Learning: Tight Error Bounds and Breakdown Point under Data Heterogeneity",
+      "url": "https://arxiv.org/pdf/2309.13591v1",
+      "year": 2023
+    },
+    "chenbyzantinerl": {
+      "authors": [
+        "Yiding Chen",
+        "Xuezhou Zhang",
+        "Kaiqing Zhang",
+        "Mengdi Wang",
+        "Xiaojin Zhu"
+      ],
+      "edition": "arXiv 2206.00165v1",
+      "pages": 43,
+      "sha256": "d02cd530c967b264cbcb11cecf1c53792a4dfabbfde96420d2b656d1293f2080",
+      "title": "Byzantine-Robust Online and Offline Distributed Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2206.00165v1",
+      "year": 2022
+    },
+    "leepanagoufrqd": {
+      "authors": [
+        "Haejoon Lee",
+        "Dimitra Panagou"
+      ],
+      "edition": "arXiv 2604.02791v1",
+      "pages": 8,
+      "sha256": "30cc94bf2920ad420506a5178100f5c113db75d5b143c5ef371d73a72648d8cc",
+      "title": "Fully Byzantine-Resilient Distributed Multi-Agent Q-Learning",
+      "url": "https://arxiv.org/pdf/2604.02791v1",
+      "year": 2026
+    },
+    "zhubyzantinemab": {
+      "authors": [
+        "Jingxuan Zhu",
+        "Alec Koppel",
+        "Alvaro Velasquez",
+        "Ji Liu"
+      ],
+      "edition": "arXiv 2310.07320v1",
+      "pages": 33,
+      "sha256": "e53c364882bb086cae45b8b38a792456a670b5c97aa9fae3e5a4c34e6b4d08aa",
+      "title": "Byzantine-Resilient Decentralized Multi-Armed Bandits",
+      "url": "https://arxiv.org/pdf/2310.07320v1",
+      "year": 2023
+    }
+  }
+}

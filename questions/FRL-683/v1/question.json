@@ -1,0 +1,155 @@
+{
+  "edition": "2026.28",
+  "posed": "2021-04-11",
+  "question": {
+    "boundary": "Tight MMS guarantees implied by EFX or PMMS (settled at 10/17 in August 2026), fixed small-agent special cases alone, and fractional-allocation relaxations do not determine the universal integer additive constant α_MMS^*.",
+    "id": "FRL-683",
+    "lead": "Akrami and Garg broke the 3/4 barrier for universal maximin share (MMS) allocations under additive valuations to 3/4 + 3/3836, while negative instances anchor the upper bound at 39/40 and September 2026 constructions sharpened asymptotic shortfalls. Pinning down the exact universal MMS constant—and its online arrival counterpart—remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mfrac><mn>3</mn><mn>4</mn></mfrac><mo>+</mo><mfrac><mn>3</mn><mn>3836</mn></mfrac><mtext> </mtext><mo>≤</mo><mtext> </mtext><msubsup><mi>α</mi><mrow><mi mathvariant=\"normal\">M</mi><mi mathvariant=\"normal\">M</mi><mi mathvariant=\"normal\">S</mi></mrow><mo>∗</mo></msubsup><mo>:</mo><mo>=</mo><mi>sup</mi><mo>⁡</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">{</mo><mi>α</mi><mo>:</mo><mi mathvariant=\"normal\">∀</mi><mtext> </mtext><mo stretchy=\"false\">(</mo><mi>N</mi><mo separator=\"true\">,</mo><mi>M</mi><mo separator=\"true\">,</mo><mo stretchy=\"false\">{</mo><msub><mi>v</mi><mi>i</mi></msub><mo stretchy=\"false\">}</mo><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mtext> </mtext><mi mathvariant=\"normal\">∃</mi><mtext> </mtext><mi>X</mi><mo separator=\"true\">,</mo><mtext> </mtext><msub><mi>v</mi><mi>i</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo stretchy=\"false\">)</mo><mo>≥</mo><mi>α</mi><mtext> </mtext><msub><mrow><mi mathvariant=\"normal\">M</mi><mi mathvariant=\"normal\">M</mi><mi mathvariant=\"normal\">S</mi></mrow><mi>i</mi></msub><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">}</mo><mtext> </mtext><mo>≤</mo><mtext> </mtext><mfrac><mn>39</mn><mn>40</mn></mfrac><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\frac{3}{4}+\\frac{3}{3836}\\ \\le\\ \\alpha_{\\mathrm{MMS}}^* := \\sup\\bigl\\{\\alpha : \\forall\\,(N,M,\\{v_i\\}),\\ \\exists\\,X,\\ v_i(X_i)\\ge \\alpha\\,\\mathrm{MMS}_i\\bigr\\}\\ \\le\\ \\frac{39}{40}.</annotation></semantics></math>",
+    "meaning": "Determine the exact universal additive MMS approximation constant α_MMS^* in [3/4 + 3/3836, 39/40]: in particular, can universal existence strictly exceed 4/5, or do large-n adversarial constructions push the upper bound strictly below 39/40? In addition, determine the tight competitive ratio for approximate MMS and PROP1 in online fair division under random-order arrivals and unreliable predictions.",
+    "page": 3,
+    "paper": "feigesapirmms",
+    "progress": [
+      {
+        "id": "FRL-683-E1",
+        "note": "Constructs a three-agent nine-item additive instance in which no allocation guarantees more than 39/40 of every agent's MMS, anchoring the universal upper bound.",
+        "page": 3,
+        "paper": "feigesapirmms",
+        "where": "Section 1, Theorem 1, p. 3, and Section 6, Discussion, p. 33"
+      },
+      {
+        "id": "FRL-683-E2",
+        "note": "Breaks the five-year 3/4 barrier by proving universal existence of (3/4 + 3/3836)-MMS allocations for all additive instances.",
+        "page": 10,
+        "paper": "akramigargmms",
+        "where": "Section 1, p. 2, and Section 3, Theorems 1–2, pp. 10–11"
+      },
+      {
+        "id": "FRL-683-E3",
+        "note": "Establishes online fair-division approximation bounds and impossibility limits for proportionality notions under irrevocable sequential arrivals.",
+        "page": 10,
+        "paper": "chooonlineprop",
+        "where": "Section 1, p. 2, Theorem 9, p. 7, and Section 6, Conclusion, p. 10"
+      },
+      {
+        "id": "FRL-683-E4",
+        "note": "Determines the exact worst-case MMS ratio implied by EFX and PMMS as 10/17, showing that local envy-freeness alone cannot bridge the gap above 3/4.",
+        "page": 10,
+        "paper": "qinefxmms",
+        "where": "Abstract, p. 1, and Section 6, Theorem 6.1, p. 10"
+      },
+      {
+        "id": "FRL-683-E5",
+        "note": "Establishes improved asymptotic 1 − Ω((log n)^{-2}) and constant impossibility bounds for MMS allocations of goods and chores.",
+        "page": 5,
+        "paper": "ezragarbuzmms",
+        "where": "Abstract, p. 1, and Section 2, Theorems 1–4, p. 5"
+      },
+      {
+        "id": "FRL-683-E6",
+        "note": "Characterizes smoothness–robustness trade-offs for online fair division with unreliable predictions while leaving optimal bounds under exact consistency and broader fairness benchmarks open.",
+        "page": 38,
+        "paper": "chenonlinefair",
+        "where": "Section 3, Theorem 3.1, p. 6, and Section 5, Conclusion, p. 38"
+      }
+    ],
+    "related": [
+      "FRL-667",
+      "FRL-672",
+      "FRL-681"
+    ],
+    "revision": 1,
+    "setup": "For n agents with nonnegative additive valuations v_1, …, v_n over m indivisible goods M, the maximin share of agent i is MMS_i(n, M) = max_{(B_1,…,B_n)} min_{1 ≤ k ≤ n} v_i(B_k) over all n-partitions of M. Define the universal constant α_MMS^* as the supremum of α in [0, 1] such that every additive instance admits a complete partition (X_1, …, X_n) with v_i(X_i) ≥ α · MMS_i for all i. In online fair division, items arrive sequentially in adversarial or random order and are allocated irrevocably upon arrival.",
+    "status": "Open question",
+    "tex": "\\frac{3}{4}+\\frac{3}{3836}\\ \\le\\ \\alpha_{\\mathrm{MMS}}^* := \\sup\\bigl\\{\\alpha : \\forall\\,(N,M,\\{v_i\\}),\\ \\exists\\,X,\\ v_i(X_i)\\ge \\alpha\\,\\mathrm{MMS}_i\\bigr\\}\\ \\le\\ \\frac{39}{40}.",
+    "title": "What is the exact universal additive maximin share (MMS) approximation constant in [3/4 + 3/3836, 39/40] and its tight online competitive ratio?",
+    "topic": "Planning",
+    "where": "Section 1, Theorem 1, p. 3, and Section 6, Discussion, p. 33",
+    "year": 2021
+  },
+  "source_versions": {
+    "akramigargmms": "2023-07-14",
+    "chenonlinefair": "2026-12-16",
+    "chooonlineprop": "2025-08-05",
+    "ezragarbuzmms": "2026-09-14",
+    "feigesapirmms": "2021-04-11",
+    "qinefxmms": "2026-08-31"
+  },
+  "sources": {
+    "akramigargmms": {
+      "authors": [
+        "Hannaneh Akrami",
+        "Jugal Garg"
+      ],
+      "edition": "arXiv 2307.07304v1",
+      "pages": 32,
+      "sha256": "a1a499d04c6757f753cebaa4d5b0a8709fcfacac2f9277e2e28a85449016b187",
+      "title": "Breaking the 3/4 Barrier for Approximate Maximin Share",
+      "url": "https://arxiv.org/pdf/2307.07304v1",
+      "year": 2023
+    },
+    "chenonlinefair": {
+      "authors": [
+        "Tianqi Chen"
+      ],
+      "edition": "arXiv 2612.26547v1",
+      "pages": 40,
+      "sha256": "ff54aadebae891a1a8e29e41d83c03b812cd5a37bc4bff8c6dee040e0100d10d",
+      "title": "Online Fair Division with Unreliable Predictions",
+      "url": "https://arxiv.org/pdf/2612.26547v1",
+      "year": 2026
+    },
+    "chooonlineprop": {
+      "authors": [
+        "Davin Choo",
+        "Winston Fu",
+        "Derek Khu",
+        "Tzeh Yuan Neoh",
+        "Tze-Yang Poon",
+        "Nicholas Teh"
+      ],
+      "edition": "arXiv 2508.03253v1",
+      "pages": 32,
+      "sha256": "13c47918af11fddc42375b7ef38f1af90ded978d1793c65e5f730ece6083047f",
+      "title": "Approximate Proportionality in Online Fair Division",
+      "url": "https://arxiv.org/pdf/2508.03253v1",
+      "year": 2025
+    },
+    "ezragarbuzmms": {
+      "authors": [
+        "Tomer Ezra",
+        "Tamar Garbuz"
+      ],
+      "edition": "arXiv 2609.15085v1",
+      "pages": 17,
+      "sha256": "d930b1f2698c1581e708463f374a469f40eb37af147815138bb29e3d5d706ea2",
+      "title": "Improved Impossibility Bounds for Maximin Share Allocations",
+      "url": "https://arxiv.org/pdf/2609.15085v1",
+      "year": 2026
+    },
+    "feigesapirmms": {
+      "authors": [
+        "Uriel Feige",
+        "Ariel Sapir",
+        "Laliv Tauber"
+      ],
+      "edition": "arXiv 2104.04977v1",
+      "pages": 36,
+      "sha256": "88af9a52157d42c322af167bdd64f8d165b05cdbc121781e082b0f842c973c59",
+      "title": "A tight negative example for MMS fair allocations",
+      "url": "https://arxiv.org/pdf/2104.04977v1",
+      "year": 2021
+    },
+    "qinefxmms": {
+      "authors": [
+        "Qinghua Qin"
+      ],
+      "edition": "arXiv 2608.30267v1",
+      "pages": 12,
+      "sha256": "2fec380518272c42ece651c45204796a02eb0e758e779cf39fbdf0c1ff4834f2",
+      "title": "The Exact MMS Guarantees of EFX and PMMS",
+      "url": "https://arxiv.org/pdf/2608.30267v1",
+      "year": 2026
+    }
+  }
+}
