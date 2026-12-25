@@ -1,0 +1,99 @@
+{
+  "edition": "2026.32",
+  "posed": "2021-02-03",
+  "question": {
+    "boundary": "Query-efficient planners with exponential-in-d runtime (TensorPlan), polynomial-time planners requiring stronger linear Bellman completeness or deterministic transitions and rewards, or hardness proofs for growing action count A or partial q^π-realizability do not settle constant-action v*-realizability runtime.",
+    "id": "FRL-762",
+    "lead": "Under linear Bellman completeness with constant actions A = O(1), online RL is solvable in polynomial time, whereas under the weaker assumption of linear v*-realizability TensorPlan achieves polynomial simulator queries at exponential runtime in d. Whether local-access planning under linear v*-realizability at A = O(1) is polynomial-time tractable or computationally hard remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mo>∏</mo><mrow><mi>a</mi><mo>∈</mo><mo stretchy=\"false\">[</mo><mi>A</mi><mo stretchy=\"false\">]</mo></mrow></munder><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi>φ</mi><mo stretchy=\"false\">(</mo><mi>s</mi><msup><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">⊤</mi></msup><mi>θ</mi><mo>−</mo><mover accent=\"true\"><mi>r</mi><mo stretchy=\"true\">^</mo></mover><mo stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mo>−</mo><msub><mover accent=\"true\"><mi>P</mi><mo stretchy=\"true\">^</mo></mover><mrow><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi></mrow></msub><mi mathvariant=\"normal\">Φ</mi><mi>θ</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo>≈</mo><mn>0</mn><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mrow><mi mathvariant=\"normal\">Q</mi><mi mathvariant=\"normal\">u</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">s</mi></mrow><mo separator=\"true\">,</mo><mtext> </mtext><mrow><mi mathvariant=\"normal\">T</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">e</mi></mrow><mo>≤</mo><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>H</mi><mo separator=\"true\">,</mo><mi>B</mi><mo separator=\"true\">,</mo><msup><mi>δ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy=\"false\">)</mo><mtext> for </mtext><mi>A</mi><mo>=</mo><mn>2.</mn></mrow><annotation encoding=\"application/x-tex\">\\prod_{a\\in [A]}\\bigl(\\varphi(s)^{\\top}\\theta-\\widehat{r}(s,a)-\\widehat{P}_{s,a}\\Phi\\theta\\bigr)\\approx 0,\\qquad \\mathrm{Queries},\\,\\mathrm{Time}\\le\\mathrm{poly}(d,H,B,\\delta^{-1})\\ \\text{for }A=2.</annotation></semantics></math>",
+    "meaning": "For constant action count A = O(1) (specifically A = 2), does there exist a δ-sound local-access planner for linearly v*-realizable MDPs whose query complexity and computational runtime are both bounded by poly(d, H, B, δ^(−1))—or does a computational hardness barrier (NP, SQ, or cryptographic) separate linear v*-realizability from linear Bellman completeness even at A = 2?",
+    "page": 13,
+    "paper": "tensorfirst",
+    "progress": [
+      {
+        "id": "FRL-762-E1",
+        "note": "Introduces TensorPlan achieving poly((d H / δ)^A, B) simulator queries under linear v*-realizability with exponential-in-d runtime, explicitly posing computational tractability as the first open problem.",
+        "page": 13,
+        "paper": "tensorfirst",
+        "where": "Abstract, p. 1, Theorems 4.2 and 4.5, and Section 6, p. 13"
+      },
+      {
+        "id": "FRL-762-E2",
+        "note": "Tightens the few-actions lower bound to A = Ω(d^(1/4) ∧ H^(1/2)) and extends TensorPlan's query guarantees without resolving computational efficiency at constant A.",
+        "page": 5,
+        "paper": "planfinal",
+        "where": "Theorems 1.1–1.2, p. 3, and Section 2, pp. 5–6"
+      },
+      {
+        "id": "FRL-762-E3",
+        "note": "Proves (H d A ε^(−1))^{O(A)} sample and runtime efficiency for online RL under linear Bellman completeness with constant actions, sharpening the computational contrast with v*-realizability alone.",
+        "page": 4,
+        "paper": "golowichmoitra",
+        "where": "Theorem 1.1, p. 4"
+      }
+    ],
+    "related": [
+      "FRL-037",
+      "FRL-191",
+      "FRL-614",
+      "FRL-624",
+      "FRL-763"
+    ],
+    "revision": 1,
+    "setup": "Consider fixed-horizon-H MDPs with local simulator access, constant finite action set [A] (in particular A = 2), state features φ : S → ℝ^d with ‖φ(s)‖_2 ≤ 1, and linear optimal state-value realizability v*_M(s) = φ(s)^T θ* for some unknown θ* in ℝ^d with ‖θ*‖_2 ≤ B. TensorPlan attains poly((d H / δ)^A, B) simulator queries by optimizing φ(s_0)^T θ over a non-convex degree-A algebraic variety of multilinear Bellman-consistency constraints.",
+    "status": "Open question",
+    "tex": "\\prod_{a\\in [A]}\\bigl(\\varphi(s)^{\\top}\\theta-\\widehat{r}(s,a)-\\widehat{P}_{s,a}\\Phi\\theta\\bigr)\\approx 0,\\qquad \\mathrm{Queries},\\,\\mathrm{Time}\\le\\mathrm{poly}(d,H,B,\\delta^{-1})\\ \\text{for }A=2.",
+    "title": "Does local-access planning under linear v*-realizability with a constant number of actions A = O(1) admit a polynomial-time algorithm?",
+    "topic": "Planning",
+    "where": "Abstract, p. 1, and Section 6, p. 13",
+    "year": 2021
+  },
+  "source_versions": {
+    "golowichmoitra": "2024-06-18",
+    "planfinal": "2022-03",
+    "tensorfirst": "2021-02-03"
+  },
+  "sources": {
+    "golowichmoitra": {
+      "authors": [
+        "Noah Golowich",
+        "Ankur Moitra"
+      ],
+      "edition": "arXiv 2406.11640v2",
+      "pages": 45,
+      "sha256": "1ae97b8bbd3de4c72a2a20a182fa1d36b88f2d001e772e6c2c7136dade5eef09",
+      "title": "Linear Bellman Completeness Suffices for Efficient Online Reinforcement Learning with Few Actions",
+      "url": "https://arxiv.org/pdf/2406.11640v2",
+      "year": 2024
+    },
+    "planfinal": {
+      "authors": [
+        "Gellért Weisz",
+        "Csaba Szepesvári",
+        "András György"
+      ],
+      "edition": "ALT 2022 · PMLR 167",
+      "pages": 41,
+      "sha256": "58d150b46150bc5cbda8a8dd34036ed4bd6f9f8d54ef32d40f2a884151e5ae57",
+      "title": "TensorPlan and the Few Actions Lower Bound for Planning in MDPs under Linear Realizability of Optimal Value Functions",
+      "url": "https://proceedings.mlr.press/v167/weisz22a/weisz22a.pdf",
+      "year": 2022
+    },
+    "tensorfirst": {
+      "authors": [
+        "Gellért Weisz",
+        "Philip Amortila",
+        "Barnabás Janzer",
+        "Yasin Abbasi-Yadkori",
+        "Nan Jiang",
+        "Csaba Szepesvári"
+      ],
+      "edition": "arXiv 2102.02049v1",
+      "pages": 22,
+      "sha256": "e83ff62b5986b16fc7285c20d049f52ae630c79a29bb9b6dcbc2c0796d55e010",
+      "title": "On Query-efficient Planning in MDPs under Linear Realizability of the Optimal State-value Function",
+      "url": "https://arxiv.org/pdf/2102.02049v1",
+      "year": 2021
+    }
+  }
+}

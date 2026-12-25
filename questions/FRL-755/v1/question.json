@@ -1,0 +1,109 @@
+{
+  "edition": "2026.32",
+  "posed": "2024-05-23",
+  "question": {
+    "boundary": "Unconstrained social choice theorems over all rankings L(C) (such as Young's characterization of Kemeny), rules that drop at least one of PO, PMC, or Separability (LCPO, Linear Kemeny, Linear Kemeny subject to PO, Leximax Plurality), or dataset-balance sufficient conditions do not resolve general axiomatic compatibility.",
+    "id": "FRL-755",
+    "lead": "Standard Bradley–Terry RLHF violates both Pareto optimality (PO) and pairwise majority consistency (PMC), and every linear rank aggregation rule constructed so far sacrifices at least one of PO, PMC, or ranking separability. Whether an Arrow/Young-style impossibility governs linear social choice—or a rule satisfies all three axioms—remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><mtext> </mtext><mi>f</mi><mo>:</mo><munder><mo>⋃</mo><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></munder><mi mathvariant=\"script\">F</mi><mo stretchy=\"false\">(</mo><mi>φ</mi><msup><mo stretchy=\"false\">)</mo><mi>n</mi></msup><mo>→</mo><mi mathvariant=\"script\">F</mi><mo stretchy=\"false\">(</mo><mi>φ</mi><mo stretchy=\"false\">)</mo><mtext> s.t. </mtext><mi>f</mi><mo>⊨</mo><mo stretchy=\"false\">(</mo><mrow><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">O</mi></mrow><mo>∧</mo><mrow><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">M</mi><mi mathvariant=\"normal\">C</mi></mrow><mo>∧</mo><mrow><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">b</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">)</mo><mtext> </mtext><mi mathvariant=\"normal\">∀</mi><mi>d</mi><mo>≥</mo><mn>2</mn><mo separator=\"true\">,</mo><mtext> </mtext><mi>φ</mi><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\exists\\,f:\\bigcup_{n\\ge 1}\\mathcal{F}(\\varphi)^n\\to\\mathcal{F}(\\varphi)\\ \\text{s.t.}\\ f\\models(\\mathrm{PO}\\wedge\\mathrm{PMC}\\wedge\\mathrm{Separability})\\ \\forall d\\ge 2,\\ \\varphi.</annotation></semantics></math>",
+    "meaning": "Does there exist a linear rank aggregation rule f over F(φ) satisfying PO, PMC, and Ranking Separability simultaneously for all dimensions d ≥ 2 and embeddings φ (and likewise replacing PMC with Majority Consistency, or restricting to polynomial-time rules), or is there an impossibility theorem forbidding their combination?",
+    "page": 9,
+    "paper": "geaxioms",
+    "progress": [
+      {
+        "id": "FRL-755-E1",
+        "note": "Proves that standard Bradley–Terry preference learning under heterogeneous voters implicitly aggregates utilities via Borda count, violating Condorcet and pairwise majority consistency.",
+        "page": 4,
+        "paper": "siththaranjandpl",
+        "where": "Section 3, Theorem 3.1, pp. 4–6"
+      },
+      {
+        "id": "FRL-755-E2",
+        "note": "Frames axiomatic social choice as a foundational design framework for aggregating diverse human preferences in AI alignment.",
+        "page": 3,
+        "paper": "conitzersocial",
+        "where": "Sections 3–4, pp. 3–7"
+      },
+      {
+        "id": "FRL-755-E3",
+        "note": "Introduces linear social choice for RLHF, proves BTL and C1 rules fail PO, shows LCPO fails Separability while Linear Kemeny fails PO, and poses the joint compatibility of PO, PMC, and Separability as open.",
+        "page": 9,
+        "paper": "geaxioms",
+        "where": "Theorems 3.1–3.7 and 4.3, pp. 4–8, Section 5, pp. 9–10, and Appendix C, pp. 18–21"
+      }
+    ],
+    "related": [
+      "FRL-296",
+      "FRL-590",
+      "FRL-756",
+      "FRL-758"
+    ],
+    "revision": 1,
+    "setup": "Let C be a finite set of m alternatives with feature map φ : C → ℝ^d, and let F(φ) ⊆ L(C) be the set of strict rankings linearly realizable as r_θ(c) = θ^T φ(c). A linear rank aggregation rule f maps finite voter profiles π = (σ_1, ..., σ_n) in F(φ)^n to a feasible ranking f(π) in F(φ). Consider Pareto Optimality (unanimous a ≻ b implies a ≻_{f(π)} b), Pairwise Majority Consistency (a feasible majority ranking σ* is always output), and Ranking Separability (f(π_1) = f(π_2) = σ implies f(π_1 + π_2) = σ).",
+    "status": "Open question",
+    "tex": "\\exists\\,f:\\bigcup_{n\\ge 1}\\mathcal{F}(\\varphi)^n\\to\\mathcal{F}(\\varphi)\\ \\text{s.t.}\\ f\\models(\\mathrm{PO}\\wedge\\mathrm{PMC}\\wedge\\mathrm{Separability})\\ \\forall d\\ge 2,\\ \\varphi.",
+    "title": "Are Pareto optimality, pairwise majority consistency, and ranking separability simultaneously achievable by a linear social choice rule for RLHF?",
+    "topic": "Learning theory",
+    "where": "Section 5, pp. 9–10, and Appendix C, Theorems C.2–C.6, pp. 18–21",
+    "year": 2024
+  },
+  "source_versions": {
+    "conitzersocial": "2024-06-04",
+    "geaxioms": "2024-11-07",
+    "siththaranjandpl": "2024-04-17"
+  },
+  "sources": {
+    "conitzersocial": {
+      "authors": [
+        "Vincent Conitzer",
+        "Rachel Freedman",
+        "Jobst Heitzig",
+        "Wesley H. Holliday",
+        "Bob M. Jacobs",
+        "Nathan Lambert",
+        "Milan Mossé",
+        "Eric Pacuit",
+        "Stuart Russell",
+        "Hailey Schoelkopf",
+        "Emanuel Tewolde",
+        "William S. Zwicker"
+      ],
+      "edition": "ICML 2024 · arXiv 2404.10271v2",
+      "pages": 15,
+      "sha256": "2fffb4b4e94e13b1074f226c9427c3ac0e378fc85bae8c137b74f3fdf66802cb",
+      "title": "Social Choice Should Guide AI Alignment in Dealing with Diverse Human Feedback",
+      "url": "https://arxiv.org/pdf/2404.10271v2",
+      "year": 2024
+    },
+    "geaxioms": {
+      "authors": [
+        "Luise Ge",
+        "Daniel Halpern",
+        "Evi Micha",
+        "Ariel D. Procaccia",
+        "Itai Shapira",
+        "Yevgeniy Vorobeychik",
+        "Junlin Wu"
+      ],
+      "edition": "NeurIPS 2024 · arXiv 2405.14758v2",
+      "pages": 21,
+      "sha256": "325f53e4a98cefd726d7687a16fdd2fc3395d725d4dabafdc9ef34f8f4b9e3d0",
+      "title": "Axioms for AI Alignment from Human Feedback",
+      "url": "https://arxiv.org/pdf/2405.14758v2",
+      "year": 2024
+    },
+    "siththaranjandpl": {
+      "authors": [
+        "Anand Siththaranjan",
+        "Cassidy Laidlaw",
+        "Dylan Hadfield-Menell"
+      ],
+      "edition": "ICLR 2024 · arXiv 2312.08358v2",
+      "pages": 26,
+      "sha256": "4b7df21ac6993a6fcffdf3611e5d43f3296d18991a62afcf63dba6b3de3f3a72",
+      "title": "Distributional Preference Learning: Understanding and Accounting for Hidden Context in RLHF",
+      "url": "https://arxiv.org/pdf/2312.08358v2",
+      "year": 2024
+    }
+  }
+}

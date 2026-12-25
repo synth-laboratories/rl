@@ -1,0 +1,127 @@
+{
+  "edition": "2026.32",
+  "posed": "2025-03-03",
+  "question": {
+    "boundary": "Coverage-only separations between offline DPO and online RLHF, linear-feature deterministic-MDP comparisons without nonlinear generation–verification gaps, or purely empirical global-vs-local RM observations do not establish a general minimax separation theory.",
+    "id": "FRL-759",
+    "lead": "Despite the exact KL-regularized bijection between rewards and soft-Q policies, explicit global reward modeling plus online RL empirically and structurally beats Direct Preference Optimization whenever verification is simpler than multi-step generation—and even achieves higher in-distribution validation likelihood under shared backbones. A sharp minimax separation for general function classes and stochastic MDPs remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mfrac><msub><mi mathvariant=\"script\">R</mi><mrow><mi mathvariant=\"normal\">D</mi><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">O</mi></mrow></msub><msub><mi mathvariant=\"script\">R</mi><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">L</mi><mi mathvariant=\"normal\">H</mi><mi mathvariant=\"normal\">F</mi></mrow></msub></mfrac><mo>≥</mo><mi mathvariant=\"normal\">Ω</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msqrt><mrow><mrow><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">p</mi></mrow><mo stretchy=\"false\">(</mo><msubsup><mi mathvariant=\"script\">Q</mi><mi mathvariant=\"script\">R</mi><mo>∗</mo></msubsup><mo separator=\"true\">,</mo><mi>H</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mrow><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">p</mi></mrow><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">R</mi><mo stretchy=\"false\">)</mo></mrow></msqrt><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><mi mathvariant=\"script\">L</mi><mo stretchy=\"false\">(</mo><msub><mover accent=\"true\"><mi>r</mi><mo>^</mo></mover><mi mathvariant=\"normal\">g</mi></msub><mo stretchy=\"false\">)</mo><mo>−</mo><mi mathvariant=\"script\">L</mi><mo stretchy=\"false\">(</mo><msub><mover accent=\"true\"><mi>r</mi><mo>^</mo></mover><mi mathvariant=\"normal\">l</mi></msub><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo><mo>&lt;</mo><mn>0.</mn></mrow><annotation encoding=\"application/x-tex\">\\frac{\\mathcal{R}_{\\mathrm{DPO}}}{\\mathcal{R}_{\\mathrm{RLHF}}}\\ge\\Omega\\bigl(\\sqrt{\\mathrm{comp}(\\mathcal{Q}_{\\mathcal{R}}^*,H)/\\mathrm{comp}(\\mathcal{R})}\\bigr),\\quad \\mathbb{E}[\\mathcal{L}(\\hat{r}_{\\mathrm{g}})-\\mathcal{L}(\\hat{r}_{\\mathrm{l}})]&lt;0.</annotation></semantics></math>",
+    "meaning": "Characterize the sharp minimax statistical separation—in terms of horizon H, the complexity gap between verifier class R and soft-Q generator class Q*_R, approximation error ε_app, and online rounds k—between two-stage explicit RM+RL and single-stage or iterative DPO for nonlinear function approximation and stochastic-transition MDPs, and explain theoretically why global RMs generalize better in-distribution than token-wise local DPO RMs under identical backbones.",
+    "page": 20,
+    "paper": "swamyallroads",
+    "progress": [
+      {
+        "id": "FRL-759-E1",
+        "note": "Compares linear-reward RLHF against log-linear DPO in deterministic occupancy MDPs via dimension and misspecification tradeoffs, explicitly leaving general function approximation and stochastic MDPs open.",
+        "page": 10,
+        "paper": "nikarmdpo",
+        "where": "Theorems 6.1–6.2 and 7.1–7.2, pp. 8–10, and Section 8, p. 10"
+      },
+      {
+        "id": "FRL-759-E2",
+        "note": "Analyzes online implicit-Q* preference optimization in deterministic contextual MDPs while leaving stochastic-transition MDPs open.",
+        "page": 12,
+        "paper": "xiexpo",
+        "where": "Section 4, p. 12"
+      },
+      {
+        "id": "FRL-759-E3",
+        "note": "Separates offline DPO from online RLHF by data coverage while noting that hybrid preference optimization still trails explicit RM+RL due to unexplained RM generalization advantages.",
+        "page": 13,
+        "paper": "songonlinedata",
+        "where": "Section 4, pp. 5–8, and Section 7, p. 13"
+      },
+      {
+        "id": "FRL-759-E4",
+        "note": "Frames the generation–verification circuit-complexity gap between R and Q*_R and isolates the in-distribution global-vs-local RM likelihood gap, noting its root theoretical cause remains open.",
+        "page": 20,
+        "paper": "swamyallroads",
+        "where": "Section 4, pp. 9–11, and Appendix A.5, pp. 19–20"
+      }
+    ],
+    "related": [
+      "FRL-295",
+      "FRL-500",
+      "FRL-747",
+      "FRL-757"
+    ],
+    "revision": 1,
+    "setup": "Consider a horizon-H autoregressive or stochastic MDP with reference policy π_ref, positive KL temperature β, reward class R, and policy class Π. Under Bradley–Terry preferences with r* in R, optimal KL-regularized policies induce soft-Q functions Q*_r in Q*_R = {Q*_r : r in R}. Given n offline preference pairs D_n, compare two-stage explicit RM+RL (fitting a global trajectory reward r̂ in R then optimizing J_{r̂, β}(π) with online rollouts) against direct or k-round iterative DPO (fitting token-level policies π̂ in Π via contrastive MLE).",
+    "status": "Open question",
+    "tex": "\\frac{\\mathcal{R}_{\\mathrm{DPO}}}{\\mathcal{R}_{\\mathrm{RLHF}}}\\ge\\Omega\\bigl(\\sqrt{\\mathrm{comp}(\\mathcal{Q}_{\\mathcal{R}}^*,H)/\\mathrm{comp}(\\mathcal{R})}\\bigr),\\quad \\mathbb{E}[\\mathcal{L}(\\hat{r}_{\\mathrm{g}})-\\mathcal{L}(\\hat{r}_{\\mathrm{l}})]<0.",
+    "title": "What is the sharp statistical separation between explicit global reward modeling plus RL and Direct Preference Optimization under the generation–verification gap?",
+    "topic": "Learning theory",
+    "where": "Section 4, pp. 9–11, and Appendix A.5, pp. 19–20",
+    "year": 2025
+  },
+  "source_versions": {
+    "nikarmdpo": "2024-06-05",
+    "songonlinedata": "2024-07-16",
+    "swamyallroads": "2025-10-17",
+    "xiexpo": "2024-05-31"
+  },
+  "sources": {
+    "nikarmdpo": {
+      "authors": [
+        "Andi Nika",
+        "Debmalya Mandal",
+        "Parameswaran Kamalaruban",
+        "Georgios Tzannetos",
+        "Goran Radanović",
+        "Adish Singla"
+      ],
+      "edition": "ICML 2024 · arXiv 2403.01857v2",
+      "pages": 42,
+      "sha256": "d6e4f0ac9d1995c457b4d29c28fc67746ff0e51da5c1042125371af1e2cffd44",
+      "title": "Reward Model Learning vs. Direct Policy Optimization: A Comparative Analysis of Learning from Human Preferences",
+      "url": "https://arxiv.org/pdf/2403.01857v2",
+      "year": 2024
+    },
+    "songonlinedata": {
+      "authors": [
+        "Yuda Song",
+        "Gokul Swamy",
+        "Aarti Singh",
+        "J. Andrew Bagnell",
+        "Wen Sun"
+      ],
+      "edition": "NeurIPS 2024 · arXiv 2406.01462v2",
+      "pages": 24,
+      "sha256": "8b9f9e3f83c07ab9b32ad6cd34f4499a22bc3ca77dbfaa308e576202505cd7ba",
+      "title": "The Importance of Online Data in Understanding Preference Fine-tuning via Coverage",
+      "url": "https://arxiv.org/pdf/2406.01462v2",
+      "year": 2024
+    },
+    "swamyallroads": {
+      "authors": [
+        "Gokul Swamy",
+        "Sanjiban Choudhury",
+        "Wen Sun",
+        "Zhiwei Steven Wu",
+        "J. Andrew Bagnell"
+      ],
+      "edition": "arXiv 2503.01067v2",
+      "pages": 27,
+      "sha256": "0ed35750ba34e00d65bdfec5187f16db740c986077aa9f679bb7a2332143ff85",
+      "title": "All Roads Lead to Likelihood: The Value of Reinforcement Learning in Fine-Tuning",
+      "url": "https://arxiv.org/pdf/2503.01067v2",
+      "year": 2025
+    },
+    "xiexpo": {
+      "authors": [
+        "Tengyang Xie",
+        "Dylan J. Foster",
+        "Akshay Krishnamurthy",
+        "Corby Rosset",
+        "Ahmed Awadallah",
+        "Alexander Rakhlin"
+      ],
+      "edition": "arXiv 2405.21046v1",
+      "pages": 36,
+      "sha256": "945ff154032d61ea93c89957710f3da9abf06e4328f83cc09dfdd02a09591b5f",
+      "title": "Exploratory Preference Optimization: Harnessing Implicit Q*-Approximation for Sample-Efficient RLHF",
+      "url": "https://arxiv.org/pdf/2405.21046v1",
+      "year": 2024
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "edition": "2026.32",
+  "posed": "2023-12-13",
+  "question": {
+    "boundary": "Multi-party RLHF guarantees requiring observed annotator party labels Z_i, generic identifiability results requiring k-wise rankings (k ≥ 3) or repeated queries per identified user, or EM heuristics without identifiability and minimax rates do not resolve the problem.",
+    "id": "FRL-758",
+    "lead": "Under hidden annotator context, standard scalar RLHF implicitly aggregates utilities via Borda count, whereas Distributional Preference Learning attempts to recover full utility distributions and multi-party RLHF optimizes collective welfare only when party identities are observed. Necessary and sufficient identifiability conditions from pairwise data and minimax unobserved-group welfare complexity remain open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>P</mi><mrow><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">x</mi></mrow></msub><mo stretchy=\"false\">(</mo><msub><mi>a</mi><mn>1</mn></msub><mo>≻</mo><msub><mi>a</mi><mn>2</mn></msub><mo>∣</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msub><mi mathvariant=\"double-struck\">E</mi><mi>Z</mi></msub><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">[</mo><mi>σ</mi><mo stretchy=\"false\">(</mo><mi>u</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo separator=\"true\">,</mo><msub><mi>a</mi><mn>1</mn></msub><mo separator=\"true\">,</mo><mi>Z</mi><mo stretchy=\"false\">)</mo><mo>−</mo><mi>u</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo separator=\"true\">,</mo><msub><mi>a</mi><mn>2</mn></msub><mo separator=\"true\">,</mo><mi>Z</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">]</mo><mtext> </mtext><mo>⟹</mo><mtext> </mtext><mi mathvariant=\"script\">D</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo separator=\"true\">,</mo><mo>⋅</mo><mo stretchy=\"false\">)</mo><mtext> identifiable</mtext><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi mathvariant=\"normal\">Δ</mi><msub><mi>W</mi><mrow><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">W</mi></mrow></msub><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>π</mi><mo>^</mo></mover><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">P_{\\mathrm{mix}}(a_1\\succ a_2\\mid x)=\\mathbb{E}_Z\\bigl[\\sigma(u(x,a_1,Z)-u(x,a_2,Z))\\bigr]\\ \\Longrightarrow\\ \\mathcal{D}(x,\\cdot)\\text{ identifiable},\\quad \\Delta W_{\\mathrm{SW}}(\\hat{\\pi}).</annotation></semantics></math>",
+    "meaning": "First, what necessary and sufficient conditions ensure the latent utility distribution D(x, ·) is uniquely identifiable (up to shift/permutation) and consistently estimable in Wasserstein or TV distance from single-pair unlabeled binary comparisons without repeated user IDs? Second, what is the minimax finite-sample complexity of maximizing Egalitarian or Nash social welfare W_SW(π) when party membership Z_i is unobserved or overlapping?",
+    "page": 12,
+    "paper": "siththaranjandpl",
+    "progress": [
+      {
+        "id": "FRL-758-E1",
+        "note": "Proves standard BTL preference learning performs Borda aggregation under hidden context, proposes Distributional Preference Learning, and explicitly leaves theoretical identifiability and estimation guarantees for D(x, a) open.",
+        "page": 12,
+        "paper": "siththaranjandpl",
+        "where": "Theorem 3.1, p. 5, Section 4, pp. 6–9, and Section 6, p. 12"
+      },
+      {
+        "id": "FRL-758-E2",
+        "note": "Proves single-reward alignment impossibility under diverse subpopulations and proposes EM-based MaxMin-RLHF without latent-mixture identifiability or minimax sample complexity bounds.",
+        "page": 5,
+        "paper": "chakrabortymaxmin",
+        "where": "Sections 3–4, pp. 3–7"
+      },
+      {
+        "id": "FRL-758-E3",
+        "note": "Establishes finite-sample Nash, Utilitarian, and Egalitarian welfare bounds for multi-party offline RLHF when party identities are observed, explicitly posing latent and overlapping party membership as open.",
+        "page": 23,
+        "paper": "zhongpluralistic",
+        "where": "Theorems 3.4–3.8, pp. 8–12, and Section 7, p. 23"
+      }
+    ],
+    "related": [
+      "FRL-518",
+      "FRL-552",
+      "FRL-587",
+      "FRL-755"
+    ],
+    "revision": 1,
+    "setup": "Each annotator carries an unobserved hidden context Z ~ P_Z with utility u(x, a, Z). Unlabeled binary comparisons (x_i, a_i^1, a_i^2, y_i) follow the mixture Bradley–Terry law P_mix(a_1 ≻ a_2 | x) = E_{Z ~ P_Z}[σ(u(x, a_1, Z) − u(x, a_2, Z))], inducing marginal utility distribution D(x, a) = Law(u(x, a, Z)). For K latent parties P_Z = ∑_{k=1}^K w_k δ_k with rewards r_k, let W_SW(π) be Egalitarian (min_k J_k(π)) or Nash social welfare (∏_k J_k(π)^{w_k}).",
+    "status": "Open question",
+    "tex": "P_{\\mathrm{mix}}(a_1\\succ a_2\\mid x)=\\mathbb{E}_Z\\bigl[\\sigma(u(x,a_1,Z)-u(x,a_2,Z))\\bigr]\\ \\Longrightarrow\\ \\mathcal{D}(x,\\cdot)\\text{ identifiable},\\quad \\Delta W_{\\mathrm{SW}}(\\hat{\\pi}).",
+    "title": "When are latent utility distributions identifiable from pairwise comparisons under hidden context, and what is the minimax sample complexity of unobserved-group pluralistic RLHF?",
+    "topic": "Learning theory",
+    "where": "Section 6, p. 12, and Sections 3–4, pp. 4–9",
+    "year": 2023
+  },
+  "source_versions": {
+    "chakrabortymaxmin": "2024-12-26",
+    "siththaranjandpl": "2024-04-17",
+    "zhongpluralistic": "2026-09-07"
+  },
+  "sources": {
+    "chakrabortymaxmin": {
+      "authors": [
+        "Souradip Chakraborty",
+        "Jiahao Qiu",
+        "Hui Yuan",
+        "Alec Koppel",
+        "Dinesh Manocha",
+        "Furong Huang",
+        "Amrit Singh Bedi",
+        "Mengdi Wang"
+      ],
+      "edition": "ICML 2024 · arXiv 2402.08925v2",
+      "pages": 20,
+      "sha256": "b0f076498b91887eb161b3e8817b51de21f97d71e20d09368fa22b819365cc67",
+      "title": "MaxMin-RLHF: Alignment with Diverse Human Preferences",
+      "url": "https://arxiv.org/pdf/2402.08925v2",
+      "year": 2024
+    },
+    "siththaranjandpl": {
+      "authors": [
+        "Anand Siththaranjan",
+        "Cassidy Laidlaw",
+        "Dylan Hadfield-Menell"
+      ],
+      "edition": "ICLR 2024 · arXiv 2312.08358v2",
+      "pages": 26,
+      "sha256": "4b7df21ac6993a6fcffdf3611e5d43f3296d18991a62afcf63dba6b3de3f3a72",
+      "title": "Distributional Preference Learning: Understanding and Accounting for Hidden Context in RLHF",
+      "url": "https://arxiv.org/pdf/2312.08358v2",
+      "year": 2024
+    },
+    "zhongpluralistic": {
+      "authors": [
+        "Huiying Zhong",
+        "Tianwei Gao",
+        "Zhiwei Steven Wu",
+        "Linjun Zhang",
+        "Weijie J. Su",
+        "Zhun Deng"
+      ],
+      "edition": "arXiv 2403.05006v2",
+      "pages": 59,
+      "sha256": "0731194e9678b194458eb4a3bc23e529d541ddb3c3f690ede366ddd5d44104e3",
+      "title": "Provable Pluralistic Alignment: Multi-Party RLHF under Offline Human Feedback",
+      "url": "https://arxiv.org/pdf/2403.05006v2",
+      "year": 2026
+    }
+  }
+}

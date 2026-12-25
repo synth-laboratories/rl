@@ -1,0 +1,102 @@
+{
+  "edition": "2026.32",
+  "posed": "2026-12-17",
+  "question": {
+    "boundary": "Population-gradient analyses restricted to symmetric equality tasks in factorized tabular selectors, upper bounds assuming no signal cancellation, or supervised Boolean leap-complexity bounds without terminal RL credit assignment do not resolve these questions.",
+    "id": "FRL-753",
+    "lead": "In compositional Reinforcement Learning with Verifiable Rewards, outcome statistics fail to predict learning speed, while population policy-gradient flow on factorized equality tasks has exact minimax adaptive curriculum time Θ(d^k). Proving matching minimax lower bounds for general cancelling verifiers, shared neural representations, and finite-sample stochastic REINFORCE/GRPO remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi>u</mi><mo stretchy=\"false\">(</mo><mo>⋅</mo><mo stretchy=\"false\">)</mo><mo>∈</mo><msub><mi mathvariant=\"script\">U</mi><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">d</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">t</mi></mrow></msub></mrow></munder><msub><mi>T</mi><mrow><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">G</mi></mrow></msub><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi mathvariant=\"script\">T</mi><mo separator=\"true\">,</mo><mo stretchy=\"false\">{</mo><msub><mi>v</mi><mi>τ</mi></msub><mo stretchy=\"false\">}</mo><mo separator=\"true\">,</mo><mi>u</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo>=</mo><mi mathvariant=\"normal\">Θ</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msup><mi>d</mi><mrow><msubsup><mi>k</mi><mrow><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">f</mi><mi mathvariant=\"normal\">f</mi></mrow><mo>∗</mo></msubsup><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">T</mi><mo separator=\"true\">,</mo><mo stretchy=\"false\">{</mo><msub><mi>v</mi><mi>τ</mi></msub><mo stretchy=\"false\">}</mo><mo stretchy=\"false\">)</mo></mrow></msup><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>N</mi><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">L</mi><mi mathvariant=\"normal\">V</mi><mi mathvariant=\"normal\">R</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>ε</mi><mo separator=\"true\">,</mo><mi>δ</mi><mo separator=\"true\">;</mo><mi mathvariant=\"script\">T</mi><mo separator=\"true\">,</mo><mi>d</mi><mo separator=\"true\">,</mo><msub><mi>k</mi><mrow><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">f</mi><mi mathvariant=\"normal\">f</mi></mrow></msub><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\inf_{u(\\cdot)\\in\\mathcal{U}_{\\mathrm{adapt}}} T_{\\mathrm{PG}}\\bigl(\\mathcal{T},\\{v_{\\tau}\\},u\\bigr)=\\Theta\\bigl(d^{k_{\\mathrm{eff}}^*(\\mathcal{T},\\{v_{\\tau}\\})}\\bigr),\\qquad N_{\\mathrm{RLVR}}(\\varepsilon,\\delta;\\mathcal{T},d,k_{\\mathrm{eff}}).</annotation></semantics></math>",
+    "meaning": "First, what is the matching minimax lower bound on adaptive curriculum learning time for general (possibly non-monotone or signal-cancelling) verifiers {v_τ} without the no-cancellation assumption? Second, how does the minimax topology characterization extend from factorized tabular selectors to shared neural or Transformer representations π_θ? Third, what is the sharp finite-sample complexity of stochastic finite-batch REINFORCE and GRPO as a function of d and k_eff?",
+    "page": 7,
+    "paper": "chenrlvr",
+    "progress": [
+      {
+        "id": "FRL-753-E1",
+        "note": "Establishes supervised leap complexity and saddle-to-saddle SGD scaling for hierarchical Boolean targets without terminal-reward RLVR credit assignment or adaptive curriculum schedules.",
+        "page": 6,
+        "paper": "abbeleap",
+        "where": "Conjecture 1, p. 6, and Theorems 1–2, pp. 11–13"
+      },
+      {
+        "id": "FRL-753-E2",
+        "note": "Characterizes compositional RLVR learnability via the task-advantage ratio in autoregressive models, without minimax adaptive-curriculum lower bounds for general verifiers.",
+        "page": 5,
+        "paper": "barzilairlvr",
+        "where": "Sections 3–4, pp. 4–8"
+      },
+      {
+        "id": "FRL-753-E3",
+        "note": "Proves the Matched-Outcome Paradox and Θ(d^k) minimax adaptive curriculum time for symmetric equality tasks, explicitly posing general-verifier lower bounds, shared neural representations, and finite-sample REINFORCE/GRPO bounds as open.",
+        "page": 7,
+        "paper": "chenrlvr",
+        "where": "Theorems 2, 7 and 11, pp. 2 and 7, and Section 6, p. 7"
+      }
+    ],
+    "related": [
+      "FRL-175",
+      "FRL-492",
+      "FRL-573",
+      "FRL-594",
+      "FRL-751"
+    ],
+    "revision": 1,
+    "setup": "Consider compositional RLVR over a task family T combining r primitives (each choosing among d candidates), where an order-h task uses a general binary or partial-credit verifier v_τ : {0, 1}^h → [0, 1] with effective leap order k_eff. Under adaptive unit-mass curriculum schedules u(t) in Δ(T), population policy-gradient flow attains minimax time Θ(d^k) for symmetric equality tasks in a factorized tabular selector model and upper bounds via k_eff under a no-cancellation condition.",
+    "status": "Open question",
+    "tex": "\\inf_{u(\\cdot)\\in\\mathcal{U}_{\\mathrm{adapt}}} T_{\\mathrm{PG}}\\bigl(\\mathcal{T},\\{v_{\\tau}\\},u\\bigr)=\\Theta\\bigl(d^{k_{\\mathrm{eff}}^*(\\mathcal{T},\\{v_{\\tau}\\})}\\bigr),\\qquad N_{\\mathrm{RLVR}}(\\varepsilon,\\delta;\\mathcal{T},d,k_{\\mathrm{eff}}).",
+    "title": "What is the minimax adaptive curriculum complexity and finite-sample REINFORCE/GRPO complexity for compositional RLVR under general verifiers and shared representations?",
+    "topic": "Optimization",
+    "where": "Section 6, p. 7, and Theorems 2, 7 and 11, pp. 2 and 7",
+    "year": 2026
+  },
+  "source_versions": {
+    "abbeleap": "2023-08-31",
+    "barzilairlvr": "2026-02-08",
+    "chenrlvr": "2026-12-17"
+  },
+  "sources": {
+    "abbeleap": {
+      "authors": [
+        "Emmanuel Abbe",
+        "Enric Boix-Adserà",
+        "Theodor Misiakiewicz"
+      ],
+      "edition": "COLT 2023 · arXiv 2302.11055v2",
+      "pages": 68,
+      "sha256": "cfcb4250b2a9132e2e6278dbe8aae7777af01c570234581b8a6bd063b1181553",
+      "title": "SGD Learning on Neural Networks: Leap Complexity and Saddle-to-Saddle Dynamics",
+      "url": "https://arxiv.org/pdf/2302.11055v2",
+      "year": 2023
+    },
+    "barzilairlvr": {
+      "authors": [
+        "Daniel Barzilai",
+        "Yotam Wolf",
+        "Ronen Basri"
+      ],
+      "edition": "arXiv 2602.07992v1",
+      "pages": 22,
+      "sha256": "13dd77726f551eaa7cc206786182e9f6fd6e06a019f7c9c1aeed7ebeae5ed9fa",
+      "title": "When Is Compositional Reasoning Learnable from Verifiable Rewards?",
+      "url": "https://arxiv.org/pdf/2602.07992v1",
+      "year": 2026
+    },
+    "chenrlvr": {
+      "authors": [
+        "Guhan Chen",
+        "Zixiong Yu",
+        "Bohan Li",
+        "Hejin Wang",
+        "Songtao Tian",
+        "Yexin Xie",
+        "Peng Yuan",
+        "Xiaojun Meng"
+      ],
+      "edition": "AAAI 2027 · arXiv 2612.28033v1",
+      "pages": 17,
+      "sha256": "bc8668bbcfc9d82a842136b57b748daef69cedfde6ed3301a9a9412a76979a71",
+      "title": "The Matched-Outcome Paradox: Minimax Topologies for Credit Assignment in Verifiable RL",
+      "url": "https://arxiv.org/pdf/2612.28033v1",
+      "year": 2026
+    }
+  }
+}

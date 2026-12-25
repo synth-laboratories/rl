@@ -1,0 +1,118 @@
+{
+  "edition": "2026.32",
+  "posed": "2021-11-21",
+  "question": {
+    "boundary": "Positive trajectory-data results requiring all-policy q^π-realizability, transition-data algorithms requiring stronger pushforward concentrability (BVFT) or density-ratio realizability, or computational-runtime questions under all-policy q^π-realizability do not settle statistical sample complexity under Q*-realizability alone.",
+    "id": "FRL-763",
+    "lead": "Single-step transition datasets require Ω(|S|^(1/3)) samples even under all-policy concentrability and linear q^π-realizability, whereas full-trajectory offline data breaks this barrier under all-policy linear q^π-realizability. Whether full-trajectory offline RL is also statistically tractable under Q*-realizability alone and all-policy concentrability remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msubsup><mi>n</mi><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">j</mi></mrow><mo>∗</mo></msubsup><mo stretchy=\"false\">(</mo><msub><mi mathvariant=\"script\">F</mi><msup><mi>Q</mi><mo>∗</mo></msup></msub><mo separator=\"true\">,</mo><msub><mi>C</mi><mrow><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">c</mi></mrow></msub><mo separator=\"true\">,</mo><mi>H</mi><mo separator=\"true\">,</mo><mi>ε</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi>log</mi><mo>⁡</mo><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"script\">F</mi><mi mathvariant=\"normal\">∣</mi><mtext> (or </mtext><mi>d</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mi>H</mi><mo separator=\"true\">,</mo><msub><mi>C</mi><mrow><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">c</mi></mrow></msub><mo separator=\"true\">,</mo><msup><mi>ε</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mtext> vs. </mtext><mi mathvariant=\"normal\">Ω</mi><mo stretchy=\"false\">(</mo><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">∣</mi><mi>S</mi><mi mathvariant=\"normal\">∣</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mtext> or </mtext><msup><mn>2</mn><mrow><mi mathvariant=\"normal\">Ω</mi><mo stretchy=\"false\">(</mo><mi>d</mi><mo>∧</mo><mi>H</mi><mo stretchy=\"false\">)</mo></mrow></msup><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">n_{\\mathrm{traj}}^*(\\mathcal{F}_{Q^*},C_{\\mathrm{conc}},H,\\varepsilon)=\\mathrm{poly}\\bigl(\\log|\\mathcal{F}|\\text{ (or }d),H,C_{\\mathrm{conc}},\\varepsilon^{-1}\\bigr)\\ \\text{vs.}\\ \\Omega(\\mathrm{poly}(|S|))\\ \\text{or}\\ 2^{\\Omega(d\\wedge H)}.</annotation></semantics></math>",
+    "meaning": "With full-trajectory offline data under all-policy concentrability C_conc = O(1) and Q*-realizability alone (in either finite-class log |F| or linear d-dimensional form), is the minimax sample complexity polynomial in (log |F| or d, H, C_conc, ε^(−1)), or does an information-theoretic lower bound (polynomial in |S| or exponential in min(d, H)) separate Q*-realizability from all-policy q^π-realizability and Bellman completeness?",
+    "page": 15,
+    "paper": "offlinebarriers",
+    "progress": [
+      {
+        "id": "FRL-763-E1",
+        "note": "Proves BVFT achieves polynomial offline sample complexity under Q*-realizability alone with stronger pushforward concentrability, leaving whether standard all-policy concentrability suffices open.",
+        "page": 8,
+        "paper": "xiejiangbvft",
+        "where": "Section 7.3, p. 8"
+      },
+      {
+        "id": "FRL-763-E2",
+        "note": "Proves an Ω(|S|^(1/3) / ε) lower bound for single-step transition offline RL even under all-policy concentrability and linear q^π-realizability, explicitly asking whether full-trajectory data circumvents the barrier.",
+        "page": 15,
+        "paper": "offlinebarriers",
+        "where": "Theorem 1.1, p. 4, and Section 4, p. 15"
+      },
+      {
+        "id": "FRL-763-E3",
+        "note": "Proves full-trajectory offline data achieves poly(d, H, C_conc) / ε^2 sample complexity under all-policy linear q^π-realizability and concentrability, relying crucially on realizing q^π for every policy.",
+        "page": 10,
+        "paper": "trajectorycomplete",
+        "where": "Theorem 1, p. 4, and Section 6, p. 10"
+      },
+      {
+        "id": "FRL-763-E4",
+        "note": "Extends trajectory-data sufficiency to fixed-horizon offline policy evaluation under all-policy linear q^π-realizability, leaving Q*-realizability alone open.",
+        "page": 3,
+        "paper": "trajectorycolt",
+        "where": "Section 1, Theorem 1.1, pp. 2–4"
+      }
+    ],
+    "related": [
+      "FRL-082",
+      "FRL-624",
+      "FRL-633",
+      "FRL-750",
+      "FRL-762"
+    ],
+    "revision": 1,
+    "setup": "Consider finite-horizon-H episodic MDPs (S, A, H, P, R, d_0) with large or infinite state space S and an offline dataset D_n of n i.i.d. full trajectories rolled out by behavior policy π_b satisfying all-policy concentrability sup_{π in Π} max_{h in [H]} ‖d_h^π / d_h^{π_b}‖_∞ ≤ C_conc = O(1). Assume optimal action-value realizability only—either Q* in F for finite class F or linear Q*_h(s, a) = ⟨φ_h(s, a), θ*_h⟩ in ℝ^d—without Bellman completeness, all-policy q^π-realizability, pushforward concentrability, or density-ratio realizability.",
+    "status": "Open question",
+    "tex": "n_{\\mathrm{traj}}^*(\\mathcal{F}_{Q^*},C_{\\mathrm{conc}},H,\\varepsilon)=\\mathrm{poly}\\bigl(\\log|\\mathcal{F}|\\text{ (or }d),H,C_{\\mathrm{conc}},\\varepsilon^{-1}\\bigr)\\ \\text{vs.}\\ \\Omega(\\mathrm{poly}(|S|))\\ \\text{or}\\ 2^{\\Omega(d\\wedge H)}.",
+    "title": "Is offline trajectory-based RL statistically tractable under Q*-realizability alone and all-policy concentrability?",
+    "topic": "Learning theory",
+    "where": "Section 4, p. 15, and Theorems 1.1–1.2, pp. 4–14",
+    "year": 2021
+  },
+  "source_versions": {
+    "offlinebarriers": "2022-08-30",
+    "trajectorycolt": "2026-06",
+    "trajectorycomplete": "2024-12",
+    "xiejiangbvft": "2021-06-17"
+  },
+  "sources": {
+    "offlinebarriers": {
+      "authors": [
+        "Dylan J. Foster",
+        "Akshay Krishnamurthy",
+        "David Simchi-Levi",
+        "Yunzong Xu"
+      ],
+      "edition": "arXiv 2111.10919v2",
+      "pages": 42,
+      "sha256": "acffa785e92dd4f4f3f3d3dbf36363eaa58e84bbf865b697591aa4258012b314",
+      "title": "Offline Reinforcement Learning: Fundamental Barriers for Value Function Approximation",
+      "url": "https://arxiv.org/pdf/2111.10919v2",
+      "year": 2022
+    },
+    "trajectorycolt": {
+      "authors": [
+        "Volodymyr Tkachuk",
+        "Csaba Szepesvári",
+        "Xiaoqi Tan"
+      ],
+      "edition": "COLT 2026",
+      "pages": 34,
+      "sha256": "3a0846b65b54dea50f4b674143d053f2d859957625aa904c3f4433ae906b0192",
+      "title": "Trajectory Data Suffices for Statistically Efficient Policy Evaluation in Fixed-Horizon Offline RL with Linear q^π-Realizability and Concentrability",
+      "url": "https://raw.githubusercontent.com/mlresearch/v336/main/assets/tkachuk26a/tkachuk26a.pdf",
+      "year": 2026
+    },
+    "trajectorycomplete": {
+      "authors": [
+        "Volodymyr Tkachuk",
+        "Gellért Weisz",
+        "Csaba Szepesvári"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 46,
+      "sha256": "295c83560d6006758507f44a141bdc256c979130112cd862ec5fdec9eb8f1830",
+      "title": "Trajectory Data Suffices for Statistically Efficient Learning in Offline RL with Linear q^π-Realizability and Concentrability",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/97aa3f6600add4b521e1f2ae297653ad-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "xiejiangbvft": {
+      "authors": [
+        "Tengyang Xie",
+        "Nan Jiang"
+      ],
+      "edition": "ICML 2021 · arXiv 2008.04990v3",
+      "pages": 24,
+      "sha256": "ee7772922e19c1637f3be698de2cf0bf4d9071a2c5d0ff5579c9ede04c721af0",
+      "title": "Batch Value-function Approximation with Only Realizability",
+      "url": "https://arxiv.org/pdf/2008.04990v3",
+      "year": 2021
+    }
+  }
+}

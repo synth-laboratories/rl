@@ -1,0 +1,130 @@
+{
+  "edition": "2026.32",
+  "posed": "2025-03-10",
+  "question": {
+    "boundary": "Statistically efficient algorithms relying on intractable optimistic proper-alignment oracles, linear-softmax-only spanner methods, or offline alignment guarantees that require full coverage without active exploration do not resolve either question.",
+    "id": "FRL-747",
+    "lead": "Under linear softmax policies, SpannerSampling achieves polynomial-time, coverage-independent reward queries via improper inference-time exploration, whereas proper training-time alignment is ETH-hard. Extending efficient inference-time exploration to nonlinear policy classes—or restoring tractable proper exploration via non-softmax regularizers—remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>T</mi><mrow><mi mathvariant=\"normal\">d</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">a</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>ε</mi><mo separator=\"true\">,</mo><mi>δ</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mrow><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">t</mi></mrow><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">Π</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mi>H</mi><mo separator=\"true\">,</mo><msup><mi>β</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo separator=\"true\">,</mo><msup><mi>ε</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>T</mi><mrow><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">p</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>ε</mi><mo separator=\"true\">,</mo><mi>δ</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msub><mi>C</mi><mrow><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">v</mi></mrow></msub><mo stretchy=\"false\">(</mo><msubsup><mi>π</mi><mi>β</mi><mo>∗</mo></msubsup><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><msub><mi>T</mi><mrow><mi mathvariant=\"normal\">d</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">a</mi></mrow></msub><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">T_{\\mathrm{data}}(\\varepsilon,\\delta)\\le \\mathrm{poly}\\bigl(\\mathrm{stat}(\\Pi),H,\\beta^{-1},\\varepsilon^{-1}\\bigr),\\qquad T_{\\mathrm{comp}}(\\varepsilon,\\delta)\\le \\mathrm{poly}\\bigl(C_{\\mathrm{cov}}(\\pi^*_{\\beta}),T_{\\mathrm{data}}\\bigr).</annotation></semantics></math>",
+    "meaning": "First, does a polynomial-time inference-time exploration algorithm exist for realistic nonlinear or Transformer policy classes Π beyond linear softmax policies, attaining coverage-independent reward complexity T_data and poly(C_cov(π*_β), T_data) inference compute? Second, can alternative training-time regularizers or non-softmax policy parameterizations (such as χ²-tilting) bypass the Randomized ETH computational barrier for proper exploration?",
+    "page": 14,
+    "paper": "fosterspanner",
+    "progress": [
+      {
+        "id": "FRL-747-E1",
+        "note": "Proves Exploratory Preference Optimization attains coverage-independent sample complexity for general function classes via the sequential extrapolation coefficient, relying on an optimistic proper-alignment oracle.",
+        "page": 6,
+        "paper": "xiexpo",
+        "where": "Section 3, Theorems 3.1–3.2, pp. 6–8"
+      },
+      {
+        "id": "FRL-747-E2",
+        "note": "Demonstrates statistical advantages of χ²-regularized policy parameterizations over KL-softmax tilting in offline alignment, motivating non-softmax regularizers for tractable online exploration.",
+        "page": 7,
+        "paper": "huangchipo",
+        "where": "Sections 3–4, Theorems 3.1 and 4.1, pp. 7–11"
+      },
+      {
+        "id": "FRL-747-E3",
+        "note": "Establishes SpannerSampling and MTSS for linear softmax policies, proves Randomized ETH hardness of proper softmax alignment, and explicitly poses nonlinear inference-time exploration and non-softmax proper regularizers as open.",
+        "page": 14,
+        "paper": "fosterspanner",
+        "where": "Theorems 3.1, 4.1 and 5.1, pp. 10–14, and Section 6, p. 14"
+      },
+      {
+        "id": "FRL-747-E4",
+        "note": "Develops coverage-profile theory linking pre-training to post-training while noting that fine-grained representation-aware and nonlinear active exploration remain open.",
+        "page": 15,
+        "paper": "chencoverage",
+        "where": "Section 7.2, p. 15"
+      }
+    ],
+    "related": [
+      "FRL-270",
+      "FRL-295",
+      "FRL-633",
+      "FRL-746",
+      "FRL-751"
+    ],
+    "revision": 1,
+    "setup": "Consider KL-regularized alignment with prompt distribution ρ, base model π_ref accessed through a weak sampling oracle (compute cost T_comp), reward r*(x, y) in [0, R_max] queried via a reward oracle (sample cost T_data), positive regularization β, and optimal policy π*_β(y | x) ∝ π_ref(y | x) exp(r*(x, y)/β) in policy class Π with base-model coverage C_cov(π*_β) = E_{x ~ ρ}[sup_y π*_β(y | x) / π_ref(y | x)].",
+    "status": "Open question",
+    "tex": "T_{\\mathrm{data}}(\\varepsilon,\\delta)\\le \\mathrm{poly}\\bigl(\\mathrm{stat}(\\Pi),H,\\beta^{-1},\\varepsilon^{-1}\\bigr),\\qquad T_{\\mathrm{comp}}(\\varepsilon,\\delta)\\le \\mathrm{poly}\\bigl(C_{\\mathrm{cov}}(\\pi^*_{\\beta}),T_{\\mathrm{data}}\\bigr).",
+    "title": "Can computationally efficient inference-time exploration extend beyond linear softmax policies, and can non-softmax training regularizers bypass the ETH barrier for proper alignment?",
+    "topic": "Exploration",
+    "where": "Section 6, p. 14, and Theorems 3.1, 4.1 and 5.1, pp. 10–14",
+    "year": 2025
+  },
+  "source_versions": {
+    "chencoverage": "2025-10-22",
+    "fosterspanner": "2025-03-13",
+    "huangchipo": "2025-02-18",
+    "xiexpo": "2024-05-31"
+  },
+  "sources": {
+    "chencoverage": {
+      "authors": [
+        "Fan Chen",
+        "Audrey Huang",
+        "Noah Golowich",
+        "Sadhika Malladi",
+        "Adam Block",
+        "Jordan T. Ash",
+        "Akshay Krishnamurthy",
+        "Dylan J. Foster"
+      ],
+      "edition": "arXiv 2510.15020v2",
+      "pages": 68,
+      "sha256": "74e42ea64182eba9a88939f1867e1ba8d72a0f4bee3a7d8165051621aa1de194",
+      "title": "The Coverage Principle: How Pre-Training Enables Post-Training",
+      "url": "https://arxiv.org/pdf/2510.15020v2",
+      "year": 2025
+    },
+    "fosterspanner": {
+      "authors": [
+        "Dylan J. Foster",
+        "Zakaria Mhammedi",
+        "Dhruv Rohatgi"
+      ],
+      "edition": "arXiv 2503.07453v2",
+      "pages": 98,
+      "sha256": "0ba0834ed4cd833366d4b7aa99e2ce0734f0fda703bba4488654b6130c40dd2c",
+      "title": "Is a Good Foundation Necessary for Efficient Reinforcement Learning? The Computational Role of the Base Model in Exploration",
+      "url": "https://arxiv.org/pdf/2503.07453v2",
+      "year": 2025
+    },
+    "huangchipo": {
+      "authors": [
+        "Audrey Huang",
+        "Wenhao Zhan",
+        "Tengyang Xie",
+        "Jason D. Lee",
+        "Wen Sun",
+        "Akshay Krishnamurthy",
+        "Dylan J. Foster"
+      ],
+      "edition": "ICLR 2025 · arXiv 2407.13399v3",
+      "pages": 58,
+      "sha256": "45fc0723b8dd4c8ad5585505da4538a8b67a5afec3e3e94ca53a43a1e83781fe",
+      "title": "Correcting the Mythos of KL-Regularization: Direct Alignment without Overoptimization via χ²-Preference Optimization",
+      "url": "https://arxiv.org/pdf/2407.13399v3",
+      "year": 2025
+    },
+    "xiexpo": {
+      "authors": [
+        "Tengyang Xie",
+        "Dylan J. Foster",
+        "Akshay Krishnamurthy",
+        "Corby Rosset",
+        "Ahmed Awadallah",
+        "Alexander Rakhlin"
+      ],
+      "edition": "arXiv 2405.21046v1",
+      "pages": 36,
+      "sha256": "945ff154032d61ea93c89957710f3da9abf06e4328f83cc09dfdd02a09591b5f",
+      "title": "Exploratory Preference Optimization: Harnessing Implicit Q*-Approximation for Sample-Efficient RLHF",
+      "url": "https://arxiv.org/pdf/2405.21046v1",
+      "year": 2024
+    }
+  }
+}

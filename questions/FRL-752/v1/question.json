@@ -1,0 +1,120 @@
+{
+  "edition": "2026.32",
+  "posed": "2023-05-15",
+  "question": {
+    "boundary": "Stochastic-reward horizon-free algorithms, adversarial bounds requiring uniform per-step reward scaling r_k(s, a) ≤ 1/H, known-transition adversarial MDPs, or adversarial bandit-feedback bounds incurring poly(H) factors do not settle the question.",
+    "id": "FRL-752",
+    "lead": "Stochastic episodic tabular and linear mixture MDPs admit horizon-free polylog(H) regret under total-return normalization Σ_{h=1}^H r_h ≤ 1. In adversarial unknown-transition linear mixture MDPs, existing horizon-free bounds critically require uniform per-step scaling r_k(s, a) ≤ 1/H and full-information feedback—leaving spiky total-return normalization and bandit feedback open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>h</mi><mo>=</mo><mn>1</mn></mrow><mi>H</mi></munderover><msub><mi>r</mi><mi>k</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>s</mi><mi>h</mi></msub><mo separator=\"true\">,</mo><msub><mi>a</mi><mi>h</mi></msub><mo stretchy=\"false\">)</mo><mo>∈</mo><mo stretchy=\"false\">[</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo stretchy=\"false\">]</mo><mtext> </mtext><mo>⟹</mo><mtext> </mtext><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">g</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">t</mi></mrow><mo stretchy=\"false\">(</mo><mi>K</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>d</mi><mo stretchy=\"false\">)</mo><msqrt><mi>K</mi></msqrt><mtext> </mtext><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">g</mi></mrow><mo stretchy=\"false\">(</mo><mi>H</mi><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">∣</mi><mi>S</mi><mi mathvariant=\"normal\">∣</mi><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">∣</mi><mi>A</mi><mi mathvariant=\"normal\">∣</mi><mo separator=\"true\">,</mo><mi>K</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\sum_{h=1}^{H} r_k(s_h,a_h)\\in [0,1]\\ \\Longrightarrow\\ \\mathrm{Regret}(K)\\le\\widetilde{O}\\bigl(\\mathrm{poly}(d)\\sqrt{K}\\,\\mathrm{polylog}(H,|S|,|A|,K)\\bigr).</annotation></semantics></math>",
+    "meaning": "Under general total-return normalization ∑_{h=1}^H r_k(s_h, a_h) ∈ [0, 1] without r_k(s, a) ≤ 1/H, does there exist an algorithm attaining horizon-free regret Õ(poly(d) √K · polylog(H, |S|, |A|, K)) in adversarial unknown-transition tabular or linear mixture MDPs under (i) full-information adversarial rewards and (ii) bandit adversarial feedback?",
+    "page": 13,
+    "paper": "jiadvhorizon",
+    "progress": [
+      {
+        "id": "FRL-752-E1",
+        "note": "Resolves the stochastic tabular horizon-free conjecture under total-return normalization ∑_{h=1}^H r_h ≤ 1 with polylogarithmic horizon dependence.",
+        "page": 2,
+        "paper": "nearlyhorizonregret",
+        "where": "Theorem 1, p. 2"
+      },
+      {
+        "id": "FRL-752-E2",
+        "note": "Achieves computationally efficient horizon-free Õ(d √K + d^2) regret in stochastic linear mixture MDPs under total-return normalization via variance-uncertainty-aware weighted regression.",
+        "page": 7,
+        "paper": "zhouguhorizon",
+        "where": "Theorem 4.1, p. 7"
+      },
+      {
+        "id": "FRL-752-E3",
+        "note": "Proves the first horizon-free regret bound for adversarial linear mixture MDPs under full information and Assumption 3.1 (r_k ≤ 1/H), explicitly leaving general total-return normalization ∑_h r_k ≤ 1 open.",
+        "page": 13,
+        "paper": "jiadvhorizon",
+        "where": "Section 1, p. 2, Assumption 3.1, p. 5, and Section 7, p. 13"
+      },
+      {
+        "id": "FRL-752-E4",
+        "note": "Extends stochastic horizon-free regret to general linear MDPs under total-return normalization without addressing adversarial rewards or bandit feedback.",
+        "page": 3,
+        "paper": "linearmdphorizon",
+        "where": "Theorem 1, p. 3"
+      }
+    ],
+    "related": [
+      "FRL-003",
+      "FRL-141",
+      "FRL-288",
+      "FRL-390",
+      "FRL-615"
+    ],
+    "revision": 1,
+    "setup": "Consider a time-homogeneous episodic linear mixture MDP with horizon H, unknown transition kernel P(s' | s, a) = ⟨φ(s' | s, a), θ*⟩ (θ* in ℝ^d), and adversarially chosen episode rewards r_k : S × A → [0, 1] satisfying trajectory-wise total-return normalization ∑_{h=1}^H r_k(s_h, a_h) ≤ 1 almost surely (without uniform per-step bound r_k(s, a) ≤ 1/H). Over K episodes, the learner receives either full-information reward feedback or bandit feedback along visited transitions.",
+    "status": "Open question",
+    "tex": "\\sum_{h=1}^{H} r_k(s_h,a_h)\\in [0,1]\\ \\Longrightarrow\\ \\mathrm{Regret}(K)\\le\\widetilde{O}\\bigl(\\mathrm{poly}(d)\\sqrt{K}\\,\\mathrm{polylog}(H,|S|,|A|,K)\\bigr).",
+    "title": "Is horizon-free regret achievable in adversarial unknown-transition MDPs under total-return normalization Σ_h r_k(s_h, a_h) ≤ 1 and under bandit feedback?",
+    "topic": "Exploration",
+    "where": "Section 1, p. 2, Assumption 3.1, p. 5, and Section 7, p. 13",
+    "year": 2023
+  },
+  "source_versions": {
+    "jiadvhorizon": "2023-05-15",
+    "linearmdphorizon": "2024-05",
+    "nearlyhorizonregret": "2021-08",
+    "zhouguhorizon": "2022-05-23"
+  },
+  "sources": {
+    "jiadvhorizon": {
+      "authors": [
+        "Kaixuan Ji",
+        "Qingyue Zhao",
+        "Jiafan He",
+        "Weitong Zhang",
+        "Quanquan Gu"
+      ],
+      "edition": "ICLR 2024 · arXiv 2305.08359v1",
+      "pages": 34,
+      "sha256": "a7523c7485baae763382625497f4fdb9b8e1fce0132e53d5929a39f7735963b5",
+      "title": "Horizon-free Reinforcement Learning in Adversarial Linear Mixture MDPs",
+      "url": "https://arxiv.org/pdf/2305.08359v1",
+      "year": 2023
+    },
+    "linearmdphorizon": {
+      "authors": [
+        "Zihan Zhang",
+        "Jason D. Lee",
+        "Yuxin Chen",
+        "Simon S. Du"
+      ],
+      "edition": "ICLR 2024",
+      "pages": 12,
+      "sha256": "95178f283f2eca7c3eb35e23a6a4d09827bb53c3d81fea6abe931042af7aba88",
+      "title": "Horizon-Free Regret for Linear Markov Decision Processes",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/ee1e549d6fb7c58ed06557bfc264335c-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "nearlyhorizonregret": {
+      "authors": [
+        "Zihan Zhang",
+        "Xiangyang Ji",
+        "Simon S. Du"
+      ],
+      "edition": "COLT · PMLR 134",
+      "pages": 4,
+      "sha256": "57e9ab73f06087de00f9442b6a60fba0503cc68f16b123a4381b8dad787aeeb7",
+      "title": "Is Reinforcement Learning More Difficult Than Bandits? A Near-optimal Algorithm Escaping the Curse of Horizon",
+      "url": "https://proceedings.mlr.press/v134/zhang21b/zhang21b.pdf",
+      "year": 2021
+    },
+    "zhouguhorizon": {
+      "authors": [
+        "Dongruo Zhou",
+        "Quanquan Gu"
+      ],
+      "edition": "NeurIPS 2022 · arXiv 2205.11507v1",
+      "pages": 33,
+      "sha256": "d53241f89b89becd54a57364c007104d3b7c36321db49105137f9702524e9897",
+      "title": "Computationally Efficient Horizon-Free Reinforcement Learning for Linear Mixture MDPs",
+      "url": "https://arxiv.org/pdf/2205.11507v1",
+      "year": 2022
+    }
+  }
+}

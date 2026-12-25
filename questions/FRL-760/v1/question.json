@@ -1,0 +1,124 @@
+{
+  "edition": "2026.32",
+  "posed": "2022-09-27",
+  "question": {
+    "boundary": "Impossibility theorems requiring η(Π̂) to contain a relatively open subset of Ω, finite-set indifference-span characterizations, bilipschitz worst-case STARC bounds with loose constants, or sufficient-only χ²-regularized proxy bounds do not resolve either problem.",
+    "id": "FRL-760",
+    "lead": "Unhackable proxy rewards are completely characterized on finite policy sets and on policy sets with nonempty occupancy interior, yet realistic RL optimizes over infinite zero-measure policy manifolds where unhackability hinges on uncharacterized boundary geometry. In parallel, worst-case STARC/angular Goodhart safeguards are overly pessimistic, leaving the sharp Goodhart regret frontier open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mi mathvariant=\"fraktur\">R</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">Ω</mi><mo separator=\"true\">,</mo><mover accent=\"true\"><mi>R</mi><mo stretchy=\"true\">~</mo></mover><mo separator=\"true\">,</mo><mi>θ</mi><mo stretchy=\"false\">)</mo><mo>:</mo><mo>=</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mi mathvariant=\"script\">A</mi></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><msub><mi>R</mi><mn>0</mn></msub><mo>∈</mo><msubsup><mi mathvariant=\"script\">F</mi><mover accent=\"true\"><mi>R</mi><mo stretchy=\"true\">~</mo></mover><mi>θ</mi></msubsup></mrow></munder><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">[</mo><msub><mi>J</mi><msub><mi>R</mi><mn>0</mn></msub></msub><mo stretchy=\"false\">(</mo><msubsup><mi>π</mi><msub><mi>R</mi><mn>0</mn></msub><mo>∗</mo></msubsup><mo stretchy=\"false\">)</mo><mo>−</mo><msub><mi>J</mi><msub><mi>R</mi><mn>0</mn></msub></msub><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">A</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">]</mo><mspace width=\"1em\"/><mtext>s.t.</mtext><mspace width=\"1em\"/><msub><mi>J</mi><msub><mi>R</mi><mn>0</mn></msub></msub><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">A</mi><mo stretchy=\"false\">)</mo><mo>≥</mo><msub><mi>J</mi><msub><mi>R</mi><mn>0</mn></msub></msub><mo stretchy=\"false\">(</mo><msub><mi>π</mi><mrow><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">f</mi></mrow></msub><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathfrak{R}^*(\\Omega,\\widetilde{R},\\theta):=\\inf_{\\mathcal{A}}\\sup_{R_0\\in\\mathcal{F}_{\\widetilde{R}}^{\\theta}}\\bigl[J_{R_0}(\\pi^*_{R_0})-J_{R_0}(\\mathcal{A})\\bigr]\\quad \\text{s.t.}\\quad J_{R_0}(\\mathcal{A})\\ge J_{R_0}(\\pi_{\\mathrm{ref}}).</annotation></semantics></math>",
+    "meaning": "First, give a necessary and sufficient geometric characterization of pairs (Π̂, R) on infinite zero-measure policy sets (int_Ω(η(Π̂)) = ∅) that admit non-trivial exact or ε-approximate unhackable proxy rewards R̃ not order-equivalent to R. Second, determine the tight minimax Goodhart regret frontier R*(Ω, R̃, θ) and sharp phase-transition threshold separating safe proxy optimization from catastrophic Goodhart degradation under STARC or correlation bounds.",
+    "page": 9,
+    "paper": "hackorder",
+    "progress": [
+      {
+        "id": "FRL-760-E1",
+        "note": "Characterizes unhackable proxies on open-interior and finite policy sets while demonstrating via Figure 5 that infinite zero-measure policy sets exhibit unresolved geometric behavior.",
+        "page": 9,
+        "paper": "hackorder",
+        "where": "Theorems 1–3, Figure 5, p. 8, and Section 6.1, p. 9"
+      },
+      {
+        "id": "FRL-760-E2",
+        "note": "Derives worst-case Goodhart-free early stopping and cone regularization but notes 10%–44% true-reward forfeiture and leaves a tight proxy-discrepancy Goodhart characterization open.",
+        "page": 10,
+        "paper": "karwowskigoodhart",
+        "where": "Theorem 1, Corollary 1, Propositions 4–5, pp. 8–9, and Section 6, pp. 9–10"
+      },
+      {
+        "id": "FRL-760-E3",
+        "note": "Proves STARC metrics are sound, complete, and bilipschitz-universal for worst-case regret across reward differences, without sharp constants or non-pessimistic Goodhart phase transitions.",
+        "page": 6,
+        "paper": "skalsestarc",
+        "where": "Sections 3–4, pp. 5–9"
+      },
+      {
+        "id": "FRL-760-E4",
+        "note": "Proves a sufficient χ² occupancy-regularized lower bound mitigating reward hacking for r-correlated proxies, without matching tightness across arbitrary MDP geometries.",
+        "page": 7,
+        "paper": "laidlawproxies",
+        "where": "Section 5, Theorem 5.1, p. 7"
+      }
+    ],
+    "related": [
+      "FRL-120",
+      "FRL-295",
+      "FRL-508",
+      "FRL-761"
+    ],
+    "revision": 1,
+    "setup": "In a finite discounted MDP (S, A, T, μ_0, γ) with occupancy polytope Ω = {η^π : π in Π} and return J_R(π) = ⟨η^π, R⟩, proxy reward R̃ is unhackable for true reward R on policy subset Π̂ ⊆ Π if J_{R̃}(π_1) strictly below J_{R̃}(π_2) implies J_R(π_1) ≤ J_R(π_2) for all π_1, π_2 in Π̂. Under canonical occupancy-subspace projection M_τ (STARC metrics), define the angular uncertainty cone F_{R̃}^θ = {R_0 : ∠(M_τ R_0, M_τ R̃) ≤ θ, ‖M_τ R_0‖_2 = ‖M_τ R̃‖_2}.",
+    "status": "Open question",
+    "tex": "\\mathfrak{R}^*(\\Omega,\\widetilde{R},\\theta):=\\inf_{\\mathcal{A}}\\sup_{R_0\\in\\mathcal{F}_{\\widetilde{R}}^{\\theta}}\\bigl[J_{R_0}(\\pi^*_{R_0})-J_{R_0}(\\mathcal{A})\\bigr]\\quad \\text{s.t.}\\quad J_{R_0}(\\mathcal{A})\\ge J_{R_0}(\\pi_{\\mathrm{ref}}).",
+    "title": "What geometric criterion characterizes unhackable proxy rewards on infinite zero-measure policy manifolds, and what is the tight non-pessimistic Goodhart regret frontier?",
+    "topic": "Optimization",
+    "where": "Sections 5–6.1, pp. 8–9, and Figure 5, p. 8",
+    "year": 2022
+  },
+  "source_versions": {
+    "hackorder": "2025-03-05",
+    "karwowskigoodhart": "2023-10-13",
+    "laidlawproxies": "2025-03-13",
+    "skalsestarc": "2024-12-12"
+  },
+  "sources": {
+    "hackorder": {
+      "authors": [
+        "Joar Skalse",
+        "Nikolaus H. R. Howe",
+        "Dmitrii Krasheninnikov",
+        "David Krueger"
+      ],
+      "edition": "arXiv 2209.13085v2",
+      "pages": 23,
+      "sha256": "d9a8567f6d5bc9fa23754b93391b02aac7750c29240b86a89c5248b048cbe8fc",
+      "title": "Defining and Characterizing Reward Hacking",
+      "url": "https://arxiv.org/pdf/2209.13085v2",
+      "year": 2025
+    },
+    "karwowskigoodhart": {
+      "authors": [
+        "Jacek Karwowski",
+        "Oliver Hayman",
+        "Xingjian Bai",
+        "Klaus Kiendlhofer",
+        "Charlie Griffin",
+        "Joar Skalse"
+      ],
+      "edition": "ICLR 2024 · arXiv 2310.09144v1",
+      "pages": 32,
+      "sha256": "691739d9c473a7d9813e6045a8bd5136494f127d592a9ea64d245e9730c9f94e",
+      "title": "Goodhart's Law in Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2310.09144v1",
+      "year": 2023
+    },
+    "laidlawproxies": {
+      "authors": [
+        "Cassidy Laidlaw",
+        "Shivam Singhal",
+        "Anca Dragan"
+      ],
+      "edition": "ICLR 2025 · arXiv 2403.03185v4",
+      "pages": 43,
+      "sha256": "0269af77c966735713aa3f914311ca96fbec6c0c4584c1209e99eabf9470b1e5",
+      "title": "Correlated Proxies: A New Definition and Improved Mitigation for Reward Hacking",
+      "url": "https://arxiv.org/pdf/2403.03185v4",
+      "year": 2025
+    },
+    "skalsestarc": {
+      "authors": [
+        "Joar Skalse",
+        "Lucy Farnik",
+        "Sumeet Ramesh Motwani",
+        "Erik Jenner",
+        "Adam Gleave",
+        "Alessandro Abate"
+      ],
+      "edition": "ICLR 2024 · arXiv 2309.15257v3",
+      "pages": 43,
+      "sha256": "aac643c31953496899fadfa5ad9edc0dd1e90134c3bc6eb5a8ffbc93edc4730f",
+      "title": "STARC: A General Framework for Quantifying Differences Between Reward Functions",
+      "url": "https://arxiv.org/pdf/2309.15257v3",
+      "year": 2024
+    }
+  }
+}

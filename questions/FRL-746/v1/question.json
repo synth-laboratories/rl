@@ -1,0 +1,121 @@
+{
+  "edition": "2026.32",
+  "posed": "2024-01-03",
+  "question": {
+    "boundary": "Continuous-distribution analyses where D_KL = log n − (n − 1)/n holds identically, bounds requiring the unobservable maximum-reward probability ε_∞ = π_ref(y_max | x), looser sample estimators that retain additive (n − 1)/n slack, or smoothed Soft Best-of-N variants do not settle Conjectures 4.4 and 7.2 for discrete hard Best-of-n.",
+    "id": "FRL-746",
+    "lead": "Best-of-n sampling is the canonical test-time compute alignment baseline, yet its folklore KL formula log n − (n − 1)/n is only an upper bound on discrete distributions. Whether the sample-observable estimator d_n(ε_n) universally upper-bounds true KL in expectation and whether W_0(D) = ℓ^(−1)(D) tightly envelopes the discrete win-rate–KL tradeoff remain open conjectures.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>D</mi><mrow><mi mathvariant=\"normal\">K</mi><mi mathvariant=\"normal\">L</mi></mrow></msub><mo stretchy=\"false\">(</mo><msup><mi>π</mi><mrow><mo stretchy=\"false\">(</mo><mi>n</mi><mo stretchy=\"false\">)</mo></mrow></msup><mi mathvariant=\"normal\">∥</mi><msub><mi>π</mi><mrow><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">f</mi></mrow></msub><mo stretchy=\"false\">)</mo><mo>≤</mo><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><msub><mover accent=\"true\"><mi>D</mi><mo stretchy=\"true\">^</mo></mover><mrow><mi mathvariant=\"normal\">K</mi><mi mathvariant=\"normal\">L</mi></mrow></msub><mo stretchy=\"false\">(</mo><msub><mi>ε</mi><mi>n</mi></msub><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi mathvariant=\"script\">W</mi><mi>r</mi></msub><mo stretchy=\"false\">(</mo><msup><mi>π</mi><mrow><mo stretchy=\"false\">(</mo><mi>n</mi><mo stretchy=\"false\">)</mo></mrow></msup><mi mathvariant=\"normal\">∥</mi><msub><mi>π</mi><mrow><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">f</mi></mrow></msub><mo stretchy=\"false\">)</mo><mo>≤</mo><msub><mi>W</mi><mn>0</mn></msub><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msub><mi>D</mi><mrow><mi mathvariant=\"normal\">K</mi><mi mathvariant=\"normal\">L</mi></mrow></msub><mo stretchy=\"false\">(</mo><msup><mi>π</mi><mrow><mo stretchy=\"false\">(</mo><mi>n</mi><mo stretchy=\"false\">)</mo></mrow></msup><mi mathvariant=\"normal\">∥</mi><msub><mi>π</mi><mrow><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">f</mi></mrow></msub><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">D_{\\mathrm{KL}}(\\pi^{(n)}\\|\\pi_{\\mathrm{ref}})\\le \\mathbb{E}[\\widehat{D}_{\\mathrm{KL}}(\\varepsilon_n)],\\qquad \\mathcal{W}_r(\\pi^{(n)}\\|\\pi_{\\mathrm{ref}})\\le W_0\\bigl(D_{\\mathrm{KL}}(\\pi^{(n)}\\|\\pi_{\\mathrm{ref}})\\bigr).</annotation></semantics></math>",
+    "meaning": "First (Conjecture 4.4), for every discrete reference distribution π_ref and every n ≥ 1, does E_{y ~ π^(n)}[d_n(ε_n)] upper-bound D_KL(π^(n) ‖ π_ref)? Second (Conjecture 7.2), does W_0(D_KL(π^(n) ‖ π_ref)) universally upper-bound the win rate W_r(π^(n) ‖ π_ref) across all discrete reference models and all n ≥ 1?",
+    "page": 4,
+    "paper": "beiramibon",
+    "progress": [
+      {
+        "id": "FRL-746-E1",
+        "note": "Disproves the folklore KL equality, proves D_KL ≤ min{log n − (n − 1)/n, d_n(ε_∞)} and looser sample bounds, and poses Conjectures 4.4 and 7.2 for the observable estimator d_n(ε_n) and win-rate–KL frontier W_0.",
+        "page": 4,
+        "paper": "beiramibon",
+        "where": "Theorem 3.1, Corollary 4.2, Conjecture 4.4, p. 4, and Conjecture 7.2, p. 8"
+      },
+      {
+        "id": "FRL-746-E2",
+        "note": "Establishes information-theoretic f-divergence and reward-improvement bounds for Best-of-n via order statistics and Rényi representations, without resolving the discrete estimator inequality or universal W_0 curve.",
+        "page": 5,
+        "paper": "mrouehalign",
+        "where": "Theorem 1, p. 5, and Theorem 2, p. 8"
+      },
+      {
+        "id": "FRL-746-E3",
+        "note": "Characterizes continuous-limit win-rate versus KL curves for Best-of-n and KL-regularized tilting, where continuous densities satisfy exact log n − (n − 1)/n rather than the discrete finite-support regime.",
+        "page": 5,
+        "paper": "guibonbon",
+        "where": "Theorems 1–2, pp. 5–6"
+      },
+      {
+        "id": "FRL-746-E4",
+        "note": "Derives KL-divergence and regret guarantees for temperature-smoothed Soft Best-of-N, leaving the sharp discrete hard Best-of-n Conjectures 4.4 and 7.2 open.",
+        "page": 5,
+        "paper": "aminiansbon",
+        "where": "Sections 3–4, pp. 4–8"
+      }
+    ],
+    "related": [
+      "FRL-295",
+      "FRL-564",
+      "FRL-747",
+      "FRL-751"
+    ],
+    "revision": 1,
+    "setup": "Fix a prompt x, a discrete reference model π_ref(· | x) supported on a finite response set Y*, and a reward r(x, y) with unique values on Y*. Best-of-n policy π^(n)(· | x) draws n i.i.d. samples y_1, ..., y_n from π_ref and returns y = argmax_i r(x, y_i), with observed base probability ε_n = π_ref(y | x). Define d_n(ε) = (1 − ε)^n (log n + (n − 1) log(1 − ε) − (n − 1)/n) + (1 − (1 − ε)^n) log((1 − (1 − ε)^n)/ε), the win rate W_r(π^(n) ‖ π_ref) against π_ref under r, and ℓ(τ) = log(τ/(1 − τ)) + 1/τ − 2 on [1/2, 1) with inverse W_0 = ℓ^(−1).",
+    "status": "Conjecture",
+    "tex": "D_{\\mathrm{KL}}(\\pi^{(n)}\\|\\pi_{\\mathrm{ref}})\\le \\mathbb{E}[\\widehat{D}_{\\mathrm{KL}}(\\varepsilon_n)],\\qquad \\mathcal{W}_r(\\pi^{(n)}\\|\\pi_{\\mathrm{ref}})\\le W_0\\bigl(D_{\\mathrm{KL}}(\\pi^{(n)}\\|\\pi_{\\mathrm{ref}})\\bigr).",
+    "title": "Does the sample-based Best-of-n KL estimator upper-bound true KL divergence in expectation, and does W_0(D) universally bound the discrete win-rate–KL Pareto frontier?",
+    "topic": "Learning theory",
+    "where": "Conjecture 4.4, p. 4, and Conjecture 7.2, p. 8",
+    "year": 2024
+  },
+  "source_versions": {
+    "aminiansbon": "2025-07-08",
+    "beiramibon": "2025-05-29",
+    "guibonbon": "2024-11-01",
+    "mrouehalign": "2024-06-09"
+  },
+  "sources": {
+    "aminiansbon": {
+      "authors": [
+        "Gholamali Aminian",
+        "Idan Shenfeld",
+        "Amir R. Asadi",
+        "Ahmad Beirami",
+        "Youssef Mroueh"
+      ],
+      "edition": "arXiv 2507.05913v1",
+      "pages": 23,
+      "sha256": "fc9abaccf770eabe110a33648d79ab342cbcae57187039a4e3e0c5d89b3c7e6b",
+      "title": "Best-of-N through the Smoothing Lens: KL Divergence and Regret Analysis",
+      "url": "https://arxiv.org/pdf/2507.05913v1",
+      "year": 2025
+    },
+    "beiramibon": {
+      "authors": [
+        "Ahmad Beirami",
+        "Alekh Agarwal",
+        "Jonathan Berant",
+        "Alexander D'Amour",
+        "Jacob Eisenstein",
+        "Chirag Nagpal",
+        "Ananda Theertha Suresh"
+      ],
+      "edition": "ICML 2025 · arXiv 2401.01879v3",
+      "pages": 23,
+      "sha256": "aa1c27946658155092f49a5a012512df770fbe80ee64c103ec4ed14e417f95ff",
+      "title": "Theoretical Guarantees on the Best-of-n Alignment Policy",
+      "url": "https://arxiv.org/pdf/2401.01879v3",
+      "year": 2025
+    },
+    "guibonbon": {
+      "authors": [
+        "Lin Gui",
+        "Cristina Gârbacea",
+        "Victor Veitch"
+      ],
+      "edition": "NeurIPS 2024 · arXiv 2406.00832v3",
+      "pages": 28,
+      "sha256": "36a0f03b860ae8676f5b9e1b12deb61dc7b35a3f6b32dbaaeeef9bbd75bff63d",
+      "title": "BoNBoN Alignment for Large Language Models and the Sweetness of Best-of-n Sampling",
+      "url": "https://arxiv.org/pdf/2406.00832v3",
+      "year": 2024
+    },
+    "mrouehalign": {
+      "authors": [
+        "Youssef Mroueh"
+      ],
+      "edition": "arXiv 2406.05883v1",
+      "pages": 23,
+      "sha256": "46fba09513c13109f4692f146853e71ddf74806ea92c1f301df308ea59c1c8d4",
+      "title": "Information Theoretic Guarantees for Policy Alignment in Large Language Models",
+      "url": "https://arxiv.org/pdf/2406.05883v1",
+      "year": 2024
+    }
+  }
+}

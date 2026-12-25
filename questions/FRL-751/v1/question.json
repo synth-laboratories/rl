@@ -1,0 +1,134 @@
+{
+  "edition": "2026.32",
+  "posed": "2025-03-27",
+  "question": {
+    "boundary": "Black-box sample-and-evaluate bounds governed by C^{π*}(x), heuristic BoN-aware fine-tuning without provable optimality against imperfect verifiers, or verifier-free versus verifier-based separations restricted to bi-level rewards do not settle these frontiers.",
+    "id": "FRL-751",
+    "lead": "In black-box sample-and-evaluate alignment, InferenceTimePessimism hits the exact minimax skyline Θ(√(C^{π*} ε_RM^2)) while Best-of-N degrades at Θ((C^{π*} ε_RM^2)^(1/3)), and verifier-based reasoning beats verifier-free distillation by Ω̃(√H) on bi-level rewards. Beating the black-box skyline via internal representations or co-design—and pinning down dense-vs-sparse verifier scaling—remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>J</mi><mo stretchy=\"false\">(</mo><msup><mi>π</mi><mo>∗</mo></msup><mo separator=\"true\">;</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>−</mo><mi>J</mi><mo stretchy=\"false\">(</mo><msub><mi>π</mi><mrow><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">f</mi></mrow></msub><mo separator=\"true\">;</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>≪</mo><msqrt><mrow><msup><mi>C</mi><msup><mi>π</mi><mo>∗</mo></msup></msup><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><msubsup><mi>ε</mi><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">M</mi></mrow><mn>2</mn></msubsup><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo></mrow></msqrt><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mrow><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">u</mi><mi mathvariant=\"normal\">b</mi><mi mathvariant=\"normal\">O</mi><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">t</mi></mrow><mrow><mi mathvariant=\"normal\">O</mi><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">M</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>n</mi><mo separator=\"true\">,</mo><mi>H</mi><mo stretchy=\"false\">)</mo><mtext> vs. </mtext><msub><mrow><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">u</mi><mi mathvariant=\"normal\">b</mi><mi mathvariant=\"normal\">O</mi><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">t</mi></mrow><mrow><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">M</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>n</mi><mo separator=\"true\">,</mo><mi>H</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">J(\\pi^*;x)-J(\\pi_{\\mathrm{inf}};x)\\ll\\sqrt{C^{\\pi^*}(x)\\,\\varepsilon_{\\mathrm{RM}}^2(x)},\\qquad \\mathrm{SubOpt}_{\\mathrm{ORM}}(n,H)\\ \\text{vs.}\\ \\mathrm{SubOpt}_{\\mathrm{PRM}}(n,H).</annotation></semantics></math>",
+    "meaning": "First, can white-box algorithms exploiting internal representations φ(x, y) of π_ref—or joint co-design of training-time policies and non-BoN inference algorithms, or online verifier exploration—strictly surpass the black-box coverage skyline √(C^{π*} ε_RM^2)? Second, what is the sharp minimax test-time scaling separation between sparse outcome verifiers and dense process verifiers under general continuous or multi-level rewards and adaptive compute budgets N(x)?",
+    "page": 13,
+    "paper": "huangbon",
+    "progress": [
+      {
+        "id": "FRL-751-E1",
+        "note": "Initiates inference-aware fine-tuning directly optimizing Best-of-N objectives empirically, without provable train–test co-design optimality guarantees under imperfect verifiers.",
+        "page": 3,
+        "paper": "chowiaft",
+        "where": "Sections 3–4, pp. 3–7"
+      },
+      {
+        "id": "FRL-751-E2",
+        "note": "Proves an Ω̃(√H) test-time scaling separation between verifier-based and verifier-free learners under bi-level rewards, explicitly leaving dense-vs-sparse verifier separations and general rewards open.",
+        "page": 17,
+        "paper": "setlurverify",
+        "where": "Theorems 5.1 and 5.4, pp. 7–8, and Section 8, p. 17"
+      },
+      {
+        "id": "FRL-751-E3",
+        "note": "Establishes the black-box √(C^{π*} ε_RM^2) skyline, proves Best-of-N suboptimality and InferenceTimePessimism optimality, and poses representation-aware alignment, co-design, and online inference exploration as open.",
+        "page": 13,
+        "paper": "huangbon",
+        "where": "Proposition 2.3, p. 5, Theorems 3.1–3.2 and 4.1, pp. 6–10, and Section 6, p. 13"
+      },
+      {
+        "id": "FRL-751-E4",
+        "note": "Separates self-consistency Θ(1/Δ^2) from Best-of-N Θ(1/Δ) and analyzes Transformer self-correction, leaving realistic multilayer architectures and imperfect-verifier scaling separations open.",
+        "page": 12,
+        "paper": "huangttscaling",
+        "where": "Section 7, p. 12"
+      }
+    ],
+    "related": [
+      "FRL-139",
+      "FRL-564",
+      "FRL-746",
+      "FRL-747",
+      "FRL-749"
+    ],
+    "revision": 1,
+    "setup": "In inference-time alignment, a learner samples N responses from π_ref(· | x) and queries an imperfect reward model r with mean-squared error ε_RM^2(x) = E_{π_ref}[(r − r*)^2] against comparator π* with χ²-coverage C^{π*}(x) = E_{π*}[π*/π_ref]. In horizon-H verifier-guided reasoning, compare verifier-free cloning, sparse outcome-reward verification (ORM), and dense process-reward verification (PRM) under general non-bi-level rewards and adaptive per-prompt test-time budgets N(x).",
+    "status": "Open question",
+    "tex": "J(\\pi^*;x)-J(\\pi_{\\mathrm{inf}};x)\\ll\\sqrt{C^{\\pi^*}(x)\\,\\varepsilon_{\\mathrm{RM}}^2(x)},\\qquad \\mathrm{SubOpt}_{\\mathrm{ORM}}(n,H)\\ \\text{vs.}\\ \\mathrm{SubOpt}_{\\mathrm{PRM}}(n,H).",
+    "title": "Can representation-aware or train–test co-designed inference-time alignment beat the black-box coverage skyline, and what is the sharp dense-vs-sparse verifier scaling separation?",
+    "topic": "Learning theory",
+    "where": "Section 6, p. 13, Proposition 2.3, p. 5, and Theorems 3.1–3.2 and 4.1, pp. 6–10",
+    "year": 2025
+  },
+  "source_versions": {
+    "chowiaft": "2025-11-25",
+    "huangbon": "2025-04-07",
+    "huangttscaling": "2025-06-12",
+    "setlurverify": "2025-02-18"
+  },
+  "sources": {
+    "chowiaft": {
+      "authors": [
+        "Yinlam Chow",
+        "Guy Tennenholtz",
+        "Izzeddin Gur",
+        "Vincent Zhuang",
+        "Bo Dai",
+        "Sridhar Thiagarajan",
+        "Craig Boutilier",
+        "Rishabh Agarwal",
+        "Aviral Kumar",
+        "Aleksandra Faust"
+      ],
+      "edition": "arXiv 2412.15287v2",
+      "pages": 30,
+      "sha256": "24fa4899bd34a0a53cc2ff80cbe2327314af03c12fe714f3b42e34d748129f4e",
+      "title": "Inference-Aware Fine-Tuning for Best-of-N Sampling in Large Language Models",
+      "url": "https://arxiv.org/pdf/2412.15287v2",
+      "year": 2025
+    },
+    "huangbon": {
+      "authors": [
+        "Audrey Huang",
+        "Adam Block",
+        "Qinghua Liu",
+        "Nan Jiang",
+        "Akshay Krishnamurthy",
+        "Dylan J. Foster"
+      ],
+      "edition": "ICML 2025 · arXiv 2503.21878v2",
+      "pages": 57,
+      "sha256": "22e38d7247f00628347c54cb9aea87a774954b18010ebf988a8d8fb99d02022a",
+      "title": "Is Best-of-N the Best of Them? Coverage, Scaling, and Optimality in Inference-Time Alignment",
+      "url": "https://arxiv.org/pdf/2503.21878v2",
+      "year": 2025
+    },
+    "huangttscaling": {
+      "authors": [
+        "Baihe Huang",
+        "Shanda Li",
+        "Tianhao Wu",
+        "Yiming Yang",
+        "Ameet Talwalkar",
+        "Kannan Ramchandran",
+        "Michael I. Jordan",
+        "Jiantao Jiao"
+      ],
+      "edition": "arXiv 2506.05295v2",
+      "pages": 41,
+      "sha256": "e7874825cfaccec2bbfa5ff8263d66f04abb98ecce02b23338150fe813b8b043",
+      "title": "Sample Complexity and Representation Ability of Test-time Scaling Paradigms",
+      "url": "https://arxiv.org/pdf/2506.05295v2",
+      "year": 2025
+    },
+    "setlurverify": {
+      "authors": [
+        "Amrith Setlur",
+        "Nived Rajaraman",
+        "Sergey Levine",
+        "Aviral Kumar"
+      ],
+      "edition": "ICML 2025 · arXiv 2502.12118v2",
+      "pages": 50,
+      "sha256": "8b34352448f43e17c171621f29253dc501d11b0faf2fa1f5c7b9d1a897c418c2",
+      "title": "Scaling Test-Time Compute Without Verification or RL is Suboptimal",
+      "url": "https://arxiv.org/pdf/2502.12118v2",
+      "year": 2025
+    }
+  }
+}

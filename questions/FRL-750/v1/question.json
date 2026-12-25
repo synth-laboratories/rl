@@ -1,0 +1,117 @@
+{
+  "edition": "2026.32",
+  "posed": "2026-12-14",
+  "question": {
+    "boundary": "Non-stationary reverse-order FQI policies, minimax Bellman-residual solvers such as MSBO, tabular-only bounds without function approximation, or lower bounds restricted to cycle initializations do not resolve stationary FQI extraction or moderate-N interpolation.",
+    "id": "FRL-750",
+    "lead": "Under realizability, Bellman completeness, and all-policy concentrability, minimax offline RL scales as Θ(H^2 / ε^2) and non-stationary reverse-order FQI matches it, whereas last-iterate and iterate-average stationary FQI provably suffer Ω(H^4 / ε^2). Whether any stationary FQI extractor breaks H^4—and how offline complexity interpolates at moderate |S| = N—remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">Ω</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi>min</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mfrac><mrow><msup><mi>H</mi><mn>2</mn></msup><mi>ln</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo></mrow><msup><mi>ε</mi><mn>2</mn></msup></mfrac></mstyle><mo separator=\"true\">,</mo><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mfrac><mi>N</mi><mi>H</mi></mfrac></mstyle><mo stretchy=\"false\">}</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo>≤</mo><msubsup><mi>n</mi><mrow><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">f</mi><mi mathvariant=\"normal\">f</mi></mrow><mo>∗</mo></msubsup><mo stretchy=\"false\">(</mo><mi>N</mi><mo separator=\"true\">,</mo><mi>H</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi>min</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mfrac><mrow><mi>N</mi><msup><mi>C</mi><mo>∗</mo></msup><mi>H</mi></mrow><msup><mi>ε</mi><mn>2</mn></msup></mfrac></mstyle><mo separator=\"true\">,</mo><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mfrac><mrow><mi>C</mi><msup><mi>H</mi><mn>2</mn></msup><mi>ln</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"script\">F</mi><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo></mrow><msup><mi>ε</mi><mn>2</mn></msup></mfrac></mstyle><mo stretchy=\"false\">}</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\Omega\\bigl(\\min\\{\\tfrac{H^2\\ln(1/\\delta)}{\\varepsilon^2},\\tfrac{N}{H}\\}\\bigr)\\le n_{\\mathrm{off}}^*(N,H)\\le \\widetilde{O}\\bigl(\\min\\{\\tfrac{N C^* H}{\\varepsilon^2},\\tfrac{C H^2\\ln(|\\mathcal{F}|/\\delta)}{\\varepsilon^2}\\}\\bigr).</annotation></semantics></math>",
+    "meaning": "First, does any stationary policy extractor π_stat(f_0, ..., f_K) built from FQI iterates attain Õ(C H^2 ln(|F|/δ) / ε^2), or does every stationary FQI output incur Ω(H^4 ln(1/δ) / ε^2)? Second, what is the exact minimax offline sample complexity for moderate state-space sizes |S| = N (closing the gap between min{H^2 ln(1/δ)/ε^2, N/H} and tabular Õ(N C* H / ε^2)) and for intermediate data-access models? Third, do approximate-ERM, iterate-average, and fresh-batch FQI lower bounds hold from arbitrary initializations f_0?",
+    "page": 18,
+    "paper": "discountoff",
+    "progress": [
+      {
+        "id": "FRL-750-E1",
+        "note": "Establishes the classical O(C H^4 ln(|F|/δ) / ε^2) sample complexity upper bound for Fitted Q-Iteration under realizability, Bellman completeness, and concentrability.",
+        "page": 5,
+        "paper": "chenjiangbatch",
+        "where": "Theorems 2–4, pp. 5–7"
+      },
+      {
+        "id": "FRL-750-E2",
+        "note": "Introduces minimax squared Bellman optimality minimization (MSBO), attaining O(C H^2 ln(|F|/δ) / ε^2) offline sample complexity with a stationary policy by avoiding iterative Bellman drift.",
+        "page": 6,
+        "paper": "xiejiangqstar",
+        "where": "Section 3, Theorem 2, pp. 5–9"
+      },
+      {
+        "id": "FRL-750-E3",
+        "note": "Settles tabular model-based offline RL at Õ(|S| C* H / ε^2), anchoring the small-state-space endpoint of the moderate-|S| interpolation gap.",
+        "page": 8,
+        "paper": "settleofflinevi",
+        "where": "Theorems 1–2, pp. 8–10"
+      },
+      {
+        "id": "FRL-750-E4",
+        "note": "Proves the Θ(H^2/ε^2) offline-vs-generative separation and the Θ(H^4/ε^2) tightness of last-iterate and iterate-average stationary FQI versus Θ(H^2/ε^2) reverse-order FQI, posing general stationary extractors, arbitrary initializations, and moderate-N interpolation as open.",
+        "page": 18,
+        "paper": "discountoff",
+        "where": "Theorems 1–2, p. 2, Theorems 6–8, pp. 17–18, and Section 5, p. 18"
+      }
+    ],
+    "related": [
+      "FRL-052",
+      "FRL-081",
+      "FRL-082",
+      "FRL-227",
+      "FRL-763"
+    ],
+    "revision": 1,
+    "setup": "Consider a γ-discounted MDP with effective horizon H = (1 − γ)^(−1), bounded rewards in [0, R_max], V_max = R_max H, and a value class F satisfying Q* in F, Bellman completeness T F ⊆ F, and all-policy concentrability C under n i.i.d. offline transitions D. Fitted Q-Iteration produces iterates f_k in argmin_{f in F} L̂_D(f; f_{k-1}) for k = 1, ..., K with greedy policies π_k = π_{f_k}, seeking an ε V_max-optimal policy.",
+    "status": "Open question",
+    "tex": "\\Omega\\bigl(\\min\\{\\tfrac{H^2\\ln(1/\\delta)}{\\varepsilon^2},\\tfrac{N}{H}\\}\\bigr)\\le n_{\\mathrm{off}}^*(N,H)\\le \\widetilde{O}\\bigl(\\min\\{\\tfrac{N C^* H}{\\varepsilon^2},\\tfrac{C H^2\\ln(|\\mathcal{F}|/\\delta)}{\\varepsilon^2}\\}\\bigr).",
+    "title": "Can any stationary policy extracted from Fitted Q-Iteration iterates break the Ω(H^4) horizon barrier, and what is the sharp moderate-state-space offline horizon rate?",
+    "topic": "Learning theory",
+    "where": "Section 5, p. 18, Table 1 and Theorems 1–2, p. 2, and Theorems 6–8, pp. 17–18",
+    "year": 2026
+  },
+  "source_versions": {
+    "chenjiangbatch": "2019-05-01",
+    "discountoff": "2026-12-14",
+    "settleofflinevi": "2024-03-08",
+    "xiejiangqstar": "2020-08-24"
+  },
+  "sources": {
+    "chenjiangbatch": {
+      "authors": [
+        "Jinglin Chen",
+        "Nan Jiang"
+      ],
+      "edition": "ICML 2019 · arXiv 1905.00360v1",
+      "pages": 27,
+      "sha256": "bde66c4a954180dc6ee19fcfc9479d040fdaaf96bc948cd14af85cf90827162a",
+      "title": "Information-Theoretic Considerations in Batch Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/1905.00360v1",
+      "year": 2019
+    },
+    "discountoff": {
+      "authors": [
+        "Sarina Xi",
+        "Tengyang Xie"
+      ],
+      "edition": "arXiv 2612.22753v1",
+      "pages": 67,
+      "sha256": "06df40aa0da1bcd34d5e98d478ec1f190d0a4c27ffa5199291c9238d62c3e2af",
+      "title": "Closing the Horizon Gaps in Sample-Efficient Offline Reinforcement Learning with Function Approximation",
+      "url": "https://arxiv.org/pdf/2612.22753v1",
+      "year": 2026
+    },
+    "settleofflinevi": {
+      "authors": [
+        "Gen Li",
+        "Laixi Shi",
+        "Yuxin Chen",
+        "Yuejie Chi",
+        "Yuting Wei"
+      ],
+      "edition": "arXiv 2204.05275v4",
+      "pages": 73,
+      "sha256": "8ec4c00cc1f8720f76ec8b0a67f1087a2931540ca823a4ffb9895e474db2efa5",
+      "title": "Settling the Sample Complexity of Model-Based Offline Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2204.05275v4",
+      "year": 2024
+    },
+    "xiejiangqstar": {
+      "authors": [
+        "Tengyang Xie",
+        "Nan Jiang"
+      ],
+      "edition": "UAI 2020 · arXiv 2003.03924v4",
+      "pages": 23,
+      "sha256": "dc0c7cf490a0123970acec5e66b712d1b03d5617e6f8cb3b25606110eebd6938",
+      "title": "Q* Approximation Schemes for Batch Reinforcement Learning: A Theoretical Comparison",
+      "url": "https://arxiv.org/pdf/2003.03924v4",
+      "year": 2020
+    }
+  }
+}

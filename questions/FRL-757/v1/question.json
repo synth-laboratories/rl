@@ -1,0 +1,125 @@
+{
+  "edition": "2026.32",
+  "posed": "2024-07-18",
+  "question": {
+    "boundary": "Reward-based Bradley–Terry offline guarantees under single-policy concentrability, tabular offline zero-sum Markov game bounds without function-approximation structure, or computationally intractable KL-regularized max-min confidence-set methods do not characterize C_tight or settle oracle-efficient unregularized general-preference alignment.",
+    "id": "FRL-757",
+    "lead": "Under Bradley–Terry preferences, χ²-Preference Optimization attains optimal offline rates under single-policy concentrability alone, whereas for general non-transitive preferences single-policy concentrability is provably impossible and Iterative χPO requires iterative policy-closure realizability and extra unlabeled samples. The exact minimal coverage functional and minimax sample complexity remain open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msubsup><mi mathvariant=\"script\">R</mi><mrow><mi mathvariant=\"normal\">g</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">n</mi></mrow><mo>∗</mo></msubsup><mo stretchy=\"false\">(</mo><mi>n</mi><mo stretchy=\"false\">)</mo><mo>≍</mo><mi mathvariant=\"normal\">Θ</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">(</mo><msqrt><mfrac><mrow><msub><mi>C</mi><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">g</mi><mi mathvariant=\"normal\">h</mi><mi mathvariant=\"normal\">t</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">Π</mi><mo separator=\"true\">,</mo><msup><mi mathvariant=\"normal\">ℓ</mi><mo>∗</mo></msup><mo separator=\"true\">,</mo><msub><mi>π</mi><mrow><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">f</mi></mrow></msub><mo stretchy=\"false\">)</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"normal\">Π</mi><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"script\">L</mi><mi mathvariant=\"normal\">∣</mi><mo stretchy=\"false\">)</mo></mrow><mi>n</mi></mfrac></msqrt><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msubsup><mi>C</mi><mi mathvariant=\"normal\">∞</mi><msub><mi>π</mi><mrow><mi mathvariant=\"normal\">M</mi><mi mathvariant=\"normal\">W</mi></mrow></msub></msubsup><mo>≺</mo><msub><mi>C</mi><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">g</mi><mi mathvariant=\"normal\">h</mi><mi mathvariant=\"normal\">t</mi></mrow></msub><mo>⪯</mo><msub><mi>C</mi><mrow><mi mathvariant=\"normal\">u</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">i</mi></mrow></msub><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathcal{R}_{\\mathrm{gen}}^*(n)\\asymp\\Theta\\Bigl(\\sqrt{\\frac{C_{\\mathrm{tight}}(\\Pi,\\ell^*,\\pi_{\\mathrm{ref}})\\log(|\\Pi||\\mathcal{L}|)}{n}}\\Bigr),\\qquad C_{\\infty}^{\\pi_{\\mathrm{MW}}}\\prec C_{\\mathrm{tight}}\\preceq C_{\\mathrm{uni}}.</annotation></semantics></math>",
+    "meaning": "Characterize the exact necessary and sufficient coverage functional C_tight(Π, ℓ*, π_ref) governing minimax offline alignment under general non-transitive preferences, and determine whether a computationally efficient regression-oracle algorithm achieves the minimax rate without extra unlabeled reference draws m or iterative mirror-descent policy-closure realizability.",
+    "page": 21,
+    "paper": "huangchipo",
+    "progress": [
+      {
+        "id": "FRL-757-E1",
+        "note": "Proves single-strategy concentrability is insufficient and unilateral concentrability is necessary and sufficient for tabular offline two-player zero-sum Markov games.",
+        "page": 5,
+        "paper": "cuiduoffline",
+        "where": "Theorem 3, pp. 5–6"
+      },
+      {
+        "id": "FRL-757-E2",
+        "note": "Provides pessimistic offline guarantees for KL-regularized general preferences using computationally intractable max-min confidence sets.",
+        "page": 7,
+        "paper": "yenlhf",
+        "where": "Section 3, pp. 6–8"
+      },
+      {
+        "id": "FRL-757-E3",
+        "note": "Separates global coverage requirements of offline DPO/IPO from local KL-ball coverage of online RLHF in the reward-based preference setting.",
+        "page": 5,
+        "paper": "songonlinedata",
+        "where": "Section 4, Theorems 4.1–4.2, pp. 5–7"
+      },
+      {
+        "id": "FRL-757-E4",
+        "note": "Proves single-policy concentrability is impossible for offline general preferences, proves Iterative χPO bounds via best-response χ²-coverage under policy-closure realizability and m unlabeled samples, and explicitly leaves the sharp coverage characterization open.",
+        "page": 21,
+        "paper": "huangchipo",
+        "where": "Theorems 7.1–7.2, pp. 18–21, and Section 8, p. 21"
+      }
+    ],
+    "related": [
+      "FRL-295",
+      "FRL-630",
+      "FRL-747",
+      "FRL-756"
+    ],
+    "revision": 1,
+    "setup": "Consider offline contextual alignment with prompt distribution ρ, reference policy π_ref, policy class Π, and realizable skew-symmetric general preference function ℓ*(x, a, b) = 2 P*(a ≻ b | x) − 1 in L. Given n offline preference tuples from ρ ∘ (π_ref × π_ref), the learner outputs π̂ minimizing the minimax-winner duality gap DG(π̂) = 2 max_{π in Π} ℓ*(π, π̂). Single-policy concentrability C_∞^{π_MW} fails (DG ≥ 1/6 even at C_∞^{π_MW} ≤ 2), while unilateral concentrability C_uni suffices.",
+    "status": "Open question",
+    "tex": "\\mathcal{R}_{\\mathrm{gen}}^*(n)\\asymp\\Theta\\Bigl(\\sqrt{\\frac{C_{\\mathrm{tight}}(\\Pi,\\ell^*,\\pi_{\\mathrm{ref}})\\log(|\\Pi||\\mathcal{L}|)}{n}}\\Bigr),\\qquad C_{\\infty}^{\\pi_{\\mathrm{MW}}}\\prec C_{\\mathrm{tight}}\\preceq C_{\\mathrm{uni}}.",
+    "title": "What is the exact minimal coverage condition and minimax sample complexity for offline alignment under general non-transitive preferences?",
+    "topic": "Learning theory",
+    "where": "Sections 7.1–7.3, Theorems 7.1–7.2, pp. 18–21, and Section 8, p. 21",
+    "year": 2024
+  },
+  "source_versions": {
+    "cuiduoffline": "2022-10-14",
+    "huangchipo": "2025-02-18",
+    "songonlinedata": "2024-07-16",
+    "yenlhf": "2024-02-11"
+  },
+  "sources": {
+    "cuiduoffline": {
+      "authors": [
+        "Qiwen Cui",
+        "Simon S. Du"
+      ],
+      "edition": "NeurIPS 2022 · arXiv 2201.03522v2",
+      "pages": 30,
+      "sha256": "32afccddc7c7db37469950d8fb77cf83b7335a7fe4289dd5d7aa9d8b885c74ee",
+      "title": "When is Offline Two-Player Zero-Sum Markov Game Solvable?",
+      "url": "https://arxiv.org/pdf/2201.03522v2",
+      "year": 2022
+    },
+    "huangchipo": {
+      "authors": [
+        "Audrey Huang",
+        "Wenhao Zhan",
+        "Tengyang Xie",
+        "Jason D. Lee",
+        "Wen Sun",
+        "Akshay Krishnamurthy",
+        "Dylan J. Foster"
+      ],
+      "edition": "ICLR 2025 · arXiv 2407.13399v3",
+      "pages": 58,
+      "sha256": "45fc0723b8dd4c8ad5585505da4538a8b67a5afec3e3e94ca53a43a1e83781fe",
+      "title": "Correcting the Mythos of KL-Regularization: Direct Alignment without Overoptimization via χ²-Preference Optimization",
+      "url": "https://arxiv.org/pdf/2407.13399v3",
+      "year": 2025
+    },
+    "songonlinedata": {
+      "authors": [
+        "Yuda Song",
+        "Gokul Swamy",
+        "Aarti Singh",
+        "J. Andrew Bagnell",
+        "Wen Sun"
+      ],
+      "edition": "NeurIPS 2024 · arXiv 2406.01462v2",
+      "pages": 24,
+      "sha256": "8b9f9e3f83c07ab9b32ad6cd34f4499a22bc3ca77dbfaa308e576202505cd7ba",
+      "title": "The Importance of Online Data in Understanding Preference Fine-tuning via Coverage",
+      "url": "https://arxiv.org/pdf/2406.01462v2",
+      "year": 2024
+    },
+    "yenlhf": {
+      "authors": [
+        "Chenlu Ye",
+        "Wei Xiong",
+        "Yuheng Zhang",
+        "Hanze Dong",
+        "Nan Jiang",
+        "Tong Zhang"
+      ],
+      "edition": "arXiv 2402.07314v1",
+      "pages": 31,
+      "sha256": "67474fddbb1711c51ff64fb8f31205bf5125ccf2a4992373c8cae3394d8892d1",
+      "title": "Online Iterative Reinforcement Learning from Human Feedback with General Preference Model",
+      "url": "https://arxiv.org/pdf/2402.07314v1",
+      "year": 2024
+    }
+  }
+}

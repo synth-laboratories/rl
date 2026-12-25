@@ -1,0 +1,121 @@
+{
+  "edition": "2026.32",
+  "posed": "2024-06-04",
+  "question": {
+    "boundary": "Latent-MDP analyses where the hidden task redraws every episode rather than staying fixed at test time, pretraining-phase task-complexity bounds, or algorithms relying on restrictive strong-identifiability clustering assumptions do not settle the minimax gap or minimal identifiability characterization.",
+    "id": "FRL-754",
+    "lead": "When a meta-RL agent knows a λ-separated family of M episodic MDPs from meta-training, test-time regret over H episodes is bounded between Ω(T M log H / λ) and O(T M^2 log(M H) / λ^4). Closing this M / λ^3 gap—and characterizing the weakest structural identifiability conditions yielding o(M) log H test-time regret without precomputed revealing policies—remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">Ω</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">(</mo><mfrac><mrow><mi>T</mi><mi>M</mi><mi>log</mi><mo>⁡</mo><mi>H</mi></mrow><mi>λ</mi></mfrac><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">)</mo><mo>≤</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mi mathvariant=\"script\">A</mi></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>M</mi><mo>∈</mo><mi mathvariant=\"script\">M</mi></mrow></munder><msub><mi>R</mi><mi>H</mi></msub><mo stretchy=\"false\">(</mo><mi>M</mi><mo separator=\"true\">,</mo><mi mathvariant=\"script\">A</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>O</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">(</mo><mfrac><mrow><mi>T</mi><msup><mi>M</mi><mn>2</mn></msup><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>M</mi><mi>H</mi><mo stretchy=\"false\">)</mo></mrow><msup><mi>λ</mi><mn>4</mn></msup></mfrac><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\Omega\\Bigl(\\frac{T M \\log H}{\\lambda}\\Bigr)\\le \\inf_{\\mathcal{A}}\\sup_{M\\in\\mathcal{M}} R_H(M,\\mathcal{A})\\le O\\Bigl(\\frac{T M^2\\log(M H)}{\\lambda^4}\\Bigr).</annotation></semantics></math>",
+    "meaning": "First, what is the exact minimax dependence on (M, λ) for test-time meta-RL regret under plain λ-separation, and can online test-time exploration eliminate meta-trained precomputed revealing policies? Second, what minimal structural or trajectory-level identifiability conditions on M (beyond finite small-policy-class strong identifiability and clustering) are necessary and sufficient for R_H = O(poly(T, λ^(−1)) · o(M) · log H) over huge or continuous task families?",
+    "page": 8,
+    "paper": "muttimetarl",
+    "progress": [
+      {
+        "id": "FRL-754-E1",
+        "note": "Establishes regret guarantees and lower bounds for latent MDPs where the latent context redraws each episode under separation conditions, rather than fixed-task test-time meta-RL adaptation.",
+        "page": 6,
+        "paper": "latentsharp",
+        "where": "Sections 3–4, pp. 5–9"
+      },
+      {
+        "id": "FRL-754-E2",
+        "note": "Proves the O(T M^2 log(M H) / λ^4) Identify-then-Commit upper bound for sim-to-real transfer under λ-separation using history-dependent identification.",
+        "page": 6,
+        "paper": "chendomainrand",
+        "where": "Theorems 1–4, pp. 6–8"
+      },
+      {
+        "id": "FRL-754-E3",
+        "note": "Sharpens learning and planning rates in strongly separated latent MDPs with per-episode latent draws, without closing the fixed-test-task meta-RL M / λ^3 gap.",
+        "page": 5,
+        "paper": "strongseparation",
+        "where": "Section 1, pp. 1–6"
+      },
+      {
+        "id": "FRL-754-E4",
+        "note": "Proves the Ω(T M log H / λ) test-time lower bound, introduces strong identifiability for sublinear-in-M logarithmic regret, and explicitly leaves the M / λ^3 minimax gap, precomputed revealing policy removal, and minimal identifiability conditions open.",
+        "page": 8,
+        "paper": "muttimetarl",
+        "where": "Theorem 4.1, pp. 5–6, Definition 2, p. 6, and Section 6, pp. 8–9"
+      }
+    ],
+    "related": [
+      "FRL-161",
+      "FRL-570",
+      "FRL-587",
+      "FRL-723",
+      "FRL-749"
+    ],
+    "revision": 1,
+    "setup": "A meta-RL agent knows a finite family M = {M_1, ..., M_M} of T-step episodic MDPs satisfying λ-separation: every distinct pair (M_i, M_j) admits a state-action pair (s, a) with ‖p_i(· | s, a) − p_j(· | s, a)‖_1 ≥ λ. At test time, nature fixes an unknown task M_{i*} in M for H episodes and the agent minimizes cumulative test-time regret R_H(M_{i*}, A) = ∑_{h=1}^H (V*_{i*} − V^{π_h}_{i*}).",
+    "status": "Open question",
+    "tex": "\\Omega\\Bigl(\\frac{T M \\log H}{\\lambda}\\Bigr)\\le \\inf_{\\mathcal{A}}\\sup_{M\\in\\mathcal{M}} R_H(M,\\mathcal{A})\\le O\\Bigl(\\frac{T M^2\\log(M H)}{\\lambda^4}\\Bigr).",
+    "title": "What is the minimax test-time meta-RL regret under λ-separation, and what minimal identifiability conditions yield sublinear-in-tasks logarithmic regret?",
+    "topic": "Exploration",
+    "where": "Sections 4–5, pp. 5–6, and Section 6, pp. 8–9",
+    "year": 2024
+  },
+  "source_versions": {
+    "chendomainrand": "2022-03-13",
+    "latentsharp": "2021-02-09",
+    "muttimetarl": "2024-06-04",
+    "strongseparation": "2024-06"
+  },
+  "sources": {
+    "chendomainrand": {
+      "authors": [
+        "Xiaoyu Chen",
+        "Jiachen Hu",
+        "Chi Jin",
+        "Lihong Li",
+        "Liwei Wang"
+      ],
+      "edition": "ICLR 2022 · arXiv 2110.03239v2",
+      "pages": 28,
+      "sha256": "25a9bcabb4f78aeb8286c31a489e53b5bd513a9bb8a5939dd41b335295b15fc3",
+      "title": "Understanding Domain Randomization for Sim-to-Real Transfer",
+      "url": "https://arxiv.org/pdf/2110.03239v2",
+      "year": 2022
+    },
+    "latentsharp": {
+      "authors": [
+        "Jeongyeol Kwon",
+        "Yonathan Efroni",
+        "Constantine Caramanis",
+        "Shie Mannor"
+      ],
+      "edition": "arXiv 2102.04939v1",
+      "pages": 48,
+      "sha256": "9873cf200271c34dd9016d01c8073acb544231ef145c4c5c3e8b9f96f136465e",
+      "title": "RL for Latent MDPs: Regret Guarantees and a Lower Bound",
+      "url": "https://arxiv.org/pdf/2102.04939v1",
+      "year": 2021
+    },
+    "muttimetarl": {
+      "authors": [
+        "Mirco Mutti",
+        "Aviv Tamar"
+      ],
+      "edition": "ICML 2024 · arXiv 2406.02282v1",
+      "pages": 25,
+      "sha256": "96fd9b87f6cb2d73a287c10f2143e0af6ead0f45fe273ef46ff210f6c8516211",
+      "title": "Test-Time Regret Minimization in Meta Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2406.02282v1",
+      "year": 2024
+    },
+    "strongseparation": {
+      "authors": [
+        "Fan Chen",
+        "Constantinos Daskalakis",
+        "Noah Golowich",
+        "Alexander Rakhlin"
+      ],
+      "edition": "COLT 2024",
+      "pages": 73,
+      "sha256": "78cff8b42456a731dec52efc31fed8f05f2004ff01ad526198332fd8d5e921c1",
+      "title": "Near-Optimal Learning and Planning in Separated Latent MDPs",
+      "url": "https://proceedings.mlr.press/v247/chen24c/chen24c.pdf",
+      "year": 2024
+    }
+  }
+}

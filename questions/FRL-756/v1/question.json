@@ -1,0 +1,126 @@
+{
+  "edition": "2026.32",
+  "posed": "2023-06-25",
+  "question": {
+    "boundary": "Contextual-bandit or deterministic-transition autoregressive Nash alignment algorithms (H = 1 or known transitions), final-state-only adversarial-MDP reductions with degraded ε^(−7) rates, or computationally intractable POMG OMLE algorithms do not resolve the single-player stochastic RL reduction problem.",
+    "id": "FRL-756",
+    "lead": "For utility-based RLHF, preference learning reduces cleanly to single-player stochastic RL without statistical overhead. Under general non-transitive trajectory preferences in multi-step unknown-transition MDPs, existing reductions require adversarial MDPs (degrading to O(d^7 H^14 / ε^7) in linear MDPs) or intractable POMG OMLE—leaving a direct single-player stochastic RL reduction open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">g</mi></mrow><mi>K</mi></msub><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">O</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>H</mi><mo stretchy=\"false\">)</mo><msqrt><mi>K</mi></msqrt><mo stretchy=\"false\">)</mo><mo>⟹</mo><mi mathvariant=\"normal\">∃</mi><mtext> </mtext><mi mathvariant=\"script\">A</mi><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">O</mi><mo stretchy=\"false\">)</mo><mo>:</mo><mrow><mi mathvariant=\"normal\">D</mi><mi mathvariant=\"normal\">G</mi></mrow><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>π</mi><mo>^</mo></mover><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>ε</mi><mtext> in </mtext><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>H</mi><mo stretchy=\"false\">)</mo><msup><mi>ε</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup><mo stretchy=\"false\">)</mo><mtext> episodes</mtext><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathrm{Reg}_K(\\mathcal{O})\\le\\widetilde{O}(\\mathrm{poly}(d,H)\\sqrt{K})\\Longrightarrow \\exists\\,\\mathcal{A}(\\mathcal{O}):\\mathrm{DG}(\\hat{\\pi})\\le\\varepsilon\\text{ in }\\widetilde{O}(\\mathrm{poly}(d,H)\\varepsilon^{-2})\\text{ episodes}.</annotation></semantics></math>",
+    "meaning": "Given a black-box single-player stochastic RL oracle achieving Õ(poly(d, H) √K) regret, does there exist a reduction finding an ε-approximate von Neumann winner under general non-transitive trajectory preferences in multi-step unknown-transition MDPs in Õ(poly(d, H) / ε^2) episodes—or is there a provable separation showing adversarial-MDP or Markov-game hardness is unavoidable?",
+    "page": 13,
+    "paper": "wangrlhf",
+    "progress": [
+      {
+        "id": "FRL-756-E1",
+        "note": "Proves utility-based RLHF reduces cleanly to stochastic RL, gives adversarial-MDP and POMG-OMLE reductions for general preferences, and explicitly poses reducing multi-step general-preference von Neumann winner learning to single-player stochastic RL as Open Problem 2.",
+        "page": 13,
+        "paper": "wangrlhf",
+        "where": "Theorems 11–13 and Example 5, pp. 9–12, and Section 5, Open Problem 2, p. 13"
+      },
+      {
+        "id": "FRL-756-E2",
+        "note": "Handles non-Markovian and non-transitive preferences via self-play using an adversarial no-regret policy optimization subroutine rather than a single-player stochastic RL oracle.",
+        "page": 6,
+        "paper": "swamyspo",
+        "where": "Sections 3–4, pp. 4–8"
+      },
+      {
+        "id": "FRL-756-E3",
+        "note": "Analyzes online iterative KL-regularized RLHF under general preference models in the single-step contextual bandit setting without unknown multi-step MDP transitions.",
+        "page": 8,
+        "paper": "yenlhf",
+        "where": "Sections 3–4, pp. 6–10"
+      },
+      {
+        "id": "FRL-756-E4",
+        "note": "Proves self-play preference optimization convergence in deterministic autoregressive generation via multiplicative weights, not stochastic multi-step unknown-transition MDPs.",
+        "page": 5,
+        "paper": "wusppo",
+        "where": "Section 3, Theorem 3.1, pp. 4–6"
+      }
+    ],
+    "related": [
+      "FRL-118",
+      "FRL-169",
+      "FRL-629",
+      "FRL-630",
+      "FRL-757"
+    ],
+    "revision": 1,
+    "setup": "Consider an episodic MDP (S, A, H, P) with unknown transition kernel P in P and a general, possibly non-transitive trajectory preference oracle M : T × T → [0, 1] (with M(τ, τ') + M(τ', τ) = 1) in a known class M_pref. Let M(π_1, π_2) = E_{τ_1 ~ π_1, τ_2 ~ π_2}[M(τ_1, τ_2)]. A policy π̂ is an ε-approximate von Neumann winner if its duality gap satisfies DG(π̂) = max_{π in Π} M(π, π̂) − 1/2 ≤ ε.",
+    "status": "Open question",
+    "tex": "\\mathrm{Reg}_K(\\mathcal{O})\\le\\widetilde{O}(\\mathrm{poly}(d,H)\\sqrt{K})\\Longrightarrow \\exists\\,\\mathcal{A}(\\mathcal{O}):\\mathrm{DG}(\\hat{\\pi})\\le\\varepsilon\\text{ in }\\widetilde{O}(\\mathrm{poly}(d,H)\\varepsilon^{-2})\\text{ episodes}.",
+    "title": "Can finding the von Neumann winner under general non-transitive trajectory preferences in multi-step MDPs be reduced to single-player stochastic RL?",
+    "topic": "Learning theory",
+    "where": "Section 5, Open Problem 2, p. 13, and Sections 4.1–4.3, pp. 9–12",
+    "year": 2023
+  },
+  "source_versions": {
+    "swamyspo": "2024-01-08",
+    "wangrlhf": "2023-11-03",
+    "wusppo": "2024-10-04",
+    "yenlhf": "2024-02-11"
+  },
+  "sources": {
+    "swamyspo": {
+      "authors": [
+        "Gokul Swamy",
+        "Christoph Dann",
+        "Rahul Kidambi",
+        "Zhiwei Steven Wu",
+        "Alekh Agarwal"
+      ],
+      "edition": "arXiv 2401.04056v1",
+      "pages": 28,
+      "sha256": "a8c9edd12526b5e429bd34203014a477e6e632d92f3709e00bf7792198cdabb3",
+      "title": "A Minimaximalist Approach to Reinforcement Learning from Human Feedback",
+      "url": "https://arxiv.org/pdf/2401.04056v1",
+      "year": 2024
+    },
+    "wangrlhf": {
+      "authors": [
+        "Yuanhao Wang",
+        "Qinghua Liu",
+        "Chi Jin"
+      ],
+      "edition": "NeurIPS 2023 · arXiv 2306.14111v2",
+      "pages": 29,
+      "sha256": "62ac2ea77d0f55f184cdbc52fedbef3c2605fe1fbc4d1d612bfb1373897acae7",
+      "title": "Is RLHF More Difficult than Standard RL? A Theoretical Perspective",
+      "url": "https://arxiv.org/pdf/2306.14111v2",
+      "year": 2023
+    },
+    "wusppo": {
+      "authors": [
+        "Yue Wu",
+        "Zhiqing Sun",
+        "Huizhuo Yuan",
+        "Kaixuan Ji",
+        "Yiming Yang",
+        "Quanquan Gu"
+      ],
+      "edition": "ICLR 2025 · arXiv 2405.00675v5",
+      "pages": 31,
+      "sha256": "cd41f7714748f65b520fd05a429ce848b11cfdb26adf01070d5de79511719265",
+      "title": "Self-Play Preference Optimization for Language Model Alignment",
+      "url": "https://arxiv.org/pdf/2405.00675v5",
+      "year": 2024
+    },
+    "yenlhf": {
+      "authors": [
+        "Chenlu Ye",
+        "Wei Xiong",
+        "Yuheng Zhang",
+        "Hanze Dong",
+        "Nan Jiang",
+        "Tong Zhang"
+      ],
+      "edition": "arXiv 2402.07314v1",
+      "pages": 31,
+      "sha256": "67474fddbb1711c51ff64fb8f31205bf5125ccf2a4992373c8cae3394d8892d1",
+      "title": "Online Iterative Reinforcement Learning from Human Feedback with General Preference Model",
+      "url": "https://arxiv.org/pdf/2402.07314v1",
+      "year": 2024
+    }
+  }
+}

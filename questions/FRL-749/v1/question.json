@@ -1,0 +1,122 @@
+{
+  "edition": "2026.32",
+  "posed": "2025-09-29",
+  "question": {
+    "boundary": "Low-degree or SQ conditional separations, single-step linear-attention asymptotics, or kernel-regime linear-Gaussian PAC-Bayes bounds without feature learning do not settle unconditional separations, adaptive compute–capacity scaling laws, or multi-step multilayer softmax TTT.",
+    "id": "FRL-749",
+    "lead": "Under the low-degree polynomial conjecture, local Test-Time Training beats global learners by a superpolynomial sample gap on sparse locally linear functions, while single-step linear-attention TTT exhibits exact asymptotic phase transitions. Removing the low-degree assumption, deriving optimal adaptive compute–capacity scaling laws (including test-time online RL), and handling multi-step multilayer softmax Transformers remain open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>n</mi><mrow><mi mathvariant=\"normal\">g</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">b</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">l</mi></mrow></msub><mo>≳</mo><mi>exp</mi><mo>⁡</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi mathvariant=\"normal\">Ω</mi><mo stretchy=\"false\">(</mo><mo stretchy=\"false\">(</mo><mi>log</mi><mo>⁡</mo><mi>d</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo>≫</mo><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>d</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msub><mi>n</mi><mrow><mi mathvariant=\"normal\">T</mi><mi mathvariant=\"normal\">T</mi><mi mathvariant=\"normal\">T</mi></mrow></msub><mo separator=\"true\">,</mo><mspace width=\"2em\"/><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><msub><mi>d</mi><mn>2</mn></msub><mo separator=\"true\">,</mo><mi>k</mi><mo stretchy=\"false\">(</mo><mo>⋅</mo><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><msub><mi>B</mi><mrow><mi mathvariant=\"normal\">T</mi><mi mathvariant=\"normal\">T</mi><mi mathvariant=\"normal\">T</mi></mrow></msub></mrow></munder><msub><mi mathvariant=\"double-struck\">E</mi><msup><mi>x</mi><mo>∗</mo></msup></msub><mo stretchy=\"false\">[</mo><msub><mi mathvariant=\"script\">R</mi><mrow><mi mathvariant=\"normal\">T</mi><mi mathvariant=\"normal\">T</mi><mi mathvariant=\"normal\">T</mi></mrow></msub><mo stretchy=\"false\">(</mo><msup><mi>x</mi><mo>∗</mo></msup><mo separator=\"true\">;</mo><msub><mi>d</mi><mn>2</mn></msub><mo separator=\"true\">,</mo><mi>k</mi><mo stretchy=\"false\">(</mo><msup><mi>x</mi><mo>∗</mo></msup><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><msub><mi>B</mi><mrow><mi mathvariant=\"normal\">T</mi><mi mathvariant=\"normal\">T</mi><mi mathvariant=\"normal\">T</mi></mrow></msub><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">n_{\\mathrm{global}}\\gtrsim \\exp\\bigl(\\Omega((\\log d)^2)\\bigr)\\gg \\mathrm{poly}(d)=n_{\\mathrm{TTT}},\\qquad \\min_{d_2,k(\\cdot),B_{\\mathrm{TTT}}}\\mathbb{E}_{x^*}[\\mathcal{R}_{\\mathrm{TTT}}(x^*;d_2,k(x^*),B_{\\mathrm{TTT}})].</annotation></semantics></math>",
+    "meaning": "First, can the superpolynomial sample separation between global learning and local TTT on F_{d,s,k} be established unconditionally (beyond SQ/low-degree frameworks)? Second, what is the exact test-point-dependent optimal neighborhood size k*(x*) and joint pretraining-capacity versus test-time-compute frontier (d_2, B_TTT), including interactive test-time online RL? Third, do sharp finite-sample risk bounds and phase transitions extend from single-step one-layer linear attention to multi-step TTT on multilayer softmax Transformers?",
+    "page": 10,
+    "paper": "hubotterttt",
+    "progress": [
+      {
+        "id": "FRL-749-E1",
+        "note": "Proves nearest-neighbor retrieval redundancy failure for test-time fine-tuning, introduces SIFT active data selection, and flags test-time fine-tuning scaling laws as open.",
+        "page": 10,
+        "paper": "hubottersift",
+        "where": "Sections 3–4, pp. 4–7, and Section 6, p. 10"
+      },
+      {
+        "id": "FRL-749-E2",
+        "note": "Derives exact single-step TTT population loss and phase transitions for one-layer linear Transformers, explicitly leaving multi-step TTT and multilayer softmax attention open.",
+        "page": 13,
+        "paper": "gozetenttt",
+        "where": "Theorems 4.5 and 5.3, pp. 8–10, and Section 7, p. 13"
+      },
+      {
+        "id": "FRL-749-E3",
+        "note": "Proves SQ/low-degree separation for local TTT on F_{d,s,k} and explicitly poses optimal neighborhood sizing, compute-efficiency tradeoffs, and test-time online RL as open.",
+        "page": 10,
+        "paper": "hubotterttt",
+        "where": "Section 6, p. 10, Appendix A.1 Proposition 2, p. 17, and Appendix C.4 Proposition 11, p. 26"
+      },
+      {
+        "id": "FRL-749-E4",
+        "note": "Develops PAC-Bayes and Bayes-optimal subspace bounds for kernel-regime linear-Gaussian TTT, leaving non-quadratic losses and deep feature-learning dynamics open.",
+        "page": 18,
+        "paper": "wakayamattt",
+        "where": "Section 6, p. 18"
+      }
+    ],
+    "related": [
+      "FRL-720",
+      "FRL-747",
+      "FRL-751",
+      "FRL-754"
+    ],
+    "revision": 1,
+    "setup": "Under the Linear Representation Hypothesis on standard Gaussian space (ℝ^d, γ_d), let F_{d,s,k} be the class of s-sparse k-locally linear functions f*(x) = ∑_{i=1}^k (w_i^T x) 1_{K_i}(x) with k ≍ d^{c_1}, s ≍ 1, and bounded L^1 gradient norm. Given a globally underparameterized feature map Ψ : X → ℝ^{d_2}, Test-Time Training specializes on a retrieved neighborhood B_{x*}^Ψ(r) of size k(x*) with test-time gradient budget B_TTT (or runs T gradient steps on a multilayer softmax Transformer with k demonstrations and n in-context examples).",
+    "status": "Open question",
+    "tex": "n_{\\mathrm{global}}\\gtrsim \\exp\\bigl(\\Omega((\\log d)^2)\\bigr)\\gg \\mathrm{poly}(d)=n_{\\mathrm{TTT}},\\qquad \\min_{d_2,k(\\cdot),B_{\\mathrm{TTT}}}\\mathbb{E}_{x^*}[\\mathcal{R}_{\\mathrm{TTT}}(x^*;d_2,k(x^*),B_{\\mathrm{TTT}})].",
+    "title": "Does Test-Time Training admit an unconditional separation from global learning, an optimal adaptive compute–capacity scaling law, and multi-step multilayer softmax Transformer guarantees?",
+    "topic": "Learning theory",
+    "where": "Section 6, p. 10, Appendix A.1 Proposition 2, p. 17, and Appendix C.4 Proposition 11, p. 26",
+    "year": 2025
+  },
+  "source_versions": {
+    "gozetenttt": "2026-02-21",
+    "hubottersift": "2025-02-08",
+    "hubotterttt": "2026-02-06",
+    "wakayamattt": "2026-10-19"
+  },
+  "sources": {
+    "gozetenttt": {
+      "authors": [
+        "Halil Alperen Gozeten",
+        "M. Emrullah Ildiz",
+        "Xuechen Zhang",
+        "Mahdi Soltanolkotabi",
+        "Marco Mondelli",
+        "Samet Oymak"
+      ],
+      "edition": "ICML 2025 · arXiv 2503.11842v2",
+      "pages": 38,
+      "sha256": "5353b3a5618f66f30c47055c6c3be571da7361adf118ffefd306acd43ec4d150",
+      "title": "Test-Time Training Provably Improves Transformers as In-Context Learners",
+      "url": "https://arxiv.org/pdf/2503.11842v2",
+      "year": 2026
+    },
+    "hubottersift": {
+      "authors": [
+        "Jonas Hübotter",
+        "Sascha Bongni",
+        "Ido Hakimi",
+        "Andreas Krause"
+      ],
+      "edition": "ICLR 2025 · arXiv 2410.08020v3",
+      "pages": 58,
+      "sha256": "c01a954f274810285a5971ba8cb0ec4df259a6410ac682becc427ebffba48ff2",
+      "title": "Efficiently Learning at Test-Time: Active Fine-Tuning of LLMs",
+      "url": "https://arxiv.org/pdf/2410.08020v3",
+      "year": 2025
+    },
+    "hubotterttt": {
+      "authors": [
+        "Jonas Hübotter",
+        "Patrik Wolf",
+        "Alexander Shevchenko",
+        "Dennis Jüni",
+        "Andreas Krause",
+        "Gil Kur"
+      ],
+      "edition": "ICLR 2026 · arXiv 2509.24510v4",
+      "pages": 35,
+      "sha256": "2c58ebf21100953d97c1dc9ef57cb41f0dd02c36eeea9b458328e5834c8b4b96",
+      "title": "Specialization after Generalization: Towards Understanding Test-Time Training in Foundation Models",
+      "url": "https://arxiv.org/pdf/2509.24510v4",
+      "year": 2026
+    },
+    "wakayamattt": {
+      "authors": [
+        "Tomoya Wakayama"
+      ],
+      "edition": "arXiv 2606.15569v2",
+      "pages": 39,
+      "sha256": "9ecb26a02d736dd1ce2dd50dbd1d3b5b9390c81a8884263a25e963c47a5701a9",
+      "title": "A Decision-Theoretic View of Test-Time Training: When, How Far, and Which Directions to Adapt",
+      "url": "https://arxiv.org/pdf/2606.15569v2",
+      "year": 2026
+    }
+  }
+}
