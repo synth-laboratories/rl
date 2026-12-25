@@ -1,0 +1,118 @@
+{
+  "edition": "2026.27",
+  "posed": "2014-05-23",
+  "question": {
+    "boundary": "Distributions restricted to regular marginals (where REV(D) ≤ 2 BREV(D) is already tight) or identically distributed items do not resolve the general heterogeneous independent-item constant α^*.",
+    "id": "FRL-667",
+    "lead": "For a single additive buyer with independent item values, optimal truthful auctions may require randomized infinite menus, yet the better of selling separately and grand bundling achieves a constant fraction of optimal revenue. Sharp 2026 breakthroughs narrowed the worst-case constant inside [2.11, 2.645]. What is its exact value?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mi>α</mi><mo>∗</mo></msup><mo>:</mo><mo>=</mo><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>m</mi><mo>≥</mo><mn>1</mn></mrow></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>D</mi><mo>=</mo><msub><mi>D</mi><mn>1</mn></msub><mo>×</mo><mo>⋯</mo><mo>×</mo><msub><mi>D</mi><mi>m</mi></msub></mrow></munder><mfrac><mrow><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">E</mi><mi mathvariant=\"normal\">V</mi></mrow><mo stretchy=\"false\">(</mo><mi>D</mi><mo stretchy=\"false\">)</mo></mrow><mrow><mi>max</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><mrow><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">E</mi><mi mathvariant=\"normal\">V</mi></mrow><mo stretchy=\"false\">(</mo><mi>D</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mtext> </mtext><mrow><mi mathvariant=\"normal\">B</mi><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">E</mi><mi mathvariant=\"normal\">V</mi></mrow><mo stretchy=\"false\">(</mo><mi>D</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">}</mo></mrow></mfrac><mo>∈</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">[</mo><mn>2.11</mn><mo separator=\"true\">,</mo><mtext>  </mtext><mn>1</mn><mo>+</mo><mfrac><msup><mi>π</mi><mn>2</mn></msup><mn>6</mn></mfrac><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">]</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\alpha^* := \\sup_{m\\ge 1}\\sup_{D = D_1\\times\\cdots\\times D_m}\\frac{\\mathrm{REV}(D)}{\\max\\{\\mathrm{SREV}(D),\\,\\mathrm{BREV}(D)\\}} \\in \\Bigl[2.11,\\; 1 + \\frac{\\pi^2}{6}\\Bigr].</annotation></semantics></math>",
+    "meaning": "Determine the exact worst-case approximation constant α^* over all finite item counts m and arbitrary independent nonnegative product distributions D, closing the remaining gap between the lower bound 2.11 and the upper bound 1 + π²/6 ≈ 2.645 (and determining whether optimal deterministic mechanisms achieve a strictly smaller worst-case ratio against REV).",
+    "page": 4,
+    "paper": "babaioffadditive",
+    "progress": [
+      {
+        "id": "FRL-667-E1",
+        "note": "Proves the first constant-factor guarantee REV ≤ 6 max{SREV, BREV} for an independent additive buyer via core-tail decomposition.",
+        "page": 4,
+        "paper": "babaioffadditive",
+        "where": "Abstract, p. 1, and Section 1, p. 4"
+      },
+      {
+        "id": "FRL-667-E2",
+        "note": "Tightens the worst-case upper bound for arbitrary independent additive items from 5.2 down to REV ≤ 3.52 max{SREV, BREV}.",
+        "page": 1,
+        "paper": "caiseparatebundle",
+        "where": "Abstract and Theorem 1, p. 1"
+      },
+      {
+        "id": "FRL-667-E3",
+        "note": "Develops nonlinear mathematical programming duality to prove REV ≤ 3.5 max{SREV, BREV} for general independent items and resolves the exact two-item i.i.d. separate-selling constant.",
+        "page": 5,
+        "paper": "giannakopouloshahn",
+        "where": "Section 1, Proposition 4.10, p. 5"
+      },
+      {
+        "id": "FRL-667-E4",
+        "note": "Proves REV ≤ SREV + (π²/6) BREV ≤ 2.645 max{SREV, BREV} and raises the lower bound beyond 2 to above 2.11, leaving closing [2.11, 2.645] as an immediate open problem.",
+        "page": 3,
+        "paper": "huangbundling",
+        "where": "Theorems 1.2–1.3, p. 3, and Section 6, p. 21"
+      }
+    ],
+    "related": [
+      "FRL-582",
+      "FRL-583",
+      "FRL-605"
+    ],
+    "revision": 1,
+    "setup": "A monopolist sells m heterogeneous indivisible items to a single risk-neutral additive buyer whose valuation vector v = (v_1, …, v_m) in R_(≥0)^m is drawn from a product distribution D = D_1 × … × D_m. Let REV(D) denote the maximum expected revenue over all dominant-strategy incentive-compatible, individually rational (possibly randomized) mechanisms, let SREV(D) denote the optimal revenue from selling each item separately at posted prices, and let BREV(D) denote the optimal revenue from posting a single grand-bundle price.",
+    "status": "Open question",
+    "tex": "\\alpha^* := \\sup_{m\\ge 1}\\sup_{D = D_1\\times\\cdots\\times D_m}\\frac{\\mathrm{REV}(D)}{\\max\\{\\mathrm{SREV}(D),\\,\\mathrm{BREV}(D)\\}} \\in \\Bigl[2.11,\\; 1 + \\frac{\\pi^2}{6}\\Bigr].",
+    "title": "What is the exact worst-case revenue approximation constant of selling separately or grand bundling for an independent additive buyer?",
+    "topic": "Optimization",
+    "where": "Abstract, p. 1, and Section 1, Theorem 1, p. 4",
+    "year": 2014
+  },
+  "source_versions": {
+    "babaioffadditive": "2014-05-23",
+    "caiseparatebundle": "2026-09-24",
+    "giannakopouloshahn": "2026-09-28",
+    "huangbundling": "2026-10-18"
+  },
+  "sources": {
+    "babaioffadditive": {
+      "authors": [
+        "Moshe Babaioff",
+        "Nicole Immorlica",
+        "Brendan Lucier",
+        "S. Matthew Weinberg"
+      ],
+      "edition": "arXiv 1405.6146v1",
+      "pages": 25,
+      "sha256": "cc47efe06a9976bce2da143e0e796ad3a66f64a8c1fccc4df07fb453aec58ec0",
+      "title": "A Simple and Approximately Optimal Mechanism for an Additive Buyer",
+      "url": "https://arxiv.org/pdf/1405.6146v1",
+      "year": 2014
+    },
+    "caiseparatebundle": {
+      "authors": [
+        "Yang Cai",
+        "Vineet Gupta",
+        "Yanchen Jiang",
+        "Christopher Liaw",
+        "Aranyak Mehta",
+        "Grigoris Velegkas",
+        "Di Wang"
+      ],
+      "edition": "arXiv 2609.28873v1",
+      "pages": 11,
+      "sha256": "8dccbb72b0f69387518aee06a9c70e9274aade33fcbe255343bf89acea16cf9e",
+      "title": "Improved Revenue Guarantees for Selling Separately and Bundling",
+      "url": "https://arxiv.org/pdf/2609.28873v1",
+      "year": 2026
+    },
+    "giannakopouloshahn": {
+      "authors": [
+        "Yiannis Giannakopoulos",
+        "Johannes Hahn"
+      ],
+      "edition": "arXiv 2609.35711v1",
+      "pages": 39,
+      "sha256": "1b600c7bb1da8537e4897c92761429fa22827b2f39d8ac53729448434e155e0c",
+      "title": "On the Power of Determinism in Multi-Item Auctions",
+      "url": "https://arxiv.org/pdf/2609.35711v1",
+      "year": 2026
+    },
+    "huangbundling": {
+      "authors": [
+        "Yichen Huang"
+      ],
+      "edition": "arXiv 2610.24973v1",
+      "pages": 27,
+      "sha256": "b275c1ae831d9515fc71346e729e735e51a187839b3f8704c563b46bea8af8b1",
+      "title": "A Bulow-Klemperer Theorem for Bundling and Improved Approximation Bounds for Simple Auctions",
+      "url": "https://arxiv.org/pdf/2610.24973v1",
+      "year": 2026
+    }
+  }
+}

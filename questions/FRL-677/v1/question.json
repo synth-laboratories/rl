@@ -1,0 +1,116 @@
+{
+  "edition": "2026.27",
+  "posed": "2012-11-16",
+  "question": {
+    "boundary": "Large-L asymptotic optimality of constant-order policies (which degrades at moderate L or heavy-tailed demands), backlogged-demand models, and zero-lead-time learning bounds do not resolve uniform finite-L PTAS existence or positive-L censored dynamic regret.",
+    "id": "FRL-677",
+    "lead": "Lost-sales inventory control with positive lead time L suffers an exponential pipeline state space: constant-order policies become exponentially near-optimal as L grows, while base-stock and capped base-stock policies remain stuck near constant factors 2 and 1.79 for finite L. Does a uniform-in-L PTAS exist, and what is the tight non-stationary censored-demand regret?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>I</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mo stretchy=\"false\">(</mo><msub><mi>I</mi><mi>t</mi></msub><mo>+</mo><msub><mi>q</mi><mrow><mi>t</mi><mo>−</mo><mi>L</mi></mrow></msub><mo>−</mo><msub><mi>D</mi><mi>t</mi></msub><msup><mo stretchy=\"false\">)</mo><mo>+</mo></msup><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mrow><mi mathvariant=\"normal\">C</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">t</mi></mrow><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>π</mi><mo stretchy=\"true\">^</mo></mover><mo stretchy=\"false\">)</mo><mo>≤</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo>+</mo><mi>ε</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><mrow><mi mathvariant=\"normal\">O</mi><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">T</mi></mrow><mo stretchy=\"false\">(</mo><mi>L</mi><mo separator=\"true\">,</mo><mi>F</mi><mo separator=\"true\">,</mo><mi>h</mi><mo separator=\"true\">,</mo><mi>p</mi><mo stretchy=\"false\">)</mo><mtext> in </mtext><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>L</mi><mo separator=\"true\">,</mo><msup><mi>ε</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy=\"false\">)</mo><mtext> time</mtext><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">I_{t+1} = (I_t + q_{t-L} - D_t)^+,\\qquad \\mathrm{Cost}(\\widehat{\\pi}) \\le (1+\\varepsilon)\\,\\mathrm{OPT}(L,F,h,p)\\ \\text{in }\\operatorname{poly}(L,\\varepsilon^{-1})\\text{ time}.</annotation></semantics></math>",
+    "meaning": "First, determine whether single-sourcing lost-sales inventory control with arbitrary positive lead time L and general i.i.d. demand admits a polynomial-time (1+ε)-approximation scheme running in poly(L, 1/ε) time uniformly across all finite L (and find the exact worst-case approximation factor of capped base-stock policies). Second, determine the exact minimax dynamic regret in (L, V_T, T) under non-stationary censored demand with positive lead time.",
+    "page": 5,
+    "paper": "goldbergconstorder",
+    "progress": [
+      {
+        "id": "FRL-677-E1",
+        "note": "Proves constant-order policies are asymptotically optimal as lead time L → ∞ despite the exponential pipeline state space, leaving tight finite-L bounds open.",
+        "page": 5,
+        "paper": "goldbergconstorder",
+        "where": "Section 1, p. 1, and Section 3, Open question, p. 5"
+      },
+      {
+        "id": "FRL-677-E2",
+        "note": "Shows the optimality gap of constant-order policies decays exponentially in L while noting tight uniform bounds for small and moderate L remain open.",
+        "page": 10,
+        "paper": "xingoldbergexp",
+        "where": "Abstract, p. 1, and Section 4, Open question, pp. 10–11"
+      },
+      {
+        "id": "FRL-677-E3",
+        "note": "Establishes convex-MDP learning bounds and linear-in-L bias-span control for stationary censored-demand lost-sales inventory control.",
+        "page": 14,
+        "paper": "singlesourcebias",
+        "where": "Section 3.4, Lemma 9 (journal p. 1658)"
+      },
+      {
+        "id": "FRL-677-E4",
+        "note": "Proves non-stationary censored-demand regret scaling as Õ(U(L+1)^(2/3) S^(1/3) T^(2/3)) with positive lead times and explicitly leaves optimal dependence on lead time, switches, and horizon open.",
+        "page": 26,
+        "paper": "amirileadtime",
+        "where": "Theorem 4 and Open question, p. 26"
+      }
+    ],
+    "related": [
+      "FRL-212",
+      "FRL-047",
+      "FRL-400"
+    ],
+    "revision": 1,
+    "setup": "In periodic-review single-sourcing lost-sales inventory control with integer lead time L ≥ 1, holding cost h, lost-sales penalty p, and nonnegative demand D_t, the state is the (L+1)-dimensional pipeline vector (I_t, q_{t−L}, …, q_{t−1}). After order q_{t−L} arrives and demand D_t occurs, inventory updates via I_{t+1} = (I_t + q_{t−L} − D_t)^+ with per-period cost h I_{t+1} + p (D_t − I_t − q_{t−L})^+. Under known i.i.d. demand F, let OPT(L, F, h, p) be the minimum long-run average cost; under unknown non-stationary censored demand with variation budget V_T (or S switches), measure dynamic regret against time-varying base-stock policies.",
+    "status": "Open question",
+    "tex": "I_{t+1} = (I_t + q_{t-L} - D_t)^+,\\qquad \\mathrm{Cost}(\\widehat{\\pi}) \\le (1+\\varepsilon)\\,\\mathrm{OPT}(L,F,h,p)\\ \\text{in }\\operatorname{poly}(L,\\varepsilon^{-1})\\text{ time}.",
+    "title": "Does single-sourcing lost-sales inventory control with positive lead time admit a PTAS, and what is its optimal non-stationary censored-demand regret?",
+    "topic": "Planning",
+    "where": "Section 1, p. 1, and Section 3, Open question, p. 5",
+    "year": 2012
+  },
+  "source_versions": {
+    "amirileadtime": "2026-02-05",
+    "goldbergconstorder": "2012-11-16",
+    "singlesourcebias": "2022-03-25",
+    "xingoldbergexp": "2014-09-04"
+  },
+  "sources": {
+    "amirileadtime": {
+      "authors": [
+        "Nele H. Amiri",
+        "Sean R. Sinclair",
+        "Maximiliano Udenio"
+      ],
+      "edition": "arXiv 2602.05799v1",
+      "pages": 82,
+      "sha256": "bbb22724604f7508fecce50656f68d1e6627873c51f92e7920701601ade032a5",
+      "title": "Non-Stationary Inventory Control with Lead Times",
+      "url": "https://arxiv.org/pdf/2602.05799v1",
+      "year": 2026
+    },
+    "goldbergconstorder": {
+      "authors": [
+        "David A. Goldberg",
+        "Dmitriy A. Katz-Rogozhnikov",
+        "Yingdong Lu",
+        "Mayank Sharma",
+        "Mark S. Squillante"
+      ],
+      "edition": "arXiv 1211.4063v1",
+      "pages": 17,
+      "sha256": "f59067ff9c6121fc7211222fdb18007d03ae6d4fd9e17a50dd2b5e78b14b6db5",
+      "title": "Asymptotic Optimality of Constant-Order Policies for Lost Sales Inventory Models with Large Lead Times",
+      "url": "https://arxiv.org/pdf/1211.4063v1",
+      "year": 2012
+    },
+    "singlesourcebias": {
+      "authors": [
+        "Shipra Agrawal",
+        "Randy Jia"
+      ],
+      "edition": "Operations Research 70(3)",
+      "pages": 20,
+      "sha256": "8c760f8cf4c46c56adc8776381d36b6dd6901d105c8917ae1a707b0bcf2e0e38",
+      "title": "Learning in Structured MDPs with Convex Cost Functions: Improved Regret Bounds for Inventory Management",
+      "url": "https://par.nsf.gov/servlets/purl/10374181",
+      "year": 2022
+    },
+    "xingoldbergexp": {
+      "authors": [
+        "Linwei Xin",
+        "David A. Goldberg"
+      ],
+      "edition": "arXiv 1409.1499v1",
+      "pages": 28,
+      "sha256": "5dca1d0d04faa9816c6633b58391c547e495e4044b56bd673d4b38961aeee530",
+      "title": "Optimality gap of constant-order policies decays exponentially in the lead time for lost sales models",
+      "url": "https://arxiv.org/pdf/1409.1499v1",
+      "year": 2014
+    }
+  }
+}

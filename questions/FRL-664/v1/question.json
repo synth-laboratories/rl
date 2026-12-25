@@ -1,0 +1,112 @@
+{
+  "edition": "2026.27",
+  "posed": "2013-08-27",
+  "question": {
+    "boundary": "Probabilistic existence proofs, constructions whose alphabet size grows with n (such as polylogarithmic in n), and constructions conditional on unproven number-theoretic conjectures such as Moore–Schulman exponential-sum bounds or the ABC conjecture do not settle the question.",
+    "id": "FRL-664",
+    "lead": "Random tree codes exist over constant alphabets and provide the causal anytime reliability required to stabilize unstable linear plants over noisy links, yet every unconditional explicit construction still pays a growing alphabet size. Can an unconditional polynomial-time construction achieve constant alphabet and constant relative distance simultaneously?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi mathvariant=\"normal\">Δ</mi><mrow><mi mathvariant=\"normal\">H</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">m</mi></mrow></msub><mtext> ⁣</mtext><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">(</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi>T</mi><mo stretchy=\"false\">(</mo><msub><mi>u</mi><mrow><mo>≤</mo><mi>t</mi></mrow></msub><mo stretchy=\"false\">)</mo><msubsup><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mrow><mi>t</mi><mo>=</mo><mi>k</mi><mo>+</mo><mn>1</mn></mrow><mi>n</mi></msubsup><mo separator=\"true\">,</mo><mtext> </mtext><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi>T</mi><mo stretchy=\"false\">(</mo><msub><mi>v</mi><mrow><mo>≤</mo><mi>t</mi></mrow></msub><mo stretchy=\"false\">)</mo><msubsup><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mrow><mi>t</mi><mo>=</mo><mi>k</mi><mo>+</mo><mn>1</mn></mrow><mi>n</mi></msubsup><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">)</mo><mo>≥</mo><mi>α</mi><mo stretchy=\"false\">(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"normal\">Σ</mi><mi mathvariant=\"normal\">∣</mi><mo>=</mo><msub><mi>O</mi><mrow><mi>d</mi><mo separator=\"true\">,</mo><mi>α</mi></mrow></msub><mo stretchy=\"false\">(</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\Delta_{\\mathrm{Ham}}\\!\\Bigl(\\bigl(T(u_{\\le t})\\bigr)_{t=k+1}^{n},\\,\\bigl(T(v_{\\le t})\\bigr)_{t=k+1}^{n}\\Bigr)\\ge\\alpha(n-k),\\qquad |\\Sigma|=O_{d,\\alpha}(1).</annotation></semantics></math>",
+    "meaning": "Does there exist an unconditional deterministic polynomial-time algorithm that, for fixed constants d ≥ 2 and α in (0, 1) and every depth n, computes the labels T(u) of an asymptotically good d-ary tree code with constant alphabet size |Σ| = O_{d,α}(1) and constant relative distance α? Equivalently in networked control, can such an explicit constant-alphabet causal code achieve positive anytime reliability for stabilizing an unstable linear plant over a noisy link?",
+    "page": 2,
+    "paper": "mooreschulman",
+    "progress": [
+      {
+        "id": "FRL-664-E1",
+        "note": "Proves that anytime capacity is necessary and sufficient for stabilizing an unstable scalar linear system over a noisy channel and establishes random infinite tree-code achievability.",
+        "page": 8,
+        "paper": "sahaimitterone",
+        "where": "Sections II–III, Theorem 3.3, pp. 7–11"
+      },
+      {
+        "id": "FRL-664-E2",
+        "note": "Extends the necessity and sufficiency of anytime rate regions and causal tree-code reliability from scalar plants to unstable vector linear dynamical systems.",
+        "page": 10,
+        "paper": "sahaimittertwo",
+        "where": "Section III, Theorems 3.1–3.2, p. 10"
+      },
+      {
+        "id": "FRL-664-E3",
+        "note": "Constructs an explicit constant-alphabet tree code conditional on an unproven exponential-sum conjecture and notes that unconditional explicit asymptotically good tree codes remain open.",
+        "page": 4,
+        "paper": "mooreschulman",
+        "where": "Section 1, p. 2, and Sections 3–4, Conjectures 1 and 3, pp. 4–6"
+      },
+      {
+        "id": "FRL-664-E4",
+        "note": "Develops Las Vegas polynomial-time decoding for polylogarithmic-alphabet Cohen–Haeupler–Schulman tree codes while emphasizing that unconditional constant-alphabet explicit tree codes remain open.",
+        "page": 2,
+        "paper": "narayananweidner",
+        "where": "Section 1, pp. 1–2, and Theorems 1.1–1.2, p. 4"
+      }
+    ],
+    "related": [
+      "FRL-014",
+      "FRL-029",
+      "FRL-403"
+    ],
+    "revision": 1,
+    "setup": "Fix constants d ≥ 2 and relative distance α in (0, 1). A d-ary tree code of depth n over finite output alphabet Σ is a labeling T mapping every nonempty path u in {0, …, d−1}^ℓ (1 ≤ ℓ ≤ n) to a symbol T(u) in Σ such that for any two distinct full paths u, v of length n whose lowest common ancestor has depth k (0 ≤ k ≤ n−1), their suffix labelings differ in at least α(n−k) of the remaining n−k positions. An explicit polynomial-time family computes T(u) deterministically in poly(n) time given (n, u) with alphabet size |Σ| = O_{d,α}(1) independent of n.",
+    "status": "Open question",
+    "tex": "\\Delta_{\\mathrm{Ham}}\\!\\Bigl(\\bigl(T(u_{\\le t})\\bigr)_{t=k+1}^{n},\\,\\bigl(T(v_{\\le t})\\bigr)_{t=k+1}^{n}\\Bigr)\\ge\\alpha(n-k),\\qquad |\\Sigma|=O_{d,\\alpha}(1).",
+    "title": "Do asymptotically good constant-alphabet tree codes admit an unconditional explicit polynomial-time construction?",
+    "topic": "Partial observability",
+    "where": "Section 1, p. 2, and Section 4, Conjectures 1 and 3, pp. 4–6",
+    "year": 2013
+  },
+  "source_versions": {
+    "mooreschulman": "2013-08-27",
+    "narayananweidner": "2019-09-16",
+    "sahaimitterone": "2006-01-04",
+    "sahaimittertwo": "2006-10-25"
+  },
+  "sources": {
+    "mooreschulman": {
+      "authors": [
+        "Cristopher Moore",
+        "Leonard J. Schulman"
+      ],
+      "edition": "arXiv 1308.6007v1",
+      "pages": 14,
+      "sha256": "dcfa9149af0a00a0d0a0fc40ed0fcead6b72e37616f842db435cdc1536fa553b",
+      "title": "Tree Codes and a Conjecture on Exponential Sums",
+      "url": "https://arxiv.org/pdf/1308.6007v1",
+      "year": 2013
+    },
+    "narayananweidner": {
+      "authors": [
+        "Anand Kumar Narayanan",
+        "Matthew Weidner"
+      ],
+      "edition": "arXiv 1909.07413v1",
+      "pages": 32,
+      "sha256": "cb0721d38b74a795efb8f41198ae420395edca692bf7433296d1822ac66477dc",
+      "title": "On Decoding Cohen-Haeupler-Schulman Tree Codes",
+      "url": "https://arxiv.org/pdf/1909.07413v1",
+      "year": 2019
+    },
+    "sahaimitterone": {
+      "authors": [
+        "Anant Sahai",
+        "Sanjoy Mitter"
+      ],
+      "edition": "arXiv cs/0601007v1",
+      "pages": 27,
+      "sha256": "223e5538915e664057e5c794a714a512f581f48548e233131059ebcfba827294",
+      "title": "The necessity and sufficiency of anytime capacity for stabilization of a linear system over a noisy communication link Part I: scalar systems",
+      "url": "https://arxiv.org/pdf/cs/0601007v1",
+      "year": 2006
+    },
+    "sahaimittertwo": {
+      "authors": [
+        "Anant Sahai",
+        "Sanjoy Mitter"
+      ],
+      "edition": "arXiv cs/0610146v1",
+      "pages": 30,
+      "sha256": "e9c77cf416023e56e3b1a6c91ad18c913226a545ba9065c2ed44bea198cfb528",
+      "title": "The necessity and sufficiency of anytime capacity for stabilization of a linear system over a noisy communication link, Part II: vector systems",
+      "url": "https://arxiv.org/pdf/cs/0610146v1",
+      "year": 2006
+    }
+  }
+}

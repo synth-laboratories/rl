@@ -1,0 +1,114 @@
+{
+  "edition": "2026.27",
+  "posed": "2013-07-10",
+  "question": {
+    "boundary": "Decision procedures restricted to order at most 4 for Skolem, order at most 5 (or simple order at most 9) for Positivity, bounded-index variants, density-one Universal Skolem Sets, or procedures conditional on unproven number-theoretic conjectures such as Cramér–Granville prime-gap bounds do not settle unconditional decidability.",
+    "id": "FRL-666",
+    "lead": "Skolem reachability is decidable in coRP up to order 4 and conditionally decidable in general under a strengthened Cramér prime-gap conjecture, while Positivity is decidable up to order 5. Are Skolem at order 5 and Positivity at order 6 unconditionally decidable?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><mi>n</mi><mo>∈</mo><mi mathvariant=\"double-struck\">N</mi><mo>:</mo><mtext> </mtext><msup><mi>c</mi><mi mathvariant=\"normal\">⊤</mi></msup><msup><mi>A</mi><mi>n</mi></msup><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn><mspace width=\"1em\"/><mo stretchy=\"false\">(</mo><mtext>Skolem, </mtext><mi>k</mi><mo>≥</mo><mn>5</mn><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi mathvariant=\"normal\">∀</mi><mi>n</mi><mo>∈</mo><mi mathvariant=\"double-struck\">N</mi><mo>:</mo><mtext> </mtext><msup><mi>c</mi><mi mathvariant=\"normal\">⊤</mi></msup><msup><mi>A</mi><mi>n</mi></msup><msub><mi>x</mi><mn>0</mn></msub><mo>≥</mo><mn>0</mn><mspace width=\"1em\"/><mo stretchy=\"false\">(</mo><mtext>Positivity, </mtext><mi>k</mi><mo>≥</mo><mn>6</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\exists n\\in\\mathbb{N}:\\ c^\\top A^n x_0 = 0\\quad (\\text{Skolem, } k\\ge 5),\\qquad \\forall n\\in\\mathbb{N}:\\ c^\\top A^n x_0 \\ge 0\\quad (\\text{Positivity, } k\\ge 6).</annotation></semantics></math>",
+    "meaning": "Determine whether there exists an unconditional terminating decision procedure for the Skolem Problem on integer linear recurrence sequences of order k = 5 (and arbitrary order k ≥ 5), and whether the Positivity and Ultimate Positivity Problems are decidable for general integer linear recurrence sequences of order k = 6 (and arbitrary order k ≥ 6).",
+    "page": 13,
+    "paper": "ouakninepos",
+    "progress": [
+      {
+        "id": "FRL-666-E1",
+        "note": "Proves decidability of Positivity and Ultimate Positivity for integer linear recurrence sequences up to order 5 while showing decidability at order 6 would resolve longstanding Diophantine approximation problems.",
+        "page": 7,
+        "paper": "ouakninepos",
+        "where": "Theorems 5–6, p. 7, and Theorems 7–8, p. 13"
+      },
+      {
+        "id": "FRL-666-E2",
+        "note": "Establishes effective decidability of Positivity for simple (diagonalizable) linear recurrence sequences up to order 9 while leaving higher orders and non-simple order 6 open.",
+        "page": 3,
+        "paper": "ouakninesimple",
+        "where": "Section 1, p. 3, and Section 5, p. 27"
+      },
+      {
+        "id": "FRL-666-E3",
+        "note": "Places the unrestricted Skolem Problem for order at most 4 in coRP while confirming decidability at order 5 and above remains open.",
+        "page": 2,
+        "paper": "bacikouaknine",
+        "where": "Abstract, p. 1, and Problem 1.1, p. 2"
+      },
+      {
+        "id": "FRL-666-E4",
+        "note": "Proves Skolem decidability conditionally on a strengthened Cramér–Granville prime-gap conjecture and constructs an unconditional density-one Universal Skolem Set, leaving unconditional decidability at order 5 open.",
+        "page": 6,
+        "paper": "lucaouaknine",
+        "where": "Abstract, p. 2, Section 1, p. 3, and Conjecture 4.2, p. 11"
+      }
+    ],
+    "related": [
+      "FRL-017",
+      "FRL-127",
+      "FRL-171"
+    ],
+    "revision": 1,
+    "setup": "Given an integer matrix A in Z^(k×k), initial vector x_0 in Z^k, and linear functional c in Z^k (equivalently a rational Markov chain trajectory against a threshold), let u_n = c^T A^n x_0 for n ≥ 0 be the induced integer linear recurrence sequence of order k. The Skolem Problem asks whether there exists n in N with u_n = 0; the Positivity Problem asks whether u_n ≥ 0 for all n in N (and Ultimate Positivity asks whether u_n ≥ 0 for all sufficiently large n).",
+    "status": "Open question",
+    "tex": "\\exists n\\in\\mathbb{N}:\\ c^\\top A^n x_0 = 0\\quad (\\text{Skolem, } k\\ge 5),\\qquad \\forall n\\in\\mathbb{N}:\\ c^\\top A^n x_0 \\ge 0\\quad (\\text{Positivity, } k\\ge 6).",
+    "title": "Are the Skolem Problem at order 5 and the Positivity Problem at order 6 unconditionally decidable for linear dynamical systems?",
+    "topic": "Markov chains",
+    "where": "Section 1, pp. 2–3, and Section 5, Theorems 7–8, pp. 12–13",
+    "year": 2013
+  },
+  "source_versions": {
+    "bacikouaknine": "2025-07-15",
+    "lucaouaknine": "2026-07-16",
+    "ouakninepos": "2013-07-10",
+    "ouakninesimple": "2013-09-06"
+  },
+  "sources": {
+    "bacikouaknine": {
+      "authors": [
+        "Piotr Bacik",
+        "Joël Ouaknine",
+        "James Worrell"
+      ],
+      "edition": "arXiv 2507.11234v1",
+      "pages": 19,
+      "sha256": "9862746742e78fc0089d58a0e63e33f7722ebb4355f3b638fe8fa2ff116b7409",
+      "title": "On the Complexity of the Skolem Problem at Low Orders",
+      "url": "https://arxiv.org/pdf/2507.11234v1",
+      "year": 2025
+    },
+    "lucaouaknine": {
+      "authors": [
+        "Florian Luca",
+        "Joël Ouaknine",
+        "James Worrell"
+      ],
+      "edition": "arXiv 2607.15510v1",
+      "pages": 20,
+      "sha256": "5e80bdb4225ab309f51c4843821d8cd0281f9b8baae14837d6a275547d97fd4c",
+      "title": "Conjectural Decidability of the Skolem Problem",
+      "url": "https://arxiv.org/pdf/2607.15510v1",
+      "year": 2026
+    },
+    "ouakninepos": {
+      "authors": [
+        "Joël Ouaknine",
+        "James Worrell"
+      ],
+      "edition": "arXiv 1307.2779v1",
+      "pages": 18,
+      "sha256": "79f0d7a15af49ea485c514e958bf4085d6e5d83aacf7f8a565430ad4f98acedb",
+      "title": "Positivity Problems for Low-Order Linear Recurrence Sequences",
+      "url": "https://arxiv.org/pdf/1307.2779v1",
+      "year": 2013
+    },
+    "ouakninesimple": {
+      "authors": [
+        "Joël Ouaknine",
+        "James Worrell"
+      ],
+      "edition": "arXiv 1309.1550v1",
+      "pages": 29,
+      "sha256": "3eb528db65b4fcff7bdd12171825326f5d1f6099e934f6af0979d55e2a1eb0cc",
+      "title": "On the Positivity Problem for Simple Linear Recurrence Sequences",
+      "url": "https://arxiv.org/pdf/1309.1550v1",
+      "year": 2013
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "edition": "2026.27",
+  "posed": "2026-08-27",
+  "question": {
+    "boundary": "Memoryless threshold rules (whose exact limit is W ≈ 2.32659) and finite-window or finite-memory MDP abstractions provide only upper bounds, while prophet or partial-memory relaxations provide only lower bounds unless their gap vanishes.",
+    "id": "FRL-665",
+    "lead": "Robbins' minimum-rank stopping problem turns sequential selection into a fully history-dependent infinite-state Markov decision process. Planar Poisson embeddings and sliding-window bounds narrow the limiting optimal expected rank V inside (2.2202, 2.313633), yet its exact value and optimal stopping structure remain unknown.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>v</mi><mi>n</mi></msub><mo>:</mo><mo>=</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi>τ</mi><mo>∈</mo><msub><mi mathvariant=\"script\">T</mi><mi>n</mi></msub></mrow></munder><mi mathvariant=\"double-struck\">E</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">[</mo><msub><mi>R</mi><mi>n</mi></msub><mo stretchy=\"false\">(</mo><mi>τ</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">]</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi>V</mi><mo>:</mo><mo>=</mo><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>n</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><msub><mi>v</mi><mi>n</mi></msub><mo>∈</mo><mo stretchy=\"false\">(</mo><mn>2.2202</mn><mo separator=\"true\">,</mo><mtext>  </mtext><mn>2.313633</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">v_n := \\inf_{\\tau \\in \\mathcal{T}_n}\\mathbb{E}\\bigl[R_n(\\tau)\\bigr],\\qquad V := \\lim_{n\\to\\infty} v_n \\in (2.2202,\\; 2.313633).</annotation></semantics></math>",
+    "meaning": "Determine the exact asymptotic value V = lim_{n→∞} v_n of Robbins' full-information minimum-rank optimal stopping problem (or certify V with matching rigorous upper and lower bounds to arbitrary precision), and characterize the optimal stopping policy in the planar Poisson limit—including whether any finite-dimensional sufficient statistic captures full history dependence.",
+    "page": 2,
+    "paper": "bricebrussrobbins",
+    "progress": [
+      {
+        "id": "FRL-665-E1",
+        "note": "Formulates Robbins' problem via finite-state MDP abstractions with limit-convergent upper bounds computed up to n = 100 and notes both the optimal strategy and exact limit V remain open.",
+        "page": 2,
+        "paper": "bricebrussrobbins",
+        "where": "Section 1, p. 2, and Theorems 1–2, p. 13"
+      },
+      {
+        "id": "FRL-665-E2",
+        "note": "Derives exact finite-n dynamic programming characterizations for full-information rank-dependent stopping including Robbins' problem, highlighting the rapid growth of history state space.",
+        "page": 12,
+        "paper": "goldenshluger",
+        "where": "Theorem 2, p. 12, and Section 5, p. 18"
+      },
+      {
+        "id": "FRL-665-E3",
+        "note": "Embeds Robbins' problem in the planar Poisson process, computes exact memoryless limit W = 2.32659, establishes sliding-window upper bound below 2.313633 and guard lower bounds above 2.2202 (2.27 numerically), and lists exact V and convergence order of V − v_n as open.",
+        "page": 1,
+        "paper": "gnedincarreira",
+        "where": "Abstract, p. 1, Section 8.7, p. 44, and Section 9, Open problems, p. 44"
+      }
+    ],
+    "related": [
+      "FRL-017",
+      "FRL-126",
+      "FRL-127"
+    ],
+    "revision": 1,
+    "setup": "Let X_1, …, X_n be i.i.d. Uniform[0, 1] scores observed sequentially with full information of past values. At each step k in {1, …, n}, a non-anticipating stopping rule τ adapted to σ(X_1, …, X_k) must either stop irrevocably on X_k or reject it forever, with τ ≤ n. Define the true overall rank R_k = 1 + ∑_{j=1}^n 1{X_j ≤ X_k, j ≠ k}, the finite-horizon optimum v_n = inf_τ E[R_τ], and the limiting value V = lim_{n→∞} v_n (equivalently realized by optimal stopping on a unit-rate planar Poisson process on [0, 1] × [0, ∞)).",
+    "status": "Open question",
+    "tex": "v_n := \\inf_{\\tau \\in \\mathcal{T}_n}\\mathbb{E}\\bigl[R_n(\\tau)\\bigr],\\qquad V := \\lim_{n\\to\\infty} v_n \\in (2.2202,\\; 2.313633).",
+    "title": "What is the exact asymptotic optimal expected rank in Robbins' full-information stopping problem?",
+    "topic": "Planning",
+    "where": "Section 1, p. 2, and Section 7, Possible Future Works, p. 22",
+    "year": 2026
+  },
+  "source_versions": {
+    "bricebrussrobbins": "2026-08-27",
+    "gnedincarreira": "2026-12-12",
+    "goldenshluger": "2026-10-24"
+  },
+  "sources": {
+    "bricebrussrobbins": {
+      "authors": [
+        "Léonard Brice",
+        "F. Thomas Bruss",
+        "Anirban Majumdar",
+        "Jean-François Raskin"
+      ],
+      "edition": "arXiv 2608.27419v1",
+      "pages": 28,
+      "sha256": "2551227003d0f70419e691fc0ede3e0ffb370d0a3c3f012d36e300c814abac4c",
+      "title": "Algorithms for Robbins' Problem using Markov Decision Processes",
+      "url": "https://arxiv.org/pdf/2608.27419v1",
+      "year": 2026
+    },
+    "gnedincarreira": {
+      "authors": [
+        "Alexander Gnedin",
+        "Marcos Costa Santos Carreira"
+      ],
+      "edition": "arXiv 2612.20230v1",
+      "pages": 79,
+      "sha256": "ccea7697919413d26496c2f0955527ebeb1a788179f3d15435551131a69535b7",
+      "title": "Robbins' Minimum Rank Problem",
+      "url": "https://arxiv.org/pdf/2612.20230v1",
+      "year": 2026
+    },
+    "goldenshluger": {
+      "authors": [
+        "Alexander Goldenshluger",
+        "Yaakov Malinovsky"
+      ],
+      "edition": "arXiv 2610.33701v1",
+      "pages": 19,
+      "sha256": "8dc10f14b41f188e27b50c403318158df3f27b7a047e1ab235605a25f0b78a88",
+      "title": "On optimal stopping problems with full information and rank-dependent reward",
+      "url": "https://arxiv.org/pdf/2610.33701v1",
+      "year": 2026
+    }
+  }
+}

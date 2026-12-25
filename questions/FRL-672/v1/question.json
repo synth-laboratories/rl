@@ -1,0 +1,95 @@
+{
+  "edition": "2026.27",
+  "posed": "2020-02-05",
+  "question": {
+    "boundary": "Algorithms restricted to vanishing probabilities p_{ij} → 0, uniform equal probabilities, or non-adaptive offline benchmarks do not settle the general arbitrary-probability adaptive-benchmark competitive ratio.",
+    "id": "FRL-672",
+    "lead": "Perturbed Greedy finally broke the 0.5 barrier for online bipartite matching with arbitrary heterogeneous success probabilities against an adaptive offline benchmark, reaching 0.591 unweighted and 0.531 vertex-weighted. What are the exact optimal competitive ratios up to the 0.621 upper bound?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mn>0.591</mn><mo>≤</mo><msubsup><mi mathvariant=\"normal\">Γ</mi><mrow><mi mathvariant=\"normal\">u</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">w</mi></mrow><mo>∗</mo></msubsup><mo>≤</mo><mn>0.621</mn><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mn>0.531</mn><mo>≤</mo><msubsup><mi mathvariant=\"normal\">Γ</mi><mrow><mi mathvariant=\"normal\">v</mi><mi mathvariant=\"normal\">w</mi></mrow><mo>∗</mo></msubsup><mo>≤</mo><mn>0.621.</mn></mrow><annotation encoding=\"application/x-tex\">0.591 \\le \\Gamma^*_{\\mathrm{unw}} \\le 0.621,\\qquad 0.531 \\le \\Gamma^*_{\\mathrm{vw}} \\le 0.621.</annotation></semantics></math>",
+    "meaning": "Determine the exact optimal randomized competitive ratios Γ^*_unw and Γ^*_vw for online bipartite matching with arbitrary stochastic rewards against the adaptive offline benchmark (and against the non-adaptive benchmark), and determine whether vertex weights strictly lower the optimal ratio relative to the unweighted case.",
+    "page": 3,
+    "paper": "huangzhangomsr",
+    "progress": [
+      {
+        "id": "FRL-672-E1",
+        "note": "Introduces the Configuration LP online primal-dual framework for stochastic rewards, surpassing 0.5 for vanishing probabilities while highlighting arbitrary unequal probabilities as open.",
+        "page": 3,
+        "paper": "huangzhangomsr",
+        "where": "Section 1, pp. 1–3"
+      },
+      {
+        "id": "FRL-672-E2",
+        "note": "Refines Configuration LP analyses for vanishing and equal-probability regimes while leaving arbitrary heterogeneous probabilities against adaptive offline open.",
+        "page": 2,
+        "paper": "huangconfigomsr",
+        "where": "Abstract, p. 1, and Section 1, pp. 2–4"
+      },
+      {
+        "id": "FRL-672-E3",
+        "note": "Proves Perturbed Greedy beats 0.5 for arbitrary edge probabilities against adaptive offline, achieving 0.591 unweighted and 0.531 vertex-weighted while leaving exact optimal guarantees open.",
+        "page": 4,
+        "paper": "udwaniomsr",
+        "where": "Abstract, p. 1, Main Result, p. 4, and Section 6, Open Problems, pp. 28–29"
+      }
+    ],
+    "related": [
+      "FRL-092",
+      "FRL-093",
+      "FRL-601"
+    ],
+    "revision": 1,
+    "setup": "A set L of offline vertices with nonnegative weights w_i (w_i = 1 in the unweighted case) is known upfront, while online vertices j in R arrive sequentially. Upon arrival of j, its incident edges (i, j) and arbitrary success probabilities p_{ij} in [0, 1] are revealed. An online randomized algorithm irrevocably probes at most one currently unmatched neighbor i; the match succeeds independently with probability p_{ij} (consuming i for reward w_i) and fails otherwise (leaving i available). Performance is the worst-case competitive ratio against the optimal adaptive offline algorithm knowing all edges and probabilities in advance.",
+    "status": "Open question",
+    "tex": "0.591 \\le \\Gamma^*_{\\mathrm{unw}} \\le 0.621,\\qquad 0.531 \\le \\Gamma^*_{\\mathrm{vw}} \\le 0.621.",
+    "title": "What is the exact optimal competitive ratio of online bipartite matching with arbitrary stochastic rewards?",
+    "topic": "Planning",
+    "where": "Section 1, Open problem, p. 3",
+    "year": 2020
+  },
+  "source_versions": {
+    "huangconfigomsr": "2023-09-19",
+    "huangzhangomsr": "2020-02-05",
+    "udwaniomsr": "2026-11-02"
+  },
+  "sources": {
+    "huangconfigomsr": {
+      "authors": [
+        "Zhiyi Huang",
+        "Hanrui Jiang",
+        "Aocheng Shen",
+        "Junkai Song",
+        "Zhiang Wu",
+        "Qiankun Zhang"
+      ],
+      "edition": "arXiv 2309.10289v1",
+      "pages": 27,
+      "sha256": "85a9f7c479131c80777e33e6026f90e3781d421faa51b7274ba25e2f19a6cb6d",
+      "title": "Online Matching with Stochastic Rewards: Advanced Analyses Using Configuration Linear Programs",
+      "url": "https://arxiv.org/pdf/2309.10289v1",
+      "year": 2023
+    },
+    "huangzhangomsr": {
+      "authors": [
+        "Zhiyi Huang",
+        "Qiankun Zhang"
+      ],
+      "edition": "arXiv 2002.01802v1",
+      "pages": 37,
+      "sha256": "52994ec17704fff29c23bc49d32b2fedeb5088ec8dc9859ecc4921c81fb9ba83",
+      "title": "Online Primal Dual Meets Online Matching with Stochastic Rewards: Configuration LP to the Rescue",
+      "url": "https://arxiv.org/pdf/2002.01802v1",
+      "year": 2020
+    },
+    "udwaniomsr": {
+      "authors": [
+        "Rajan Udwani"
+      ],
+      "edition": "arXiv 2611.03598v1",
+      "pages": 46,
+      "sha256": "6100c94e49e4f29a4723c97b6bc40267c843b9656888d3b0d9bf9200b8263522",
+      "title": "Online Matching with Arbitrary Stochastic Rewards",
+      "url": "https://arxiv.org/pdf/2611.03598v1",
+      "year": 2026
+    }
+  }
+}

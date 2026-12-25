@@ -1,0 +1,77 @@
+{
+  "edition": "2026.27",
+  "posed": "2026-10-05",
+  "question": {
+    "boundary": "Dimension-dependent bounds scaling with log d or poly(d), bounds with suboptimal ε^(−4) scaling, and single-copy or incoherent measurement restrictions do not resolve the general entangled copy complexity.",
+    "id": "FRL-670",
+    "lead": "Online shadow tomography now matches classical adaptive data analysis rates, and pretty good measurements achieved dimension-independent O(log(m) log(m/δ)/ε²) copy complexity for offline shadow tomography. Can the remaining log m factor be eliminated to match the classical Θ(log(m/δ)/ε²) bound?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence=\"true\">[</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mn>1</mn><mo>≤</mo><mi>i</mi><mo>≤</mo><mi>m</mi></mrow></munder><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">∣</mo><msub><mover accent=\"true\"><mi>b</mi><mo stretchy=\"true\">^</mo></mover><mi>i</mi></msub><mo>−</mo><mi mathvariant=\"normal\">tr</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><msub><mi>O</mi><mi>i</mi></msub><mi>ρ</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">∣</mo><mo>≤</mo><mi>ε</mi><mo fence=\"true\">]</mo></mrow><mo>≥</mo><mn>1</mn><mo>−</mo><mi>δ</mi><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi>N</mi><mo>=</mo><mi mathvariant=\"normal\">Θ</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mfrac><mrow><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>m</mi><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo></mrow><msup><mi>ε</mi><mn>2</mn></msup></mfrac><mo fence=\"true\">)</mo></mrow><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\Pr\\!\\left[\\max_{1\\le i\\le m}\\bigl|\\widehat{b}_i - \\operatorname{tr}(O_i\\rho)\\bigr|\\le\\varepsilon\\right]\\ge 1-\\delta,\\qquad N = \\Theta\\!\\left(\\frac{\\log(m/\\delta)}{\\varepsilon^2}\\right).</annotation></semantics></math>",
+    "meaning": "Determine the exact dimension-independent copy complexity of quantum shadow tomography as a function of (m, ε, δ): specifically, does there exist a quantum measurement protocol achieving O(log(m/δ)/ε²) copies (for example by resolving the Pretty Good Measurement Decay Conjecture or via a non-PGM measurement), or does non-commutativity enforce an unavoidable ω(log(m/δ)/ε²) separation?",
+    "page": 3,
+    "paper": "grewalshadow",
+    "progress": [
+      {
+        "id": "FRL-670-E1",
+        "note": "Resolves online shadow tomography to match classical adaptive data analysis rates via a quantum excitation decomposition, sharpening the contrast with offline copy complexity.",
+        "page": 1,
+        "paper": "chenonlineshadow",
+        "where": "Abstract, p. 1, and Section 1, p. 3"
+      },
+      {
+        "id": "FRL-670-E2",
+        "note": "Achieves dimension-free O(log(m) log(m/δ)/ε²) copy complexity via pretty good measurements and Sion's minimax theorem, isolating the PGM Decay Conjecture as the obstruction to removing the extra log m factor.",
+        "page": 3,
+        "paper": "grewalshadow",
+        "where": "Theorems 1.1–1.2, pp. 3–4, and Conjecture 2.1, pp. 8–11"
+      }
+    ],
+    "related": [
+      "FRL-008",
+      "FRL-461",
+      "FRL-604"
+    ],
+    "revision": 1,
+    "setup": "Given N identical copies ρ^(⊗N) of an unknown d-dimensional quantum density matrix ρ (ρ ⪰ 0, tr(ρ) = 1) and explicit descriptions of m known bounded Hermitian observables O_1, …, O_m with operator norm at most 1 (or two-outcome POVM elements 0 ⪯ E_i ⪯ I_d), a quantum algorithm performs an arbitrary joint entangled measurement on ρ^(⊗N) and outputs estimates b̂_1, …, b̂_m satisfying max_{i in [m]} |b̂_i − tr(O_i ρ)| ≤ ε with probability at least 1 − δ.",
+    "status": "Open question",
+    "tex": "\\Pr\\!\\left[\\max_{1\\le i\\le m}\\bigl|\\widehat{b}_i - \\operatorname{tr}(O_i\\rho)\\bigr|\\le\\varepsilon\\right]\\ge 1-\\delta,\\qquad N = \\Theta\\!\\left(\\frac{\\log(m/\\delta)}{\\varepsilon^2}\\right).",
+    "title": "Can quantum shadow tomography eliminate the remaining log m factor to match the classical copy complexity?",
+    "topic": "Learning theory",
+    "where": "Section 1, p. 3, and Section 2, Conjecture 2.1, pp. 8–11",
+    "year": 2026
+  },
+  "source_versions": {
+    "chenonlineshadow": "2026-07-31",
+    "grewalshadow": "2026-10-05"
+  },
+  "sources": {
+    "chenonlineshadow": {
+      "authors": [
+        "Sitan Chen",
+        "Ryan O'Donnell",
+        "Angelos Pelecanos",
+        "John Wright"
+      ],
+      "edition": "arXiv 2607.29686v1",
+      "pages": 26,
+      "sha256": "9288c57d074e44730b11f94fa7d88cb0401bd2db3d81ff517f445881d8618d9a",
+      "title": "Online Shadow Tomography Matching the Classical Bounds",
+      "url": "https://arxiv.org/pdf/2607.29686v1",
+      "year": 2026
+    },
+    "grewalshadow": {
+      "authors": [
+        "Sabee Grewal",
+        "Angelos Pelecanos",
+        "Jack Spilecki",
+        "Ewin Tang",
+        "John Wright"
+      ],
+      "edition": "arXiv 2610.06781v1",
+      "pages": 32,
+      "sha256": "28c8e05de601a74e2a4d4ce5be956203ed577bbcae8dab23dff96f47a2a4c9a9",
+      "title": "Pretty good shadow tomography",
+      "url": "https://arxiv.org/pdf/2610.06781v1",
+      "year": 2026
+    }
+  }
+}

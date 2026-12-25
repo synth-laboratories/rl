@@ -1,0 +1,95 @@
+{
+  "edition": "2026.27",
+  "posed": "2012-03-20",
+  "question": {
+    "boundary": "First-order δ → 0 asymptotics for deterministic unit-cost actions and fixed-budget error-exponent formulations do not settle random action costs or non-asymptotic finite-δ scaling in (M, K, log(1/δ)).",
+    "id": "FRL-675",
+    "lead": "Classical active sequential hypothesis testing characterizes the leading log(1/δ)/D^*(h) stopping time under unit action costs as error vanishes. Exact optimal expected cost under random action-dependent costs and tight finite-sample non-asymptotic bounds under dynamic hypothesis elimination remain open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi>π</mi><mo separator=\"true\">,</mo><mi>τ</mi><mo>:</mo><mtext> </mtext><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>h</mi></munder><munder><mrow><mi>Pr</mi><mo>⁡</mo></mrow><mi>h</mi></munder><mo stretchy=\"false\">[</mo><msub><mover accent=\"true\"><mi>h</mi><mo stretchy=\"true\">^</mo></mover><mi>τ</mi></msub><mo mathvariant=\"normal\">≠</mo><mi>h</mi><mo stretchy=\"false\">]</mo><mo>≤</mo><mi>δ</mi></mrow></munder><msub><mi mathvariant=\"double-struck\">E</mi><mi>h</mi></msub><mtext> ⁣</mtext><mrow><mo fence=\"true\">[</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>τ</mi></munderover><msub><mi>C</mi><mi>t</mi></msub><mo fence=\"true\">]</mo></mrow><mspace width=\"1em\"/><mtext>and</mtext><mspace width=\"1em\"/><msub><mi mathvariant=\"double-struck\">E</mi><mi>h</mi></msub><mo stretchy=\"false\">[</mo><mi>τ</mi><mo stretchy=\"false\">]</mo><mtext> for finite </mtext><mi>δ</mi><mo>∈</mo><mo stretchy=\"false\">(</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\inf_{\\pi,\\tau:\\,\\max_h \\Pr_h[\\widehat{h}_\\tau\\neq h]\\le\\delta}\\mathbb{E}_h\\!\\left[\\sum_{t=1}^{\\tau} C_t\\right]\\quad \\text{and}\\quad \\mathbb{E}_h[\\tau]\\text{ for finite }\\delta\\in(0,1/2).</annotation></semantics></math>",
+    "meaning": "First, for random action-dependent costs C_t (including cost-observation and cancellation models), establish the exact fundamental lower bound and an asymptotically optimal adaptive sensing policy for total expected cost. Second, for finite target error δ in (0, 1/2) and large (M, K), characterize tight matching non-asymptotic lower and upper bounds on expected stopping time under dynamic hypothesis elimination.",
+    "page": 14,
+    "paper": "naghshvarjavidi",
+    "progress": [
+      {
+        "id": "FRL-675-E1",
+        "note": "Establishes asymptotic optimality of Extrinsic Jensen–Shannon policies for unit-cost active sequential hypothesis testing while noting non-asymptotic lower-bound looseness and generalizations as future work.",
+        "page": 14,
+        "paper": "naghshvarjavidi",
+        "where": "Section III, p. 9, and Section V, pp. 14–15"
+      },
+      {
+        "id": "FRL-675-E2",
+        "note": "Analyzes cost-aware active sequential hypothesis testing with positive random action costs and action cancellation, deriving expected-count scaling while leaving exact minimax cost optimality open.",
+        "page": 4,
+        "paper": "vershinincost",
+        "where": "Abstract, p. 1, and Theorem 1, p. 4"
+      },
+      {
+        "id": "FRL-675-E3",
+        "note": "Derives finite-sample δ-PAC stopping-time bounds for elimination-augmented Track-and-Stop, leaving separated elimination-versus-stopping thresholds and tight non-asymptotic lower bounds open.",
+        "page": 6,
+        "paper": "linelimisht",
+        "where": "Theorem 1, p. 6, and Section V, Future work, p. 8"
+      }
+    ],
+    "related": [
+      "FRL-050",
+      "FRL-450",
+      "FRL-466"
+    ],
+    "revision": 1,
+    "setup": "An active decision maker seeks to identify an unknown true hypothesis h^* in H = {1, …, M} by sequentially choosing actions a_t in A (|A| = K), observing Y_t ~ P_{h^*, a_t}, and incurring a positive random action cost C_t ~ Q_{h^*, a_t} (with optional cancellation or unit costs C_t = 1). The agent stops at an adapted stopping time τ and outputs ĥ_τ in H subject to fixed-confidence error max_{h in H} Pr_h[ĥ_τ ≠ h] ≤ δ.",
+    "status": "Open question",
+    "tex": "\\inf_{\\pi,\\tau:\\,\\max_h \\Pr_h[\\widehat{h}_\\tau\\neq h]\\le\\delta}\\mathbb{E}_h\\!\\left[\\sum_{t=1}^{\\tau} C_t\\right]\\quad \\text{and}\\quad \\mathbb{E}_h[\\tau]\\text{ for finite }\\delta\\in(0,1/2).",
+    "title": "What is the exact cost-aware and finite-sample minimax complexity of active sequential hypothesis testing?",
+    "topic": "Exploration",
+    "where": "Section III, p. 9, and Section V, Discussion and Future Work, pp. 14–15",
+    "year": 2012
+  },
+  "source_versions": {
+    "linelimisht": "2026-05-01",
+    "naghshvarjavidi": "2012-03-20",
+    "vershinincost": "2025-12-22"
+  },
+  "sources": {
+    "linelimisht": {
+      "authors": [
+        "Ziyuan Lin",
+        "Hoang Ngoc Nguyen",
+        "Jie Xu",
+        "Ivan Ruchkin"
+      ],
+      "edition": "arXiv 2605.01039v1",
+      "pages": 18,
+      "sha256": "c3dca7920af602cbbcb022024a1a7b1287c91ac07e455c1f46b01e370ee430bd",
+      "title": "Finite-Sample Analysis of Elimination in Active Hypothesis Testing",
+      "url": "https://arxiv.org/pdf/2605.01039v1",
+      "year": 2026
+    },
+    "naghshvarjavidi": {
+      "authors": [
+        "Mohammad Naghshvar",
+        "Tara Javidi"
+      ],
+      "edition": "arXiv 1203.4626v1",
+      "pages": 26,
+      "sha256": "8e3dc6837c3edca4e0ae03b35b76532cacf8832731795364ec44b946480f8816",
+      "title": "Active sequential hypothesis testing",
+      "url": "https://arxiv.org/pdf/1203.4626v1",
+      "year": 2012
+    },
+    "vershinincost": {
+      "authors": [
+        "George Vershinin",
+        "Asaf Cohen",
+        "Omer Gurewitz"
+      ],
+      "edition": "arXiv 2512.19067v1",
+      "pages": 9,
+      "sha256": "06df23228c0fb6410c693b0937e44391eafea9ba0c09fd78b6013cea632b8520",
+      "title": "On Cost-Aware Designs for Sequential Hypothesis Testing",
+      "url": "https://arxiv.org/pdf/2512.19067v1",
+      "year": 2025
+    }
+  }
+}

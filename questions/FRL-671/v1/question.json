@@ -1,0 +1,76 @@
+{
+  "edition": "2026.27",
+  "posed": "2026-04-16",
+  "question": {
+    "boundary": "Tractability proofs for subclasses already contained in ASC (such as Gross Substitutes, supermodular, or ultra valuations) or non-anonymous ad hoc function families do not settle the general demand-type maximality frontier.",
+    "id": "FRL-671",
+    "lead": "Tropical geometry recently broke past Gross Substitutes in combinatorial contracts by showing that All Substitutes and Complements (ASC) reward functions have O(n²) critical values and admit polynomial-time optimal contracts. Is ASC the maximal anonymous dimensionally-invariant demand-type class with polynomially many critical values?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mi>S</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mi>α</mi><mo stretchy=\"false\">)</mo><mo>∈</mo><mi>arg</mi><mo>⁡</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>S</mi><mo>⊆</mo><mo stretchy=\"false\">[</mo><mi>n</mi><mo stretchy=\"false\">]</mo></mrow></munder><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi>α</mi><mi>f</mi><mo stretchy=\"false\">(</mo><mi>S</mi><mo stretchy=\"false\">)</mo><mo>−</mo><mi>c</mi><mo stretchy=\"false\">(</mo><mi>S</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>f</mi><mo>∈</mo><mi mathvariant=\"script\">C</mi><mo separator=\"true\">,</mo><mtext> </mtext><mi>c</mi><mo>∈</mo><msubsup><mi mathvariant=\"double-struck\">R</mi><mrow><mo>≥</mo><mn>0</mn></mrow><mi>n</mi></msubsup></mrow></munder><mi mathvariant=\"script\">K</mi><mo stretchy=\"false\">(</mo><mi>f</mi><mo separator=\"true\">,</mo><mi>c</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>n</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><mo>⟺</mo><mtext> </mtext><mi mathvariant=\"script\">C</mi><mo>⊆</mo><mrow><mi mathvariant=\"normal\">A</mi><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">C</mi></mrow><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">S^*(\\alpha)\\in\\arg\\max_{S\\subseteq[n]}\\bigl(\\alpha f(S)-c(S)\\bigr),\\qquad \\sup_{f\\in\\mathcal{C},\\,c\\in\\mathbb{R}_{\\ge 0}^n}\\mathcal{K}(f,c) \\le \\operatorname{poly}(n)\\ \\Longleftrightarrow\\ \\mathcal{C}\\subseteq\\mathrm{ASC}.</annotation></semantics></math>",
+    "meaning": "Resolve Conjecture F.1 of Baldwin, Dütting, Feldman, and Schlesinger: does every anonymous, dimensionally-invariant demand-type family C not contained in ASC admit reward functions and cost vectors with super-polynomially many critical values, or does a strictly larger tractable demand-type class exist? In parallel, determine the tight polynomial-query approximation ratios for submodular combinatorial contracts under value versus demand oracles.",
+    "page": 33,
+    "paper": "baldwincontracts",
+    "progress": [
+      {
+        "id": "FRL-671-E1",
+        "note": "Introduces combinatorial contracts, proves polynomial-time exact contracts for Gross Substitutes via O(n²) critical values, shows NP-hardness for general submodular rewards, and poses mapping the full tractability frontier.",
+        "page": 4,
+        "paper": "duttingcombcontract",
+        "where": "Section 1, Open problems, p. 4"
+      },
+      {
+        "id": "FRL-671-E2",
+        "note": "Proves the ASC demand-type family strictly surpasses Gross Substitutes with O(n²) critical values and efficient demand queries, and conjectures that ASC is maximal among anonymous dimensionally-invariant families.",
+        "page": 3,
+        "paper": "baldwincontracts",
+        "where": "Main Theorems 1–2, pp. 3–4, and Conjecture F.1, p. 33"
+      }
+    ],
+    "related": [
+      "FRL-575",
+      "FRL-582",
+      "FRL-583"
+    ],
+    "revision": 1,
+    "setup": "In the combinatorial action model of hidden-action contract design, an agent chooses an unobservable subset S ⊆ [n] of binary actions with additive cost c(S) = ∑_{i in S} c_i (c_i ≥ 0), inducing project success probability f(S) in [0, 1]. For a linear contract α in [0, 1], the agent selects a best response S^*(α) in argmax_{S⊆[n]} (α f(S) − c(S)), and the principal maximizes (1−α) f(S^*(α)). Let K(f, c) be the number of critical values α in [0, 1] where the agent's best response changes, and classify reward functions by their Baldwin–Klemperer demand-type family C.",
+    "status": "Open question",
+    "tex": "S^*(\\alpha)\\in\\arg\\max_{S\\subseteq[n]}\\bigl(\\alpha f(S)-c(S)\\bigr),\\qquad \\sup_{f\\in\\mathcal{C},\\,c\\in\\mathbb{R}_{\\ge 0}^n}\\mathcal{K}(f,c) \\le \\operatorname{poly}(n)\\ \\Longleftrightarrow\\ \\mathcal{C}\\subseteq\\mathrm{ASC}.",
+    "title": "Is the All Substitutes and Complements demand-type family maximal for polynomial critical values in combinatorial contracts?",
+    "topic": "Optimization",
+    "where": "Abstract, p. 1, Section 1, p. 4, and Appendix F, Conjecture F.1, pp. 32–33",
+    "year": 2026
+  },
+  "source_versions": {
+    "baldwincontracts": "2026-04-16",
+    "duttingcombcontract": "2021-09-29"
+  },
+  "sources": {
+    "baldwincontracts": {
+      "authors": [
+        "Elizabeth Baldwin",
+        "Paul Dütting",
+        "Michal Feldman",
+        "Maya Schlesinger"
+      ],
+      "edition": "arXiv 2604.15125v1",
+      "pages": 37,
+      "sha256": "1157f1b009addaecaf4fbecc2c7e0ba063f62e882f995088617cbc0defb653f7",
+      "title": "Combinatorial Contracts Through Demand Types",
+      "url": "https://arxiv.org/pdf/2604.15125v1",
+      "year": 2026
+    },
+    "duttingcombcontract": {
+      "authors": [
+        "Paul Dütting",
+        "Tomer Ezra",
+        "Michal Feldman",
+        "Thomas Kesselheim"
+      ],
+      "edition": "arXiv 2109.14260v1",
+      "pages": 24,
+      "sha256": "f5827e831d275603073dfca2485bcde5a9358dca25df2251e10ba9e7e7355569",
+      "title": "Combinatorial Contracts",
+      "url": "https://arxiv.org/pdf/2109.14260v1",
+      "year": 2021
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "edition": "2026.27",
+  "posed": "2024-02-29",
+  "question": {
+    "boundary": "Fixed-horizon static e-variable results (for a single t) and sufficient conditions restricted to group-invariant or already fork-convex null classes do not resolve general composite sequential filtrations.",
+    "id": "FRL-668",
+    "lead": "For any static composite null and point alternative, a unique log-optimal numeraire e-variable and reverse information projection exist without regularity conditions. Under sequential filtrations, characterizing when horizon-t numeraires lift to an anytime-valid e-process—and the exact growth-rate price when they do not—remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>P</mi><mo>∈</mo><mi mathvariant=\"script\">P</mi></mrow></munder><msub><mi mathvariant=\"double-struck\">E</mi><mi>P</mi></msub><mo stretchy=\"false\">[</mo><msub><mi>M</mi><mi>τ</mi></msub><mo stretchy=\"false\">]</mo><mo>≤</mo><mn>1</mn><mtext> </mtext><mi mathvariant=\"normal\">∀</mi><mi>τ</mi><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi mathvariant=\"normal\">Δ</mi><mi>t</mi></msub><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">P</mi><mo separator=\"true\">,</mo><mi>Q</mi><mo stretchy=\"false\">)</mo><mo>:</mo><mo>=</mo><msub><mi mathvariant=\"double-struck\">E</mi><mi>Q</mi></msub><mo stretchy=\"false\">[</mo><mi>log</mi><mo>⁡</mo><msubsup><mi>X</mi><mi>t</mi><mo>∗</mo></msubsup><mo stretchy=\"false\">]</mo><mo>−</mo><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>M</mi><mo>∈</mo><msub><mi mathvariant=\"script\">E</mi><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">c</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">P</mi><mo stretchy=\"false\">)</mo></mrow></munder><msub><mi mathvariant=\"double-struck\">E</mi><mi>Q</mi></msub><mo stretchy=\"false\">[</mo><mi>log</mi><mo>⁡</mo><msub><mi>M</mi><mi>t</mi></msub><mo stretchy=\"false\">]</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\sup_{P\\in\\mathcal{P}}\\mathbb{E}_P[M_\\tau]\\le 1\\ \\forall\\tau,\\qquad \\Delta_t(\\mathcal{P},Q):=\\mathbb{E}_Q[\\log X_t^*]-\\sup_{M\\in\\mathcal{E}_{\\mathrm{proc}}(\\mathcal{P})}\\mathbb{E}_Q[\\log M_t].</annotation></semantics></math>",
+    "meaning": "First, establish exact necessary and sufficient structural conditions on (P, Q, (F_t)) under which the sequence of static numeraires (X_t^*)_{t≥1} is itself a valid e-process for P. Second, when (X_t^*) fails optional-stopping validity (such as for non-fork-convex i.i.d. composite nulls), characterize the sequential log-optimal e-process M^* and the sharp non-asymptotic growth-rate gap Δ_t(P, Q).",
+    "page": 5,
+    "paper": "larssonnumeraire",
+    "progress": [
+      {
+        "id": "FRL-668-E1",
+        "note": "Develops GROW safe testing via reverse information projection and highlights general theoretical characterization of composite sequential e-values as open.",
+        "page": 30,
+        "paper": "grunwaldsafe",
+        "where": "Section 6, Open Problems, pp. 29–30"
+      },
+      {
+        "id": "FRL-668-E2",
+        "note": "Proves unconditional existence and uniqueness of the static numeraire e-variable and generalized RIPr for arbitrary composite nulls while leaving sequential filtration and e-variable cone characterizations open.",
+        "page": 5,
+        "paper": "larssonnumeraire",
+        "where": "Section 2, Proposition 2.4, p. 5, and Section 5, pp. 21–22"
+      },
+      {
+        "id": "FRL-668-E3",
+        "note": "Synthesizes e-variables, RIPr, and e-processes, explicitly noting that sequential optimality theory and fundamental filtration questions remain open.",
+        "page": 7,
+        "paper": "ramdaswangbook",
+        "where": "Preface, p. 7, and Chapters 5–6, pp. 50–63"
+      }
+    ],
+    "related": [
+      "FRL-116",
+      "FRL-484",
+      "FRL-597"
+    ],
+    "revision": 1,
+    "setup": "Let (Ω, F, (F_t)_{t≥1}) be a filtered probability space carrying sequential observations Z_1, Z_2, …, with composite null family P of probability measures and alternative Q. For each fixed horizon t ≥ 1, let X_t^* be the unique Q-a.s. strictly positive numeraire e-variable for P_t = {P|_{F_t} : P in P} against Q_t, inducing the reverse information projection sub-probability dP_t^*/dQ_t = 1/X_t^*. An adapted nonnegative process (M_t)_{t≥1} is an e-process for P if sup_{P in P} E_P[M_τ] ≤ 1 for every (F_t)-stopping time τ.",
+    "status": "Open question",
+    "tex": "\\sup_{P\\in\\mathcal{P}}\\mathbb{E}_P[M_\\tau]\\le 1\\ \\forall\\tau,\\qquad \\Delta_t(\\mathcal{P},Q):=\\mathbb{E}_Q[\\log X_t^*]-\\sup_{M\\in\\mathcal{E}_{\\mathrm{proc}}(\\mathcal{P})}\\mathbb{E}_Q[\\log M_t].",
+    "title": "When does the sequence of static numeraire e-variables form a valid e-process, and what is the sequential log-growth penalty when it fails?",
+    "topic": "Learning theory",
+    "where": "Section 2, Proposition 2.4, p. 5, and Section 5, Remarks 5.1–5.2, pp. 21–22",
+    "year": 2024
+  },
+  "source_versions": {
+    "grunwaldsafe": "2019-06-18",
+    "larssonnumeraire": "2024-02-29",
+    "ramdaswangbook": "2024-10-31"
+  },
+  "sources": {
+    "grunwaldsafe": {
+      "authors": [
+        "Peter Grünwald",
+        "Rianne de Heide",
+        "Wouter M. Koolen"
+      ],
+      "edition": "arXiv 1906.07801v1",
+      "pages": 54,
+      "sha256": "b681880a4e9921f8462518dfc0132974ab38063d395cbb31905e936449949afa",
+      "title": "Safe Testing",
+      "url": "https://arxiv.org/pdf/1906.07801v1",
+      "year": 2019
+    },
+    "larssonnumeraire": {
+      "authors": [
+        "Martin Larsson",
+        "Aaditya Ramdas",
+        "Johannes Ruf"
+      ],
+      "edition": "arXiv 2402.18810v1",
+      "pages": 29,
+      "sha256": "1fb5a9874f7ff3ede7787d325a46bef98518a432895a4d3713817933ca5b43f4",
+      "title": "The numeraire e-variable and reverse information projection",
+      "url": "https://arxiv.org/pdf/2402.18810v1",
+      "year": 2024
+    },
+    "ramdaswangbook": {
+      "authors": [
+        "Aaditya Ramdas",
+        "Ruodu Wang"
+      ],
+      "edition": "arXiv 2410.23614v1",
+      "pages": 164,
+      "sha256": "026f3b8ce6494638a236ce64df96d74441fd95d41c3e43073bc011e481a7b21c",
+      "title": "Hypothesis testing with e-values",
+      "url": "https://arxiv.org/pdf/2410.23614v1",
+      "year": 2024
+    }
+  }
+}

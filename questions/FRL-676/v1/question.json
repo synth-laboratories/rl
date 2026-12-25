@@ -1,0 +1,123 @@
+{
+  "edition": "2026.27",
+  "posed": "2022-02-22",
+  "question": {
+    "boundary": "Settings where receiver utilities u_R are known to the sender, or where transitions are static single-round Bayesian persuasion without Markov state coupling, do not settle the jointly unknown dynamic MPP frontier.",
+    "id": "FRL-676",
+    "lead": "Markov persuasion processes achieve square-root regret when receiver utilities are known and achieve tight regret-persuasiveness trade-offs when transitions are learned under partial feedback. When transitions, priors, and receiver utilities are all jointly unknown—or receivers are farsighted—the sharp minimax regret and planning complexity remain open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>T</mi></msub><mo>:</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msubsup><mi>V</mi><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">s</mi></mrow><mo>∗</mo></msubsup><mo>−</mo><msup><mi>V</mi><msub><mi>ϕ</mi><mi>t</mi></msub></msup><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi mathvariant=\"normal\">poly</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">∣</mi><mi>X</mi><mi mathvariant=\"normal\">∣</mi><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"normal\">Ω</mi><mi mathvariant=\"normal\">∣</mi><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">∣</mi><mi>A</mi><mi mathvariant=\"normal\">∣</mi><mo separator=\"true\">,</mo><mi>H</mi><mo stretchy=\"false\">)</mo><msqrt><mi>T</mi></msqrt><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mspace width=\"1em\"/><mtext>vs.</mtext><mspace width=\"1em\"/><mi mathvariant=\"normal\">Ω</mi><mo stretchy=\"false\">(</mo><msup><mi>T</mi><mrow><mn>2</mn><mi mathvariant=\"normal\">/</mi><mn>3</mn></mrow></msup><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">R_T := \\sum_{t=1}^{T}\\bigl(V^*_{\\mathrm{pers}} - V^{\\phi_t}\\bigr) \\le \\widetilde{O}\\bigl(\\operatorname{poly}(|X|,|\\Omega|,|A|,H)\\sqrt{T}\\bigr)\\quad \\text{vs.}\\quad \\Omega(T^{2/3}).</annotation></semantics></math>",
+    "meaning": "Determine the exact minimax sender regret in tabular Markov persuasion processes when transitions P, priors μ, and receiver utilities u_R are jointly unknown (specifically whether Õ(√T) regret with sublinear persuasiveness violation is achievable or joint non-identifiability forces Ω(T^(2/3)) or worse). In known-model dynamic Markovian persuasion, determine the tight discounted value-convergence rate as λ → 0 and the complexity of computing ε-optimal signaling for farsighted receivers.",
+    "page": 9,
+    "paper": "wumpp",
+    "progress": [
+      {
+        "id": "FRL-676-E1",
+        "note": "Introduces Markov persuasion processes and achieves Õ(√T) online regret when receiver utilities and priors are known to the receiver and accessible in the persuasiveness constraints.",
+        "page": 9,
+        "paper": "wumpp",
+        "where": "Abstract, p. 2, and Section 3, pp. 9–10"
+      },
+      {
+        "id": "FRL-676-E2",
+        "note": "Analyzes discounted values and greedy-vs.-dynamic signaling trade-offs in Markovian persuasion with stochastic state revelations.",
+        "page": 3,
+        "paper": "lehrershaiderman",
+        "where": "Section 1, pp. 2–4"
+      },
+      {
+        "id": "FRL-676-E3",
+        "note": "Studies sequential persuasion with unknown receiver types from action feedback alone, conjecturing tighter √N scaling in the regret-persuasiveness trade-off.",
+        "page": 9,
+        "paper": "bernasconidark",
+        "where": "Section 4 and Conjecture, p. 9"
+      },
+      {
+        "id": "FRL-676-E4",
+        "note": "Learns tabular Markov persuasion processes from scratch with optimal regret-persuasiveness trade-offs for α in [1/2, 2/3], leaving optimality outside that regime and jointly unknown utilities open.",
+        "page": 10,
+        "paper": "bacchiocchimpp",
+        "where": "Theorem 3 and Open problem, p. 10"
+      }
+    ],
+    "related": [
+      "FRL-016",
+      "FRL-215",
+      "FRL-582"
+    ],
+    "revision": 1,
+    "setup": "In a finite-horizon or discounted Markov persuasion process with states X, hidden nature outcomes Ω, receiver actions A, transition kernel P(x' | x, a), outcome priors μ(· | x), sender rewards u_S(x, ω, a), and receiver utilities u_R(x, ω, a), the sender observes ω_t and commits to a signaling scheme φ_t : Ω → Δ(Σ). A myopic (or farsighted) receiver updates posterior beliefs and plays an incentive-compatible best response a_t. Over T episodes with jointly unknown (P, μ, u_R), the sender observes only realized transitions, sender rewards, and receiver actions a_t, aiming to minimize cumulative sender regret R_T subject to sublinear persuasiveness violation.",
+    "status": "Open question",
+    "tex": "R_T := \\sum_{t=1}^{T}\\bigl(V^*_{\\mathrm{pers}} - V^{\\phi_t}\\bigr) \\le \\widetilde{O}\\bigl(\\operatorname{poly}(|X|,|\\Omega|,|A|,H)\\sqrt{T}\\bigr)\\quad \\text{vs.}\\quad \\Omega(T^{2/3}).",
+    "title": "What is the minimax regret of Markov persuasion processes when transitions, priors, and receiver utilities are jointly unknown?",
+    "topic": "Partial observability",
+    "where": "Abstract, p. 2, and Section 3, pp. 9–10",
+    "year": 2022
+  },
+  "source_versions": {
+    "bacchiocchimpp": "2024-02-05",
+    "bernasconidark": "2022-09-08",
+    "lehrershaiderman": "2022-04-19",
+    "wumpp": "2022-02-22"
+  },
+  "sources": {
+    "bacchiocchimpp": {
+      "authors": [
+        "Francesco Bacchiocchi",
+        "Francesco Emanuele Stradi",
+        "Matteo Castiglioni",
+        "Alberto Marchesi",
+        "Nicola Gatti"
+      ],
+      "edition": "arXiv 2402.03077v1",
+      "pages": 28,
+      "sha256": "5ffd0178e9d448158ad5cd688dcf2244949c76945033df0802d711dc83c07732",
+      "title": "Markov Persuasion Processes: Learning to Persuade from Scratch",
+      "url": "https://arxiv.org/pdf/2402.03077v1",
+      "year": 2024
+    },
+    "bernasconidark": {
+      "authors": [
+        "Martino Bernasconi",
+        "Matteo Castiglioni",
+        "Alberto Marchesi",
+        "Nicola Gatti",
+        "Francesco Trovò"
+      ],
+      "edition": "arXiv 2209.03927v1",
+      "pages": 24,
+      "sha256": "578f3d34a6214068a0b55a1c59c88035f80f915146444202727b1362ea577f16",
+      "title": "Sequential Information Design: Learning to Persuade in the Dark",
+      "url": "https://arxiv.org/pdf/2209.03927v1",
+      "year": 2022
+    },
+    "lehrershaiderman": {
+      "authors": [
+        "Ehud Lehrer",
+        "Dimitry Shaiderman"
+      ],
+      "edition": "arXiv 2204.08659v1",
+      "pages": 39,
+      "sha256": "efd4e934ec0b7550a642afe600c2b40847b8427e8a62ba7a18d5b691835c318d",
+      "title": "Markovian Persuasion with Stochastic Revelations",
+      "url": "https://arxiv.org/pdf/2204.08659v1",
+      "year": 2022
+    },
+    "wumpp": {
+      "authors": [
+        "Jibang Wu",
+        "Zixuan Zhang",
+        "Zhe Feng",
+        "Zhaoran Wang",
+        "Zhuoran Yang",
+        "Michael I. Jordan",
+        "Haifeng Xu"
+      ],
+      "edition": "arXiv 2202.10678v1",
+      "pages": 40,
+      "sha256": "a11ed2dd637158449dec12e43664bd4eab90fb80dbb3e0cc062686ea58e7d6c1",
+      "title": "Sequential Information Design: Markov Persuasion Process and Its Efficient Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2202.10678v1",
+      "year": 2022
+    }
+  }
+}

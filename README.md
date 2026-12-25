@@ -2,9 +2,9 @@
 
 [Research library](https://frontierrltheory.com/) · [Open questions](https://frontierrltheory.com/?scope=open#questions) · [Bandits](https://frontierrltheory.com/?topic=Bandits#questions) · [Reward learning](https://frontierrltheory.com/?topic=Reward+learning#questions) · [Results](https://frontierrltheory.com/results) · [Data](https://frontierrltheory.com/data)
 
-Edition 2026.26 · Reviewed 24 Dec 2026
+Edition 2026.27 · Reviewed 24 Dec 2026
 
-The 663 questions come from the reinforcement learning literature. **546** have no listed answer, **106** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 678 questions come from the reinforcement learning literature. **561** have no listed answer, **106** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -1337,12 +1337,27 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-661](questions/FRL-661/v1/) | [What are the necessary and sufficient weak-continuity conditions for the average-cost optimality equation in unbounded-cost Borel-space MDPs?](questions/FRL-661/v1/) | Markov chains | Open question |
 | [FRL-662](questions/FRL-662/v1/) | [What is the exact scale-adaptive regret frontier for multi-scale adversarial bandits and countably infinite multi-scale experts?](questions/FRL-662/v1/) | Exploration | Open question |
 | [FRL-663](questions/FRL-663/v1/) | [What is the exact minimax regret-inference Pareto frontier for multi-arm (K ≥ 3) and contextual adaptive experimental design?](questions/FRL-663/v1/) | Learning theory | Open question |
+| [FRL-664](questions/FRL-664/v1/) | [Do asymptotically good constant-alphabet tree codes admit an unconditional explicit polynomial-time construction?](questions/FRL-664/v1/) | Partial observability | Open question |
+| [FRL-665](questions/FRL-665/v1/) | [What is the exact asymptotic optimal expected rank in Robbins' full-information stopping problem?](questions/FRL-665/v1/) | Planning | Open question |
+| [FRL-666](questions/FRL-666/v1/) | [Are the Skolem Problem at order 5 and the Positivity Problem at order 6 unconditionally decidable for linear dynamical systems?](questions/FRL-666/v1/) | Markov chains | Open question |
+| [FRL-667](questions/FRL-667/v1/) | [What is the exact worst-case revenue approximation constant of selling separately or grand bundling for an independent additive buyer?](questions/FRL-667/v1/) | Optimization | Open question |
+| [FRL-668](questions/FRL-668/v1/) | [When does the sequence of static numeraire e-variables form a valid e-process, and what is the sequential log-growth penalty when it fails?](questions/FRL-668/v1/) | Learning theory | Open question |
+| [FRL-669](questions/FRL-669/v1/) | [What is the exact capacity and high-deletion scaling constant of the binary i.i.d. deletion channel?](questions/FRL-669/v1/) | Partial observability | Open question |
+| [FRL-670](questions/FRL-670/v1/) | [Can quantum shadow tomography eliminate the remaining log m factor to match the classical copy complexity?](questions/FRL-670/v1/) | Learning theory | Open question |
+| [FRL-671](questions/FRL-671/v1/) | [Is the All Substitutes and Complements demand-type family maximal for polynomial critical values in combinatorial contracts?](questions/FRL-671/v1/) | Optimization | Open question |
+| [FRL-672](questions/FRL-672/v1/) | [What is the exact optimal competitive ratio of online bipartite matching with arbitrary stochastic rewards?](questions/FRL-672/v1/) | Planning | Open question |
+| [FRL-673](questions/FRL-673/v1/) | [Are multi-dimensional stochastic energy-parity games decidable, and can exact single-dimensional quantitative values be decided?](questions/FRL-673/v1/) | Planning | Open question |
+| [FRL-674](questions/FRL-674/v1/) | [What is the exact minimax detection delay of constrained-sampling multi-stream quickest change detection with an unknown sparse post-change subset?](questions/FRL-674/v1/) | Exploration | Open question |
+| [FRL-675](questions/FRL-675/v1/) | [What is the exact cost-aware and finite-sample minimax complexity of active sequential hypothesis testing?](questions/FRL-675/v1/) | Exploration | Open question |
+| [FRL-676](questions/FRL-676/v1/) | [What is the minimax regret of Markov persuasion processes when transitions, priors, and receiver utilities are jointly unknown?](questions/FRL-676/v1/) | Partial observability | Open question |
+| [FRL-677](questions/FRL-677/v1/) | [Does single-sourcing lost-sales inventory control with positive lead time admit a PTAS, and what is its optimal non-stationary censored-demand regret?](questions/FRL-677/v1/) | Planning | Open question |
+| [FRL-678](questions/FRL-678/v1/) | [What are the tight minimax regret and inventory-constrained competitive ratios for dynamic assortment optimization beyond MNL?](questions/FRL-678/v1/) | Exploration | Open question |
 
 Open questions and conjectures reflect a dated literature search. A conjecture includes a proposed answer by the original authors. A preprint claim means that a public manuscript reports an answer under the recorded assumptions and proof review is pending. Further evidence may change any label.
 
 The [reward learning guide](https://frontierrltheory.com/paths.html#reward-learning) groups questions on incomplete supervision, reward noise and reward hacking. [FRL-295](questions/FRL-295/v2/) records an external AI-generated claim about KL-regularized planning. The report addresses the narrower linear-inequality question, while the authors’ broader regularization problem extends beyond that case. Its source digest covers the raw Markdown file in the cited commit. Schema 1 treats that unpaginated report as one document, with a section in the evidence locator.
 
-[Full edition ZIP](https://frontierrltheory.com/downloads/frontierrl-2026.26.zip) · [Latest complete JSON](https://frontierrltheory.com/downloads/catalogue.json) · [Question index](data/catalogue.json) · [Complete BibTeX](https://frontierrltheory.com/downloads/sources.bib) · [Part 1](data/sources.bib) · [Part 2](data/sources-02.bib) · [Part 3](data/sources-03.bib) · [Verification](VERIFICATION.md) · [Contributing](CONTRIBUTING.md)
+[Full edition ZIP](https://frontierrltheory.com/downloads/frontierrl-2026.27.zip) · [Latest complete JSON](https://frontierrltheory.com/downloads/catalogue.json) · [Question index](data/catalogue.json) · [Complete BibTeX](https://frontierrltheory.com/downloads/sources.bib) · [Part 1](data/sources.bib) · [Part 2](data/sources-02.bib) · [Part 3](data/sources-03.bib) · [Verification](VERIFICATION.md) · [Contributing](CONTRIBUTING.md)
 
 Joining the BibTeX parts in order with one blank line between them reproduces the complete download. The ZIP includes the complete schema 1 catalogue. From edition 2026.7, the GitHub index uses schema 2. It lists each question’s path and SHA-256 digest alongside the digest of the complete catalogue. Every revision and its sources remain available in this repository.
 

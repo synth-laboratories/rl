@@ -1,0 +1,96 @@
+{
+  "edition": "2026.27",
+  "posed": "2018-06-27",
+  "question": {
+    "boundary": "Plain Multinomial Logit models (M = 1, γ_1 = 1) and settings where the seller observes full latent substitution paths rather than only the final chosen item do not settle the non-IIA Nested Logit and Markov-Chain choice frontiers.",
+    "id": "FRL-678",
+    "lead": "Multinomial logit dynamic assortment achieves tight √(NT) bandit regret and unified inventory-constrained competitive ratios. Moving one step beyond IIA to Nested Logit and Markov-Chain choice models leaves both the tight minimax regret scaling in nests and parameters and optimal inventory-constrained competitive ratios open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msubsup><mi>R</mi><mi>T</mi><mrow><mi mathvariant=\"normal\">N</mi><mi mathvariant=\"normal\">L</mi></mrow></msubsup><mo>=</mo><mover accent=\"true\"><mi mathvariant=\"normal\">Θ</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msqrt><mrow><mi>N</mi><mi>T</mi></mrow></msqrt><mo fence=\"true\">)</mo></mrow><mtext> vs. </mtext><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msqrt><mrow><mi>M</mi><mi>N</mi><mi>T</mi></mrow></msqrt><mo fence=\"true\">)</mo></mrow><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mrow><mi mathvariant=\"normal\">A</mi><mi mathvariant=\"normal\">L</mi><mi mathvariant=\"normal\">G</mi></mrow><mrow><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">v</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">I</mi><mo stretchy=\"false\">)</mo><mo>≥</mo><msup><mi mathvariant=\"normal\">Γ</mi><mo>∗</mo></msup><mtext> </mtext><msub><mrow><mi mathvariant=\"normal\">O</mi><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">T</mi></mrow><mrow><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">v</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">I</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">R_T^{\\mathrm{NL}} = \\widetilde{\\Theta}\\!\\left(\\sqrt{N T}\\right)\\ \\text{vs.}\\ \\widetilde{O}\\!\\left(\\sqrt{M N T}\\right),\\qquad \\mathrm{ALG}_{\\mathrm{inv}}(\\mathcal{I})\\ge \\Gamma^*\\,\\mathrm{OPT}_{\\mathrm{inv}}(\\mathcal{I}).</annotation></semantics></math>",
+    "meaning": "First, establish matching minimax regret lower and upper bounds for dynamic assortment selection under M-nest Nested Logit (determining whether the extra √M factor in Õ(√(MNT)) is removable and extending to unknown dissimilarity parameters and unknown nests) and under unknown Markov-Chain choice models from single-choice feedback alone. Second, determine the optimal constant competitive ratios for inventory-constrained dynamic assortment under Nested Logit and Markov-Chain choice.",
+    "page": 21,
+    "paper": "chennestedlogit",
+    "progress": [
+      {
+        "id": "FRL-678-E1",
+        "note": "Establishes the tight Õ(√(NT)) minimax regret benchmark for dynamic assortment selection under the Multinomial Logit choice model.",
+        "page": 10,
+        "paper": "agrawalmnl",
+        "where": "Theorem 1, p. 10"
+      },
+      {
+        "id": "FRL-678-E2",
+        "note": "Proves UCB regret bounds for dynamic assortment under Nested Logit models and poses establishing a matching minimax lower bound and closing the nest-count dependence as open.",
+        "page": 21,
+        "paper": "chennestedlogit",
+        "where": "Theorem 1, p. 11, and Section 7, Conclusions, p. 21"
+      },
+      {
+        "id": "FRL-678-E3",
+        "note": "Develops a unified algorithmic framework for inventory- and budget-constrained dynamic assortment under MNL choice while highlighting general choice models and stochastic horizons as open.",
+        "page": 3,
+        "paper": "sunudwanimnl",
+        "where": "Section 1, pp. 2–3, and Endnotes, p. 29"
+      }
+    ],
+    "related": [
+      "FRL-149",
+      "FRL-257",
+      "FRL-526"
+    ],
+    "revision": 1,
+    "setup": "A retailer manages N products with revenues r_1, …, r_N in [0, 1] (and optional initial inventory capacities c_1, …, c_N in N). Over T sequential arrivals, the seller offers an assortment S_t ⊆ [N] and observes a single choice i_t in S_t ∪ {0} drawn from either an M-nest Nested Logit model with unknown item utilities v_{m,i}, dissimilarity parameters γ_m in (0, 1], and (possibly unknown) nest partition, or a Markov-Chain choice model with unknown arrival distribution λ and substitution transition matrix ρ. Regret R_T compares expected revenue against the optimal static assortment (or optimal dynamic inventory-constrained policy).",
+    "status": "Open question",
+    "tex": "R_T^{\\mathrm{NL}} = \\widetilde{\\Theta}\\!\\left(\\sqrt{N T}\\right)\\ \\text{vs.}\\ \\widetilde{O}\\!\\left(\\sqrt{M N T}\\right),\\qquad \\mathrm{ALG}_{\\mathrm{inv}}(\\mathcal{I})\\ge \\Gamma^*\\,\\mathrm{OPT}_{\\mathrm{inv}}(\\mathcal{I}).",
+    "title": "What are the tight minimax regret and inventory-constrained competitive ratios for dynamic assortment optimization beyond MNL?",
+    "topic": "Exploration",
+    "where": "Section 1, p. 2, Section 4, p. 14, and Section 7, Conclusions, p. 21",
+    "year": 2018
+  },
+  "source_versions": {
+    "agrawalmnl": "2017-06-13",
+    "chennestedlogit": "2018-06-27",
+    "sunudwanimnl": "2024-04-04"
+  },
+  "sources": {
+    "agrawalmnl": {
+      "authors": [
+        "Shipra Agrawal",
+        "Vashist Avadhanula",
+        "Vineet Goyal",
+        "Assaf Zeevi"
+      ],
+      "edition": "arXiv 1706.03880v1",
+      "pages": 47,
+      "sha256": "d99581b8fe8f825046b05e2a949d5d13e622585b3082fa1d5a8591ade46868a0",
+      "title": "MNL-Bandit: A Dynamic Learning Approach to Assortment Selection",
+      "url": "https://arxiv.org/pdf/1706.03880v1",
+      "year": 2017
+    },
+    "chennestedlogit": {
+      "authors": [
+        "Xi Chen",
+        "Yining Wang",
+        "Yuan Zhou"
+      ],
+      "edition": "arXiv 1806.10410v1",
+      "pages": 31,
+      "sha256": "8456514bc3eacdfa70a8a1211ba6212cd61a0824cddf2d27f14248ecfb74ae63",
+      "title": "Dynamic Assortment Selection under the Nested Logit Models",
+      "url": "https://arxiv.org/pdf/1806.10410v1",
+      "year": 2018
+    },
+    "sunudwanimnl": {
+      "authors": [
+        "Shuo Sun",
+        "Rajan Udwani",
+        "Zuo-Jun Max Shen"
+      ],
+      "edition": "arXiv 2404.03604v1",
+      "pages": 70,
+      "sha256": "9ffb7ab319804e8cfbbebe978f2ad3a3871b344d26290e250061bfc06445e304",
+      "title": "A Unified Algorithmic Framework for Dynamic Assortment Optimization under MNL Choice",
+      "url": "https://arxiv.org/pdf/2404.03604v1",
+      "year": 2024
+    }
+  }
+}
