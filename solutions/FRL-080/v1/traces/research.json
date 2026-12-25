@@ -1,0 +1,74 @@
+{
+  "articles": {
+    "exercise.md": "fc08e5bb98d9025d93dee8fe7894267aa5e57e0478f512949b550a6d4e9f0e3f",
+    "manuscript.md": "30dcfa63707e64f63e280af6867d81a65fb7925db4c057eb8522e84bc56d7449",
+    "review/literature.md": "dcc77dd745f8e6630995589acab4a7bdb02369b9e16110bc7cabd9869a4d4d26",
+    "review/scope.md": "3cf80ee1a5b96285141ea715eafc51ac3aab1c9ecb705980788048ec9d4e2dbd",
+    "summary.md": "8c5e0de086f0a928d366983b8c14c1fbd52e37682a80d932aed62619ab24d00a"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "colludingbias",
+      "sha256": "82cc16902d1d7dc519e1a94cce83af95eb18d450304b453acf8a00ef41b99959"
+    },
+    {
+      "paper": "nonsmoothcoupling",
+      "sha256": "2dbc5cc55372f7dce6353ed7c050c4bc7acc087c5935a1bd3a4dc6dd0c7de7d6"
+    },
+    {
+      "paper": "steadyapproximation",
+      "sha256": "bda5ca7913306db78b78238cd77cb41bf8ad1757f274add1fc52a174f3952bfc"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the SDE scaling limit and realizability converse, 1D closed-form IFF, the three universal necessary conditions and strict separations, one-sided domination and asynchronous Q-learning IFF characterizations, reversible and feedforward formulas, and the d >= 2 global-cancellation no-go theorems. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "66abac8f6b0cdd7af260c31d8e6d8ace31ed531329ec2287c60359b132b3c6d3"
+    },
+    "inputs": [
+      "66abac8f6b0cdd7af260c31d8e6d8ace31ed531329ec2287c60359b132b3c6d3"
+    ],
+    "released_source_sha256": "66abac8f6b0cdd7af260c31d8e6d8ace31ed531329ec2287c60359b132b3c6d3"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-080",
+  "question_source_pdf_sha256": "bda5ca7913306db78b78238cd77cb41bf8ad1757f274add1fc52a174f3952bfc",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 42 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

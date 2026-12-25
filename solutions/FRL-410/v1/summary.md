@@ -1,0 +1,36 @@
+# How many mistakes are unavoidable with fallible experts and correctness-only feedback?
+
+**The tight joint asymptotic order is $M(n, k, r) = \Theta(k \log_k n + r)$ across all integers $n \ge k \ge 2$ and $r \ge 0$, with universal constants.** Explicitly, for every $n \ge k \ge 2$ and $r \ge 0$,
+$$\max\!\left\{\frac{k - 1}{2}\lfloor \log_k n \rfloor + \frac{k - 1}{k}\, r,\; r\right\} \;\le\; M(n, k, r) \;\le\; \frac{128}{7}\, k \log_k n + 32\, r,$$
+and in particular
+$$\frac{1}{8}\, k \log_k n + \frac{1}{2}\, r \;\le\; M(n, k, r) \;\le\; 19\, k \log_k n + 32\, r.$$
+Furthermore, a stage-doubling wrapper achieves the same optimal rate without knowing the mistake budget $r^*$ in advance: there exists a single randomized learner (knowing only $n$ and $k$) whose expected mistakes on every finite sequence $s$ satisfy $\mathrm{Err}(\mathcal{A}_{n,k}, s) \le 483\, k \log_k n + 916\, r^*(s)$.
+
+This resolves the open question of Yuval Filmus, Steve Hanneke, Idan Mehalel, and Shay Moran (*Bandit-Feedback Online Multiclass Classification: Variants and Tradeoffs*, NeurIPS 2024, Section 1.2 after Theorem 1.6 and Section 4.1), which left a multiplicative gap of $k$ on the mistake budget between the known bounds $\Omega(k \log_k n + r) \le M(n, k, r) \le O(k \log_k n + k r)$ against an oblivious adversary. Whereas an adaptive adversary allowed to satisfy weak realizability forces $\Theta(k \log_k n + k r)$ mistakes (Filmus et al., Theorem C.12), an oblivious adversary cannot amplify the best expert's error budget $r$ by the number of classes $k$.
+
+## How the proof works
+
+Every step of the proof—including finite-space information theory, Von Neumann minimax duality, Kuhn's behavioral conversion, compactness to unbounded finite horizons, infinite-product probability-space realization (`Measure.infinitePi`), both lower bounds, and the budget-agnostic doubling wrapper—is machine-checked end to end in standalone Lean 4.24.0 (`Solution.lean`, 9 certified targets, standard axioms only, zero prose bridge):
+
+1. **Multiclass Mismatch Conservation & Single-Round Tradeoff (Lemmas 1–3).** Fix any round and condition on the past history and current expert vector. Let $X = X_t(I^*) \in [k]$ be the prediction of a fixed valid expert $I^*$, $Y = Y_t \in [k]$ be the true label, $p(y) = \mathbb{P}(X = y)$, and $\epsilon = \mathbb{P}(X \ne Y)$. Because each round has a *single* true label $Y \in [k]$ and $X$ selects a *single* label in $[k]$, the binary mismatch probabilities $\delta_y := \mathbb{P}(\mathbf{1}[X = y] \ne \mathbf{1}[Y = y])$ obey the exact conservation identity
+   $$\sum_{y=1}^k \delta_y = 2\epsilon.$$
+   Using the randomized rule $\tilde{p} = \delta_{y_{\max}}$ when $\max_y p(y) \ge \frac{1}{2}$ and $\tilde{p} = p$ when $\max_y p(y) < \frac{1}{2}$, a four-subcase entropy analysis gives
+   $$M \le \frac{128}{7}\frac{k}{\ln k}\, J + 32\,\epsilon,$$
+   where $M = \sum_y \tilde{p}(y)\mathbb{P}(Y \ne y)$ and $J = \sum_y \tilde{p}(y) I(\mathbf{1}[X = y]; \mathbf{1}[Y = y])$. Crucially, in the low-confidence regime ($\max_y p(y) < \frac{1}{2}$), Markov's inequality on $\sum_y \delta_y = 2\epsilon$ prevents the adversary from corrupting more than $16\epsilon$ of $p$'s probability mass without paying $\epsilon \ge \frac{1}{32}$, so either the best expert pays $\Omega(1)$ mistakes or at least $\frac{1}{4}$ of $p$'s mass sits on clean labels each yielding $\Omega(\frac{\ln k}{k})$ nats of mutual information—avoiding any factor of $k$ in front of $\epsilon$.
+
+2. **Bayesian Telescoping, Minimax Duality, and Compactness (Lemmas 4–6).** For any finite horizon $T$ and any prior $\mu$ over valid sequences $\mathcal{S}_T^{\mathrm{exact}}$, obliviousness guarantees that the canonical valid expert $I^* = \iota(S)$ is fixed before play and conditionally independent of $\hat{Y}_t$ given $(H_{t-1}, X_t)$. Data processing lifts $J_t$ to $I(I^*; B_t \mid H_{t-1}, X_t, \hat{Y}_t)$, which telescopes to $H(I^*) - H(I^* \mid H_T) \le \ln n$, while $\sum_{t=1}^T \mathbb{E}[\epsilon_t] \le r$, yielding the Bayesian upper bound $\frac{128}{7} k \log_k n + 32 r$ independent of $T$. Von Neumann's minimax theorem on the finite game $\mathcal{D}_T \times \mathcal{S}_T^{\mathrm{exact}}$, Kuhn's mixed-to-behavioral conversion, and sequence padding yield a horizon-$T$ behavioral learner $\mathcal{A}^{(T)}$ with the same uniform bound over all lengths $L \le T$. Cantor diagonalization on the countable product $\prod_{h \in \mathcal{H}} \Delta([k])$ extracts a single horizon-free behavioral learner $\mathcal{A}^*$ satisfying $\sup_{s \in \mathcal{S}} \mathrm{Err}(\mathcal{A}^*, s) \le \frac{128}{7} k \log_k n + 32 r$.
+
+3. **Matching Lower Bound & Unknown-$r^*$ Doubling (Lemma 7 & Corollary 8).** Against any general probability-space randomized learner, two explicit oblivious priors on $\mathcal{S}_T^{\mathrm{exact}}$ yield $M(n, k, r) \ge \max\{\frac{k-1}{2}\lfloor \log_k n \rfloor + \frac{k-1}{k} r, r\} \ge \frac{1}{8} k \log_k n + \frac{1}{2} r$: (i) $d = \lfloor \log_k n \rfloor$ phases of $k$ rounds forcing a secret $d$-digit tuple in $[k]^d$ followed by $r$ uniform noise rounds, and (ii) $2r$ rounds of binary coin flips between two constant experts. Finally, resetting fresh copies of $\mathcal{A}^*_{n,k,r_m}$ whenever stage-$m$ mistakes reach $\theta_m = \lceil 4 E_m \rceil$ ($r_m = 2^m \lceil k \log_k n \rceil$) gives geometric tail decay $4^{-(m-j)}$ once $r_m \ge r^*(s)$, achieving $483\,k\log_k n + 916\,r^*(s)$ with unknown $r^*$.
+
+## Comparison with Prior Work
+
+| Work | Model / Feedback | Bound | Relationship to FRL-410 |
+| --- | --- | --- | --- |
+| Filmus, Hanneke, Mehalel, & Moran (NeurIPS 2024, Thm. 1.6 & §1.2) | Oblivious adversary, $n \ge k \ge 2$, budget $r$, correctness-only bandit feedback | $\Omega(k \log_k n + r) \le M(n, k, r) \le O(k \log_k n + k r)$ | Posed closing the $r$ vs. $k r$ gap as an open question |
+| Filmus, Hanneke, Mehalel, & Moran (NeurIPS 2024, Thm. C.12) | Adaptive weak-realizable adversary, correctness-only feedback | $\Theta(k \log_k n + k r)$ | Shows strict $\Theta(k)$ separation between oblivious and adaptive adversaries for large $r$ |
+| Filmus, Hanneke, Mehalel, & Moran (NeurIPS 2024, Prop. E.2) | Oblivious adversary, special case $n = k$ constant experts | $\Theta(k + r)$ | Recovered and generalized to all $n \ge k \ge 2$ by our Theorem 1 |
+| Allen-Zhu, Bubeck, & Li (ICML 2018, MYGA) | General contextual bandits, horizon $T$ | $O(\sqrt{k r^* \log(\cdot)} + k \log(n + T))$ | Depends on horizon $T$; does not yield a horizon-uniform mistake bound |
+| Erez, Cohen, Koren, Mansour, & Moran (COLT 2024) | Agnostic multiclass bandit regret, horizon $T$ | $\widetilde{\Theta}(\min\{\|\mathcal{H}\| + \sqrt{T}, \sqrt{k T \log \|\mathcal{H}\|}\})$ | Horizon-$T$ regret model rather than horizon-free mistake bound |
+| **This resolution (Theorem 1 & Corollary 8)** | **Oblivious adversary, all $n \ge k \ge 2, r \ge 0$, horizon-free** | **$\frac{1}{8} k \log_k n + \frac{1}{2} r \le M(n, k, r) \le \frac{128}{7} k \log_k n + 32 r$ (and $483\,k\log_k n + 916\,r^*$ for unknown $r^*$)** | **Complete sharp characterization, fully machine-checked in Lean 4.24.0 (pending human peer review)** |
+
+[Full argument](manuscript.md) · [What Lean checks](review/scope.md) · [Earlier work](review/literature.md) · [Exercise](exercise.md)

@@ -1,0 +1,31 @@
+{
+  "authorship": "model-generated",
+  "checked_declarations": 4,
+  "claim": "Yes. An explicit deterministic measurable hybrid clock-and-count true-index policy for Gaussian bandits simultaneously attains minimax regret <= 3120 sqrt(K T), sub-UCB instance-dependent regret <= 1.1e9 sum_{Delta_i > 0} (Delta_i + log(T) / Delta_i), and exact Lai-Robbins asymptotic optimality lim_{T -> infinity} R_T(mu) / log T = sum_{Delta_i > 0} 2 / Delta_i.",
+  "comparison": "Lean checks the hybrid clock-and-count true-index policy measurability and construction, the minimax sqrt(K T) upper bound, the sub-UCB instance-dependent bound, exact Lai-Robbins asymptotic optimality, and simultaneous tri-optimality.",
+  "credits": {
+    "compute": [
+      "Google (inference)",
+      "Synth Laboratories (local compute)"
+    ],
+    "model_design": [
+      "Google (Gemini 4 Neon, Antigravity)"
+    ]
+  },
+  "date": "2026-12-25",
+  "directory": "solutions/FRL-428/v1",
+  "human_technical_review": "pending",
+  "id": "FRL-428",
+  "lean_checked": true,
+  "priority": "unestablished",
+  "question_file": "questions/FRL-428/v1/question.json",
+  "question_revision": 1,
+  "question_sha256": "12194e7771e495c18134e981ffa265121957439024ca5dc3f06f0e78603197ba",
+  "reader_confirmation": "unrecorded",
+  "source_sha256": "5c0a8a019fdd8867e505d4f3da66782d49f9008095a9a5cd0c55da58f5ea3980",
+  "theorem": "FrontierRL.FRL428.hybridPolicy_simultaneous_tri_optimality",
+  "title": "Can a Gaussian bandit rank arms independently and attain all three regret guarantees?",
+  "trace_coverage": "Stage records with redactions",
+  "verdict": "Proof",
+  "version": 1
+}

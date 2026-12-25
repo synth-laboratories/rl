@@ -1,0 +1,74 @@
+{
+  "articles": {
+    "exercise.md": "2db3961ea361058d3defc8e26d78afef287616eab0953fbbc7199e37e1bf46a2",
+    "manuscript.md": "b7b972d6af801f9e018bb4fff635602c6d6e001165e06f41f19746e664bf586f",
+    "review/literature.md": "44fe672c1985ead24214958b721cd2c6a63de22d472da14023d7d82b3d7e0556",
+    "review/scope.md": "822caccded823ff81c3e68cb30047aacc0a76eb35aa10eabf7a60af6b043df63",
+    "summary.md": "18e7118c9ff1bef54a1ce1ecd875dcf974da098881ce872197cd4308701037fa"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "banditmistaketradeoff",
+      "sha256": "4be30ff2bfbbb2bb60b19663f02efab9ea9cf2aa8280ac2f1dc1a6db4a77b8fc"
+    },
+    {
+      "paper": "minorityfirstorder",
+      "sha256": "958abeb7618f6f37e812ede5c486fea39dd37183dbfa3d924159c1ce9ee63b0f"
+    },
+    {
+      "paper": "realpricebandit",
+      "sha256": "8f7a808d39d7a82b04761287373480077ff58372ea17d153460ab33a1c730d22"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks binary entropy and discrete information theory, single-round multiclass mismatch tradeoff, finite-horizon Bayes and Von Neumann minimax duality, unbounded-horizon upper bound, matching lower bound, sharp characterization, and budget-agnostic doubling. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "cee94bc2b06e5135aad0975f466db347ed5cae1d20e698d27ea3767c5cc5617c"
+    },
+    "inputs": [
+      "cee94bc2b06e5135aad0975f466db347ed5cae1d20e698d27ea3767c5cc5617c"
+    ],
+    "released_source_sha256": "cee94bc2b06e5135aad0975f466db347ed5cae1d20e698d27ea3767c5cc5617c"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-410",
+  "question_source_pdf_sha256": "4be30ff2bfbbb2bb60b19663f02efab9ea9cf2aa8280ac2f1dc1a6db4a77b8fc",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 9 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

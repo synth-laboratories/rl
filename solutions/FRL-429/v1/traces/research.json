@@ -1,0 +1,78 @@
+{
+  "articles": {
+    "exercise.md": "a24f84226b6a19be6e2b1bc26aa790a38201d3f84d1cf8f89e95c87774868da1",
+    "manuscript.md": "f78cf6cbb349b5be1d7f4276b2e030ada6ab37c4016ddf02c7618791c3aba4b6",
+    "review/literature.md": "e9b8b05f0bf4049cdf165733cfb9fafcce1114910730538ff361585ccd6bc1ab",
+    "review/scope.md": "91e734d54396c99db1a77671a29c053f7bde9f8fbf6554ce456280d49d549ab6",
+    "summary.md": "94842fd2afd60687378b993a87cbeec21fdc262a40db0933e3d1429cd9e2d334"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "improvedtsallis",
+      "sha256": "63e6d365ccdd9714db40e3b25b25ade78c332048072d4fb11fd505fd9d14f1b0"
+    },
+    {
+      "paper": "itovarrobust",
+      "sha256": "ba3152e891cea71aaf8672e0622b552f082b3854bc3332dc1d75e573ce389609"
+    },
+    {
+      "paper": "tsallisgap",
+      "sha256": "63fa13330668fcde54cb074ca5db83514b42a05f29f16cef40383f8e80486a5b"
+    },
+    {
+      "paper": "zhangfirstorder",
+      "sha256": "d00e848ebe621ba8083d96f5d1e36890feebbaa7a8b9be4c2f68fc58afcb785a"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the Hybrid Ada-Tsallis and epoch-adaptive log-barrier FTRL policy, adversarial O(sqrt(K T)) regret against adaptive adversaries, logarithmic stochastic regret, the exact 1/2 small-gap Bernoulli constant, and the combined Best-of-Both-Worlds main theorem. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "1af7938ac0a92ad247c4760bc4e582e9435718f9f88c2bc0c13ae8a6f25a30e0"
+    },
+    "inputs": [
+      "1af7938ac0a92ad247c4760bc4e582e9435718f9f88c2bc0c13ae8a6f25a30e0"
+    ],
+    "released_source_sha256": "1af7938ac0a92ad247c4760bc4e582e9435718f9f88c2bc0c13ae8a6f25a30e0"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-429",
+  "question_source_pdf_sha256": "63fa13330668fcde54cb074ca5db83514b42a05f29f16cef40383f8e80486a5b",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 4 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

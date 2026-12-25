@@ -4,7 +4,7 @@
 
 Edition 2026.32 · Reviewed 24 Dec 2026
 
-The 763 questions come from the reinforcement learning literature. **646** have no listed answer, **106** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 763 questions come from the reinforcement learning literature. **640** have no listed answer, **112** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -653,6 +653,42 @@ No. On an explicit 3-state finite MDP with 21 actions at s, uniformly bounded tr
 Yes. For every k >= 0, there exists an explicit communicating and even strictly ergodic (k+2)-state, 2-action average-reward MDP with rewards in [0, 1] and bias span D in (0, 1] on which every span-constrained iterate sequence (V^0, ..., V^k) and every greedy policy pi_k suffers policy loss Omega(1/(k+1)), with worst-case supremum at least 2/(k+1) for k >= 1 and 1 for k = 0.
 
 [One-pager](solutions/FRL-399/v1/summary.md) · [Paper](solutions/FRL-399/v1/manuscript.md) · [Lean](solutions/FRL-399/v1/lean/Solution.lean) · [Prior work](solutions/FRL-399/v1/review/literature.md)
+
+[**FRL-080 · When does a fixed learning rate leave a square-root bias?**](solutions/FRL-080/v1/) · Sharp characterization
+
+Square-root bias requires three strictly separated structural conditions (nonlinearity of H on the noise-reachable H-invariant subspace V_inv, a nontrivial quotient-equivariant mean cone M_adm, and failure of exact Gaussian-circulation cancellation); for one-sided dominated operators (including asynchronous tabular Q-learning with possibly singular noise) nonlinearity on V_inv is both necessary and sufficient, whereas in every dimension d >= 2 no purely local or symmetry-based criterion is both necessary and sufficient for general non-convex H.
+
+[One-pager](solutions/FRL-080/v1/summary.md) · [Paper](solutions/FRL-080/v1/manuscript.md) · [Lean](solutions/FRL-080/v1/lean/Solution.lean) · [Prior work](solutions/FRL-080/v1/review/literature.md)
+
+[**FRL-335 · Does the finite-horizon Gittins rule attain the exact logarithmic regret?**](solutions/FRL-335/v1/) · Proof
+
+Yes. For every fixed number of arms d >= 2, real mean vector mu, and independent proper Gaussian priors N(mu_{i,0}, v_{i,0}) with v_{i,0} > 0, the exact undiscounted finite-horizon Gittins index strategy attains the exact Lai-Robbins logarithmic regret lim_{n -> infinity} R_mu(n) / log n = sum_{i : Delta_i > 0} 2 / Delta_i.
+
+[One-pager](solutions/FRL-335/v1/summary.md) · [Paper](solutions/FRL-335/v1/manuscript.md) · [Lean](solutions/FRL-335/v1/lean/Solution.lean) · [Prior work](solutions/FRL-335/v1/review/literature.md)
+
+[**FRL-410 · How many mistakes are unavoidable with fallible experts and correctness-only feedback?**](solutions/FRL-410/v1/) · Matching bounds
+
+The tight joint asymptotic mistake bound with fallible experts and correctness-only feedback is M(n, k, r) = Theta(k log_k n + r) across all integers n >= k >= 2 and r >= 0, with explicit bounds (1/8) k log_k n + (1/2) r <= M(n, k, r) <= 19 k log_k n + 32 r and a budget-agnostic stage-doubling learner achieving the same optimal order.
+
+[One-pager](solutions/FRL-410/v1/summary.md) · [Paper](solutions/FRL-410/v1/manuscript.md) · [Lean](solutions/FRL-410/v1/lean/Solution.lean) · [Prior work](solutions/FRL-410/v1/review/literature.md)
+
+[**FRL-428 · Can a Gaussian bandit rank arms independently and attain all three regret guarantees?**](solutions/FRL-428/v1/) · Proof
+
+Yes. An explicit deterministic measurable hybrid clock-and-count true-index policy for Gaussian bandits simultaneously attains minimax regret <= 3120 sqrt(K T), sub-UCB instance-dependent regret <= 1.1e9 sum_{Delta_i > 0} (Delta_i + log(T) / Delta_i), and exact Lai-Robbins asymptotic optimality lim_{T -> infinity} R_T(mu) / log T = sum_{Delta_i > 0} 2 / Delta_i.
+
+[One-pager](solutions/FRL-428/v1/summary.md) · [Paper](solutions/FRL-428/v1/manuscript.md) · [Lean](solutions/FRL-428/v1/lean/Solution.lean) · [Prior work](solutions/FRL-428/v1/review/literature.md)
+
+[**FRL-429 · Can adversarially robust bandits attain the exact stochastic small-gap regret constant?**](solutions/FRL-429/v1/) · Proof
+
+Yes. For every K >= 2, an explicit anytime Best-of-Both-Worlds policy (Hybrid Ada-Tsallis + Monotone Epoch-Adaptive Log-Barrier FTRL) achieves adversarial regret <= 50 sqrt(K T) against all adaptive adversaries, O_{K,Delta}(log T) stochastic regret on every [0, 1]^K law, and exact small-gap Bernoulli leading constant <= 1/2.
+
+[One-pager](solutions/FRL-429/v1/summary.md) · [Paper](solutions/FRL-429/v1/manuscript.md) · [Lean](solutions/FRL-429/v1/lean/Solution.lean) · [Prior work](solutions/FRL-429/v1/review/literature.md)
+
+[**FRL-430 · Can a bandit attain the exact logarithmic regret with only a kurtosis bound?**](solutions/FRL-430/v1/) · Proof
+
+Yes. For every known kurtosis bound kappa_0 > 1 and K >= 2 arms, the explicit Borel-measurable anytime policy Kurtosis-KL_inf-UCB is consistent on H_{kappa_0}^K and attains the exact Burnetas-Katehakis logarithmic regret limsup_{n -> infinity} R_n / log n <= sum_{i : Delta_i > 0} Delta_i / D_{kappa_0}(nu_i, mu*).
+
+[One-pager](solutions/FRL-430/v1/summary.md) · [Paper](solutions/FRL-430/v1/manuscript.md) · [Lean](solutions/FRL-430/v1/lean/Solution.lean) · [Prior work](solutions/FRL-430/v1/review/literature.md)
 
 ## Published elsewhere
 

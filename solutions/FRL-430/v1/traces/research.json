@@ -1,0 +1,74 @@
+{
+  "articles": {
+    "exercise.md": "b9c88c99c8cfdba3b2f6d6009956d1edcc53fa08008781102cfc44fac6da1ded",
+    "manuscript.md": "5c5e44e75c2d0d7b3d466c5fc8327eae85a51455233c6bb352ef5f478c86ad87",
+    "review/literature.md": "b59b6784ffac6d4161781ca58f2ecac58fb37269770f50ee8535cce29680534b",
+    "review/scope.md": "3e4477e1e5b82e99b52f574afb5ec15ffdf1e54b0709d759afd01d4f421f7e38",
+    "summary.md": "0283f1bf20ed0f967301034584433ce69c3cc88daa5762be9f27ead26fd79a0d"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "agrawalheavy",
+      "sha256": "544cd2fe6c9e37c7acb8b119866bdf6fa64a73d28631e4d36cd333618ef00493"
+    },
+    {
+      "paper": "lattimorekurtosis",
+      "sha256": "3b1147f2b222c6292171cf9a09fb84770bec6be4812fede689d029844d7fe77f"
+    },
+    {
+      "paper": "regrettailgeneric",
+      "sha256": "3b262836b676937189bf16d9d1c9e8c366b93e16c65eeb4c73f20d2bdfb8db6b"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks convex location-scale slicing and 3D strong duality, the universal ceiling D_infinity(kappa_0) and dispersion continuity, Ville supermartingale anytime upper-tail and three-regime exponential lower-tail concentration, policy measurability, and exact Burnetas-Katehakis asymptotic optimality. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "f861d1bdcf654de0f4dff4de2a63c24f96d206a783739b755f19fc52ee24245a"
+    },
+    "inputs": [
+      "f861d1bdcf654de0f4dff4de2a63c24f96d206a783739b755f19fc52ee24245a"
+    ],
+    "released_source_sha256": "f861d1bdcf654de0f4dff4de2a63c24f96d206a783739b755f19fc52ee24245a"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-430",
+  "question_source_pdf_sha256": "3b1147f2b222c6292171cf9a09fb84770bec6be4812fede689d029844d7fe77f",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 9 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "articles": {
+    "exercise.md": "ca6c9343954513ee2c5ad29cbc4fde734e1f20ace8d2decc3e44ea977e41ee95",
+    "manuscript.md": "9b05e21b685e2354e395b15f43c51b9fbb49b0deda0113489a80cf8747764368",
+    "review/literature.md": "1de49487f2c9e198794ec6e4fdd9afda67a1f4d053a95dcfbf597392e22d7072",
+    "review/scope.md": "af2165ae603d9704bac3f7c3540ec46c29e90f10a01391c7ae8aa915fbd50b90",
+    "summary.md": "b8309a7c7d13c62572d82d4d88c0dc2ce27e53e773fa853ffb88a404eb93e9d7"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "banditshapegms",
+      "sha256": "ee66c9625e2843f1478fc69bfca95bd2c94d24385e9b95554624d5204cacb21d"
+    },
+    {
+      "paper": "bayesindexkaufmann",
+      "sha256": "936de4a2b456d9f17f03cb5179da6a7450fbfa79930dd4df0f02d320663f8b29"
+    },
+    {
+      "paper": "gittinsgaussian",
+      "sha256": "45b8c4b2ac070d24a030d886e10ec74b06f355b1a31471aea744f4da93b59abd"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks shift invariance of the finite-horizon Gittins index, the sharp prophet upper bound and two-stage lower bound on alpha(v, h), both upper and lower asymptotic regret bounds, and exact Lai-Robbins asymptotic optimality. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "3fc70aae4f1cfad711cdcc7d66889dc2aae69b9cbefa21508d786fc293cf9737"
+    },
+    "inputs": [
+      "3fc70aae4f1cfad711cdcc7d66889dc2aae69b9cbefa21508d786fc293cf9737"
+    ],
+    "released_source_sha256": "3fc70aae4f1cfad711cdcc7d66889dc2aae69b9cbefa21508d786fc293cf9737"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-335",
+  "question_source_pdf_sha256": "45b8c4b2ac070d24a030d886e10ec74b06f355b1a31471aea744f4da93b59abd",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 17 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}
