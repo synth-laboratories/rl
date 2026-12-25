@@ -1,0 +1,53 @@
+{
+  "edition": "2026.25",
+  "posed": "2016-08-17",
+  "question": {
+    "boundary": "The comparator J⋆_mem is restricted to memoryless stochastic policies π:O→Δ(A), not full history-dependent policies. Additive-error schemes or algorithms exponential in |O| or 1/(1−γ) do not resolve multiplicative constant-factor approximability.",
+    "id": "FRL-603",
+    "lead": "Finding the exact optimal memoryless stochastic policy in a discounted POMDP is NP-hard, yet practical reactive policies often perform well. Does there exist a polynomial-time algorithm achieving a constant-factor approximation to the best memoryless stochastic policy?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><mi>c</mi><mo>∈</mo><mo stretchy=\"false\">(</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo stretchy=\"false\">]</mo><mo>:</mo><mspace width=\"1em\"/><mi>J</mi><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>π</mi><mo stretchy=\"true\">^</mo></mover><mo stretchy=\"false\">)</mo><mo>≥</mo><mi>c</mi><mtext> </mtext><msubsup><mi>J</mi><mrow><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">m</mi></mrow><mo>⋆</mo></msubsup><mspace width=\"1em\"/><mtext>in </mtext><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">∣</mi><mi>S</mi><mi mathvariant=\"normal\">∣</mi><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">∣</mi><mi>A</mi><mi mathvariant=\"normal\">∣</mi><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">∣</mi><mi>O</mi><mi mathvariant=\"normal\">∣</mi><mo separator=\"true\">,</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>γ</mi><msup><mo stretchy=\"false\">)</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy=\"false\">)</mo><mtext> time</mtext><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\exists c\\in(0,1]:\\quad J(\\widehat{\\pi})\\ge c\\, J^\\star_{\\mathrm{mem}}\\quad \\text{in }\\mathrm{poly}(|S|,|A|,|O|,(1-\\gamma)^{-1})\\text{ time}.</annotation></semantics></math>",
+    "meaning": "Does there exist a universal constant c in (0,1] and a polynomial-time planning algorithm that, given any known finite discounted POMDP M with nonnegative rewards, outputs a memoryless stochastic policy π̂ attaining J(π̂) ≥ c J⋆_mem (or is constant-factor approximation NP-hard)?",
+    "page": 1,
+    "paper": "azizzpomdpopen",
+    "progress": [
+      {
+        "id": "FRL-603-E1",
+        "note": "Formulates polynomial-time constant-factor approximation of the best memoryless stochastic policy in finite discounted POMDPs as a COLT open problem, noting NP-hardness of exact optimization and non-convexity of the polynomial return objective.",
+        "page": 3,
+        "paper": "azizzpomdpopen",
+        "where": "Sections 1–3, pp. 1–4"
+      }
+    ],
+    "related": [
+      "FRL-002",
+      "FRL-186",
+      "FRL-414"
+    ],
+    "revision": 1,
+    "setup": "Let M=(S,A,O,P,Ω,r,γ,μ₀) be a finite discounted POMDP with nonnegative rewards r(s,a) in [0,1], discount γ in (0,1), and initial state distribution μ₀. A memoryless (reactive) stochastic policy π:O→Δ(A) maps each observation directly to a distribution over actions, with expected discounted return J(π)=𝔼[∑_{t=0}^∞ γ^t r(sₜ,aₜ)]. Let J⋆_mem = sup_{π:O→Δ(A)} J(π).",
+    "status": "Open question",
+    "tex": "\\exists c\\in(0,1]:\\quad J(\\widehat{\\pi})\\ge c\\, J^\\star_{\\mathrm{mem}}\\quad \\text{in }\\mathrm{poly}(|S|,|A|,|O|,(1-\\gamma)^{-1})\\text{ time}.",
+    "title": "Can optimal memoryless stochastic policies in discounted POMDPs be approximated to a constant factor in polynomial time?",
+    "topic": "Partial observability",
+    "where": "Section 1, p. 1, and Section 3, Open Problem, p. 3",
+    "year": 2016
+  },
+  "source_versions": {
+    "azizzpomdpopen": "2016-08-17"
+  },
+  "sources": {
+    "azizzpomdpopen": {
+      "authors": [
+        "Kamyar Azizzadenesheli",
+        "Alessandro Lazaric",
+        "Animashree Anandkumar"
+      ],
+      "edition": "arXiv 1608.04996v1",
+      "pages": 5,
+      "sha256": "19b397645924536b252bdefac8f01aae0059d57aabffb1d698458e37061056bc",
+      "title": "Open Problem: Approximate Planning of POMDPs in the class of Memoryless Policies",
+      "url": "https://arxiv.org/pdf/1608.04996v1",
+      "year": 2016
+    }
+  }
+}

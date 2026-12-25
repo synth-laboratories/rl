@@ -1,0 +1,53 @@
+{
+  "edition": "2026.25",
+  "posed": "2012-08-23",
+  "question": {
+    "boundary": "Algorithms whose operation count scales with 1/(1−γ) or log(1/(1−γ)) or input bit-length are weakly polynomial and do not resolve the question. Both deterministic and randomized pivoting, scaling, or combinatorial LP methods are permitted.",
+    "id": "FRL-598",
+    "lead": "Simplex and policy iteration are strongly polynomial when the discount factor is fixed or transitions are deterministic. Does any algorithm solve general finite stochastic discounted MDPs in strongly polynomial time when γ is part of the input?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mrow><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">s</mi></mrow><mo stretchy=\"false\">(</mo><mi>n</mi><mo separator=\"true\">,</mo><mi>m</mi><mo separator=\"true\">,</mo><mi>P</mi><mo separator=\"true\">,</mo><mi>r</mi><mo separator=\"true\">,</mo><mi>γ</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>n</mi><mo separator=\"true\">,</mo><mi>m</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mtext>independent of </mtext><mrow><mi mathvariant=\"normal\">b</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">t</mi></mrow><mo stretchy=\"false\">(</mo><mi>P</mi><mo separator=\"true\">,</mo><mi>r</mi><mo separator=\"true\">,</mo><mi>γ</mi><mo stretchy=\"false\">)</mo><mtext> and </mtext><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>γ</mi><msup><mo stretchy=\"false\">)</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathrm{ops}(n,m,P,r,\\gamma)\\le \\mathrm{poly}(n,m),\\qquad \\text{independent of }\\mathrm{bit}(P,r,\\gamma)\\text{ and }(1-\\gamma)^{-1}.</annotation></semantics></math>",
+    "meaning": "Does there exist a strongly polynomial-time algorithm performing poly(n,m) elementary arithmetic operations (+,−,×,/,≤) independent of the bit-lengths of P, r, γ and independent of 1/(1−γ), while keeping intermediate bit-sizes polynomial in input encoding length, that computes an optimal stationary policy π⋆ for every finite discounted MDP?",
+    "page": 12,
+    "paper": "postyedetmdp",
+    "progress": [
+      {
+        "id": "FRL-598-E1",
+        "note": "Proves the simplex method with the largest-marginal-gain rule is strongly polynomial for deterministic MDPs with variable discount factor and poses extending strong polynomiality to general stochastic MDPs.",
+        "page": 12,
+        "paper": "postyedetmdp",
+        "where": "Theorem 1, p. 2, and Section 5, Open problems, p. 12"
+      }
+    ],
+    "related": [
+      "FRL-047",
+      "FRL-213",
+      "FRL-237",
+      "FRL-400"
+    ],
+    "revision": 1,
+    "setup": "A finite discounted MDP is specified by n states, m total state-action pairs, rational transition probabilities P(s'|s,a) in [0,1] summing to one, rational rewards r(s,a), and a rational discount factor γ in (0,1) supplied as part of the input. An optimal stationary deterministic policy π⋆ solves the Bellman optimality equation v⋆(s)=max_a (r(s,a)+γ ∑_{s'} P(s'|s,a) v⋆(s')).",
+    "status": "Open question",
+    "tex": "\\mathrm{ops}(n,m,P,r,\\gamma)\\le \\mathrm{poly}(n,m),\\qquad \\text{independent of }\\mathrm{bit}(P,r,\\gamma)\\text{ and }(1-\\gamma)^{-1}.",
+    "title": "Is there a strongly polynomial-time algorithm for discounted MDPs with a variable discount factor?",
+    "topic": "Optimization",
+    "where": "Section 5, Open problems, p. 12",
+    "year": 2012
+  },
+  "source_versions": {
+    "postyedetmdp": "2013-01-31"
+  },
+  "sources": {
+    "postyedetmdp": {
+      "authors": [
+        "Ian Post",
+        "Yinyu Ye"
+      ],
+      "edition": "arXiv 1208.5083v2",
+      "pages": 14,
+      "sha256": "c51876ebf5c3cdb0877ef4197a91420015b959339a200c71408465742762d97a",
+      "title": "The simplex method is strongly polynomial for deterministic Markov decision processes",
+      "url": "https://arxiv.org/pdf/1208.5083v2",
+      "year": 2013
+    }
+  }
+}

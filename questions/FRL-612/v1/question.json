@@ -1,0 +1,71 @@
+{
+  "edition": "2026.25",
+  "posed": "2024-06",
+  "question": {
+    "boundary": "Privacy is exact (ε,δ)-JDP (not the stronger local DP model, where Ω(√T/ε) is known to be unavoidable). Contexts may be chosen adversarially (obliviously) before play.",
+    "id": "FRL-612",
+    "lead": "Under (ε,δ)-joint differential privacy, stochastic linear contextual bandits with K arms in ℝᵈ have lower bound Ω(√(dT log K) + d/(ε+δ)) while the best known upper bound pays an additional O(d^(3/4) √(T log(1/δ))/√ε) privacy-regret term. Is the √T/√ε coupling necessary?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">Ω</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msqrt><mrow><mi>d</mi><mi>T</mi><mi>log</mi><mo>⁡</mo><mi>K</mi></mrow></msqrt><mo>+</mo><mfrac><mi>d</mi><mrow><mi>ε</mi><mo>+</mo><mi>δ</mi></mrow></mfrac><mo fence=\"true\">)</mo></mrow><mo>≤</mo><msubsup><mi>R</mi><mrow><mi mathvariant=\"normal\">J</mi><mi mathvariant=\"normal\">D</mi><mi mathvariant=\"normal\">P</mi></mrow><mo>⋆</mo></msubsup><mo stretchy=\"false\">(</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>K</mi><mo separator=\"true\">,</mo><mi>T</mi><mo separator=\"true\">,</mo><mi>ε</mi><mo separator=\"true\">,</mo><mi>δ</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi>d</mi><msqrt><mi>T</mi></msqrt><mo>+</mo><mfrac><mrow><msup><mi>d</mi><mrow><mn>3</mn><mi mathvariant=\"normal\">/</mi><mn>4</mn></mrow></msup><msqrt><mrow><mi>T</mi><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo></mrow></msqrt></mrow><msqrt><mi>ε</mi></msqrt></mfrac><mo fence=\"true\">)</mo></mrow><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\Omega\\!\\left(\\sqrt{dT\\log K}+\\frac{d}{\\varepsilon+\\delta}\\right)\\le R^\\star_{\\mathrm{JDP}}(d,K,T,\\varepsilon,\\delta)\\le \\widetilde{O}\\!\\left(d\\sqrt{T}+\\frac{d^{3/4}\\sqrt{T\\log(1/\\delta)}}{\\sqrt{\\varepsilon}}\\right).</annotation></semantics></math>",
+    "meaning": "Determine the tight minimax regret R⋆_JDP(d,K,T,ε,δ) of (ε,δ)-JDP linear contextual bandits, in particular whether the privacy cost must scale multiplicatively with √T (as √(T/ε)) or can be reduced to an additive poly(d, log T)/ε penalty.",
+    "page": 4,
+    "paper": "azizebasujdp",
+    "progress": [
+      {
+        "id": "FRL-612-E1",
+        "note": "Proves the Õ(d√T + d^(3/4) √(T log(1/δ))/√ε) upper bound for (ε,δ)-JDP linear contextual bandits via the tree-based mechanism on Gram matrices.",
+        "page": 4,
+        "paper": "shariffsheffet",
+        "where": "Theorem 11 and Section 4, pp. 4–7"
+      },
+      {
+        "id": "FRL-612-E2",
+        "note": "Highlights the gap between the √(T/ε) upper bound and the additive d/(ε+δ) lower bound, posing the exact minimax complexity of JDP linear contextual bandits as a COLT open problem.",
+        "page": 4,
+        "paper": "azizebasujdp",
+        "where": "Section 3, pp. 4–5"
+      }
+    ],
+    "related": [
+      "FRL-363",
+      "FRL-514"
+    ],
+    "revision": 1,
+    "setup": "Consider a T-round d-dimensional stochastic linear contextual bandit where at round t a user supplies context vectors {x_{t,a}}_{a=1}^K in B₂ᵈ, the learner chooses arm Aₜ and observes bounded reward ⟨θ⋆, x_{t,Aₜ}⟩ + ηₜ (‖θ⋆‖₂ ≤ 1, 1-sub-Gaussian noise). A policy is (ε,δ)-Jointly Differentially Private (JDP) if changing any single user's context and reward shifts the distribution of all other users' actions A_{-t} by at most (e^ε, δ).",
+    "status": "Open question",
+    "tex": "\\Omega\\!\\left(\\sqrt{dT\\log K}+\\frac{d}{\\varepsilon+\\delta}\\right)\\le R^\\star_{\\mathrm{JDP}}(d,K,T,\\varepsilon,\\delta)\\le \\widetilde{O}\\!\\left(d\\sqrt{T}+\\frac{d^{3/4}\\sqrt{T\\log(1/\\delta)}}{\\sqrt{\\varepsilon}}\\right).",
+    "title": "What is the exact minimax regret of linear contextual bandits under joint differential privacy?",
+    "topic": "Exploration",
+    "where": "Section 3, The gap between upper and lower bounds, p. 4",
+    "year": 2024
+  },
+  "source_versions": {
+    "azizebasujdp": "2024-06",
+    "shariffsheffet": "2018-09-28"
+  },
+  "sources": {
+    "azizebasujdp": {
+      "authors": [
+        "Achraf Azize",
+        "Debabrota Basu"
+      ],
+      "edition": "COLT 2024 · PMLR 247",
+      "pages": 6,
+      "sha256": "ce6285909bab7be7587b3c68a417a6b8969d4a09c341019663ef39665bbf889e",
+      "title": "Open Problem: What is the Complexity of Joint Differential Privacy in Linear Contextual Bandits?",
+      "url": "https://proceedings.mlr.press/v247/azize24a/azize24a.pdf",
+      "year": 2024
+    },
+    "shariffsheffet": {
+      "authors": [
+        "Roshan Shariff",
+        "Or Sheffet"
+      ],
+      "edition": "arXiv 1810.00068v1",
+      "pages": 21,
+      "sha256": "f6b60c8d7e4318ad5d8a3a927be968a32a79c550dbf4593b17d4ea3381ae5de5",
+      "title": "Differentially Private Contextual Linear Bandits",
+      "url": "https://arxiv.org/pdf/1810.00068v1",
+      "year": 2018
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "edition": "2026.25",
+  "posed": "2019-05-15",
+  "question": {
+    "boundary": "The question concerns exact worst-case Puiseux ramification index (and equivalently the sharpest worst-case exponent in |v_λ−v_0|=O(λ^(1/M))) over finite rational stochastic games. Fixed-state or absorbing subclasses do not determine the joint (S,m) scaling.",
+    "id": "FRL-602",
+    "lead": "The discounted value v_λ of a finite zero-sum stochastic game admits a Puiseux expansion in powers of λ^(1/M) as λ→0, governing both the algebraic convergence rate |v_λ−v_0| and exact solvers. What is the tight worst-case scaling of the ramification index M(S,m)?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>v</mi><mi>λ</mi></msub><mo stretchy=\"false\">(</mo><mi>s</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub><mo stretchy=\"false\">(</mo><mi>s</mi><mo stretchy=\"false\">)</mo><mo>+</mo><munder><mo>∑</mo><mrow><mi>k</mi><mo>≥</mo><mn>1</mn></mrow></munder><msub><mi>c</mi><mi>k</mi></msub><msup><mi>λ</mi><mrow><mi>k</mi><mi mathvariant=\"normal\">/</mi><mi>M</mi></mrow></msup><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi mathvariant=\"normal\">∣</mi><msub><mi>v</mi><mi>λ</mi></msub><mo stretchy=\"false\">(</mo><mi>s</mi><mo stretchy=\"false\">)</mo><mo>−</mo><msub><mi>v</mi><mn>0</mn></msub><mo stretchy=\"false\">(</mo><mi>s</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">∣</mi><mo>=</mo><mi>O</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msup><mi>λ</mi><mrow><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>M</mi><mo stretchy=\"false\">(</mo><mi>S</mi><mo separator=\"true\">,</mo><mi>m</mi><mo stretchy=\"false\">)</mo></mrow></msup><mo fence=\"true\">)</mo></mrow><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">v_\\lambda(s)=v_0(s)+\\sum_{k\\ge 1} c_k\\lambda^{k/M},\\qquad |v_\\lambda(s)-v_0(s)|=O\\!\\left(\\lambda^{1/M(S,m)}\\right).</annotation></semantics></math>",
+    "meaning": "Determine the sharp worst-case asymptotic growth of M(S,m)=max_Γ M(Γ) over finite zero-sum stochastic games with S states and m actions per player, closing the exponential gap between the known lower bounds and the current O(m^(O(S))) algebraic upper bounds.",
+    "page": 3,
+    "paper": "oliubartonalg",
+    "progress": [
+      {
+        "id": "FRL-602-E1",
+        "note": "Establishes single-exponential algebraic degree and Puiseux bounds in the number of states S and action count m via real-algebraic quantifier elimination.",
+        "page": 4,
+        "paper": "oliubartonasymp",
+        "where": "Theorem 1 and Section 2, pp. 3–6"
+      },
+      {
+        "id": "FRL-602-E2",
+        "note": "Develops new algorithms for computing discounted and asymptotic values of zero-sum stochastic games whose complexity depends critically on the Puiseux order M(S,m).",
+        "page": 3,
+        "paper": "oliubartonalg",
+        "where": "Section 1, p. 3, and Theorem 1.1"
+      }
+    ],
+    "related": [
+      "FRL-132",
+      "FRL-398"
+    ],
+    "revision": 1,
+    "setup": "Consider a finite two-player zero-sum stochastic game with |S| states, at most m actions per player per state, and rational payoffs and transitions. By Bewley–Kohlberg theory, the discounted value v_λ(s) is an algebraic function of λ admitting a convergent Puiseux series v_λ(s)=v_0(s)+∑_{k≥1} c_k λ^(k/M) for small positive λ with minimal positive integer ramification index M=M(Γ).",
+    "status": "Open question",
+    "tex": "v_\\lambda(s)=v_0(s)+\\sum_{k\\ge 1} c_k\\lambda^{k/M},\\qquad |v_\\lambda(s)-v_0(s)|=O\\!\\left(\\lambda^{1/M(S,m)}\\right).",
+    "title": "What is the sharpest worst-case Puiseux ramification index in finite zero-sum stochastic games?",
+    "topic": "Planning",
+    "where": "Section 1, p. 3, and Section 3",
+    "year": 2019
+  },
+  "source_versions": {
+    "oliubartonalg": "2019-05-15",
+    "oliubartonasymp": "2012-02-17"
+  },
+  "sources": {
+    "oliubartonalg": {
+      "authors": [
+        "Miquel Oliu-Barton"
+      ],
+      "edition": "arXiv 1810.13019v2",
+      "pages": 20,
+      "sha256": "f91b02b5e99aa1f29e51fb3396d652f179c06d1185515aa4b6b23ac68499d0ea",
+      "title": "New Algorithms for Solving Stochastic Games",
+      "url": "https://arxiv.org/pdf/1810.13019v2",
+      "year": 2019
+    },
+    "oliubartonasymp": {
+      "authors": [
+        "Kristoffer Arnsfelt Hansen",
+        "Michal Koucky",
+        "Niels Lauritzen",
+        "Peter Bro Miltersen",
+        "Elias Tsigaridas"
+      ],
+      "edition": "arXiv 1202.3898v1",
+      "pages": 34,
+      "sha256": "4e0816e0a7acc9bb4aa5e6c70e0cc603401ede4d9d77746b6b4a97ede7e85363",
+      "title": "Exact Algorithms for Solving Stochastic Games",
+      "url": "https://arxiv.org/pdf/1202.3898v1",
+      "year": 2012
+    }
+  }
+}

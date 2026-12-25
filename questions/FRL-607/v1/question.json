@@ -1,0 +1,53 @@
+{
+  "edition": "2026.25",
+  "posed": "2019-07-12",
+  "question": {
+    "boundary": "The question concerns general finite locally observable partial monitoring games with arbitrary feedback structures (not merely full-information or bandit special cases) and worst-case dependence on k as well as n.",
+    "id": "FRL-607",
+    "lead": "Every non-degenerate locally observable finite partial monitoring game with k actions and m outcomes has Θ(√n) horizon scaling, yet the best general upper bound scales as O(m k^(3/2) √(n log k)) against a lower bound of Ω(√(kn)). What is the sharp dependence on k?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">Ω</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msqrt><mrow><mi>k</mi><mi>n</mi></mrow></msqrt><mo fence=\"true\">)</mo></mrow><mo>≤</mo><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>G</mi><mo>∈</mo><msub><mi mathvariant=\"script\">G</mi><mrow><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">c</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>k</mi><mo separator=\"true\">,</mo><mi>m</mi><mo stretchy=\"false\">)</mo></mrow></munder><msub><mi>R</mi><mi>n</mi></msub><mo stretchy=\"false\">(</mo><mi>G</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>O</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi>m</mi><msup><mi>k</mi><mrow><mn>3</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><msqrt><mrow><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>k</mi></mrow></msqrt><mo fence=\"true\">)</mo></mrow><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\Omega\\!\\left(\\sqrt{kn}\\right)\\le \\sup_{G\\in\\mathcal{G}_{\\mathrm{loc}}(k,m)} R_n(G)\\le O\\!\\left(m k^{3/2}\\sqrt{n\\log k}\\right).</annotation></semantics></math>",
+    "meaning": "Determine the tight minimax dependence on the action count k (and outcome count m) for locally observable finite adversarial partial monitoring games, in particular whether Õ(√(kn)) or Õ(k√n) is achievable uniformly over all locally observable games.",
+    "page": 15,
+    "paper": "lattimorepm",
+    "progress": [
+      {
+        "id": "FRL-607-E1",
+        "note": "Proves O(m k^(3/2) √(n log k)) regret for all non-degenerate locally observable finite partial monitoring games via exploration by optimization, leaving the gap down to Ω(√(kn)) open.",
+        "page": 15,
+        "paper": "lattimorepm",
+        "where": "Theorem 3, p. 5, and Section 5, p. 15"
+      }
+    ],
+    "related": [
+      "FRL-167",
+      "FRL-343",
+      "FRL-411",
+      "FRL-484"
+    ],
+    "revision": 1,
+    "setup": "Let G=(L,Φ) be a finite non-degenerate locally observable adversarial partial monitoring game with k actions, d outcomes (equivalently m outcomes), loss matrix L in [0,1]^(k×m), and feedback matrix Φ. Over n rounds an oblivious adversary chooses outcomes i₁,…,iₙ in [m], the learner chooses Aₜ in [k] and observes only Φ(Aₜ, iₜ), and incurs expected regret Rₙ(G) against the best fixed action.",
+    "status": "Open question",
+    "tex": "\\Omega\\!\\left(\\sqrt{kn}\\right)\\le \\sup_{G\\in\\mathcal{G}_{\\mathrm{loc}}(k,m)} R_n(G)\\le O\\!\\left(m k^{3/2}\\sqrt{n\\log k}\\right).",
+    "title": "What is the sharp action-count dependence in locally observable finite partial monitoring?",
+    "topic": "Exploration",
+    "where": "Section 5, Discussion, p. 15",
+    "year": 2019
+  },
+  "source_versions": {
+    "lattimorepm": "2020-06"
+  },
+  "sources": {
+    "lattimorepm": {
+      "authors": [
+        "Tor Lattimore",
+        "Csaba Szepesvári"
+      ],
+      "edition": "arXiv 1907.05772v2",
+      "pages": 19,
+      "sha256": "3d52a5d4e07df26cf5920f494c45a4b30004e33bf8a849e6310e05dadcbcb212",
+      "title": "Exploration by Optimisation in Partial Monitoring",
+      "url": "https://arxiv.org/pdf/1907.05772v2",
+      "year": 2019
+    }
+  }
+}

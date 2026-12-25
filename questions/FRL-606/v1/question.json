@@ -1,0 +1,94 @@
+{
+  "edition": "2026.25",
+  "posed": "2012-06",
+  "question": {
+    "boundary": "Proper learners restricted to linear predictors suffer Ω(min{e^B, √T}) regret. Improper learners are permitted, and the runtime must avoid the poly(T) per-round cost of log-concave sampling.",
+    "id": "FRL-606",
+    "lead": "Improper online logistic regression achieves O(d log(BT)) regret via slow sampling over the Euclidean ball, while fast O(d²)-per-round methods still pay an extra factor of B. Can a polynomial-time algorithm achieve O(d log(BT)) regret with no polynomial dependence on B?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">g</mi></mrow><mi>T</mi></msub><mo stretchy=\"false\">(</mo><mi>B</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>O</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi>d</mi><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>B</mi><mi>T</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\">)</mo></mrow><mspace width=\"2em\"/><mtext>in </mtext><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mi>T</mi><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mi>B</mi><mo stretchy=\"false\">)</mo><mtext> time per round</mtext><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathrm{Reg}_T(B)\\le O\\!\\left(d\\log(BT)\\right)\\qquad \\text{in }\\mathrm{poly}(d,\\log T,\\log B)\\text{ time per round}.</annotation></semantics></math>",
+    "meaning": "Does there exist an improper online logistic regression algorithm achieving worst-case regret O(d log(BT)) (with only logarithmic dependence on the norm bound B) in time polynomial in d and log(BT) per round (or even poly(d) independent of T)?",
+    "page": 1,
+    "paper": "mcmahanlogistic",
+    "progress": [
+      {
+        "id": "FRL-606-E1",
+        "note": "Poses eliminating the exponential e^B dependence in online logistic regression regret.",
+        "page": 1,
+        "paper": "mcmahanlogistic",
+        "where": "Section 1, pp. 1–3"
+      },
+      {
+        "id": "FRL-606-E2",
+        "note": "Resolves the statistical question via improper aggregation, achieving O(d log(BT)) regret at poly(d, T) per-round computation via log-concave sampling.",
+        "page": 3,
+        "paper": "fosterlogistic",
+        "where": "Theorem 1 and Section 1, pp. 1–4"
+      },
+      {
+        "id": "FRL-606-E3",
+        "note": "Achieves O(d B log(BT)) regret in O(d²) time per round via improper surrogate Newton steps, leaving simultaneous O(d log(BT)) regret and fast poly(d) runtime open.",
+        "page": 11,
+        "paper": "jezequellogistic",
+        "where": "Theorem 1, p. 3, and Section 6, Conclusion, p. 11"
+      }
+    ],
+    "related": [
+      "FRL-101"
+    ],
+    "revision": 1,
+    "setup": "Over T rounds in ℝᵈ, an adversary presents feature vectors xₜ with ‖xₜ‖₂ ≤ 1 and binary labels yₜ in {−1, +1}. At each round t, an improper learner outputs a prediction pₜ in (0,1) (or logit ŷₜ in ℝ) and suffers logistic loss ℓ(ŷₜ, yₜ) = log(1 + exp(−yₜ ŷₜ)). Regret is measured against the best linear predictor in the Euclidean ball of radius B: Reg_T(B) = ∑_{t=1}^T ℓ(ŷₜ, yₜ) − min_{‖w‖₂≤B} ∑_{t=1}^T ℓ(⟨w,xₜ⟩, yₜ).",
+    "status": "Open question",
+    "tex": "\\mathrm{Reg}_T(B)\\le O\\!\\left(d\\log(BT)\\right)\\qquad \\text{in }\\mathrm{poly}(d,\\log T,\\log B)\\text{ time per round}.",
+    "title": "Can polynomial-time improper online logistic regression achieve O(d log(BT)) regret without exponential or linear B overhead?",
+    "topic": "Learning theory",
+    "where": "Section 1, Open Problem, pp. 1–3",
+    "year": 2012
+  },
+  "source_versions": {
+    "fosterlogistic": "2018-07",
+    "jezequellogistic": "2020-07",
+    "mcmahanlogistic": "2012-06"
+  },
+  "sources": {
+    "fosterlogistic": {
+      "authors": [
+        "Dylan J. Foster",
+        "Satyen Kale",
+        "Haipeng Luo",
+        "Mehryar Mohri",
+        "Karthik Sridharan"
+      ],
+      "edition": "COLT 2018 · PMLR 75",
+      "pages": 42,
+      "sha256": "d3454b99feeda9e5b425f146eedc3001222144b6d7646351004edec23da75831",
+      "title": "Logistic Regression: The Importance of Being Improper",
+      "url": "https://proceedings.mlr.press/v75/foster18a/foster18a.pdf",
+      "year": 2018
+    },
+    "jezequellogistic": {
+      "authors": [
+        "Rémi Jézéquel",
+        "Pierre Gaillard",
+        "Alessandro Rudi"
+      ],
+      "edition": "COLT 2020 · PMLR 125",
+      "pages": 24,
+      "sha256": "ff438cf25641b4d938c765cfb976c6efb60b91f4ef3f56a038483da6cf935cb4",
+      "title": "Efficient Improper Learning for Online Logistic Regression",
+      "url": "https://proceedings.mlr.press/v125/jezequel20a/jezequel20a.pdf",
+      "year": 2020
+    },
+    "mcmahanlogistic": {
+      "authors": [
+        "H. Brendan McMahan",
+        "Matthew Streeter"
+      ],
+      "edition": "COLT 2012 · JMLR W&CP 23",
+      "pages": 3,
+      "sha256": "de5c8091a296c23293e721965b3848ccb016909ffb2deb129400deee95828df1",
+      "title": "Open Problem: Better Bounds for Online Logistic Regression",
+      "url": "https://proceedings.mlr.press/v23/mcmahan12/mcmahan12.pdf",
+      "year": 2012
+    }
+  }
+}

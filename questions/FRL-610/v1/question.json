@@ -1,0 +1,74 @@
+{
+  "edition": "2026.25",
+  "posed": "2023-01-19",
+  "question": {
+    "boundary": "The question concerns finite-horizon minimax expected regret over arbitrary interactive model classes M with no structural assumptions beyond bounded rewards. Specific classes such as tabular MDPs where dec^c scales linearly in ε already match up to √(log|M|).",
+    "id": "FRL-610",
+    "lead": "The Constrained Decision-Estimation Coefficient nearly characterizes minimax regret for general interactive decision making, but upper bounds evaluate it at Hellinger radius √(Est_H(T)/T) while lower bounds evaluate it at radius 1/√T. Can this log|M| radius gap be closed?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>T</mi><mtext> </mtext><msubsup><mrow><mi mathvariant=\"normal\">d</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">c</mi></mrow><msub><mi>ε</mi><mn>1</mn></msub><mi>c</mi></msubsup><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">M</mi><mo stretchy=\"false\">)</mo><mo>≲</mo><mi mathvariant=\"fraktur\">M</mi><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">M</mi><mo separator=\"true\">,</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo>≲</mo><mi>T</mi><mtext> </mtext><msubsup><mrow><mi mathvariant=\"normal\">d</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">c</mi></mrow><msub><mi>ε</mi><mn>2</mn></msub><mi>c</mi></msubsup><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">M</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"1em\"/><msub><mi>ε</mi><mn>1</mn></msub><mo>≍</mo><msup><mi>T</mi><mrow><mo>−</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mo separator=\"true\">,</mo><mtext> </mtext><msub><mi>ε</mi><mn>2</mn></msub><mo>≍</mo><msqrt><mrow><msub><mrow><mi mathvariant=\"normal\">E</mi><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">t</mi></mrow><mi>H</mi></msub><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mi>T</mi></mrow></msqrt><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">T\\,\\mathrm{dec}^c_{\\varepsilon_1}(\\mathcal{M}) \\lesssim \\mathfrak{M}(\\mathcal{M},T) \\lesssim T\\,\\mathrm{dec}^c_{\\varepsilon_2}(\\mathcal{M}),\\quad \\varepsilon_1\\asymp T^{-1/2},\\ \\varepsilon_2\\asymp \\sqrt{\\mathrm{Est}_H(T)/T}.</annotation></semantics></math>",
+    "meaning": "Determine whether the gap between the lower-bound radius ε_lo ≍ 1/√T and upper-bound radius ε_hi ≍ √(Est_H(T)/T) in the Constrained DEC characterization of minimax regret can be eliminated (or characterize precisely when it is unavoidable via a refined complexity measure).",
+    "page": 5,
+    "paper": "fosterconstraineddec",
+    "progress": [
+      {
+        "id": "FRL-610-E1",
+        "note": "Introduces the offset Decision-Estimation Coefficient and establishes general upper and lower bounds for interactive decision making.",
+        "page": 6,
+        "paper": "fosterdec",
+        "where": "Section 1, pp. 4–8, and Theorem 3.1"
+      },
+      {
+        "id": "FRL-610-E2",
+        "note": "Introduces the Constrained DEC and proves matching bounds up to the Hellinger radius mismatch between 1/√T and √(Est_H(T)/T), leaving closing this gap open.",
+        "page": 5,
+        "paper": "fosterconstraineddec",
+        "where": "Section 1.3, p. 5, and Theorems 2.1–2.2"
+      }
+    ],
+    "related": [
+      "FRL-108",
+      "FRL-167"
+    ],
+    "revision": 1,
+    "setup": "Let M be a finite (or bounded-complexity) class of structured interactive decision-making models (bandits or episodic MDPs) with decision space Π, observation space O, and bounded rewards in [0,1]. For reference model M̄ and radius positive ε, let dec^c_ε(M, M̄) = inf_{p∈Δ(Π)} sup_{M∈M : 𝔼_{π~p}[D_H²(M(π), M̄(π))] ≤ ε²} 𝔼_{π~p}[f^M(π_M) − f^M(π)] be the Constrained DEC, and let Est_H(T) be the minimax online Hellinger estimation error (scaling as log|M| for finite classes).",
+    "status": "Open question",
+    "tex": "T\\,\\mathrm{dec}^c_{\\varepsilon_1}(\\mathcal{M}) \\lesssim \\mathfrak{M}(\\mathcal{M},T) \\lesssim T\\,\\mathrm{dec}^c_{\\varepsilon_2}(\\mathcal{M}),\\quad \\varepsilon_1\\asymp T^{-1/2},\\ \\varepsilon_2\\asymp \\sqrt{\\mathrm{Est}_H(T)/T}.",
+    "title": "Can the log|M| radius gap between upper and lower bounds in the Constrained Decision-Estimation Coefficient be eliminated?",
+    "topic": "Learning theory",
+    "where": "Section 1.3, p. 5, and Section 2",
+    "year": 2023
+  },
+  "source_versions": {
+    "fosterconstraineddec": "2023-01-19",
+    "fosterdec": "2023-07-11"
+  },
+  "sources": {
+    "fosterconstraineddec": {
+      "authors": [
+        "Dylan J. Foster",
+        "Noah Golowich",
+        "Yanjun Han"
+      ],
+      "edition": "arXiv 2301.08215v1",
+      "pages": 62,
+      "sha256": "bdf81705c217b40b4ea2a30a4e7e5ba0ae59607b759ca8a17239a1c37b8555a2",
+      "title": "Tight Guarantees for Interactive Decision Making with the Decision-Estimation Coefficient",
+      "url": "https://arxiv.org/pdf/2301.08215v1",
+      "year": 2023
+    },
+    "fosterdec": {
+      "authors": [
+        "Dylan J. Foster",
+        "Sham M. Kakade",
+        "Jian Qian",
+        "Alexander Rakhlin"
+      ],
+      "edition": "arXiv 2112.13487v3",
+      "pages": 137,
+      "sha256": "897b6dfe79533c570900d0a1a30497c6ceae525fabd2f12191e8be7c5083718f",
+      "title": "The Statistical Complexity of Interactive Decision Making",
+      "url": "https://arxiv.org/pdf/2112.13487v3",
+      "year": 2023
+    }
+  }
+}

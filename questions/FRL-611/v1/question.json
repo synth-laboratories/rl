@@ -1,0 +1,50 @@
+{
+  "edition": "2026.25",
+  "posed": "2023-07",
+  "question": {
+    "boundary": "The algorithm is restricted to closed-form linear-algebraic updates via feature priming rather than iterative mirror descent or Exponentiated Gradient. Both the i.i.d. Gaussian design version and the worst-case online sequence version are posed in the source.",
+    "id": "FRL-611",
+    "lead": "Online multiplicative updates learn k-sparse d-dimensional linear functions with O(k log d) square-loss regret, whereas ordinary linear least squares pays Ω(d). Warmuth and Amid conjecture that priming features once by the least-squares weights and refitting achieves O(k log d) regret in closed form.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><msup><mrow><mo fence=\"true\">(</mo><msub><mover accent=\"true\"><mi>y</mi><mo stretchy=\"true\">^</mo></mover><mi>t</mi></msub><mo>−</mo><mo stretchy=\"false\">⟨</mo><mi>u</mi><mo separator=\"true\">,</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy=\"false\">⟩</mo><mo fence=\"true\">)</mo></mrow><mn>2</mn></msup><mtext>  </mtext><mo>≤</mo><mtext>  </mtext><mi>O</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi>k</mi><mi>log</mi><mo>⁡</mo><mi>d</mi><mo fence=\"true\">)</mo></mrow><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\sum_{t=1}^T \\left(\\widehat{y}_t - \\langle u, x_t\\rangle\\right)^2 \\;\\le\\; O\\!\\left(k\\log d\\right).</annotation></semantics></math>",
+    "meaning": "Prove or disprove Warmuth and Amid's conjecture that two-step feature-primed least squares achieves O(k log d) cumulative square-loss regret (or sample complexity) on k-sparse linear concepts over isotropic/random Gaussian or adversarial feature sequences, beating the Ω(d) bound of unprimed least squares.",
+    "page": 1,
+    "paper": "warmuthamid",
+    "progress": [
+      {
+        "id": "FRL-611-E1",
+        "note": "Introduces two-step feature-primed least squares, demonstrates empirically O(k log d) sample complexity matching EG±, and poses proving this guarantee as a COLT open problem.",
+        "page": 1,
+        "paper": "warmuthamid",
+        "where": "Sections 1–3, pp. 1–5"
+      }
+    ],
+    "related": [
+      "FRL-101"
+    ],
+    "revision": 1,
+    "setup": "Consider noiseless online linear regression over instances xₜ in [−1,1]^d with labels yₜ = ⟨u, xₜ⟩ where u in ℝ^d is k-sparse (at most k nonzero entries, ‖u‖₁ ≤ 1). At round t, the two-step primed least-squares algorithm computes the minimum-norm least-squares weight wₜ on past data {(xₛ,yₛ)}_{s preceding t}, forms primed features x̃ₛ = wₜ ⊙ xₛ (entrywise product), computes the minimum-norm least-squares vector vₜ on {(x̃ₛ,yₛ)}_{s preceding t}, and predicts ŷₜ = ⟨vₜ, wₜ ⊙ xₜ⟩ (regularized with ridge positive λ as specified in the paper).",
+    "status": "Conjecture",
+    "tex": "\\sum_{t=1}^T \\left(\\widehat{y}_t - \\langle u, x_t\\rangle\\right)^2 \\;\\le\\; O\\!\\left(k\\log d\\right).",
+    "title": "Does two-step feature-primed least squares achieve O(k log d) online regret for k-sparse linear regression?",
+    "topic": "Learning theory",
+    "where": "Section 1, p. 1, and Section 3, Open Problem, pp. 3–5",
+    "year": 2023
+  },
+  "source_versions": {
+    "warmuthamid": "2023-07"
+  },
+  "sources": {
+    "warmuthamid": {
+      "authors": [
+        "Manfred K. Warmuth",
+        "Ehsan Amid"
+      ],
+      "edition": "COLT 2023 · PMLR 195",
+      "pages": 6,
+      "sha256": "8d0469c377e02e00b5b1bd11f6b29b69009d92c1de03a871137bfd52b16c658a",
+      "title": "Open Problem: Learning Sparse Linear Concepts by Priming the Features",
+      "url": "https://proceedings.mlr.press/v195/warmuth23a/warmuth23a.pdf",
+      "year": 2023
+    }
+  }
+}

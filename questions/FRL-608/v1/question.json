@@ -1,0 +1,76 @@
+{
+  "edition": "2026.25",
+  "posed": "2023-05-24",
+  "question": {
+    "boundary": "The graph G is fixed, known, undirected, and has self-loops on every node. Directed graphs without self-loops or weakly observable graphs follow different regimes.",
+    "id": "FRL-608",
+    "lead": "For adversarial bandits on an undirected feedback graph with K vertices and independence number α, minimax regret lies between Ω(√(α T log(K)/log(α))) and O(√(α T (1 + log(K/α)))). Which logarithmic factor is tight?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">Ω</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msqrt><mrow><mi>α</mi><mi>T</mi><mtext> </mtext><mfrac><mrow><mi>ln</mi><mo>⁡</mo><mi>K</mi></mrow><mrow><mi>ln</mi><mo>⁡</mo><mi>α</mi></mrow></mfrac></mrow></msqrt><mo fence=\"true\">)</mo></mrow><mo>≤</mo><msup><mi>R</mi><mo>⋆</mo></msup><mo stretchy=\"false\">(</mo><mi>G</mi><mo separator=\"true\">,</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>O</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msqrt><mrow><mi>α</mi><mi>T</mi><mrow><mo fence=\"true\">(</mo><mn>1</mn><mo>+</mo><mi>ln</mi><mo>⁡</mo><mfrac><mi>K</mi><mi>α</mi></mfrac><mo fence=\"true\">)</mo></mrow></mrow></msqrt><mo fence=\"true\">)</mo></mrow><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\Omega\\!\\left(\\sqrt{\\alpha T\\,\\frac{\\ln K}{\\ln \\alpha}}\\right)\\le R^\\star(G,T)\\le O\\!\\left(\\sqrt{\\alpha T\\left(1+\\ln\\frac{K}{\\alpha}\\right)}\\right).</annotation></semantics></math>",
+    "meaning": "Determine whether the minimax regret over undirected strongly observable feedback graphs scales as Θ(√(α T (1 + ln(K/α)))), Θ(√(α T ln(K)/ln(α))), or an intermediate graph-dependent rate, closing the logarithmic gap when α grows polynomially in K.",
+    "page": 10,
+    "paper": "eldowafeedback",
+    "progress": [
+      {
+        "id": "FRL-608-E1",
+        "note": "Classifies feedback graphs and proves Ω(√(α T)) lower and O(√(α T log K)) upper bounds for strongly observable graphs.",
+        "page": 3,
+        "paper": "alonfeedback",
+        "where": "Theorems 2 and 3, pp. 3–5"
+      },
+      {
+        "id": "FRL-608-E2",
+        "note": "Improves the upper bound via q-Tsallis FTRL to O(√(α T (1 + log(K/α)))) and proves an Ω(√(α T log(K)/log(α))) lower bound, leaving the remaining logarithmic gap open.",
+        "page": 10,
+        "paper": "eldowafeedback",
+        "where": "Theorems 1–2, pp. 3–6, and Section 6, p. 10"
+      }
+    ],
+    "related": [
+      "FRL-109",
+      "FRL-322",
+      "FRL-412"
+    ],
+    "revision": 1,
+    "setup": "Let G=(V,E) be a known undirected feedback graph on K=|V| actions with self-loops at every vertex (hence strongly observable) and independence number α=α(G)≥2. Over T rounds an oblivious adversary picks losses ℓₜ in [0,1]^K; upon choosing Iₜ in V, the learner observes ℓₜ(j) for every neighbor j of Iₜ in G (including Iₜ). Write R⋆(G,T) for the minimax expected regret.",
+    "status": "Open question",
+    "tex": "\\Omega\\!\\left(\\sqrt{\\alpha T\\,\\frac{\\ln K}{\\ln \\alpha}}\\right)\\le R^\\star(G,T)\\le O\\!\\left(\\sqrt{\\alpha T\\left(1+\\ln\\frac{K}{\\alpha}\\right)}\\right).",
+    "title": "What is the exact logarithmic factor in minimax regret for strongly observable undirected feedback graphs?",
+    "topic": "Exploration",
+    "where": "Section 6, Conclusions and Future Work, p. 10",
+    "year": 2023
+  },
+  "source_versions": {
+    "alonfeedback": "2015-07",
+    "eldowafeedback": "2023-10-28"
+  },
+  "sources": {
+    "alonfeedback": {
+      "authors": [
+        "Noga Alon",
+        "Nicolò Cesa-Bianchi",
+        "Ofer Dekel",
+        "Tomer Koren"
+      ],
+      "edition": "COLT 2015 · PMLR 40",
+      "pages": 13,
+      "sha256": "4f90145da5a3cde2ed0c26da2744e140e7270d6dbdb28eb1bfc082647428721a",
+      "title": "Online Learning with Feedback Graphs: Beyond Bandits",
+      "url": "https://proceedings.mlr.press/v40/Alon15.pdf",
+      "year": 2015
+    },
+    "eldowafeedback": {
+      "authors": [
+        "Khaled Eldowa",
+        "Emmanuel Esposito",
+        "Tommaso Cesari",
+        "Nicolò Cesa-Bianchi"
+      ],
+      "edition": "arXiv 2305.15383v2",
+      "pages": 25,
+      "sha256": "d603b2718561b9d6891da0efbcbf71b4d95d96ea972f5f85ec1cf72d2d1affbd",
+      "title": "On the Minimax Regret for Online Learning with Feedback Graphs",
+      "url": "https://arxiv.org/pdf/2305.15383v2",
+      "year": 2023
+    }
+  }
+}

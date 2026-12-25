@@ -1,0 +1,51 @@
+{
+  "edition": "2026.25",
+  "posed": "2024-06-21",
+  "question": {
+    "boundary": "The question concerns online episodic RL (not single-step kernel bandits) with general Bellman-closed RKHS transitions and arbitrary Matérn smoothness positive ν. Bounds requiring ν above d/2 or extra transition-regularity assumptions do not settle the full range.",
+    "id": "FRL-621",
+    "lead": "Existing analyses of optimistic kernelized value iteration incur super-linear regret or lose the optimal RKHS exponent once the Matérn smoothness ν is small relative to dimension d. Can an online kernel-based RL algorithm achieve order-optimal regret matching the RKHS lower bound across the full smoothness range?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>T</mi></msub><mtext>  </mtext><mo>≤</mo><mtext>  </mtext><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>H</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><msqrt><mrow><msub><mi>γ</mi><mi>T</mi></msub><mtext> </mtext><mi>T</mi></mrow></msqrt><mo fence=\"true\">)</mo></mrow><mspace width=\"1em\"/><mtext>for all </mtext><mi>ν</mi><mo>&gt;</mo><mn>0</mn><mtext> and </mtext><mi>d</mi><mo>≥</mo><mn>1.</mn></mrow><annotation encoding=\"application/x-tex\">R_T\\;\\le\\; \\widetilde{O}\\!\\left(\\mathrm{poly}(H)\\,\\sqrt{\\gamma_T\\,T}\\right)\\quad \\text{for all }\\nu&gt;0\\text{ and }d\\ge 1.</annotation></semantics></math>",
+    "meaning": "Does there exist an online kernel-based reinforcement learning algorithm that achieves order-optimal regret Õ(poly(H) √(γ_T T)) (matching the lower bound Ω(T^((ν+d)/(2ν+d))) up to polylogarithmic factors) across all Matérn smoothness parameters positive ν, including rough kernels with ν ≤ d/2?",
+    "page": 3,
+    "paper": "vakilikrlopen",
+    "progress": [
+      {
+        "id": "FRL-621-E1",
+        "note": "Reviews why standard optimistic kernelized value iteration suffers covering-number inflation from adaptive value functions and poses achieving order-optimal √(γ_T T) regret across general kernels as a COLT open problem.",
+        "page": 3,
+        "paper": "vakilikrlopen",
+        "where": "Sections 3–4, pp. 2–4"
+      }
+    ],
+    "related": [
+      "FRL-364",
+      "FRL-365",
+      "FRL-366"
+    ],
+    "revision": 1,
+    "setup": "Consider an episodic MDP of horizon H on a compact state-action domain Z⊂ℝᵈ where, for every bounded value function V:S→[0,H] and step h, the Bellman backup T_h V lies in the ball of radius B in a known reproducing kernel Hilbert space H_k (for example, a Matérn kernel of smoothness positive ν with effective dimension γ_T = Õ(T^(d/(2ν+d)))). Over T episodes of online interaction, the learner seeks regret R_T matching the minimax RKHS rate.",
+    "status": "Open question",
+    "tex": "R_T\\;\\le\\; \\widetilde{O}\\!\\left(\\mathrm{poly}(H)\\,\\sqrt{\\gamma_T\\,T}\\right)\\quad \\text{for all }\\nu>0\\text{ and }d\\ge 1.",
+    "title": "Can online kernel-based reinforcement learning achieve order-optimal regret across all Matérn smoothness regimes?",
+    "topic": "Exploration",
+    "where": "Section 4, Open Problem, p. 3",
+    "year": 2024
+  },
+  "source_versions": {
+    "vakilikrlopen": "2024-06-21"
+  },
+  "sources": {
+    "vakilikrlopen": {
+      "authors": [
+        "Sattar Vakili"
+      ],
+      "edition": "arXiv 2406.15250v1",
+      "pages": 5,
+      "sha256": "afc3480237f5a4b475b32c7aac99ddb3746ca827f61d49797dd1d0a0ba4e1578",
+      "title": "Open Problem: Order Optimal Regret Bounds for Kernel-Based Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2406.15250v1",
+      "year": 2024
+    }
+  }
+}

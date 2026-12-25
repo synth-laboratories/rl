@@ -1,0 +1,95 @@
+{
+  "edition": "2026.25",
+  "posed": "2016-07-11",
+  "question": {
+    "boundary": "The question concerns general convex 1-Lipschitz functions on B₂ᵈ without smoothness or strong convexity assumptions, in the large-horizon regime n ≥ poly(d). Special cases such as d=1 or quadratic/smooth functions are excluded.",
+    "id": "FRL-604",
+    "lead": "After two decades of steady reductions, 2026 breakthroughs narrowed minimax regret for adversarial and stochastic bandit convex optimization on the unit ball to between Ω̃(d^(5/4)√n) and Õ(d^(3/2)√n). What is the exact dimension exponent α⋆ in [5/4, 3/2]?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mover accent=\"true\"><mi mathvariant=\"normal\">Ω</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msup><mi>d</mi><mrow><mn>5</mn><mi mathvariant=\"normal\">/</mi><mn>4</mn></mrow></msup><msqrt><mi>n</mi></msqrt><mo fence=\"true\">)</mo></mrow><mo>≤</mo><msubsup><mi>R</mi><mrow><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">o</mi></mrow><mo>⋆</mo></msubsup><mo stretchy=\"false\">(</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>n</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><msubsup><mi>R</mi><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">d</mi><mi mathvariant=\"normal\">v</mi></mrow><mo>⋆</mo></msubsup><mo stretchy=\"false\">(</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>n</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msup><mi>d</mi><mrow><mn>3</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><msqrt><mi>n</mi></msqrt><mo fence=\"true\">)</mo></mrow><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msup><mi>α</mi><mo>⋆</mo></msup><mo>∈</mo><mo stretchy=\"false\">[</mo><mn>5</mn><mi mathvariant=\"normal\">/</mi><mn>4</mn><mo separator=\"true\">,</mo><mn>3</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn><mo stretchy=\"false\">]</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\widetilde{\\Omega}\\!\\left(d^{5/4}\\sqrt{n}\\right)\\le R^\\star_{\\mathrm{sto}}(d,n)\\le R^\\star_{\\mathrm{adv}}(d,n)\\le \\widetilde{O}\\!\\left(d^{3/2}\\sqrt{n}\\right),\\qquad \\alpha^\\star\\in[5/4,3/2].</annotation></semantics></math>",
+    "meaning": "Determine the exact minimax dimension exponent α⋆_adv := inf{positive α : R⋆_adv(d,n) = Õ(d^α √n) for all n ≥ poly(d)} (and analogously α⋆_sto), and in particular resolve whether α⋆ equals 3/2 as conjectured by Bubeck, Eldan and Lee or is strictly smaller than 3/2.",
+    "page": 5,
+    "paper": "bubeckeldanbco",
+    "progress": [
+      {
+        "id": "FRL-604-E1",
+        "note": "Conjectures that minimax regret for adversarial bandit convex optimization scales as Õ(d^(3/2)√n).",
+        "page": 5,
+        "paper": "bubeckeldanbco",
+        "where": "Section 1.4, Conjecture 1, p. 5"
+      },
+      {
+        "id": "FRL-604-E2",
+        "note": "Proves the first super-linear dimension lower bound Ω̃(d^(5/4)√n) for both stochastic and adversarial bandit convex optimization via hidden-curvature constructions.",
+        "page": 1,
+        "paper": "rajaramanhanbco",
+        "where": "Theorem 1 and Abstract, pp. 1–3"
+      },
+      {
+        "id": "FRL-604-E3",
+        "note": "Achieves Õ(d^(3/2)√n) adversarial regret, matching Bubeck–Eldan–Lee's upper bound and leaving the [5/4, 3/2] dimension-exponent gap open.",
+        "page": 15,
+        "paper": "bakhtiaribco",
+        "where": "Theorem 1, p. 2, and Section 6, Discussion, p. 15"
+      }
+    ],
+    "related": [
+      "FRL-100",
+      "FRL-372",
+      "FRL-373"
+    ],
+    "revision": 1,
+    "setup": "Fix dimension d≥2 and the unit Euclidean ball B₂ᵈ={x∈ℝᵈ:‖x‖₂≤1}. Let F_d be the class of convex 1-Lipschitz functions f:B₂ᵈ→[0,1]. Over n rounds, a randomized learner chooses Xₜ in B₂ᵈ using past actions and scalar bandit evaluations and observes only fₜ(Xₜ) (oblivious adversarial setting) or f(Xₜ)+ηₜ with i.i.d. N(0,1) noise (stochastic setting). Write R⋆_adv(d,n) and R⋆_sto(d,n) for the minimax expected regret.",
+    "status": "Open question",
+    "tex": "\\widetilde{\\Omega}\\!\\left(d^{5/4}\\sqrt{n}\\right)\\le R^\\star_{\\mathrm{sto}}(d,n)\\le R^\\star_{\\mathrm{adv}}(d,n)\\le \\widetilde{O}\\!\\left(d^{3/2}\\sqrt{n}\\right),\\qquad \\alpha^\\star\\in[5/4,3/2].",
+    "title": "What is the exact minimax dimension exponent of bandit convex optimization on the Euclidean ball?",
+    "topic": "Exploration",
+    "where": "Section 1.4, Conjecture 1, p. 5",
+    "year": 2016
+  },
+  "source_versions": {
+    "bakhtiaribco": "2026-11-24",
+    "bubeckeldanbco": "2016-07-11",
+    "rajaramanhanbco": "2026-07-24"
+  },
+  "sources": {
+    "bakhtiaribco": {
+      "authors": [
+        "Alireza Bakhtiari",
+        "Kevin Jamieson",
+        "Tor Lattimore",
+        "Lillian J. Ratliff"
+      ],
+      "edition": "arXiv 2611.33531v1",
+      "pages": 61,
+      "sha256": "0f7e7a85948289e124838db2f3f48c87a5a1ddea0b63d0609bbb2c28103405fd",
+      "title": "Adversarial Bandit Convex Optimization with d^(3/2) sqrt(n) Regret",
+      "url": "https://arxiv.org/pdf/2611.33531v1",
+      "year": 2026
+    },
+    "bubeckeldanbco": {
+      "authors": [
+        "Sébastien Bubeck",
+        "Ronen Eldan",
+        "Yin Tat Lee"
+      ],
+      "edition": "arXiv 1607.03084v1",
+      "pages": 45,
+      "sha256": "6dd2744103ac883f716476a74f300a65aa0fa20c014069f8f8e6079e18824b0f",
+      "title": "Kernel-based methods for bandit convex optimization",
+      "url": "https://arxiv.org/pdf/1607.03084v1",
+      "year": 2016
+    },
+    "rajaramanhanbco": {
+      "authors": [
+        "Nived Rajaraman",
+        "Yanjun Han"
+      ],
+      "edition": "arXiv 2607.18652v1",
+      "pages": 35,
+      "sha256": "b2595dc8f097c89b455cbf6cdbcd3862f05563f262c96a55f34c397430d4b370",
+      "title": "The Price of Hidden Curvature: Improved Lower Bounds for Bandit Convex Optimization",
+      "url": "https://arxiv.org/pdf/2607.18652v1",
+      "year": 2026
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "edition": "2026.25",
+  "posed": "2013-01-23",
+  "question": {
+    "boundary": "The update rule is fixed to Mansour–Singh's uniform nonempty-subset switching rule on binary-action MDPs (corresponding to an acyclic unique-sink orientation of the n-cube). Deterministic Howard policy iteration and single-state random-facet rules are distinct.",
+    "id": "FRL-600",
+    "lead": "Mansour and Singh introduced randomized policy iteration on binary-action MDPs, flipping a uniformly random nonempty subset of improvable states at each step, and proved a subexponential upper bound. Is its worst-case expected iteration count polynomial in the number of states?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>M</mi><mo>∈</mo><msub><mi mathvariant=\"script\">M</mi><mi>n</mi></msub></mrow></munder><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><msub><mi>π</mi><mn>0</mn></msub><mo>∈</mo><mo stretchy=\"false\">{</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><msup><mo stretchy=\"false\">}</mo><mi>n</mi></msup></mrow></munder><mi mathvariant=\"double-struck\">E</mi><mrow><mo fence=\"true\">[</mo><msub><mi>T</mi><mrow><mi mathvariant=\"normal\">M</mi><mi mathvariant=\"normal\">S</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>M</mi><mo separator=\"true\">,</mo><msub><mi>π</mi><mn>0</mn></msub><mo stretchy=\"false\">)</mo><mo fence=\"true\">]</mo></mrow><mo>≤</mo><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>n</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\max_{M\\in\\mathcal{M}_n}\\max_{\\pi_0\\in\\{0,1\\}^n}\\mathbb{E}\\left[T_{\\mathrm{MS}}(M,\\pi_0)\\right]\\le\\mathrm{poly}(n).</annotation></semantics></math>",
+    "meaning": "Does there exist a polynomial P(n) such that for every finite two-action discounted MDP M on n states and every starting policy π₀, the expected number of iterations of Mansour–Singh randomized policy iteration is at most P(n), or is the worst-case expected iteration count super-polynomial in n?",
+    "page": 2,
+    "paper": "mansoursinghpi",
+    "progress": [
+      {
+        "id": "FRL-600-E1",
+        "note": "Proves an O(2^(0.773n)) expected-iteration bound for randomized policy iteration (later tightened to O(2^(0.708n)) and subexponentially) and asks whether the true worst-case bound is polynomial.",
+        "page": 2,
+        "paper": "mansoursinghpi",
+        "where": "Theorem 4, p. 5, and Section 7, p. 8"
+      }
+    ],
+    "related": [
+      "FRL-047",
+      "FRL-237",
+      "FRL-400"
+    ],
+    "revision": 1,
+    "setup": "Consider a finite discounted MDP with n states and two actions per state, A(s)={0,1}. At each iteration from current policy π, let S(π) be the set of states with a strictly improving action under V^π. Mansour–Singh randomized policy iteration chooses a subset U⊆S(π) uniformly at random among all 2^|S(π)|−1 nonempty subsets, switches π(s) on all s in U to obtain π', and repeats until S(π)=∅.",
+    "status": "Open question",
+    "tex": "\\max_{M\\in\\mathcal{M}_n}\\max_{\\pi_0\\in\\{0,1\\}^n}\\mathbb{E}\\left[T_{\\mathrm{MS}}(M,\\pi_0)\\right]\\le\\mathrm{poly}(n).",
+    "title": "Is the worst-case expected iteration count of Mansour–Singh randomized policy iteration polynomial on binary-action MDPs?",
+    "topic": "Optimization",
+    "where": "Section 1, p. 2, and Section 7, Open problems, p. 8",
+    "year": 2013
+  },
+  "source_versions": {
+    "mansoursinghpi": "2013-01-23"
+  },
+  "sources": {
+    "mansoursinghpi": {
+      "authors": [
+        "Yishay Mansour",
+        "Satinder Singh"
+      ],
+      "edition": "arXiv 1301.6718v1",
+      "pages": 8,
+      "sha256": "47e2bb55482e4b33092025013a4d0af1faf66e5460318c9d5481781295559449",
+      "title": "On the Complexity of Policy Iteration",
+      "url": "https://arxiv.org/pdf/1301.6718v1",
+      "year": 2013
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "edition": "2026.25",
+  "posed": "2020-07",
+  "question": {
+    "boundary": "The bound must hold for arbitrary unclipped nonnegative price-relative vectors without lower bounds on asset ratios. Algorithms with Ω(d^2 log^2 T) regret or Ω(T) per-round runtime do not resolve the problem.",
+    "id": "FRL-605",
+    "lead": "Cover's Universal Portfolios achieves optimal O(d log T) regret at poly(d,T) time per round, while recent fast methods run in poly(d) time per round at the cost of extra d or log T regret factors. Can one algorithm achieve both simultaneously?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">g</mi></mrow><mi>T</mi></msub><mo>≤</mo><mi>C</mi><mtext> </mtext><mi>d</mi><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>T</mi><mo>+</mo><mi>d</mi><mo stretchy=\"false\">)</mo><mspace width=\"2em\"/><mtext>with per-round runtime </mtext><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathrm{Reg}_T\\le C\\,d\\log(T+d)\\qquad \\text{with per-round runtime }\\mathrm{poly}(d,\\log T).</annotation></semantics></math>",
+    "meaning": "Does there exist an online portfolio selection algorithm achieving worst-case regret O(d log(T+d)) against every sequence of nonnegative price-relative vectors while spending at most poly(d, log T) arithmetic operations per round?",
+    "page": 1,
+    "paper": "vanervenport",
+    "progress": [
+      {
+        "id": "FRL-605-E1",
+        "note": "Formulates achieving O(d log T) regret in poly(d, log T) per-round time as a COLT open problem and conjectures log-barrier FTRL achieves it.",
+        "page": 1,
+        "paper": "vanervenport",
+        "where": "Sections 1–3, pp. 1–5"
+      },
+      {
+        "id": "FRL-605-E2",
+        "note": "Advances the efficiency–regret frontier via FTRL with hybrid barriers, achieving O(d² log² T) regret in poly(d) time per round.",
+        "page": 2,
+        "paper": "zimmertport",
+        "where": "Theorem 1 and Section 1, pp. 1–4"
+      },
+      {
+        "id": "FRL-605-E3",
+        "note": "Achieves O(d log(T+d)) regret via log-determinant barrier methods in Õ(d²T) per-round time, leaving O(d log T) at poly(d, log T) per-round time open.",
+        "page": 6,
+        "paper": "jezequelport",
+        "where": "Theorem 1, p. 3, and Section 1.2, p. 6"
+      }
+    ],
+    "related": [
+      "FRL-100",
+      "FRL-101"
+    ],
+    "revision": 1,
+    "setup": "Over T rounds with d assets, at each round t the learner selects a portfolio wₜ in the probability simplex Δ_d and an adversary reveals a price-relative vector xₜ in ℝ^d_(≥0) (nonzero). The learner incurs logarithmic loss −log(⟨wₜ, xₜ⟩), and regret is Reg_T = max_{w∈Δ_d} ∑_{t=1}^T (log⟨w,xₜ⟩ − log⟨wₜ,xₜ⟩).",
+    "status": "Open question",
+    "tex": "\\mathrm{Reg}_T\\le C\\,d\\log(T+d)\\qquad \\text{with per-round runtime }\\mathrm{poly}(d,\\log T).",
+    "title": "Can online portfolio selection achieve O(d log T) regret in poly(d, log T) time per round?",
+    "topic": "Optimization",
+    "where": "Section 1, p. 1, and Section 3, Open Problem, pp. 3–5",
+    "year": 2020
+  },
+  "source_versions": {
+    "jezequelport": "2025-03-09",
+    "vanervenport": "2020-07",
+    "zimmertport": "2022-02-06"
+  },
+  "sources": {
+    "jezequelport": {
+      "authors": [
+        "Rémi Jézéquel",
+        "Dmitrii M. Ostrovskii",
+        "Pierre Gaillard"
+      ],
+      "edition": "arXiv 2209.13932v2",
+      "pages": 48,
+      "sha256": "8ff7e0ebb1a3ed3fc063d9ff4c75eecc34538fd6b40c8265a75ff9770dcc6b98",
+      "title": "Efficient and Near-Optimal Online Portfolio Selection",
+      "url": "https://arxiv.org/pdf/2209.13932v2",
+      "year": 2025
+    },
+    "vanervenport": {
+      "authors": [
+        "Tim van Erven",
+        "Dirk van der Hoeven",
+        "Wojciech Kotłowski",
+        "Wouter M. Koolen"
+      ],
+      "edition": "COLT 2020 · PMLR 125",
+      "pages": 6,
+      "sha256": "dfeba1e0852cdda1a1e0aa4e307737d63bca4759e308f6d1112246370de0e390",
+      "title": "Open Problem: Fast and Optimal Online Portfolio Selection",
+      "url": "https://proceedings.mlr.press/v125/van-erven20a/van-erven20a.pdf",
+      "year": 2020
+    },
+    "zimmertport": {
+      "authors": [
+        "Julian Zimmert",
+        "Naman Agarwal",
+        "Satyen Kale"
+      ],
+      "edition": "arXiv 2202.02765v1",
+      "pages": 43,
+      "sha256": "954c70f57e2b9facbda57d06692e2cfd85eda078aa3fb6e13805ead160e34d17",
+      "title": "Pushing the Efficiency-Regret Pareto Frontier for Online Learning of Portfolios and Quantum States",
+      "url": "https://arxiv.org/pdf/2202.02765v1",
+      "year": 2022
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "edition": "2026.25",
+  "posed": "2025-07",
+  "question": {
+    "boundary": "Algorithms assuming a known lower bound positive ε_min, known moment upper bound u, or bounded reward means are excluded. The question asks for fully parameter-free adaptation over all (ε,u) in (0,1]×[1,∞).",
+    "id": "FRL-613",
+    "lead": "When heavy-tailed bandit arms satisfy 𝔼[|X|^(1+ε)] ≤ u with known (ε,u), minimax regret is Θ(K^(ε/(1+ε)) u^(1/(1+ε)) T^(1/(1+ε))). When (ε,u) are completely unknown and no extra assumptions hold, is the Ω(T^((1+ε)/(1+2ε))) lower bound achievable?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">Ω</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msup><mi>T</mi><mrow><mo stretchy=\"false\">(</mo><mn>1</mn><mo>+</mo><mi>ε</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>ε</mi><mo stretchy=\"false\">)</mo></mrow></msup><mo fence=\"true\">)</mo></mrow><mo>≤</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mi mathvariant=\"script\">A</mi></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>ε</mi><mo separator=\"true\">,</mo><mi>u</mi></mrow></munder><mfrac><mrow><msub><mi>R</mi><mi>T</mi></msub><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">A</mi><mo separator=\"true\">;</mo><mi>ε</mi><mo separator=\"true\">,</mo><mi>u</mi><mo stretchy=\"false\">)</mo></mrow><mrow><mi>C</mi><mo stretchy=\"false\">(</mo><mi>K</mi><mo separator=\"true\">,</mo><mi>u</mi><mo separator=\"true\">,</mo><mi>ε</mi><mo stretchy=\"false\">)</mo></mrow></mfrac><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msup><mi>T</mi><mrow><mo stretchy=\"false\">(</mo><mn>1</mn><mo>+</mo><mi>ε</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">/</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>ε</mi><mo stretchy=\"false\">)</mo></mrow></msup><mo fence=\"true\">)</mo></mrow><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\Omega\\!\\left(T^{(1+\\varepsilon)/(1+2\\varepsilon)}\\right) \\le \\inf_{\\mathcal{A}}\\sup_{\\varepsilon,u}\\frac{R_T(\\mathcal{A};\\varepsilon,u)}{C(K,u,\\varepsilon)} \\le \\widetilde{O}\\!\\left(T^{(1+\\varepsilon)/(1+2\\varepsilon)}\\right).</annotation></semantics></math>",
+    "meaning": "Determine the sharp minimax regret rate achievable without knowing (ε,u) and without extra distributional assumptions (such as bounded means or symmetry), and in particular whether the known Ω(T^((1+ε)/(1+2ε))) lower bound is achievable uniformly over all ε in (0,1] and u ≥ 1.",
+    "page": 2,
+    "paper": "genaltimetelli",
+    "progress": [
+      {
+        "id": "FRL-613-E1",
+        "note": "Establishes the minimax rate Θ(T^(1/(1+ε))) for heavy-tailed bandits when the moment order ε and bound u are known in advance.",
+        "page": 3,
+        "paper": "bubeckheavy",
+        "where": "Theorems 1–2, pp. 3–6"
+      },
+      {
+        "id": "FRL-613-E2",
+        "note": "Reviews the Ω(T^((1+ε)/(1+2ε))) adaptation barrier for unknown (ε,u) and poses determining the exact assumption-free minimax rate as a COLT open problem.",
+        "page": 2,
+        "paper": "genaltimetelli",
+        "where": "Section 2, Open Questions 1–3, pp. 2–4"
+      }
+    ],
+    "related": [
+      "FRL-430",
+      "FRL-510"
+    ],
+    "revision": 1,
+    "setup": "Consider a K-armed stochastic bandit over T rounds where each arm i has unknown reward distribution νᵢ with finite (1+ε)-th raw absolute moment 𝔼_{X~νᵢ}[|X|^(1+ε)] ≤ u for some unknown ε in (0,1] and unknown u ≥ 1. The learner knows only K (and optionally T) and receives no prior bounds on ε, u, or reward support.",
+    "status": "Open question",
+    "tex": "\\Omega\\!\\left(T^{(1+\\varepsilon)/(1+2\\varepsilon)}\\right) \\le \\inf_{\\mathcal{A}}\\sup_{\\varepsilon,u}\\frac{R_T(\\mathcal{A};\\varepsilon,u)}{C(K,u,\\varepsilon)} \\le \\widetilde{O}\\!\\left(T^{(1+\\varepsilon)/(1+2\\varepsilon)}\\right).",
+    "title": "What is the assumption-free minimax regret for heavy-tailed bandits with unknown moment parameters?",
+    "topic": "Exploration",
+    "where": "Section 2, Open Question 1, p. 2",
+    "year": 2025
+  },
+  "source_versions": {
+    "bubeckheavy": "2012-09-08",
+    "genaltimetelli": "2025-07"
+  },
+  "sources": {
+    "bubeckheavy": {
+      "authors": [
+        "Sébastien Bubeck",
+        "Nicolò Cesa-Bianchi",
+        "Gábor Lugosi"
+      ],
+      "edition": "arXiv 1209.1727v1",
+      "pages": 14,
+      "sha256": "ad4f112f085fd42483e23c13c3c57a7f055a00968071c056d3233adc6e77080b",
+      "title": "Bandits with heavy tail",
+      "url": "https://arxiv.org/pdf/1209.1727v1",
+      "year": 2012
+    },
+    "genaltimetelli": {
+      "authors": [
+        "Gianmarco Genalti",
+        "Alberto Maria Metelli"
+      ],
+      "edition": "COLT 2025 · PMLR 291",
+      "pages": 5,
+      "sha256": "9a46a5474a260084df9e37d58c36ad75becdc1ff00c1a211b8f6488d26667d6c",
+      "title": "Open Problem: Regret Minimization in Heavy-Tailed Bandits with Unknown Distributional Parameters",
+      "url": "https://raw.githubusercontent.com/mlresearch/v291/main/assets/genalti25a/genalti25a.pdf",
+      "year": 2025
+    }
+  }
+}

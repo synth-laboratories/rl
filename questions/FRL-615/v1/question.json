@@ -1,0 +1,96 @@
+{
+  "edition": "2026.25",
+  "posed": "2023-10-17",
+  "question": {
+    "boundary": "Full-information loss feedback, known transition kernels, or computationally intractable policy-cover reductions are excluded. The algorithm must be polynomial-time and handle unknown linear transitions under bandit loss feedback.",
+    "id": "FRL-615",
+    "lead": "For adversarial linear MDPs with unknown transitions and bandit feedback, an exponential-time algorithm achieves Õ(√K) regret while the best polynomial-time methods stall at Õ(K^(3/4)) or Õ(K^(2/3)). Can a polynomial-time learner attain Õ(poly(d,H) √K) regret?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>K</mi></msub><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>H</mi><mo stretchy=\"false\">)</mo><msqrt><mi>K</mi></msqrt><mo fence=\"true\">)</mo></mrow><mspace width=\"2em\"/><mtext>in </mtext><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>H</mi><mo separator=\"true\">,</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>K</mi><mo stretchy=\"false\">)</mo><mtext> total time</mtext><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">R_K\\le \\widetilde{O}\\!\\left(\\mathrm{poly}(d,H)\\sqrt{K}\\right)\\qquad \\text{in }\\mathrm{poly}(d,H,A,K)\\text{ total time}.</annotation></semantics></math>",
+    "meaning": "Does there exist a polynomial-time algorithm (in d, H, A, K) achieving expected regret Õ(poly(d,H) √K) in adversarial linear MDPs with unknown transitions and bandit feedback?",
+    "page": 4,
+    "paper": "liuweizimmert",
+    "progress": [
+      {
+        "id": "FRL-615-E1",
+        "note": "Obtains polynomial-time policy-optimization regret Õ(K^(6/7)) for adversarial linear MDPs with unknown transitions and bandit feedback.",
+        "page": 3,
+        "paper": "luoweilee",
+        "where": "Theorem 1, pp. 2–4"
+      },
+      {
+        "id": "FRL-615-E2",
+        "note": "Improves polynomial-time regret under unknown transitions and bandit feedback to Õ(K^(6/7)) and Õ(K^(3/4)) via refined covariance estimation.",
+        "page": 3,
+        "paper": "shermankoren",
+        "where": "Theorem 1, pp. 2–4"
+      },
+      {
+        "id": "FRL-615-E3",
+        "note": "Proves Õ(√K) regret is statistically achievable via an exponential-time reduction, explicitly leaving polynomial-time Õ(√K) regret under unknown transitions and bandit feedback open.",
+        "page": 4,
+        "paper": "liuweizimmert",
+        "where": "Section 1, Table 1 and p. 4"
+      }
+    ],
+    "related": [
+      "FRL-003",
+      "FRL-084",
+      "FRL-099"
+    ],
+    "revision": 1,
+    "setup": "Consider an episodic linear MDP of horizon H with feature map φ:S×A→ℝᵈ (‖φ(s,a)‖₂≤1), unknown time-homogeneous transition kernels P_h(s'|s,a)=⟨φ(s,a), μ_h(s')⟩, and oblivious adversarial linear losses ℓ_{k,h}(s,a)=⟨φ(s,a), θ_{k,h}⟩ in [0,1] chosen for each episode k=1,…,K. The learner observes only the visited states and scalar losses along its trajectory (bandit feedback) and competes with the best fixed Markov policy.",
+    "status": "Open question",
+    "tex": "R_K\\le \\widetilde{O}\\!\\left(\\mathrm{poly}(d,H)\\sqrt{K}\\right)\\qquad \\text{in }\\mathrm{poly}(d,H,A,K)\\text{ total time}.",
+    "title": "Can a polynomial-time algorithm achieve √K regret in adversarial linear MDPs with unknown transitions and bandit feedback?",
+    "topic": "Exploration",
+    "where": "Section 1, p. 4, and Table 1",
+    "year": 2023
+  },
+  "source_versions": {
+    "liuweizimmert": "2023-10-17",
+    "luoweilee": "2021-07-18",
+    "shermankoren": "2023-06-01"
+  },
+  "sources": {
+    "liuweizimmert": {
+      "authors": [
+        "Haolin Liu",
+        "Chen-Yu Wei",
+        "Julian Zimmert"
+      ],
+      "edition": "arXiv 2310.11550v1",
+      "pages": 48,
+      "sha256": "e78c0abd1793857d7e67f054ba9e1b7431de40e29a78d1381b9428ae9673227b",
+      "title": "Towards Optimal Regret in Adversarial Linear MDPs with Bandit Feedback",
+      "url": "https://arxiv.org/pdf/2310.11550v1",
+      "year": 2023
+    },
+    "luoweilee": {
+      "authors": [
+        "Haipeng Luo",
+        "Chen-Yu Wei",
+        "Chung-Wei Lee"
+      ],
+      "edition": "arXiv 2107.08346v1",
+      "pages": 37,
+      "sha256": "8d29062fa2f262c46a11fb4a931783971683c842885b8534e9b47916c805caae",
+      "title": "Policy Optimization in Adversarial MDPs: Improved Exploration via Dilated Bonuses",
+      "url": "https://arxiv.org/pdf/2107.08346v1",
+      "year": 2021
+    },
+    "shermankoren": {
+      "authors": [
+        "Yan Dai",
+        "Haipeng Luo",
+        "Chen-Yu Wei",
+        "Julian Zimmert"
+      ],
+      "edition": "arXiv 2301.12942v2",
+      "pages": 33,
+      "sha256": "b3802453df0bea03a24f468201b2b9e4c41a9e87165fefb637c29cf391d0991b",
+      "title": "Refined Regret for Adversarial MDPs with Linear Function Approximation",
+      "url": "https://arxiv.org/pdf/2301.12942v2",
+      "year": 2023
+    }
+  }
+}

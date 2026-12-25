@@ -1,0 +1,98 @@
+{
+  "edition": "2026.25",
+  "posed": "2017-07-21",
+  "question": {
+    "boundary": "Entropy-regularized or soft-Bellman distributional operators (which restore contraction) are excluded. The question concerns unregularized hard-max distributional control operators.",
+    "id": "FRL-618",
+    "lead": "While distributional policy evaluation contracts in Wasserstein and Cramér metrics, the unregularized distributional Bellman optimality operator is not a contraction and can admit multiple fixed points. Do unregularized tabular exact, categorical (C51), or quantile (QR-DQN) distributional Q-learning converge almost surely?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>η</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><msub><mi>α</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><msub><mi>η</mi><mi>t</mi></msub><mo stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mo>+</mo><msub><mi>α</mi><mi>t</mi></msub><mrow><mo fence=\"true\">(</mo><mi mathvariant=\"normal\">Π</mi><msup><mi mathvariant=\"script\">T</mi><mo>⋆</mo></msup><msub><mi>η</mi><mi>t</mi></msub><mo fence=\"true\">)</mo></mrow><mo stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi mathvariant=\"normal\">Π</mi><mo>∈</mo><mo stretchy=\"false\">{</mo><mrow><mi mathvariant=\"normal\">I</mi><mi mathvariant=\"normal\">d</mi></mrow><mo separator=\"true\">,</mo><msub><mi mathvariant=\"normal\">Π</mi><mi>C</mi></msub><mo separator=\"true\">,</mo><msub><mi mathvariant=\"normal\">Π</mi><mi>W</mi></msub><mo stretchy=\"false\">}</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\eta_{t+1}(s,a)=(1-\\alpha_t)\\eta_t(s,a)+\\alpha_t\\left(\\Pi\\mathcal{T}^\\star\\eta_t\\right)(s,a),\\qquad \\Pi\\in\\{\\mathrm{Id},\\Pi_C,\\Pi_W\\}.</annotation></semantics></math>",
+    "meaning": "For unregularized tabular control (with arbitrary tie-breaking or with a unique optimal policy), characterize whether synchronous and asynchronous exact distributional Q-learning, categorical C51, and quantile QR-DQN converge almost surely to a fixed point of the corresponding operator—or exhibit persistent limit cycles even when the optimal policy is unique.",
+    "page": 5,
+    "paper": "bellemarec",
+    "progress": [
+      {
+        "id": "FRL-618-E1",
+        "note": "Shows the distributional Bellman optimality operator T⋆ is not a contraction in any Wasserstein metric and can fail to converge pointwise when optimal policies are non-unique.",
+        "page": 4,
+        "paper": "bellemarec",
+        "where": "Propositions 1–2, p. 4, and Section 4.2, p. 5"
+      },
+      {
+        "id": "FRL-618-E2",
+        "note": "Proves contraction of quantile distributional policy evaluation Π_W T^π in maximal Wasserstein distance while leaving control convergence open.",
+        "page": 5,
+        "paper": "dabneyqrdqn",
+        "where": "Section 3, Proposition 2, pp. 4–5"
+      },
+      {
+        "id": "FRL-618-E3",
+        "note": "Proves contraction of categorical policy evaluation Π_C T^π in Cramér distance and notes that control operators Π_C T⋆ remain non-contractive with open convergence behavior.",
+        "page": 5,
+        "paper": "rowlandc",
+        "where": "Propositions 2–3 and Section 4, pp. 4–7"
+      }
+    ],
+    "related": [
+      "FRL-079",
+      "FRL-437",
+      "FRL-438"
+    ],
+    "revision": 1,
+    "setup": "Consider a finite discounted tabular MDP (S,A,P,r,γ) with bounded rewards. Let T⋆ be the exact distributional Bellman optimality operator selecting a greedy action maximizing expected return at each next state, let Π_C T⋆ be the categorical projection operator (C51) onto N fixed atoms, and let Π_W T⋆ be the quantile projection operator (QR-DQN) onto N quantiles, with no entropy regularization or tie-breaking smoothing. Consider synchronous or asynchronous Robbins–Monro stochastic approximation updates for these operators.",
+    "status": "Open question",
+    "tex": "\\eta_{t+1}(s,a)=(1-\\alpha_t)\\eta_t(s,a)+\\alpha_t\\left(\\Pi\\mathcal{T}^\\star\\eta_t\\right)(s,a),\\qquad \\Pi\\in\\{\\mathrm{Id},\\Pi_C,\\Pi_W\\}.",
+    "title": "Do unregularized exact, categorical, or quantile distributional Q-learning converge in tabular control?",
+    "topic": "Optimization",
+    "where": "Section 3, Proposition 2, p. 4, and Section 4.2, p. 5",
+    "year": 2017
+  },
+  "source_versions": {
+    "bellemarec": "2017-07-21",
+    "dabneyqrdqn": "2017-10-27",
+    "rowlandc": "2018-02-22"
+  },
+  "sources": {
+    "bellemarec": {
+      "authors": [
+        "Marc G. Bellemare",
+        "Will Dabney",
+        "Rémi Munos"
+      ],
+      "edition": "arXiv 1707.06887v1",
+      "pages": 19,
+      "sha256": "a176a82385802ed7c7073eb9634fe01741da5789bd58063f8274033524e48524",
+      "title": "A Distributional Perspective on Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/1707.06887v1",
+      "year": 2017
+    },
+    "dabneyqrdqn": {
+      "authors": [
+        "Will Dabney",
+        "Mark Rowland",
+        "Marc G. Bellemare",
+        "Rémi Munos"
+      ],
+      "edition": "arXiv 1710.10044v1",
+      "pages": 14,
+      "sha256": "f848937967d6f353c48e278d62636353136467c876980bf0551179d2d63917bd",
+      "title": "Distributional Reinforcement Learning with Quantile Regression",
+      "url": "https://arxiv.org/pdf/1710.10044v1",
+      "year": 2017
+    },
+    "rowlandc": {
+      "authors": [
+        "Mark Rowland",
+        "Marc G. Bellemare",
+        "Will Dabney",
+        "Rémi Munos",
+        "Yee Whye Teh"
+      ],
+      "edition": "arXiv 1802.08163v1",
+      "pages": 19,
+      "sha256": "a2b01c3263c1203a4067d202c1a63f3d67ca5408c80ab0309742e932f7f0da9c",
+      "title": "An Analysis of Categorical Distributional Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/1802.08163v1",
+      "year": 2018
+    }
+  }
+}

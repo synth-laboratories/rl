@@ -1,0 +1,70 @@
+{
+  "edition": "2026.25",
+  "posed": "2026-12-18",
+  "question": {
+    "boundary": "The metric is exact unbinned l₁ calibration error over [0,1]. Smooth, distance-to-calibration, or weak calibration relaxations achieve O(√T) and are excluded. Oblivious and adaptive adversaries share the same exponent γ⋆.",
+    "id": "FRL-597",
+    "lead": "Sequential binary calibration error grows as a power T^(γ⋆) of the horizon, and recent reductions to the Sign-Preservation-with-Reuse game narrow the optimal exponent γ⋆ strictly inside (0.58008, 0.60791). What is the exact value of γ⋆?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mi>γ</mi><mo>⋆</mo></msup><mo>:</mo><mo>=</mo><mi>inf</mi><mo>⁡</mo><mrow><mo fence=\"true\">{</mo><mi>γ</mi><mo>∈</mo><mo stretchy=\"false\">[</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn><mo separator=\"true\">,</mo><mn>2</mn><mi mathvariant=\"normal\">/</mi><mn>3</mn><mo stretchy=\"false\">]</mo><mo>:</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mi mathvariant=\"script\">F</mi></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi mathvariant=\"normal\">A</mi><mi mathvariant=\"normal\">d</mi><mi mathvariant=\"normal\">v</mi></mrow></munder><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><msub><mrow><mi mathvariant=\"normal\">C</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">E</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">r</mi></mrow><mi>T</mi></msub><mo stretchy=\"false\">]</mo><mo>=</mo><mi>O</mi><mo stretchy=\"false\">(</mo><msup><mi>T</mi><mi>γ</mi></msup><mo stretchy=\"false\">)</mo><mo fence=\"true\">}</mo></mrow><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mn>0.58008</mn><mo>&lt;</mo><msup><mi>γ</mi><mo>⋆</mo></msup><mo>&lt;</mo><mn>0.60791.</mn></mrow><annotation encoding=\"application/x-tex\">\\gamma^\\star:=\\inf\\left\\{\\gamma\\in[1/2,2/3]:\\inf_{\\mathcal{F}}\\sup_{\\mathrm{Adv}}\\mathbb{E}[\\mathrm{CalErr}_T]=O(T^\\gamma)\\right\\},\\qquad 0.58008&lt;\\gamma^\\star&lt;0.60791.</annotation></semantics></math>",
+    "meaning": "Determine the exact value of the minimax calibration exponent γ⋆ (equivalently, the asymptotic growth exponent of the Sign-Preservation-with-Reuse combinatorial game value), and in particular determine whether γ⋆ equals 3/5, is strictly below 3/5, or is strictly above 3/5.",
+    "page": 18,
+    "paper": "noarovcal",
+    "progress": [
+      {
+        "id": "FRL-597-E1",
+        "note": "Broke the 23-year √T lower-bound barrier by proving expected l₁ calibration error is Ω(T^0.528) via the Sign-Preservation game.",
+        "page": 2,
+        "paper": "qiaovaliantcal",
+        "where": "Theorem 1.1 and Section 1, pp. 1–3"
+      },
+      {
+        "id": "FRL-597-E2",
+        "note": "Characterizes γ⋆ exactly via the Sign-Preservation-with-Reuse game and proves strict bounds γ⋆ strictly between 0.58008 and 0.60791 (including γ⋆ ≤ 200/329).",
+        "page": 18,
+        "paper": "noarovcal",
+        "where": "Theorem 1.6 and Section 3, pp. 3 and 18"
+      }
+    ],
+    "related": [
+      "FRL-100",
+      "FRL-289"
+    ],
+    "revision": 1,
+    "setup": "Over T rounds, a possibly randomized forecaster outputs a prediction pₜ in [0,1] from the past history (p₁,y₁,…,pₜ₋₁,yₜ₋₁), and an adversary chooses a binary outcome yₜ in {0,1} (either obliviously or adaptively knowing the law of pₜ). The cumulative l₁ calibration error is CalErr_T = ∑_{v∈[0,1]} |∑_{t=1}^T 1{pₜ=v}(yₜ−v)|. Define the minimax exponent γ⋆ as the infimum of exponents γ in [1/2,2/3] for which some forecaster achieves expected calibration error O(T^γ) against every adversary.",
+    "status": "Open question",
+    "tex": "\\gamma^\\star:=\\inf\\left\\{\\gamma\\in[1/2,2/3]:\\inf_{\\mathcal{F}}\\sup_{\\mathrm{Adv}}\\mathbb{E}[\\mathrm{CalErr}_T]=O(T^\\gamma)\\right\\},\\qquad 0.58008<\\gamma^\\star<0.60791.",
+    "title": "What is the exact minimax exponent of sequential binary calibration?",
+    "topic": "Learning theory",
+    "where": "Section 1, Theorem 1.6, pp. 3 and 18",
+    "year": 2026
+  },
+  "source_versions": {
+    "noarovcal": "2026-12-18",
+    "qiaovaliantcal": "2023-10-06"
+  },
+  "sources": {
+    "noarovcal": {
+      "authors": [
+        "Georgy Noarov"
+      ],
+      "edition": "arXiv 2612.31356v1",
+      "pages": 76,
+      "sha256": "7271b3f8d72389b6dc59e474d089224548c1a5ec405f91347b83fe863e924ac3",
+      "title": "Optimal Sequential Calibration",
+      "url": "https://arxiv.org/pdf/2612.31356v1",
+      "year": 2026
+    },
+    "qiaovaliantcal": {
+      "authors": [
+        "Mingda Qiao",
+        "Gregory Valiant"
+      ],
+      "edition": "arXiv 2012.03454v3",
+      "pages": 22,
+      "sha256": "6b244f230ba7def095a0b791a7870dca87a0e319c369c01b8bd66162d503b828",
+      "title": "Stronger Calibration Lower Bounds via Sidestepping",
+      "url": "https://arxiv.org/pdf/2012.03454v3",
+      "year": 2023
+    }
+  }
+}

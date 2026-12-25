@@ -1,0 +1,75 @@
+{
+  "edition": "2026.25",
+  "posed": "2013-08-02",
+  "question": {
+    "boundary": "Pseudo-polynomial algorithms scaling with W and subexponential algorithms scaling with 2^(O(√(n log n))) do not resolve the question. Both weakly polynomial poly(n,m,log W) and strongly polynomial poly(n,m) algorithms would settle the problem affirmatively.",
+    "id": "FRL-599",
+    "lead": "Two-player zero-sum mean-payoff games lie in NP intersect co-NP and are polynomial-time equivalent to checking feasibility of a tropical linear inequality system. Does a worst-case polynomial-time algorithm exist?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mrow><mi mathvariant=\"normal\">T</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">e</mi></mrow><mo stretchy=\"false\">(</mo><mi>n</mi><mo separator=\"true\">,</mo><mi>m</mi><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mi>W</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>n</mi><mo separator=\"true\">,</mo><mi>m</mi><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mi>W</mi><mo stretchy=\"false\">)</mo><mspace width=\"1em\"/><mo>⟺</mo><mspace width=\"1em\"/><mi mathvariant=\"normal\">∃</mi><mi>x</mi><mo>∈</mo><msup><mi mathvariant=\"double-struck\">R</mi><mi>d</mi></msup><mo>:</mo><mtext> </mtext><mi>A</mi><mo>⊙</mo><mi>x</mi><mo>≤</mo><mi>B</mi><mo>⊙</mo><mi>x</mi><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathrm{Time}(n,m,\\log W)\\le \\mathrm{poly}(n,m,\\log W)\\quad \\Longleftrightarrow\\quad \\exists x\\in\\mathbb{R}^d:\\ A\\odot x\\le B\\odot x.</annotation></semantics></math>",
+    "meaning": "Does there exist a deterministic algorithm running in time polynomial in (n, m, log W) that decides whether Max can force a nonnegative mean payoff from a given starting vertex in every finite mean-payoff game (equivalently, decides tropical linear feasibility)?",
+    "page": 1,
+    "paper": "allamigeontropical",
+    "progress": [
+      {
+        "id": "FRL-599-E1",
+        "note": "Establishes an exact polynomial-time equivalence between mean-payoff games and tropical linear feasibility.",
+        "page": 3,
+        "paper": "akiantropical",
+        "where": "Theorem 3.1 and Section 1, pp. 1–4"
+      },
+      {
+        "id": "FRL-599-E2",
+        "note": "Develops a tropical simplex method linking strongly polynomial linear programming directly to mean-payoff games, while worst-case polynomial solvability remains open.",
+        "page": 1,
+        "paper": "allamigeontropical",
+        "where": "Section 1, pp. 1–3, and Section 5"
+      }
+    ],
+    "related": [
+      "FRL-213",
+      "FRL-398",
+      "FRL-448"
+    ],
+    "revision": 1,
+    "setup": "A finite two-player deterministic mean-payoff game is a directed bipartite graph G=(V_Max ⊔ V_Min, E, w) with n vertices, m edges, and integer edge weights w:E→ℤ encoded in binary with maximum magnitude W. Starting at a vertex v₀, Max and Min alternate choosing outgoing edges to form an infinite path, with Max maximizing and Min minimizing lim inf_{T→∞} (1/T) ∑_{t=1}^T w(eₜ). Equivalently, in the max-plus semiring (ℝ∪{−∞}, ⊕=max, ⊙=+), decide whether a system A⊙x ≤ B⊙x admits a finite solution.",
+    "status": "Open question",
+    "tex": "\\mathrm{Time}(n,m,\\log W)\\le \\mathrm{poly}(n,m,\\log W)\\quad \\Longleftrightarrow\\quad \\exists x\\in\\mathbb{R}^d:\\ A\\odot x\\le B\\odot x.",
+    "title": "Can two-player zero-sum mean-payoff games and tropical linear feasibility be solved in polynomial time?",
+    "topic": "Planning",
+    "where": "Section 1, Introduction, pp. 1–3",
+    "year": 2013
+  },
+  "source_versions": {
+    "akiantropical": "2011-06-09",
+    "allamigeontropical": "2014-12-21"
+  },
+  "sources": {
+    "akiantropical": {
+      "authors": [
+        "Marianne Akian",
+        "Stephane Gaubert",
+        "Alexander Guterman"
+      ],
+      "edition": "arXiv 0912.2462v3",
+      "pages": 28,
+      "sha256": "72159bf0594d0ad300eb28613b29c8e480740a6e117c12160ac25272e1adf11f",
+      "title": "Tropical polyhedra are equivalent to mean payoff games",
+      "url": "https://arxiv.org/pdf/0912.2462v3",
+      "year": 2011
+    },
+    "allamigeontropical": {
+      "authors": [
+        "Xavier Allamigeon",
+        "Pascal Benchimol",
+        "Stéphane Gaubert",
+        "Michael Joswig"
+      ],
+      "edition": "arXiv 1308.0454v2",
+      "pages": 39,
+      "sha256": "6e7f8188f3e51249dcaecda461be29d832670e5c60ae645725aba009d3bd95c9",
+      "title": "Tropicalizing the simplex algorithm",
+      "url": "https://arxiv.org/pdf/1308.0454v2",
+      "year": 2014
+    }
+  }
+}

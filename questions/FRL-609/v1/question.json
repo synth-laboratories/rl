@@ -1,0 +1,76 @@
+{
+  "edition": "2026.25",
+  "posed": "2021-05-29",
+  "question": {
+    "boundary": "The question concerns fixed, known weakly observable graphs with oblivious adversarial losses in [0,1] and worst-case regret over all graphs of size K.",
+    "id": "FRL-609",
+    "lead": "In weakly observable feedback graphs, minimax regret scales as T^(2/3), with upper bound O((δ⋆ log K)^(1/3) T^(2/3)) in the fractional weak domination number δ⋆ and lower bound Ω((δ⋆/α_IG)^(1/3) T^(2/3)) separated by the set-cover LP integrality gap. Is δ⋆ or the integer domination number tight?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">Ω</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mo stretchy=\"false\">(</mo><msup><mi>δ</mi><mo>⋆</mo></msup><mi mathvariant=\"normal\">/</mi><msub><mi>α</mi><mrow><mi mathvariant=\"normal\">I</mi><mi mathvariant=\"normal\">G</mi></mrow></msub><msup><mo stretchy=\"false\">)</mo><mrow><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>3</mn></mrow></msup><msup><mi>T</mi><mrow><mn>2</mn><mi mathvariant=\"normal\">/</mi><mn>3</mn></mrow></msup><mo fence=\"true\">)</mo></mrow><mo>≤</mo><msup><mi>R</mi><mo>⋆</mo></msup><mo stretchy=\"false\">(</mo><mi>G</mi><mo separator=\"true\">,</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>O</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mo stretchy=\"false\">(</mo><msup><mi>δ</mi><mo>⋆</mo></msup><mi>log</mi><mo>⁡</mo><mi>K</mi><msup><mo stretchy=\"false\">)</mo><mrow><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>3</mn></mrow></msup><msup><mi>T</mi><mrow><mn>2</mn><mi mathvariant=\"normal\">/</mi><mn>3</mn></mrow></msup><mo fence=\"true\">)</mo></mrow><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\Omega\\!\\left((\\delta^\\star/\\alpha_{\\mathrm{IG}})^{1/3}T^{2/3}\\right)\\le R^\\star(G,T)\\le O\\!\\left((\\delta^\\star\\log K)^{1/3}T^{2/3}\\right).</annotation></semantics></math>",
+    "meaning": "Determine the sharp dependence of the T^(2/3) minimax regret on G for weakly observable feedback graphs, closing the factor of (α_IG log K)^(1/3) between the lower and upper bounds.",
+    "page": 2,
+    "paper": "chenweakfeedback",
+    "progress": [
+      {
+        "id": "FRL-609-E1",
+        "note": "Establishes the Θ̃(δ^(1/3) T^(2/3)) horizon scaling for weakly observable feedback graphs.",
+        "page": 4,
+        "paper": "alonfeedback",
+        "where": "Theorem 2, pp. 4–5"
+      },
+      {
+        "id": "FRL-609-E2",
+        "note": "Refines the upper bound to O((δ⋆ log K)^(1/3) T^(2/3)) using the fractional weak domination number δ⋆ and leaves closing the integrality-gap factor against the lower bound open.",
+        "page": 2,
+        "paper": "chenweakfeedback",
+        "where": "Section 1, pp. 1–3, and Theorems 1–2"
+      }
+    ],
+    "related": [
+      "FRL-109",
+      "FRL-322",
+      "FRL-412"
+    ],
+    "revision": 1,
+    "setup": "Let G=(V,E) be a known directed weakly observable feedback graph on K=|V| actions (every action has at least one in-neighbor, and at least one action lacks a self-loop). Let δ⋆(G) be the fractional weak domination number (value of the LP relaxation of covering all non-self-looped vertices by out-neighborhoods) and let δ(G) be the integer weak domination number (with integrality gap α_IG = δ(G)/δ⋆(G) ≤ O(log K)). Over T rounds an oblivious adversary chooses losses in [0,1]^K.",
+    "status": "Open question",
+    "tex": "\\Omega\\!\\left((\\delta^\\star/\\alpha_{\\mathrm{IG}})^{1/3}T^{2/3}\\right)\\le R^\\star(G,T)\\le O\\!\\left((\\delta^\\star\\log K)^{1/3}T^{2/3}\\right).",
+    "title": "Does minimax regret for weakly observable feedback graphs depend on the fractional or integer weak domination number?",
+    "topic": "Exploration",
+    "where": "Section 1, Introduction, p. 2",
+    "year": 2021
+  },
+  "source_versions": {
+    "alonfeedback": "2015-07",
+    "chenweakfeedback": "2021-11-01"
+  },
+  "sources": {
+    "alonfeedback": {
+      "authors": [
+        "Noga Alon",
+        "Nicolò Cesa-Bianchi",
+        "Ofer Dekel",
+        "Tomer Koren"
+      ],
+      "edition": "COLT 2015 · PMLR 40",
+      "pages": 13,
+      "sha256": "4f90145da5a3cde2ed0c26da2744e140e7270d6dbdb28eb1bfc082647428721a",
+      "title": "Online Learning with Feedback Graphs: Beyond Bandits",
+      "url": "https://proceedings.mlr.press/v40/Alon15.pdf",
+      "year": 2015
+    },
+    "chenweakfeedback": {
+      "authors": [
+        "Houshuang Chen",
+        "Zengfeng Huang",
+        "Shuai Li",
+        "Chihao Zhang"
+      ],
+      "edition": "arXiv 2105.14260v2",
+      "pages": 19,
+      "sha256": "9b15e271ba3e607629e431bcdc499fcd5c0788491a2e6fa16f273e0a5316816f",
+      "title": "Understanding Bandits with Graph Feedback",
+      "url": "https://arxiv.org/pdf/2105.14260v2",
+      "year": 2021
+    }
+  }
+}

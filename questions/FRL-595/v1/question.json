@@ -1,0 +1,92 @@
+{
+  "edition": "2026.25",
+  "posed": "2015-03-14",
+  "question": {
+    "boundary": "The bound C(M,π,μ,γ) must not depend on the feature matrix Φ. Allowing O(d²) matrix inversions, replay buffers of growing size, or prior knowledge of the transition kernel falls outside the online O(d)-per-step model. Truncating emphasis restores finite variance only by giving up universal feature-independent contraction.",
+    "id": "FRL-595",
+    "lead": "Gradient TD methods converge off-policy with finite variance but can suffer arbitrarily large approximation error, while Emphatic TD controls the approximation ratio at the price of infinite asymptotic variance. Can any linear-time online off-policy TD update achieve all three guarantees simultaneously?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∥</mi><mi mathvariant=\"normal\">Φ</mi><msup><mi>θ</mi><mo>⋆</mo></msup><mo>−</mo><msup><mi>V</mi><mi>π</mi></msup><msub><mi mathvariant=\"normal\">∥</mi><mi>w</mi></msub><mo>≤</mo><mi>C</mi><mo stretchy=\"false\">(</mo><mi>M</mi><mo separator=\"true\">,</mo><mi>π</mi><mo separator=\"true\">,</mo><mi>μ</mi><mo separator=\"true\">,</mo><mi>γ</mi><mo stretchy=\"false\">)</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi>θ</mi><mo>∈</mo><msup><mi mathvariant=\"double-struck\">R</mi><mi>d</mi></msup></mrow></munder><mi mathvariant=\"normal\">∥</mi><mi mathvariant=\"normal\">Φ</mi><mi>θ</mi><mo>−</mo><msup><mi>V</mi><mi>π</mi></msup><msub><mi mathvariant=\"normal\">∥</mi><mi>w</mi></msub><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><mi mathvariant=\"normal\">∥</mi><mi mathvariant=\"normal\">Φ</mi><msub><mi>θ</mi><mi>t</mi></msub><mo>−</mo><mi mathvariant=\"normal\">Φ</mi><msup><mi>θ</mi><mo>⋆</mo></msup><msubsup><mi mathvariant=\"normal\">∥</mi><mi>w</mi><mn>2</mn></msubsup><mo stretchy=\"false\">]</mo><mo>=</mo><mi>O</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>t</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\|\\Phi\\theta^\\star-V^\\pi\\|_w\\le C(M,\\pi,\\mu,\\gamma)\\inf_{\\theta\\in\\mathbb{R}^d}\\|\\Phi\\theta-V^\\pi\\|_w,\\qquad \\mathbb{E}[\\|\\Phi\\theta_t-\\Phi\\theta^\\star\\|_w^2]=O(1/t).</annotation></semantics></math>",
+    "meaning": "Does there exist an online O(d)-per-step off-policy linear TD algorithm that for every admitted (M,π,μ,γ,Φ) converges almost surely to a limit θ⋆ satisfying a feature-independent approximation ratio bound with respect to a positive weighting w determined by (M,π,μ,γ) alone, while maintaining uniformly bounded update second moments and O(1/t) mean-squared convergence rate?",
+    "page": 24,
+    "paper": "suttonemphatic",
+    "progress": [
+      {
+        "id": "FRL-595-E1",
+        "note": "Proves that the standard off-policy projected Bellman fixed point minimized by GTD and TDC can incur arbitrarily large approximation error relative to the best linear fit in the behavior-weighted norm.",
+        "page": 4,
+        "paper": "kolteroffpolicy",
+        "where": "Theorem 1 and Section 3, pp. 4–5"
+      },
+      {
+        "id": "FRL-595-E2",
+        "note": "Establishes almost-sure convergence of Emphatic TD under off-policy linear function approximation while showing the follow-on trace can have infinite second moment.",
+        "page": 3,
+        "paper": "yuemphatic",
+        "where": "Theorem 1.1 and Section 4, pp. 3–5"
+      },
+      {
+        "id": "FRL-595-E3",
+        "note": "Shows Emphatic TD achieves a feature-independent approximation ratio of 1/(1−γ) in the emphatic weighting, while noting high and potentially infinite asymptotic variance as a central unresolved limitation.",
+        "page": 24,
+        "paper": "suttonemphatic",
+        "where": "Sections 6–7, pp. 21–25"
+      }
+    ],
+    "related": [
+      "FRL-112",
+      "FRL-125",
+      "FRL-394",
+      "FRL-480"
+    ],
+    "revision": 1,
+    "setup": "Consider a finite discounted Markov decision process with S states, discount γ in (0,1), target policy π, ergodic behavior policy μ with positive stationary distribution d_μ, and bounded importance ratios ρ(s,a)=π(a|s)/μ(a|s)≤ρ_max. Let Φ be any full-column-rank S×d feature matrix with row Euclidean norms at most one and let V^π be the true value vector. An online incremental off-policy linear TD algorithm observes a single stream of behavior transitions (sₜ,aₜ,rₜ,sₜ₊₁) with features φ(sₜ), φ(sₜ₊₁) and ratio ρ(sₜ,aₜ), maintains an O(d)-dimensional state vector updated in O(d) operations per step without knowledge of transitions or d_μ, and produces parameter iterates θₜ.",
+    "status": "Open question",
+    "tex": "\\|\\Phi\\theta^\\star-V^\\pi\\|_w\\le C(M,\\pi,\\mu,\\gamma)\\inf_{\\theta\\in\\mathbb{R}^d}\\|\\Phi\\theta-V^\\pi\\|_w,\\qquad \\mathbb{E}[\\|\\Phi\\theta_t-\\Phi\\theta^\\star\\|_w^2]=O(1/t).",
+    "title": "Can an online linear off-policy TD method achieve bounded approximation error with finite variance?",
+    "topic": "Optimization",
+    "where": "Section 7, Discussion and Conclusions, pp. 24–25",
+    "year": 2015
+  },
+  "source_versions": {
+    "kolteroffpolicy": "2011-12",
+    "suttonemphatic": "2015-04-21",
+    "yuemphatic": "2015-07"
+  },
+  "sources": {
+    "kolteroffpolicy": {
+      "authors": [
+        "J. Zico Kolter"
+      ],
+      "edition": "NeurIPS 2011",
+      "pages": 9,
+      "sha256": "358192f166d43609db980e27a53229b276a7775a91645fab12e4b3b767459139",
+      "title": "The Fixed Points of Off-Policy TD",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2011/file/fe2d010308a6b3799a3d9c728ee74244-Paper.pdf",
+      "year": 2011
+    },
+    "suttonemphatic": {
+      "authors": [
+        "Richard S. Sutton",
+        "A. Rupam Mahmood",
+        "Martha White"
+      ],
+      "edition": "arXiv 1503.04269v2",
+      "pages": 29,
+      "sha256": "1fc651efafdb625ba59812a18c6a5cc8e93bc6e0f60925fd17f912ac202571b2",
+      "title": "An Emphatic Approach to the Problem of Off-policy Temporal-Difference Learning",
+      "url": "https://arxiv.org/pdf/1503.04269v2",
+      "year": 2015
+    },
+    "yuemphatic": {
+      "authors": [
+        "Huizhen Yu"
+      ],
+      "edition": "COLT 2015, PMLR 40",
+      "pages": 28,
+      "sha256": "44969411261db436365c60d8f865747dc741db510c7743b5a73f019c9d90e716",
+      "title": "On Convergence of Emphatic Temporal-Difference Learning",
+      "url": "https://proceedings.mlr.press/v40/Yu15.pdf",
+      "year": 2015
+    }
+  }
+}

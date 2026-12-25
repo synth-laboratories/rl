@@ -1,0 +1,78 @@
+{
+  "edition": "2026.25",
+  "posed": "2022-02-05",
+  "question": {
+    "boundary": "The question concerns arbitrary oracle-efficient offline algorithms (not specifically fixed-parameter PSPI, whose N^(−1/2) failure is distinct). Algorithms requiring an additional realizable density-ratio class or intractable global version-space minimization are excluded.",
+    "id": "FRL-617",
+    "lead": "Under general Bellman-complete function approximation with single-policy concentrability, intractable Bellman-consistent pessimism attains the minimax O(N^(−1/2)) rate, whereas oracle-efficient reductions such as PSPI and ATAC achieve only O(N^(−1/5)) or O(N^(−1/3)). Can any oracle-efficient algorithm reach O(N^(−1/2))?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>J</mi><mo stretchy=\"false\">(</mo><mi>π</mi><mo stretchy=\"false\">)</mo><mo>−</mo><mi>J</mi><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>π</mi><mo stretchy=\"true\">^</mo></mover><mo stretchy=\"false\">)</mo><mtext>  </mtext><mo>≤</mo><mtext>  </mtext><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mfrac><msqrt><mrow><msub><mi>C</mi><mi>π</mi></msub><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">∣</mi><mi>F</mi><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"normal\">Π</mi><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"normal\">/</mi><mi>δ</mi><mo stretchy=\"false\">)</mo></mrow></msqrt><mrow><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>γ</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><msqrt><mi>N</mi></msqrt></mrow></mfrac><mo fence=\"true\">)</mo></mrow><mspace width=\"1em\"/><mtext>via </mtext><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>N</mi><mo stretchy=\"false\">)</mo><mtext> ERM/no-regret oracle calls</mtext><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">J(\\pi)-J(\\widehat{\\pi})\\;\\le\\; \\widetilde{O}\\!\\left(\\frac{\\sqrt{C_\\pi\\log(|F||\\Pi|/\\delta)}}{(1-\\gamma)^2\\sqrt{N}}\\right)\\quad \\text{via }\\mathrm{poly}(N)\\text{ ERM/no-regret oracle calls}.</annotation></semantics></math>",
+    "meaning": "Does there exist an algorithm using polynomially many calls to standard supervised ERM or no-regret oracles over F and Π (and no extra function class such as density ratios) that matches the minimax O(N^(−1/2)) suboptimality rate under Bellman completeness and single-policy concentrability?",
+    "page": 6,
+    "paper": "chengatac",
+    "progress": [
+      {
+        "id": "FRL-617-E1",
+        "note": "Proves intractable Bellman-consistent pessimism achieves O(N^(−1/2)) while the oracle-efficient PSPI reduction achieves O(N^(−1/5)).",
+        "page": 6,
+        "paper": "bellmanpessimism",
+        "where": "Theorems 3.1 and 4.1, pp. 5–7"
+      },
+      {
+        "id": "FRL-617-E2",
+        "note": "Improves the oracle-efficient Stackelberg actor-critic rate (ATAC) to O(N^(−1/3)) under Bellman completeness, leaving O(N^(−1/2)) open.",
+        "page": 6,
+        "paper": "chengatac",
+        "where": "Theorem 4 and Section 4, pp. 5–7"
+      }
+    ],
+    "related": [
+      "FRL-006",
+      "FRL-052",
+      "FRL-082",
+      "FRL-502"
+    ],
+    "revision": 1,
+    "setup": "Consider offline RL in a discounted MDP from N i.i.d. transitions sampled under an unknown behavior distribution μ, given a Bellman-complete value class F and policy class Π with bounded single-policy concentrability C_π for a comparator policy π. An oracle-efficient learner may make only polynomially many calls to standard supervised learning oracles (empirical risk minimization / no-regret online learning over F and Π) rather than solving non-convex constrained optimization over F.",
+    "status": "Open question",
+    "tex": "J(\\pi)-J(\\widehat{\\pi})\\;\\le\\; \\widetilde{O}\\!\\left(\\frac{\\sqrt{C_\\pi\\log(|F||\\Pi|/\\delta)}}{(1-\\gamma)^2\\sqrt{N}}\\right)\\quad \\text{via }\\mathrm{poly}(N)\\text{ ERM/no-regret oracle calls}.",
+    "title": "Can an oracle-efficient offline RL algorithm achieve the O(N^(−1/2)) rate under Bellman-consistent pessimism?",
+    "topic": "Learning theory",
+    "where": "Section 4, p. 6, and Discussion",
+    "year": 2022
+  },
+  "source_versions": {
+    "bellmanpessimism": "2023-10-23",
+    "chengatac": "2022-07-05"
+  },
+  "sources": {
+    "bellmanpessimism": {
+      "authors": [
+        "Tengyang Xie",
+        "Ching-An Cheng",
+        "Nan Jiang",
+        "Paul Mineiro",
+        "Alekh Agarwal"
+      ],
+      "edition": "arXiv 2106.06926v6, corrected NeurIPS 2021 paper",
+      "pages": 38,
+      "sha256": "67a55961b704ac995e9c422f6b9e6d1b9da499faa410d92a25ef075a028d0498",
+      "title": "Bellman-consistent Pessimism for Offline Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2106.06926v6",
+      "year": 2023
+    },
+    "chengatac": {
+      "authors": [
+        "Ching-An Cheng",
+        "Tengyang Xie",
+        "Nan Jiang",
+        "Alekh Agarwal"
+      ],
+      "edition": "arXiv 2202.02446v2",
+      "pages": 27,
+      "sha256": "f75d1524f2e7207553f9d29de72637e92f1d807a95ee448b6abedf0d863770fd",
+      "title": "Adversarially Trained Actor Critic for Offline Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2202.02446v2",
+      "year": 2022
+    }
+  }
+}

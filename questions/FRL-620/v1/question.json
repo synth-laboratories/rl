@@ -1,0 +1,74 @@
+{
+  "edition": "2026.25",
+  "posed": "2021-02-08",
+  "question": {
+    "boundary": "The question concerns direct policy optimization in controller parameter space K=(A_K,B_K,C_K), not model-based Riccati separation or convex Youla/SLS reparameterization.",
+    "id": "FRL-620",
+    "lead": "For fully observed LQR, policy gradient converges globally at a linear rate via gradient dominance. For noisy dynamic output-feedback LQG, every minimal stationary point is globally optimal, yet gradient dominance fails and non-minimal degenerate saddles exist. Does direct policy gradient converge globally?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>K</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>K</mi><mi>t</mi></msub><mo>−</mo><msub><mi>η</mi><mi>t</mi></msub><mi mathvariant=\"normal\">∇</mi><mi>J</mi><mo stretchy=\"false\">(</mo><msub><mi>K</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>t</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mi>J</mi><mo stretchy=\"false\">(</mo><msub><mi>K</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo>=</mo><msubsup><mi>J</mi><mrow><mi mathvariant=\"normal\">L</mi><mi mathvariant=\"normal\">Q</mi><mi mathvariant=\"normal\">G</mi></mrow><mo>⋆</mo></msubsup><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">K_{t+1}=K_t-\\eta_t \\nabla J(K_t),\\qquad \\lim_{t\\to\\infty} J(K_t)= J^\\star_{\\mathrm{LQG}}.</annotation></semantics></math>",
+    "meaning": "Establish whether direct policy gradient (or a simple perturbed first-order policy-gradient method initialized in the stabilizing set C_n) converges globally to the optimal LQG cost J⋆_LQG for every controllable, observable LQG instance—and if so, determine its non-asymptotic iteration complexity.",
+    "page": 35,
+    "paper": "tangzhengli",
+    "progress": [
+      {
+        "id": "FRL-620-E1",
+        "note": "Proves global linear convergence of direct policy gradient on state-feedback LQR via gradient dominance.",
+        "page": 4,
+        "paper": "fazellqr",
+        "where": "Theorem 7 and Section 3, pp. 4–7"
+      },
+      {
+        "id": "FRL-620-E2",
+        "note": "Proves C_n has at most two diffeomorphic components and all controllable-observable stationary points are globally optimal, while exhibiting non-minimal strict saddles and leaving global convergence of direct gradient descent open.",
+        "page": 35,
+        "paper": "tangzhengli",
+        "where": "Theorem 4.3, p. 20, Example 5, p. 23, and Section 5, p. 35"
+      }
+    ],
+    "related": [
+      "FRL-128",
+      "FRL-129"
+    ],
+    "revision": 1,
+    "setup": "Consider a controllable and observable discrete- or continuous-time Linear Quadratic Gaussian (LQG) system xₜ₊₁ = A xₜ + B uₜ + wₜ, yₜ = C xₜ + vₜ with positive-definite noise covariances W, V and quadratic cost matrices Q, R. Optimize over full-order dynamic output-feedback controllers K=(A_K, B_K, C_K) in the open stabilizing set C_n, minimizing the infinite-horizon LQG cost J(K) via direct gradient descent (or perturbed/Riemannian policy gradient) initialized at a stabilizing controller K₀ in C_n.",
+    "status": "Open question",
+    "tex": "K_{t+1}=K_t-\\eta_t \\nabla J(K_t),\\qquad \\lim_{t\\to\\infty} J(K_t)= J^\\star_{\\mathrm{LQG}}.",
+    "title": "Does direct policy gradient converge globally on the noisy dynamic output-feedback LQG landscape?",
+    "topic": "Optimization",
+    "where": "Section 5, Conclusion and Discussion, p. 35",
+    "year": 2021
+  },
+  "source_versions": {
+    "fazellqr": "2019-03-23",
+    "tangzhengli": "2021-02-08"
+  },
+  "sources": {
+    "fazellqr": {
+      "authors": [
+        "Maryam Fazel",
+        "Rong Ge",
+        "Sham M. Kakade",
+        "Mehran Mesbahi"
+      ],
+      "edition": "arXiv 1801.05039v3",
+      "pages": 38,
+      "sha256": "564aa19906fdd1e6b24a6981d33aae4a73199156d0636d51bdb835c8cdbcf90b",
+      "title": "Global Convergence of Policy Gradient Methods for the Linear Quadratic Regulator",
+      "url": "https://arxiv.org/pdf/1801.05039v3",
+      "year": 2019
+    },
+    "tangzhengli": {
+      "authors": [
+        "Yang Zheng",
+        "Yujie Tang",
+        "Na Li"
+      ],
+      "edition": "arXiv 2102.04393v1",
+      "pages": 72,
+      "sha256": "c70de4eb4908b58e511a5e5039a5ab22d335ae1d9c11a1977aa2c74ffbb73d0e",
+      "title": "Analysis of the Optimization Landscape of Linear Quadratic Gaussian (LQG) Control",
+      "url": "https://arxiv.org/pdf/2102.04393v1",
+      "year": 2021
+    }
+  }
+}

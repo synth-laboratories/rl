@@ -2,9 +2,9 @@
 
 [Research library](https://frontierrltheory.com/) · [Open questions](https://frontierrltheory.com/?scope=open#questions) · [Bandits](https://frontierrltheory.com/?topic=Bandits#questions) · [Reward learning](https://frontierrltheory.com/?topic=Reward+learning#questions) · [Results](https://frontierrltheory.com/results) · [Data](https://frontierrltheory.com/data)
 
-Edition 2026.24 · Reviewed 23 Dec 2026
+Edition 2026.25 · Reviewed 24 Dec 2026
 
-The 594 questions come from the reinforcement learning literature. **477** have no listed answer, **106** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 621 questions come from the reinforcement learning literature. **504** have no listed answer, **106** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -1268,12 +1268,39 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-592](questions/FRL-592/v1/) | [Can adaptive preference queries make the confidence cost depend on shortlist size?](questions/FRL-592/v1/) | Learning theory | Open question |
 | [FRL-593](questions/FRL-593/v1/) | [Can the log K screening factor be removed against an adaptive opponent?](questions/FRL-593/v1/) | Exploration | Open question |
 | [FRL-594](questions/FRL-594/v1/) | [Can REINFORCE with an exploration bonus learn from episode totals in polynomially many episodes?](questions/FRL-594/v1/) | Learning theory | Conjecture |
+| [FRL-595](questions/FRL-595/v1/) | [Can an online linear off-policy TD method achieve bounded approximation error with finite variance?](questions/FRL-595/v1/) | Optimization | Open question |
+| [FRL-596](questions/FRL-596/v1/) | [Does every finite three-player stochastic game with two non-absorbing states admit a uniform equilibrium?](questions/FRL-596/v1/) | Planning | Open question |
+| [FRL-597](questions/FRL-597/v1/) | [What is the exact minimax exponent of sequential binary calibration?](questions/FRL-597/v1/) | Learning theory | Open question |
+| [FRL-598](questions/FRL-598/v1/) | [Is there a strongly polynomial-time algorithm for discounted MDPs with a variable discount factor?](questions/FRL-598/v1/) | Optimization | Open question |
+| [FRL-599](questions/FRL-599/v1/) | [Can two-player zero-sum mean-payoff games and tropical linear feasibility be solved in polynomial time?](questions/FRL-599/v1/) | Planning | Open question |
+| [FRL-600](questions/FRL-600/v1/) | [Is the worst-case expected iteration count of Mansour–Singh randomized policy iteration polynomial on binary-action MDPs?](questions/FRL-600/v1/) | Optimization | Open question |
+| [FRL-601](questions/FRL-601/v1/) | [Can simple stochastic games with k random vertices be solved deterministically in single-exponential 2^O(k) poly(n) time?](questions/FRL-601/v1/) | Planning | Open question |
+| [FRL-602](questions/FRL-602/v1/) | [What is the sharpest worst-case Puiseux ramification index in finite zero-sum stochastic games?](questions/FRL-602/v1/) | Planning | Open question |
+| [FRL-603](questions/FRL-603/v1/) | [Can optimal memoryless stochastic policies in discounted POMDPs be approximated to a constant factor in polynomial time?](questions/FRL-603/v1/) | Partial observability | Open question |
+| [FRL-604](questions/FRL-604/v1/) | [What is the exact minimax dimension exponent of bandit convex optimization on the Euclidean ball?](questions/FRL-604/v1/) | Exploration | Open question |
+| [FRL-605](questions/FRL-605/v1/) | [Can online portfolio selection achieve O(d log T) regret in poly(d, log T) time per round?](questions/FRL-605/v1/) | Optimization | Open question |
+| [FRL-606](questions/FRL-606/v1/) | [Can polynomial-time improper online logistic regression achieve O(d log(BT)) regret without exponential or linear B overhead?](questions/FRL-606/v1/) | Learning theory | Open question |
+| [FRL-607](questions/FRL-607/v1/) | [What is the sharp action-count dependence in locally observable finite partial monitoring?](questions/FRL-607/v1/) | Exploration | Open question |
+| [FRL-608](questions/FRL-608/v1/) | [What is the exact logarithmic factor in minimax regret for strongly observable undirected feedback graphs?](questions/FRL-608/v1/) | Exploration | Open question |
+| [FRL-609](questions/FRL-609/v1/) | [Does minimax regret for weakly observable feedback graphs depend on the fractional or integer weak domination number?](questions/FRL-609/v1/) | Exploration | Open question |
+| [FRL-610](questions/FRL-610/v1/) | [Can the log|M| radius gap between upper and lower bounds in the Constrained Decision-Estimation Coefficient be eliminated?](questions/FRL-610/v1/) | Learning theory | Open question |
+| [FRL-611](questions/FRL-611/v1/) | [Does two-step feature-primed least squares achieve O(k log d) online regret for k-sparse linear regression?](questions/FRL-611/v1/) | Learning theory | Conjecture |
+| [FRL-612](questions/FRL-612/v1/) | [What is the exact minimax regret of linear contextual bandits under joint differential privacy?](questions/FRL-612/v1/) | Exploration | Open question |
+| [FRL-613](questions/FRL-613/v1/) | [What is the assumption-free minimax regret for heavy-tailed bandits with unknown moment parameters?](questions/FRL-613/v1/) | Exploration | Open question |
+| [FRL-614](questions/FRL-614/v1/) | [Can online RL under linear Bellman completeness run in polynomial time when the action count A grows?](questions/FRL-614/v1/) | Learning theory | Open question |
+| [FRL-615](questions/FRL-615/v1/) | [Can a polynomial-time algorithm achieve √K regret in adversarial linear MDPs with unknown transitions and bandit feedback?](questions/FRL-615/v1/) | Exploration | Open question |
+| [FRL-616](questions/FRL-616/v1/) | [Can online self-play learn a Markovian Nash equilibrium in zero-sum Markov games with Õ(H³ S (A+B)/ε²) episodes?](questions/FRL-616/v1/) | Exploration | Open question |
+| [FRL-617](questions/FRL-617/v1/) | [Can an oracle-efficient offline RL algorithm achieve the O(N^(−1/2)) rate under Bellman-consistent pessimism?](questions/FRL-617/v1/) | Learning theory | Open question |
+| [FRL-618](questions/FRL-618/v1/) | [Do unregularized exact, categorical, or quantile distributional Q-learning converge in tabular control?](questions/FRL-618/v1/) | Optimization | Open question |
+| [FRL-619](questions/FRL-619/v1/) | [Can streaming asynchronous Markovian Q-learning match the instance-optimal local minimax l_∞ rate?](questions/FRL-619/v1/) | Optimization | Open question |
+| [FRL-620](questions/FRL-620/v1/) | [Does direct policy gradient converge globally on the noisy dynamic output-feedback LQG landscape?](questions/FRL-620/v1/) | Optimization | Open question |
+| [FRL-621](questions/FRL-621/v1/) | [Can online kernel-based reinforcement learning achieve order-optimal regret across all Matérn smoothness regimes?](questions/FRL-621/v1/) | Exploration | Open question |
 
 Open questions and conjectures reflect a dated literature search. A conjecture includes a proposed answer by the original authors. A preprint claim means that a public manuscript reports an answer under the recorded assumptions and proof review is pending. Further evidence may change any label.
 
 The [reward learning guide](https://frontierrltheory.com/paths.html#reward-learning) groups questions on incomplete supervision, reward noise and reward hacking. [FRL-295](questions/FRL-295/v2/) records an external AI-generated claim about KL-regularized planning. The report addresses the narrower linear-inequality question, while the authors’ broader regularization problem extends beyond that case. Its source digest covers the raw Markdown file in the cited commit. Schema 1 treats that unpaginated report as one document, with a section in the evidence locator.
 
-[Full edition ZIP](https://frontierrltheory.com/downloads/frontierrl-2026.24.zip) · [Latest complete JSON](https://frontierrltheory.com/downloads/catalogue.json) · [Question index](data/catalogue.json) · [Complete BibTeX](https://frontierrltheory.com/downloads/sources.bib) · [Part 1](data/sources.bib) · [Part 2](data/sources-02.bib) · [Verification](VERIFICATION.md) · [Contributing](CONTRIBUTING.md)
+[Full edition ZIP](https://frontierrltheory.com/downloads/frontierrl-2026.25.zip) · [Latest complete JSON](https://frontierrltheory.com/downloads/catalogue.json) · [Question index](data/catalogue.json) · [Complete BibTeX](https://frontierrltheory.com/downloads/sources.bib) · [Part 1](data/sources.bib) · [Part 2](data/sources-02.bib) · [Verification](VERIFICATION.md) · [Contributing](CONTRIBUTING.md)
 
 Joining the two BibTeX parts in order with one blank line between them reproduces the complete download. The ZIP includes the complete schema 1 catalogue. From edition 2026.7, the GitHub index uses schema 2. It lists each question’s path and SHA-256 digest alongside the digest of the complete catalogue. Every revision and its sources remain available in this repository.
 
