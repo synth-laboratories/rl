@@ -1,0 +1,97 @@
+{
+  "edition": "2026.30",
+  "posed": "2025-03-22",
+  "question": {
+    "boundary": "Bounds valid only in the Donsker regime p ≤ 2, asymptotic fixed-alphabet Markov redundancy as n grows with k fixed, or upper bounds losing polynomial factors over minimax lower bounds do not settle the question.",
+    "id": "FRL-714",
+    "lead": "Sequential square-root entropy recently matched upper and lower bounds for minimax log-loss regret up to logarithmic factors in the Donsker regime (p ≤ 2), yet a polynomial gap persists in the non-Donsker regime (p strictly exceeding 2), and exact non-asymptotic minimax redundancy for large-alphabet or unknown-order Markov chains remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>V</mi><mi>n</mi></msub><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">F</mi><mo stretchy=\"false\">)</mo><mo>:</mo><mo>=</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><msub><mover accent=\"true\"><mi>p</mi><mo>^</mo></mover><mrow><mn>1</mn><mo>:</mo><mi>n</mi></mrow></msub></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><msub><mi>x</mi><mrow><mn>1</mn><mo>:</mo><mi>n</mi></mrow></msub><mo separator=\"true\">,</mo><msub><mi>y</mi><mrow><mn>1</mn><mo>:</mo><mi>n</mi></mrow></msub></mrow></munder><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>log</mi><mo>⁡</mo><mfrac><mn>1</mn><mrow><msub><mover accent=\"true\"><mi>p</mi><mo>^</mo></mover><mi>t</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>y</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo></mrow></mfrac><mo>−</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi>f</mi><mo>∈</mo><mi mathvariant=\"script\">F</mi></mrow></munder><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>log</mi><mo>⁡</mo><mfrac><mn>1</mn><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><msub><mi>y</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo></mrow></mfrac><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi>p</mi><mo>&gt;</mo><mn>2.</mn></mrow><annotation encoding=\"application/x-tex\">V_n(\\mathcal{F}):=\\inf_{\\hat{p}_{1:n}}\\sup_{x_{1:n},y_{1:n}}\\sum_{t=1}^n\\log\\frac{1}{\\hat{p}_t(y_t)}-\\inf_{f\\in\\mathcal{F}}\\sum_{t=1}^n\\log\\frac{1}{f(y_t\\mid x_t)},\\quad p&gt;2.</annotation></semantics></math>",
+    "meaning": "For classes with sequential square-root entropy growth ε^(−p) in the non-Donsker regime p strictly above 2 (both with and without side information), what complexity measure pins down the exact minimax log-loss regret exponent of V_n(F), and can a polynomial-time predictor attain it? For M_{k,m} with growing alphabet k and unknown order m, what is the exact non-asymptotic minimax redundancy across all regimes of (k, m, n)?",
+    "page": 4,
+    "paper": "jiasqrtentropy",
+    "progress": [
+      {
+        "id": "FRL-714-E1",
+        "note": "Characterizes minimax KL prediction risk for first-order Markov chains over large alphabets under mixing conditions, leaving unknown-order and non-ergodic non-asymptotic minimax redundancy open.",
+        "page": 3,
+        "paper": "haomarkovlearn",
+        "where": "Section 2, Theorems 1–5, pp. 3–4, and Section 8, p. 8"
+      },
+      {
+        "id": "FRL-714-E2",
+        "note": "Derives improved minimax log-loss regret bounds via self-concordance and sequential ℓ∞ covering numbers, posing refined sequential complexity measures directly tailored to log-loss as an open problem.",
+        "page": 13,
+        "paper": "bilodeaulogloss",
+        "where": "Section 3, Theorems 2–3, p. 5, and Section 6, p. 13"
+      },
+      {
+        "id": "FRL-714-E3",
+        "note": "Tightly characterizes minimax sequential probability assignment via sequential square-root entropy in the Donsker regime (p ≤ 2), leaving the non-Donsker regime (p strictly above 2) and path-sensitive entropies open.",
+        "page": 4,
+        "paper": "jiasqrtentropy",
+        "where": "Section 1, p. 4, Theorems 1–4, pp. 5–9, and Appendix, p. 52"
+      }
+    ],
+    "related": [
+      "FRL-605",
+      "FRL-606",
+      "FRL-623",
+      "FRL-668",
+      "FRL-712"
+    ],
+    "revision": 1,
+    "setup": "Let Y be an outcome space, X a covariate space, and F ⊆ Δ(Y)^X a class of conditional probability models (or Q ⊆ Δ(Y^n) without side information). At rounds t = 1, ..., n, the learner observes x_t, outputs p̂_t in Δ(Y), observes y_t, and suffers log-loss −log p̂_t(y_t). Let V_n(F) denote the minimax sequential log-loss regret, and suppose the sequential square-root entropy satisfies H_sq(F, ε, n) ≍ ε^(−p) in the non-Donsker regime p strictly greater than 2. Separately, let M_{k,m} be the class of m-th order Markov sources over an alphabet of size k.",
+    "status": "Open question",
+    "tex": "V_n(\\mathcal{F}):=\\inf_{\\hat{p}_{1:n}}\\sup_{x_{1:n},y_{1:n}}\\sum_{t=1}^n\\log\\frac{1}{\\hat{p}_t(y_t)}-\\inf_{f\\in\\mathcal{F}}\\sum_{t=1}^n\\log\\frac{1}{f(y_t\\mid x_t)},\\quad p>2.",
+    "title": "What is the exact minimax log-loss regret of sequential probability assignment in the non-Donsker regime, and what is the non-asymptotic minimax redundancy for large-alphabet Markov sources?",
+    "topic": "Learning theory",
+    "where": "Section 1, p. 4, Theorems 1–4, pp. 5–9, and Appendix, p. 52",
+    "year": 2025
+  },
+  "source_versions": {
+    "bilodeaulogloss": "2020-07-02",
+    "haomarkovlearn": "2018-10-28",
+    "jiasqrtentropy": "2025-03-22"
+  },
+  "sources": {
+    "bilodeaulogloss": {
+      "authors": [
+        "Blair Bilodeau",
+        "Dylan J. Foster",
+        "Daniel M. Roy"
+      ],
+      "edition": "arXiv 2007.01160v1",
+      "pages": 27,
+      "sha256": "8ff3df206f2354eb250d4ad3c3091fea925ae9332995150ec3f283cc17c0a0ea",
+      "title": "Improved Bounds on Minimax Regret under Logarithmic Loss via Self-Concordance",
+      "url": "https://arxiv.org/pdf/2007.01160v1",
+      "year": 2020
+    },
+    "haomarkovlearn": {
+      "authors": [
+        "Yi Hao",
+        "Alon Orlitsky",
+        "Venkatadheeraj Pichapati"
+      ],
+      "edition": "arXiv 1810.11754v1",
+      "pages": 32,
+      "sha256": "fe7ed4dcfb8248161fe9121451373000e7014ea46b4abff2598fdaf87f6008e2",
+      "title": "On Learning Markov Chains",
+      "url": "https://arxiv.org/pdf/1810.11754v1",
+      "year": 2018
+    },
+    "jiasqrtentropy": {
+      "authors": [
+        "Zeyu Jia",
+        "Yury Polyanskiy",
+        "Alexander Rakhlin"
+      ],
+      "edition": "arXiv 2503.17823v1",
+      "pages": 52,
+      "sha256": "3a9fe28e84d46a5621b96d40f7341c6851061ef2f54d3335b7a62f1116008160",
+      "title": "On the Minimax Regret of Sequential Probability Assignment via Square-Root Entropy",
+      "url": "https://arxiv.org/pdf/2503.17823v1",
+      "year": 2025
+    }
+  }
+}

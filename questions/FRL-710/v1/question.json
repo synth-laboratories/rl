@@ -1,0 +1,116 @@
+{
+  "edition": "2026.30",
+  "posed": "2026-09-21",
+  "question": {
+    "boundary": "Stochastic i.i.d. arrival models, restricted Δ-ary HST metrics without general-metric embedding loss, or reassignment models that allow revoking prior matches do not close the adversarial online metric matching gaps.",
+    "id": "FRL-710",
+    "lead": "After more than three decades, online minimum-cost metric matching against an oblivious adversary remains stuck between Ω(log n) and O(log^2 n) on general n-point metrics and between Ω(√log n) and O(log n) on the real line, while deterministic general-metric matching remains stuck at 2n − 1.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">Ω</mi><mo stretchy=\"false\">(</mo><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><mo>≤</mo><mtext> </mtext><msub><mi>c</mi><mrow><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">d</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>n</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><mo>≤</mo><mtext> </mtext><mi>O</mi><mo stretchy=\"false\">(</mo><msup><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msup><mi>n</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi mathvariant=\"normal\">Ω</mi><mtext> ⁣</mtext><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msqrt><mrow><mi>log</mi><mo>⁡</mo><mi>n</mi></mrow></msqrt><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mtext> </mtext><mo>≤</mo><mtext> </mtext><msubsup><mi>c</mi><mrow><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">d</mi></mrow><mrow><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">e</mi></mrow></msubsup><mo stretchy=\"false\">(</mo><mi>n</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><mo>≤</mo><mtext> </mtext><mi>O</mi><mo stretchy=\"false\">(</mo><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\Omega(\\log n)\\ \\le\\ c_{\\mathrm{rand}}(n)\\ \\le\\ O(\\log^2 n),\\qquad \\Omega\\!\\bigl(\\sqrt{\\log n}\\bigr)\\ \\le\\ c_{\\mathrm{rand}}^{\\mathrm{line}}(n)\\ \\le\\ O(\\log n).</annotation></semantics></math>",
+    "meaning": "Does general-metric randomized online matching admit an O(log n)-competitive algorithm bypassing hierarchical tree-embedding distortion, or does an Ω(log^2 n) lower bound hold? On the real line, what is the tight rate between Ω(√log n) and O(log n), and does any deterministic algorithm achieve o(n) competitiveness on general metrics?",
+    "page": 2,
+    "paper": "gorhstmatch",
+    "progress": [
+      {
+        "id": "FRL-710-E1",
+        "note": "Tightens the analysis of the deterministic Robust Matching Algorithm on the real line to Θ(log n), setting the standing upper bound on line metrics.",
+        "page": 1,
+        "paper": "raghvendraline",
+        "where": "Abstract, p. 1, and Section 1, pp. 2–3"
+      },
+      {
+        "id": "FRL-710-E2",
+        "note": "Achieves O((log log log n)^2) competitiveness under i.i.d. stochastic arrivals while highlighting the long-standing adversarial O(log n) general-metric conjecture.",
+        "page": 12,
+        "paper": "guptastochmatch",
+        "where": "Section 1, p. 1, and Section 5, p. 12"
+      },
+      {
+        "id": "FRL-710-E3",
+        "note": "Proves the first super-constant Ω(√log n) randomized oblivious-adversary lower bound for online metric matching on the real line.",
+        "page": 2,
+        "paper": "pesericoline",
+        "where": "Abstract, p. 1, and Section 2, p. 2"
+      },
+      {
+        "id": "FRL-710-E4",
+        "note": "Achieves O(log Δ log log Δ) competitiveness on Δ-ary HSTs in the reassignment framework while confirming that O(log^2 n) versus Ω(log n) remains open on general metrics.",
+        "page": 2,
+        "paper": "gorhstmatch",
+        "where": "Section 1, pp. 2–3, and Theorem 1, p. 3"
+      }
+    ],
+    "related": [
+      "FRL-652",
+      "FRL-655",
+      "FRL-672",
+      "FRL-709",
+      "FRL-713"
+    ],
+    "revision": 1,
+    "setup": "Let (M, d) be a metric space with n fixed servers S = {s_1, ..., s_n} ⊆ M. Requests R = (r_1, ..., r_n) arrive one by one online; upon arrival of r_t, the algorithm must immediately and irrevocably match r_t to an unmatched server π(t) in S at cost d(r_t, π(t)). Let OPT(S, R) be the offline minimum-cost perfect matching, and let c_rand(n), c_det(n), and c_rand^line(n) denote worst-case oblivious-adversary randomized, deterministic, and 1D-line randomized competitive ratios.",
+    "status": "Open question",
+    "tex": "\\Omega(\\log n)\\ \\le\\ c_{\\mathrm{rand}}(n)\\ \\le\\ O(\\log^2 n),\\qquad \\Omega\\!\\bigl(\\sqrt{\\log n}\\bigr)\\ \\le\\ c_{\\mathrm{rand}}^{\\mathrm{line}}(n)\\ \\le\\ O(\\log n).",
+    "title": "What is the exact randomized competitive ratio of online minimum-cost metric matching on general metrics between Ω(log n) and O(log^2 n), and on the line between Ω(√log n) and O(log n)?",
+    "topic": "Planning",
+    "where": "Section 1, pp. 2–3, and Theorem 1, p. 3",
+    "year": 2026
+  },
+  "source_versions": {
+    "gorhstmatch": "2026-09-21",
+    "guptastochmatch": "2019-04-19",
+    "pesericoline": "2020-12-31",
+    "raghvendraline": "2018-03-20"
+  },
+  "sources": {
+    "gorhstmatch": {
+      "authors": [
+        "Parth Gor",
+        "Sourya Roy",
+        "Kasturi Varadarajan"
+      ],
+      "edition": "arXiv 2609.25292v1",
+      "pages": 29,
+      "sha256": "06f926f052cc44a7528e8664915f67faf752b41c41ed7e7d512c22c6491ae6f4",
+      "title": "Near-Optimal Online Metric Matching on Δ-ary HST",
+      "url": "https://arxiv.org/pdf/2609.25292v1",
+      "year": 2026
+    },
+    "guptastochmatch": {
+      "authors": [
+        "Anupam Gupta",
+        "Guru Guruganesh",
+        "Binghui Peng",
+        "David Wajc"
+      ],
+      "edition": "arXiv 1904.09284v1",
+      "pages": 23,
+      "sha256": "a6a0ced2661025412906e8b7ddb69bf0d206fd240b8e4dd9b0199758d17f0c42",
+      "title": "Stochastic Online Metric Matching",
+      "url": "https://arxiv.org/pdf/1904.09284v1",
+      "year": 2019
+    },
+    "pesericoline": {
+      "authors": [
+        "Enoch Peserico",
+        "Michele Scquizzato"
+      ],
+      "edition": "arXiv 2012.15593v1",
+      "pages": 4,
+      "sha256": "a7b58199e6cc22c9b378f990db13ec218e3be8bde86f30f89c539d17fcafcbcd",
+      "title": "Matching on the line admits no o(√log n)-competitive algorithm",
+      "url": "https://arxiv.org/pdf/2012.15593v1",
+      "year": 2020
+    },
+    "raghvendraline": {
+      "authors": [
+        "Sharath Raghvendra"
+      ],
+      "edition": "arXiv 1803.07206v1",
+      "pages": 20,
+      "sha256": "24a9d7ff94506a78b4013d22bb82cbfd1426b4d348ed169c83d1987098124647",
+      "title": "Optimal Analysis of an Online Algorithm for the Bipartite Matching Problem on a Line",
+      "url": "https://arxiv.org/pdf/1803.07206v1",
+      "year": 2018
+    }
+  }
+}

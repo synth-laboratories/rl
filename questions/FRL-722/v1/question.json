@@ -1,0 +1,105 @@
+{
+  "edition": "2026.30",
+  "posed": "2024-07-24",
+  "question": {
+    "boundary": "Generative-model bounds, single-preference scalarized RL, or local Pareto-stationarity guarantees that do not bound global distance to the Pareto frontier do not resolve the problem.",
+    "id": "FRL-722",
+    "lead": "Preference-free online multi-objective RL recovers the stochastic Pareto frontier at Õ(ε^(−2)) via Tchebycheff scalarization with suboptimal polynomial dependence on objective count m and horizon H, while actor-critic methods guarantee only Pareto stationarity. Pinning down the minimax dependence on m and H—and global deterministic non-convex or linear-MDP Pareto recovery—remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mi>K</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mi>S</mi><mo separator=\"true\">,</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>H</mi><mo separator=\"true\">,</mo><mi>m</mi><mo separator=\"true\">,</mo><mi>ε</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mover accent=\"true\"><mi mathvariant=\"normal\">Θ</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>S</mi><mo separator=\"true\">,</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>H</mi><mo stretchy=\"false\">)</mo><mo>⋅</mo><mi>g</mi><mo stretchy=\"false\">(</mo><mi>m</mi><mo stretchy=\"false\">)</mo><mo>⋅</mo><msup><mi>ε</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi>g</mi><mo stretchy=\"false\">(</mo><mi>m</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>min</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><mi>S</mi><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mi>m</mi><mo stretchy=\"false\">}</mo><mtext> vs. </mtext><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>m</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">K^*(S,A,H,m,\\varepsilon)=\\widetilde{\\Theta}\\!\\bigl(\\mathrm{poly}(S,A,H)\\cdot g(m)\\cdot \\varepsilon^{-2}\\bigr),\\qquad g(m)=\\min\\{S,\\log m\\}\\ \\text{vs.}\\ \\mathrm{poly}(m).</annotation></semantics></math>",
+    "meaning": "In preference-free online tabular MORL without a generative model, what is the exact minimax sample complexity in (S, A, H, m, ε) for recovering an ε-cover of the randomized Pareto front under linear and Tchebycheff scalarizations—in particular, does m enter only as min{S, log m} or polynomially? In linear MDPs and deterministic-policy MORL Π_D (whose Pareto front is non-convex), what is the statistical and computational complexity of global ε-Pareto front recovery?",
+    "page": 12,
+    "paper": "qiuparetomorl",
+    "progress": [
+      {
+        "id": "FRL-722-E1",
+        "note": "Establishes convexity of the randomized policy value polytope in vector-valued and convex MDPs, contrasting tractable stochastic mixtures with non-convex deterministic policies.",
+        "page": 4,
+        "paper": "zahavyconvexmdp",
+        "where": "Section 2, pp. 2–3, and Section 3, Theorem 1, p. 4"
+      },
+      {
+        "id": "FRL-722-E2",
+        "note": "Proves finite-time O(ε^(−2)) sample complexity for multi-objective actor-critic (MOAC) only to local Pareto stationarity rather than global Pareto optimality.",
+        "page": 9,
+        "paper": "zhouacmorl",
+        "where": "Section 4, Theorems 3 & 5, pp. 6–7, and Section 6, p. 9"
+      },
+      {
+        "id": "FRL-722-E3",
+        "note": "Develops preference-free online Tchebycheff MORL over stochastic policies at Õ(ε^(−2)) with polynomial (m, H) overhead and explicitly leaves deterministic-policy Pareto algorithms open.",
+        "page": 12,
+        "paper": "qiuparetomorl",
+        "where": "Section 4, Proposition 4.1, p. 8, Discussion, p. 12, and Sections 6–7, Theorems 6.3 & 7.6, pp. 17–21"
+      }
+    ],
+    "related": [
+      "FRL-569",
+      "FRL-614",
+      "FRL-632",
+      "FRL-716",
+      "FRL-719"
+    ],
+    "revision": 1,
+    "setup": "Let M = (S, A, P, r, H) be an unknown episodic tabular or d-dimensional linear MDP with m-dimensional vector rewards r_h : S × A → [0, 1]^m and vector value V^π in [0, H]^m. Let P(Π) be the Pareto frontier of either randomized Markov policies Π_R or deterministic Markov policies Π_D. After K preference-free online episodes (no generative model), the learner outputs a policy map π̂(·) achieving an ε-Hausdorff cover of P(Π) or ε-optimality across all linear and Tchebycheff preference vectors w in Δ_m.",
+    "status": "Open question",
+    "tex": "K^*(S,A,H,m,\\varepsilon)=\\widetilde{\\Theta}\\!\\bigl(\\mathrm{poly}(S,A,H)\\cdot g(m)\\cdot \\varepsilon^{-2}\\bigr),\\qquad g(m)=\\min\\{S,\\log m\\}\\ \\text{vs.}\\ \\mathrm{poly}(m).",
+    "title": "What is the sharp objective-dimension scaling in preference-free online multi-objective MDPs, and what is the complexity of globally recovering deterministic non-convex or linear-MDP Pareto fronts?",
+    "topic": "Exploration",
+    "where": "Section 1, p. 2, Section 4, p. 12, and Section 9, p. 24",
+    "year": 2024
+  },
+  "source_versions": {
+    "qiuparetomorl": "2024-07-24",
+    "zahavyconvexmdp": "2021-06-01",
+    "zhouacmorl": "2024-05-05"
+  },
+  "sources": {
+    "qiuparetomorl": {
+      "authors": [
+        "Shuang Qiu",
+        "Dake Zhang",
+        "Rui Yang",
+        "Boxiang Lyu",
+        "Tong Zhang"
+      ],
+      "edition": "arXiv 2407.17466v1",
+      "pages": 81,
+      "sha256": "2e291e59617a5f5e2cb2642bb7877b1d7dd788c5489b5ae80870fd145c5d9b06",
+      "title": "Traversing Pareto Optimal Policies: Provably Efficient Multi-Objective Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2407.17466v1",
+      "year": 2024
+    },
+    "zahavyconvexmdp": {
+      "authors": [
+        "Tom Zahavy",
+        "Brendan O'Donoghue",
+        "Guillaume Desjardins",
+        "Satinder Singh"
+      ],
+      "edition": "arXiv 2106.00661v1",
+      "pages": 19,
+      "sha256": "9482018c8be35a701ef091a3a71a1996914e2bf41d0190fa88e35a423b73f538",
+      "title": "Reward is enough for convex MDPs",
+      "url": "https://arxiv.org/pdf/2106.00661v1",
+      "year": 2021
+    },
+    "zhouacmorl": {
+      "authors": [
+        "Tianchen Zhou",
+        "FNU Hairi",
+        "Haibo Yang",
+        "Jia Liu",
+        "Tian Tong",
+        "Fan Yang",
+        "Michinari Momma",
+        "Yan Gao"
+      ],
+      "edition": "arXiv 2405.03082v1",
+      "pages": 21,
+      "sha256": "8dab17bd9e09c273c21ec0e91175e5bc7ca9be81c66d9776c0cd2bf722efd08b",
+      "title": "Finite-Time Convergence and Sample Complexity of Actor-Critic Multi-Objective Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2405.03082v1",
+      "year": 2024
+    }
+  }
+}

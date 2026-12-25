@@ -1,0 +1,161 @@
+{
+  "edition": "2026.30",
+  "posed": "2023-02-28",
+  "question": {
+    "boundary": "Best-of-both-worlds algorithms whose adversarial competitive ratio degrades as O(T/B) when B = o(T), purely stochastic oracle-efficient contextual BwK, or exponential-time distributions over Π do not resolve the problem.",
+    "id": "FRL-721",
+    "lead": "Best-of-both-worlds algorithms for standard and replenishable Bandits with Knapsacks match optimal adversarial ratios only when budgets scale linearly (B = Ω(T)), degrading polynomially by T/B whenever B = o(T). Moreover, oracle-efficient best-of-both-worlds or approximately stationary contextual BwK over general policy classes remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msubsup><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">g</mi></mrow><mi>T</mi><mrow><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">h</mi></mrow></msubsup><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mrow><mi mathvariant=\"normal\">O</mi><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">T</mi></mrow><msqrt><mrow><mi>K</mi><mi mathvariant=\"normal\">/</mi><mi>B</mi></mrow></msqrt><mo>+</mo><msqrt><mrow><mi>K</mi><mi>T</mi></mrow></msqrt><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mspace width=\"1em\"/><mo>∧</mo><mspace width=\"1em\"/><msubsup><mrow><mi mathvariant=\"normal\">C</mi><mi mathvariant=\"normal\">R</mi></mrow><mi>T</mi><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">d</mi><mi mathvariant=\"normal\">v</mi></mrow></msubsup><mo>=</mo><mi>O</mi><mtext> ⁣</mtext><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>T</mi><mi mathvariant=\"normal\">/</mi><mi>B</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mtext> for </mtext><mi>B</mi><mo>=</mo><mi>o</mi><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathrm{Reg}_T^{\\mathrm{stoch}}=\\widetilde{O}\\!\\bigl(\\mathrm{OPT}\\sqrt{K/B}+\\sqrt{KT}\\bigr)\\quad\\wedge\\quad \\mathrm{CR}_T^{\\mathrm{adv}}=O\\!\\bigl(\\log(T/B)\\bigr)\\ \\text{for }B=o(T).</annotation></semantics></math>",
+    "meaning": "Across every budget regime B in [√T, T], does a single best-of-both-worlds algorithm (for standard and replenishable BwK) simultaneously achieve optimal stochastic regret and the optimal O(log(T/B)) or O(log T) adversarial competitive ratio without knowing B/T or the environment type? Over a general policy class Π accessed only via an offline ERM or cost-sensitive classification oracle, does an oracle-efficient best-of-both-worlds contextual BwK algorithm exist?",
+    "page": 3,
+    "paper": "fikiorisstatbwk",
+    "progress": [
+      {
+        "id": "FRL-721-E1",
+        "note": "Introduces stochastic contextual bandits with resource constraints and poses combining provable regret bounds with computational efficiency as the main open question.",
+        "page": 15,
+        "paper": "badanidiyururcb",
+        "where": "Section 1, Theorem 1, p. 3, and Section 8, pp. 14–15"
+      },
+      {
+        "id": "FRL-721-E2",
+        "note": "Achieves oracle-efficient stochastic contextual bandits with knapsacks via an optimization oracle, leaving adversarial and best-of-both-worlds contextual BwK open.",
+        "page": 4,
+        "paper": "agrawalcbwk",
+        "where": "Section 1, p. 2, and Section 2, Theorems 1–2, p. 4"
+      },
+      {
+        "id": "FRL-721-E3",
+        "note": "Pins down the tight Θ(log T) adversarial BwK competitive ratio via LagrangeBwK and poses best-of-both-worlds and contextual extensions as open questions.",
+        "page": 36,
+        "paper": "immorlicaadvbwk",
+        "where": "Section 1, pp. 3–5, and Section 8, p. 36"
+      },
+      {
+        "id": "FRL-721-E4",
+        "note": "Gives the first best-of-both-worlds primal-dual BwK framework with competitive ratio T/B, which is constant only when B = Ω(T) and degrades polynomially for B = o(T).",
+        "page": 9,
+        "paper": "castiglionibobwbwk",
+        "where": "Section 1, p. 1, Lemma 4.3, p. 4, and Section 8.1, p. 9"
+      },
+      {
+        "id": "FRL-721-E5",
+        "note": "Interpolates between stochastic and adversarial BwK under approximate stationarity while highlighting the sharp gap when per-round budget ρ = B/T is small.",
+        "page": 3,
+        "paper": "fikiorisstatbwk",
+        "where": "Section 1, pp. 2–4"
+      },
+      {
+        "id": "FRL-721-E6",
+        "note": "Extends best-of-both-worlds BwK to replenishable resources under linear-budget scaling, leaving small-budget adversarial rates and negative-reward adversarial cases open.",
+        "page": 9,
+        "paper": "bernasconireplbwk",
+        "where": "Section 5, Corollary 5.6, p. 8, and Section 6, pp. 9–10"
+      }
+    ],
+    "related": [
+      "FRL-374",
+      "FRL-629",
+      "FRL-635",
+      "FRL-647",
+      "FRL-678"
+    ],
+    "revision": 1,
+    "setup": "In contextual Bandits with Knapsacks over T rounds with K arms, d resources with initial budgets B_1 = ... = B_d = B in [√T, T], and policy class Π ⊆ [K]^X, at round t context x_t arrives, the learner picks arm a_t, observes reward r_t(a_t) in [0, 1] and resource consumption c_t(a_t) in [0, 1]^d (or [−1, 1]^d when replenishable), and stops upon exhausting any budget. Let OPT_FD be the best fixed distribution over Π (or [K]) in hindsight.",
+    "status": "Open question",
+    "tex": "\\mathrm{Reg}_T^{\\mathrm{stoch}}=\\widetilde{O}\\!\\bigl(\\mathrm{OPT}\\sqrt{K/B}+\\sqrt{KT}\\bigr)\\quad\\wedge\\quad \\mathrm{CR}_T^{\\mathrm{adv}}=O\\!\\bigl(\\log(T/B)\\bigr)\\ \\text{for }B=o(T).",
+    "title": "Can a single best-of-both-worlds Bandits with Knapsacks algorithm attain O(log(T/B)) adversarial competitiveness when B = o(T), and does oracle-efficient best-of-both-worlds contextual BwK exist?",
+    "topic": "Exploration",
+    "where": "Section 1, pp. 2–4",
+    "year": 2023
+  },
+  "source_versions": {
+    "agrawalcbwk": "2015-06-10",
+    "badanidiyururcb": "2014-02-27",
+    "bernasconireplbwk": "2023-06-14",
+    "castiglionibobwbwk": "2022-02-28",
+    "fikiorisstatbwk": "2023-02-28",
+    "immorlicaadvbwk": "2018-11-28"
+  },
+  "sources": {
+    "agrawalcbwk": {
+      "authors": [
+        "Shipra Agrawal",
+        "Nikhil R. Devanur",
+        "Lihong Li"
+      ],
+      "edition": "arXiv 1506.03374v1",
+      "pages": 27,
+      "sha256": "ef3859c8a43b5de7094a68b54a0441150c5c7e60f70c533ae6b17b485c112375",
+      "title": "Contextual Bandits with Global Constraints and Objective",
+      "url": "https://arxiv.org/pdf/1506.03374v1",
+      "year": 2015
+    },
+    "badanidiyururcb": {
+      "authors": [
+        "Ashwinkumar Badanidiyuru",
+        "John Langford",
+        "Aleksandrs Slivkins"
+      ],
+      "edition": "arXiv 1402.6779v1",
+      "pages": 22,
+      "sha256": "6b505c5af92d9f17d53229bd54557d6c90b1f7cd4d8c24c0ac8ede4c4f41da6a",
+      "title": "Resourceful Contextual Bandits",
+      "url": "https://arxiv.org/pdf/1402.6779v1",
+      "year": 2014
+    },
+    "bernasconireplbwk": {
+      "authors": [
+        "Martino Bernasconi",
+        "Matteo Castiglioni",
+        "Andrea Celli",
+        "Federico Fusco"
+      ],
+      "edition": "arXiv 2306.08470v1",
+      "pages": 20,
+      "sha256": "674ed798c8a271d43cc5daa6ec67dc0715b88d759d1fd94d0ab0d8321061ffeb",
+      "title": "Bandits with Replenishable Knapsacks: the Best of both Worlds",
+      "url": "https://arxiv.org/pdf/2306.08470v1",
+      "year": 2023
+    },
+    "castiglionibobwbwk": {
+      "authors": [
+        "Matteo Castiglioni",
+        "Andrea Celli",
+        "Christian Kroer"
+      ],
+      "edition": "arXiv 2202.13710v1",
+      "pages": 18,
+      "sha256": "eb27ee35d4701c59538148ea8edd4891b9df5d3923ff7676b7037c474a0216ce",
+      "title": "Online Learning with Knapsacks: The Best of Both Worlds",
+      "url": "https://arxiv.org/pdf/2202.13710v1",
+      "year": 2022
+    },
+    "fikiorisstatbwk": {
+      "authors": [
+        "Giannis Fikioris",
+        "Éva Tardos"
+      ],
+      "edition": "arXiv 2302.14686v1",
+      "pages": 21,
+      "sha256": "7e0560e288fbbb115fe3f9c7ec7879a544fbb697f002056a05ad985e0117e394",
+      "title": "Approximately Stationary Bandits with Knapsacks",
+      "url": "https://arxiv.org/pdf/2302.14686v1",
+      "year": 2023
+    },
+    "immorlicaadvbwk": {
+      "authors": [
+        "Nicole Immorlica",
+        "Karthik A. Sankararaman",
+        "Robert Schapire",
+        "Aleksandrs Slivkins"
+      ],
+      "edition": "arXiv 1811.11881v1",
+      "pages": 45,
+      "sha256": "edd8365b1e582f8a633edb9fbd4f0e341fac3b1a5609a0a38755f6a15c57b859",
+      "title": "Adversarial Bandits with Knapsacks",
+      "url": "https://arxiv.org/pdf/1811.11881v1",
+      "year": 2018
+    }
+  }
+}

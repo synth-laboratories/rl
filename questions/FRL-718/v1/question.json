@@ -1,0 +1,163 @@
+{
+  "edition": "2026.30",
+  "posed": "2024-04-04",
+  "question": {
+    "boundary": "Generative-model or offline-dataset bounds, TV-ball online algorithms relying on vanishing minimal value, or small-radius uniformly ergodic average-reward bounds with a simulator do not resolve interactive online DR-RL.",
+    "id": "FRL-718",
+    "lead": "Without a generative model, interactive distributionally robust RL suffers exponential hardness in general due to support shift, with tight online bounds known only for TV balls under vanishing minimal value. Characterizing sharp online complexity for KL, χ2, and Wasserstein balls—and general-radius online average-reward DR-MDPs—remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mi>V</mi><mrow><mi>π</mi><mo separator=\"true\">,</mo><mi>ρ</mi></mrow></msup><mo>:</mo><mo>=</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi>P</mi><mo>∈</mo><msub><mi mathvariant=\"script\">U</mi><mi>ρ</mi></msub><mo stretchy=\"false\">(</mo><msup><mi>P</mi><mn>0</mn></msup><mo stretchy=\"false\">)</mo></mrow></munder><msubsup><mi>V</mi><mi>P</mi><mi>π</mi></msubsup><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msup><mi>K</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mi>S</mi><mo separator=\"true\">,</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>H</mi><mo separator=\"true\">,</mo><mi>ρ</mi><mo separator=\"true\">,</mo><mi>ε</mi><mo stretchy=\"false\">)</mo><mtext> for </mtext><mi>D</mi><mo>∈</mo><mo stretchy=\"false\">{</mo><mrow><mi mathvariant=\"normal\">K</mi><mi mathvariant=\"normal\">L</mi></mrow><mo separator=\"true\">,</mo><msup><mi>χ</mi><mn>2</mn></msup><mo separator=\"true\">,</mo><msub><mi>W</mi><mn>1</mn></msub><mo stretchy=\"false\">}</mo><mtext> and online DR-AMDP</mtext><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">V^{\\pi,\\rho}:=\\inf_{P\\in\\mathcal{U}_{\\rho}(P^0)} V_P^{\\pi},\\qquad K^*(S,A,H,\\rho,\\varepsilon)\\ \\text{for }D\\in\\{\\mathrm{KL},\\chi^2,W_1\\}\\text{ and online DR-AMDP}.</annotation></semantics></math>",
+    "meaning": "Without a generative model or vanishing-minimal-value assumption, what exact structural complexity parameter governs polynomial online sample complexity for KL, χ2, and Wasserstein-W1 episodic DR-MDPs, and what is the tight minimax dependence on (S, A, H, ρ, ε)? For average-reward DR-MDPs with arbitrary radius ρ and single-trajectory online interaction (beyond uniform ergodicity and small-radius restrictions), what is the sharp minimax sample complexity or regret?",
+    "page": 18,
+    "paper": "luinteractivedr",
+    "progress": [
+      {
+        "id": "FRL-718-E1",
+        "note": "Establishes near-optimal offline sample complexity for KL-regularized distributionally robust MDPs under robust single-policy concentrability.",
+        "page": 10,
+        "paper": "shiofflinedr",
+        "where": "Section 4, Theorems 1–2, pp. 10–11, and Section 6, p. 16"
+      },
+      {
+        "id": "FRL-718-E2",
+        "note": "Pins down sharp minimax sample complexity for TV and χ2 discounted DR-MDPs given a generative model, showing how robustness alters effective horizon scaling.",
+        "page": 10,
+        "paper": "shicuriousdr",
+        "where": "Section 1.1, p. 3, and Section 4, Theorems 1–4, pp. 9–12"
+      },
+      {
+        "id": "FRL-718-E3",
+        "note": "Analyzes online off-dynamics linear DR-MDPs under TV balls, leaving open whether an extra √d factor can be removed to match standard linear MDPs.",
+        "page": 8,
+        "paper": "liuoffdynamics",
+        "where": "Section 1, p. 2, Theorem 5.1, p. 6, and Sections 6–7, pp. 8–9"
+      },
+      {
+        "id": "FRL-718-E4",
+        "note": "Proves linear regret hardness in general interactive DR-RL via support shift, solves TV balls under vanishing minimal value, and leaves interactive KL and χ2 DR-MDPs open.",
+        "page": 18,
+        "paper": "luinteractivedr",
+        "where": "Section 1, p. 4, Section 4, p. 15, and Section 5, p. 18"
+      },
+      {
+        "id": "FRL-718-E5",
+        "note": "Obtains the first finite-sample Õ(S A t_mix^2 ε^(−2)) bound for average-reward DR-MDPs under a generative model, uniform ergodicity, and small radius, leaving general-radius and online settings open.",
+        "page": 11,
+        "paper": "chenavgdr",
+        "where": "Section 1, p. 3, Theorem 4.5, p. 9, and Section 6, p. 11"
+      },
+      {
+        "id": "FRL-718-E6",
+        "note": "Derives polynomial sample complexity for s- and non-rectangular discounted and average-reward RMDPs with general parameterization, leaving sharp information-theoretic lower bounds open.",
+        "page": 30,
+        "paper": "satheeshnonrect",
+        "where": "Section 7, Theorem 7.1 & Corollary 7.2, p. 8, and Appendix, p. 30"
+      }
+    ],
+    "related": [
+      "FRL-281",
+      "FRL-282",
+      "FRL-458",
+      "FRL-711",
+      "FRL-715"
+    ],
+    "revision": 1,
+    "setup": "Let M_0 = (S, A, P^0, r) be an unknown finite nominal MDP (episodic horizon H or infinite-horizon average-reward) with (s, a)-rectangular divergence ball U_ρ(P^0) = ∏_{(s,a)} {P_{s,a} in Δ(S) : D(P_{s,a} ‖ P^0_{s,a}) ≤ ρ} for D in {KL, χ^2, TV, W_1}. The learner interacts online solely with the nominal MDP P^0 (no generative oracle) to find an ε-optimal policy maximizing inf_{P in U_ρ(P^0)} V_P^π.",
+    "status": "Open question",
+    "tex": "V^{\\pi,\\rho}:=\\inf_{P\\in\\mathcal{U}_{\\rho}(P^0)} V_P^{\\pi},\\qquad K^*(S,A,H,\\rho,\\varepsilon)\\ \\text{for }D\\in\\{\\mathrm{KL},\\chi^2,W_1\\}\\text{ and online DR-AMDP}.",
+    "title": "What is the sharp minimax sample complexity of online interactive KL, χ2, and Wasserstein distributionally robust MDPs without vanishing-minimal-value, generative-model, or small-radius assumptions?",
+    "topic": "Exploration",
+    "where": "Section 1, p. 4, Section 4, p. 15, and Section 5, p. 18",
+    "year": 2024
+  },
+  "source_versions": {
+    "chenavgdr": "2025-05-15",
+    "liuoffdynamics": "2024-02-23",
+    "luinteractivedr": "2024-04-04",
+    "satheeshnonrect": "2026-02-11",
+    "shicuriousdr": "2023-05-26",
+    "shiofflinedr": "2022-08-11"
+  },
+  "sources": {
+    "chenavgdr": {
+      "authors": [
+        "Zijun Chen",
+        "Shengbo Wang",
+        "Nian Si"
+      ],
+      "edition": "arXiv 2505.10007v1",
+      "pages": 57,
+      "sha256": "fc5d0a9d6038f5b68de3e382a971f45768afc2121e3b9a1ab98b683993bf6b16",
+      "title": "Sample Complexity of Distributionally Robust Average-Reward Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2505.10007v1",
+      "year": 2025
+    },
+    "liuoffdynamics": {
+      "authors": [
+        "Zhishuai Liu",
+        "Pan Xu"
+      ],
+      "edition": "arXiv 2402.15399v1",
+      "pages": 30,
+      "sha256": "d3aebe022f92f0f60d7bc2981beea98acb0b125db98ce8ef812abc3ceefcae8f",
+      "title": "Distributionally Robust Off-Dynamics Reinforcement Learning: Provable Efficiency with Linear Function Approximation",
+      "url": "https://arxiv.org/pdf/2402.15399v1",
+      "year": 2024
+    },
+    "luinteractivedr": {
+      "authors": [
+        "Miao Lu",
+        "Han Zhong",
+        "Tong Zhang",
+        "Jose Blanchet"
+      ],
+      "edition": "arXiv 2404.03578v1",
+      "pages": 46,
+      "sha256": "fd8f2ef01d8cfe1ea0d284c2254b4524883ce3af57d2bef15e0a59d211c83208",
+      "title": "Distributionally Robust Reinforcement Learning with Interactive Data Collection: Fundamental Hardness and Near-Optimal Algorithm",
+      "url": "https://arxiv.org/pdf/2404.03578v1",
+      "year": 2024
+    },
+    "satheeshnonrect": {
+      "authors": [
+        "Anirudh Satheesh",
+        "Ziyi Chen",
+        "Furong Huang",
+        "Heng Huang"
+      ],
+      "edition": "arXiv 2602.11387v1",
+      "pages": 30,
+      "sha256": "2e358786581776903b7198f8ac9b60e819ab51b2813659a7a3567dc46e9ed858",
+      "title": "Provably Efficient Algorithms for S- and Non-Rectangular Robust MDPs with General Parameterization",
+      "url": "https://arxiv.org/pdf/2602.11387v1",
+      "year": 2026
+    },
+    "shicuriousdr": {
+      "authors": [
+        "Laixi Shi",
+        "Gen Li",
+        "Yuting Wei",
+        "Yuxin Chen",
+        "Matthieu Geist",
+        "Yuejie Chi"
+      ],
+      "edition": "arXiv 2305.16589v1",
+      "pages": 63,
+      "sha256": "828675468a289d16269480b8692a4b558d4ac713534559a145cda3fb33b9c0ff",
+      "title": "The Curious Price of Distributional Robustness in Reinforcement Learning with a Generative Model",
+      "url": "https://arxiv.org/pdf/2305.16589v1",
+      "year": 2023
+    },
+    "shiofflinedr": {
+      "authors": [
+        "Laixi Shi",
+        "Yuejie Chi"
+      ],
+      "edition": "arXiv 2208.05767v1",
+      "pages": 36,
+      "sha256": "ba4e2dd6089fc8778349bd0eccb080072081b25dded5174daf87676fe7158229",
+      "title": "Distributionally Robust Model-Based Offline Reinforcement Learning with Near-Optimal Sample Complexity",
+      "url": "https://arxiv.org/pdf/2208.05767v1",
+      "year": 2022
+    }
+  }
+}

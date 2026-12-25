@@ -1,0 +1,154 @@
+{
+  "edition": "2026.30",
+  "posed": "2025-02-06",
+  "question": {
+    "boundary": "Full-information approachability algorithms, specialized regret-orthant reductions, approximation-oracle guarantees restricted to downward-closed monotone sets, or known-transition absorbing games do not resolve these questions.",
+    "id": "FRL-716",
+    "lead": "Full-information Blackwell approachability attains optimal O(T^(−1/2)) rates adaptively, yet under bandit vector feedback general algorithms stall at O(T^(−1/3)) without a geometric characterization of when Õ(T^(−1/2)) holds. Likewise, approximation-oracle approachability is solved only under monotone downward-closed targets, leaving general convex targets and unknown-dynamics Markov games open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mrow><mi mathvariant=\"normal\">d</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">t</mi></mrow><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mfrac><mn>1</mn><mi>T</mi></mfrac><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><mi>u</mi><mo stretchy=\"false\">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo separator=\"true\">,</mo><msub><mi>y</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mtext> </mtext><mi>S</mi><mo fence=\"true\">)</mo></mrow><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><msup><mi>T</mi><mrow><mo>−</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mo stretchy=\"false\">)</mo><mtext> vs. </mtext><mi mathvariant=\"normal\">Θ</mi><mo stretchy=\"false\">(</mo><msup><mi>T</mi><mrow><mo>−</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>3</mn></mrow></msup><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msup><mi>S</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mo>⊇</mo><mi>S</mi><mtext> for non-monotone </mtext><mi>S</mi><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathrm{dist}\\!\\left(\\frac{1}{T}\\sum_{t=1}^T u(x_t,y_t),\\ S\\right)=\\widetilde{O}(T^{-1/2})\\ \\text{vs.}\\ \\Theta(T^{-1/3}),\\qquad S&#x27;\\supseteq S\\text{ for non-monotone }S.</annotation></semantics></math>",
+    "meaning": "Under bandit vector feedback with unknown payoff map u, what necessary and sufficient geometric and observability conditions on (u, S) separate Õ(T^(−1/2)) from Θ(T^(−1/3)) approachability rates, and what is the sharp scaling in d and |X|? Given only an α_X-approximation oracle over X without monotone preferences, what is the tightest enlargement S' of a general convex target S approachable at rate O(T^(−1/2))?",
+    "page": 6,
+    "paper": "garberapproxapp",
+    "progress": [
+      {
+        "id": "FRL-716-E1",
+        "note": "Characterizes approachability under partial monitoring via set-valued payoff ambiguity and attains O(T^(−1/3)) convergence rates without sharp geometric separation from T^(−1/2).",
+        "page": 8,
+        "paper": "mannorpmapp",
+        "where": "Section 3, Theorem 9, p. 8, and Section 4, Theorem 13, p. 10"
+      },
+      {
+        "id": "FRL-716-E2",
+        "note": "Establishes approachability in unknown games under bandit vector feedback at rate O(T^(−1/3)), leaving exact conditions for Õ(T^(−1/2)) rates open.",
+        "page": 8,
+        "paper": "mannorunkapp",
+        "where": "Section 4, Theorem 9 & Discussion, pp. 8–9"
+      },
+      {
+        "id": "FRL-716-E3",
+        "note": "Introduces refined O(T^(−1/2)) full-information approachability algorithms with applications to global-cost regret minimization.",
+        "page": 9,
+        "paper": "kwonrefinedapp",
+        "where": "Section 4, Theorems 4.1–4.2, pp. 9–10"
+      },
+      {
+        "id": "FRL-716-E4",
+        "note": "Extends approachability to time-dependent outcome functions and applies it to absorbing games with known dynamics, leaving unknown-transition vector Markov games open.",
+        "page": 11,
+        "paper": "kwontimeapp",
+        "where": "Section 3, Theorem 3.1, p. 5, Section 4, Theorem 4.5, p. 11, and Section 5, p. 12"
+      },
+      {
+        "id": "FRL-716-E5",
+        "note": "Proves O(T^(−1/2)) approachability to downward-closed scaled targets using approximation oracles under monotone preferences, leaving general non-monotone convex targets open.",
+        "page": 6,
+        "paper": "garberapproxapp",
+        "where": "Section 1, pp. 1–3, and Section 3, Theorem 2, p. 6"
+      },
+      {
+        "id": "FRL-716-E6",
+        "note": "Unifies parameter-free adaptive Blackwell-like algorithms under full vector feedback, highlighting open extensions beyond exact full-information oracles.",
+        "page": 33,
+        "paper": "kwonadaptiveapp",
+        "where": "Section 4, Theorem 4.6, p. 13, and Section 12, p. 33"
+      }
+    ],
+    "related": [
+      "FRL-466",
+      "FRL-607",
+      "FRL-608",
+      "FRL-623",
+      "FRL-719"
+    ],
+    "revision": 1,
+    "setup": "Consider a repeated vector-valued game with player action set X, adversary set Y, bounded bilinear vector payoff u : X × Y → ℝ^d, and closed convex approachable target S ⊂ ℝ^d. Under bandit vector feedback, u is unknown and the player observes only u(x_t, y_t). Under approximation-oracle access, the player accesses X only via an α_X-approximate linear optimization oracle without assuming monotone preferences or downward-closed targets.",
+    "status": "Open question",
+    "tex": "\\mathrm{dist}\\!\\left(\\frac{1}{T}\\sum_{t=1}^T u(x_t,y_t),\\ S\\right)=\\widetilde{O}(T^{-1/2})\\ \\text{vs.}\\ \\Theta(T^{-1/3}),\\qquad S'\\supseteq S\\text{ for non-monotone }S.",
+    "title": "What geometric conditions separate T^(−1/2) from T^(−1/3) rates in bandit-feedback Blackwell approachability, and what tight enlargement is achievable with non-monotone approximation oracles?",
+    "topic": "Exploration",
+    "where": "Section 1, pp. 1–3, and Section 3, Theorem 2, p. 6",
+    "year": 2025
+  },
+  "source_versions": {
+    "garberapproxapp": "2025-02-06",
+    "kwonadaptiveapp": "2026-11-11",
+    "kwonrefinedapp": "2020-09-08",
+    "kwontimeapp": "2023-03-09",
+    "mannorpmapp": "2011-05-25",
+    "mannorunkapp": "2014-02-10"
+  },
+  "sources": {
+    "garberapproxapp": {
+      "authors": [
+        "Dan Garber",
+        "Mhna Massalha"
+      ],
+      "edition": "arXiv 2502.03919v1",
+      "pages": 24,
+      "sha256": "34db7ef9fee0862280473c8ba5b5783e8d489ae5627a763acf8d375e19dcb828",
+      "title": "Blackwell's Approachability with Approximation Algorithms",
+      "url": "https://arxiv.org/pdf/2502.03919v1",
+      "year": 2025
+    },
+    "kwonadaptiveapp": {
+      "authors": [
+        "Joon Kwon"
+      ],
+      "edition": "arXiv 2612.35471v1",
+      "pages": 56,
+      "sha256": "fe1ff4588fd4b1854db73523caad611e739f7a8b8505c6a55dcf8a57ebf4cc9a",
+      "title": "A general class of adaptive algorithms for approachability, regret and optimization",
+      "url": "https://arxiv.org/pdf/2612.35471v1",
+      "year": 2026
+    },
+    "kwonrefinedapp": {
+      "authors": [
+        "Joon Kwon"
+      ],
+      "edition": "arXiv 2009.03831v1",
+      "pages": 28,
+      "sha256": "3ea81b97563ee433a235447005e2f264c277f52834fb95d259061ec47260d431",
+      "title": "Refined approachability algorithms and application to regret minimization with global costs",
+      "url": "https://arxiv.org/pdf/2009.03831v1",
+      "year": 2020
+    },
+    "kwontimeapp": {
+      "authors": [
+        "Joon Kwon",
+        "Bruno Ziliotto"
+      ],
+      "edition": "arXiv 2303.04956v1",
+      "pages": 16,
+      "sha256": "17a4c5007c6d51f3168aa44af7721b39237e289b4d15296a309af91786d8730c",
+      "title": "Blackwell's Approachability with Time-Dependent Outcome Functions and Dot Products. Application to the Big Match.",
+      "url": "https://arxiv.org/pdf/2303.04956v1",
+      "year": 2023
+    },
+    "mannorpmapp": {
+      "authors": [
+        "Shie Mannor",
+        "Vianney Perchet",
+        "Gilles Stoltz"
+      ],
+      "edition": "arXiv 1105.4995v1",
+      "pages": 21,
+      "sha256": "cf448627e3bbcac310aac2b1b92e262141ae5ffb2b2e8500fbec533ce1a05390",
+      "title": "Robust approachability and regret minimization in games with partial monitoring",
+      "url": "https://arxiv.org/pdf/1105.4995v1",
+      "year": 2011
+    },
+    "mannorunkapp": {
+      "authors": [
+        "Shie Mannor",
+        "Vianney Perchet",
+        "Gilles Stoltz"
+      ],
+      "edition": "arXiv 1402.2043v1",
+      "pages": 30,
+      "sha256": "3285a475da3c0e07882aa77704d611b3d0eb80c8ad8012fa6621ddeadb5293bc",
+      "title": "Approachability in unknown games: Online learning meets multi-objective optimization",
+      "url": "https://arxiv.org/pdf/1402.2043v1",
+      "year": 2014
+    }
+  }
+}

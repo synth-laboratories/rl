@@ -1,0 +1,160 @@
+{
+  "edition": "2026.30",
+  "posed": "2026-10-23",
+  "question": {
+    "boundary": "Exponential-time functional Steiner point evaluations, polynomial-time O(d) algorithms restricted to Euclidean ℓ2, or dimension-free SOCO guarantees assuming strong convexity or λ-quadratic growth do not resolve these gaps.",
+    "id": "FRL-713",
+    "lead": "Recent breakthroughs settled the information-theoretic competitive ratio of general convex body chasing at Θ(d) in every ℓp norm and pinned dimension-free smoothed online convex optimization under λ-quadratic growth. Polynomial-time O(d)-competitive general-norm chasing, removing √log d in nested Euclidean chasing, and non-quadratic-growth SOCO remain open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msubsup><mrow><mi mathvariant=\"normal\">C</mi><mi mathvariant=\"normal\">R</mi></mrow><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mrow><mi mathvariant=\"normal\">∥</mi><mo>⋅</mo><mi mathvariant=\"normal\">∥</mi></mrow></msubsup><mo stretchy=\"false\">(</mo><mi>d</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>O</mi><mo stretchy=\"false\">(</mo><mi>d</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi mathvariant=\"normal\">Ω</mi><mo stretchy=\"false\">(</mo><msqrt><mi>d</mi></msqrt><mo stretchy=\"false\">)</mo><mo>≤</mo><msubsup><mrow><mi mathvariant=\"normal\">C</mi><mi mathvariant=\"normal\">R</mi></mrow><mrow><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">d</mi></mrow><msub><mi mathvariant=\"normal\">ℓ</mi><mn>2</mn></msub></msubsup><mo stretchy=\"false\">(</mo><mi>d</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>O</mi><mtext> ⁣</mtext><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msqrt><mrow><mi>d</mi><mi>log</mi><mo>⁡</mo><mi>d</mi></mrow></msqrt><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mrow><mi mathvariant=\"normal\">C</mi><mi mathvariant=\"normal\">R</mi></mrow><mrow><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">O</mi><mi mathvariant=\"normal\">C</mi><mi mathvariant=\"normal\">O</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>λ</mi><mo separator=\"true\">,</mo><mi>p</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathrm{CR}_{\\mathrm{poly}}^{\\|\\cdot\\|}(d)=O(d),\\qquad \\Omega(\\sqrt{d})\\le \\mathrm{CR}_{\\mathrm{nested}}^{\\ell_2}(d)\\le O\\!\\bigl(\\sqrt{d\\log d}\\bigr),\\qquad \\mathrm{CR}_{\\mathrm{SOCO}}(d,\\lambda,p).</annotation></semantics></math>",
+    "meaning": "Does there exist a poly(d, T)-time algorithm achieving O(d) competitiveness for general CBC and CFC in every normed space (ℝ^d, ‖·‖)? In nested Euclidean CBC, is the optimal competitive ratio Θ(√d) or Θ(√(d log d))? In SOCO with p-th order Hölderian growth for p strictly above 2 or smooth convex costs without quadratic growth, what is the sharp dependence on d, λ, and p?",
+    "page": 2,
+    "paper": "christiansoncbc",
+    "progress": [
+      {
+        "id": "FRL-713-E1",
+        "note": "Proves O(√(d log d)) competitiveness for nested Euclidean convex body chasing via the Steiner point against an Ω(√d) lower bound, leaving the √log d gap open.",
+        "page": 5,
+        "paper": "bubecknestedcbc",
+        "where": "Section 2, Theorem 2.1, p. 3, and Section 3, Theorem 3.3, p. 5"
+      },
+      {
+        "id": "FRL-713-E2",
+        "note": "Constructs an efficient O(min{d, √(d log T)})-competitive algorithm for general convex body chasing restricted to the Euclidean ℓ2 norm.",
+        "page": 1,
+        "paper": "arguecbc",
+        "where": "Abstract & Section 1, pp. 1–2"
+      },
+      {
+        "id": "FRL-713-E3",
+        "note": "Establishes an information-theoretic (d + 1)-competitive algorithm in arbitrary norms via the functional Steiner point, requiring high-dimensional integration without polynomial per-step runtime.",
+        "page": 6,
+        "paper": "sellkecbc",
+        "where": "Section 4, Theorem 4.1, p. 6"
+      },
+      {
+        "id": "FRL-713-E4",
+        "note": "Unifies competitive ratio, dynamic regret with switching costs, and best-of-both-worlds guarantees for α-polyhedral and λ-quadratic-growth SOCO while leaving non-convex and weaker-growth regimes open.",
+        "page": 36,
+        "paper": "zhangsoco",
+        "where": "Section 3, Theorems 1–4, pp. 10–12, and Section 7, p. 36"
+      },
+      {
+        "id": "FRL-713-E5",
+        "note": "Proves an Ω(d) lower bound for general convex body chasing in every ℓp norm with p in [1, ∞), matching Sellke's O(d) bound and isolating polynomial-time general-norm chasing.",
+        "page": 2,
+        "paper": "christiansoncbc",
+        "where": "Section 1, Theorem 1, p. 2, and Section 4, p. 12"
+      },
+      {
+        "id": "FRL-713-E6",
+        "note": "Resolves optimal dimension-free competitive ratios for chasing convex functions with λ-quadratic growth via Clipped Proximal Descent and R-OBD, leaving weaker non-quadratic growth open.",
+        "page": 3,
+        "paper": "hequadgrowth",
+        "where": "Section 1.1, Theorems 1–2 & Corollary 3, pp. 3–4"
+      }
+    ],
+    "related": [
+      "FRL-604",
+      "FRL-625",
+      "FRL-695",
+      "FRL-709",
+      "FRL-710"
+    ],
+    "revision": 1,
+    "setup": "Fix a norm ‖·‖ on ℝ^d and starting point x_0 in ℝ^d. In convex body chasing (CBC), closed convex sets K_1, ..., K_T ⊆ ℝ^d arrive online via separation oracles and the learner picks x_t in K_t paying ‖x_t − x_{t-1}‖; in nested CBC, K_1 ⊇ ... ⊇ K_T. In convex function chasing / SOCO, nonnegative convex hitting costs f_t arrive online and the learner pays f_t(x_t) + ‖x_t − x_{t-1}‖, possibly under p-th order Hölderian growth f_t(x) − f_t(v_t) ≥ (λ/p) ‖x − v_t‖_2^p for p strictly exceeding 2.",
+    "status": "Open question",
+    "tex": "\\mathrm{CR}_{\\mathrm{poly}}^{\\|\\cdot\\|}(d)=O(d),\\qquad \\Omega(\\sqrt{d})\\le \\mathrm{CR}_{\\mathrm{nested}}^{\\ell_2}(d)\\le O\\!\\bigl(\\sqrt{d\\log d}\\bigr),\\qquad \\mathrm{CR}_{\\mathrm{SOCO}}(d,\\lambda,p).",
+    "title": "Does general-norm convex body chasing admit a poly(d, T)-time O(d)-competitive algorithm, can nested Euclidean chasing drop √log d, and what is the sharp rate for non-quadratic-growth SOCO?",
+    "topic": "Optimization",
+    "where": "Section 1, Theorem 1, p. 2, and Section 4, p. 12",
+    "year": 2026
+  },
+  "source_versions": {
+    "arguecbc": "2019-05-28",
+    "bubecknestedcbc": "2018-11-02",
+    "christiansoncbc": "2026-10-23",
+    "hequadgrowth": "2026-11-05",
+    "sellkecbc": "2019-05-28",
+    "zhangsoco": "2026-10-17"
+  },
+  "sources": {
+    "arguecbc": {
+      "authors": [
+        "C.J. Argue",
+        "Anupam Gupta",
+        "Guru Guruganesh",
+        "Ziye Tang"
+      ],
+      "edition": "arXiv 1905.11877v1",
+      "pages": 5,
+      "sha256": "9b8778fa3c9143e08039e5737ff48eea12908a1752bf68fa988aeb1e6f720e77",
+      "title": "Chasing Convex Bodies with Linear Competitive Ratio",
+      "url": "https://arxiv.org/pdf/1905.11877v1",
+      "year": 2019
+    },
+    "bubecknestedcbc": {
+      "authors": [
+        "Sébastien Bubeck",
+        "Yin Tat Lee",
+        "Yuanzhi Li",
+        "Mark Sellke"
+      ],
+      "edition": "arXiv 1811.00999v1",
+      "pages": 19,
+      "sha256": "c180b2d80826233ac5f7898ca62a8b629e81db2c364bcdf0a23e5383581bb3f1",
+      "title": "Chasing Nested Convex Bodies Nearly Optimally",
+      "url": "https://arxiv.org/pdf/1811.00999v1",
+      "year": 2018
+    },
+    "christiansoncbc": {
+      "authors": [
+        "Nicolas Christianson"
+      ],
+      "edition": "arXiv 2610.32670v1",
+      "pages": 14,
+      "sha256": "6155f778b5109c530f39ae419498576cc578cebe72f2ceb5fb423e14fd7d67ad",
+      "title": "A Linear Lower Bound for Convex Body Chasing in Every ℓp Norm",
+      "url": "https://arxiv.org/pdf/2610.32670v1",
+      "year": 2026
+    },
+    "hequadgrowth": {
+      "authors": [
+        "Linzhe He",
+        "Sifan Yang",
+        "Wei Jiang",
+        "Lijun Zhang"
+      ],
+      "edition": "arXiv 2611.08078v1",
+      "pages": 35,
+      "sha256": "f6917527dce7669c7793dd4de340d33fab7903492b4e3753dc6c870ca74603c6",
+      "title": "Optimal Competitive Ratios for Chasing Convex Functions with Quadratic Growth",
+      "url": "https://arxiv.org/pdf/2611.08078v1",
+      "year": 2026
+    },
+    "sellkecbc": {
+      "authors": [
+        "Mark Sellke"
+      ],
+      "edition": "arXiv 1905.11968v1",
+      "pages": 11,
+      "sha256": "42cfe0bac2833b5dda6811ad97f7633bb64fd75b90fec65b7d5b253c4c89abca",
+      "title": "Chasing Convex Bodies Optimally",
+      "url": "https://arxiv.org/pdf/1905.11968v1",
+      "year": 2019
+    },
+    "zhangsoco": {
+      "authors": [
+        "Lijun Zhang",
+        "Linzhe He",
+        "Wei Jiang",
+        "Shiyin Lu"
+      ],
+      "edition": "arXiv 2610.24370v1",
+      "pages": 53,
+      "sha256": "a71db0c4242c1d79ea6f0604c190f44aa438501357c5dd9bdc529f6cd269c4c9",
+      "title": "Revisiting Smoothed Online Learning: Competitive Ratio, Dynamic Regret with Switching Cost, and Best of Both Worlds",
+      "url": "https://arxiv.org/pdf/2610.24370v1",
+      "year": 2026
+    }
+  }
+}

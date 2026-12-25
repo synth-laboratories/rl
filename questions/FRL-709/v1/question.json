@@ -1,0 +1,97 @@
+{
+  "edition": "2026.30",
+  "posed": "2025-07-16",
+  "question": {
+    "boundary": "Constant-competitive algorithms restricted to k = 2 servers, resource-augmentation bounds giving the online algorithm extra servers or reduced weights, or competitive ratios growing with |M| or the maximum weight ratio do not resolve the problem.",
+    "id": "FRL-709",
+    "lead": "With unweighted deterministic and randomized k-server now resolved, weighted k-server stands as the flagship unsolved online metric problem. On general metrics for k ≥ 3 no f(k)-competitive algorithm is known at all, and on uniform metrics the randomized competitive ratio still spans Ω(2^k) to exp(O(k^2)).",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">Ω</mi><mo stretchy=\"false\">(</mo><msup><mn>2</mn><mi>k</mi></msup><mo stretchy=\"false\">)</mo><mtext> </mtext><mo>≤</mo><mtext> </mtext><msubsup><mi>c</mi><mrow><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">d</mi></mrow><mrow><mi mathvariant=\"normal\">u</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">f</mi></mrow></msubsup><mo stretchy=\"false\">(</mo><mi>k</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><mo>≤</mo><mtext> </mtext><mi>exp</mi><mo>⁡</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi>O</mi><mo stretchy=\"false\">(</mo><msup><mi>k</mi><mn>2</mn></msup><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msup><mi>c</mi><mrow><mi mathvariant=\"normal\">g</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">n</mi></mrow></msup><mo stretchy=\"false\">(</mo><mi>k</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><mo>≤</mo><mtext> </mtext><mi>f</mi><mo stretchy=\"false\">(</mo><mi>k</mi><mo stretchy=\"false\">)</mo><mtext> for </mtext><mi>k</mi><mo>≥</mo><mn>3.</mn></mrow><annotation encoding=\"application/x-tex\">\\Omega(2^k)\\ \\le\\ c_{\\mathrm{rand}}^{\\mathrm{unif}}(k)\\ \\le\\ \\exp\\bigl(O(k^2)\\bigr),\\qquad c^{\\mathrm{gen}}(k)\\ \\le\\ f(k)\\text{ for }k\\ge 3.</annotation></semantics></math>",
+    "meaning": "For every integer k ≥ 3, does there exist any finite function f(k) independent of |M| and weight ratios such that weighted k-server admits an f(k)-competitive deterministic or randomized algorithm on every metric space (or even on trees and the line)? On uniform metrics, is the optimal randomized competitive ratio 2^(Θ(k)) or 2^(ω(k)), closing Ω(2^k) against exp(O(k^2))?",
+    "page": 13,
+    "paper": "bijoywks",
+    "progress": [
+      {
+        "id": "FRL-709-E1",
+        "note": "Proves a doubly exponential 2^(2^(k-O(1))) lower bound for deterministic weighted k-server on uniform metrics matching upper bounds, while highlighting general metrics for k at least 3 as a major open problem.",
+        "page": 6,
+        "paper": "bansalwks",
+        "where": "Section 1, p. 6, Theorem 3.5, p. 12, and Section 7, p. 31"
+      },
+      {
+        "id": "FRL-709-E2",
+        "note": "Introduces the WkS-SPC and WkS-RSP decomposition on uniform metrics, proves an Ω(2^k) randomized lower bound with an exp(O(k^2)) algorithm for one relaxation, and leaves closing the exponential gap open.",
+        "page": 13,
+        "paper": "ayyadevarawks",
+        "where": "Section 1, Theorems 1–3, pp. 3–4, and Section 5, p. 13"
+      },
+      {
+        "id": "FRL-709-E3",
+        "note": "Breaks the doubly exponential barrier on uniform metrics with an exp(O(k^2))-competitive randomized algorithm, leaving the gap to Ω(2^k) and general metric spaces for k at least 3 open.",
+        "page": 13,
+        "paper": "bijoywks",
+        "where": "Section 1, Theorem 1, p. 3, and Section 7, p. 13"
+      }
+    ],
+    "related": [
+      "FRL-324",
+      "FRL-652",
+      "FRL-672",
+      "FRL-710",
+      "FRL-713"
+    ],
+    "revision": 1,
+    "setup": "Let (M, d) be a metric space and let k ≥ 2 servers have positive weights w_1, ..., w_k strictly above 0, starting at s_1^(0), ..., s_k^(0) in M. At each step t = 1, ..., T, an adversary requests a point r_t in M and the online algorithm moves some server j_t in {1, ..., k} to r_t at cost w_{j_t} d(s_{j_t}^(t-1), r_t). An algorithm is c-competitive against an oblivious adversary if its expected total cost is at most c OPT(σ) + b for every request sequence σ, with additive constant b independent of σ.",
+    "status": "Open question",
+    "tex": "\\Omega(2^k)\\ \\le\\ c_{\\mathrm{rand}}^{\\mathrm{unif}}(k)\\ \\le\\ \\exp\\bigl(O(k^2)\\bigr),\\qquad c^{\\mathrm{gen}}(k)\\ \\le\\ f(k)\\text{ for }k\\ge 3.",
+    "title": "Does the weighted k-server problem admit an f(k)-competitive algorithm on general metric spaces for k ≥ 3, and what is the exact randomized exponential rate on uniform metrics?",
+    "topic": "Planning",
+    "where": "Section 1, p. 3, and Section 7, p. 13",
+    "year": 2025
+  },
+  "source_versions": {
+    "ayyadevarawks": "2024-10-09",
+    "bansalwks": "2017-04-11",
+    "bijoywks": "2025-07-16"
+  },
+  "sources": {
+    "ayyadevarawks": {
+      "authors": [
+        "Nikhil Ayyadevara",
+        "Ashish Chiplunkar",
+        "Amatya Sharma"
+      ],
+      "edition": "arXiv 2410.06485v1",
+      "pages": 17,
+      "sha256": "ef36978f840ce8351a185891f52523b5e56d3f2965cc14d24e9489c2de5ca573",
+      "title": "A Decomposition Approach to the Weighted k-server Problem",
+      "url": "https://arxiv.org/pdf/2410.06485v1",
+      "year": 2024
+    },
+    "bansalwks": {
+      "authors": [
+        "Nikhil Bansal",
+        "Marek Eliáš",
+        "Grigorios Koumoutsos"
+      ],
+      "edition": "arXiv 1704.03318v1",
+      "pages": 36,
+      "sha256": "e9fe921fac90098d1efed99ddbdfab48984f6aa9be129ce224dc728067ab4433",
+      "title": "Weighted k-Server Bounds via Combinatorial Dichotomies",
+      "url": "https://arxiv.org/pdf/1704.03318v1",
+      "year": 2017
+    },
+    "bijoywks": {
+      "authors": [
+        "Adithya Bijoy",
+        "Ankit Mondal",
+        "Ashish Chiplunkar"
+      ],
+      "edition": "arXiv 2507.12130v1",
+      "pages": 25,
+      "sha256": "47ec35c86c92ea0e4bae771aad32ffd43a870b7074762b8f0504df67c62e7682",
+      "title": "Weighted k-Server Admits an Exponentially Competitive Algorithm",
+      "url": "https://arxiv.org/pdf/2507.12130v1",
+      "year": 2025
+    }
+  }
+}

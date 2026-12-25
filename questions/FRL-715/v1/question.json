@@ -1,0 +1,124 @@
+{
+  "edition": "2026.30",
+  "posed": "2023-04-24",
+  "question": {
+    "boundary": "Iterated or dynamic risk objectives that restore Bellman recursions, Value-at-Risk (VaR) decompositions, or tabular online algorithms that bypass function approximation do not resolve static CVaR/EVaR planning or linear-MDP learning.",
+    "id": "FRL-715",
+    "lead": "Standard risk-level augmented dynamic programming decompositions were proved inherently suboptimal for static CVaR and EVaR MDPs regardless of discretization resolution. The exact planning complexity for history-dependent and stationary Markovian policies—and polynomial-time √(K/τ) online static-CVaR RL in linear MDPs—remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mrow><mi mathvariant=\"normal\">C</mi><mi mathvariant=\"normal\">V</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">R</mi></mrow><mi>τ</mi></msub><mo stretchy=\"false\">(</mo><mi>Z</mi><mo stretchy=\"false\">(</mo><mi>π</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo>=</mo><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>q</mi><mo>∈</mo><mi mathvariant=\"double-struck\">R</mi></mrow></munder><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">{</mo><mi>q</mi><mo>−</mo><mfrac><mn>1</mn><mi>τ</mi></mfrac><mi mathvariant=\"double-struck\">E</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">[</mo><mo stretchy=\"false\">(</mo><mi>q</mi><mo>−</mo><mi>Z</mi><mo stretchy=\"false\">(</mo><mi>π</mi><mo stretchy=\"false\">)</mo><msub><mo stretchy=\"false\">)</mo><mo lspace=\"0em\" rspace=\"0em\">+</mo></msub><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">]</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">}</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msubsup><mi>R</mi><mi>K</mi><mrow><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">n</mi></mrow></msubsup><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">(</mo><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>H</mi><mo stretchy=\"false\">)</mo><msqrt><mrow><mi>K</mi><mi mathvariant=\"normal\">/</mi><mi>τ</mi></mrow></msqrt><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathrm{CVaR}_{\\tau}(Z(\\pi))=\\sup_{q\\in\\mathbb{R}}\\Bigl\\{q-\\frac{1}{\\tau}\\mathbb{E}\\bigl[(q-Z(\\pi))_{+}\\bigr]\\Bigr\\},\\qquad R_K^{\\mathrm{lin}}=\\widetilde{O}\\!\\Bigl(\\mathrm{poly}(d,H)\\sqrt{K/\\tau}\\Bigr).</annotation></semantics></math>",
+    "meaning": "For finite-horizon and discounted MDPs with rational data, what is the exact complexity (FPTAS/P versus strongly NP-hard or PSPACE-hard) of computing an ε-optimal policy in Π_HD and an optimal stationary Markovian policy in Π_SM for static CVaR_τ and EVaR_τ? In d-dimensional episodic linear MDPs, can a polynomial-time online algorithm achieve Õ(poly(d, H) √(K/τ)) static-CVaR regret without intractable global distribution-estimation oracles?",
+    "page": 4,
+    "paper": "haustaticrisk",
+    "progress": [
+      {
+        "id": "FRL-715-E1",
+        "note": "Proposes the risk-level augmented dynamic programming formulation for static CVaR MDPs and establishes the robustness duality interpretation of CVaR.",
+        "page": 7,
+        "paper": "chowcvarmdp",
+        "where": "Section 3, Theorem 2, p. 6, and Section 4, Theorems 4–5, p. 7"
+      },
+      {
+        "id": "FRL-715-E2",
+        "note": "Derives near-optimal regret and sample complexity for tractable iterated CVaR and worst-path RL, contrasting dynamic risk measures against non-Markovian static CVaR.",
+        "page": 6,
+        "paper": "duiteratedcvar",
+        "where": "Section 4, Theorems 1–2, pp. 6–7, and Section 7, p. 10"
+      },
+      {
+        "id": "FRL-715-E3",
+        "note": "Proves that risk-level augmented dynamic programming decompositions for static CVaR and EVaR are inherently inexact due to minimax interchange failure, while showing VaR admits an exact decomposition.",
+        "page": 4,
+        "paper": "haustaticrisk",
+        "where": "Section 3, Theorem 3.2, p. 4, Section 4, Theorem 4.1, p. 7, and Section 6, p. 11"
+      },
+      {
+        "id": "FRL-715-E4",
+        "note": "Gives sample-efficient static-CVaR RL in low-rank MDPs with suboptimal τ and H^7 scaling using computationally intractable MLE/planning oracles, leaving sharp polynomial-time linear-MDP rates open.",
+        "page": 9,
+        "paper": "zhaocvarlowrank",
+        "where": "Section 4.3, Theorem 4.1, p. 8, and Sections 5–6, pp. 9–12"
+      }
+    ],
+    "related": [
+      "FRL-177",
+      "FRL-418",
+      "FRL-438",
+      "FRL-463",
+      "FRL-618"
+    ],
+    "revision": 1,
+    "setup": "Let M = (S, A, P, r, γ, s_0) be a finite episodic (horizon H) or γ-discounted MDP with random return Z(π) under policy π in the history-dependent class Π_HD or stationary Markovian class Π_SM. For risk level τ in (0, 1), static Conditional Value-at-Risk is CVaR_τ(Z) = sup_q {q − τ^(−1) E[(q − Z)_+]} and static Entropic Value-at-Risk is EVaR_τ(Z) = sup_{β positive} {−β^(−1) log E[exp(−β Z)] + β^(−1) log τ}. In online episodic linear MDPs of dimension d over K episodes, the learner seeks minimal static-CVaR regret.",
+    "status": "Open question",
+    "tex": "\\mathrm{CVaR}_{\\tau}(Z(\\pi))=\\sup_{q\\in\\mathbb{R}}\\Bigl\\{q-\\frac{1}{\\tau}\\mathbb{E}\\bigl[(q-Z(\\pi))_{+}\\bigr]\\Bigr\\},\\qquad R_K^{\\mathrm{lin}}=\\widetilde{O}\\!\\Bigl(\\mathrm{poly}(d,H)\\sqrt{K/\\tau}\\Bigr).",
+    "title": "What is the exact computational complexity of static CVaR and EVaR MDPs beyond augmented dynamic programming, and can polynomial-time online linear-MDP RL achieve √(K/τ) static-CVaR regret?",
+    "topic": "Planning",
+    "where": "Section 3, Theorem 3.2, p. 4, Section 4, Theorem 4.1, p. 7, and Section 6, p. 11",
+    "year": 2023
+  },
+  "source_versions": {
+    "chowcvarmdp": "2015-06-06",
+    "duiteratedcvar": "2022-06-06",
+    "haustaticrisk": "2023-04-24",
+    "zhaocvarlowrank": "2023-11-20"
+  },
+  "sources": {
+    "chowcvarmdp": {
+      "authors": [
+        "Yinlam Chow",
+        "Aviv Tamar",
+        "Shie Mannor",
+        "Marco Pavone"
+      ],
+      "edition": "arXiv 1506.02188v1",
+      "pages": 30,
+      "sha256": "17884b7d5d9e36698546e72b75ff8fd846a8be0c2bf717bdc5ec22cb3b142ea0",
+      "title": "Risk-Sensitive and Robust Decision-Making: a CVaR Optimization Approach",
+      "url": "https://arxiv.org/pdf/1506.02188v1",
+      "year": 2015
+    },
+    "duiteratedcvar": {
+      "authors": [
+        "Yihan Du",
+        "Siwei Wang",
+        "Longbo Huang"
+      ],
+      "edition": "arXiv 2206.02678v1",
+      "pages": 31,
+      "sha256": "b6857eb78eb1fae20c66605dd40e46aaecf238db0696902f82f2741c76a8d15b",
+      "title": "Risk-Sensitive Reinforcement Learning: Iterated CVaR and the Worst Path",
+      "url": "https://arxiv.org/pdf/2206.02678v1",
+      "year": 2022
+    },
+    "haustaticrisk": {
+      "authors": [
+        "Jia Lin Hau",
+        "Erick Delage",
+        "Mohammad Ghavamzadeh",
+        "Marek Petrik"
+      ],
+      "edition": "arXiv 2304.12477v1",
+      "pages": 12,
+      "sha256": "4c29748bf7d38f18a2b2e6b25446adcbbaadfa86d0ea7df6eb3044a67b645a40",
+      "title": "On Dynamic Program Decompositions of Static Risk Measures",
+      "url": "https://arxiv.org/pdf/2304.12477v1",
+      "year": 2023
+    },
+    "zhaocvarlowrank": {
+      "authors": [
+        "Yulai Zhao",
+        "Wenhao Zhan",
+        "Xiaoyan Hu",
+        "Ho-fung Leung",
+        "Farzan Farnia",
+        "Wen Sun",
+        "Jason D. Lee"
+      ],
+      "edition": "arXiv 2311.11965v1",
+      "pages": 36,
+      "sha256": "9e25da0dbd539eb4095ad3e7c94ffa5cc6fd8e32d5b9ad41cd507b6b0f4b7b16",
+      "title": "Provably Efficient CVaR RL in Low-rank MDPs",
+      "url": "https://arxiv.org/pdf/2311.11965v1",
+      "year": 2023
+    }
+  }
+}

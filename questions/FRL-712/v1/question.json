@@ -1,0 +1,119 @@
+{
+  "edition": "2026.30",
+  "posed": "2026-11-21",
+  "question": {
+    "boundary": "Guarantees assuming a known clean distribution μ, oblivious adversaries, finite reduction or certificate dimension, or exponential-time version-space shattering potentials do not settle general finite-VC adaptive learnability or oracle efficiency.",
+    "id": "FRL-712",
+    "lead": "Tight mistake–abstention tradeoffs under adversarial injections are now completely settled for known clean distributions and for unknown distributions against oblivious adversaries, yet against adaptive adversaries current guarantees require finite reduction dimension. Whether every finite-VC class is adaptively learnable—and whether oracle-efficient learners exist even obliviously—remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><msub><mi>M</mi><mi>T</mi></msub><mo>+</mo><msub><mi>A</mi><mi>T</mi></msub><mo stretchy=\"false\">]</mo><mtext> </mtext><mo>≤</mo><mtext> </mtext><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>d</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><msup><mi>T</mi><mrow><mn>1</mn><mo>−</mo><mi mathvariant=\"normal\">Ω</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo stretchy=\"false\">)</mo></mrow></msup><mspace width=\"1em\"/><mtext>vs.</mtext><mspace width=\"1em\"/><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msqrt><mrow><mi>d</mi><mi>T</mi></mrow></msqrt><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mtext> against adaptive adversaries</mtext><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathbb{E}[M_T + A_T]\\ \\le\\ \\mathrm{poly}(d)\\,T^{1-\\Omega(1)}\\quad \\text{vs.}\\quad \\widetilde{O}\\!\\bigl(\\sqrt{dT}\\bigr)\\text{ against adaptive adversaries}.</annotation></semantics></math>",
+    "meaning": "Does every finite-VC hypothesis class H admit sublinear expected combined error E[M_T + A_T] against an adaptive adversary with unknown μ, or if not, what combinatorial dimension between VC(H) and Littlestone dimension characterizes adaptive learnability? Even against oblivious adversaries, does an algorithm using poly(T, d) calls to an ERM or consistency oracle achieve the tight O(√(dT)) tradeoff?",
+    "page": 25,
+    "paper": "blanchardabstain",
+    "progress": [
+      {
+        "id": "FRL-712-E1",
+        "note": "Establishes fast horizon-independent regret rates for adversarial online prediction with paid abstention cost below 1/2, framing the role of abstention in bypassing standard online lower bounds.",
+        "page": 11,
+        "paper": "neuabstain",
+        "where": "Section 3, Theorem 1, p. 4, and Section 6, p. 11"
+      },
+      {
+        "id": "FRL-712-E2",
+        "note": "Introduces the adversarial-injection abstention model, separating VC learnability from Littlestone dimension and conjecturing linear VC dependence.",
+        "page": 16,
+        "paper": "goelabstain",
+        "where": "Section 1, pp. 1–3, and Section 7, p. 16"
+      },
+      {
+        "id": "FRL-712-E3",
+        "note": "Proves tight Ω(√T) distribution-agnostic lower bounds even for VC = 1 and poses finding the exact characterizing combinatorial dimension as a central open problem.",
+        "page": 13,
+        "paper": "edelmanabstain",
+        "where": "Section 1, pp. 1–3, Theorem 5.5, p. 12, and Section 6, p. 13"
+      },
+      {
+        "id": "FRL-712-E4",
+        "note": "Closes the known-μ O(d log T) and unknown-μ oblivious O(√(dT)) tradeoffs via weighted shattering potentials, while leaving adaptive adversaries for general finite-VC classes and computational efficiency open.",
+        "page": 25,
+        "paper": "blanchardabstain",
+        "where": "Section 4, Corollary 4.1 & Theorem 4.2, pp. 12–15, and Section 7, p. 25"
+      }
+    ],
+    "related": [
+      "FRL-008",
+      "FRL-013",
+      "FRL-479",
+      "FRL-694",
+      "FRL-714"
+    ],
+    "revision": 1,
+    "setup": "Let H ⊆ {0, 1}^X have finite VC dimension d, let h* in H be an unknown target concept, and let μ be an unknown distribution over X. Over T rounds, an adaptive adversary decides at each round t whether round t is clean (x_t ~ μ i.i.d.) or adversarially injected (x_t in X arbitrary), without revealing this bit. The learner outputs ŷ_t in {0, 1, ⊥}, observes h*(x_t) (or only when ŷ_t ≠ ⊥), incurs mistake count M_T on all predicting rounds where ŷ_t ≠ h*(x_t), and incurs false-abstention count A_T only on clean rounds where ŷ_t = ⊥.",
+    "status": "Open question",
+    "tex": "\\mathbb{E}[M_T + A_T]\\ \\le\\ \\mathrm{poly}(d)\\,T^{1-\\Omega(1)}\\quad \\text{vs.}\\quad \\widetilde{O}\\!\\bigl(\\sqrt{dT}\\bigr)\\text{ against adaptive adversaries}.",
+    "title": "Under adaptive adversarial injections with unknown clean distribution, is every finite-VC class sublinearly learnable with abstention, what dimension characterizes it, and can learners be ERM-oracle-efficient?",
+    "topic": "Learning theory",
+    "where": "Section 7, p. 25",
+    "year": 2026
+  },
+  "source_versions": {
+    "blanchardabstain": "2026-11-21",
+    "edelmanabstain": "2026-02-23",
+    "goelabstain": "2023-06-22",
+    "neuabstain": "2020-01-28"
+  },
+  "sources": {
+    "blanchardabstain": {
+      "authors": [
+        "Moïse Blanchard",
+        "Ezra Edelman",
+        "Surbhi Goel",
+        "Shyam Narayanan",
+        "Jialin Yu"
+      ],
+      "edition": "arXiv 2611.28579v1",
+      "pages": 49,
+      "sha256": "ab252dec5669a67c5a8699253eda930d512a0ee915876a6d3e5c62ff3432136c",
+      "title": "Tight Mistake–Abstention Tradeoffs for Sequential Prediction under Adversarial Injections",
+      "url": "https://arxiv.org/pdf/2611.28579v1",
+      "year": 2026
+    },
+    "edelmanabstain": {
+      "authors": [
+        "Ezra Edelman",
+        "Surbhi Goel"
+      ],
+      "edition": "arXiv 2602.20111v1",
+      "pages": 29,
+      "sha256": "79ff01dd30183f386ac74e1894b6cb7082dd8e613a79e76d07d5d214b3067767",
+      "title": "Reliable Abstention under Adversarial Injections: Tight Lower Bounds and New Upper Bounds",
+      "url": "https://arxiv.org/pdf/2602.20111v1",
+      "year": 2026
+    },
+    "goelabstain": {
+      "authors": [
+        "Surbhi Goel",
+        "Steve Hanneke",
+        "Shay Moran",
+        "Abhishek Shetty"
+      ],
+      "edition": "arXiv 2306.13119v1",
+      "pages": 21,
+      "sha256": "db45485d558f7996ae1dbcaa8143e4c3c236241dcc14ab5b520abd8b2f35a388",
+      "title": "Adversarial Resilience in Sequential Prediction via Abstention",
+      "url": "https://arxiv.org/pdf/2306.13119v1",
+      "year": 2023
+    },
+    "neuabstain": {
+      "authors": [
+        "Gergely Neu",
+        "Nikita Zhivotovskiy"
+      ],
+      "edition": "arXiv 2001.10623v1",
+      "pages": 19,
+      "sha256": "b114cafb23e2313370bebeaa3bb8a87dc4caeb569e7c32f8bc8b0cc85306a3d1",
+      "title": "Fast Rates for Online Prediction with Abstention",
+      "url": "https://arxiv.org/pdf/2001.10623v1",
+      "year": 2020
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "edition": "2026.30",
+  "posed": "2026-01-30",
+  "question": {
+    "boundary": "Weakly polynomial algorithms whose iteration counts depend on input bit-length, fast Bellman-update subroutines without strongly polynomial outer iteration bounds, or fixed-γ L∞ results do not resolve L1/TV or variable-γ robust MDPs.",
+    "id": "FRL-711",
+    "lead": "Robust policy iteration was recently proved strongly polynomial for fixed-discount (s, a)-rectangular L∞ robust MDPs, yet its box-constraint proof does not extend to coupled L1/TV ambiguity balls or to variable discount factors γ. Whether either setting admits any strongly polynomial-time solver remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mo stretchy=\"false\">(</mo><mi>T</mi><mi>v</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">(</mo><mi>s</mi><mo stretchy=\"false\">)</mo><mo>=</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>a</mi><mo>∈</mo><mi>A</mi></mrow></munder><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">[</mo><mi>r</mi><mo stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mo>+</mo><mi>γ</mi><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mi>p</mi><mo>∈</mo><msub><mi>U</mi><mrow><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi></mrow></msub></mrow></munder><msup><mi>p</mi><mi mathvariant=\"normal\">⊤</mi></msup><mi>v</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">]</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mtext>runtime </mtext><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>S</mi><mo separator=\"true\">,</mo><mi>A</mi><mo separator=\"true\">,</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>γ</mi><msup><mo stretchy=\"false\">)</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy=\"false\">)</mo><mtext> or </mtext><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>S</mi><mo separator=\"true\">,</mo><mi>A</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">(Tv)(s)=\\max_{a\\in A}\\Bigl[r(s,a)+\\gamma\\min_{p\\in U_{s,a}} p^{\\top}v\\Bigr],\\qquad \\text{runtime }\\mathrm{poly}(S,A,(1-\\gamma)^{-1})\\text{ or }\\mathrm{poly}(S,A).</annotation></semantics></math>",
+    "meaning": "For fixed γ in (0, 1), does robust policy iteration or any other algorithm compute exact optimal policies and values for every (s, a)-rectangular L1/TV robust MDP in strongly polynomial time poly(S, A, (1 − γ)^(-1)) independent of the bit-length of P̂, r, and κ? When γ is part of the input, does any poly(S, A) strongly polynomial algorithm exist for (s, a)-rectangular L∞ or L1 robust MDPs?",
+    "page": 13,
+    "paper": "asadirmppi",
+    "progress": [
+      {
+        "id": "FRL-711-E1",
+        "note": "Analyzes polyhedral and r-rectangular robust MDPs via robust Bellman contractions and policy iteration, establishing structural properties while leaving strongly polynomial complexity open.",
+        "page": 10,
+        "paper": "goyalbeyondrect",
+        "where": "Section 4, Theorem 4.2, p. 10, and Section 8, p. 20"
+      },
+      {
+        "id": "FRL-711-E2",
+        "note": "Develops homotopy-based fast Bellman updates and partial policy iteration for L1-robust MDPs with polynomial per-update cost, without a strongly polynomial outer iteration bound.",
+        "page": 27,
+        "paper": "hopartialpi",
+        "where": "Section 3, Theorem 1, p. 11, and Section 5, Theorem 4, p. 27"
+      },
+      {
+        "id": "FRL-711-E3",
+        "note": "Establishes structural and Blackwell-optimality links between (s, a)- and s-rectangular robust MDPs and turn-based stochastic games, emphasizing open algorithmic complexity boundaries.",
+        "page": 3,
+        "paper": "grandclementavg",
+        "where": "Section 1, p. 3, and Section 7, pp. 32–34"
+      },
+      {
+        "id": "FRL-711-E4",
+        "note": "Proves robust policy iteration runs in strongly polynomial time for fixed-γ (s, a)-rectangular L∞ robust MDPs, leaving L1/TV ambiguity balls and variable-γ robust MDPs open.",
+        "page": 13,
+        "paper": "asadirmppi",
+        "where": "Section 1, pp. 2–3, Corollary 18, p. 13, and Section 6, p. 13"
+      },
+      {
+        "id": "FRL-711-E5",
+        "note": "Designs fast projection and Bellman algorithms for weighted L1 and L2 s-rectangular ambiguity sets whose worst-case outer convergence remains weakly polynomial.",
+        "page": 19,
+        "paper": "hosrectrmdp",
+        "where": "Section 3, Theorems 1–2, pp. 11–12, and Section 4, Theorem 3, p. 19"
+      }
+    ],
+    "related": [
+      "FRL-047",
+      "FRL-237",
+      "FRL-600",
+      "FRL-601",
+      "FRL-718"
+    ],
+    "revision": 1,
+    "setup": "Let M = (S, A, r, P̂, U, γ) be a finite discounted (s, a)-rectangular robust MDP with S states, A actions, rational rewards r, nominal kernel P̂, discount γ in (0, 1), and polyhedral ambiguity product U = ∏_{(s,a)} U_{s,a}, where U_{s,a} is either an L1/TV ball {p in Δ(S) : ‖p − P̂_{s,a}‖_1 ≤ κ_{s,a}} or an L∞ box {p in Δ(S) : ‖p − P̂_{s,a}‖_∞ ≤ κ_{s,a}}. The optimal robust value v* is the unique rational fixed point of (T v)(s) = max_a [r(s,a) + γ min_{p in U_{s,a}} p^T v].",
+    "status": "Open question",
+    "tex": "(Tv)(s)=\\max_{a\\in A}\\Bigl[r(s,a)+\\gamma\\min_{p\\in U_{s,a}} p^{\\top}v\\Bigr],\\qquad \\text{runtime }\\mathrm{poly}(S,A,(1-\\gamma)^{-1})\\text{ or }\\mathrm{poly}(S,A).",
+    "title": "Do discounted (s, a)-rectangular L1/TV robust MDPs (at fixed γ) or variable-γ L∞/L1 robust MDPs admit a strongly polynomial-time algorithm?",
+    "topic": "Optimization",
+    "where": "Section 1, pp. 2–3, Corollary 18, p. 13, and Section 6, p. 13",
+    "year": 2026
+  },
+  "source_versions": {
+    "asadirmppi": "2026-01-30",
+    "goyalbeyondrect": "2018-11-01",
+    "grandclementavg": "2023-12-06",
+    "hopartialpi": "2020-06-16",
+    "hosrectrmdp": "2026-02-05"
+  },
+  "sources": {
+    "asadirmppi": {
+      "authors": [
+        "Ali Asadi",
+        "Krishnendu Chatterjee",
+        "Ehsan Goharshady",
+        "Mehrdad Karrabi",
+        "Alipasha Montaseri",
+        "Carlo Pagano"
+      ],
+      "edition": "arXiv 2601.23229v1",
+      "pages": 31,
+      "sha256": "9c32c84ab64424227f2039734dcb1c199449cbb734e8138749e9ea59582fa131",
+      "title": "Strongly Polynomial Time Complexity of Policy Iteration for L∞ Robust MDPs",
+      "url": "https://arxiv.org/pdf/2601.23229v1",
+      "year": 2026
+    },
+    "goyalbeyondrect": {
+      "authors": [
+        "Vineet Goyal",
+        "Julien Grand-Clément"
+      ],
+      "edition": "arXiv 1811.00215v1",
+      "pages": 27,
+      "sha256": "7e19b8ab30094885fedacc108626de53cdb3798acdf308467a260c082180ca18",
+      "title": "Robust Markov Decision Process: Beyond Rectangularity",
+      "url": "https://arxiv.org/pdf/1811.00215v1",
+      "year": 2018
+    },
+    "grandclementavg": {
+      "authors": [
+        "Julien Grand-Clément",
+        "Marek Petrik",
+        "Nicolas Vieille"
+      ],
+      "edition": "arXiv 2312.03618v1",
+      "pages": 57,
+      "sha256": "cb95340f17ecfb6b89b6cbf2694fc18959e5b40058ad45ef2bf5a54f99470c1c",
+      "title": "Beyond discounted returns: Robust Markov decision processes with average and Blackwell optimality",
+      "url": "https://arxiv.org/pdf/2312.03618v1",
+      "year": 2023
+    },
+    "hopartialpi": {
+      "authors": [
+        "Chin Pang Ho",
+        "Marek Petrik",
+        "Wolfram Wiesemann"
+      ],
+      "edition": "arXiv 2006.09484v1",
+      "pages": 44,
+      "sha256": "78a3a85440761f6e07d0369e6b39896dee9f6c097900c8d2046aa1e7c2607e41",
+      "title": "Partial Policy Iteration for L1-Robust Markov Decision Processes",
+      "url": "https://arxiv.org/pdf/2006.09484v1",
+      "year": 2020
+    },
+    "hosrectrmdp": {
+      "authors": [
+        "Chin Pang Ho",
+        "Marek Petrik",
+        "Wolfram Wiesemann"
+      ],
+      "edition": "arXiv 2602.05591v1",
+      "pages": 61,
+      "sha256": "81e53a791c61091004d8f8b05395072b3b861562d0d7faa7f0c90c170739706d",
+      "title": "Efficient Algorithms for Robust Markov Decision Processes with s-Rectangular Ambiguity Sets",
+      "url": "https://arxiv.org/pdf/2602.05591v1",
+      "year": 2026
+    }
+  }
+}

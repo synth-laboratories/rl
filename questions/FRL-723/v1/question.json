@@ -1,0 +1,199 @@
+{
+  "edition": "2026.30",
+  "posed": "2023-10-12",
+  "question": {
+    "boundary": "In-context RL guarantees requiring oracle optimal-action labels (DPT), expert algorithm trajectories (AD) with finite expert-to-offline coverage ratios, or generative-model multi-task bounds do not resolve suboptimal-data ICRL or trajectory-only multi-task lower bounds.",
+    "id": "FRL-723",
+    "lead": "Current in-context RL theory guarantees near-optimal test-time regret only when pretraining datasets contain optimal action labels or near-optimal expert trajectories with bounded coverage divergence, while multi-task low-rank RL without a generative model exhibits wide polynomial gaps in (H, d, N). Sharp suboptimal-data pretraining complexity and trajectory-only multi-task lower bounds remain open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mrow><mi mathvariant=\"normal\">B</mi><mi mathvariant=\"normal\">R</mi></mrow><mi>K</mi></msub><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mrow><mi mathvariant=\"normal\">A</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">g</mi></mrow><mo stretchy=\"true\">^</mo></mover><mo separator=\"true\">;</mo><mi mathvariant=\"script\">P</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><msub><mrow><mi mathvariant=\"normal\">B</mi><mi mathvariant=\"normal\">R</mi></mrow><mi>K</mi></msub><mo stretchy=\"false\">(</mo><msubsup><mrow><mi mathvariant=\"normal\">A</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">g</mi></mrow><mi mathvariant=\"script\">P</mi><mo>∗</mo></msubsup><mo separator=\"true\">;</mo><mi mathvariant=\"script\">P</mi><mo stretchy=\"false\">)</mo><mo>+</mo><mi>ε</mi><mi>K</mi><mtext> using </mtext><msup><mi>N</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mi>K</mi><mo separator=\"true\">,</mo><mi>ε</mi><mo separator=\"true\">,</mo><mi mathvariant=\"fraktur\">M</mi><mo stretchy=\"false\">)</mo><mtext> suboptimal tasks</mtext><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathrm{BR}_K(\\widehat{\\mathrm{Alg}};\\mathcal{P})\\le \\mathrm{BR}_K(\\mathrm{Alg}^*_{\\mathcal{P}};\\mathcal{P})+\\varepsilon K\\ \\text{using }N^*(K,\\varepsilon,\\mathfrak{M})\\text{ suboptimal tasks}.</annotation></semantics></math>",
+    "meaning": "When pretraining uses only suboptimal trajectories without optimal-action supervision, what is the sharp minimax pretraining task complexity N*(K, ε, M) and minimal Transformer context/width needed to attain near-Bayes-optimal in-context regret on unseen MDPs? For N source low-rank MDPs sharing φ* without a generative model, what is the exact minimax sample complexity in (H, d, A, N, log |Φ|, ε) for transferring to a target task?",
+    "page": 2,
+    "paper": "lintficrl",
+    "progress": [
+      {
+        "id": "FRL-723-E1",
+        "note": "Establishes near-optimal regret for multi-task linear bandits and linear RL with shared representations while leaving computationally efficient algorithms and tighter multi-task gaps open.",
+        "page": 12,
+        "paper": "humultirepr",
+        "where": "Section 5, Theorems 4–5, pp. 10–12, and Section 6, p. 12"
+      },
+      {
+        "id": "FRL-723-E2",
+        "note": "Proves sample-efficiency gains of upstream multi-task representation learning in low-rank MDPs with large polynomial (H, d) factors and structural task-diversity assumptions.",
+        "page": 14,
+        "paper": "chengmultilowrank",
+        "where": "Section 1, p. 2, Theorem 4.2, p. 8, Theorem 5.9, p. 13, and Section 6, p. 14"
+      },
+      {
+        "id": "FRL-723-E3",
+        "note": "Introduces Decision-Pretrained Transformers (DPT), linking supervised pretraining to posterior sampling given optimal-action labels and noting suboptimal multi-task datasets as a key open problem.",
+        "page": 11,
+        "paper": "leedpticrl",
+        "where": "Section 6.2, Theorem 1, p. 10, and Section 7, p. 11"
+      },
+      {
+        "id": "FRL-723-E4",
+        "note": "Proves ReLU-attention Transformers can implement LinUCB, Thompson sampling, and UCB-VI with pretraining error scaling in expert-to-offline distribution divergence.",
+        "page": 2,
+        "paper": "lintficrl",
+        "where": "Section 1, pp. 1–2, Theorems 6–11, pp. 6–9, and Section 6, p. 11"
+      },
+      {
+        "id": "FRL-723-E5",
+        "note": "Analyzes offline multi-task representation learning in low-rank MDPs under behavior-policy coverage, leaving general function classes and sharp trajectory-only lower bounds open.",
+        "page": 12,
+        "paper": "ishfaqoffmultitask",
+        "where": "Section 3, Theorem 3.3, p. 6, Theorem 4.7, p. 10, and Section 6, p. 12"
+      },
+      {
+        "id": "FRL-723-E6",
+        "note": "Surveys theoretical and empirical in-context RL, cataloging suboptimal pretraining data, out-of-distribution generalization, and reinforcement pretraining as major open problems.",
+        "page": 6,
+        "paper": "moeinisurveyicrl",
+        "where": "Section 9, pp. 6–7"
+      },
+      {
+        "id": "FRL-723-E7",
+        "note": "Develops Bayesian fusion of value priors and context (SPICE) to improve over suboptimal offline data in bandits and tabular MDPs, leaving general-MDP minimax task complexity open.",
+        "page": 10,
+        "paper": "berkesspice",
+        "where": "Section 5, Theorems 1–2, pp. 6–8, and Section 7, p. 10"
+      }
+    ],
+    "related": [
+      "FRL-280",
+      "FRL-471",
+      "FRL-573",
+      "FRL-584",
+      "FRL-717"
+    ],
+    "revision": 1,
+    "setup": "Let P be a prior over episodic MDPs M (tabular, low-rank with shared unknown representation φ* : S × A → ℝ^d, or general function class). During pretraining, a learner receives N tasks M_1, ..., M_N ~ P and offline datasets D_i of n trajectories collected by suboptimal behavior policies μ_i without optimal action labels. At test time on M_test ~ P, a fixed-weight causal Transformer or meta-RL algorithm interacts online for K episodes, incurring Bayes regret BR_K relative to the Bayes-optimal policy Alg*_P.",
+    "status": "Open question",
+    "tex": "\\mathrm{BR}_K(\\widehat{\\mathrm{Alg}};\\mathcal{P})\\le \\mathrm{BR}_K(\\mathrm{Alg}^*_{\\mathcal{P}};\\mathcal{P})+\\varepsilon K\\ \\text{using }N^*(K,\\varepsilon,\\mathfrak{M})\\text{ suboptimal tasks}.",
+    "title": "What is the sharp pretraining task complexity for Bayes-optimal in-context RL from suboptimal trajectories, and what are the exact trajectory-only multi-task low-rank RL minimax rates?",
+    "topic": "Representation learning",
+    "where": "Section 1, pp. 1–2, Theorem 6, p. 6, and Section 6, p. 11",
+    "year": 2023
+  },
+  "source_versions": {
+    "berkesspice": "2026-01-06",
+    "chengmultilowrank": "2022-06-13",
+    "humultirepr": "2021-02-08",
+    "ishfaqoffmultitask": "2024-03-18",
+    "leedpticrl": "2023-06-26",
+    "lintficrl": "2023-10-12",
+    "moeinisurveyicrl": "2025-02-11"
+  },
+  "sources": {
+    "berkesspice": {
+      "authors": [
+        "Anaïs Berkes",
+        "Vincent Taboga",
+        "Donna Vakalis",
+        "David Rolnick",
+        "Yoshua Bengio"
+      ],
+      "edition": "arXiv 2601.03015v1",
+      "pages": 35,
+      "sha256": "717421f42dcbb6092ac6ac4a1effb532a6af38b6c1e6370815deff7b7b8a334c",
+      "title": "In-Context Reinforcement Learning through Bayesian Fusion of Context and Value Prior",
+      "url": "https://arxiv.org/pdf/2601.03015v1",
+      "year": 2026
+    },
+    "chengmultilowrank": {
+      "authors": [
+        "Yuan Cheng",
+        "Songtao Feng",
+        "Jing Yang",
+        "Hong Zhang",
+        "Yingbin Liang"
+      ],
+      "edition": "arXiv 2206.05900v1",
+      "pages": 48,
+      "sha256": "507b83d5f2a78635a46794530424594f6e54ada1dabe503d23646069589a6cfa",
+      "title": "Provable Benefit of Multitask Representation Learning in Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2206.05900v1",
+      "year": 2022
+    },
+    "humultirepr": {
+      "authors": [
+        "Jiachen Hu",
+        "Xiaoyu Chen",
+        "Chi Jin",
+        "Lihong Li",
+        "Liwei Wang"
+      ],
+      "edition": "arXiv 2102.04132v1",
+      "pages": 41,
+      "sha256": "a3feb7fd14ea75b7a30fcfafc6c6d68e62842387a24a629b9582a19fa97e9feb",
+      "title": "Near-Optimal Representation Learning for Linear Bandits and Linear RL",
+      "url": "https://arxiv.org/pdf/2102.04132v1",
+      "year": 2021
+    },
+    "ishfaqoffmultitask": {
+      "authors": [
+        "Haque Ishfaq",
+        "Thanh Nguyen-Tang",
+        "Songtao Feng",
+        "Raman Arora",
+        "Mengdi Wang",
+        "Ming Yin",
+        "Doina Precup"
+      ],
+      "edition": "arXiv 2403.11574v1",
+      "pages": 54,
+      "sha256": "585bbb427a9485bbe81d0babf7e9a932f857abd6bb53d32bc590563260137532",
+      "title": "Offline Multitask Representation Learning for Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2403.11574v1",
+      "year": 2024
+    },
+    "leedpticrl": {
+      "authors": [
+        "Jonathan N. Lee",
+        "Annie Xie",
+        "Aldo Pacchiano",
+        "Yash Chandak",
+        "Chelsea Finn",
+        "Ofir Nachum",
+        "Emma Brunskill"
+      ],
+      "edition": "arXiv 2306.14892v1",
+      "pages": 27,
+      "sha256": "7b714eb66b09f82441d55ea29005c1aeb905cfb2a1fdcb0d30f1f3bc01eb1670",
+      "title": "Supervised Pretraining Can Learn In-Context Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2306.14892v1",
+      "year": 2023
+    },
+    "lintficrl": {
+      "authors": [
+        "Licong Lin",
+        "Yu Bai",
+        "Song Mei"
+      ],
+      "edition": "arXiv 2310.08566v1",
+      "pages": 60,
+      "sha256": "e8da0d0613e2d1d5ac59efd75ac70e51153dfc2f60cb032c1b5ac5a0abc8e4d8",
+      "title": "Transformers as Decision Makers: Provable In-Context Reinforcement Learning via Supervised Pretraining",
+      "url": "https://arxiv.org/pdf/2310.08566v1",
+      "year": 2023
+    },
+    "moeinisurveyicrl": {
+      "authors": [
+        "Amir Moeini",
+        "Jiuqi Wang",
+        "Jacob Beck",
+        "Ethan Blaser",
+        "Shimon Whiteson",
+        "Rohan Chandra",
+        "Shangtong Zhang"
+      ],
+      "edition": "arXiv 2502.07978v1",
+      "pages": 10,
+      "sha256": "59db8f3fcc630b3ae9f8e5b17160b55818d90cfc356dc4b6a270ca6aff15403b",
+      "title": "A Survey of In-Context Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2502.07978v1",
+      "year": 2025
+    }
+  }
+}

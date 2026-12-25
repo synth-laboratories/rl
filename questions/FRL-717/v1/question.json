@@ -1,0 +1,174 @@
+{
+  "edition": "2026.30",
+  "posed": "2015-10-16",
+  "question": {
+    "boundary": "Passive sequence-prediction invariance theorems, non-Bayesian explicit-exploration schedules that lose finite-horizon dominance, or bounds restricted to finite tabular MDPs do not resolve UTM-invariant universal RL.",
+    "id": "FRL-717",
+    "lead": "Unlike Kolmogorov complexity and Solomonoff induction, universal Bayesian RL (AIXI) has no universal Turing machine invariance theorem: an adversarial UTM can make any policy Pareto-optimal and cause AIXI to fail asymptotic optimality. Whether a UTM-invariant, non-dogmatic optimality notion exists—and how computable neural approximations behave under interactive shift—remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>ξ</mi><mi>U</mi></msub><mo stretchy=\"false\">(</mo><mo>⋅</mo><mo stretchy=\"false\">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>ν</mi><mo>∈</mo><msub><mi mathvariant=\"script\">M</mi><mrow><mi mathvariant=\"normal\">L</mi><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">C</mi></mrow></msub></mrow></munder><msup><mn>2</mn><mrow><mo>−</mo><msub><mi>K</mi><mi>U</mi></msub><mo stretchy=\"false\">(</mo><mi>ν</mi><mo stretchy=\"false\">)</mo></mrow></msup><mi>ν</mi><mo stretchy=\"false\">(</mo><mo>⋅</mo><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msubsup><mi>V</mi><mi>μ</mi><mo>∗</mo></msubsup><mo stretchy=\"false\">(</mo><msub><mtext>æ</mtext><mrow><mo>&lt;</mo><mi>t</mi></mrow></msub><mo stretchy=\"false\">)</mo><mo>−</mo><msubsup><mi>V</mi><mi>μ</mi><mi>π</mi></msubsup><mo stretchy=\"false\">(</mo><msub><mtext>æ</mtext><mrow><mo>&lt;</mo><mi>t</mi></mrow></msub><mo stretchy=\"false\">)</mo><mo>→</mo><mn>0</mn><mtext> invariantly in </mtext><mi>U</mi><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\xi_U(\\cdot)=\\sum_{\\nu\\in\\mathcal{M}_{\\mathrm{LSC}}} 2^{-K_U(\\nu)}\\nu(\\cdot),\\qquad V_{\\mu}^*(\\text{\\ae}_{&lt;t})-V_{\\mu}^{\\pi}(\\text{\\ae}_{&lt;t})\\to 0\\ \\text{invariantly in }U.</annotation></semantics></math>",
+    "meaning": "Does there exist a natural optimality criterion invariant under switching the reference UTM U (up to compiler constants) and a corresponding non-dogmatic universal RL agent over all computable environments that achieves both nontrivial finite-horizon dominance and asymptotic optimality across recoverable environments? For computable approximations ξ̂ with passive KL error ε_KL, under what structural conditions on the true environment μ can interactive excess value error avoid an exponential 2^(K(μ)) blow-up?",
+    "page": 14,
+    "paper": "leikebadpriors",
+    "progress": [
+      {
+        "id": "FRL-717-E1",
+        "note": "Catalogs the canonical open problems in universal induction and AIXI optimality, including reference-machine dependence and computable universal RL.",
+        "page": 15,
+        "paper": "hutteropen",
+        "where": "Sections 4–6, pp. 11–18"
+      },
+      {
+        "id": "FRL-717-E2",
+        "note": "Proves no deterministic agent can be strongly asymptotically optimal across all computable environments, establishes weak asymptotic optimality for specific discounts, and lists open questions.",
+        "page": 18,
+        "paper": "lattimoreasymp",
+        "where": "Section 3, Theorem 8, p. 6, Theorem 11, p. 11, and Section 5, p. 18"
+      },
+      {
+        "id": "FRL-717-E3",
+        "note": "Proves Pareto optimality is trivial and balanced Pareto optimality is UTM-dependent via bad universal priors, posing good optimality criteria for generally intelligent agents as an open question.",
+        "page": 14,
+        "paper": "leikebadpriors",
+        "where": "Section 4, Theorem 7, p. 6, Section 5, Theorem 18, p. 11, and Section 6, p. 14"
+      },
+      {
+        "id": "FRL-717-E4",
+        "note": "Constructs an inquisitive stochastic agent achieving strong asymptotic optimality over general computable environments using explicit exploration rather than pure Bayesian optimality.",
+        "page": 4,
+        "paper": "cohenstrongopt",
+        "where": "Section 3, Theorem 3, p. 4, and Section 6, p. 6"
+      },
+      {
+        "id": "FRL-717-E5",
+        "note": "Analyzes pessimistic universal agents querying mentors to avoid unknown catastrophic outcomes while noting attainable optimality in general environments remains open.",
+        "page": 8,
+        "paper": "cohenpessimism",
+        "where": "Section 4, Corollary 6, p. 8, and Discussion, p. 8"
+      },
+      {
+        "id": "FRL-717-E6",
+        "note": "Formalizes large language models as computable approximations to Solomonoff induction in passive sequence prediction without sharp interactive on-policy RL error bounds.",
+        "page": 6,
+        "paper": "wansolomonoff",
+        "where": "Section 4, Theorems 2–3, pp. 4–6, and Section 6, p. 9"
+      },
+      {
+        "id": "FRL-717-E7",
+        "note": "Generalizes AIXI to broader history utilities under semimeasure ambiguity, leaving UTM-invariant non-dogmatic optimality and tight computable interactive bounds open.",
+        "page": 12,
+        "paper": "wyethignorance",
+        "where": "Section 4, Theorem 7, p. 6, Theorems 11 & 16, pp. 9–11, and Section 8, p. 12"
+      }
+    ],
+    "related": [
+      "FRL-331",
+      "FRL-484",
+      "FRL-610",
+      "FRL-640",
+      "FRL-723"
+    ],
+    "revision": 1,
+    "setup": "Let M_LSC be the class of lower-semicomputable chronological semimeasures over action-percept histories with finite alphabets A, O and rewards in [0, 1]. Given a prefix-free universal Turing machine U with universal mixture ξ_U(·) = ∑_ν 2^(−K_U(ν)) ν(·), AIXI_U maximizes discounted expected return V_{ξ_U}^π. Changing U to U' perturbs prior weights by multiplicative compiler-length constants 2^(±O(1)). Separately, let ξ̂ be a computable approximation trained to KL error ε_KL against ξ_U.",
+    "status": "Open question",
+    "tex": "\\xi_U(\\cdot)=\\sum_{\\nu\\in\\mathcal{M}_{\\mathrm{LSC}}} 2^{-K_U(\\nu)}\\nu(\\cdot),\\qquad V_{\\mu}^*(\\text{\\ae}_{<t})-V_{\\mu}^{\\pi}(\\text{\\ae}_{<t})\\to 0\\ \\text{invariantly in }U.",
+    "title": "Does there exist a UTM-invariant, non-dogmatic optimality criterion and universal RL agent over computable environments, and what are sharp interactive error bounds for computable Solomonoff approximations?",
+    "topic": "Learning theory",
+    "where": "Section 4, Theorems 6–7, pp. 5–6, Section 5, Theorem 18, p. 11, and Section 6, p. 14",
+    "year": 2015
+  },
+  "source_versions": {
+    "cohenpessimism": "2020-06-15",
+    "cohenstrongopt": "2019-03-04",
+    "hutteropen": "2009-07-04",
+    "lattimoreasymp": "2011-07-27",
+    "leikebadpriors": "2015-10-16",
+    "wansolomonoff": "2025-05-21",
+    "wyethignorance": "2025-12-18"
+  },
+  "sources": {
+    "cohenpessimism": {
+      "authors": [
+        "Michael K. Cohen",
+        "Marcus Hutter"
+      ],
+      "edition": "arXiv 2006.08753v1",
+      "pages": 30,
+      "sha256": "89e25c6f2e96921c60a5d890274254958b17137ed15c799ebde29f857b038315",
+      "title": "Pessimism About Unknown Unknowns Inspires Conservatism",
+      "url": "https://arxiv.org/pdf/2006.08753v1",
+      "year": 2020
+    },
+    "cohenstrongopt": {
+      "authors": [
+        "Michael K. Cohen",
+        "Elliot Catt",
+        "Marcus Hutter"
+      ],
+      "edition": "arXiv 1903.01021v1",
+      "pages": 13,
+      "sha256": "5f40b99088d3dc7fa295124ce0200827d57fbbf17f8973d174f307ea44f95e11",
+      "title": "Strong Asymptotic Optimality in General Environments",
+      "url": "https://arxiv.org/pdf/1903.01021v1",
+      "year": 2019
+    },
+    "hutteropen": {
+      "authors": [
+        "Marcus Hutter"
+      ],
+      "edition": "arXiv 0907.0746v1",
+      "pages": 32,
+      "sha256": "f38c10a378ab039e59edfc764b3904b59b7039a1a6e2c4619ca035ff8d5dfa0a",
+      "title": "Open Problems in Universal Induction & Intelligence",
+      "url": "https://arxiv.org/pdf/0907.0746v1",
+      "year": 2009
+    },
+    "lattimoreasymp": {
+      "authors": [
+        "Tor Lattimore",
+        "Marcus Hutter"
+      ],
+      "edition": "arXiv 1107.5537v1",
+      "pages": 21,
+      "sha256": "cbd7e513555eec1865e69fc5921aea204d9c903deb6b3c68fe8a036ca05b91b2",
+      "title": "Asymptotically Optimal Agents",
+      "url": "https://arxiv.org/pdf/1107.5537v1",
+      "year": 2011
+    },
+    "leikebadpriors": {
+      "authors": [
+        "Jan Leike",
+        "Marcus Hutter"
+      ],
+      "edition": "arXiv 1510.04931v1",
+      "pages": 18,
+      "sha256": "b5005f228bca35eae7f5310e64ca04cd126e81e4a8ff70b26befcc8106fa741b",
+      "title": "Bad Universal Priors and Notions of Optimality",
+      "url": "https://arxiv.org/pdf/1510.04931v1",
+      "year": 2015
+    },
+    "wansolomonoff": {
+      "authors": [
+        "Jun Wan",
+        "Lingrui Mei"
+      ],
+      "edition": "arXiv 2505.15784v1",
+      "pages": 19,
+      "sha256": "1183a2efc423f70ac38c522eae6b58d5d2363981a782d2abfafdbe768ed5752e",
+      "title": "Large Language Models as Computable Approximations to Solomonoff Induction",
+      "url": "https://arxiv.org/pdf/2505.15784v1",
+      "year": 2025
+    },
+    "wyethignorance": {
+      "authors": [
+        "Cole Wyeth",
+        "Marcus Hutter"
+      ],
+      "edition": "arXiv 2512.17086v1",
+      "pages": 14,
+      "sha256": "266007ff7ffafe1adf5afbf906fdb8bab11252542d10428e4f0ef56d35fd0b6b",
+      "title": "Value Under Ignorance in Universal Artificial Intelligence",
+      "url": "https://arxiv.org/pdf/2512.17086v1",
+      "year": 2025
+    }
+  }
+}
