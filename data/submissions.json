@@ -3470,5 +3470,191 @@
     "trace_coverage": "Stage records with redactions",
     "verdict": "Proof",
     "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 34,
+    "claim": "Two minimax-debiased one-step latent objectives (MLE-DF and DVL-Bellman) break both self-predictive collapse and open-loop compounding simultaneously to achieve polynomial offline sample complexity under state-action coverage C_sa(pi) with zero observation decoder, paired with verifiable model-side coverage C_M(pi) and Lipschitz value smoothness L_M (while a sharp counterexample refutes rescuing open-loop reward prediction via C_M and 1-Lipschitz V_M alone).",
+    "comparison": "Lean checks the 34 structural, information-theoretic, population-debiasing, latent-simulation, Hellinger-variance, coverage change-of-measure, dual-coverage, Kantorovich-Rubinstein, and parametric counterexample theorems; i.i.d. finite-sample concentration and variance-telescoping sharpening are proved in the manuscript.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-25",
+    "directory": "solutions/FRL-771/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-771",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-771/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "a7d16778a2ae01a1543bc73a946fe0167666c59729c34503f9f6bab01889f498",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "e416774d1a4122cdf0216c0f43ee49bad035b5979e4e0e49efffb5644a8139c7",
+    "theorem": "H15_08.theorem_2B_dvl_ope_bound",
+    "title": "What decoder-free latent world-model loss and learned-model regularity condition achieve polynomial sample complexity under state-action coverage in stochastic MDPs?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Construction",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 11,
+    "claim": "At T = 2 under isotropic task weights, sample replay of any rank is benign if and only if rank-1 replay is benign, equivalently k <= 1 or active principal-angle spread theta_max - theta_min <= pi/4, with globally optimal top-m spectral coreset maximizing lambda_i(1 - lambda_i); for T >= 3, universal rank-1 reduction holds, no pairwise principal-angle threshold prevents harmful replay whenever d >= T + 1 (sharp), and a causal online spectral coreset guarantees Loewner dominance Sigma_tilde_t <= Sigma_t at every step.",
+    "comparison": "Lean checks the T = 2 master replay and rank-1 variance identities, the exact 4-way T = 2 IFF and explicit harmful witness, global optimality and pointwise benignness of the top-m spectral coreset, the multi-task master identity and universal rank-1 reduction, and the commuting and eigenvector Loewner dominance and trace-monotonicity engine; Halmos CS reduction, pointwise, F_max, and random-replay laws, the d >= T + 1 impossibility, and multi-step online induction are proved in the manuscript.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-25",
+    "directory": "solutions/FRL-812/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-812",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-812/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "8fed68967ba7b2dbfd156e59871bfb443c17e430e21f565f677a562889f3097c",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "d97411ff40871324caee3154a856b05156a735f1e6cd41dcadae99dfe687a11f",
+    "theorem": "H19_04.theorem1_exact_t2_iff",
+    "title": "What are the necessary and sufficient task-subspace geometric conditions for sample replay to reduce rather than increase forgetting in continual linear regression?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Sharp characterization",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 16,
+    "claim": "Yes. Whenever RL/epsilon >= 3/2 in any dimension d >= 2, weakly optimal continual learning of linear regression slabs on a b-bit fixed-point grid forces linear-in-T memory growth Omega_d(T b) up to T <= c_d 2^((d-1)/(d+1) b) and saturates at the exact exponential lattice-polytope ceiling Theta_d(2^(d(d-1)/(d+1) b)), strictly refuting O(poly(d, b))-bit summaries (with an explicit integer paraboloid lower bound at least c_d 2^((d-1)/2 b) bits, a sharp 0-bit boundary at RL/epsilon <= 1, and finite-state impossibility on continuous [-R, R]^d even at T = 1).",
+    "comparison": "Lean checks the Knoblauch-Diethe state-separation theorem, half-space slab realization for RL/epsilon >= 3/2, 0-bit optimality at RL/epsilon <= 1 and y = 0, the non-nested inseparable counterexample, universal exposed-edge separation, the explicit integer paraboloid exponential lower bound across all d >= 2, continuous transfer, and T = 1 finite-state impossibility; Farey-Jarnik d = 2 and general-d tilted paraboloid saturation exponents and matching upper bounds are proved in the manuscript.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-25",
+    "directory": "solutions/FRL-813/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-813",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-813/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "1f80df3ba1e531dded7d3117c9e1d5706d8417949e4c23eafac0efbe7ac39f7c",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "245fad94e95476d798e11c796b992be196fe9f62f49b0eb89063ac0ef2c33b21",
+    "theorem": "H19_05.theorem4_paraboloid_memory_lower_bound",
+    "title": "Does weakly optimal continual learning of linear regression slabs in ℝ^d (d ≥ 2) force memory growth with the task count T under a finite-precision bit model?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Sharp characterization",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 14,
+    "claim": "Yes. For every L-smooth f and proper closed convex Psi on any real inner product space, proximal-PL, Xiao's strong gradient-mapping domination, and global KL_{1/2} are globally equivalent with exact unimprovable constants mu_GM = mu_PL / 4 and mu_PL = L mu_GM / (L + 3 mu_GM) and a sharp exponent trichotomy over theta in (0, 1]; in finite-horizon MDPs for all gamma in (0, 1], closed policy classes satisfy O(H)-mismatch gradient dominance while non-closed classes satisfy global degree-1 and factor-e local PL bounds under kernel-gradient sensitivity with matching Omega((gamma Lambda)^(H-1)) lower bounds.",
+    "comparison": "Lean checks all 14 declarations of Part I (Xiao's conjecture across arbitrary real inner product spaces, direct proximal subgradients and interlacing, exact 1D C^{1,1} tightness witnesses, three-way equivalence with optimized beta*, unconstrained refinements, and the theta in (0, 1] trichotomy); Part II (Bhandari-Russo finite-horizon PG dominance Theorems 2.1-2.3 and Example 8) is proved analytically in the manuscript.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-25",
+    "directory": "solutions/FRL-821/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-821",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-821/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "2d4c4104a976d4a1898357a642b419a4f3ba1b548fae334927049b2e9f8252f5",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "8dda7bd7081def2cfe03028f810c4e4a9ad9fecbe42365f244824ceff9d7e583",
+    "theorem": "H20_01.theorem_1_2_three_way_equivalence",
+    "title": "Are Xiao's strong gradient-mapping domination and the proximal Polyak–Łojasiewicz condition mutually equivalent, and what quantitative gradient dominance holds in finite-horizon MDPs?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Proof",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 16,
+    "claim": "Under force dominance eta = F_theta / F_w < 1, deterministic semi-gradient TD unconditionally contracts both the Euclidean gradient residual and parameter distance monotonically at exact sharp rate tau_K(alpha) < sigma_K < 1 for all K >= 1 and K = infinity (Open Question I), multi-dimensional (Phi, D) stability splits into convex spectrahedral LMIs versus non-convex D_spec and a d = 1 numerical-radius versus d >= 2 operator-norm dichotomy (Open Question II), and non-convex mu-PL preserves contraction for K = infinity and K > K_0 while failing at K = 1 (Open Question IV); stochastic and Markovian minibatches (Open Question III) remain open.",
+    "comparison": "Lean checks all of Open Question I in full nonlinear Hilbert-space generality (first-principles Descent Lemma, Baillon-Haddad, Nesterov co-coercivity, Theorems 1(a)-(c), Proposition 1 similarity cancellation, and exact rational boundary witnesses for Theorems 2, 3(b), and 3(c)) plus three core Open Question II results (general n-state gamma^2-excessive emphatic polytope, d = 1 versus d >= 2 separation, and 3-state Schur-Cohn non-convexity of D_spec); the remaining Open Question II spectrahedral and rigidity theorems and Open Question IV (mu-PL) are proved analytically in the manuscript.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-25",
+    "directory": "solutions/FRL-829/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-829",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-829/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "79baa860dd9a2f99295eb76c1ec5c231ead31e9345870be6eebf724a6d35f504",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "70e26b72559765a30e38eba4a8fb7fb0accd4fa9f34d02ee9b045af539ad1f15",
+    "theorem": "H20_09.theorem1b_alg2_residual_descent",
+    "title": "Under Asadi et al.'s changing-objective optimization paradigm for TD, does semi-gradient TD enjoy free monotonic residual descent, and how does it extend to stochastic K-step and non-convex neural TD?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Sharp characterization",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 18,
+    "claim": "No. On simple planar treewidth-2 series-parallel DAGs, any learner (even computationally unbounded) suffers unconditional minimax specialist regret >= 0.0660 K sqrt(T ln D), proving adversarial sabotage destroys the sqrt(K) range-factor improvement of unsabotaged Component Hedge (resolving Part B, open for 11 years); computationally, Part A's DNF-hardness reduction for sleeping shortest paths was previously established by Kale, Lee, and Pal (NIPS 2016, arXiv:1509.03600), and we formally certify DNF, noisy Theta(log n)-parity, and noisy decision-tree reductions on treewidth-2 DAGs alongside exact rank-1 and decoupled barriers and the Neu-Valko positive dichotomy.",
+    "comparison": "Lean checks all 18 declarations covering Specialist Hedge, the unconditional Part B deterministic, randomized, and simple-subdivision Omega(K sqrt(T ln D)) lower bound with C_0 > 0.0660, the Part A treewidth-2 gadget bijection and noisy-parity, decision-tree, and DNF reduction cores (crediting Kale-Lee-Pal 2016 for Part A's DNF barrier), the 1-round rank-1 barrier, decoupled linear regret, and the Neu-Valko dichotomy; online-to-batch complexity wrappers and Goldreich-Levin are proved in the manuscript.",
+    "credits": {
+      "compute": [
+        "Google (inference)",
+        "Synth Laboratories (local compute)"
+      ],
+      "model_design": [
+        "Google (Gemini 4 Neon, Antigravity)"
+      ]
+    },
+    "date": "2026-12-25",
+    "directory": "solutions/FRL-833/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-833",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-833/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "e988ea0b30772cc0437d8581f7a2d78db862d5f9ff7da7538eee1d998d429e3e",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "ab3537688131b88e72a426eb15ebdbad0eb34b65eb1f64007d0ba236a7cea6ba",
+    "theorem": "H21_02.theorem1_partB_randomized",
+    "title": "Does Online Sabotaged Shortest Path admit a polynomial-time collapsed algorithm with low specialist regret?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Disproof",
+    "version": 1
   }
 ]

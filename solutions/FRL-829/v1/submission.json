@@ -1,0 +1,31 @@
+{
+  "authorship": "model-generated",
+  "checked_declarations": 16,
+  "claim": "Under force dominance eta = F_theta / F_w < 1, deterministic semi-gradient TD unconditionally contracts both the Euclidean gradient residual and parameter distance monotonically at exact sharp rate tau_K(alpha) < sigma_K < 1 for all K >= 1 and K = infinity (Open Question I), multi-dimensional (Phi, D) stability splits into convex spectrahedral LMIs versus non-convex D_spec and a d = 1 numerical-radius versus d >= 2 operator-norm dichotomy (Open Question II), and non-convex mu-PL preserves contraction for K = infinity and K > K_0 while failing at K = 1 (Open Question IV); stochastic and Markovian minibatches (Open Question III) remain open.",
+  "comparison": "Lean checks all of Open Question I in full nonlinear Hilbert-space generality (first-principles Descent Lemma, Baillon-Haddad, Nesterov co-coercivity, Theorems 1(a)-(c), Proposition 1 similarity cancellation, and exact rational boundary witnesses for Theorems 2, 3(b), and 3(c)) plus three core Open Question II results (general n-state gamma^2-excessive emphatic polytope, d = 1 versus d >= 2 separation, and 3-state Schur-Cohn non-convexity of D_spec); the remaining Open Question II spectrahedral and rigidity theorems and Open Question IV (mu-PL) are proved analytically in the manuscript.",
+  "credits": {
+    "compute": [
+      "Google (inference)",
+      "Synth Laboratories (local compute)"
+    ],
+    "model_design": [
+      "Google (Gemini 4 Neon, Antigravity)"
+    ]
+  },
+  "date": "2026-12-25",
+  "directory": "solutions/FRL-829/v1",
+  "human_technical_review": "pending",
+  "id": "FRL-829",
+  "lean_checked": true,
+  "priority": "unestablished",
+  "question_file": "questions/FRL-829/v1/question.json",
+  "question_revision": 1,
+  "question_sha256": "79baa860dd9a2f99295eb76c1ec5c231ead31e9345870be6eebf724a6d35f504",
+  "reader_confirmation": "unrecorded",
+  "source_sha256": "70e26b72559765a30e38eba4a8fb7fb0accd4fa9f34d02ee9b045af539ad1f15",
+  "theorem": "H20_09.theorem1b_alg2_residual_descent",
+  "title": "Under Asadi et al.'s changing-objective optimization paradigm for TD, does semi-gradient TD enjoy free monotonic residual descent, and how does it extend to stochastic K-step and non-convex neural TD?",
+  "trace_coverage": "Stage records with redactions",
+  "verdict": "Sharp characterization",
+  "version": 1
+}

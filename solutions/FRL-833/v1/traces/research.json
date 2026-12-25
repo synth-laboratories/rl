@@ -1,0 +1,78 @@
+{
+  "articles": {
+    "exercise.md": "35e7b08fbb8848cfe024a95dd4f4c5156feba7aa00ed962fc4d346d47903d857",
+    "manuscript.md": "17dae537a7a34111e35281c76d3ec7da2f60f263f346f64d1854ca3adaeca322",
+    "review/literature.md": "37903b70e73424462d775dc51b082685e8447b5b2915ee472443757103aaedaf",
+    "review/scope.md": "58fa71c67dbf99b8387fc2270bf2fb27e68fe21a6e6aa6531b479b8f8bc0caf7",
+    "summary.md": "6e1b3a36f6856e38241ea42c54b72c9009be10f84cb638f8ff4f9b8e8976602e"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "centralcombinatorial",
+      "sha256": "9d2e47d48a6042ae125b08c584ee76164d0bcc5ea843c7159cf6792ad488d9e3"
+    },
+    {
+      "paper": "koolensabotage",
+      "sha256": "39e279a5ad9e1071b4dc7641d5d2a68a9ff9cf4ce37783d410f6db4f3f081203"
+    },
+    {
+      "paper": "orabonaonline",
+      "sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17"
+    },
+    {
+      "paper": "sleepperaction",
+      "sha256": "ac83bbf52833a4395669112a3ee36b6ed956dec40411c176bb7075160426a914"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks all 18 declarations covering Specialist Hedge, the unconditional Part B deterministic, randomized, and simple-subdivision Omega(K sqrt(T ln D)) lower bound with C_0 > 0.0660, the Part A treewidth-2 gadget bijection and noisy-parity, decision-tree, and DNF reduction cores (crediting Kale-Lee-Pal 2016 for Part A's DNF barrier), the 1-round rank-1 barrier, decoupled linear regret, and the Neu-Valko dichotomy; online-to-batch complexity wrappers and Goldreich-Levin are proved in the manuscript. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "ab3537688131b88e72a426eb15ebdbad0eb34b65eb1f64007d0ba236a7cea6ba"
+    },
+    "inputs": [
+      "ab3537688131b88e72a426eb15ebdbad0eb34b65eb1f64007d0ba236a7cea6ba"
+    ],
+    "released_source_sha256": "ab3537688131b88e72a426eb15ebdbad0eb34b65eb1f64007d0ba236a7cea6ba"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-833",
+  "question_source_pdf_sha256": "39e279a5ad9e1071b4dc7641d5d2a68a9ff9cf4ce37783d410f6db4f3f081203",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 18 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

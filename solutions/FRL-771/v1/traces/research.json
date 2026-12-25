@@ -1,0 +1,78 @@
+{
+  "articles": {
+    "exercise.md": "345ff84e6e1ab88a2f45c42041368b6055b859132ea22f1898b96ca679d60389",
+    "manuscript.md": "f89882e84f5f60ecd29f508d48933dfd47d6ceb994fb59c169b3b1ea6e3ad822",
+    "review/literature.md": "dce46446c95606fc3380e8b158e603c1c0cbfb24e6f1e5654d3b0a7195a9bcac",
+    "review/scope.md": "beb5aeadb5a02a8df599d89d7cac81ec14afd2e1d7a22c44345b90634cf95803",
+    "summary.md": "38e02c38a1e5b14ebb56e2da47285ca7e4409e2051705263b535874111973cb1"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "jiangloss",
+      "sha256": "83ec887d38b8c06767746e4ef0ce5e23c4eecb456dbc728d85ce1ff212a7e778"
+    },
+    {
+      "paper": "misrahomer",
+      "sha256": "43e8371c451071e15269ac28058797b84b09ae95d56151b6dd8bf6ab1f33f720"
+    },
+    {
+      "paper": "multistepinverse",
+      "sha256": "73e85951c6e80eb793ec2169f1ac8deb5a087579af4e0e2156b4783b22428f62"
+    },
+    {
+      "paper": "somalwarmultistep",
+      "sha256": "01e1f6c30965e89b2fbc3875ab24c40eff66b010118d4a85fe817301578d225f"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the 34 structural, information-theoretic, population-debiasing, latent-simulation, Hellinger-variance, coverage change-of-measure, dual-coverage, Kantorovich-Rubinstein, and parametric counterexample theorems; i.i.d. finite-sample concentration and variance-telescoping sharpening are proved in the manuscript. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "e416774d1a4122cdf0216c0f43ee49bad035b5979e4e0e49efffb5644a8139c7"
+    },
+    "inputs": [
+      "e416774d1a4122cdf0216c0f43ee49bad035b5979e4e0e49efffb5644a8139c7"
+    ],
+    "released_source_sha256": "e416774d1a4122cdf0216c0f43ee49bad035b5979e4e0e49efffb5644a8139c7"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-771",
+  "question_source_pdf_sha256": "83ec887d38b8c06767746e4ef0ce5e23c4eecb456dbc728d85ce1ff212a7e778",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 34 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "authorship": "model-generated",
+  "checked_declarations": 16,
+  "claim": "Yes. Whenever RL/epsilon >= 3/2 in any dimension d >= 2, weakly optimal continual learning of linear regression slabs on a b-bit fixed-point grid forces linear-in-T memory growth Omega_d(T b) up to T <= c_d 2^((d-1)/(d+1) b) and saturates at the exact exponential lattice-polytope ceiling Theta_d(2^(d(d-1)/(d+1) b)), strictly refuting O(poly(d, b))-bit summaries (with an explicit integer paraboloid lower bound at least c_d 2^((d-1)/2 b) bits, a sharp 0-bit boundary at RL/epsilon <= 1, and finite-state impossibility on continuous [-R, R]^d even at T = 1).",
+  "comparison": "Lean checks the Knoblauch-Diethe state-separation theorem, half-space slab realization for RL/epsilon >= 3/2, 0-bit optimality at RL/epsilon <= 1 and y = 0, the non-nested inseparable counterexample, universal exposed-edge separation, the explicit integer paraboloid exponential lower bound across all d >= 2, continuous transfer, and T = 1 finite-state impossibility; Farey-Jarnik d = 2 and general-d tilted paraboloid saturation exponents and matching upper bounds are proved in the manuscript.",
+  "credits": {
+    "compute": [
+      "Google (inference)",
+      "Synth Laboratories (local compute)"
+    ],
+    "model_design": [
+      "Google (Gemini 4 Neon, Antigravity)"
+    ]
+  },
+  "date": "2026-12-25",
+  "directory": "solutions/FRL-813/v1",
+  "human_technical_review": "pending",
+  "id": "FRL-813",
+  "lean_checked": true,
+  "priority": "unestablished",
+  "question_file": "questions/FRL-813/v1/question.json",
+  "question_revision": 1,
+  "question_sha256": "1f80df3ba1e531dded7d3117c9e1d5706d8417949e4c23eafac0efbe7ac39f7c",
+  "reader_confirmation": "unrecorded",
+  "source_sha256": "245fad94e95476d798e11c796b992be196fe9f62f49b0eb89063ac0ef2c33b21",
+  "theorem": "H19_05.theorem4_paraboloid_memory_lower_bound",
+  "title": "Does weakly optimal continual learning of linear regression slabs in ℝ^d (d ≥ 2) force memory growth with the task count T under a finite-precision bit model?",
+  "trace_coverage": "Stage records with redactions",
+  "verdict": "Sharp characterization",
+  "version": 1
+}

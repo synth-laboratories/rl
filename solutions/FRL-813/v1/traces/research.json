@@ -1,0 +1,74 @@
+{
+  "articles": {
+    "exercise.md": "6767975668584b7653430c38bbc08182c81f2627d1d2c90b7f7efd14c60b929d",
+    "manuscript.md": "f1cc71f1e11f268cf4a7bb808b6d4a3f2c84cc0ef4298e186aa6bc1ff5f75724",
+    "review/literature.md": "da99d8047d427f2625fa6823d17273c1ee717f473c27a7ee12f6c7adec6e5937",
+    "review/scope.md": "4f671458e055c2ef86c97464787599ffb3a19789ecd29ef296bb3e8a9fab4d8b",
+    "summary.md": "af20c21f0d031b0b0311ce643e826378fbe6e6b6241d1075f208525b977b690d"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "chenmemcl",
+      "sha256": "21764b0b341257e9c21007a8fc7f04df604490b6b241c129261087180fa58692"
+    },
+    {
+      "paper": "knoblauchaudit",
+      "sha256": "96c57f6366d37c93b8be8dd8285cbf8c43a4a8c80df824d9327e56cf36a7d92d"
+    },
+    {
+      "paper": "knoblauchcl",
+      "sha256": "a2491a6a150eaa306c3f32a7f81819ea96b8a6a4c1fe630dff5ed116afd9fa11"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the Knoblauch-Diethe state-separation theorem, half-space slab realization for RL/epsilon >= 3/2, 0-bit optimality at RL/epsilon <= 1 and y = 0, the non-nested inseparable counterexample, universal exposed-edge separation, the explicit integer paraboloid exponential lower bound across all d >= 2, continuous transfer, and T = 1 finite-state impossibility; Farey-Jarnik d = 2 and general-d tilted paraboloid saturation exponents and matching upper bounds are proved in the manuscript. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "245fad94e95476d798e11c796b992be196fe9f62f49b0eb89063ac0ef2c33b21"
+    },
+    "inputs": [
+      "245fad94e95476d798e11c796b992be196fe9f62f49b0eb89063ac0ef2c33b21"
+    ],
+    "released_source_sha256": "245fad94e95476d798e11c796b992be196fe9f62f49b0eb89063ac0ef2c33b21"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-813",
+  "question_source_pdf_sha256": "96c57f6366d37c93b8be8dd8285cbf8c43a4a8c80df824d9327e56cf36a7d92d",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 16 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

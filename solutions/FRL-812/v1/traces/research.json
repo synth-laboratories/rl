@@ -1,0 +1,74 @@
+{
+  "articles": {
+    "exercise.md": "e6537f65e266d8880aa42f4c9f4c60b787f6a5a5546d74ef024a06d39c9551df",
+    "manuscript.md": "9d862295286fb6dc9500f42a31f0ae1001c867e2b6197341737221b2bd687f0e",
+    "review/literature.md": "516056fe38c7d812dceee28eae7164d3249681e37d7e724c5cf7b682a1ec4470",
+    "review/scope.md": "1891ff229172e73f19b4c5d7e1c7351dc1968069e19f25ba5d0224a310f1bf46",
+    "summary.md": "d1fe79867f25bf39b471c3f70ca76c9b9ce0f3bc9762b5c7116e88ae9d9fdc23"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "linearforgetting",
+      "sha256": "4cf08a11ae40b1422cf22143a774f0bb09a98360855b8ff275c151200984799a"
+    },
+    {
+      "paper": "mahdaviyehreplay",
+      "sha256": "9bd0a2188518342a7f39235ff0176cb82a69116d2b34cf9acb33b897a7a08a6f"
+    },
+    {
+      "paper": "pengvidalmath",
+      "sha256": "2440c7295847916771ea61c5901d3815912329e94bb6868b86ba55c7c612552a"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks the T = 2 master replay and rank-1 variance identities, the exact 4-way T = 2 IFF and explicit harmful witness, global optimality and pointwise benignness of the top-m spectral coreset, the multi-task master identity and universal rank-1 reduction, and the commuting and eigenvector Loewner dominance and trace-monotonicity engine; Halmos CS reduction, pointwise, F_max, and random-replay laws, the d >= T + 1 impossibility, and multi-step online induction are proved in the manuscript. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "d97411ff40871324caee3154a856b05156a735f1e6cd41dcadae99dfe687a11f"
+    },
+    "inputs": [
+      "d97411ff40871324caee3154a856b05156a735f1e6cd41dcadae99dfe687a11f"
+    ],
+    "released_source_sha256": "d97411ff40871324caee3154a856b05156a735f1e6cd41dcadae99dfe687a11f"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-812",
+  "question_source_pdf_sha256": "9bd0a2188518342a7f39235ff0176cb82a69116d2b34cf9acb33b897a7a08a6f",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 11 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

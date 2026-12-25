@@ -1,0 +1,74 @@
+{
+  "articles": {
+    "exercise.md": "5d2660162e1469337854e4bb97836d371a162cd319d849cea69404b32bf14a4f",
+    "manuscript.md": "e5f357979921938bfa46eb72cea7b2be98cb09b2c9321c57520499f22b7f8f1e",
+    "review/literature.md": "35665aabc7bfb16224b18cf8210a87e4ad29f0ffb619968aad75e28fd5d4894a",
+    "review/scope.md": "fcb2aa9cb9d93eb54e6b7e6445a5c1c7aba2e10dd0d31db1fcc3ede22c609f76",
+    "summary.md": "5f8ca35f42cf622603169c1d9b7af9df38c7345a3c103678d249166a9464d12e"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "asaditdopt",
+      "sha256": "a07a05e33c2ec3d7cb8a8bf8cfeaf6eca0d5ad69af9a30094277d783ef40ab14"
+    },
+    {
+      "paper": "settaimftd",
+      "sha256": "5cfb95a277f14af579e3bdfb0a2aec46a71adcf1a07b8c6cae63702d8a116ace"
+    },
+    {
+      "paper": "suttonemphatic",
+      "sha256": "1fc651efafdb625ba59812a18c6a5cc8e93bc6e0f60925fd17f912ac202571b2"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks all of Open Question I in full nonlinear Hilbert-space generality (first-principles Descent Lemma, Baillon-Haddad, Nesterov co-coercivity, Theorems 1(a)-(c), Proposition 1 similarity cancellation, and exact rational boundary witnesses for Theorems 2, 3(b), and 3(c)) plus three core Open Question II results (general n-state gamma^2-excessive emphatic polytope, d = 1 versus d >= 2 separation, and 3-state Schur-Cohn non-convexity of D_spec); the remaining Open Question II spectrahedral and rigidity theorems and Open Question IV (mu-PL) are proved analytically in the manuscript. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "70e26b72559765a30e38eba4a8fb7fb0accd4fa9f34d02ee9b045af539ad1f15"
+    },
+    "inputs": [
+      "70e26b72559765a30e38eba4a8fb7fb0accd4fa9f34d02ee9b045af539ad1f15"
+    ],
+    "released_source_sha256": "70e26b72559765a30e38eba4a8fb7fb0accd4fa9f34d02ee9b045af539ad1f15"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-829",
+  "question_source_pdf_sha256": "a07a05e33c2ec3d7cb8a8bf8cfeaf6eca0d5ad69af9a30094277d783ef40ab14",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 16 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}

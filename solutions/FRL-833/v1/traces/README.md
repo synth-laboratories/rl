@@ -1,0 +1,9 @@
+# Research record · FRL-833
+
+[Question, revision 1](../../../../questions/FRL-833/v1) · [Proof](../manuscript.md) · [Verification](../review/verification.json) · [Stage record](research.json)
+
+No. On simple planar treewidth-2 series-parallel DAGs, any learner (even computationally unbounded) suffers unconditional minimax specialist regret >= 0.0660 K sqrt(T ln D), proving adversarial sabotage destroys the sqrt(K) range-factor improvement of unsabotaged Component Hedge (resolving Part B, open for 11 years); computationally, Part A's DNF-hardness reduction for sleeping shortest paths was previously established by Kale, Lee, and Pal (NIPS 2016, arXiv:1509.03600), and we formally certify DNF, noisy Theta(log n)-parity, and noisy decision-tree reductions on treewidth-2 DAGs alongside exact rank-1 and decoupled barriers and the Neu-Valko positive dichotomy.
+
+Lean checks all 18 declarations covering Specialist Hedge, the unconditional Part B deterministic, randomized, and simple-subdivision Omega(K sqrt(T ln D)) lower bound with C_0 > 0.0660, the Part A treewidth-2 gadget bijection and noisy-parity, decision-tree, and DNF reduction cores (crediting Kale-Lee-Pal 2016 for Part A's DNF barrier), the 1-round rank-1 barrier, decoupled linear regret, and the Neu-Valko dichotomy; online-to-batch complexity wrappers and Goldreich-Levin are proved in the manuscript.
+
+Google Antigravity (Gemini 4 Neon XHigh) produced the argument, Lean 4.24.0 formalization, adversarial referee review, and exposition. An independent Gemini 4 Neon XHigh audit session replayed the Lean declarations from a clean invocation against the same pinned compiler and mathlib, checked correspondence with the frozen question specification, and ran a web literature review. A human still needs to review the mathematical argument and its correspondence to the source question. No priority claim is made.

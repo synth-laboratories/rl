@@ -4,7 +4,7 @@
 
 Edition 2026.36 · Reviewed 25 Dec 2026
 
-The 841 questions come from the reinforcement learning literature. **718** have no listed answer, **112** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 841 questions come from the reinforcement learning literature. **712** have no listed answer, **118** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -689,6 +689,42 @@ Yes. For every K >= 2, an explicit anytime Best-of-Both-Worlds policy (Hybrid Ad
 Yes. For every known kurtosis bound kappa_0 > 1 and K >= 2 arms, the explicit Borel-measurable anytime policy Kurtosis-KL_inf-UCB is consistent on H_{kappa_0}^K and attains the exact Burnetas-Katehakis logarithmic regret limsup_{n -> infinity} R_n / log n <= sum_{i : Delta_i > 0} Delta_i / D_{kappa_0}(nu_i, mu*).
 
 [One-pager](solutions/FRL-430/v1/summary.md) · [Paper](solutions/FRL-430/v1/manuscript.md) · [Lean](solutions/FRL-430/v1/lean/Solution.lean) · [Prior work](solutions/FRL-430/v1/review/literature.md)
+
+[**FRL-771 · What decoder-free latent world-model loss and learned-model regularity condition achieve polynomial sample complexity under state-action coverage in stochastic MDPs?**](solutions/FRL-771/v1/) · Construction
+
+Two minimax-debiased one-step latent objectives (MLE-DF and DVL-Bellman) break both self-predictive collapse and open-loop compounding simultaneously to achieve polynomial offline sample complexity under state-action coverage C_sa(pi) with zero observation decoder, paired with verifiable model-side coverage C_M(pi) and Lipschitz value smoothness L_M (while a sharp counterexample refutes rescuing open-loop reward prediction via C_M and 1-Lipschitz V_M alone).
+
+[One-pager](solutions/FRL-771/v1/summary.md) · [Paper](solutions/FRL-771/v1/manuscript.md) · [Lean](solutions/FRL-771/v1/lean/Solution.lean) · [Prior work](solutions/FRL-771/v1/review/literature.md)
+
+[**FRL-812 · What are the necessary and sufficient task-subspace geometric conditions for sample replay to reduce rather than increase forgetting in continual linear regression?**](solutions/FRL-812/v1/) · Sharp characterization
+
+At T = 2 under isotropic task weights, sample replay of any rank is benign if and only if rank-1 replay is benign, equivalently k <= 1 or active principal-angle spread theta_max - theta_min <= pi/4, with globally optimal top-m spectral coreset maximizing lambda_i(1 - lambda_i); for T >= 3, universal rank-1 reduction holds, no pairwise principal-angle threshold prevents harmful replay whenever d >= T + 1 (sharp), and a causal online spectral coreset guarantees Loewner dominance Sigma_tilde_t <= Sigma_t at every step.
+
+[One-pager](solutions/FRL-812/v1/summary.md) · [Paper](solutions/FRL-812/v1/manuscript.md) · [Lean](solutions/FRL-812/v1/lean/Solution.lean) · [Prior work](solutions/FRL-812/v1/review/literature.md)
+
+[**FRL-813 · Does weakly optimal continual learning of linear regression slabs in ℝ^d (d ≥ 2) force memory growth with the task count T under a finite-precision bit model?**](solutions/FRL-813/v1/) · Sharp characterization
+
+Yes. Whenever RL/epsilon >= 3/2 in any dimension d >= 2, weakly optimal continual learning of linear regression slabs on a b-bit fixed-point grid forces linear-in-T memory growth Omega_d(T b) up to T <= c_d 2^((d-1)/(d+1) b) and saturates at the exact exponential lattice-polytope ceiling Theta_d(2^(d(d-1)/(d+1) b)), strictly refuting O(poly(d, b))-bit summaries (with an explicit integer paraboloid lower bound at least c_d 2^((d-1)/2 b) bits, a sharp 0-bit boundary at RL/epsilon <= 1, and finite-state impossibility on continuous [-R, R]^d even at T = 1).
+
+[One-pager](solutions/FRL-813/v1/summary.md) · [Paper](solutions/FRL-813/v1/manuscript.md) · [Lean](solutions/FRL-813/v1/lean/Solution.lean) · [Prior work](solutions/FRL-813/v1/review/literature.md)
+
+[**FRL-821 · Are Xiao's strong gradient-mapping domination and the proximal Polyak–Łojasiewicz condition mutually equivalent, and what quantitative gradient dominance holds in finite-horizon MDPs?**](solutions/FRL-821/v1/) · Proof
+
+Yes. For every L-smooth f and proper closed convex Psi on any real inner product space, proximal-PL, Xiao's strong gradient-mapping domination, and global KL_{1/2} are globally equivalent with exact unimprovable constants mu_GM = mu_PL / 4 and mu_PL = L mu_GM / (L + 3 mu_GM) and a sharp exponent trichotomy over theta in (0, 1]; in finite-horizon MDPs for all gamma in (0, 1], closed policy classes satisfy O(H)-mismatch gradient dominance while non-closed classes satisfy global degree-1 and factor-e local PL bounds under kernel-gradient sensitivity with matching Omega((gamma Lambda)^(H-1)) lower bounds.
+
+[One-pager](solutions/FRL-821/v1/summary.md) · [Paper](solutions/FRL-821/v1/manuscript.md) · [Lean](solutions/FRL-821/v1/lean/Solution.lean) · [Prior work](solutions/FRL-821/v1/review/literature.md)
+
+[**FRL-829 · Under Asadi et al.'s changing-objective optimization paradigm for TD, does semi-gradient TD enjoy free monotonic residual descent, and how does it extend to stochastic K-step and non-convex neural TD?**](solutions/FRL-829/v1/) · Sharp characterization
+
+Under force dominance eta = F_theta / F_w < 1, deterministic semi-gradient TD unconditionally contracts both the Euclidean gradient residual and parameter distance monotonically at exact sharp rate tau_K(alpha) < sigma_K < 1 for all K >= 1 and K = infinity (Open Question I), multi-dimensional (Phi, D) stability splits into convex spectrahedral LMIs versus non-convex D_spec and a d = 1 numerical-radius versus d >= 2 operator-norm dichotomy (Open Question II), and non-convex mu-PL preserves contraction for K = infinity and K > K_0 while failing at K = 1 (Open Question IV); stochastic and Markovian minibatches (Open Question III) remain open.
+
+[One-pager](solutions/FRL-829/v1/summary.md) · [Paper](solutions/FRL-829/v1/manuscript.md) · [Lean](solutions/FRL-829/v1/lean/Solution.lean) · [Prior work](solutions/FRL-829/v1/review/literature.md)
+
+[**FRL-833 · Does Online Sabotaged Shortest Path admit a polynomial-time collapsed algorithm with low specialist regret?**](solutions/FRL-833/v1/) · Disproof
+
+No. On simple planar treewidth-2 series-parallel DAGs, any learner (even computationally unbounded) suffers unconditional minimax specialist regret >= 0.0660 K sqrt(T ln D), proving adversarial sabotage destroys the sqrt(K) range-factor improvement of unsabotaged Component Hedge (resolving Part B, open for 11 years); computationally, Part A's DNF-hardness reduction for sleeping shortest paths was previously established by Kale, Lee, and Pal (NIPS 2016, arXiv:1509.03600), and we formally certify DNF, noisy Theta(log n)-parity, and noisy decision-tree reductions on treewidth-2 DAGs alongside exact rank-1 and decoupled barriers and the Neu-Valko positive dichotomy.
+
+[One-pager](solutions/FRL-833/v1/summary.md) · [Paper](solutions/FRL-833/v1/manuscript.md) · [Lean](solutions/FRL-833/v1/lean/Solution.lean) · [Prior work](solutions/FRL-833/v1/review/literature.md)
 
 ## Published elsewhere
 

@@ -1,0 +1,31 @@
+{
+  "authorship": "model-generated",
+  "checked_declarations": 11,
+  "claim": "At T = 2 under isotropic task weights, sample replay of any rank is benign if and only if rank-1 replay is benign, equivalently k <= 1 or active principal-angle spread theta_max - theta_min <= pi/4, with globally optimal top-m spectral coreset maximizing lambda_i(1 - lambda_i); for T >= 3, universal rank-1 reduction holds, no pairwise principal-angle threshold prevents harmful replay whenever d >= T + 1 (sharp), and a causal online spectral coreset guarantees Loewner dominance Sigma_tilde_t <= Sigma_t at every step.",
+  "comparison": "Lean checks the T = 2 master replay and rank-1 variance identities, the exact 4-way T = 2 IFF and explicit harmful witness, global optimality and pointwise benignness of the top-m spectral coreset, the multi-task master identity and universal rank-1 reduction, and the commuting and eigenvector Loewner dominance and trace-monotonicity engine; Halmos CS reduction, pointwise, F_max, and random-replay laws, the d >= T + 1 impossibility, and multi-step online induction are proved in the manuscript.",
+  "credits": {
+    "compute": [
+      "Google (inference)",
+      "Synth Laboratories (local compute)"
+    ],
+    "model_design": [
+      "Google (Gemini 4 Neon, Antigravity)"
+    ]
+  },
+  "date": "2026-12-25",
+  "directory": "solutions/FRL-812/v1",
+  "human_technical_review": "pending",
+  "id": "FRL-812",
+  "lean_checked": true,
+  "priority": "unestablished",
+  "question_file": "questions/FRL-812/v1/question.json",
+  "question_revision": 1,
+  "question_sha256": "8fed68967ba7b2dbfd156e59871bfb443c17e430e21f565f677a562889f3097c",
+  "reader_confirmation": "unrecorded",
+  "source_sha256": "d97411ff40871324caee3154a856b05156a735f1e6cd41dcadae99dfe687a11f",
+  "theorem": "H19_04.theorem1_exact_t2_iff",
+  "title": "What are the necessary and sufficient task-subspace geometric conditions for sample replay to reduce rather than increase forgetting in continual linear regression?",
+  "trace_coverage": "Stage records with redactions",
+  "verdict": "Sharp characterization",
+  "version": 1
+}

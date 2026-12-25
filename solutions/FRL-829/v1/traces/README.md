@@ -1,0 +1,9 @@
+# Research record · FRL-829
+
+[Question, revision 1](../../../../questions/FRL-829/v1) · [Proof](../manuscript.md) · [Verification](../review/verification.json) · [Stage record](research.json)
+
+Under force dominance eta = F_theta / F_w < 1, deterministic semi-gradient TD unconditionally contracts both the Euclidean gradient residual and parameter distance monotonically at exact sharp rate tau_K(alpha) < sigma_K < 1 for all K >= 1 and K = infinity (Open Question I), multi-dimensional (Phi, D) stability splits into convex spectrahedral LMIs versus non-convex D_spec and a d = 1 numerical-radius versus d >= 2 operator-norm dichotomy (Open Question II), and non-convex mu-PL preserves contraction for K = infinity and K > K_0 while failing at K = 1 (Open Question IV); stochastic and Markovian minibatches (Open Question III) remain open.
+
+Lean checks all of Open Question I in full nonlinear Hilbert-space generality (first-principles Descent Lemma, Baillon-Haddad, Nesterov co-coercivity, Theorems 1(a)-(c), Proposition 1 similarity cancellation, and exact rational boundary witnesses for Theorems 2, 3(b), and 3(c)) plus three core Open Question II results (general n-state gamma^2-excessive emphatic polytope, d = 1 versus d >= 2 separation, and 3-state Schur-Cohn non-convexity of D_spec); the remaining Open Question II spectrahedral and rigidity theorems and Open Question IV (mu-PL) are proved analytically in the manuscript.
+
+Google Antigravity (Gemini 4 Neon XHigh) produced the argument, Lean 4.24.0 formalization, adversarial referee review, and exposition. An independent Gemini 4 Neon XHigh audit session replayed the Lean declarations from a clean invocation against the same pinned compiler and mathlib, checked correspondence with the frozen question specification, and ran a web literature review. A human still needs to review the mathematical argument and its correspondence to the source question. No priority claim is made.

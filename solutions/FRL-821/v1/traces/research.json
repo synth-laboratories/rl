@@ -1,0 +1,74 @@
+{
+  "articles": {
+    "exercise.md": "93698dc21f7a297c850f3950e52e16bd05723a7310221e40c59d8e853d14cf37",
+    "manuscript.md": "7d9bed2c3db73a1cc4a3951e0992bf3f463b38236786f662dca2c3a215a68258",
+    "review/literature.md": "b13cf7eb24599d7e78a3634614d3dddd4c895d5fbc90f61365eb1d593f7bed5f",
+    "review/scope.md": "b6217971db0d3e36ad4c8fa5633e1e1c47ea5eaf79e6074d77a77f6bdaf9f6df",
+    "summary.md": "027a0f10b61876c82af0382dc6a40fa539097a8f41189d4379cfb0f52bc82f67"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "agarwalpolicytheory",
+      "sha256": "4200e3b5cc1f0849dab3cc50883d3ed98e24a8388a4b8852c0579be48bc458db"
+    },
+    {
+      "paper": "bhandarirusso",
+      "sha256": "ce145b376fece8528a64fc91ab2e00cbc479a6fa5237483f5d0352ec105d7756"
+    },
+    {
+      "paper": "xiaopgrates",
+      "sha256": "e5377f6be2f84fd6cb10f369588ba2c42470378807164d9232f9c5024c885c88"
+    }
+  ],
+  "coverage": "Model-generated research on a question selected by this project. Lean checks all 14 declarations of Part I (Xiao's conjecture across arbitrary real inner product spaces, direct proximal subgradients and interlacing, exact 1D C^{1,1} tightness witnesses, three-way equivalence with optimized beta*, unconstrained refinements, and the theta in (0, 1] trichotomy); Part II (Bhandari-Russo finite-horizon PG dominance Theorems 2.1-2.3 and Example 8) is proved analytically in the manuscript. Private drafts, transcripts, infrastructure details and exact inference usage are excluded. Technical review by a human and independent priority confirmation remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "Independent audit session with the same pinned compiler and dependencies. All listed type and axiom checks matched.",
+      "source_sha256": "8dda7bd7081def2cfe03028f810c4e4a9ad9fecbe42365f244824ceff9d7e583"
+    },
+    "inputs": [
+      "8dda7bd7081def2cfe03028f810c4e4a9ad9fecbe42365f244824ceff9d7e583"
+    ],
+    "released_source_sha256": "8dda7bd7081def2cfe03028f810c4e4a9ad9fecbe42365f244824ceff9d7e583"
+  },
+  "models": {
+    "exposition": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "formalization": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "research": [
+      "Google Antigravity (Gemini 4 Neon XHigh)"
+    ],
+    "review": "Google Antigravity (Gemini 4 Neon XHigh)"
+  },
+  "problem": "FRL-821",
+  "question_source_pdf_sha256": "e5377f6be2f84fd6cb10f369588ba2c42470378807164d9232f9c5024c885c88",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent solver draft audited by an adversarial referee against the frozen question specification."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Standalone Lean 4.24.0 + Mathlib formalization certifying 14 target declarations under --trust=0 -DwarningAsError=true."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "Read-only compiler replay, correspondence audit, web literature audit, and editorial packaging."
+    }
+  ]
+}
