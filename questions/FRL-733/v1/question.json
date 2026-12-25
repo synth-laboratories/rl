@@ -1,0 +1,94 @@
+{
+  "edition": "2026.31",
+  "posed": "2022-06-09",
+  "question": {
+    "boundary": "Minimax Bayesian regret bounds for non-IDS algorithms such as PSRL or UCB-VI, or IDS bounds restricted to bandits without state transitions, do not resolve whether IDS itself achieves Õ(√(S A H^3 L)) in episodic tabular MDPs.",
+    "id": "FRL-733",
+    "lead": "Rate-distortion surrogate Information-Directed Sampling improves vanilla IDS in episodic tabular MDPs by a factor of √S to Õ(S A H^2 √L), yet still lags the minimax lower bound Ω(√(S A H^3 L)) by a full √(S A H) factor. Hao and Lattimore explicitly conjecture that surrogate-IDS or an IDS variant attains the minimax rate.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mrow><mi mathvariant=\"normal\">B</mi><mi mathvariant=\"normal\">R</mi></mrow><mi>L</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>π</mi><mrow><mi mathvariant=\"normal\">I</mi><mi mathvariant=\"normal\">D</mi><mi mathvariant=\"normal\">S</mi></mrow></msub><mo stretchy=\"false\">)</mo><mo>:</mo><mo>=</mo><mi mathvariant=\"double-struck\">E</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">[</mo><munderover><mo>∑</mo><mrow><mi mathvariant=\"normal\">ℓ</mi><mo>=</mo><mn>1</mn></mrow><mi>L</mi></munderover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msubsup><mi>V</mi><mrow><mn>1</mn><mo separator=\"true\">,</mo><msup><mi>π</mi><mo>∗</mo></msup></mrow><mi mathvariant=\"script\">E</mi></msubsup><mo stretchy=\"false\">(</mo><msubsup><mi>s</mi><mn>1</mn><mi mathvariant=\"normal\">ℓ</mi></msubsup><mo stretchy=\"false\">)</mo><mo>−</mo><msubsup><mi>V</mi><mrow><mn>1</mn><mo separator=\"true\">,</mo><msub><mi>π</mi><mi mathvariant=\"normal\">ℓ</mi></msub></mrow><mi mathvariant=\"script\">E</mi></msubsup><mo stretchy=\"false\">(</mo><msubsup><mi>s</mi><mn>1</mn><mi mathvariant=\"normal\">ℓ</mi></msubsup><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo fence=\"true\">]</mo></mrow><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msqrt><mrow><mi>S</mi><mi>A</mi><msup><mi>H</mi><mn>3</mn></msup><mi>L</mi></mrow></msqrt><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo>+</mo><mi>o</mi><mo stretchy=\"false\">(</mo><msqrt><mi>L</mi></msqrt><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathrm{BR}_L(\\pi_{\\mathrm{IDS}}):=\\mathbb{E}\\!\\left[\\sum_{\\ell=1}^{L}\\bigl(V_{1,\\pi^*}^{\\mathcal{E}}(s_1^{\\ell})-V_{1,\\pi_{\\ell}}^{\\mathcal{E}}(s_1^{\\ell})\\bigr)\\right]\\le \\widetilde{O}\\bigl(\\sqrt{SAH^3L}\\bigr)+o(\\sqrt{L}).</annotation></semantics></math>",
+    "meaning": "Can surrogate-IDS—or any Information-Directed Sampling algorithm based on the information-ratio principle—achieve the minimax-optimal Õ(√(S A H^3 L)) Bayesian regret bound (up to lower-order o(√L) terms) in episodic tabular MDPs, closing the √(S A H) gap from Theorem 4.5?",
+    "page": 9,
+    "paper": "haoidrl",
+    "progress": [
+      {
+        "id": "FRL-733-E1",
+        "note": "Introduces Information-Directed Sampling and the information-ratio proof method, achieving optimal Bayesian regret in multi-armed and linear bandits.",
+        "page": 3,
+        "paper": "russoids",
+        "where": "Section 3, Proposition 1, p. 3, and Section 4, pp. 4–6"
+      },
+      {
+        "id": "FRL-733-E2",
+        "note": "Introduces rate-distortion learning targets to compress posterior entropy in information-theoretic RL analyses, motivating compressed surrogate targets in MDPs.",
+        "page": 4,
+        "paper": "targetrate",
+        "where": "Section 4.2, p. 4"
+      },
+      {
+        "id": "FRL-733-E3",
+        "note": "Proves Õ(S A H^2 √L) Bayesian regret for surrogate-IDS in tabular MDPs and explicitly conjectures that surrogate-IDS or an IDS variant attains the minimax Õ(√(S A H^3 L)) bound.",
+        "page": 9,
+        "paper": "haoidrl",
+        "where": "Section 4.2, Lemmas 4.3–4.4, Theorem 4.5 and Conjecture, p. 9, and Section 5, p. 10"
+      }
+    ],
+    "related": [
+      "FRL-331",
+      "FRL-350",
+      "FRL-539",
+      "FRL-648",
+      "FRL-732"
+    ],
+    "revision": 1,
+    "setup": "Consider a Bayesian episodic finite-horizon inhomogeneous tabular MDP environment E ~ ρ with S states, A actions, horizon H, and L episodes (total steps T = H L). Given a rate-distortion surrogate target E_ℓ* built from an ε-partition of the environment space with cluster index ζ, surrogate-IDS selects at episode ℓ the policy minimizing (E_ℓ[V_{1,π*}^E(s_1^ℓ) − V_{1,π}^E(s_1^ℓ)] − ε)_+^2 / I_ℓ^π(E_ℓ*; H_{ℓ,H}), balancing expected instantaneous regret against trajectory mutual information.",
+    "status": "Conjecture",
+    "tex": "\\mathrm{BR}_L(\\pi_{\\mathrm{IDS}}):=\\mathbb{E}\\!\\left[\\sum_{\\ell=1}^{L}\\bigl(V_{1,\\pi^*}^{\\mathcal{E}}(s_1^{\\ell})-V_{1,\\pi_{\\ell}}^{\\mathcal{E}}(s_1^{\\ell})\\bigr)\\right]\\le \\widetilde{O}\\bigl(\\sqrt{SAH^3L}\\bigr)+o(\\sqrt{L}).",
+    "title": "Can surrogate-IDS or any Information-Directed Sampling algorithm achieve the minimax-optimal Õ(√(S A H^3 L)) Bayesian regret bound in episodic tabular MDPs?",
+    "topic": "Exploration",
+    "where": "Section 4.2, Theorem 4.5 and Conjecture, p. 9, and Section 5, p. 10",
+    "year": 2022
+  },
+  "source_versions": {
+    "haoidrl": "2022-11-24",
+    "russoids": "2014-03-21",
+    "targetrate": "2021-07"
+  },
+  "sources": {
+    "haoidrl": {
+      "authors": [
+        "Botao Hao",
+        "Tor Lattimore"
+      ],
+      "edition": "arXiv 2206.04640v2",
+      "pages": 26,
+      "sha256": "3587a9ee32f072524252595f25e25a511a8ff76a4264f56bfb39664ac99dac13",
+      "title": "Regret Bounds for Information-Directed Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2206.04640v2",
+      "year": 2022
+    },
+    "russoids": {
+      "authors": [
+        "Daniel Russo",
+        "Benjamin Van Roy"
+      ],
+      "edition": "arXiv 1403.5556v1",
+      "pages": 15,
+      "sha256": "88cc6fdce36a74420c523e2226be5962b40f42e14effcebf54c84836f755227e",
+      "title": "Learning to Optimize Via Information Directed Sampling",
+      "url": "https://arxiv.org/pdf/1403.5556v1",
+      "year": 2014
+    },
+    "targetrate": {
+      "authors": [
+        "Dilip Arumugam",
+        "Benjamin Van Roy"
+      ],
+      "edition": "ICML 2021",
+      "pages": 10,
+      "sha256": "13db8fd5fd0671743a2c391654be8311eb766e6554b0e4b745143fccc64c2067",
+      "title": "Deciding What to Learn: A Rate-Distortion Approach",
+      "url": "https://proceedings.mlr.press/v139/arumugam21a/arumugam21a.pdf",
+      "year": 2021
+    }
+  }
+}

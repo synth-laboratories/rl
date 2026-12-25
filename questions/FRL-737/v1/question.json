@@ -1,0 +1,120 @@
+{
+  "edition": "2026.31",
+  "posed": "2022-06-22",
+  "question": {
+    "boundary": "Transfer bounds that reduce GPI error to single-policy CCS coverage, O(d) basis constructions restricted to deterministic undiscounted MDPs, or online preference-free MOMDP bounds without GPI stitching do not settle general discounted GPI compression or k-library selection complexity.",
+    "id": "FRL-737",
+    "lead": "Every published transfer bound for Successor Features with Generalized Policy Improvement (SF+GPI) bounds GPI regret by single-policy Convex Coverage Set (CCS) error, discarding GPI's state-wise policy stitching. Both the worst-case compression ratio between minimal ε-GPI and ε-CCS bases and the computational complexity of optimal k-policy GPI library selection remain open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>N</mi><mrow><mi mathvariant=\"normal\">G</mi><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">I</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>ε</mi><mo separator=\"true\">;</mo><msub><mi mathvariant=\"script\">M</mi><mi>ϕ</mi></msub><mo stretchy=\"false\">)</mo><mo>≤</mo><msub><mi>N</mi><mrow><mi mathvariant=\"normal\">C</mi><mi mathvariant=\"normal\">C</mi><mi mathvariant=\"normal\">S</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>ε</mi><mo separator=\"true\">;</mo><msub><mi mathvariant=\"script\">M</mi><mi>ϕ</mi></msub><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msubsup><mi mathvariant=\"normal\">Π</mi><mi>k</mi><mo>∗</mo></msubsup><mo>∈</mo><mi>arg</mi><mo>⁡</mo><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"normal\">Π</mi><mi mathvariant=\"normal\">∣</mi><mo>≤</mo><mi>k</mi></mrow></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>w</mi><mo>∈</mo><mi mathvariant=\"script\">W</mi></mrow></munder><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">[</mo><msubsup><mi>V</mi><mi>w</mi><mo>∗</mo></msubsup><mo stretchy=\"false\">(</mo><mi>μ</mi><mo stretchy=\"false\">)</mo><mo>−</mo><msubsup><mi>V</mi><mi>w</mi><mrow><msub><mi>π</mi><mrow><mi mathvariant=\"normal\">G</mi><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">I</mi></mrow></msub><mo stretchy=\"false\">(</mo><mo>⋅</mo><mo separator=\"true\">;</mo><mi>w</mi><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">Π</mi><mo stretchy=\"false\">)</mo></mrow></msubsup><mo stretchy=\"false\">(</mo><mi>μ</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">]</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">N_{\\mathrm{GPI}}(\\varepsilon;\\mathcal{M}_{\\phi})\\le N_{\\mathrm{CCS}}(\\varepsilon;\\mathcal{M}_{\\phi}),\\qquad \\Pi_k^*\\in\\arg\\min_{|\\Pi|\\le k}\\sup_{w\\in\\mathcal{W}}\\bigl[V_w^*(\\mu)-V_w^{\\pi_{\\mathrm{GPI}}(\\cdot;w,\\Pi)}(\\mu)\\bigr].</annotation></semantics></math>",
+    "meaning": "First, what are the tight worst-case bounds on N_GPI(ε; M_φ) and the compression ratio N_CCS(ε) / N_GPI(ε) in general discounted stochastic MDPs—specifically, can GPI stitching beat the exponential-in-d curse of ε-covering W? Second, even with known tabular dynamics P, what is the computational complexity and tight polynomial-time approximation ratio of selecting an optimal k-policy GPI library Π_k*?",
+    "page": 4,
+    "paper": "alegresfols",
+    "progress": [
+      {
+        "id": "FRL-737-E1",
+        "note": "Proves GPI monotonicity and bounds SF+GPI transfer regret via nearest-neighbor task distance min_j ‖w − w_j‖, without quantifying multi-policy stitching compression.",
+        "page": 6,
+        "paper": "successorfeatures",
+        "where": "Section 4.1, Theorem 1, p. 5, and Section 4.2, Theorem 2, p. 6"
+      },
+      {
+        "id": "FRL-737-E2",
+        "note": "Constructs an O(d)-size independent policy basis achieving exact GPI optimality, but strictly restricted to deterministic undiscounted MDPs.",
+        "page": 4,
+        "paper": "alverbasis",
+        "where": "Section 3, Theorem 1, p. 4"
+      },
+      {
+        "id": "FRL-737-E3",
+        "note": "Poses optimal policy-set selection for GPI as an open problem and proves CCS-based optimality guarantees via SFOLS without bounding GPI's compression over CCS.",
+        "page": 4,
+        "paper": "alegresfols",
+        "where": "Section 3.1, Equation (8), p. 4, and Section 3.2, Theorems 3.2 and 3.5, p. 5"
+      },
+      {
+        "id": "FRL-737-E4",
+        "note": "Generalizes successor features to Successor Feature Representations and confirms that optimally selecting a bounded policy subset for GPI remains open.",
+        "page": 10,
+        "paper": "reinkesfr",
+        "where": "Section 5, p. 10"
+      }
+    ],
+    "related": [
+      "FRL-027",
+      "FRL-278",
+      "FRL-555",
+      "FRL-722",
+      "FRL-735"
+    ],
+    "revision": 1,
+    "setup": "Consider a discounted MDP family M_φ = {(S, A, P, r_w, γ) : r_w(s, a, s') = φ(s, a, s')^T w, w in W} with known d-dimensional cumulants φ (‖φ‖_2 ≤ φ_max) and compact task space W = Δ_{d−1}. For a finite policy library Π = {π_1, ..., π_k} with exact successor features ψ^{π_i}, the GPI policy is π_GPI(s; w, Π) in argmax_a max_{π in Π} ψ^π(s, a)^T w. Let L_GPI(Π) = sup_{w in W} (V_w*(μ) − V_w^{π_GPI(·;w,Π)}(μ)), let N_GPI(ε; M_φ) = min{|Π| : L_GPI(Π) ≤ ε}, and let N_CCS(ε; M_φ) be the minimal ε-Convex Coverage Set size under single-policy selection.",
+    "status": "Open question",
+    "tex": "N_{\\mathrm{GPI}}(\\varepsilon;\\mathcal{M}_{\\phi})\\le N_{\\mathrm{CCS}}(\\varepsilon;\\mathcal{M}_{\\phi}),\\qquad \\Pi_k^*\\in\\arg\\min_{|\\Pi|\\le k}\\sup_{w\\in\\mathcal{W}}\\bigl[V_w^*(\\mu)-V_w^{\\pi_{\\mathrm{GPI}}(\\cdot;w,\\Pi)}(\\mu)\\bigr].",
+    "title": "How tightly can Generalized Policy Improvement compress the minimal ε-optimal policy basis relative to the ε-Convex Coverage Set, and what is the computational approximability of optimal k-policy GPI library selection?",
+    "topic": "Successor representations",
+    "where": "Section 3.1, Equation (8), p. 4, and Section 3.2, Theorems 3.2 and 3.5, p. 5",
+    "year": 2022
+  },
+  "source_versions": {
+    "alegresfols": "2022-06-22",
+    "alverbasis": "2021-12-30",
+    "reinkesfr": "2023-08-02",
+    "successorfeatures": "2017-12"
+  },
+  "sources": {
+    "alegresfols": {
+      "authors": [
+        "Lucas N. Alegre",
+        "Ana L. C. Bazzan",
+        "Bruno C. da Silva"
+      ],
+      "edition": "arXiv 2206.11326v1",
+      "pages": 20,
+      "sha256": "98e49691770e8b21084300892b4e33a8691f3ae126088e6d0765988a7ef69497",
+      "title": "Optimistic Linear Support and Successor Features as a Basis for Optimal Policy Transfer",
+      "url": "https://arxiv.org/pdf/2206.11326v1",
+      "year": 2022
+    },
+    "alverbasis": {
+      "authors": [
+        "Safa Alver",
+        "Doina Precup"
+      ],
+      "edition": "arXiv 2112.15025v1",
+      "pages": 17,
+      "sha256": "32f2ef7720dd24aba600508a4a372372ac47f318270a488cd3aa175e08c70745",
+      "title": "Constructing a Good Behavior Basis for Transfer using Generalized Policy Updates",
+      "url": "https://arxiv.org/pdf/2112.15025v1",
+      "year": 2021
+    },
+    "reinkesfr": {
+      "authors": [
+        "Chris Reinke",
+        "Xavier Alameda-Pineda"
+      ],
+      "edition": "TMLR 2023 · arXiv 2110.15701v4",
+      "pages": 34,
+      "sha256": "f4798971f286c4da8eebc24ceb396eaee53cf112c8bd963f45e78a2119467393",
+      "title": "Successor Feature Representations",
+      "url": "https://arxiv.org/pdf/2110.15701v4",
+      "year": 2023
+    },
+    "successorfeatures": {
+      "authors": [
+        "André Barreto",
+        "Will Dabney",
+        "Rémi Munos",
+        "Jonathan J. Hunt",
+        "Tom Schaul",
+        "Hado van Hasselt",
+        "David Silver"
+      ],
+      "edition": "NeurIPS 2017",
+      "pages": 11,
+      "sha256": "2a8cad8ff17d33f8726c3bfa84221a8290a09b29db5265ecaeb099f3ea2a9f32",
+      "title": "Successor Features for Transfer in Reinforcement Learning",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2017/file/350db081a661525235354dd3e19b8c05-Paper.pdf",
+      "year": 2017
+    }
+  }
+}

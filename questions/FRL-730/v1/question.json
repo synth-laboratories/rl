@@ -1,0 +1,107 @@
+{
+  "edition": "2026.31",
+  "posed": "2024-10-23",
+  "question": {
+    "boundary": "Hindsight-observable reductions that reveal true latent states after each episode, tabular-only Block MDP algorithms that do not wrap arbitrary base learners Alg_lat, or self-predictive algorithms relying on intractable global optimism over M_lat do not resolve the problem.",
+    "id": "FRL-730",
+    "lead": "Self-predictive representation learning paired with optimism over latent world models yields universal black-box algorithmic modularity (O2L), yet requires mismatch completeness and intractable global optimism. Whether non-optimistic or polynomial-time self-prediction can achieve algorithmic modularity—or whether algorithmic modularity is strictly harder than statistical modularity—remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><msub><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">k</mi></mrow><mrow><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">b</mi><mi mathvariant=\"normal\">s</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>T</mi><mi>K</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo><mo>≲</mo><msub><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">k</mi></mrow><mrow><mi mathvariant=\"normal\">b</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">e</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>K</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi>T</mi><mo>=</mo><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi>K</mi><mo separator=\"true\">,</mo><mi>H</mi><mo separator=\"true\">,</mo><msub><mi>C</mi><mrow><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">v</mi><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">t</mi></mrow></msub><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"script\">A</mi><mi mathvariant=\"normal\">∣</mi><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"normal\">Φ</mi><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"normal\">∣</mi><msub><mi mathvariant=\"script\">M</mi><mrow><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">t</mi></mrow></msub><mi mathvariant=\"normal\">∣</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathbb{E}[\\mathrm{Risk}_{\\mathrm{obs}}(TK)]\\lesssim \\mathrm{Risk}_{\\mathrm{base}}(K),\\qquad T=\\mathrm{poly}\\bigl(K,H,C_{\\mathrm{cov,st}},|\\mathcal{A}|,\\log(|\\Phi||\\mathcal{M}_{\\mathrm{lat}}|)\\bigr).</annotation></semantics></math>",
+    "meaning": "Can self-predictive representation learning achieve black-box observable-to-latent algorithmic modularity in polynomial time without intractable optimism over M_lat and without mismatch completeness? Conversely, is there a fundamental statistical or computational separation showing that black-box algorithmic modularity strictly requires stronger assumptions than statistical modularity?",
+    "page": 16,
+    "paper": "latent",
+    "progress": [
+      {
+        "id": "FRL-730-E1",
+        "note": "Achieves computationally efficient representation learning for Block MDPs via kinematic state abstraction (HOMER), specialized to tabular latent dynamics rather than general black-box latent learners.",
+        "page": 11,
+        "paper": "misrahomer",
+        "where": "Section 4, Theorem 1, p. 11"
+      },
+      {
+        "id": "FRL-730-E2",
+        "note": "Establishes statistical modularity under latent pushforward coverability and black-box algorithmic modularity via SelfPredict.Opt with optimism and mismatch completeness, posing removing optimism and separating algorithmic from statistical modularity as open.",
+        "page": 16,
+        "paper": "latent",
+        "where": "Theorems 3.1 and 4.1–4.2, Corollary 4.2, pp. 13–15, Section 4.3.3, p. 15, and Section 5, p. 16"
+      },
+      {
+        "id": "FRL-730-E3",
+        "note": "Unifies action-conditional self-predictive representation objectives and characterizes fixed-point behavior, without providing non-optimistic black-box exploration reductions.",
+        "page": 4,
+        "paper": "actionprediction",
+        "where": "Section 3, Lemma 4 and Theorem 2, p. 4"
+      }
+    ],
+    "related": [
+      "FRL-019",
+      "FRL-020",
+      "FRL-086",
+      "FRL-155",
+      "FRL-729"
+    ],
+    "revision": 1,
+    "setup": "Consider a rich-observation episodic MDP M_obs* generated by an unknown base latent MDP M_lat* in M_lat over latent states S and an emission process whose inverse decoder φ* : X → S lies in a known class Φ. Statistical modularity asks whether M_obs* is learnable whenever M_lat is learnable. Algorithmic modularity asks for a black-box observable-to-latent reduction O2L converting any latent-space learner Alg_lat with base risk Risk_base(K) into an observation-space learner achieving E[Risk_obs(T K)] ≲ Risk_base(K) with T = poly(K, H, C_cov,st, |A|, log(|Φ| |M_lat|)).",
+    "status": "Open question",
+    "tex": "\\mathbb{E}[\\mathrm{Risk}_{\\mathrm{obs}}(TK)]\\lesssim \\mathrm{Risk}_{\\mathrm{base}}(K),\\qquad T=\\mathrm{poly}\\bigl(K,H,C_{\\mathrm{cov,st}},|\\mathcal{A}|,\\log(|\\Phi||\\mathcal{M}_{\\mathrm{lat}}|)\\bigr).",
+    "title": "Does algorithmic modularity under latent dynamics strictly require stronger assumptions than statistical modularity, and can self-prediction succeed without optimism?",
+    "topic": "Exploration",
+    "where": "Section 4.3.3, p. 15, and Section 5, p. 16",
+    "year": 2024
+  },
+  "source_versions": {
+    "actionprediction": "2025-05",
+    "latent": "2024-10-23",
+    "misrahomer": "2019-11-13"
+  },
+  "sources": {
+    "actionprediction": {
+      "authors": [
+        "Khimya Khetarpal",
+        "Zhaohan Daniel Guo",
+        "Bernardo Avila Pires",
+        "Yunhao Tang",
+        "Clare Lyle",
+        "Mark Rowland",
+        "Nicolas Heess",
+        "Diana L Borsa",
+        "Arthur Guez",
+        "Will Dabney"
+      ],
+      "edition": "AISTATS 2025, PMLR 258",
+      "pages": 31,
+      "sha256": "ab1cea06c1b3ec5d15633e97f21f0285132a3d18b158c0c69a865016c61b4d99",
+      "title": "A Unifying Framework for Action-Conditional Self-Predictive Reinforcement Learning",
+      "url": "https://raw.githubusercontent.com/mlresearch/v258/main/assets/khetarpal25a/khetarpal25a.pdf",
+      "year": 2025
+    },
+    "latent": {
+      "authors": [
+        "Philip Amortila",
+        "Dylan J. Foster",
+        "Nan Jiang",
+        "Akshay Krishnamurthy",
+        "Zakaria Mhammedi"
+      ],
+      "edition": "arXiv 2410.17904v1",
+      "pages": 80,
+      "sha256": "bf0f38df5800b87d25325e13b5b7c33b0fc58c9ecc194923bde203cf56acb8bb",
+      "title": "Reinforcement Learning under Latent Dynamics: Toward Statistical and Algorithmic Modularity",
+      "url": "https://arxiv.org/pdf/2410.17904v1",
+      "year": 2024
+    },
+    "misrahomer": {
+      "authors": [
+        "Dipendra Misra",
+        "Mikael Henaff",
+        "Akshay Krishnamurthy",
+        "John Langford"
+      ],
+      "edition": "arXiv 1911.05815v1",
+      "pages": 45,
+      "sha256": "43e8371c451071e15269ac28058797b84b09ae95d56151b6dd8bf6ab1f33f720",
+      "title": "Kinematic State Abstraction and Provably Efficient Rich-Observation Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/1911.05815v1",
+      "year": 2019
+    }
+  }
+}

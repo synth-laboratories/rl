@@ -1,0 +1,122 @@
+{
+  "edition": "2026.31",
+  "posed": "2024-03-11",
+  "question": {
+    "boundary": "Algorithms requiring local-simulator reset access, generative model realizability M* in M, density-ratio/weight-function realizability W, or intractable non-convex version-space optimization do not resolve pure-online regression-oracle efficiency under coverability and Bellman completeness.",
+    "id": "FRL-729",
+    "lead": "Under coverability and Bellman completeness, GOLF is statistically optimal yet relies on intractable global optimism over version spaces. Existing computationally efficient coverability algorithms require either model realizability, weight-function realizability, or local-simulator resets—leaving pure-online regression-oracle efficiency under Bellman completeness alone open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msub><mi>C</mi><mrow><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">v</mi></mrow></msub><mo stretchy=\"false\">(</mo><msup><mi>M</mi><mo>∗</mo></msup><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>C</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mtext> </mtext><mo>∧</mo><mtext> </mtext><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msub><mi mathvariant=\"script\">T</mi><mi>h</mi></msub><msub><mi mathvariant=\"script\">F</mi><mrow><mi>h</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>⊆</mo><msub><mi mathvariant=\"script\">F</mi><mi>h</mi></msub><mo separator=\"true\">,</mo><mtext> </mtext><msup><mi>Q</mi><mo>∗</mo></msup><mo>∈</mo><mi mathvariant=\"script\">F</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mtext> </mtext><mo>⟹</mo><mtext> </mtext><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi>C</mi><mo separator=\"true\">,</mo><mi>H</mi><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"script\">F</mi><mi mathvariant=\"normal\">∣</mi><mo separator=\"true\">,</mo><msup><mi>ε</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mtext> episodes and regression-oracle calls</mtext><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\bigl(C_{\\mathrm{cov}}(M^*)\\le C\\bigr)\\ \\wedge\\ \\bigl(\\mathcal{T}_h\\mathcal{F}_{h+1}\\subseteq\\mathcal{F}_h,\\ Q^*\\in\\mathcal{F}\\bigr)\\ \\Longrightarrow\\ \\mathrm{poly}\\bigl(C,H,\\log|\\mathcal{F}|,\\varepsilon^{-1}\\bigr)\\text{ episodes and regression-oracle calls}.</annotation></semantics></math>",
+    "meaning": "What are the weakest representation conditions for computationally efficient pure-online exploration under coverability—specifically, does there exist a regression-oracle-efficient online RL algorithm achieving poly(C, H, log |F|, ε^(−1)) episodes and oracle calls under coverability and Bellman completeness alone, without weight-function or model realizability?",
+    "page": 8,
+    "paper": "coverabilityonline",
+    "progress": [
+      {
+        "id": "FRL-729-E1",
+        "note": "Proves GOLF achieves Õ(√(C_cov H^2 T log |F|)) online regret under coverability and Bellman completeness, but relies on computationally intractable global optimism.",
+        "page": 6,
+        "paper": "coverage",
+        "where": "Section 3.1, Theorem 1, p. 6"
+      },
+      {
+        "id": "FRL-729-E2",
+        "note": "Achieves regression-oracle-efficient RL under pushforward coverability and Bellman completeness via RVFS only by granting local-simulator resets, noting pure-online global optimism remains open.",
+        "page": 14,
+        "paper": "online",
+        "where": "Section 3.2, Theorem 3.1, p. 5, and Section 5, p. 14"
+      },
+      {
+        "id": "FRL-729-E3",
+        "note": "Replaces Bellman completeness with density-ratio realizability under coverability (GLOW), still relying on weight-function realizability rather than value-function regression alone.",
+        "page": 7,
+        "paper": "ratios",
+        "where": "Theorems 3.1–3.2, p. 7"
+      },
+      {
+        "id": "FRL-729-E4",
+        "note": "Introduces computationally efficient CODEX (model-based) and CODEX.W (pushforward coverability plus weight-function realizability), explicitly posing weaker representation conditions as open.",
+        "page": 8,
+        "paper": "coverabilityonline",
+        "where": "Section 5, Theorem 5.1, p. 7, Discussion, p. 8, and Appendix CODEX.W, pp. 25–27"
+      }
+    ],
+    "related": [
+      "FRL-001",
+      "FRL-614",
+      "FRL-633",
+      "FRL-728",
+      "FRL-730"
+    ],
+    "revision": 1,
+    "setup": "Consider an episodic finite-horizon MDP M* with bounded coverability C_cov(M*) = max_{h in [H]} inf_{μ in Δ(X × A)} sup_{π, x, a} d_h^{M*,π}(x, a) / μ(x, a) ≤ C (or L1-coverability). The learner has pure online trajectory access (no local simulator or state resets), a value-function class F satisfying Bellman completeness (T_h F_{h+1} ⊆ F_h) and optimal value realizability (Q* in F), and access only to standard square-loss regression oracles over F and policy optimization over Π—without model realizability (M* in M) or density-ratio/weight-function realizability (w_h^t in W).",
+    "status": "Open question",
+    "tex": "\\bigl(C_{\\mathrm{cov}}(M^*)\\le C\\bigr)\\ \\wedge\\ \\bigl(\\mathcal{T}_h\\mathcal{F}_{h+1}\\subseteq\\mathcal{F}_h,\\ Q^*\\in\\mathcal{F}\\bigr)\\ \\Longrightarrow\\ \\mathrm{poly}\\bigl(C,H,\\log|\\mathcal{F}|,\\varepsilon^{-1}\\bigr)\\text{ episodes and regression-oracle calls}.",
+    "title": "Can a regression-oracle-efficient online RL algorithm learn under coverability and Bellman completeness without weight-function realizability?",
+    "topic": "Exploration",
+    "where": "Section 5, Theorem 5.1, p. 7, and Discussion, p. 8",
+    "year": 2024
+  },
+  "source_versions": {
+    "coverabilityonline": "2024-07",
+    "coverage": "2022-10-09",
+    "online": "2024-04-26",
+    "ratios": "2024-06-04"
+  },
+  "sources": {
+    "coverabilityonline": {
+      "authors": [
+        "Philip Amortila",
+        "Dylan J. Foster",
+        "Akshay Krishnamurthy"
+      ],
+      "edition": "ICML 2024",
+      "pages": 64,
+      "sha256": "31b665b724ddc3003a718bd0957ca0e4e23780ca184e3b0f9e26392c0ee46056",
+      "title": "Scalable Online Exploration via Coverability",
+      "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/amortila24a/amortila24a.pdf",
+      "year": 2024
+    },
+    "coverage": {
+      "authors": [
+        "Tengyang Xie",
+        "Dylan J. Foster",
+        "Yu Bai",
+        "Nan Jiang",
+        "Sham M. Kakade"
+      ],
+      "edition": "arXiv 2210.04157v1",
+      "pages": 44,
+      "sha256": "c0c2963d61cff608d5564a1587fefe7bfa46c0e45746113f70d453318d9056d2",
+      "title": "The Role of Coverage in Online Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2210.04157v1",
+      "year": 2022
+    },
+    "online": {
+      "authors": [
+        "Zakaria Mhammedi",
+        "Dylan J. Foster",
+        "Alexander Rakhlin"
+      ],
+      "edition": "arXiv 2404.15417v2",
+      "pages": 69,
+      "sha256": "7d6f2ad7e9728acc6dbef6fd10c2935e07be83688b99d1c33c6038f5a7312f70",
+      "title": "The Power of Resets in Online Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2404.15417v2",
+      "year": 2024
+    },
+    "ratios": {
+      "authors": [
+        "Philip Amortila",
+        "Dylan J. Foster",
+        "Nan Jiang",
+        "Ayush Sekhari",
+        "Tengyang Xie"
+      ],
+      "edition": "arXiv 2401.09681v2",
+      "pages": 51,
+      "sha256": "2679792a5f7219739f953fdda3e5730df4f41e3807cf6be99ca0b2bdb16eebae",
+      "title": "Harnessing Density Ratios for Online Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2401.09681v2",
+      "year": 2024
+    }
+  }
+}

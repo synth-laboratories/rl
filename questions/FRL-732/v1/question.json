@@ -1,0 +1,101 @@
+{
+  "edition": "2026.31",
+  "posed": "2022-09-28",
+  "question": {
+    "boundary": "Bayesian regret bounds averaged over a prior, frequentist bounds requiring posterior variance inflation (κ strictly above 1), optimistic pseudo-states, or multi-sample Bellman maxima (J strictly above 1) do not resolve vanilla single-sample PSRL.",
+    "id": "FRL-732",
+    "lead": "Vanilla single-sample PSRL attains near-optimal Bayesian regret, yet every known frequentist high-probability regret bound for Dirichlet posterior sampling inflates posterior variance and maximizes over multiple samples. Whether unmodified single-sample PSRL attains minimax-optimal Õ(√(H^3 S A T)) or even polynomial-in-(S, A, H) √T frequentist regret remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>M</mi><mo>∈</mo><msub><mi mathvariant=\"script\">M</mi><mrow><mi>S</mi><mo separator=\"true\">,</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>H</mi></mrow></msub></mrow></munder><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msubsup><mi>V</mi><mn>1</mn><mrow><mo>∗</mo><mo separator=\"true\">,</mo><mi>M</mi></mrow></msubsup><mo stretchy=\"false\">(</mo><msub><mi>s</mi><mn>1</mn></msub><mo stretchy=\"false\">)</mo><mo>−</mo><msubsup><mi>V</mi><mn>1</mn><mrow><msup><mi>π</mi><mi>t</mi></msup><mo separator=\"true\">,</mo><mi>M</mi></mrow></msubsup><mo stretchy=\"false\">(</mo><msub><mi>s</mi><mn>1</mn></msub><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msqrt><mrow><msup><mi>H</mi><mn>3</mn></msup><mi>S</mi><mi>A</mi><mi>T</mi></mrow></msqrt><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mspace width=\"1em\"/><mtext>for vanilla PSRL </mtext><mo stretchy=\"false\">(</mo><mi>J</mi><mo>=</mo><mn>1</mn><mo separator=\"true\">,</mo><mtext> </mtext><mi>κ</mi><mo>=</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\sup_{M\\in\\mathcal{M}_{S,A,H}}\\sum_{t=1}^{T}\\bigl(V_1^{*,M}(s_1)-V_1^{\\pi^t,M}(s_1)\\bigr)\\le \\widetilde{O}\\bigl(\\sqrt{H^3SAT}\\bigr)\\quad\\text{for vanilla PSRL }(J=1,\\ \\kappa=1).</annotation></semantics></math>",
+    "meaning": "With probability at least 1 − δ uniformly over every fixed deterministic MDP M in M_{S,A,H}, does unmodified single-sample uninflated Dirichlet PSRL (J = 1, κ = 1) achieve minimax-optimal Õ(√(H^3 S A T)) frequentist regret—or even poly(S, A, H) √T regret—or can worst-case MDPs trigger catastrophic randomization bias and exponential frequentist regret?",
+    "page": 10,
+    "paper": "optimisticposterior",
+    "progress": [
+      {
+        "id": "FRL-732-E1",
+        "note": "Proves near-optimal Bayesian expected regret for vanilla single-sample PSRL using posterior symmetry, which does not yield worst-case frequentist guarantees.",
+        "page": 3,
+        "paper": "osbandpsrl",
+        "where": "Section 3, Theorem 1, p. 3"
+      },
+      {
+        "id": "FRL-732-E2",
+        "note": "Establishes the first frequentist high-probability regret bound for posterior sampling in communicating MDPs, requiring O(S) posterior samples and Dirichlet inflation with suboptimal scaling.",
+        "page": 5,
+        "paper": "agrawaljiapsrl",
+        "where": "Section 2, Theorem 1, p. 5"
+      },
+      {
+        "id": "FRL-732-E3",
+        "note": "Proves minimax-optimal Õ(√(H^3 S A T)) frequentist regret for OPSRL using J = O(log(SAHT/δ)) samples and Dirichlet inflation, leaving uninflated single-sample PSRL open.",
+        "page": 10,
+        "paper": "optimisticposterior",
+        "where": "Section 3, Theorem 3.1, p. 5, and Section 5, p. 10"
+      }
+    ],
+    "related": [
+      "FRL-153",
+      "FRL-331",
+      "FRL-338",
+      "FRL-733"
+    ],
+    "revision": 1,
+    "setup": "Consider an episodic finite-horizon inhomogeneous tabular MDP M = (S, A, H, {p_h}_{h=1}^H, {r_h}_{h=1}^H) with |S| = S, |A| = A, known rewards in [0, 1], and T episodes. In vanilla PSRL, the learner places an uninflated independent Dirichlet prior Dir(α_0) (with α_0 = O(1), inflation factor κ = 1) on each transition vector p_h(· | s, a), updates to the exact Bayesian posterior Dir(α_0 + n_h^{t-1}(· | s, a)), draws a single transition sample (J = 1) per (h, s, a), and executes the optimal policy π^t of the sampled MDP M̃^t.",
+    "status": "Open question",
+    "tex": "\\sup_{M\\in\\mathcal{M}_{S,A,H}}\\sum_{t=1}^{T}\\bigl(V_1^{*,M}(s_1)-V_1^{\\pi^t,M}(s_1)\\bigr)\\le \\widetilde{O}\\bigl(\\sqrt{H^3SAT}\\bigr)\\quad\\text{for vanilla PSRL }(J=1,\\ \\kappa=1).",
+    "title": "Does vanilla single-sample Posterior Sampling for Reinforcement Learning (PSRL) without posterior inflation achieve minimax-optimal or polynomial frequentist regret?",
+    "topic": "Exploration",
+    "where": "Section 3, Theorem 3.1, p. 5, and Section 5, p. 10",
+    "year": 2022
+  },
+  "source_versions": {
+    "agrawaljiapsrl": "2017-05-19",
+    "optimisticposterior": "2022-12",
+    "osbandpsrl": "2013-06-04"
+  },
+  "sources": {
+    "agrawaljiapsrl": {
+      "authors": [
+        "Shipra Agrawal",
+        "Randy Jia"
+      ],
+      "edition": "arXiv 1705.07041v1",
+      "pages": 31,
+      "sha256": "2249fd0fb876dde6d3346c85f508ee31c22d2adb718eee0222d3be1226204f2f",
+      "title": "Posterior sampling for reinforcement learning: worst-case regret bounds",
+      "url": "https://arxiv.org/pdf/1705.07041v1",
+      "year": 2017
+    },
+    "optimisticposterior": {
+      "authors": [
+        "Daniil Tiapkin",
+        "Denis Belomestny",
+        "Daniele Calandriello",
+        "Éric Moulines",
+        "Rémi Munos",
+        "Alexey Naumov",
+        "Mark Rowland",
+        "Michal Valko",
+        "Pierre Ménard"
+      ],
+      "edition": "NeurIPS 2022",
+      "pages": 15,
+      "sha256": "873bfae09b2657eb09ab88c045ec5131b21a59fd3351b9e927541ced78f99eeb",
+      "title": "Optimistic Posterior Sampling for Reinforcement Learning with Few Samples and Tight Guarantees",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/45e15bae91a6f213d45e203b8a29be48-Paper-Conference.pdf",
+      "year": 2022
+    },
+    "osbandpsrl": {
+      "authors": [
+        "Ian Osband",
+        "Daniel Russo",
+        "Benjamin Van Roy"
+      ],
+      "edition": "arXiv 1306.0940v1",
+      "pages": 10,
+      "sha256": "06216c896fe6c5eec810f03197059e1dd70b176d8fa20b453c305bab62982867",
+      "title": "(More) Efficient Reinforcement Learning via Posterior Sampling",
+      "url": "https://arxiv.org/pdf/1306.0940v1",
+      "year": 2013
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "edition": "2026.31",
+  "posed": "2021-03-14",
+  "question": {
+    "boundary": "Full-rank (d ≥ |S||A|) or infinite-dimensional exactness theorems, single-policy successor-measure approximation bounds, or iterative refitting fixed-point analyses do not establish the finite-rank minimax law in d.",
+    "id": "FRL-735",
+    "lead": "Forward–Backward (FB) and Soft FB representations achieve universal zero-shot optimality for linear rewards and general occupancy utilities only in the full-rank or infinite-dimensional limit. The sharp minimax zero-shot suboptimality at finite dimension d—and the exact reachable stochastic policy set of finite-rank Soft FB—remain open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi mathvariant=\"script\">E</mi><mrow><mi mathvariant=\"normal\">F</mi><mi mathvariant=\"normal\">B</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>d</mi><mo stretchy=\"false\">)</mo><mo>:</mo><mo>=</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mrow><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">k</mi></mrow><mtext> </mtext><mi>d</mi></mrow></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>r</mi><mo>∈</mo><mi mathvariant=\"script\">R</mi></mrow></munder><mi mathvariant=\"normal\">∥</mi><msubsup><mi>V</mi><mi>r</mi><mo>∗</mo></msubsup><mo>−</mo><msubsup><mi>V</mi><mi>r</mi><msub><mi>π</mi><msub><mi>z</mi><mi>r</mi></msub></msub></msubsup><msub><mi mathvariant=\"normal\">∥</mi><mi mathvariant=\"normal\">∞</mi></msub><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi mathvariant=\"script\">E</mi><mrow><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">f</mi><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">F</mi><mi mathvariant=\"normal\">B</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>d</mi><mo stretchy=\"false\">)</mo><mo>:</mo><mo>=</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mrow><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">k</mi></mrow><mtext> </mtext><mi>d</mi></mrow></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>f</mi><mo>∈</mo><mi mathvariant=\"script\">F</mi></mrow></munder><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">[</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>π</mi></munder><mi>f</mi><mo stretchy=\"false\">(</mo><msup><mi>M</mi><mi>π</mi></msup><mo stretchy=\"false\">)</mo><mo>−</mo><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi mathvariant=\"normal\">∥</mi><mi>z</mi><mi mathvariant=\"normal\">∥</mi><mo>&lt;</mo><mn>1</mn></mrow></munder><mi>f</mi><mo stretchy=\"false\">(</mo><msup><mi>M</mi><msub><mi>π</mi><mi>z</mi></msub></msup><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">]</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathcal{E}_{\\mathrm{FB}}(d):=\\inf_{\\mathrm{rank}\\,d}\\sup_{r\\in\\mathcal{R}}\\|V_r^*-V_r^{\\pi_{z_r}}\\|_{\\infty},\\qquad \\mathcal{E}_{\\mathrm{SoftFB}}(d):=\\inf_{\\mathrm{rank}\\,d}\\sup_{f\\in\\mathcal{F}}\\bigl[\\max_{\\pi}f(M^{\\pi})-\\sup_{\\|z\\|&lt;1}f(M^{\\pi_z})\\bigr].</annotation></semantics></math>",
+    "meaning": "What are the sharp minimax upper and lower bounds on E_FB(d; M, R) (and its offline finite-sample rate) in terms of representation dimension d and spectral or Kolmogorov-width invariants of M? Furthermore, for finite dimension d strictly below |S||A|, what is the exact reachable stochastic policy family Π̃_z^{(d)} = {π_z : ‖z‖ strictly below 1} and tight suboptimality E_SoftFB(d; M, F) of Soft FB?",
+    "page": 17,
+    "paper": "touatifborig",
+    "progress": [
+      {
+        "id": "FRL-735-E1",
+        "note": "Proves exact FB zero-shot optimality for all bounded rewards when d ≥ |S||A| and bounds suboptimality in sup-norm successor error, without tight finite-d minimax approximation rates.",
+        "page": 17,
+        "paper": "touatifborig",
+        "where": "Section 3, p. 4, Appendix B.2, Proposition 6, p. 17, and Appendix B.3.1, Theorem 8, pp. 18–19"
+      },
+      {
+        "id": "FRL-735-E2",
+        "note": "Systematically benchmarks FB and successor-feature zero-shot RL across unsupervised offline buffers, observing non-monotonic dimension scaling without finite-d approximation lower bounds.",
+        "page": 1,
+        "paper": "touatizeroshot",
+        "where": "Section 1, pp. 1–2, and Section 5, pp. 12–15"
+      },
+      {
+        "id": "FRL-735-E3",
+        "note": "Proves Soft FB solves arbitrary differentiable general-utility RL in the infinite-dimensional limit, explicitly leaving the finite-dimensional reachable policy set Π̃_z^{(d)} and suboptimality open.",
+        "page": 8,
+        "paper": "bagatellasoftfb",
+        "where": "Section 4.2, Theorem 4.2, p. 4, Section 7, p. 8, and Appendix A.1, pp. 12–13"
+      },
+      {
+        "id": "FRL-735-E4",
+        "note": "Reinterprets finite-rank FB as low-rank successor-measure ratio regression and notes non-monotonic finite-d approximation effects across tasks without sharp finite-d minimax bounds.",
+        "page": 42,
+        "paper": "zhengfb",
+        "where": "Corollary 1 and Appendix discussion, p. 42"
+      }
+    ],
+    "related": [
+      "FRL-026",
+      "FRL-276",
+      "FRL-527",
+      "FRL-736",
+      "FRL-737"
+    ],
+    "revision": 1,
+    "setup": "In a discounted reward-free MDP M = (S, A, P, γ) with full-support sampling measure ρ, a rank-d Forward–Backward representation (F, B) with F : S × A × ℝ^d → ℝ^d and B : S × A → ℝ^d approximates successor measure densities m^{π_z}(s, a, s', a') ≈ F(s, a, z)^T B(s', a'), inducing deterministic policies π_z(s) in argmax_a F(s, a, z)^T z (standard FB) or maximum-entropy stochastic policies π_z for ‖z‖ strictly below 1 (Soft FB). For bounded rewards r in R or differentiable general utilities f in F over the occupancy polytope K(M) = {M^π}, let E_FB(d; M, R) and E_SoftFB(d; M, F) denote minimax worst-case zero-shot suboptimality over rank-d pairs (F, B).",
+    "status": "Open question",
+    "tex": "\\mathcal{E}_{\\mathrm{FB}}(d):=\\inf_{\\mathrm{rank}\\,d}\\sup_{r\\in\\mathcal{R}}\\|V_r^*-V_r^{\\pi_{z_r}}\\|_{\\infty},\\qquad \\mathcal{E}_{\\mathrm{SoftFB}}(d):=\\inf_{\\mathrm{rank}\\,d}\\sup_{f\\in\\mathcal{F}}\\bigl[\\max_{\\pi}f(M^{\\pi})-\\sup_{\\|z\\|<1}f(M^{\\pi_z})\\bigr].",
+    "title": "What is the sharp minimax zero-shot suboptimality and exact finite-rank reachable stochastic policy polytope for rank-d Forward–Backward and Soft Forward–Backward representations?",
+    "topic": "Successor representations",
+    "where": "Section 3, p. 4, Appendix B.2, Proposition 6, p. 17, and Appendix B.3.1, Theorem 8, pp. 18–19",
+    "year": 2021
+  },
+  "source_versions": {
+    "bagatellasoftfb": "2026-02-06",
+    "touatifborig": "2021-10-11",
+    "touatizeroshot": "2023-03-01",
+    "zhengfb": "2026-07-08"
+  },
+  "sources": {
+    "bagatellasoftfb": {
+      "authors": [
+        "Marco Bagatella",
+        "Thomas Rupf",
+        "Georg Martius",
+        "Andreas Krause"
+      ],
+      "edition": "arXiv 2602.06769v1",
+      "pages": 20,
+      "sha256": "3107d64b703c9960ab14d1004dff0d7d81ceba58c8f69a5a8aa5fe23f94e2e0c",
+      "title": "Soft Forward-Backward Representations for Zero-shot Reinforcement Learning with General Utilities",
+      "url": "https://arxiv.org/pdf/2602.06769v1",
+      "year": 2026
+    },
+    "touatifborig": {
+      "authors": [
+        "Ahmed Touati",
+        "Yann Ollivier"
+      ],
+      "edition": "arXiv 2103.07945v3",
+      "pages": 45,
+      "sha256": "067562d59d7038431e073224bda90264fce5fed3d9b1f66544af01bdefee1270",
+      "title": "Learning One Representation to Optimize All Rewards",
+      "url": "https://arxiv.org/pdf/2103.07945v3",
+      "year": 2021
+    },
+    "touatizeroshot": {
+      "authors": [
+        "Ahmed Touati",
+        "Jérémy Rapin",
+        "Yann Ollivier"
+      ],
+      "edition": "arXiv 2209.14935v2",
+      "pages": 41,
+      "sha256": "d6c11483f7bd9d3c9cb419ed46ce70f1a4cad8582051a0f81f7b695fbc3560e8",
+      "title": "Does Zero-Shot Reinforcement Learning Exist?",
+      "url": "https://arxiv.org/pdf/2209.14935v2",
+      "year": 2023
+    },
+    "zhengfb": {
+      "authors": [
+        "Chongyi Zheng",
+        "Royina Karegoudra Jayanth",
+        "Benjamin Eysenbach"
+      ],
+      "edition": "arXiv 2602.11399v2",
+      "pages": 43,
+      "sha256": "5b4c6e5580e9d2f4f38e723d70edacaf958b385a6511a58366a37f2ab70465b1",
+      "title": "Can We Really Learn One Representation to Optimize All Rewards?",
+      "url": "https://arxiv.org/pdf/2602.11399v2",
+      "year": 2026
+    }
+  }
+}

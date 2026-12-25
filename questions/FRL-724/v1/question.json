@@ -1,0 +1,117 @@
+{
+  "edition": "2026.31",
+  "posed": "2024-04-15",
+  "question": {
+    "boundary": "Information-theoretic online-to-offline reductions requiring exponential computation, cryptographic hardness proofs that rely on improper offline oracles outputting outside F, or oracle-efficient algorithms restricted to i.i.d. contextual bandits do not settle proper-oracle OEOE or general polynomial-time E2D.",
+    "id": "FRL-724",
+    "lead": "Information-theoretically, any offline estimation oracle converts into an online estimator and drives Decision-Estimation Coefficient (DEC) interactive learning, yet improper offline oracles hit a cryptographic hardness barrier. Whether proper offline oracles unlock polynomial-time online estimation and oracle-efficient Estimation-to-Decisions remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msubsup><mrow><mi mathvariant=\"normal\">E</mi><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">t</mi></mrow><mi>D</mi><mrow><mi mathvariant=\"normal\">O</mi><mi mathvariant=\"normal\">n</mi></mrow></msubsup><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>log</mi><mo>⁡</mo><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"script\">F</mi><mi mathvariant=\"normal\">∣</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><mi>o</mi><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">g</mi></mrow><mrow><mi mathvariant=\"normal\">D</mi><mi mathvariant=\"normal\">M</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo>≲</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi>γ</mi><mo>&gt;</mo><mn>0</mn></mrow></munder><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">{</mo><mi>T</mi><mtext> </mtext><msubsup><mrow><mi mathvariant=\"normal\">d</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">c</mi></mrow><mi>γ</mi><mi mathvariant=\"normal\">H</mi></msubsup><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">M</mi><mo stretchy=\"false\">)</mo><mo>+</mo><mi>γ</mi><mtext> </mtext><msubsup><mrow><mi mathvariant=\"normal\">E</mi><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">t</mi></mrow><mi mathvariant=\"normal\">H</mi><mrow><mi mathvariant=\"normal\">O</mi><mi mathvariant=\"normal\">f</mi><mi mathvariant=\"normal\">f</mi></mrow></msubsup><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">}</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathrm{Est}_{D}^{\\mathrm{On}}(T)\\le \\mathrm{poly}(\\log|\\mathcal{F}|)\\,o(T),\\qquad \\mathrm{Reg}_{\\mathrm{DM}}(T)\\lesssim \\inf_{\\gamma&gt;0}\\bigl\\{T\\,\\mathrm{dec}_{\\gamma}^{\\mathrm{H}}(\\mathcal{M})+\\gamma\\,\\mathrm{Est}_{\\mathrm{H}}^{\\mathrm{Off}}(T)\\bigr\\}.</annotation></semantics></math>",
+    "meaning": "Does black-box access to a proper offline estimation oracle (always returning f_t inside F, even with β_Off = 0) enable a polynomial-time online estimation algorithm achieving poly(log |F|) · o(T) error? More broadly, can general Estimation-to-Decisions achieve the DEC minimax rate in poly(log |M|, T) time with estimation and sampling oracles without enumerating M or Π?",
+    "page": 14,
+    "paper": "fosteroeoe",
+    "progress": [
+      {
+        "id": "FRL-724-E1",
+        "note": "Proves SquareCB attains optimal contextual-bandit regret in O(A) time per round from an online square-loss regression oracle, establishing the canonical oracle-efficient special case of Estimation-to-Decisions.",
+        "page": 15,
+        "paper": "fostersquarecb",
+        "where": "Section 2.3, p. 8, and Section 5, p. 15"
+      },
+      {
+        "id": "FRL-724-E2",
+        "note": "Proves FALCON achieves optimal contextual-bandit regret from an offline regression oracle under i.i.d. stochastic contexts, without resolving adversarial online estimation or general RL.",
+        "page": 8,
+        "paper": "simchilevifalcon",
+        "where": "Section 1, pp. 1–3, and Section 2.3, p. 8"
+      },
+      {
+        "id": "FRL-724-E3",
+        "note": "Proves information-theoretic offline-to-online estimation universally and cryptographic hardness for improper offline oracles, leaving proper offline oracles and polynomial-time E2D open.",
+        "page": 14,
+        "paper": "fosteroeoe",
+        "where": "Theorems 3.1 and 4.1–4.2, pp. 8–17, Remark 4.1, p. 14, and Sections 6.1–6.2, pp. 20–21"
+      },
+      {
+        "id": "FRL-724-E4",
+        "note": "Unifies PAC, reward-free, and preference-based RL under Generalized DEC while emphasizing that computationally efficient oracle implementations of DEC saddle-point solvers remain open.",
+        "page": 26,
+        "paper": "chenunifieddec",
+        "where": "Section 7, p. 26"
+      }
+    ],
+    "related": [
+      "FRL-610",
+      "FRL-617",
+      "FRL-635",
+      "FRL-725",
+      "FRL-726"
+    ],
+    "revision": 1,
+    "setup": "Consider a sequential estimation class F ⊆ (X → Z) with observation kernel K : Z → Δ(Y) and divergence D (in particular squared Hellinger distance for conditional density estimation and model-based Decision-Making with Structured Observations over model class M and decision space Π). At round t = 1, ..., T, an adversary picks x_t in X and the learner outputs μ_t in Δ(Z) using only black-box calls to a proper offline estimation oracle Alg_Off (returning f_t in F with cumulative offline error at most β_Off, including the exact realizable case β_Off = 0), incurring cumulative online error Est_D^On(T) = ∑_{t=1}^T E[D(z_t, f*(x_t))].",
+    "status": "Open question",
+    "tex": "\\mathrm{Est}_{D}^{\\mathrm{On}}(T)\\le \\mathrm{poly}(\\log|\\mathcal{F}|)\\,o(T),\\qquad \\mathrm{Reg}_{\\mathrm{DM}}(T)\\lesssim \\inf_{\\gamma>0}\\bigl\\{T\\,\\mathrm{dec}_{\\gamma}^{\\mathrm{H}}(\\mathcal{M})+\\gamma\\,\\mathrm{Est}_{\\mathrm{H}}^{\\mathrm{Off}}(T)\\bigr\\}.",
+    "title": "Can a proper offline estimation oracle yield polynomial-time online estimation and DEC-optimal interactive decision making?",
+    "topic": "Learning theory",
+    "where": "Remark 4.1, p. 14, and Sections 6.1–6.2, pp. 20–21",
+    "year": 2024
+  },
+  "source_versions": {
+    "chenunifieddec": "2024-12-22",
+    "fosteroeoe": "2024-04-15",
+    "fostersquarecb": "2020-02-12",
+    "simchilevifalcon": "2020-03-28"
+  },
+  "sources": {
+    "chenunifieddec": {
+      "authors": [
+        "Fan Chen",
+        "Song Mei",
+        "Yu Bai"
+      ],
+      "edition": "arXiv 2209.11745v4",
+      "pages": 102,
+      "sha256": "ccca5d568fd9522b0f8241f787d5e1a57a669b7bfd2ae7d05fab4865aae063f7",
+      "title": "Unified Algorithms for RL with Decision-Estimation Coefficients: PAC, Reward-Free, Preference-Based Learning, and Beyond",
+      "url": "https://arxiv.org/pdf/2209.11745v4",
+      "year": 2024
+    },
+    "fosteroeoe": {
+      "authors": [
+        "Dylan J. Foster",
+        "Yanjun Han",
+        "Jian Qian",
+        "Alexander Rakhlin"
+      ],
+      "edition": "arXiv 2404.10122v1",
+      "pages": 55,
+      "sha256": "b229cc71c2a67fbbad978fb39e3061c60af979a48baea28aa51cd6f4c0901c9e",
+      "title": "Online Estimation via Offline Estimation: An Information-Theoretic Framework",
+      "url": "https://arxiv.org/pdf/2404.10122v1",
+      "year": 2024
+    },
+    "fostersquarecb": {
+      "authors": [
+        "Dylan J. Foster",
+        "Alexander Rakhlin"
+      ],
+      "edition": "arXiv 2002.04926v1",
+      "pages": 37,
+      "sha256": "6778fe8d2d2df35749be34453c442544938d888a8e7e45882a79d578219a9af9",
+      "title": "Beyond UCB: Optimal and Efficient Contextual Bandits with Regression Oracles",
+      "url": "https://arxiv.org/pdf/2002.04926v1",
+      "year": 2020
+    },
+    "simchilevifalcon": {
+      "authors": [
+        "David Simchi-Levi",
+        "Yunzong Xu"
+      ],
+      "edition": "arXiv 2003.12699v1",
+      "pages": 32,
+      "sha256": "0adaf4a796769ee2b9a0194ccdc39097152cbb71072e9d8d07f2daafec437031",
+      "title": "Bypassing the Monster: A Faster and Simpler Optimal Algorithm for Contextual Bandits under Realizability",
+      "url": "https://arxiv.org/pdf/2003.12699v1",
+      "year": 2020
+    }
+  }
+}

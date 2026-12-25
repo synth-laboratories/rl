@@ -1,0 +1,113 @@
+{
+  "edition": "2026.31",
+  "posed": "2023-04-24",
+  "question": {
+    "boundary": "Simultaneous instance-optimal and minimax bounds restricted to unstructured finite-armed bandits or tabular MDPs with suboptimal leading constants, or AEC lower bounds assuming light-tailed/well-behaved regret tails, do not resolve the general DMSO questions.",
+    "id": "FRL-727",
+    "lead": "The Allocation–Estimation Coefficient (AEC) characterizes the finite-time burn-in of non-asymptotic Graves–Lai instance-optimality for well-behaved learners, yet the achieving algorithm AE^2 can suffer linear regret over shorter horizons. Whether a single DMSO algorithm can be simultaneously Graves–Lai instance-optimal and DEC minimax-optimal—and whether heavy-tailed strategies evade the AEC burn-in—remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi mathvariant=\"double-struck\">E</mi><msup><mi>M</mi><mo>∗</mo></msup></msub><mo stretchy=\"false\">[</mo><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">g</mi></mrow><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo><mo>≤</mo><mi>min</mi><mo>⁡</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">{</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo>+</mo><mi>o</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mtext> </mtext><mrow><mi mathvariant=\"normal\">g</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">c</mi></mrow><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">M</mi><mo separator=\"true\">,</mo><msup><mi>M</mi><mo>∗</mo></msup><mo stretchy=\"false\">)</mo><mi>log</mi><mo>⁡</mo><mi>T</mi><mo>+</mo><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">c</mi></mrow><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">M</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mtext> </mtext><mi>o</mi><mo stretchy=\"false\">(</mo><mi>log</mi><mo>⁡</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mtext>  </mtext><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi>T</mi><mtext> </mtext><msubsup><mrow><mi mathvariant=\"normal\">d</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">c</mi></mrow><mi>γ</mi><mi mathvariant=\"normal\">H</mi></msubsup><mo>+</mo><mi>γ</mi><mi>log</mi><mo>⁡</mo><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"script\">M</mi><mi mathvariant=\"normal\">∣</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">}</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathbb{E}_{M^*}[\\mathrm{Reg}(T)]\\le \\min\\Bigl\\{(1+o(1))\\,\\mathrm{glc}(\\mathcal{M},M^*)\\log T+\\mathrm{poly}(\\mathrm{aec}(\\mathcal{M}))\\,o(\\log T),\\;\\widetilde{O}\\bigl(T\\,\\mathrm{dec}_{\\gamma}^{\\mathrm{H}}+\\gamma\\log|\\mathcal{M}|\\bigr)\\Bigr\\}.</annotation></semantics></math>",
+    "meaning": "Does there exist a single DMSO algorithm that simultaneously achieves non-asymptotic Graves–Lai instance-optimal logarithmic regret at large T and DEC minimax-optimal √T-type regret at finite horizons T? Second, for any consistent algorithm achieving optimal expected regret without light-tail regularity restrictions, must the lower-order burn-in still scale as Ω(aec(M))?",
+    "page": 38,
+    "paper": "wagenmakeraec",
+    "progress": [
+      {
+        "id": "FRL-727-E1",
+        "note": "Proves ADA-UCB simultaneously attains Lai–Robbins asymptotic optimality and minimax O(√(KT)) regret in unstructured multi-armed bandits, showing best-of-both-worlds holds without structure.",
+        "page": 5,
+        "paper": "trueindexada",
+        "where": "Theorem 1(a)–(c), p. 5"
+      },
+      {
+        "id": "FRL-727-E2",
+        "note": "Establishes simultaneous asymptotic instance-optimality and minimax-order regret via KL-UCB-type methods in unstructured bandits, without extending to structured DMSO classes.",
+        "page": 9,
+        "paper": "banditshapegms",
+        "where": "Theorem 1, p. 9, and Section 2, p. 6"
+      },
+      {
+        "id": "FRL-727-E3",
+        "note": "Proves asymptotic Graves–Lai instance-optimality for general interactive decision making, but with poly(|Π|) lower-order burn-in and no finite-horizon DEC minimax guarantee.",
+        "page": 10,
+        "paper": "dongmaoptimal",
+        "where": "Theorems 5.1 and 5.2, p. 10"
+      },
+      {
+        "id": "FRL-727-E4",
+        "note": "Introduces AEC and AE^2 for non-asymptotic Graves–Lai optimality with matching lower bounds for well-behaved learners, explicitly leaving simultaneous DEC minimaxity and unrestricted expected-regret AEC necessity open.",
+        "page": 38,
+        "paper": "wagenmakeraec",
+        "where": "Theorems 2.1–2.2 and 3.1, Section 2.4, p. 18, and Section 5, pp. 38–39"
+      }
+    ],
+    "related": [
+      "FRL-200",
+      "FRL-338",
+      "FRL-384",
+      "FRL-726"
+    ],
+    "revision": 1,
+    "setup": "In Decision-Making with Structured Observations with model class M and finite decision space Π, let glc(M, M*) be the Graves–Lai instance-optimal asymptotic coefficient, let aec_ε(M) be the Allocation–Estimation Coefficient measuring the finite-time cost of learning an ε-optimal Graves–Lai allocation η^{M*}, and let dec_γ^H(M) be the Hellinger DEC. Consider an interactive learner interacting with unknown M* in M over T rounds with expected regret E_{M*}[Reg(T)].",
+    "status": "Open question",
+    "tex": "\\mathbb{E}_{M^*}[\\mathrm{Reg}(T)]\\le \\min\\Bigl\\{(1+o(1))\\,\\mathrm{glc}(\\mathcal{M},M^*)\\log T+\\mathrm{poly}(\\mathrm{aec}(\\mathcal{M}))\\,o(\\log T),\\;\\widetilde{O}\\bigl(T\\,\\mathrm{dec}_{\\gamma}^{\\mathrm{H}}+\\gamma\\log|\\mathcal{M}|\\bigr)\\Bigr\\}.",
+    "title": "Can one interactive decision-making algorithm achieve both Graves–Lai instance-optimality and DEC minimax-optimality, and is the AEC burn-in necessary for expected regret?",
+    "topic": "Exploration",
+    "where": "Section 2.4, p. 18, and Section 5, pp. 38–39",
+    "year": 2023
+  },
+  "source_versions": {
+    "banditshapegms": "2018-10-13",
+    "dongmaoptimal": "2023-06-12",
+    "trueindexada": "2018-07",
+    "wagenmakeraec": "2023-04-24"
+  },
+  "sources": {
+    "banditshapegms": {
+      "authors": [
+        "Aurélien Garivier",
+        "Pierre Ménard",
+        "Gilles Stoltz"
+      ],
+      "edition": "arXiv 1602.07182v3",
+      "pages": 29,
+      "sha256": "ee66c9625e2843f1478fc69bfca95bd2c94d24385e9b95554624d5204cacb21d",
+      "title": "Explore First, Exploit Next: The True Shape of Regret in Bandit Problems",
+      "url": "https://arxiv.org/pdf/1602.07182v3",
+      "year": 2018
+    },
+    "dongmaoptimal": {
+      "authors": [
+        "Kefan Dong",
+        "Tengyu Ma"
+      ],
+      "edition": "arXiv 2206.02326v2",
+      "pages": 54,
+      "sha256": "38c61c201a8199df6b7555d856a7997cb2dab1894d046a2e7da2d3fa3ff4d31d",
+      "title": "Asymptotic Instance-Optimal Algorithms for Interactive Decision Making",
+      "url": "https://arxiv.org/pdf/2206.02326v2",
+      "year": 2023
+    },
+    "trueindexada": {
+      "authors": [
+        "Tor Lattimore"
+      ],
+      "edition": "JMLR 19(20), 2018",
+      "pages": 32,
+      "sha256": "3017e68e8a2fb558ebd2b977e4ce7adcc4c301ceadb36a9178a7ade4a81e4534",
+      "title": "Refining the Confidence Level for Optimistic Bandit Strategies",
+      "url": "https://jmlr.org/papers/volume19/17-513/17-513.pdf",
+      "year": 2018
+    },
+    "wagenmakeraec": {
+      "authors": [
+        "Andrew Wagenmaker",
+        "Dylan J. Foster"
+      ],
+      "edition": "arXiv 2304.12466v1",
+      "pages": 125,
+      "sha256": "0e27b9659902806360b858a82f0eba4365ca71452edc00345809f20d013335df",
+      "title": "Instance-Optimality in Interactive Decision Making: Toward a Non-Asymptotic Theory",
+      "url": "https://arxiv.org/pdf/2304.12466v1",
+      "year": 2023
+    }
+  }
+}

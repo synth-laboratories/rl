@@ -1,0 +1,120 @@
+{
+  "edition": "2026.31",
+  "posed": "2025-04-07",
+  "question": {
+    "boundary": "Algorithms restricted to Block MDPs with disjoint latent supports, realizable value- or model-class assumptions, generative-model bounds scaling with spanning capacity rather than d, or exp(O(d)) online algorithms do not resolve poly(d) hybrid-reset agnostic RL in Low-Rank MDPs.",
+    "id": "FRL-731",
+    "lead": "Agnostic policy learning in rank-d Low-Rank MDPs requires exp(Ω(d)) online episodes, whereas hybrid resets (exploratory μ-resets plus local-simulator resets) achieve poly(S) sample complexity in Block MDPs via policy emulators. Although compact policy emulators exist for all pushforward-coverable MDPs including Low-Rank MDPs, whether an algorithm can learn them in poly(d) samples remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msubsup><mi>N</mi><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">g</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">c</mi></mrow><mrow><mi mathvariant=\"normal\">h</mi><mi mathvariant=\"normal\">y</mi><mi mathvariant=\"normal\">b</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">d</mi></mrow></msubsup><mo stretchy=\"false\">(</mo><mi>ε</mi><mo separator=\"true\">,</mo><mi>δ</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi>d</mi><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"script\">A</mi><mi mathvariant=\"normal\">∣</mi><mo separator=\"true\">,</mo><mi>H</mi><mo separator=\"true\">,</mo><msub><mi>C</mi><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">u</mi><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">h</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>μ</mi><mo separator=\"true\">;</mo><mi>M</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"normal\">Π</mi><mi mathvariant=\"normal\">∣</mi><mo separator=\"true\">,</mo><msup><mi>ε</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><msup><mi>δ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">N_{\\mathrm{agnostic}}^{\\mathrm{hybrid}}(\\varepsilon,\\delta)\\le \\mathrm{poly}\\bigl(d,|\\mathcal{A}|,H,C_{\\mathrm{push}}(\\mu;M),\\log|\\Pi|,\\varepsilon^{-1},\\log(\\delta^{-1})\\bigr).</annotation></semantics></math>",
+    "meaning": "Can an algorithm with hybrid reset access construct a compact policy emulator and achieve poly(d, |A|, H, C_push, log |Π|, ε^(−1), log(1/δ)) sample complexity for agnostic policy learning in general rank-d Low-Rank MDPs, extending Block-MDP emulator learning beyond disjoint latent emission supports?",
+    "page": 22,
+    "paper": "concentration",
+    "progress": [
+      {
+        "id": "FRL-731-E1",
+        "note": "Proves agnostic RL in rank-d Low-Rank MDPs under standard online access requires exp(Ω(d)) episodes and is achievable in exp(O(d)).",
+        "page": 7,
+        "paper": "sekhariagnostic",
+        "where": "Section 3, Theorems 1–2, pp. 7–8"
+      },
+      {
+        "id": "FRL-731-E2",
+        "note": "Characterizes agnostic RL with a generative model via spanning capacity, which can be arbitrarily larger than rank d and pushforward concentrability.",
+        "page": 8,
+        "paper": "jiaagnostic",
+        "where": "Section 3, Theorem 1, p. 8"
+      },
+      {
+        "id": "FRL-731-E3",
+        "note": "Proves hybrid resets yield poly(S, A, H, C_push, log |Π|, ε^(−1)) agnostic learning in Block MDPs via policy emulators, proves compact emulators exist for pushforward-coverable MDPs, and leaves poly(d) Low-Rank MDP learning open.",
+        "page": 22,
+        "paper": "concentration",
+        "where": "Theorems 2–4, pp. 7–9, Section 7, p. 22, and Appendix C, p. 36"
+      },
+      {
+        "id": "FRL-731-E4",
+        "note": "Proves μ-resets alone suffer exp(Ω(H)) or exp(Θ(√H)) lower bounds even under policy realizability, confirming hybrid resets as the remaining candidate protocol to beat exponential barriers.",
+        "page": 2,
+        "paper": "muvone",
+        "where": "Theorems 1–3, pp. 2–3"
+      }
+    ],
+    "related": [
+      "FRL-001",
+      "FRL-010",
+      "FRL-111",
+      "FRL-729",
+      "FRL-730"
+    ],
+    "revision": 1,
+    "setup": "Consider an episodic finite-horizon rank-d Low-Rank MDP M = (X, A, P, R, H, d_1) with unknown feature factorization P_h(x' | x, a) = ⟨φ_h*(x, a), μ_h*(x')⟩ and an arbitrary finite policy class Π (agnostic setting: π* need not lie in Π). Under hybrid reset access, the learner can both roll out from an exploratory distribution μ = {μ_h}_{h=1}^H with bounded pushforward concentrability C_push(μ; M) = max_{h, x, a, x'} P_{h-1}(x' | x, a) / μ_h(x') and reset to any previously visited state x in X. The goal is to return π̂ with V^M(π̂) ≥ max_{π in Π} V^M(π) − ε with probability at least 1 − δ.",
+    "status": "Open question",
+    "tex": "N_{\\mathrm{agnostic}}^{\\mathrm{hybrid}}(\\varepsilon,\\delta)\\le \\mathrm{poly}\\bigl(d,|\\mathcal{A}|,H,C_{\\mathrm{push}}(\\mu;M),\\log|\\Pi|,\\varepsilon^{-1},\\log(\\delta^{-1})\\bigr).",
+    "title": "Can agnostic policy learning in rank-d Low-Rank MDPs under hybrid resets achieve poly(d) sample complexity via policy emulators?",
+    "topic": "Exploration",
+    "where": "Section 7, p. 22, and Appendix C, p. 36",
+    "year": 2025
+  },
+  "source_versions": {
+    "concentration": "2025-04-07",
+    "jiaagnostic": "2023-10-09",
+    "muvone": "2026-08-07",
+    "sekhariagnostic": "2021-06-22"
+  },
+  "sources": {
+    "concentration": {
+      "authors": [
+        "Akshay Krishnamurthy",
+        "Gene Li",
+        "Ayush Sekhari"
+      ],
+      "edition": "arXiv 2504.05405v1",
+      "pages": 81,
+      "sha256": "3714e77c10a5cd11b13fc424593d50faa386359ccc81827dd5c2dae2e6fb8b10",
+      "title": "The Role of Environment Access in Agnostic Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2504.05405v1",
+      "year": 2025
+    },
+    "jiaagnostic": {
+      "authors": [
+        "Zeyu Jia",
+        "Gene Li",
+        "Alexander Rakhlin",
+        "Ayush Sekhari",
+        "Nathan Srebro"
+      ],
+      "edition": "arXiv 2310.06113v1",
+      "pages": 72,
+      "sha256": "15dafab8d3a3428b9e7fa71602aa8126c0c5f8d8adefee9737e48b811f9aeb53",
+      "title": "When is Agnostic Reinforcement Learning Statistically Tractable?",
+      "url": "https://arxiv.org/pdf/2310.06113v1",
+      "year": 2023
+    },
+    "muvone": {
+      "authors": [
+        "Gene Li"
+      ],
+      "edition": "arXiv 2608.07772v1",
+      "pages": 9,
+      "sha256": "a176b2ad2626df9ebf41dee2087292f444dc992e6c8a80c75daa18896f084616",
+      "title": "The Sample Complexity of Policy Learning with µ-Resets",
+      "url": "https://arxiv.org/pdf/2608.07772v1",
+      "year": 2026
+    },
+    "sekhariagnostic": {
+      "authors": [
+        "Christoph Dann",
+        "Yishay Mansour",
+        "Mehryar Mohri",
+        "Ayush Sekhari",
+        "Karthik Sridharan"
+      ],
+      "edition": "arXiv 2106.11519v1",
+      "pages": 60,
+      "sha256": "dadb89fe844ec8c7180a939804ac93429b4c0a956e22e0e4043c1e824e723e8b",
+      "title": "Agnostic Reinforcement Learning with Low-Rank MDPs and Rich Observations",
+      "url": "https://arxiv.org/pdf/2106.11519v1",
+      "year": 2021
+    }
+  }
+}

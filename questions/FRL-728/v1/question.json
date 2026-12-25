@@ -1,0 +1,119 @@
+{
+  "edition": "2026.31",
+  "posed": "2022-10-09",
+  "question": {
+    "boundary": "Offline RL guarantees that receive samples directly from μ, online guarantees assuming finite state–action density-ratio coverability C_cov, or algorithms exploiting unrestricted unconstrained linear completeness without separating feature-covariance coverability do not resolve the problem.",
+    "id": "FRL-728",
+    "lead": "Distribution-level coverability suffices for online RL under Bellman completeness while generalized function-class coverability fails exponentially. Whether the natural linear-function intermediate—feature-covariance coverability, which already suffices for offline RL—enables poly(d, C, H) √T online regret remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∀</mi><mi>π</mi><mo>∈</mo><mi mathvariant=\"normal\">Π</mi><mo separator=\"true\">,</mo><mtext> </mtext><mi>h</mi><mo>∈</mo><mo stretchy=\"false\">[</mo><mi>H</mi><mo stretchy=\"false\">]</mo><mo>:</mo><mtext> </mtext><msub><mi mathvariant=\"double-struck\">E</mi><msubsup><mi>d</mi><mi>h</mi><mi>π</mi></msubsup></msub><mo stretchy=\"false\">[</mo><mi>φ</mi><msup><mi>φ</mi><mi mathvariant=\"normal\">⊤</mi></msup><mo stretchy=\"false\">]</mo><mo>⪯</mo><mi>C</mi><mtext> </mtext><msub><mi mathvariant=\"double-struck\">E</mi><msub><mi>μ</mi><mi>h</mi></msub></msub><mo stretchy=\"false\">[</mo><mi>φ</mi><msup><mi>φ</mi><mi mathvariant=\"normal\">⊤</mi></msup><mo stretchy=\"false\">]</mo><mtext> </mtext><mo>⟹</mo><mtext> </mtext><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi mathvariant=\"normal\">A</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">g</mi></mrow></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mi>M</mi></munder><msub><mi mathvariant=\"double-struck\">E</mi><mi>M</mi></msub><mo stretchy=\"false\">[</mo><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">g</mi></mrow><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo><mo>≤</mo><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>C</mi><mo separator=\"true\">,</mo><mi>H</mi><mo stretchy=\"false\">)</mo><msqrt><mi>T</mi></msqrt><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\forall\\pi\\in\\Pi,\\ h\\in[H]:\\ \\mathbb{E}_{d_h^{\\pi}}[\\varphi\\varphi^{\\top}]\\preceq C\\,\\mathbb{E}_{\\mu_h}[\\varphi\\varphi^{\\top}]\\ \\Longrightarrow\\ \\inf_{\\mathrm{Alg}}\\sup_{M}\\mathbb{E}_M[\\mathrm{Reg}(T)]\\le \\mathrm{poly}(d,C,H)\\sqrt{T}.</annotation></semantics></math>",
+    "meaning": "Does the existence of an unknown distribution μ satisfying feature-covariance coverability (together with linear Bellman completeness, or with restricted linear value classes) imply polynomial-sample online exploration with regret poly(d, C, H) √T, even when state–action density-ratio coverability C_cov is infinite?",
+    "page": 16,
+    "paper": "coverage",
+    "progress": [
+      {
+        "id": "FRL-728-E1",
+        "note": "Proves that feature-covariance coverage (relative condition number) suffices for sample-efficient offline RL under linear Bellman completeness via pessimistic actor-critic.",
+        "page": 10,
+        "paper": "zanetteofflineac",
+        "where": "Section 4, Theorems 1–2, pp. 10–11"
+      },
+      {
+        "id": "FRL-728-E2",
+        "note": "Proves GOLF attains Õ(√(C_cov H^2 T log |F|)) under plain coverability, proves generalized coverability fails exponentially online, and explicitly poses feature-covariance coverability as open.",
+        "page": 16,
+        "paper": "coverage",
+        "where": "Theorems 1–4, pp. 6–12, and Section 6.2, p. 16"
+      },
+      {
+        "id": "FRL-728-E3",
+        "note": "Establishes computationally efficient online RL under unconstrained linear Bellman completeness, without isolating feature-covariance coverability as a standalone weaker structural condition.",
+        "page": 3,
+        "paper": "golowichmoitra",
+        "where": "Section 1, Theorem 1.1, p. 3"
+      },
+      {
+        "id": "FRL-728-E4",
+        "note": "Extends coverability to L1 and pushforward notions for online exploration while noting that function-class-aware and feature-aware coverage notions remain open.",
+        "page": 8,
+        "paper": "coverabilityonline",
+        "where": "Section 5, Discussion, p. 8"
+      }
+    ],
+    "related": [
+      "FRL-001",
+      "FRL-018",
+      "FRL-614",
+      "FRL-633",
+      "FRL-729"
+    ],
+    "revision": 1,
+    "setup": "Consider an episodic finite-horizon MDP with horizon H and linear value-function class F = F_1 × ... × F_H where F_h = {(x, a) ↦ ⟨φ(x, a), θ⟩ : θ in Θ ⊂ ℝ^d} satisfies Bellman completeness (T_h F_{h+1} ⊆ F_h) and optimal value realizability (Q_h* in F_h). Suppose there exists an unknown exploratory distribution sequence μ = {μ_h}_{h=1}^H satisfying feature-covariance coverability with parameter C ≥ 1: for every policy π in Π and step h in [H], E_{d_h^π}[φ(x_h, a_h) φ(x_h, a_h)^T] ⪯ C · E_{μ_h}[φ(x_h, a_h) φ(x_h, a_h)^T]. The learner has online trajectory access only.",
+    "status": "Open question",
+    "tex": "\\forall\\pi\\in\\Pi,\\ h\\in[H]:\\ \\mathbb{E}_{d_h^{\\pi}}[\\varphi\\varphi^{\\top}]\\preceq C\\,\\mathbb{E}_{\\mu_h}[\\varphi\\varphi^{\\top}]\\ \\Longrightarrow\\ \\inf_{\\mathrm{Alg}}\\sup_{M}\\mathbb{E}_M[\\mathrm{Reg}(T)]\\le \\mathrm{poly}(d,C,H)\\sqrt{T}.",
+    "title": "Does feature-covariance coverability suffice for sample-efficient online exploration with linear value function approximation?",
+    "topic": "Exploration",
+    "where": "Section 6.2, p. 16",
+    "year": 2022
+  },
+  "source_versions": {
+    "coverabilityonline": "2024-07",
+    "coverage": "2022-10-09",
+    "golowichmoitra": "2024-06-18",
+    "zanetteofflineac": "2021-08-19"
+  },
+  "sources": {
+    "coverabilityonline": {
+      "authors": [
+        "Philip Amortila",
+        "Dylan J. Foster",
+        "Akshay Krishnamurthy"
+      ],
+      "edition": "ICML 2024",
+      "pages": 64,
+      "sha256": "31b665b724ddc3003a718bd0957ca0e4e23780ca184e3b0f9e26392c0ee46056",
+      "title": "Scalable Online Exploration via Coverability",
+      "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/amortila24a/amortila24a.pdf",
+      "year": 2024
+    },
+    "coverage": {
+      "authors": [
+        "Tengyang Xie",
+        "Dylan J. Foster",
+        "Yu Bai",
+        "Nan Jiang",
+        "Sham M. Kakade"
+      ],
+      "edition": "arXiv 2210.04157v1",
+      "pages": 44,
+      "sha256": "c0c2963d61cff608d5564a1587fefe7bfa46c0e45746113f70d453318d9056d2",
+      "title": "The Role of Coverage in Online Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2210.04157v1",
+      "year": 2022
+    },
+    "golowichmoitra": {
+      "authors": [
+        "Noah Golowich",
+        "Ankur Moitra"
+      ],
+      "edition": "arXiv 2406.11640v2",
+      "pages": 45,
+      "sha256": "1ae97b8bbd3de4c72a2a20a182fa1d36b88f2d001e772e6c2c7136dade5eef09",
+      "title": "Linear Bellman Completeness Suffices for Efficient Online Reinforcement Learning with Few Actions",
+      "url": "https://arxiv.org/pdf/2406.11640v2",
+      "year": 2024
+    },
+    "zanetteofflineac": {
+      "authors": [
+        "Andrea Zanette",
+        "Martin J. Wainwright",
+        "Emma Brunskill"
+      ],
+      "edition": "arXiv 2108.08812v1",
+      "pages": 45,
+      "sha256": "0235188137f437450f46d24b763b6cc2f3eac308e648782be44cbdb2b350e537",
+      "title": "Provable Benefits of Actor-Critic Methods for Offline Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2108.08812v1",
+      "year": 2021
+    }
+  }
+}

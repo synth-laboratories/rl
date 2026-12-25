@@ -1,0 +1,101 @@
+{
+  "edition": "2026.31",
+  "posed": "2024-10-07",
+  "question": {
+    "boundary": "Bounds that tighten only the log |M| factor to log N_frac while retaining the multiplicative T^DEC · log N_frac product, or bounds restricted to convex model classes without addressing non-convex co(M) inflation, do not close both gaps.",
+    "id": "FRL-726",
+    "lead": "The interactive Fano method replaced the loose log |M| estimation factor in DEC bounds with the intrinsic fractional covering number log N_frac(M, Δ). Yet two sharp structural barriers remain: a quadratic product gap between max{T^DEC, log N_frac} and T^DEC · log N_frac on convex classes, and an unavoidable convex-hull inflation co(M) on non-convex classes.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>max</mi><mo>⁡</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">{</mo><msup><mi>T</mi><mrow><mi mathvariant=\"normal\">D</mi><mi mathvariant=\"normal\">E</mi><mi mathvariant=\"normal\">C</mi></mrow></msup><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">M</mi><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">Δ</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mtext> </mtext><mi>log</mi><mo>⁡</mo><msub><mi>N</mi><mrow><mi mathvariant=\"normal\">f</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">c</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">M</mi><mo separator=\"true\">,</mo><mn>2</mn><mi mathvariant=\"normal\">Δ</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">}</mo><mo>≲</mo><msup><mi>T</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">M</mi><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">Δ</mi><mo stretchy=\"false\">)</mo><mo>≲</mo><msup><mi>T</mi><mrow><mi mathvariant=\"normal\">D</mi><mi mathvariant=\"normal\">E</mi><mi mathvariant=\"normal\">C</mi></mrow></msup><mo stretchy=\"false\">(</mo><mrow><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">o</mi></mrow><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">M</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">Δ</mi><mo stretchy=\"false\">)</mo><mo>⋅</mo><mi>log</mi><mo>⁡</mo><msub><mi>N</mi><mrow><mi mathvariant=\"normal\">f</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">c</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">M</mi><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">Δ</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\max\\bigl\\{T^{\\mathrm{DEC}}(\\mathcal{M},\\Delta),\\,\\log N_{\\mathrm{frac}}(\\mathcal{M},2\\Delta)\\bigr\\}\\lesssim T^*(\\mathcal{M},\\Delta)\\lesssim T^{\\mathrm{DEC}}(\\mathrm{co}(\\mathcal{M}),\\Delta)\\cdot\\log N_{\\mathrm{frac}}(\\mathcal{M},\\Delta/2).</annotation></semantics></math>",
+    "meaning": "What single interactive complexity measure tightly characterizes T*(M, Δ) across all DMSO and structured-bandit classes, simultaneously eliminating both (1) the quadratic product gap between max{T^DEC, log N_frac} and T^DEC · log N_frac for convex classes M = co(M) and (2) the superpolynomial convex-hull separation between T^DEC(M, Δ) and T^DEC(co(M), Δ) for non-convex classes such as POMDPs?",
+    "page": 25,
+    "paper": "chenassouaddec",
+    "progress": [
+      {
+        "id": "FRL-726-E1",
+        "note": "Proves T^DEC(M, Δ) ≲ T*(M, Δ) ≲ T^DEC(M, Δ) · log |M| via the Constrained DEC, leaving the estimation-complexity gap from log |M| open.",
+        "page": 5,
+        "paper": "fosterconstraineddec",
+        "where": "Section 1.3, p. 5, and Theorem 3.1"
+      },
+      {
+        "id": "FRL-726-E2",
+        "note": "Constructs non-convex partially observable model classes whose minimax sample complexity cannot be bounded polynomially in T^DEC(M, Δ) and log |Π|, showing co(M) cannot simply be dropped.",
+        "page": 1,
+        "paper": "revealing",
+        "where": "Section 1, pp. 1–4, and Appendix I"
+      },
+      {
+        "id": "FRL-726-E3",
+        "note": "Introduces the interactive Fano method and fractional covering number, characterizing finite-time structured bandit learnability while leaving the quadratic convex-class product gap and non-convex hull barrier open.",
+        "page": 25,
+        "paper": "chenassouaddec",
+        "where": "Sections 4.1–4.3, Theorems 16, 19 and 22, pp. 18–25, and Remark 20, p. 25"
+      }
+    ],
+    "related": [
+      "FRL-610",
+      "FRL-724",
+      "FRL-725",
+      "FRL-727"
+    ],
+    "revision": 1,
+    "setup": "In Decision-Making with Structured Observations with model class M, decision space Π, risk L(M, π), and minimax sample complexity T*(M, Δ), let T^DEC(M, Δ) = inf{ε^(−2) : r-dec_ε^c(M) ≤ Δ} and define the fractional covering number N_frac(M, Δ) = inf_{p in Δ(Π)} sup_{M in M} 1 / p(π : L(M, π) ≤ Δ). Under bounded KL diameter and moderate DEC decay, Chen et al. prove max{T^DEC(M, Δ), log N_frac(M, 2Δ)} ≲ T*(M, Δ) ≲ T^DEC(co(M), Δ) · log N_frac(M, Δ/2).",
+    "status": "Open question",
+    "tex": "\\max\\bigl\\{T^{\\mathrm{DEC}}(\\mathcal{M},\\Delta),\\,\\log N_{\\mathrm{frac}}(\\mathcal{M},2\\Delta)\\bigr\\}\\lesssim T^*(\\mathcal{M},\\Delta)\\lesssim T^{\\mathrm{DEC}}(\\mathrm{co}(\\mathcal{M}),\\Delta)\\cdot\\log N_{\\mathrm{frac}}(\\mathcal{M},\\Delta/2).",
+    "title": "What complexity measure closes the quadratic convex-class gap and non-convex hull barrier between the DEC and the fractional covering number?",
+    "topic": "Learning theory",
+    "where": "Sections 4.1–4.3, Theorems 16, 19 and 22, pp. 18–25, and Remark 20, p. 25",
+    "year": 2024
+  },
+  "source_versions": {
+    "chenassouaddec": "2024-12-06",
+    "fosterconstraineddec": "2023-01-19",
+    "revealing": "2023-02-02"
+  },
+  "sources": {
+    "chenassouaddec": {
+      "authors": [
+        "Fan Chen",
+        "Dylan J. Foster",
+        "Yanjun Han",
+        "Jian Qian",
+        "Alexander Rakhlin",
+        "Yunbei Xu"
+      ],
+      "edition": "arXiv 2410.05117v2",
+      "pages": 63,
+      "sha256": "529ccbec88a678f7c3efcd6b502f06114c1c161c15337db2c23191e5f3352f15",
+      "title": "Assouad, Fano, and Le Cam with Interaction: A Unifying Lower Bound Framework and Characterization for Bandit Learnability",
+      "url": "https://arxiv.org/pdf/2410.05117v2",
+      "year": 2024
+    },
+    "fosterconstraineddec": {
+      "authors": [
+        "Dylan J. Foster",
+        "Noah Golowich",
+        "Yanjun Han"
+      ],
+      "edition": "arXiv 2301.08215v1",
+      "pages": 62,
+      "sha256": "bdf81705c217b40b4ea2a30a4e7e5ba0ae59607b759ca8a17239a1c37b8555a2",
+      "title": "Tight Guarantees for Interactive Decision Making with the Decision-Estimation Coefficient",
+      "url": "https://arxiv.org/pdf/2301.08215v1",
+      "year": 2023
+    },
+    "revealing": {
+      "authors": [
+        "Fan Chen",
+        "Huan Wang",
+        "Caiming Xiong",
+        "Song Mei",
+        "Yu Bai"
+      ],
+      "edition": "arXiv 2302.01333v1",
+      "pages": 61,
+      "sha256": "0ca1a6ac8ebe3a27379691cc7de3032c04fda2959138a3b407a8fe25d676a48c",
+      "title": "Lower Bounds for Learning in Revealing POMDPs",
+      "url": "https://arxiv.org/pdf/2302.01333v1",
+      "year": 2023
+    }
+  }
+}

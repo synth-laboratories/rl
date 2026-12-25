@@ -1,0 +1,119 @@
+{
+  "edition": "2026.31",
+  "posed": "2022-09-29",
+  "question": {
+    "boundary": "Lower bounds restricted to tabular weakly-revealing POMDPs rather than general Λ_B-stable PSRs, oracle-free runtime questions for fixed known core tests, or algorithms that enumerate all A^m length-m tests do not resolve these questions.",
+    "id": "FRL-741",
+    "lead": "Under Λ_B-stability and known core test sets {U_h}, OMLE and Explorative E2D learn rank-d_PSR Predictive State Representations in Õ(d_PSR A U_A H^2 Λ_B^2 log N_Θ / ε^2) episodes. Yet matching PSR minimax lower bounds in (d_PSR, U_A, Λ_B) are unknown—and every online PSR algorithm assumes core test sets {U_h} are handed to the learner a priori.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msubsup><mi>T</mi><mrow><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">R</mi></mrow><mo>∗</mo></msubsup><mo>=</mo><mover accent=\"true\"><mi mathvariant=\"normal\">Θ</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msubsup><mi>d</mi><mrow><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">R</mi></mrow><msub><mi>α</mi><mn>1</mn></msub></msubsup><msup><mi>A</mi><msub><mi>α</mi><mn>2</mn></msub></msup><msubsup><mi>U</mi><mi>A</mi><msub><mi>α</mi><mn>3</mn></msub></msubsup><msup><mi>H</mi><msub><mi>α</mi><mn>4</mn></msub></msup><msubsup><mi mathvariant=\"normal\">Λ</mi><mi>B</mi><msub><mi>α</mi><mn>5</mn></msub></msubsup><mo stretchy=\"false\">(</mo><mi>log</mi><mo>⁡</mo><msub><mi mathvariant=\"script\">N</mi><mi mathvariant=\"normal\">Θ</mi></msub><msup><mo stretchy=\"false\">)</mo><msub><mi>α</mi><mn>6</mn></msub></msup><msup><mi>ε</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup><mo fence=\"true\">)</mo></mrow><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mtext>unknown </mtext><mo stretchy=\"false\">{</mo><msub><mi>U</mi><mi>h</mi></msub><mo stretchy=\"false\">}</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">T^*_{\\mathrm{PSR}}=\\widetilde{\\Theta}\\!\\left(d_{\\mathrm{PSR}}^{\\alpha_1}A^{\\alpha_2}U_A^{\\alpha_3}H^{\\alpha_4}\\Lambda_B^{\\alpha_5}(\\log\\mathcal{N}_{\\Theta})^{\\alpha_6}\\varepsilon^{-2}\\right),\\quad \\text{unknown }\\{U_h\\}.</annotation></semantics></math>",
+    "meaning": "First, with known {U_h}, what are the exact minimax exponents (α_1, ..., α_6) in (d_PSR, A, U_A, H, Λ_B, log N_Θ)—specifically, are the quadratic Λ_B^2 and multiplicative d_PSR U_A log N_Θ factors tight for general non-POMDP PSRs? Second, when core test sets {U_h} are unknown (only rank, U_A, test length m, and Λ_B-stability hold), can online exploration learn an ε-optimal policy in poly(d_PSR, A, U_A, Λ_B, H, log N_Θ, ε^(−1)) episodes without A^m test enumeration?",
+    "page": 9,
+    "paper": "shortrecallpsr",
+    "progress": [
+      {
+        "id": "FRL-741-E1",
+        "note": "Proves the first polynomial PAC bound for α_psr-regular PSRs via CRANE with large polynomial exponents, explicitly assuming core test sets U_h are known in advance.",
+        "page": 8,
+        "paper": "zhanpsr",
+        "where": "Section 2.1.1, p. 8, and Section 3"
+      },
+      {
+        "id": "FRL-741-E2",
+        "note": "Establishes OMLE sample complexity for well-conditioned PSRs under the SAIL condition using known core tests, without matching minimax PSR lower bounds.",
+        "page": 5,
+        "paper": "liuomle",
+        "where": "Section 1, Challenge 2, p. 5, and Section 4"
+      },
+      {
+        "id": "FRL-741-E3",
+        "note": "Introduces Λ_B-stability and sharpens known-core-test PSR sample complexity to Õ(d_PSR A U_A H^2 Λ_B^2 log N_Θ / ε^2) via OMLE, E2D, and MOPS, without matching PSR lower bounds or unknown-core-test discovery.",
+        "page": 9,
+        "paper": "shortrecallpsr",
+        "where": "Table 1, p. 2, and Section 4, Theorems 9–10, pp. 9–11"
+      },
+      {
+        "id": "FRL-741-E4",
+        "note": "Develops UCB-type online and offline PSR algorithms with last-iterate guarantees, still requiring known core test sets and leaving sharp minimax lower bounds open.",
+        "page": 7,
+        "paper": "psrucb",
+        "where": "Section 4, Remark 1 and Theorem 1, p. 7"
+      }
+    ],
+    "related": [
+      "FRL-015",
+      "FRL-152",
+      "FRL-631",
+      "FRL-742"
+    ],
+    "revision": 1,
+    "setup": "Consider an episodic finite-horizon rank-d_PSR Predictive State Representation class Θ over horizon H, actions A, and observations O with core test sets {U_h}_{h=1}^H (having action-sequence counts U_A = max_h |U_{A,h}| and test length at most m), optimistic covering number N_Θ, total reward in [0, 1], and Λ_B-stable B-operators satisfying ‖B_{H:h} v‖_Π ≤ Λ_B ‖v‖_1 for all v in the predictive-state span. The learner interacts online to output an ε-optimal policy.",
+    "status": "Open question",
+    "tex": "T^*_{\\mathrm{PSR}}=\\widetilde{\\Theta}\\!\\left(d_{\\mathrm{PSR}}^{\\alpha_1}A^{\\alpha_2}U_A^{\\alpha_3}H^{\\alpha_4}\\Lambda_B^{\\alpha_5}(\\log\\mathcal{N}_{\\Theta})^{\\alpha_6}\\varepsilon^{-2}\\right),\\quad \\text{unknown }\\{U_h\\}.",
+    "title": "What is the sharp minimax sample complexity of Λ_B-stable low-rank PSRs, and is polynomial-sample online PSR learning possible without prior knowledge of core test sets?",
+    "topic": "Partial observability",
+    "where": "Table 1, p. 2, and Section 4, Theorems 9–10, pp. 9–11",
+    "year": 2022
+  },
+  "source_versions": {
+    "liuomle": "2022-11-23",
+    "psrucb": "2024-05",
+    "shortrecallpsr": "2022-12-16",
+    "zhanpsr": "2022-08-13"
+  },
+  "sources": {
+    "liuomle": {
+      "authors": [
+        "Qinghua Liu",
+        "Praneeth Netrapalli",
+        "Csaba Szepesvári",
+        "Chi Jin"
+      ],
+      "edition": "arXiv 2209.14997v3",
+      "pages": 72,
+      "sha256": "8293a9dea5d67e19038bfe7ee20722c5bf2412ad18981ab1f58099c06c7acde9",
+      "title": "Optimistic MLE: A Generic Model-based Algorithm for Partially Observable Sequential Decision Making",
+      "url": "https://arxiv.org/pdf/2209.14997v3",
+      "year": 2022
+    },
+    "psrucb": {
+      "authors": [
+        "Ruiquan Huang",
+        "Yingbin Liang",
+        "Jing Yang"
+      ],
+      "edition": "ICLR 2024",
+      "pages": 43,
+      "sha256": "f0273feea54c928e27674bda39b4e8100191e5dd57d540249464762804edd4aa",
+      "title": "Provably Efficient UCB-type Algorithms For Learning Predictive State Representations",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/cbfa01fae7875353d954429795d954f5-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "shortrecallpsr": {
+      "authors": [
+        "Fan Chen",
+        "Yu Bai",
+        "Song Mei"
+      ],
+      "edition": "arXiv 2209.14990v2",
+      "pages": 50,
+      "sha256": "a25c6d5d7635ac9747552b63ba1e0692df34554be52e4c3b40ff78e8656661df",
+      "title": "Partially Observable RL with B-Stability: Unified Structural Condition and Sharp Sample-Efficient Algorithms",
+      "url": "https://arxiv.org/pdf/2209.14990v2",
+      "year": 2022
+    },
+    "zhanpsr": {
+      "authors": [
+        "Wenhao Zhan",
+        "Masatoshi Uehara",
+        "Wen Sun",
+        "Jason D. Lee"
+      ],
+      "edition": "arXiv 2207.05738v3",
+      "pages": 52,
+      "sha256": "ecf205dc4b6689f250c8fe42dfcbd830b24a81fe46bab19bf88fa06986919f92",
+      "title": "PAC Reinforcement Learning for Predictive State Representations",
+      "url": "https://arxiv.org/pdf/2207.05738v3",
+      "year": 2022
+    }
+  }
+}

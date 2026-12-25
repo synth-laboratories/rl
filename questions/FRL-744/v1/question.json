@@ -1,0 +1,98 @@
+{
+  "edition": "2026.31",
+  "posed": "2024-02-23",
+  "question": {
+    "boundary": "Symmetric Hilbert or Euclidean embeddings whose distortion scales with the asymmetry ratio α(M), or goal-reaching-only quasimetric critics that cannot prompt arbitrary dense rewards r in R zero-shot, do not resolve the problem.",
+    "id": "FRL-744",
+    "lead": "Hilbert Foundation Policies (HILP) leverage Hilbert-space duality so that distances encode temporal geometry while inner products drive zero-shot directional skill prompting. Once MDP transitions are asymmetric, symmetric Hilbert norms suffer distortion scaling with the asymmetry ratio—leaving open whether an asymmetric Hilbert/Finsler-quasimetric structure can preserve both low distortion and provable linear zero-shot prompting.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>s</mi><mo separator=\"true\">,</mo><mi>g</mi></mrow></munder><mfrac><mrow><msub><mi>d</mi><mi mathvariant=\"script\">Z</mi></msub><mo stretchy=\"false\">(</mo><mi>ϕ</mi><mo stretchy=\"false\">(</mo><mi>s</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mi>ϕ</mi><mo stretchy=\"false\">(</mo><mi>g</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo></mrow><mrow><msup><mi>d</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>g</mi><mo stretchy=\"false\">)</mo></mrow></mfrac><mo>≤</mo><mi>κ</mi><mo stretchy=\"false\">(</mo><mi>d</mi><mo stretchy=\"false\">)</mo><mspace width=\"1em\"/><mo>∧</mo><mspace width=\"1em\"/><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>r</mi><mo>∈</mo><mi mathvariant=\"script\">R</mi></mrow></munder><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">∥</mo><msubsup><mi>V</mi><mi>r</mi><mo>∗</mo></msubsup><mo>−</mo><msubsup><mi>V</mi><mi>r</mi><msub><mi>π</mi><msub><mi>z</mi><mi>r</mi></msub></msub></msubsup><msub><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">∥</mo><mi mathvariant=\"normal\">∞</mi></msub><mo>≤</mo><mi>C</mi><mo stretchy=\"false\">(</mo><mi>κ</mi><mo stretchy=\"false\">(</mo><mi>d</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mi>γ</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><msub><mi>ε</mi><mrow><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">n</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>r</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\sup_{s,g}\\frac{d_{\\mathcal{Z}}(\\phi(s),\\phi(g))}{d^*(s,g)}\\le \\kappa(d)\\quad\\wedge\\quad \\sup_{r\\in\\mathcal{R}}\\bigl\\|V_r^*-V_r^{\\pi_{z_r}}\\bigr\\|_{\\infty}\\le C(\\kappa(d),\\gamma)\\,\\varepsilon_{\\mathrm{lin}}(r).</annotation></semantics></math>",
+    "meaning": "Does there exist an asymmetric Hilbert, Krein, Banach, or Randers–Finsler quasimetric representation paired with a dual directional skill-prompting map that achieves low temporal-distance distortion κ(d) without α(M) blow-up AND yields provable zero-shot value suboptimality controlled by κ(d) and linear reward approximation error—or is there an impossibility trade-off between asymmetric quasimetric fidelity and linear zero-shot prompting?",
+    "page": 14,
+    "paper": "parkhilp",
+    "progress": [
+      {
+        "id": "FRL-744-E1",
+        "note": "Handles directed MDP asymmetry via quasimetric embeddings for goal-reaching tasks, without providing a dual inner-product prompting mechanism for general dense rewards.",
+        "page": 4,
+        "paper": "goalquasimetricrl",
+        "where": "Section 3.1, Theorems 1–3, pp. 3–4"
+      },
+      {
+        "id": "FRL-744-E2",
+        "note": "Learns temporal-distance skill representations constrained by symmetric 1-Lipschitz Euclidean norms ‖φ(s') − φ(s)‖_2 ≤ 1, inheriting the same symmetry barrier in directed MDPs.",
+        "page": 4,
+        "paper": "parkmetra",
+        "where": "Section 4, p. 4, and Limitations, p. 10"
+      },
+      {
+        "id": "FRL-744-E3",
+        "note": "Introduces Hilbert Foundation Policies for zero-shot RL and explicitly identifies unifying universal quasimetric distances with Hilbert inner-product prompting as an open limitation.",
+        "page": 14,
+        "paper": "parkhilp",
+        "where": "Sections 4.1–4.2, Equations (3)–(7), pp. 4–5, and Appendix A, p. 14"
+      }
+    ],
+    "related": [
+      "FRL-026",
+      "FRL-277",
+      "FRL-436",
+      "FRL-735",
+      "FRL-743"
+    ],
+    "revision": 1,
+    "setup": "Consider a directed MDP M with optimal goal-reaching temporal quasimetric d*(s, g) = −V*(s; g), asymmetry ratio α(M) = sup_{s ≠ g} d*(s, g) / d*(g, s), and bounded downstream reward class R. HILP embeds states via φ : S → H targeting d*(s, g) = ‖φ(s) − φ(g)‖_H, learns directional skills π_z maximizing r_z(s, s') = ⟨φ(s') − φ(s), z⟩, and prompts zero-shot via linear regression z_r in argmin_z E_ρ[(r(s) − ⟨φ(s), z⟩)^2]. Consider replacing H with a d-dimensional representation φ : S → Z equipped with a latent quasimetric d_Z and dual prompting map r ↦ z_r in Z*.",
+    "status": "Open question",
+    "tex": "\\sup_{s,g}\\frac{d_{\\mathcal{Z}}(\\phi(s),\\phi(g))}{d^*(s,g)}\\le \\kappa(d)\\quad\\wedge\\quad \\sup_{r\\in\\mathcal{R}}\\bigl\\|V_r^*-V_r^{\\pi_{z_r}}\\bigr\\|_{\\infty}\\le C(\\kappa(d),\\gamma)\\,\\varepsilon_{\\mathrm{lin}}(r).",
+    "title": "Can an asymmetric Hilbert or Finsler-quasimetric representation simultaneously achieve low-distortion embedding of directed temporal distances and linear zero-shot policy prompting?",
+    "topic": "Representation learning",
+    "where": "Sections 4.1–4.2, Equations (3)–(7), pp. 4–5, and Appendix A, p. 14",
+    "year": 2024
+  },
+  "source_versions": {
+    "goalquasimetricrl": "2023-07",
+    "parkhilp": "2024-05-26",
+    "parkmetra": "2023-10-13"
+  },
+  "sources": {
+    "goalquasimetricrl": {
+      "authors": [
+        "Tongzhou Wang",
+        "Antonio Torralba",
+        "Phillip Isola",
+        "Amy Zhang"
+      ],
+      "edition": "ICML 2023 · PMLR 202",
+      "pages": 20,
+      "sha256": "36e02e444c6d4e462984c7b5bc6375a1d436084e5370f395b8f25bcd8c5a835f",
+      "title": "Optimal Goal-Reaching Reinforcement Learning via Quasimetric Learning",
+      "url": "https://proceedings.mlr.press/v202/wang23al/wang23al.pdf",
+      "year": 2023
+    },
+    "parkhilp": {
+      "authors": [
+        "Seohong Park",
+        "Tobias Kreiman",
+        "Sergey Levine"
+      ],
+      "edition": "arXiv 2402.15567v2",
+      "pages": 25,
+      "sha256": "f17c6f09e1e9fc94b8d40ba5ce50a61420e88251268563eac854479e84d507a2",
+      "title": "Foundation Policies with Hilbert Representations",
+      "url": "https://arxiv.org/pdf/2402.15567v2",
+      "year": 2024
+    },
+    "parkmetra": {
+      "authors": [
+        "Seohong Park",
+        "Oleh Rybkin",
+        "Sergey Levine"
+      ],
+      "edition": "arXiv 2310.08887v1",
+      "pages": 25,
+      "sha256": "3d60b98db8973fa8f5ed8a94e840387aa4841300a49228aaf694be8e20e45fcd",
+      "title": "METRA: Scalable Unsupervised RL with Metric-Aware Abstraction",
+      "url": "https://arxiv.org/pdf/2310.08887v1",
+      "year": 2023
+    }
+  }
+}

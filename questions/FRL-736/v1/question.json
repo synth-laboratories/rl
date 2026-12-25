@@ -1,0 +1,95 @@
+{
+  "edition": "2026.31",
+  "posed": "2021-01-18",
+  "question": {
+    "boundary": "Full-matrix O(n^2) updates (such as online Sherman–Morrison or full LSTD inversion), second-order updates with frozen feature subspaces (like BN-FB), or first-order TD updates whose convergence rate degrades with (1 − γ)^(−1) do not resolve the problem.",
+    "id": "FRL-736",
+    "lead": "Full-matrix Bellman–Newton updates learn the successor matrix (I − γ P)^(−1) at a local exponential rate independent of γ and the spectrum of P, beating first-order TD's (1 − γ) slowdown. Yet every known low-rank factorized second-order update either freezes its initial feature subspace (BN-FB) or loses Newton acceleration under stochastic sub-sampling.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi mathvariant=\"normal\">lim sup</mi><mo>⁡</mo></mrow><mrow><mi>t</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mfrac><mn>1</mn><mi>t</mi></mfrac><mi>log</mi><mo>⁡</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">∥</mo><msubsup><mi>F</mi><mi>t</mi><mi mathvariant=\"normal\">⊤</mi></msubsup><msub><mi>B</mi><mi>t</mi></msub><mi mathvariant=\"normal\">diag</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>ρ</mi><mo stretchy=\"false\">)</mo><mo>−</mo><msubsup><mi mathvariant=\"normal\">Π</mi><mi>r</mi><mo>∗</mo></msubsup><mo stretchy=\"false\">(</mo><msup><mi mathvariant=\"normal\">Δ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">∥</mo><mo>≤</mo><mo>−</mo><mi>c</mi><mo>&lt;</mo><mn>0</mn><mspace width=\"1em\"/><mtext>in </mtext><mi>O</mi><mo stretchy=\"false\">(</mo><msup><mi>r</mi><mn>2</mn></msup><mo stretchy=\"false\">)</mo><mtext> time/step, independent of </mtext><mi>γ</mi><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">Spec</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mi>P</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\limsup_{t\\to\\infty}\\frac{1}{t}\\log\\bigl\\|F_t^{\\top}B_t\\operatorname{diag}(\\rho)-\\Pi_r^*(\\Delta^{-1})\\bigr\\|\\le -c&lt;0\\quad\\text{in }O(r^2)\\text{ time/step, independent of }\\gamma,\\operatorname{Spec}(P).</annotation></semantics></math>",
+    "meaning": "Does there exist an O(r^2)-per-step sample-based factorized stochastic approximation update that both actively adapts span(F_t, B_t) to the leading r-dimensional singular subspace of (I − γ P)^(−1) and attains a local convergence rate independent of (1 − γ)^(−1) and Spec(P)—or does active low-rank feature learning from single transitions impose an unavoidable Ω(1 − γ) conditioning barrier?",
+    "page": 45,
+    "paper": "bliersuccessorstates",
+    "progress": [
+      {
+        "id": "FRL-736-E1",
+        "note": "Proves environment-independent convergence for full-matrix Bellman–Newton, characterizes first-order factorized TD fixed points, proves rank-r BN-FB preserves ker(B) and im(F^T) without feature learning, and leaves sub-quadratic second-order feature learning open.",
+        "page": 45,
+        "paper": "bliersuccessorstates",
+        "where": "Section 7.4, p. 45, Section 9.3, pp. 53–54, Appendix E, pp. 88–89, and Appendix F.2, p. 96"
+      },
+      {
+        "id": "FRL-736-E2",
+        "note": "Scales rank-d Forward–Backward successor representations to control using first-order semi-gradient TD updates whose conditioning remains governed by (1 − γ)^(−1).",
+        "page": 4,
+        "paper": "touatifborig",
+        "where": "Section 3, pp. 4–5"
+      },
+      {
+        "id": "FRL-736-E3",
+        "note": "Revisits one-step FB as low-rank SVD of behavioral successor measures while continuing to rely on first-order TD updates with horizon-dependent conditioning.",
+        "page": 6,
+        "paper": "zhengfb",
+        "where": "Section 4, pp. 6–7, and Appendix C.6, p. 28"
+      }
+    ],
+    "related": [
+      "FRL-437",
+      "FRL-453",
+      "FRL-527",
+      "FRL-735"
+    ],
+    "revision": 1,
+    "setup": "For a finite Markov process with transition matrix P in ℝ^{n × n}, discount γ in (0, 1), Δ = I − γ P, and full-support sampling distribution ρ in Δ(S), the full-matrix Bellman–Newton ODE dM_t/dt = M_t − M_t Δ M_t contracts E_t = I − M_t Δ at rate e^(−t) independent of γ and Spec(P), at O(n^2) cost per step. Consider a streaming sample-based rank-r factorized update (F_{t+1}, B_{t+1}) = U_t(F_t, B_t; (s_t, s'_t)) with O(r^2) per-step cost (r ≪ n) targeting the optimal r-dimensional L^2(ρ) singular subspace Π_r*(Δ^(−1)).",
+    "status": "Open question",
+    "tex": "\\limsup_{t\\to\\infty}\\frac{1}{t}\\log\\bigl\\|F_t^{\\top}B_t\\operatorname{diag}(\\rho)-\\Pi_r^*(\\Delta^{-1})\\bigr\\|\\le -c<0\\quad\\text{in }O(r^2)\\text{ time/step, independent of }\\gamma,\\operatorname{Spec}(P).",
+    "title": "Can a sub-quadratic, sample-based factorized stochastic approximation algorithm achieve Bellman–Newton's environment-independent convergence rate while actively learning the top-d successor subspace?",
+    "topic": "Successor representations",
+    "where": "Section 7.4, p. 45, Section 9.3, pp. 53–54, and Appendix F.2, p. 96",
+    "year": 2021
+  },
+  "source_versions": {
+    "bliersuccessorstates": "2021-01-18",
+    "touatifborig": "2021-10-11",
+    "zhengfb": "2026-07-08"
+  },
+  "sources": {
+    "bliersuccessorstates": {
+      "authors": [
+        "Léonard Blier",
+        "Corentin Tallec",
+        "Yann Ollivier"
+      ],
+      "edition": "arXiv 2101.07123v1",
+      "pages": 106,
+      "sha256": "826296069d49316ce7495edfdfd29658d9b7c76ea9d195acf3c16750f5521673",
+      "title": "Learning Successor States and Goal-Dependent Values: A Mathematical Viewpoint",
+      "url": "https://arxiv.org/pdf/2101.07123v1",
+      "year": 2021
+    },
+    "touatifborig": {
+      "authors": [
+        "Ahmed Touati",
+        "Yann Ollivier"
+      ],
+      "edition": "arXiv 2103.07945v3",
+      "pages": 45,
+      "sha256": "067562d59d7038431e073224bda90264fce5fed3d9b1f66544af01bdefee1270",
+      "title": "Learning One Representation to Optimize All Rewards",
+      "url": "https://arxiv.org/pdf/2103.07945v3",
+      "year": 2021
+    },
+    "zhengfb": {
+      "authors": [
+        "Chongyi Zheng",
+        "Royina Karegoudra Jayanth",
+        "Benjamin Eysenbach"
+      ],
+      "edition": "arXiv 2602.11399v2",
+      "pages": 43,
+      "sha256": "5b4c6e5580e9d2f4f38e723d70edacaf958b385a6511a58366a37f2ab70465b1",
+      "title": "Can We Really Learn One Representation to Optimize All Rewards?",
+      "url": "https://arxiv.org/pdf/2602.11399v2",
+      "year": 2026
+    }
+  }
+}

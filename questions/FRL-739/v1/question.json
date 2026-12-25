@@ -1,0 +1,123 @@
+{
+  "edition": "2026.31",
+  "posed": "2026-03-09",
+  "question": {
+    "boundary": "Population-level eigenvector uniqueness proofs, oracle bounds assuming ε_GDO-accurate representations and exact Φ-projections, or model-based matrix-perturbation bounds requiring explicit access to P do not establish the model-free trajectory sample complexity.",
+    "id": "FRL-739",
+    "lead": "Graph Drawing Objectives (GDO, GGDO, and ALLO) eliminate rotational ambiguity and yield population value-approximation bounds governed by Fiedler algebraic connectivity λ_2 and spectral gap λ_{k+1} − λ_k. Yet the sharp model-free trajectory sample complexity of learning the top-k Laplacian eigenbasis in non-reversible MDPs remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∥</mi><mi>v</mi><mo>−</mo><msub><mover accent=\"true\"><mi>v</mi><mo>^</mo></mover><mi>k</mi></msub><msub><mi mathvariant=\"normal\">∥</mi><mi mathvariant=\"normal\">Φ</mi></msub><mo>≤</mo><mfrac><mrow><mi mathvariant=\"normal\">∥</mi><mover accent=\"true\"><mi>r</mi><mo>ˉ</mo></mover><msub><mi mathvariant=\"normal\">∥</mi><mi mathvariant=\"normal\">Φ</mi></msub></mrow><msqrt><mrow><msub><mi>λ</mi><mn>2</mn></msub><msub><mi>λ</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow></msqrt></mfrac><mo>+</mo><mi mathvariant=\"normal\">∥</mi><mi>v</mi><msub><mi mathvariant=\"normal\">∥</mi><mi mathvariant=\"normal\">Φ</mi></msub><msqrt><mfrac><mrow><mn>2</mn><msub><mi>ε</mi><mrow><mi mathvariant=\"normal\">G</mi><mi mathvariant=\"normal\">D</mi><mi mathvariant=\"normal\">O</mi></mrow></msub></mrow><msub><mi mathvariant=\"normal\">Δ</mi><mi>k</mi></msub></mfrac></msqrt><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>N</mi><mrow><mi mathvariant=\"normal\">L</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">p</mi></mrow></msub><mo>=</mo><mi mathvariant=\"normal\">Θ</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>k</mi><mo separator=\"true\">,</mo><msubsup><mi>λ</mi><mn>2</mn><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><mo separator=\"true\">,</mo><msubsup><mi mathvariant=\"normal\">Δ</mi><mi>k</mi><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><mo separator=\"true\">,</mo><msup><mi>ε</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\|v-\\hat{v}_k\\|_{\\Phi}\\le \\frac{\\|\\bar{r}\\|_{\\Phi}}{\\sqrt{\\lambda_2\\lambda_{k+1}}}+\\|v\\|_{\\Phi}\\sqrt{\\frac{2\\varepsilon_{\\mathrm{GDO}}}{\\Delta_k}},\\qquad N_{\\mathrm{Lap}}=\\Theta\\bigl(\\mathrm{poly}(k,\\lambda_2^{-1},\\Delta_k^{-1},\\varepsilon^{-1})\\bigr).</annotation></semantics></math>",
+    "meaning": "What is the tight minimax model-free trajectory sample complexity N_Lap(k, ε, δ; λ_2, Δ_k) (both from a single Markovian trajectory and with episodic resets) of learning the top-k Laplacian eigenbasis via GDO, ALLO, or AGDO in non-reversible MDPs—pinning down the sharp exponents in (k, λ_2^(−1), Δ_k^(−1), ε^(−1), log |S|) and certifying convergence of dual/barrier variables without reversibility?",
+    "page": 9,
+    "paper": "giorgilaplacian",
+    "progress": [
+      {
+        "id": "FRL-739-E1",
+        "note": "Introduces the sample-based Graph Drawing Objective (GDO) for learning Laplacian eigenfunctions from transitions, without finite-sample rates or rotational-ambiguity elimination.",
+        "page": 4,
+        "paper": "wulaplacian",
+        "where": "Sections 3–4, pp. 4–6"
+      },
+      {
+        "id": "FRL-739-E2",
+        "note": "Introduces Generalized Graph Drawing (GGDO) eliminating rotational ambiguity at the population level, without finite-sample trajectory complexity guarantees.",
+        "page": 11,
+        "paper": "wangggdo",
+        "where": "Appendix Theorem 1, pp. 11–14"
+      },
+      {
+        "id": "FRL-739-E3",
+        "note": "Introduces Augmented Lagrangian Laplacian Optimization (ALLO) recovering exact ordered eigenpairs without sensitive penalty tuning, explicitly leaving dual-variable convergence theory open.",
+        "page": 9,
+        "paper": "gomezallo",
+        "where": "Section 6, p. 9"
+      },
+      {
+        "id": "FRL-739-E4",
+        "note": "Proves value-approximation bounds linking GDO error and truncation to (λ_2, Δ_k) under oracle Assumptions 3.1–3.2 for non-reversible chains, explicitly leaving model-free trajectory sample complexity open.",
+        "page": 9,
+        "paper": "giorgilaplacian",
+        "where": "Section 3, Theorem 3.3 and Lemmas 3.4–3.6, pp. 4–6, and Section 7, p. 9"
+      }
+    ],
+    "related": [
+      "FRL-239",
+      "FRL-452",
+      "FRL-454",
+      "FRL-738",
+      "FRL-740"
+    ],
+    "revision": 1,
+    "setup": "Consider an ergodic Markov chain induced by a possibly non-reversible policy π with transition matrix P and stationary distribution φ (Φ = diag(φ)), and define the Φ-self-adjoint symmetrized MDP Laplacian L = I − (P + Φ^(−1) P^T Φ)/2 with eigenvalues 0 = λ_1 strictly below λ_2 ≤ ... ≤ λ_{|S|} and Φ-orthonormal eigenvectors Ψ = [u_1, ..., u_k]. Given only model-free trajectory transitions (s_t, s_{t+1}), let Δ_k = λ_{k+1} − λ_k strictly above 0 and let N_Lap(k, ε, δ) denote the trajectory sample complexity required to learn a rank-k representation Ψ̂_N achieving ‖Π_Ψ^Φ − Π_{Ψ̂_N}^Φ‖_Φ ≤ ε and matching the connectivity-governed value error bound.",
+    "status": "Open question",
+    "tex": "\\|v-\\hat{v}_k\\|_{\\Phi}\\le \\frac{\\|\\bar{r}\\|_{\\Phi}}{\\sqrt{\\lambda_2\\lambda_{k+1}}}+\\|v\\|_{\\Phi}\\sqrt{\\frac{2\\varepsilon_{\\mathrm{GDO}}}{\\Delta_k}},\\qquad N_{\\mathrm{Lap}}=\\Theta\\bigl(\\mathrm{poly}(k,\\lambda_2^{-1},\\Delta_k^{-1},\\varepsilon^{-1})\\bigr).",
+    "title": "What is the minimax model-free trajectory sample complexity of learning the top-k Laplacian eigenbasis via Graph Drawing Objectives in non-reversible MDPs?",
+    "topic": "Representation learning",
+    "where": "Section 3, Theorem 3.3 and Lemmas 3.4–3.6, pp. 4–6, and Section 7, p. 9",
+    "year": 2026
+  },
+  "source_versions": {
+    "giorgilaplacian": "2026-06-10",
+    "gomezallo": "2024-04-03",
+    "wangggdo": "2021-07-12",
+    "wulaplacian": "2018-10-10"
+  },
+  "sources": {
+    "giorgilaplacian": {
+      "authors": [
+        "Tommaso Giorgi",
+        "Pierriccardo Olivieri",
+        "Keyue Jiang",
+        "Laura Toni",
+        "Matteo Papini"
+      ],
+      "edition": "arXiv 2603.08558v3",
+      "pages": 32,
+      "sha256": "f35074731ac594ef5c8e29bfcded4b9b3a88847d28de3c94ddd1dde90128259e",
+      "title": "Impact of Connectivity on Laplacian Representations in Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2603.08558v3",
+      "year": 2026
+    },
+    "gomezallo": {
+      "authors": [
+        "Diego Gomez",
+        "Michael Bowling",
+        "Marlos C. Machado"
+      ],
+      "edition": "ICLR 2024 · arXiv 2310.10833v2",
+      "pages": 24,
+      "sha256": "744f9b37b6b1a62ba7d70fac267fb4e124d5e72806c723d5aeae0d7c5100237a",
+      "title": "Proper Laplacian Representation Learning",
+      "url": "https://arxiv.org/pdf/2310.10833v2",
+      "year": 2024
+    },
+    "wangggdo": {
+      "authors": [
+        "Kaixin Wang",
+        "Kuangqi Zhou",
+        "Qixin Zhang",
+        "Jie Shao",
+        "Bryan Hooi",
+        "Jiashi Feng"
+      ],
+      "edition": "arXiv 2107.05545v1",
+      "pages": 20,
+      "sha256": "7d7f91a33309235017ad3148cf032b73ff6d368dc607b2b676869491b42dbde3",
+      "title": "Towards Better Laplacian Representation in Reinforcement Learning with Generalized Graph Drawing",
+      "url": "https://arxiv.org/pdf/2107.05545v1",
+      "year": 2021
+    },
+    "wulaplacian": {
+      "authors": [
+        "Yifan Wu",
+        "George Tucker",
+        "Ofir Nachum"
+      ],
+      "edition": "arXiv 1810.04586v1",
+      "pages": 19,
+      "sha256": "359461c67a0cdf68f46d62864492983928032d1e9ebf1b54951dcb360f97d3f0",
+      "title": "The Laplacian in RL: Learning Representations with Efficient Approximations",
+      "url": "https://arxiv.org/pdf/1810.04586v1",
+      "year": 2018
+    }
+  }
+}

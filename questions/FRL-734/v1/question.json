@@ -1,0 +1,95 @@
+{
+  "edition": "2026.31",
+  "posed": "2025-06-12",
+  "question": {
+    "boundary": "Exact Bayes-optimality proofs for discounted independent arms, regret bounds restricted to uncorrelated finite-horizon K-armed bandits, or finite-state sub-cubic Gittins solvers requiring discrete enumeration of S do not settle these questions.",
+    "id": "FRL-734",
+    "lead": "Gittins index policies are exact Bayes-optimal solutions for discounted independent bandits and show strong empirical performance in Bayesian optimization, yet lack provable regret guarantees in correlated Gaussian-process optimization and even simple-regret Pandora's box—and lack curse-of-dimensionality-free computation on continuous-state Markov chains.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>G</mi><mo stretchy=\"false\">(</mo><mi>s</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msubsup><mi>V</mi><mrow><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">c</mi></mrow><mo lspace=\"0em\" rspace=\"0em\">▹</mo></msubsup><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi>s</mi><mo separator=\"true\">;</mo><mtext> </mtext><mi>G</mi><mo stretchy=\"false\">(</mo><mi>s</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi mathvariant=\"double-struck\">E</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">[</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo>∈</mo><mi mathvariant=\"script\">X</mi></mrow></munder><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>−</mo><mi>f</mi><mo stretchy=\"false\">(</mo><msub><mover accent=\"true\"><mi>x</mi><mo>^</mo></mover><mi>T</mi></msub><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">]</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msqrt><mrow><msub><mi>γ</mi><mi>T</mi></msub><mi mathvariant=\"normal\">/</mi><mi>T</mi></mrow></msqrt><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">G(s)=V_{\\mathrm{loc}}^{\\triangleright}\\bigl(s;\\,G(s)\\bigr),\\qquad \\mathbb{E}\\bigl[\\max_{x\\in\\mathcal{X}}f(x)-f(\\hat{x}_T)\\bigr]\\le \\widetilde{O}\\bigl(\\sqrt{\\gamma_T/T}\\bigr).</annotation></semantics></math>",
+    "meaning": "First, do Gittins index policies satisfy provable simple or cumulative regret bounds in correlated Gaussian-process Bayesian optimization (matching √(γ_T / T)-type rates) and in simple-regret Pandora's box? Second, for continuous-state Markov chains S ⊆ ℝ^d, does there exist an efficient algorithm computing ε-approximate Gittins indices Ĝ(s) without exponential state discretization?",
+    "page": 31,
+    "paper": "scullygittins",
+    "progress": [
+      {
+        "id": "FRL-734-E1",
+        "note": "Proves the first non-Bayesian minimax O(√(K T log K)) regret bound for the finite-horizon Gittins policy in uncorrelated K-armed bandits, leaving correlated optimization and Pandora's box open.",
+        "page": 11,
+        "paper": "gittinsgaussian",
+        "where": "Section 3, Theorem 12, p. 11, and Section 4, p. 12"
+      },
+      {
+        "id": "FRL-734-E2",
+        "note": "Introduces the Pandora's-Box Gittins Index acquisition function for cost-aware and standard Bayesian optimization with strong empirical performance, without proving finite-horizon regret bounds.",
+        "page": 10,
+        "paper": "xiepbgittins",
+        "where": "Section 3, pp. 4–6, and Section 6, p. 10"
+      },
+      {
+        "id": "FRL-734-E3",
+        "note": "Synthesizes Gittins index theory across bandits, queues, and Bayesian optimization, explicitly posing regret bounds for GP-Gittins and simple-regret Pandora's box plus continuous-state Gittins computation as open.",
+        "page": 31,
+        "paper": "scullygittins",
+        "where": "Equations (3.5)–(3.6), p. 13, Section 3.4, p. 14, and Section 6.2, pp. 31–32"
+      }
+    ],
+    "related": [
+      "FRL-335",
+      "FRL-365",
+      "FRL-660",
+      "FRL-732"
+    ],
+    "revision": 1,
+    "setup": "For a Markov chain (S, ∂S, p, r) and alternative reward α in ℝ, define the (s, α)-local two-action MDP with optimal value V_loc*(s; α) and continuation value V_loc^▷(s; α). The Gittins index G(s) is the unique fixed point G(s) = V_loc^▷(s; G(s)) = inf{g in ℝ : V_loc*(s; g) = g}. Extending Gittins policies to correlated Gaussian-process Bayesian optimization f ~ GP(μ, k) with horizon T (such as Pandora's-Box Gittins Index) and to continuous state spaces S ⊆ ℝ^d raises both regret and algorithmic questions.",
+    "status": "Open question",
+    "tex": "G(s)=V_{\\mathrm{loc}}^{\\triangleright}\\bigl(s;\\,G(s)\\bigr),\\qquad \\mathbb{E}\\bigl[\\max_{x\\in\\mathcal{X}}f(x)-f(\\hat{x}_T)\\bigr]\\le \\widetilde{O}\\bigl(\\sqrt{\\gamma_T/T}\\bigr).",
+    "title": "Do Gittins index policies satisfy provable regret bounds in Bayesian optimization and Pandora's box, and can the Gittins index be efficiently computed for continuous-state Markov chains?",
+    "topic": "Exploration",
+    "where": "Section 3.4, p. 14, and Section 6.2, pp. 31–32",
+    "year": 2025
+  },
+  "source_versions": {
+    "gittinsgaussian": "2016-06",
+    "scullygittins": "2025-08-01",
+    "xiepbgittins": "2024-06-28"
+  },
+  "sources": {
+    "gittinsgaussian": {
+      "authors": [
+        "Tor Lattimore"
+      ],
+      "edition": "COLT 2016",
+      "pages": 32,
+      "sha256": "45b8c4b2ac070d24a030d886e10ec74b06f355b1a31471aea744f4da93b59abd",
+      "title": "Regret Analysis of the Finite-Horizon Gittins Index Strategy for Multi-Armed Bandits",
+      "url": "https://proceedings.mlr.press/v49/lattimore16.pdf",
+      "year": 2016
+    },
+    "scullygittins": {
+      "authors": [
+        "Ziv Scully",
+        "Alexander Terenin"
+      ],
+      "edition": "arXiv 2506.10872v3",
+      "pages": 44,
+      "sha256": "9da72b0911047ed1a85b169b2d89ad02c30bdc9573222a28c0e07d4a262a8d24",
+      "title": "The Gittins Index: A Design Principle for Decision-Making Under Uncertainty",
+      "url": "https://arxiv.org/pdf/2506.10872v3",
+      "year": 2025
+    },
+    "xiepbgittins": {
+      "authors": [
+        "Qian Xie",
+        "Raul Astudillo",
+        "Peter Frazier",
+        "Ziv Scully",
+        "Alexander Terenin"
+      ],
+      "edition": "arXiv 2406.20062v1",
+      "pages": 33,
+      "sha256": "7d1e2e11e45e7269070dddea507ed41a1e636ec4a52e3366ca4348cfead2b86b",
+      "title": "Cost-aware Bayesian optimization via the Pandora’s Box Gittins index",
+      "url": "https://arxiv.org/pdf/2406.20062v1",
+      "year": 2024
+    }
+  }
+}

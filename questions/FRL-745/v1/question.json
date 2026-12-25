@@ -1,0 +1,122 @@
+{
+  "edition": "2026.31",
+  "posed": "2023-04-03",
+  "question": {
+    "boundary": "Deterministic-only quasimetric LP recovery theorems, behavioral-policy evaluation bounds without optimal-policy improvement, or zero-error population proofs without finite-sample error-compounding analysis in diam(M)/c do not resolve stochastic quasimetric horizon generalization.",
+    "id": "FRL-745",
+    "lead": "Quasimetric RL recovers optimal V* without bootstrapping only in deterministic MDPs (leaving Q* recovery open), while contrastive successor distances yield valid quasimetrics in stochastic MDPs yet evaluate the behavior policy β rather than optimal control. A provably consistent stochastic optimal-Q* quasimetric objective and finite-sample horizon-generalization complexity bounds remain open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msubsup><mi>d</mi><mrow><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">D</mi></mrow><mi>γ</mi></msubsup><mo stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi><mo separator=\"true\">,</mo><mi>g</mi><mo stretchy=\"false\">)</mo><mo>:</mo><mo>=</mo><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mi>π</mi><mo>∈</mo><mi mathvariant=\"normal\">Π</mi></mrow></munder><mi>log</mi><mo>⁡</mo><mfrac><mrow><msubsup><mi>p</mi><mi>γ</mi><mi>π</mi></msubsup><mo stretchy=\"false\">(</mo><msub><mi>s</mi><mi>K</mi></msub><mo>=</mo><mi>g</mi><mo>∣</mo><msub><mi>s</mi><mn>0</mn></msub><mo>=</mo><mi>g</mi><mo stretchy=\"false\">)</mo></mrow><mrow><msubsup><mi>p</mi><mi>γ</mi><mi>π</mi></msubsup><mo stretchy=\"false\">(</mo><msub><mi>s</mi><mi>K</mi></msub><mo>=</mo><mi>g</mi><mo>∣</mo><msub><mi>s</mi><mn>0</mn></msub><mo>=</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi><mo stretchy=\"false\">)</mo></mrow></mfrac><mo separator=\"true\">,</mo><mspace width=\"2em\"/><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mo stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>g</mi><mo stretchy=\"false\">)</mo></mrow></munder><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">[</mo><msubsup><mi>V</mi><mi>g</mi><mo>∗</mo></msubsup><mo stretchy=\"false\">(</mo><mi>s</mi><mo stretchy=\"false\">)</mo><mo>−</mo><msubsup><mi>V</mi><mi>g</mi><msub><mover accent=\"true\"><mi>π</mi><mo>^</mo></mover><mi>N</mi></msub></msubsup><mo stretchy=\"false\">(</mo><mi>s</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">]</mo><mo>≤</mo><mi>ε</mi><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">d_{\\mathrm{SD}}^{\\gamma}(s,a,g):=\\min_{\\pi\\in\\Pi}\\log\\frac{p_{\\gamma}^{\\pi}(s_K=g\\mid s_0=g)}{p_{\\gamma}^{\\pi}(s_K=g\\mid s_0=s,a)},\\qquad \\max_{(s,g)}\\bigl[V_g^*(s)-V_g^{\\hat{\\pi}_N}(s)\\bigr]\\le \\varepsilon.</annotation></semantics></math>",
+    "meaning": "First, does there exist a bootstrapping-free (or contraction-stable) quasimetric objective whose unique population minimizer over Qmet(S × A) is the optimal stochastic successor distance d_SD^γ(s, a, g) / Q*(s, a; g) from suboptimal behavior data β? Second, what is the sharp offline sample complexity for global horizon generalization from local coverage radius c to global diameter diam(M) ≫ c as a function of (diam(M)/c, (1 − γ)^(−1), stitching coverage, N)?",
+    "page": 7,
+    "paper": "goalquasimetricrl",
+    "progress": [
+      {
+        "id": "FRL-745-E1",
+        "note": "Proves exact and approximate V* recovery for QRL in deterministic MDPs via quasimetric LP constraints while explicitly leaving Q* and optimal-policy recovery guarantees open.",
+        "page": 7,
+        "paper": "goalquasimetricrl",
+        "where": "Section 3.1.1, Theorems 2–3, p. 4, and Section 3.4, p. 7"
+      },
+      {
+        "id": "FRL-745-E2",
+        "note": "Formalizes planning invariance and horizon generalization from local ball B_c in the zero-error limit, noting that finite-data learning of planning-invariant representations remains open.",
+        "page": 13,
+        "paper": "myershorizon",
+        "where": "Section 5.1, Definitions 3–4, p. 6, Section 5.4, p. 13, and Appendix C, p. 25"
+      },
+      {
+        "id": "FRL-745-E3",
+        "note": "Proves the successor distance d_SD^γ is a valid quasimetric in arbitrary stochastic MDPs, while practical CMD estimates behavioral contrastive occupancies p_γ^β rather than optimal min_π distances.",
+        "page": 5,
+        "paper": "myerscmd",
+        "where": "Sections 3.2–3.3, Definition 3.2 and Theorem 3.4, pp. 4–5"
+      },
+      {
+        "id": "FRL-745-E4",
+        "note": "Combines quasimetric invariance with contrastive successor features in Temporal Metric Distillation while noting that avoiding TD Q-learning compounding error for optimal values remains open.",
+        "page": 4,
+        "paper": "myerstmd",
+        "where": "Section 2, p. 4"
+      }
+    ],
+    "related": [
+      "FRL-383",
+      "FRL-435",
+      "FRL-436",
+      "FRL-743",
+      "FRL-744"
+    ],
+    "revision": 1,
+    "setup": "Consider offline goal-conditioned RL in a stochastic MDP M = (S, A, P, γ) given N trajectories from a suboptimal behavior policy β covering only short-horizon state–goal pairs B_c = {(s, g) : d_SD^γ(s, g) strictly below c}. Define the optimal successor distance d_SD^γ(s, a, g) = min_{π in Π} log(p_γ^π(s_K = g | s_0 = g) / p_γ^π(s_K = g | s_0 = s, a)) for K ~ Geom(1 − γ), which is a valid quasimetric inducing optimal planning-invariant policies π(a | s, g) in argmin_a d_SD^γ(s, a, g) that generalize from B_c to all (s, g) in the zero-error limit.",
+    "status": "Open question",
+    "tex": "d_{\\mathrm{SD}}^{\\gamma}(s,a,g):=\\min_{\\pi\\in\\Pi}\\log\\frac{p_{\\gamma}^{\\pi}(s_K=g\\mid s_0=g)}{p_{\\gamma}^{\\pi}(s_K=g\\mid s_0=s,a)},\\qquad \\max_{(s,g)}\\bigl[V_g^*(s)-V_g^{\\hat{\\pi}_N}(s)\\bigr]\\le \\varepsilon.",
+    "title": "What is the exact Q*-recovery objective and offline sample complexity for planning-invariant horizon generalization in stochastic MDPs via quasimetric and successor-distance representations?",
+    "topic": "Successor representations",
+    "where": "Section 3.1.1, Theorems 2–3, p. 4, and Section 3.4, p. 7",
+    "year": 2023
+  },
+  "source_versions": {
+    "goalquasimetricrl": "2023-07",
+    "myerscmd": "2025-03-10",
+    "myershorizon": "2025-01-06",
+    "myerstmd": "2025-12-02"
+  },
+  "sources": {
+    "goalquasimetricrl": {
+      "authors": [
+        "Tongzhou Wang",
+        "Antonio Torralba",
+        "Phillip Isola",
+        "Amy Zhang"
+      ],
+      "edition": "ICML 2023 · PMLR 202",
+      "pages": 20,
+      "sha256": "36e02e444c6d4e462984c7b5bc6375a1d436084e5370f395b8f25bcd8c5a835f",
+      "title": "Optimal Goal-Reaching Reinforcement Learning via Quasimetric Learning",
+      "url": "https://proceedings.mlr.press/v202/wang23al/wang23al.pdf",
+      "year": 2023
+    },
+    "myerscmd": {
+      "authors": [
+        "Vivek Myers",
+        "Chongyi Zheng",
+        "Anca Dragan",
+        "Sergey Levine",
+        "Benjamin Eysenbach"
+      ],
+      "edition": "arXiv 2406.17098v2",
+      "pages": 21,
+      "sha256": "c50c032753919f5e5116a8c6dc3ee3d385d6eea0966fb6bedaa9ef2c7643addb",
+      "title": "Learning Temporal Distances: Contrastive Successor Features Can Provide a Metric Structure for Decision-Making",
+      "url": "https://arxiv.org/pdf/2406.17098v2",
+      "year": 2025
+    },
+    "myershorizon": {
+      "authors": [
+        "Vivek Myers",
+        "Catherine Ji",
+        "Benjamin Eysenbach"
+      ],
+      "edition": "arXiv 2501.02709v1",
+      "pages": 28,
+      "sha256": "8cec6165175b1559625ce10c7f62591554867cbcd0fda7fa66db4dc1b4916d4d",
+      "title": "Horizon Generalization in Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2501.02709v1",
+      "year": 2025
+    },
+    "myerstmd": {
+      "authors": [
+        "Vivek Myers",
+        "Bill Chunyuan Zheng",
+        "Benjamin Eysenbach",
+        "Sergey Levine"
+      ],
+      "edition": "arXiv 2509.20478v2",
+      "pages": 18,
+      "sha256": "adab306a9881aa1b9111724a3fe651b391036ab453848139bddca4a034d3fbb2",
+      "title": "Offline Goal-conditioned Reinforcement Learning with Quasimetric Representations",
+      "url": "https://arxiv.org/pdf/2509.20478v2",
+      "year": 2025
+    }
+  }
+}
