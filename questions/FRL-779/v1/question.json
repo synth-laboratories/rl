@@ -1,0 +1,97 @@
+{
+  "edition": "2026.33",
+  "posed": "2021-02-10",
+  "question": {
+    "boundary": "Stochastic fixed-cost SSP bounds, expected-regret parameter-free bounds assuming known transitions, or fixed-horizon loop-free adversarial MDP bounds do not settle unknown-transition adversarial SSP bandit tightness, policy-optimization T_max scaling, or high-probability unknown-T_* regret.",
+    "id": "FRL-779",
+    "lead": "In tabular adversarial Stochastic Shortest Path with unknown transitions and bandit feedback, occupancy-measure OMD incurs Õ(√(S^3 A^2 D T_* K)) regret—paying an S√A factor above the Ω(√(S A D T_* K) + D√(S A K)) lower bound—while stacked-discounted policy optimization incurs Õ(√(S^2 A T_max^5 K)), and both require prior knowledge of (T_*, T_max). Closing these gaps and achieving parameter-free high-probability √K bounds remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">Ω</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msqrt><mrow><mi>S</mi><mi>A</mi><mi>D</mi><msub><mi>T</mi><mo>∗</mo></msub><mi>K</mi></mrow></msqrt><mo>+</mo><mi>D</mi><msqrt><mrow><mi>S</mi><mi>A</mi><mi>K</mi></mrow></msqrt><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo>≤</mo><msubsup><mi>R</mi><mi>K</mi><mrow><mi mathvariant=\"normal\">b</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">d</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">t</mi></mrow></msubsup><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msqrt><mrow><msup><mi>S</mi><mn>3</mn></msup><msup><mi>A</mi><mn>2</mn></msup><mi>D</mi><msub><mi>T</mi><mo>∗</mo></msub><mi>K</mi></mrow></msqrt><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msubsup><mi>R</mi><mi>K</mi><mrow><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">O</mi></mrow></msubsup><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msqrt><mrow><msup><mi>S</mi><mn>2</mn></msup><mi>A</mi><msubsup><mi>T</mi><mi>max</mi><mo>⁡</mo><mn>5</mn></msubsup><mi>K</mi></mrow></msqrt><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\Omega\\bigl(\\sqrt{SADT_*K}+D\\sqrt{SAK}\\bigr)\\le R_K^{\\mathrm{bandit}}\\le\\widetilde{O}\\bigl(\\sqrt{S^3A^2DT_*K}\\bigr),\\qquad R_K^{\\mathrm{PO}}\\le\\widetilde{O}\\bigl(\\sqrt{S^2AT_{\\max}^5 K}\\bigr).</annotation></semantics></math>",
+    "meaning": "First, can an efficient algorithm close the S√A gap in adversarial SSP with unknown transitions and bandit feedback—in particular removing the √(S A) bandit penalty over full information and resolving the √(T_*/D) gap? Second, can policy optimization eliminate the T_max^(5/2) blowup to match occupancy-measure methods? Third, can high-probability Õ(√K) adversarial SSP regret be obtained without prior knowledge of T_* and T_max (even with known transitions)?",
+    "page": 8,
+    "paper": "chenadvssp",
+    "progress": [
+      {
+        "id": "FRL-779-E1",
+        "note": "Proves the first √K regret bounds for adversarial SSP with unknown transitions under full-information and bandit feedback, explicitly leaving the √(S A) bandit gap, √(T_*/D) gap, and high-probability unknown-T_* bounds open.",
+        "page": 8,
+        "paper": "chenadvssp",
+        "where": "Table 1, p. 2, Section 2, p. 4, and Theorems 1–2, pp. 7–8"
+      },
+      {
+        "id": "FRL-779-E2",
+        "note": "Introduces stacked discounted approximation and dilated bonuses for adversarial SSP policy optimization, achieving Õ(√(S^2 A T_max^5 K)) under bandit feedback and leaving the T_max^5 gap and linear approximation open.",
+        "page": 13,
+        "paper": "chenpossp",
+        "where": "Section 5, Theorems 9–10, pp. 12–13"
+      },
+      {
+        "id": "FRL-779-E3",
+        "note": "Establishes efficient minimax regret for stochastic fixed-cost SSP via implicit finite-horizon approximation without handling adversarial costs or high-probability parameter-free adversarial bounds.",
+        "page": 10,
+        "paper": "implicitssp",
+        "where": "Theorem 5, p. 10"
+      }
+    ],
+    "related": [
+      "FRL-292",
+      "FRL-387",
+      "FRL-615",
+      "FRL-662",
+      "FRL-778"
+    ],
+    "revision": 1,
+    "setup": "Consider an episodic tabular SSP (S, s_init, g, A, P) with S states, A actions, unknown transitions P, SSP diameter D, and adversarially chosen episode costs c_k : S × A → [0, 1] across K episodes. Let π* be the optimal proper stationary policy in hindsight with expected hitting time T_* from s_init and worst-case expected hitting time T_max = max_s T^{π*}(s). Under bandit feedback, occupancy-measure OMD achieves Õ(√(S^3 A^2 D T_* K)) (paying an extra √(S A) bandit penalty over full information), while policy optimization with stacked discounted approximation and dilated bonuses achieves Õ(√(S^2 A T_max^5 K)), both requiring known T_* and T_max.",
+    "status": "Open question",
+    "tex": "\\Omega\\bigl(\\sqrt{SADT_*K}+D\\sqrt{SAK}\\bigr)\\le R_K^{\\mathrm{bandit}}\\le\\widetilde{O}\\bigl(\\sqrt{S^3A^2DT_*K}\\bigr),\\qquad R_K^{\\mathrm{PO}}\\le\\widetilde{O}\\bigl(\\sqrt{S^2AT_{\\max}^5 K}\\bigr).",
+    "title": "What is the minimax regret for adversarial Stochastic Shortest Path with unknown transitions and bandit feedback, and can parameter-free high-probability bounds be achieved?",
+    "topic": "Exploration",
+    "where": "Table 1, p. 2, Section 2, p. 4, and Theorems 1–2, pp. 7–8",
+    "year": 2021
+  },
+  "source_versions": {
+    "chenadvssp": "2021-06-14",
+    "chenpossp": "2022-02-07",
+    "implicitssp": "2021-11-10"
+  },
+  "sources": {
+    "chenadvssp": {
+      "authors": [
+        "Liyu Chen",
+        "Haipeng Luo"
+      ],
+      "edition": "ICML 2021 · arXiv 2102.05284v2",
+      "pages": 39,
+      "sha256": "398cd542a6f9f46bf73b0930c0067419fbba8623d22063f346300bc9efaa3a83",
+      "title": "Finding the Stochastic Shortest Path with Low Regret: The Adversarial Cost and Unknown Transition Case",
+      "url": "https://arxiv.org/pdf/2102.05284v2",
+      "year": 2021
+    },
+    "chenpossp": {
+      "authors": [
+        "Liyu Chen",
+        "Haipeng Luo",
+        "Aviv Rosenberg"
+      ],
+      "edition": "COLT 2022 · arXiv 2202.03334v1",
+      "pages": 62,
+      "sha256": "d6fb1ee3b42c678d917f649e7fb7c4f07719fbd591d175d12277247cb91290a3",
+      "title": "Policy Optimization for Stochastic Shortest Path",
+      "url": "https://arxiv.org/pdf/2202.03334v1",
+      "year": 2022
+    },
+    "implicitssp": {
+      "authors": [
+        "Liyu Chen",
+        "Mehdi Jafarnia-Jahromi",
+        "Rahul Jain",
+        "Haipeng Luo"
+      ],
+      "edition": "arXiv 2106.08377v2",
+      "pages": 45,
+      "sha256": "1338b06072d0494a051ec2a006a7e3310b27dd34947bb24f4fa789755eba75d0",
+      "title": "Implicit Finite-Horizon Approximation and Efficient Optimal Algorithms for Stochastic Shortest Path",
+      "url": "https://arxiv.org/pdf/2106.08377v2",
+      "year": 2021
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "edition": "2026.33",
+  "posed": "2021-10-25",
+  "question": {
+    "boundary": "Tabular SSP algorithms, fixed-horizon linear-MDP minimax algorithms (where episode length is fixed and termination is automatic), computationally intractable confidence-set optimizers, or bounds assuming c_min strictly positive or known (B_*, T_*) do not settle efficient horizon-free linear SSP.",
+    "id": "FRL-778",
+    "lead": "For linear and linear-mixture Stochastic Shortest Path (SSP) problems, the minimax regret lower bound is Ω(d B_* √K). Existing polynomial-time algorithms either pay T_*^(1/2), blow up as c_min^(−1/2), or degrade to K^(2/3) when zero-cost transitions occur (c_min = 0), while the only horizon-free linear-MDP algorithm (VA-GOPO) is computationally intractable. Achieving efficient, parameter-free, horizon-free minimax regret remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><mtext> </mtext><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>K</mi><mo separator=\"true\">,</mo><mi>A</mi><mo stretchy=\"false\">)</mo><mtext>-time SSP alg. (</mtext><msub><mi>c</mi><mi>min</mi><mo>⁡</mo></msub><mo>=</mo><mn>0</mn><mo separator=\"true\">,</mo><mtext> unknown </mtext><msub><mi>B</mi><mo>∗</mo></msub><mo separator=\"true\">,</mo><msub><mi>T</mi><mo>∗</mo></msub><mtext>)</mtext><mo>:</mo><mspace width=\"1em\"/><msub><mi>R</mi><mi>K</mi></msub><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi>d</mi><msub><mi>B</mi><mo>∗</mo></msub><msqrt><mi>K</mi></msqrt><mo>+</mo><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>d</mi><mo separator=\"true\">,</mo><msub><mi>B</mi><mo>∗</mo></msub><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\exists\\ \\mathrm{poly}(d,K,A)\\text{-time SSP alg. (}c_{\\min}=0,\\ \\text{unknown }B_*,T_*\\text{)}:\\quad R_K=\\widetilde{O}\\bigl(dB_*\\sqrt{K}+\\mathrm{poly}(d,B_*)\\bigr).</annotation></semantics></math>",
+    "meaning": "Does there exist a polynomial-time algorithm for linear or linear-mixture SSP with general costs (c_min = 0) and unknown B_*, T_* that achieves horizon-free minimax regret Õ(d B_* √K + poly(d, B_*)) matching the Ω(d B_* √K) lower bound with no poly(T_*) or c_min^(−1) blowup in the leading term?",
+    "page": 9,
+    "paper": "minlinearssp",
+    "progress": [
+      {
+        "id": "FRL-778-E1",
+        "note": "Initiates linear-mixture SSP, proves the Ω(d B_* √K) lower bound, obtains Õ(d B_* √K + √d B_*^(3/2) √(K/c_min)) for c_min strictly positive and Õ(K^(2/3)) for c_min = 0, and explicitly poses removing c_min^(−1), B_*^(1/2), and known B_*.",
+        "page": 9,
+        "paper": "minlinearssp",
+        "where": "Theorems 5.4, 6.1 and 7.1, pp. 6–8, and Section 9, p. 9"
+      },
+      {
+        "id": "FRL-778-E2",
+        "note": "Derives polynomial-time Õ(d^(3/2) B_* √(T_* K)) regret via finite-horizon reduction and computationally intractable horizon-free Õ(d^(7/2) B_* √K) via VA-GOPO, leaving computationally efficient horizon-free minimax regret open.",
+        "page": 9,
+        "paper": "chenlinearssp",
+        "where": "Theorems 3–6, pp. 6–8, and Section 5, p. 9"
+      },
+      {
+        "id": "FRL-778-E3",
+        "note": "Resolves parameter-free minimax Õ(B_* √(S A K)) regret in tabular SSP via EB-SSP using statewise doubling tricks that do not transfer to linear function approximation.",
+        "page": 9,
+        "paper": "parameterssp",
+        "where": "Corollary 6, p. 9, and Theorem 9, p. 10"
+      },
+      {
+        "id": "FRL-778-E4",
+        "note": "Shows some T_* dependence is unavoidable in lower-order terms without prior knowledge in tabular SSP, clarifying the achievable leading-term frontier.",
+        "page": 13,
+        "paper": "ssp",
+        "where": "Theorem 11 and Section 7, p. 13"
+      }
+    ],
+    "related": [
+      "FRL-007",
+      "FRL-012",
+      "FRL-288",
+      "FRL-387",
+      "FRL-388",
+      "FRL-779"
+    ],
+    "revision": 1,
+    "setup": "Consider a Stochastic Shortest Path MDP (S, A, g, c, P) with variable-horizon goal-reaching dynamics under d-dimensional linear-mixture transitions P(s' | s, a) = ⟨θ*, φ(s' | s, a)⟩ or linear-MDP transitions P(· | s, a) = ⟨φ(s, a), μ*(·)⟩, general non-negative costs c(s, a) in [c_min, 1] allowing c_min = 0, optimal cost-to-go bound B_* = max_s V*(s), and optimal expected hitting time T_* = max_s T^{π*}(s). LEVIS+ requires known B_* and pays √(d) B_*^(3/2) √(K/c_min) (or K^(2/3) at c_min = 0); in linear-MDP SSP, polynomial-time finite-horizon reductions pay Õ(d^(3/2) B_* √(T_* K)), whereas VA-GOPO achieves horizon-free Õ(d^(7/2) B_* √K) via intractable global confidence-set optimization.",
+    "status": "Open question",
+    "tex": "\\exists\\ \\mathrm{poly}(d,K,A)\\text{-time SSP alg. (}c_{\\min}=0,\\ \\text{unknown }B_*,T_*\\text{)}:\\quad R_K=\\widetilde{O}\\bigl(dB_*\\sqrt{K}+\\mathrm{poly}(d,B_*)\\bigr).",
+    "title": "Can a computationally efficient algorithm achieve horizon-free minimax regret Õ(d B_* √K) in linear and linear-mixture Stochastic Shortest Path under general costs (c_min = 0) and unknown B_*?",
+    "topic": "Exploration",
+    "where": "Sections 5–7, Theorems 5.4, 6.1 and 7.1, pp. 6–8, and Section 9, p. 9",
+    "year": 2021
+  },
+  "source_versions": {
+    "chenlinearssp": "2021-12-18",
+    "minlinearssp": "2022-07-05",
+    "parameterssp": "2021-12",
+    "ssp": "2022-10-10"
+  },
+  "sources": {
+    "chenlinearssp": {
+      "authors": [
+        "Liyu Chen",
+        "Rahul Jain",
+        "Haipeng Luo"
+      ],
+      "edition": "ICML 2022 · arXiv 2112.09859v1",
+      "pages": 42,
+      "sha256": "7b1750d624317a2b1faddc22df31a85db1b50e721dd02648ba43d1bcf4a762ee",
+      "title": "Improved No-Regret Algorithms for Stochastic Shortest Path with Linear MDP",
+      "url": "https://arxiv.org/pdf/2112.09859v1",
+      "year": 2022
+    },
+    "minlinearssp": {
+      "authors": [
+        "Yifei Min",
+        "Jiafan He",
+        "Tianhao Wang",
+        "Quanquan Gu"
+      ],
+      "edition": "ICML 2022 · arXiv 2110.12727v3",
+      "pages": 46,
+      "sha256": "3f6c7f69f7859f98fcd70683f931b5d3e0784a174f2432579eb0b875967654f9",
+      "title": "Learning Stochastic Shortest Path with Linear Function Approximation",
+      "url": "https://arxiv.org/pdf/2110.12727v3",
+      "year": 2022
+    },
+    "parameterssp": {
+      "authors": [
+        "Jean Tarbouriech",
+        "Runlong Zhou",
+        "Simon S. Du",
+        "Matteo Pirotta",
+        "Michal Valko",
+        "Alessandro Lazaric"
+      ],
+      "edition": "NeurIPS 2021",
+      "pages": 13,
+      "sha256": "f44fbcefa542132d03aa89a8105f0996d84aefc5e9fa184d1a2f16084e1ba9cb",
+      "title": "Stochastic Shortest Path: Minimax, Parameter-Free and Towards Horizon-Free Regret",
+      "url": "https://proceedings.neurips.cc/paper/2021/file/367147f1755502d9bc6189f8e2c3005d-Paper.pdf",
+      "year": 2021
+    },
+    "ssp": {
+      "authors": [
+        "Liyu Chen",
+        "Andrea Tirinzoni",
+        "Matteo Pirotta",
+        "Alessandro Lazaric"
+      ],
+      "edition": "arXiv 2210.04946v1",
+      "pages": 46,
+      "sha256": "de055c2352b46083832ba21e5de3c1d436118dae8efc5aa14ef997ff8e83ee3e",
+      "title": "Reaching Goals is Hard: Settling the Sample Complexity of the Stochastic Shortest Path",
+      "url": "https://arxiv.org/pdf/2210.04946v1",
+      "year": 2022
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "edition": "2026.33",
+  "posed": "2025-03-11",
+  "question": {
+    "boundary": "Randomized mixture outputs Unif(π_1, …, π_n), single-MDP offline RL bounds, or online i.i.d.-environment uniform-convergence bounds scaling with log N(Π, ε) do not resolve single-policy policy-class-independent offline ZSG or non-i.i.d. environment curricula.",
+    "id": "FRL-766",
+    "lead": "In multi-environment offline RL across n training environments, pessimistic empirical risk minimization (PERM) outputs a single policy with seed-generalization error scaling as √(log N(Π, ε)/n), whereas model-free mirror descent (PPPO) removes policy-class complexity to √(log|A|/n) by outputting a uniform mixture over n policies. Whether a single policy can achieve the policy-class-independent rate—and how zero-shot guarantees behave under non-i.i.d. environment selection—remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mrow><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">u</mi><mi mathvariant=\"normal\">b</mi><mi mathvariant=\"normal\">O</mi><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">t</mi></mrow><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>π</mi><mo>^</mo></mover><mo stretchy=\"false\">)</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>H</mi><mo stretchy=\"false\">)</mo><msqrt><mrow><mi>log</mi><mo>⁡</mo><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"script\">A</mi><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"normal\">/</mi><mi>n</mi></mrow></msqrt><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo>+</mo><msub><mi>I</mi><mn>2</mn></msub><mspace width=\"1em\"/><mtext>for a single </mtext><mover accent=\"true\"><mi>π</mi><mo>^</mo></mover><mo>∈</mo><mi mathvariant=\"normal\">Π</mi><mtext> and non-i.i.d. </mtext><msub><mi>M</mi><mrow><mn>1</mn><mo>:</mo><mi>n</mi></mrow></msub><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathrm{SubOpt}(\\hat{\\pi})\\le\\widetilde{O}\\bigl(\\mathrm{poly}(H)\\sqrt{\\log|\\mathcal{A}|/n}\\bigr)+I_2\\quad\\text{for a single }\\hat{\\pi}\\in\\Pi\\text{ and non-i.i.d. }M_{1:n}.</annotation></semantics></math>",
+    "meaning": "First, does there exist an offline RL algorithm returning a single stationary policy (without randomizing over n iterates or storing n separate pessimistic critics) whose zero-shot environment-generalization error achieves Õ(poly(H)√(log|A|/n)), unifying PERM and PPPO? Second, what sharp zero-shot generalization rates hold when training environments M_1, …, M_n are sampled non-i.i.d. via adaptive replay or curriculum distributions?",
+    "page": 10,
+    "paper": "wangofflinezsg",
+    "progress": [
+      {
+        "id": "FRL-766-E1",
+        "note": "Proves context-blind single-MDP PEVI fails on zero-shot generalization, establishes the contrasting PERM and PPPO bounds, and explicitly poses unifying single-policy output with √(log|A|/n) error and relaxing i.i.d. training environments.",
+        "page": 10,
+        "paper": "wangofflinezsg",
+        "where": "Proposition 4.1, Theorems 5.6 and 5.10, p. 10, and Section 7, p. 13"
+      },
+      {
+        "id": "FRL-766-E2",
+        "note": "Establishes O(log N(Π, ε/(12H)) / ε^2) training-environment complexity for online OMERM while leaving non-i.i.d. and out-of-distribution environment shifts open.",
+        "page": 8,
+        "paper": "yepretraining",
+        "where": "Theorem 5.1, p. 8, and Section 6, p. 9"
+      },
+      {
+        "id": "FRL-766-E3",
+        "note": "Shows empirically that KL-linked policy ensembles (LEEP) improve zero-shot generalization over single policies without resolving whether single-policy distillation preserves ensemble seed complexity.",
+        "page": 8,
+        "paper": "ghoshepistemic",
+        "where": "Section 6, pp. 7–9"
+      },
+      {
+        "id": "FRL-766-E4",
+        "note": "Introduces first-order Context-Enhanced Bellman Equations for smooth continuous context spaces while leaving offline multi-environment zero-shot generalization and non-i.i.d. curricula open.",
+        "page": 10,
+        "paper": "chapmancontext",
+        "where": "Section 6, pp. 9–10"
+      }
+    ],
+    "related": [
+      "FRL-082",
+      "FRL-227",
+      "FRL-624",
+      "FRL-764",
+      "FRL-765"
+    ],
+    "revision": 1,
+    "setup": "An offline learner observes K trajectories from each of n training MDPs M_1, …, M_n drawn i.i.d. from a context distribution C and seeks a policy minimizing zero-shot suboptimality SubOpt(π) := E_{M ~ C}[V_M^{π*}(x_1) − V_M^π(x_1)] on unseen test environments without test-time interaction. The suboptimality decomposes into environment generalization error I_1 and average offline coverage error I_2 = (1/n) Σ_{i=1}^n Σ_{h=1}^H E_{i,π*}[Γ_{i,h}(s_h, a_h)]. PERM achieves I_1 = Õ(H√(log N(Π, ε)/n)) with a single policy in Π, while PPPO attains I_1 = 10√(H^2 log|A|/n) with the randomized ensemble Unif(π_1, …, π_n).",
+    "status": "Open question",
+    "tex": "\\mathrm{SubOpt}(\\hat{\\pi})\\le\\widetilde{O}\\bigl(\\mathrm{poly}(H)\\sqrt{\\log|\\mathcal{A}|/n}\\bigr)+I_2\\quad\\text{for a single }\\hat{\\pi}\\in\\Pi\\text{ and non-i.i.d. }M_{1:n}.",
+    "title": "Can a single deployable policy achieve policy-class-independent √(log|A|/n) zero-shot generalization error in multi-environment offline RL, and what rates hold under non-i.i.d. curricula?",
+    "topic": "Learning theory",
+    "where": "Section 5.3, Theorem 5.10, p. 10, and Section 7, p. 13",
+    "year": 2025
+  },
+  "source_versions": {
+    "chapmancontext": "2025-12",
+    "ghoshepistemic": "2021-07-13",
+    "wangofflinezsg": "2025-03-11",
+    "yepretraining": "2023-07"
+  },
+  "sources": {
+    "chapmancontext": {
+      "authors": [
+        "James Chapman",
+        "Kedar Karhadkar",
+        "Guido Montúfar"
+      ],
+      "edition": "NeurIPS 2025",
+      "pages": 44,
+      "sha256": "e4a8dd3a1afd92f9023531a96fb5c771d0b29164d3dd26c19c0e8324060d6f35",
+      "title": "Zero-Shot Context Generalization in Reinforcement Learning from Few Training Contexts",
+      "url": "https://papers.neurips.cc/paper_files/paper/2025/file/6f157df51ed25aa9c529288b0e8291cc-Paper-Conference.pdf",
+      "year": 2025
+    },
+    "ghoshepistemic": {
+      "authors": [
+        "Dibya Ghosh",
+        "Jad Rahme",
+        "Aviral Kumar",
+        "Amy Zhang",
+        "Ryan P. Adams",
+        "Sergey Levine"
+      ],
+      "edition": "NeurIPS 2021 · arXiv 2107.06277v1",
+      "pages": 23,
+      "sha256": "2023aca864d1faff0b62c517169d54ea960e2811f661b7039507ba922b782162",
+      "title": "Why Generalization in RL is Difficult: Epistemic POMDPs and Implicit Partial Observability",
+      "url": "https://arxiv.org/pdf/2107.06277v1",
+      "year": 2021
+    },
+    "wangofflinezsg": {
+      "authors": [
+        "Zhiyong Wang",
+        "Chen Yang",
+        "John C. S. Lui",
+        "Dongruo Zhou"
+      ],
+      "edition": "ICML 2025 · arXiv 2503.07988v1",
+      "pages": 30,
+      "sha256": "b2591de131c81b305e00c619fd102f84e14c893a91796574805854ee3b4818b9",
+      "title": "Provable Zero-Shot Generalization in Offline Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2503.07988v1",
+      "year": 2025
+    },
+    "yepretraining": {
+      "authors": [
+        "Haotian Ye",
+        "Xiaoyu Chen",
+        "Liwei Wang",
+        "Simon S. Du"
+      ],
+      "edition": "ICML 2023",
+      "pages": 31,
+      "sha256": "b6726cad1378d9b7082467ecc19181bc58641b959cc08c7127558901df17000e",
+      "title": "On the Power of Pre-training for Generalization in RL: Provable Benefits and Hardness",
+      "url": "https://proceedings.mlr.press/v202/ye23a/ye23a.pdf",
+      "year": 2023
+    }
+  }
+}

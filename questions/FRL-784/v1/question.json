@@ -1,0 +1,101 @@
+{
+  "edition": "2026.33",
+  "posed": "2021-10-06",
+  "question": {
+    "boundary": "Worst-case enumeration of all |A|^(|S|) vertices without output-sensitive or ε-approximate support-function guarantees, maximum state-visitation entropy bounds, fixed-reward diversity optimization, or idealized state-marginal dynamics-oracle adaptation do not settle these questions.",
+    "id": "FRL-784",
+    "lead": "The vertices Vert(C) of the state marginal polytope correspond to all optimal deterministic policies, yet mutual-information skill learning recovers at most |S| skills against up to |A|^(|S|) vertices and is minimax-optimal only for idealized dynamics-oracle adaptation directly in state-marginal space. The complexity of exact or ε-approximate vertex discovery and the optimal unsupervised skill objective for practical policy-parameter-space adaptation remain open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∀</mi><mi>v</mi><mo>∈</mo><mrow><mi mathvariant=\"normal\">V</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">t</mi></mrow><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">C</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mtext> </mtext><mi mathvariant=\"normal\">∃</mi><mi>π</mi><mo>∈</mo><msub><mi mathvariant=\"normal\">Π</mi><mrow><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">k</mi></mrow></msub><mo>:</mo><mtext> </mtext><mi mathvariant=\"normal\">∥</mi><msup><mi>ρ</mi><mi>π</mi></msup><mo>−</mo><mi>v</mi><msub><mi mathvariant=\"normal\">∥</mi><mn>1</mn></msub><mo>≤</mo><mi>ε</mi><mo separator=\"true\">;</mo><mspace width=\"2em\"/><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><msub><mi>θ</mi><mn>0</mn></msub><mo separator=\"true\">,</mo><mi>p</mi><mo stretchy=\"false\">(</mo><mi>z</mi><mo stretchy=\"false\">)</mo></mrow></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi mathvariant=\"normal\">∥</mi><mi>r</mi><msub><mi mathvariant=\"normal\">∥</mi><mi mathvariant=\"normal\">∞</mi></msub><mo>≤</mo><mn>1</mn></mrow></munder><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">[</mo><msubsup><mi>J</mi><mi>r</mi><mo>∗</mo></msubsup><mo>−</mo><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><msub><mi>J</mi><mi>r</mi></msub><mo stretchy=\"false\">(</mo><msub><mi mathvariant=\"script\">A</mi><mi>N</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>θ</mi><mn>0</mn></msub><mo separator=\"true\">,</mo><mi>p</mi><mo stretchy=\"false\">(</mo><mi>z</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mi>r</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">]</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\forall v\\in\\mathrm{Vert}(\\mathcal{C}),\\ \\exists\\pi\\in\\Pi_{\\mathrm{sk}}:\\ \\|\\rho^{\\pi}-v\\|_1\\le\\varepsilon;\\qquad \\inf_{\\theta_0,p(z)}\\sup_{\\|r\\|_\\infty\\le 1}\\bigl[J_r^*-\\mathbb{E}[J_r(\\mathcal{A}_N(\\theta_0,p(z),r))]\\bigr].</annotation></semantics></math>",
+    "meaning": "First, characterize the output-sensitive computational and sample complexity of exact or ε-approximate Vertex Discovery (finding a minimal skill set Π_sk covering Vert(C)). Second, identify the minimax-optimal unsupervised skill-pretraining objective when downstream task adaptation is performed by finite-sample policy-gradient or NPG/PPO updates in policy parameter space θ (including non-convex parametric classes C_Θ) rather than an oracle in state-marginal space C.",
+    "page": 5,
+    "paper": "eysenbachinfogeo",
+    "progress": [
+      {
+        "id": "FRL-784-E1",
+        "note": "Proves the |S|-skill ceiling of mutual-information skill discovery, formalizes the Vertex Discovery Problem, and proves minimax optimality only under idealized state-marginal KL adaptation, explicitly leaving vertex discovery and policy-parameter-space pretraining open.",
+        "page": 5,
+        "paper": "eysenbachinfogeo",
+        "where": "Theorem 4.1, p. 3, Definition 5.1, p. 5, Theorem 6.4, p. 7, and Sections 6.4–6.5, pp. 8–9"
+      },
+      {
+        "id": "FRL-784-E2",
+        "note": "Replaces KL mutual information with a temporal-distance Wasserstein dependency objective empirically without resolving Vertex Discovery complexity or policy-parameter-space minimax adaptation regret.",
+        "page": 4,
+        "paper": "parkmetra",
+        "where": "Section 4, Theorem 4.1, pp. 4–6"
+      },
+      {
+        "id": "FRL-784-E3",
+        "note": "Maximizes state-action occupancy diversity subject to near-optimality for a fixed extrinsic reward rather than reward-free vertex discovery or worst-case adaptation regret.",
+        "page": 4,
+        "paper": "zahavydomino",
+        "where": "Sections 3–4, pp. 3–6"
+      }
+    ],
+    "related": [
+      "FRL-272",
+      "FRL-273",
+      "FRL-274",
+      "FRL-737",
+      "FRL-785"
+    ],
+    "revision": 1,
+    "setup": "In a reward-free controlled Markov process M = (S, A, p_0, p, γ), let C = {ρ^π in Δ(S) : π in Π} be the state marginal polytope with vertex set Vert(C). Mutual-information skill learning (max_{p(z)} I(s; z)) recovers at most |S| non-concyclic skills (Lemma 6.3, Theorem 6.4), failing exponentially to span Vert(C), and its average marginal ρ*(s) is minimax-optimal (Theorem 4.1) only for idealized state-marginal KL adaptation requiring dynamics oracle steps in C rather than finite-sample policy-gradient updates in parameter space θ over potentially non-convex classes C_Θ ⊊ C.",
+    "status": "Open question",
+    "tex": "\\forall v\\in\\mathrm{Vert}(\\mathcal{C}),\\ \\exists\\pi\\in\\Pi_{\\mathrm{sk}}:\\ \\|\\rho^{\\pi}-v\\|_1\\le\\varepsilon;\\qquad \\inf_{\\theta_0,p(z)}\\sup_{\\|r\\|_\\infty\\le 1}\\bigl[J_r^*-\\mathbb{E}[J_r(\\mathcal{A}_N(\\theta_0,p(z),r))]\\bigr].",
+    "title": "What is the complexity of the State-Marginal Vertex Discovery Problem, and what unsupervised skill-pretraining objective is minimax-optimal for policy-parameter-space adaptation?",
+    "topic": "Representation learning",
+    "where": "Theorem 4.1, p. 3, Definition 5.1, p. 5, Theorem 6.4, p. 7, and Sections 6.4–6.5, pp. 8–9",
+    "year": 2021
+  },
+  "source_versions": {
+    "eysenbachinfogeo": "2021-10-06",
+    "parkmetra": "2023-10-13",
+    "zahavydomino": "2023-02-03"
+  },
+  "sources": {
+    "eysenbachinfogeo": {
+      "authors": [
+        "Benjamin Eysenbach",
+        "Ruslan Salakhutdinov",
+        "Sergey Levine"
+      ],
+      "edition": "ICLR 2022 · arXiv 2110.02719v1",
+      "pages": 16,
+      "sha256": "7a0adaf53b5750eb5e7e9751d85f969243aa6ef6c6f9964043e39eaafbcaf428",
+      "title": "The Information Geometry of Unsupervised Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2110.02719v1",
+      "year": 2022
+    },
+    "parkmetra": {
+      "authors": [
+        "Seohong Park",
+        "Oleh Rybkin",
+        "Sergey Levine"
+      ],
+      "edition": "arXiv 2310.08887v1",
+      "pages": 25,
+      "sha256": "3d60b98db8973fa8f5ed8a94e840387aa4841300a49228aaf694be8e20e45fcd",
+      "title": "METRA: Scalable Unsupervised RL with Metric-Aware Abstraction",
+      "url": "https://arxiv.org/pdf/2310.08887v1",
+      "year": 2023
+    },
+    "zahavydomino": {
+      "authors": [
+        "Tom Zahavy",
+        "Yannick Schroecker",
+        "Feryal Behbahani",
+        "Kate Baumli",
+        "Sebastian Flennerhag",
+        "Shaobo Hou",
+        "Satinder Singh"
+      ],
+      "edition": "ICLR 2023 · arXiv 2205.13521v2",
+      "pages": 31,
+      "sha256": "b3c0cc889a77aee5230749a37bbd746d1a4176bd7ee2f75fb8b2e614da8c04d8",
+      "title": "Discovering Policies with DOMiNO: Diversity Optimization Maintaining Near Optimality",
+      "url": "https://arxiv.org/pdf/2205.13521v2",
+      "year": 2023
+    }
+  }
+}

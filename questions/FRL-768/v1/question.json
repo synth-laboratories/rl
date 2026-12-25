@@ -1,0 +1,123 @@
+{
+  "edition": "2026.33",
+  "posed": "2022-06-09",
+  "question": {
+    "boundary": "The separate √T cumulative-regret question in ExoMDPs and general statistical feasibility of ignoring persistent distractors are distinct from the O(d^c) computational barrier and η-reachability necessity targeted here. Algorithms requiring deterministic endogenous transitions, Ω(d^k) subset enumeration, or polynomial η^(−1) reachability do not settle these questions.",
+    "id": "FRL-768",
+    "lead": "In stochastic Exogenous MDPs with k controllable endogenous factors hidden among d observed variables, ExoRL attains log d sample complexity under η-reachability but requires Ω(d^k) runtime to enumerate candidate subsets and pays η^(−2) episodes. Whether fixed-parameter tractable O(d^c) computation or reachability-free learning is achievable—and whether single-trajectory reset-free learning extends to stochastic endogenous transitions—remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mrow><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">s</mi></mrow><mo>=</mo><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><msup><mi>S</mi><mi>k</mi></msup><mo separator=\"true\">,</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>H</mi><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mi>d</mi><mo separator=\"true\">,</mo><msup><mi>ε</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy=\"false\">)</mo><mtext> free of </mtext><msup><mi>η</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mrow><mi mathvariant=\"normal\">T</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">e</mi></mrow><mo>=</mo><mi>O</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msup><mi>d</mi><mi>c</mi></msup><mo>⋅</mo><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><msup><mi>S</mi><mi>k</mi></msup><mo separator=\"true\">,</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>H</mi><mo separator=\"true\">,</mo><msup><mi>ε</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mtext> with </mtext><mi>c</mi><mo>⊥</mo><mi>k</mi><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathrm{Samples}=\\mathrm{poly}(S^k,A,H,\\log d,\\varepsilon^{-1})\\ \\text{free of }\\eta^{-1},\\qquad \\mathrm{Time}=O\\bigl(d^c\\cdot\\mathrm{poly}(S^k,A,H,\\varepsilon^{-1})\\bigr)\\ \\text{with }c\\perp k.</annotation></semantics></math>",
+    "meaning": "First, does there exist a fixed-parameter tractable algorithm achieving poly(S^k, A, H, log d, ε^(−1)) sample complexity in O(d^c · poly(S^k, A, H, ε^(−1))) time for a universal constant c independent of k, or does a computational-statistical barrier force d^(Ω(k)) runtime? Second, can polynomial dependence on minimum endogenous reachability η^(−1) be eliminated, and can single-trajectory reset-free Ex-BMDP learning relax deterministic endogenous dynamics to stochastic transitions?",
+    "page": 14,
+    "paper": "exogenousinformation",
+    "progress": [
+      {
+        "id": "FRL-768-E1",
+        "note": "Proves the first poly(S^k, A, H, log d, η^(−1), ε^(−1)) sample complexity for stochastic ExoMDPs via ExoRL in Ω(d^k) time, explicitly posing O(d^c) computation and eliminating reachability η as open problems.",
+        "page": 14,
+        "paper": "exogenousinformation",
+        "where": "Theorem 4.1 and Remark 4.1, p. 12, and Section 6, p. 14"
+      },
+      {
+        "id": "FRL-768-E2",
+        "note": "Filters persistent exogenous distractors via multistep inverse dynamics (PPE) under deterministic endogenous dynamics and reachability.",
+        "page": 8,
+        "paper": "exogenousdistractors",
+        "where": "Theorem 1, p. 8"
+      },
+      {
+        "id": "FRL-768-E3",
+        "note": "Learns a fast-mixing Exogenous Block MDP from a single reset-free trajectory (STEEL) under deterministic endogenous transitions, explicitly leaving stochastic endogenous dynamics open.",
+        "page": 10,
+        "paper": "levinesteel",
+        "where": "Section 6, p. 10"
+      },
+      {
+        "id": "FRL-768-E4",
+        "note": "Achieves oracle-based kinematic state abstraction in Block MDPs under reachability without temporally correlated exogenous processes.",
+        "page": 11,
+        "paper": "misrahomer",
+        "where": "Section 4, Theorem 1, p. 11"
+      }
+    ],
+    "related": [
+      "FRL-155",
+      "FRL-221",
+      "FRL-283",
+      "FRL-767",
+      "FRL-769"
+    ],
+    "revision": 1,
+    "setup": "Consider an episodic horizon-H Exogenous MDP with factored observation s = (s_1, …, s_d) in S_1 × … × S_d (|S_i| ≤ S). An unknown endogenous subset I* ⊆ [d] of size |I*| ≤ k evolves stochastically as P_end(s'[I*] | s[I*], a), while the remaining d − k exogenous variables follow an arbitrary temporally correlated action-independent Markov chain P_exo(s'[Ī*] | s[Ī*]). Under η-reachability of every endogenous state, ExoRL learns an ε-optimal policy in Õ(A S^(3k) H^2 (S^k + H^2) k^3 log(d S A H / δ) (ε^(−2) + η^(−2))) episodes but runs in Ω(d^k) time by enumerating all subsets of size at most k.",
+    "status": "Open question",
+    "tex": "\\mathrm{Samples}=\\mathrm{poly}(S^k,A,H,\\log d,\\varepsilon^{-1})\\ \\text{free of }\\eta^{-1},\\qquad \\mathrm{Time}=O\\bigl(d^c\\cdot\\mathrm{poly}(S^k,A,H,\\varepsilon^{-1})\\bigr)\\ \\text{with }c\\perp k.",
+    "title": "Can an Exogenous MDP learner identify k endogenous factors among d variables in O(d^c) time independent of k, and is polynomial dependence on minimum reachability η^(−1) unavoidable?",
+    "topic": "Exploration",
+    "where": "Theorem 4.1 and Remark 4.1, p. 12, and Section 6, p. 14",
+    "year": 2022
+  },
+  "source_versions": {
+    "exogenousdistractors": "2022-03-06",
+    "exogenousinformation": "2022-07",
+    "levinesteel": "2025-03-15",
+    "misrahomer": "2019-11-13"
+  },
+  "sources": {
+    "exogenousdistractors": {
+      "authors": [
+        "Yonathan Efroni",
+        "Dipendra Misra",
+        "Akshay Krishnamurthy",
+        "Alekh Agarwal",
+        "John Langford"
+      ],
+      "edition": "arXiv 2110.08847v2",
+      "pages": 47,
+      "sha256": "9881152356b32ac1b7253253cad129ee06a1d112abc0e40ed024dcff56ab9ace",
+      "title": "Provable RL with Exogenous Distractors via Multistep Inverse Dynamics",
+      "url": "https://arxiv.org/pdf/2110.08847v2",
+      "year": 2022
+    },
+    "exogenousinformation": {
+      "authors": [
+        "Yonathan Efroni",
+        "Dylan J. Foster",
+        "Dipendra Misra",
+        "Akshay Krishnamurthy",
+        "John Langford"
+      ],
+      "edition": "COLT 2022",
+      "pages": 66,
+      "sha256": "478ef6b20ff352702dbd0cfd7f10c9f82a68984277ae1876a8f41447b98cba33",
+      "title": "Sample-Efficient Reinforcement Learning in the Presence of Exogenous Information",
+      "url": "https://proceedings.mlr.press/v178/efroni22a/efroni22a.pdf",
+      "year": 2022
+    },
+    "levinesteel": {
+      "authors": [
+        "Alexander Levine",
+        "Peter Stone",
+        "Amy Zhang"
+      ],
+      "edition": "ICLR 2025 · arXiv 2410.03016v2",
+      "pages": 47,
+      "sha256": "bb8011dfda6c7cca09a882b828690e5f7e90bbec40ccd5fc3eb7c002f2cdee89",
+      "title": "Learning a Fast Mixing Exogenous Block MDP using a Single Trajectory",
+      "url": "https://arxiv.org/pdf/2410.03016v2",
+      "year": 2025
+    },
+    "misrahomer": {
+      "authors": [
+        "Dipendra Misra",
+        "Mikael Henaff",
+        "Akshay Krishnamurthy",
+        "John Langford"
+      ],
+      "edition": "arXiv 1911.05815v1",
+      "pages": 45,
+      "sha256": "43e8371c451071e15269ac28058797b84b09ae95d56151b6dd8bf6ab1f33f720",
+      "title": "Kinematic State Abstraction and Provably Efficient Rich-Observation Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/1911.05815v1",
+      "year": 2019
+    }
+  }
+}

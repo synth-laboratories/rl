@@ -1,0 +1,124 @@
+{
+  "edition": "2026.33",
+  "posed": "2024-06-24",
+  "question": {
+    "boundary": "Reward-aware efficient linear-MDP minimax bounds, bounded-total-reward (Σ_h r_h ≤ 1) H^2 scaling in linear-mixture MDPs, tabular reward-free burn-in analyses, and oracle-dependent or computationally intractable nonlinear RFE algorithms do not resolve these questions.",
+    "id": "FRL-782",
+    "lead": "In time-inhomogeneous episodic MDPs with per-step rewards in [0, 1], variance-weighted general-function-approximation reward-free exploration (GFA-RFE) achieves Õ(H^4 d_{K,δ}^2 / ε^2) episodes—still one H factor above the Ω(H^3 d^2 / ε^2) linear lower bound and dependent on a computational bonus oracle and second-moment Bellman completeness. Closing this oracle-free H^3 gap and achieving optimal per-direction active feature coverage without a d^4 H^3 / ε burn-in remain open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">Ω</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">(</mo><mfrac><mrow><msup><mi>H</mi><mn>3</mn></msup><msup><mi>d</mi><mn>2</mn></msup></mrow><msup><mi>ε</mi><mn>2</mn></msup></mfrac><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">)</mo><mo>≤</mo><msubsup><mi>K</mi><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">F</mi><mi mathvariant=\"normal\">E</mi></mrow><mrow><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">f</mi><mi mathvariant=\"normal\">f</mi></mrow></msubsup><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">F</mi><mo separator=\"true\">,</mo><mi>ε</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">(</mo><mfrac><mrow><msup><mi>H</mi><mn>4</mn></msup><msubsup><mi>d</mi><mrow><mi>K</mi><mo separator=\"true\">,</mo><mi>δ</mi></mrow><mn>2</mn></msubsup></mrow><msup><mi>ε</mi><mn>2</mn></msup></mfrac><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>K</mi></munderover><msubsup><mi>ϕ</mi><mi>h</mi><mi>k</mi></msubsup><mo stretchy=\"false\">(</mo><msubsup><mi>ϕ</mi><mi>h</mi><mi>k</mi></msubsup><msup><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">⊤</mi></msup><mo>⪰</mo><msub><mi mathvariant=\"normal\">Λ</mi><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">g</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">t</mi></mrow></msub><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\Omega\\Bigl(\\frac{H^3d^2}{\\varepsilon^2}\\Bigr)\\le K_{\\mathrm{RFE}}^{\\mathrm{eff}}(\\mathcal{F},\\varepsilon)\\le\\widetilde{O}\\Bigl(\\frac{H^4d_{K,\\delta}^2}{\\varepsilon^2}\\Bigr),\\qquad \\sum_{k=1}^K\\phi_h^k(\\phi_h^k)^{\\top}\\succeq\\Lambda_{\\mathrm{target}}.</annotation></semantics></math>",
+    "meaning": "First, can a computationally efficient, bonus-oracle-free nonlinear reward-free exploration algorithm close the remaining H factor to Õ(H^3 d_{K,δ}^2 / ε^2) and remove second-moment Bellman completeness? Second, can active reward-free exploration achieve arbitrary target per-direction covariate coverage Σ_k φ_h^k (φ_h^k)^T ⪰ Λ_target in linear or nonlinear MDPs with optimal O(d/ε) burn-in rather than O(d^4 H^3 / ε)?",
+    "page": 7,
+    "paper": "uncertaintyfree",
+    "progress": [
+      {
+        "id": "FRL-782-E1",
+        "note": "Establishes Õ(H^4 d_{K,δ}^2 / ε^2) time-inhomogeneous nonlinear reward-free sample complexity using variance-weighted regression, a computational bonus oracle, and second-moment Bellman completeness, leaving the H^3 gap and oracle removal open.",
+        "page": 7,
+        "paper": "uncertaintyfree",
+        "where": "Table 1, p. 3, Definition 3.6, p. 5, and Corollary 5.4, p. 7"
+      },
+      {
+        "id": "FRL-782-E2",
+        "note": "Proves reward-free linear-MDP exploration matches reward-aware d^2 / ε^2 scaling via CoverTraj with O(d^4 H^3 / ε) burn-in and explicitly poses active per-direction feature coverage as open.",
+        "page": 9,
+        "paper": "inverselinear",
+        "where": "Theorem 1, pp. 4–5, and Section 6, p. 9"
+      },
+      {
+        "id": "FRL-782-E3",
+        "note": "Resolves computationally efficient reward-aware Õ(d√(H^3 K)) regret in linear MDPs, isolating oracle-free nonlinear RFE and per-direction active coverage as the remaining unresolved barriers.",
+        "page": 6,
+        "paper": "ordinarylinearregret",
+        "where": "Theorem 5.1, p. 6"
+      },
+      {
+        "id": "FRL-782-E4",
+        "note": "Characterizes statistical efficiency of nonlinear reward-free exploration without closing the computationally efficient oracle-free H^3 rate.",
+        "page": 6,
+        "paper": "nonlinearrewardfree",
+        "where": "Theorem 1, p. 6"
+      }
+    ],
+    "related": [
+      "FRL-107",
+      "FRL-160",
+      "FRL-222",
+      "FRL-555",
+      "FRL-781"
+    ],
+    "revision": 1,
+    "setup": "Consider time-inhomogeneous episodic reward-free exploration of horizon H with r_h in [0, 1] under nonlinear value class F = {F_h}_{h=1}^H of complexity d_{K,δ} := max{log N_F(ε), dim_{α,K}(F)}. GFA-RFE attains Õ(H^4 d_{K,δ}^2 / ε^2) episodes assuming second-moment Bellman completeness and access to a bonus oracle D̂_{F_h}^2. In parallel, linear-MDP covariate-collection algorithm CoverTraj guarantees λ_min(Σ_{k=1}^K φ(s_h^k, a_h^k) φ(s_h^k, a_h^k)^T) ≥ ε / γ^2 in Õ(ε^(−1) max{d / γ^2, d^4 H^3}) episodes, leaving arbitrary target per-direction covariance allocation Λ_target ≻ 0 and burn-in tightening open.",
+    "status": "Open question",
+    "tex": "\\Omega\\Bigl(\\frac{H^3d^2}{\\varepsilon^2}\\Bigr)\\le K_{\\mathrm{RFE}}^{\\mathrm{eff}}(\\mathcal{F},\\varepsilon)\\le\\widetilde{O}\\Bigl(\\frac{H^4d_{K,\\delta}^2}{\\varepsilon^2}\\Bigr),\\qquad \\sum_{k=1}^K\\phi_h^k(\\phi_h^k)^{\\top}\\succeq\\Lambda_{\\mathrm{target}}.",
+    "title": "Can computationally efficient oracle-free nonlinear reward-free exploration match the Ω(H^3 d^2 / ε^2) rate, and what is the optimal sample complexity of active per-direction feature coverage?",
+    "topic": "Exploration",
+    "where": "Table 1, p. 3, Assumption 3.3 and Definition 3.6, p. 5, and Corollary 5.4, p. 7",
+    "year": 2024
+  },
+  "source_versions": {
+    "inverselinear": "2022-07",
+    "nonlinearrewardfree": "2022-12",
+    "ordinarylinearregret": "2023-07",
+    "uncertaintyfree": "2024-07"
+  },
+  "sources": {
+    "inverselinear": {
+      "authors": [
+        "Andrew Wagenmaker",
+        "Yifang Chen",
+        "Max Simchowitz",
+        "Simon S. Du",
+        "Kevin Jamieson"
+      ],
+      "edition": "ICML 2022",
+      "pages": 27,
+      "sha256": "d1b8e1338e860e82a0c37642fdd6504d6af64336e3c23d139b66cf6730cb9d65",
+      "title": "Reward-Free RL is No Harder Than Reward-Aware RL in Linear Markov Decision Processes",
+      "url": "https://proceedings.mlr.press/v162/wagenmaker22b/wagenmaker22b.pdf",
+      "year": 2022
+    },
+    "nonlinearrewardfree": {
+      "authors": [
+        "Jinglin Chen",
+        "Aditya Modi",
+        "Akshay Krishnamurthy",
+        "Nan Jiang",
+        "Alekh Agarwal"
+      ],
+      "edition": "NeurIPS 2022",
+      "pages": 14,
+      "sha256": "41ccd6e4345d7417c571d1052948587b0c78573ebd48c45f847e908f143eac55",
+      "title": "On the Statistical Efficiency of Reward-Free Exploration in Non-Linear RL",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/8433bb4f7477bf8202614ce1ae8b1169-Paper-Conference.pdf",
+      "year": 2022
+    },
+    "ordinarylinearregret": {
+      "authors": [
+        "Jiafan He",
+        "Heyang Zhao",
+        "Dongruo Zhou",
+        "Quanquan Gu"
+      ],
+      "edition": "ICML 2023",
+      "pages": 33,
+      "sha256": "ea08b9adddd715f34cbe0232c47094cb0f76d93e0597d3884775de9df0548d96",
+      "title": "Nearly Minimax Optimal Reinforcement Learning for Linear Markov Decision Processes",
+      "url": "https://proceedings.mlr.press/v202/he23d/he23d.pdf",
+      "year": 2023
+    },
+    "uncertaintyfree": {
+      "authors": [
+        "Junkai Zhang",
+        "Weitong Zhang",
+        "Dongruo Zhou",
+        "Quanquan Gu"
+      ],
+      "edition": "ICML 2024",
+      "pages": 32,
+      "sha256": "31267b093f60dad2ddc656ab9f2358c12337fe28462830b0fe2c0a9cf57acfb1",
+      "title": "Uncertainty-Aware Reward-Free Exploration with General Function Approximation",
+      "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/zhang24ci/zhang24ci.pdf",
+      "year": 2024
+    }
+  }
+}

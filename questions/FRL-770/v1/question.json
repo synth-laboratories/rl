@@ -1,0 +1,103 @@
+{
+  "edition": "2026.33",
+  "posed": "2024-11-06",
+  "question": {
+    "boundary": "Exact-symmetry results (ε_R = ε_P = 0), Q*-invariance bounds that do not control argmax policy flips near action ties, or empirical evaluations of relaxed equivariant architectures without minimax sample-complexity curves do not settle these questions.",
+    "id": "FRL-770",
+    "lead": "In approximately (G, ε_R, ε_P)-invariant MDPs, optimal action values are approximately invariant up to (ε_R + γ ρ_F(V*) ε_P)/(1 − γ), while exact group equivariance reduces sample complexity by the quotient factor |S/G| at the cost of irreducible bias when symmetries are broken. Tight bounds on optimal-policy equivariance deviation and the minimax sample-complexity frontier interpolating between exact and broken symmetry remain open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∣</mi><msup><mi>Q</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mo>−</mo><msup><mi>Q</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mi>g</mi><mi>s</mi><mo separator=\"true\">,</mo><mi>g</mi><mi>a</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">∣</mi><mo>≤</mo><mfrac><mrow><msub><mi>ε</mi><mi>R</mi></msub><mo>+</mo><mi>γ</mi><msub><mi>ρ</mi><mi mathvariant=\"script\">F</mi></msub><mo stretchy=\"false\">(</mo><msup><mi>V</mi><mo>∗</mo></msup><mo stretchy=\"false\">)</mo><msub><mi>ε</mi><mi>P</mi></msub></mrow><mrow><mn>1</mn><mo>−</mo><mi>γ</mi></mrow></mfrac><mtext>  </mtext><mi mathvariant=\"normal\"≯</mi><mtext> ⁣</mtext><mtext>  </mtext><mo>⟹</mo><mtext>  </mtext><mtext>  </mtext><mrow><mi mathvariant=\"normal\">T</mi><mi mathvariant=\"normal\">V</mi></mrow><mo stretchy=\"false\">(</mo><msup><mi>π</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mi>g</mi><mi>s</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mi>g</mi><mo>⋅</mo><msup><mi>π</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mi>s</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>f</mi><mo stretchy=\"false\">(</mo><msub><mi>ε</mi><mi>R</mi></msub><mo separator=\"true\">,</mo><msub><mi>ε</mi><mi>P</mi></msub><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">Δ</mi><mo separator=\"true\">,</mo><mi>γ</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">|Q^*(s,a)-Q^*(gs,ga)|\\le\\frac{\\varepsilon_R+\\gamma\\rho_{\\mathcal{F}}(V^*)\\varepsilon_P}{1-\\gamma}\\;\\not\\!\\implies\\;\\mathrm{TV}(\\pi^*(gs),g\\cdot\\pi^*(s))\\le f(\\varepsilon_R,\\varepsilon_P,\\Delta,\\gamma).</annotation></semantics></math>",
+    "meaning": "First, derive tight upper and lower bounds on optimal-policy equivariance error between π*(s) and π*(g s) under (G, ε_R, ε_P)-symmetry breaking and characterize when approximately equivariant policies strictly dominate both exact equivariance and unstructured learners. Second, determine the minimax sample-complexity trade-off interpolating between O(|S/G|) and O(|S|) as a function of (ε_R, ε_P), including when the approximate symmetry group or homomorphism must be discovered from data.",
+    "page": 9,
+    "paper": "parkequiv",
+    "progress": [
+      {
+        "id": "FRL-770-E1",
+        "note": "Formalizes (G, ε_R, ε_P)-invariant MDPs, proves approximate Q*-invariance, and explicitly leaves optimal-policy equivariance bounds, symmetry-breaking characterization, and unknown-group discovery open.",
+        "page": 9,
+        "paper": "parkequiv",
+        "where": "Definition 4 and Theorem 1, p. 4, and Section 6, p. 9"
+      },
+      {
+        "id": "FRL-770-E2",
+        "note": "Establishes tight discrete and continuous quotient covering-number sample complexity bounds for exact equivariant RL while leaving broken symmetries and equivariant world models open.",
+        "page": 9,
+        "paper": "mazouzequiv",
+        "where": "Theorems 1–3 and Section 6, pp. 8–9"
+      },
+      {
+        "id": "FRL-770-E3",
+        "note": "Proves a continuous homomorphic policy gradient theorem while leaving automated data-driven discovery of approximate MDP homomorphisms open.",
+        "page": 4,
+        "paper": "rezaeihomomorph",
+        "where": "Section 4, p. 4"
+      }
+    ],
+    "related": [
+      "FRL-277",
+      "FRL-764",
+      "FRL-767",
+      "FRL-786"
+    ],
+    "revision": 1,
+    "setup": "Let a symmetry group G act on state and action spaces S, A of a discounted MDP M = (S, A, P, R, γ). M is (G, ε_R, ε_P)-invariant if |R(g s, g a) − R(s, a)| ≤ ε_R and d_F(P(g s' | g s, g a), P(s' | s, a)) ≤ ε_P for all g in G, s in S, a in A, where d_F is an integral probability metric with Minkowski functional ρ_F. Approximate invariance yields |Q*(s, a) − Q*(g s, g a)| ≤ (ε_R + γ ρ_F(V*) ε_P)/(1 − γ), which does not directly control TV(π*(g s), g · π*(s)) near action ties or quantify the statistical trade-off between quotient complexity |S/G| and full-space complexity |S|.",
+    "status": "Open question",
+    "tex": "|Q^*(s,a)-Q^*(gs,ga)|\\le\\frac{\\varepsilon_R+\\gamma\\rho_{\\mathcal{F}}(V^*)\\varepsilon_P}{1-\\gamma}\\;\\not\\!\\implies\\;\\mathrm{TV}(\\pi^*(gs),g\\cdot\\pi^*(s))\\le f(\\varepsilon_R,\\varepsilon_P,\\Delta,\\gamma).",
+    "title": "How does approximate (G, ε_R, ε_P)-symmetry breaking bound optimal-policy equivariance error and the minimax sample-complexity trade-off in structured MDPs?",
+    "topic": "Representation learning",
+    "where": "Section 4.1, Definition 4 and Theorem 1, p. 4, and Section 6, p. 9",
+    "year": 2024
+  },
+  "source_versions": {
+    "mazouzequiv": "2026-09-29",
+    "parkequiv": "2025-04-22",
+    "rezaeihomomorph": "2022-09-15"
+  },
+  "sources": {
+    "mazouzequiv": {
+      "authors": [
+        "Rayan Mazouz",
+        "Haibo Zhao",
+        "Chris Hillar",
+        "Christian Shewmake"
+      ],
+      "edition": "arXiv 2609.36421v1",
+      "pages": 16,
+      "sha256": "287ebfbf5aa2ca227de5f829b905dc4717b1ca6d4341c7f06d79ccc05c4dc91e",
+      "title": "Sample Complexity of Equivariant Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2609.36421v1",
+      "year": 2026
+    },
+    "parkequiv": {
+      "authors": [
+        "Jung Yeon Park",
+        "Sujay Bhatt",
+        "Sihan Zeng",
+        "Lawson L. S. Wong",
+        "Alec Koppel",
+        "Sumitra Ganesh",
+        "Robin Walters"
+      ],
+      "edition": "AISTATS 2025 · arXiv 2411.04225v2",
+      "pages": 20,
+      "sha256": "e5e6bc1ae29ea8dd9ff55557e611752dbd7f59600cf5d15a966c931e8c41b598",
+      "title": "Approximate Equivariance in Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2411.04225v2",
+      "year": 2025
+    },
+    "rezaeihomomorph": {
+      "authors": [
+        "Sahand Rezaei-Shoshtari",
+        "Rosie Zhao",
+        "Prakash Panangaden",
+        "David Meger",
+        "Doina Precup"
+      ],
+      "edition": "NeurIPS 2022 · arXiv 2209.07364v1",
+      "pages": 33,
+      "sha256": "1d77924f0ed2d5c802ba4b28b3bc95546967fe17580be3d36bdb91ebd925d0ee",
+      "title": "Continuous MDP Homomorphisms and Homomorphic Policy Gradient",
+      "url": "https://arxiv.org/pdf/2209.07364v1",
+      "year": 2022
+    }
+  }
+}

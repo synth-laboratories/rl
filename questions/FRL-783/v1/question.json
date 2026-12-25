@@ -1,0 +1,97 @@
+{
+  "edition": "2026.33",
+  "posed": "2017-03-25",
+  "question": {
+    "boundary": "Parameter-free empirical-Bernstein extensions matching UCRL-SMDP's leading order, offline SMDP suboptimality bounds, two-level option concentrability analyses, or fixed-option library selection problems do not settle the √T_max minimax gap or the intrinsic status of sub-exponential holding-time degradation.",
+    "id": "FRL-783",
+    "lead": "In communicating SMDPs with bounded option durations in [T_min, T_max], UCRL-SMDP incurs Õ((D√S + T_max)√(S O n)) regret against the Ω((√D + √T_max)√(S O n)) lower bound, while any option that can revisit states has unbounded sub-exponential duration—inducing a √(log n) factor that makes the asymptotic regret ratio versus primitive-action UCRL exceed one. Whether this sub-exponential penalty is intrinsic and what sharp minimax duration rates hold remain open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">Ω</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mo stretchy=\"false\">(</mo><msqrt><mi>D</mi></msqrt><mo>+</mo><msqrt><msub><mi>T</mi><mi>max</mi><mo>⁡</mo></msub></msqrt><mo stretchy=\"false\">)</mo><msqrt><mrow><mi>S</mi><mi>O</mi><mi>n</mi></mrow></msqrt><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo>≤</mo><mi mathvariant=\"normal\">Δ</mi><mo stretchy=\"false\">(</mo><msub><mi>M</mi><mi mathvariant=\"script\">O</mi></msub><mo separator=\"true\">,</mo><mi>n</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mo stretchy=\"false\">(</mo><mi>D</mi><msqrt><mi>S</mi></msqrt><mo>+</mo><msub><mi>T</mi><mi>max</mi><mo>⁡</mo></msub><mo stretchy=\"false\">)</mo><msqrt><mrow><mi>S</mi><mi>O</mi><mi>n</mi></mrow></msqrt><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi mathvariant=\"script\">R</mi><mrow><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">u</mi><mi mathvariant=\"normal\">b</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">x</mi><mi mathvariant=\"normal\">p</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>M</mi><mo separator=\"true\">,</mo><mi>n</mi><mo stretchy=\"false\">)</mo><mtext> vs. </mtext><mn>1.</mn></mrow><annotation encoding=\"application/x-tex\">\\Omega\\bigl((\\sqrt{D}+\\sqrt{T_{\\max}})\\sqrt{SOn}\\bigr)\\le\\Delta(M_{\\mathcal{O}},n)\\le\\widetilde{O}\\bigl((D\\sqrt{S}+T_{\\max})\\sqrt{SOn}\\bigr),\\qquad\\mathcal{R}_{\\mathrm{subexp}}(M,n)\\ \\text{vs.}\\ 1.</annotation></semantics></math>",
+    "meaning": "First, determine the sharp minimax regret dependence on diameter D and holding-time scale T_max or Var[τ] in communicating and finite-horizon SMDPs (and close the K^(2/3)-to-√K gap for learning options online). Second, resolve whether unbounded sub-exponential option holding times genuinely destroy the asymptotic regret advantage of options over primitive actions or admit an algorithm avoiding the growing √(log n) penalty.",
+    "page": 7,
+    "paper": "fruitlazoptions",
+    "progress": [
+      {
+        "id": "FRL-783-E1",
+        "note": "Derives the first SMDP upper and lower regret bounds and explicitly poses both the √(D S) and √T_max gap and whether asymptotic degradation under sub-exponential option durations is an artefact of the proof or an intrinsic weakness of options.",
+        "page": 7,
+        "paper": "fruitlazoptions",
+        "where": "Section 4, Theorems 1–2, pp. 5–6, and Section 5, Lemma 3, pp. 6–7"
+      },
+      {
+        "id": "FRL-783-E2",
+        "note": "Extends option-dependent SMDP regret analysis to finite-horizon MDPs via FH-SMDP-UCRL with second-moment duration T_2, leaving variance tightening and closing the K^(2/3)-to-√K online option-learning gap open.",
+        "page": 6,
+        "paper": "drapposmdp",
+        "where": "Section 6, Theorems 6.1–6.2, pp. 4–6"
+      },
+      {
+        "id": "FRL-783-E3",
+        "note": "Analyzes two-level option learning through concentrability parameters without resolving minimax SMDP holding-time scaling or sub-exponential option duration penalties.",
+        "page": 8,
+        "paper": "optioncoveragecost",
+        "where": "Lemma 4.2 and Theorem 4.3, p. 8"
+      }
+    ],
+    "related": [
+      "FRL-122",
+      "FRL-159",
+      "FRL-278",
+      "FRL-279",
+      "FRL-785",
+      "FRL-786"
+    ],
+    "revision": 1,
+    "setup": "Augment an MDP (S, A, p, r) with O Markov options O inducing an SMDP M_O = (S_O, O, p_O, r_O, τ_O) of diameter D_O, per-step reward bound 1, and random holding times τ(s, o) over n decision steps (T_n = Σ_{i=1}^n τ_i primitive steps). For bounded durations τ in [T_min, T_max], UCRL-SMDP achieves Õ((D√S + T_max)√(S O n)) versus Ω((√D + √T_max)√(S O n)). Whenever an option can revisit states before terminating, τ(s, o) is sub-exponential (never sub-Gaussian), causing UCRL-SMDP's leading term to grow by O(√(log(n/δ))) and driving the regret ratio R(M, n) := Δ(M_O, A_O, n) / Δ(M, A_prim, T_n) above 1 as n → ∞. In finite-horizon SMDPs, FH-SMDP-UCRL pays Õ(√(S O K d^2)(√T_2 + √S H)) and online option learning incurs Õ(K^(2/3)).",
+    "status": "Open question",
+    "tex": "\\Omega\\bigl((\\sqrt{D}+\\sqrt{T_{\\max}})\\sqrt{SOn}\\bigr)\\le\\Delta(M_{\\mathcal{O}},n)\\le\\widetilde{O}\\bigl((D\\sqrt{S}+T_{\\max})\\sqrt{SOn}\\bigr),\\qquad\\mathcal{R}_{\\mathrm{subexp}}(M,n)\\ \\text{vs.}\\ 1.",
+    "title": "What is the minimax regret of learning with options in Semi-Markov Decision Processes, and do unbounded sub-exponential option durations intrinsically degrade asymptotic option regret?",
+    "topic": "Exploration",
+    "where": "Section 4, Theorems 1–2, pp. 5–6, and Section 5, Lemma 3 and open question, pp. 6–7",
+    "year": 2017
+  },
+  "source_versions": {
+    "drapposmdp": "2023-05-10",
+    "fruitlazoptions": "2017-04",
+    "optioncoveragecost": "2024-08"
+  },
+  "sources": {
+    "drapposmdp": {
+      "authors": [
+        "Gianluca Drappo",
+        "Alberto Maria Metelli",
+        "Marcello Restelli"
+      ],
+      "edition": "TMLR 2023 · arXiv 2305.06936v1",
+      "pages": 18,
+      "sha256": "a914e5619d60d3a4d2b39f1dc7e7becb20be6abc50547b82e405b301b86b03e6",
+      "title": "An Option-Dependent Analysis of Regret Minimization Algorithms in Finite-Horizon Semi-Markov Decision Processes",
+      "url": "https://arxiv.org/pdf/2305.06936v1",
+      "year": 2023
+    },
+    "fruitlazoptions": {
+      "authors": [
+        "Ronan Fruit",
+        "Alessandro Lazaric"
+      ],
+      "edition": "AISTATS 2017",
+      "pages": 9,
+      "sha256": "7b2eda8345284fa830d18127806cf077b77ac3a551369ec50b30e52aed30672f",
+      "title": "Exploration–Exploitation in MDPs with Options",
+      "url": "https://proceedings.mlr.press/v54/fruit17a/fruit17a.pdf",
+      "year": 2017
+    },
+    "optioncoveragecost": {
+      "authors": [
+        "Gianluca Drappo",
+        "Alberto Maria Metelli",
+        "Marcello Restelli"
+      ],
+      "edition": "RLJ / RLC 2024",
+      "pages": 21,
+      "sha256": "7ba28d5a6320803977740e3ff9fe0ac37884750dfac0b254629a9cebf2f7c576",
+      "title": "A Provably Efficient Option-Based Algorithm for both High-Level and Low-Level Learning",
+      "url": "https://rlj.cs.umass.edu/2024/papers/RLJ_RLC_2024_110.pdf",
+      "year": 2024
+    }
+  }
+}

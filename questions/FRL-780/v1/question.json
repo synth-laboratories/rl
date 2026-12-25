@@ -1,0 +1,103 @@
+{
+  "edition": "2026.33",
+  "posed": "2026-02-23",
+  "question": {
+    "boundary": "Static infinite-width NTK lazy-regime equivalences under full-batch gradient flow on fixed datasets, tabular count-bonus analyses, or empirical RND regularizers without non-asymptotic finite-width and online-RL calibration bounds do not settle these questions.",
+    "id": "FRL-780",
+    "lead": "On fixed datasets in the infinite-width NTK limit under full-batch gradient flow, multi-headed Random Network Distillation (RND) is distributionally equivalent to deep ensembles and, with kernel-aligned targets, exact Bayesian NTK-GP posteriors. Quantifying how finite-width feature learning and non-stationary, policy-coupled online RL streams break this equivalence—and when RND remains a regret-valid epistemic bonus—remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi mathvariant=\"normal\">Δ</mi><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">N</mi><mi mathvariant=\"normal\">D</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>x</mi><mo separator=\"true\">;</mo><mi>n</mi><mo separator=\"true\">,</mo><msub><mi>X</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo>:</mo><mo>=</mo><msub><mi>d</mi><mrow><mrow><mi mathvariant=\"normal\">T</mi><mi mathvariant=\"normal\">V</mi></mrow><mi mathvariant=\"normal\">/</mi><msub><mi>W</mi><mn>2</mn></msub></mrow></msub><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi mathvariant=\"script\">L</mi><mo stretchy=\"false\">(</mo><mstyle displaystyle=\"false\" scriptlevel=\"0\"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msubsup><mover accent=\"true\"><mi>ϵ</mi><mo>ˉ</mo></mover><mi>n</mi><mn>2</mn></msubsup><mo stretchy=\"false\">(</mo><mi>x</mi><mo separator=\"true\">;</mo><msub><mi>ϑ</mi><mi>t</mi></msub><mo separator=\"true\">,</mo><msub><mi>ψ</mi><mn>0</mn></msub><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mtext> </mtext><mi mathvariant=\"script\">L</mi><mo stretchy=\"false\">(</mo><msubsup><mover accent=\"true\"><mi>σ</mi><mo>ˉ</mo></mover><mrow><mi>f</mi><mo separator=\"true\">,</mo><mi>n</mi></mrow><mn>2</mn></msubsup><mo stretchy=\"false\">(</mo><mi>x</mi><mo separator=\"true\">;</mo><msub><mi>θ</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mspace width=\"1em\"/><mtext>for finite </mtext><mi>n</mi><mo separator=\"true\">,</mo><mtext> </mtext><msub><mi>X</mi><mi>t</mi></msub><mo>∼</mo><msub><mi>π</mi><mi>t</mi></msub><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\Delta_{\\mathrm{RND}}(x;n,X_t):=d_{\\mathrm{TV}/W_2}\\bigl(\\mathcal{L}(\\tfrac{1}{2}\\bar{\\epsilon}_n^2(x;\\vartheta_t,\\psi_0)),\\,\\mathcal{L}(\\bar{\\sigma}_{f,n}^2(x;\\theta_t))\\bigr)\\quad\\text{for finite }n,\\ X_t\\sim\\pi_t.</annotation></semantics></math>",
+    "meaning": "Quantify non-asymptotically how finite-width feature learning (outside the lazy NTK regime) and non-stationary policy-coupled online RL streams X_t with SGD updates cause RND prediction errors, deep ensemble variances, and true Bayesian posteriors to diverge, and establish conditions under which ε̄_n^2(x; ϑ_t, ψ_0) remains a calibrated, non-collapsing epistemic uncertainty bonus for provable regret minimization.",
+    "page": 8,
+    "paper": "zangerrnd",
+    "progress": [
+      {
+        "id": "FRL-780-E1",
+        "note": "Proves the exact static infinite-width NTK distributional equivalence among multi-headed RND, deep ensembles, and Bayesian NTK-GP posteriors, explicitly posing finite-width feature learning and non-stationary online RL streams as open.",
+        "page": 8,
+        "paper": "zangerrnd",
+        "where": "Section 3.1, Theorem 3.4, pp. 4–5, Section 7, p. 8, and Appendix A, p. 12"
+      },
+      {
+        "id": "FRL-780-E2",
+        "note": "Addresses RND bonus inconsistency via random distribution distillation in tabular and independent-normal settings while explicitly leaving correlated finite-width neural target distributions open.",
+        "page": 10,
+        "paper": "fangrdd",
+        "where": "Section 7, p. 10"
+      },
+      {
+        "id": "FRL-780-E3",
+        "note": "Derives pseudocount exploration bonuses from Rademacher regression objectives in high-dimensional RL without resolving finite-width feature drift or Bayesian calibration under non-stationary online data.",
+        "page": 7,
+        "paper": "lobelcoins",
+        "where": "Sections 3–4, pp. 4–7"
+      }
+    ],
+    "related": [
+      "FRL-117",
+      "FRL-153",
+      "FRL-361",
+      "FRL-781",
+      "FRL-782"
+    ],
+    "revision": 1,
+    "setup": "In multi-headed RND, a predictor network u(x; ϑ) of width n and output dimension K is trained by gradient descent to match a fixed random target g(x; ψ_0), yielding intrinsic novelty bonus ε̄_n^2(x; ϑ_t, ψ_0) = (1/K) Σ_{i=1}^K (u_i(x; ϑ_t) − g_i(x; ψ_0))^2. On a fixed dataset X in the infinite-width NTK limit (n → ∞), (1/2) ε̄^2(x; ϑ_∞, ψ_0) has the exact scaled χ^2(K) law of an ensemble variance σ̄_f^2(x; θ_∞^{1…K+1}) of K + 1 independent networks, and kernel-aligned targets recover the exact NTK Gaussian-process posterior predictive distribution. Practical RL instead trains finite-width (n finite) feature-learning networks via minibatch SGD on non-stationary policy-coupled streams X_t.",
+    "status": "Open question",
+    "tex": "\\Delta_{\\mathrm{RND}}(x;n,X_t):=d_{\\mathrm{TV}/W_2}\\bigl(\\mathcal{L}(\\tfrac{1}{2}\\bar{\\epsilon}_n^2(x;\\vartheta_t,\\psi_0)),\\,\\mathcal{L}(\\bar{\\sigma}_{f,n}^2(x;\\theta_t))\\bigr)\\quad\\text{for finite }n,\\ X_t\\sim\\pi_t.",
+    "title": "How do finite-width feature learning and non-stationary online RL data streams break the distributional equivalence among Random Network Distillation, deep ensembles, and Bayesian posteriors?",
+    "topic": "Exploration",
+    "where": "Section 3.1, Theorem 3.4, pp. 4–5, Section 7, p. 8, and Appendix A, p. 12",
+    "year": 2026
+  },
+  "source_versions": {
+    "fangrdd": "2025-05-16",
+    "lobelcoins": "2023-06-05",
+    "zangerrnd": "2026-02-26"
+  },
+  "sources": {
+    "fangrdd": {
+      "authors": [
+        "Zhirui Fang",
+        "Kai Yang",
+        "Jian Tao",
+        "Lusong Li",
+        "Li Shen",
+        "Jiafei Lyu",
+        "Xiu Li"
+      ],
+      "edition": "arXiv 2505.11044v1",
+      "pages": 21,
+      "sha256": "aa7ff9b790b8bd6239df08303ed698d57131f952078b10f848c575a2aef3d501",
+      "title": "Exploration by Random Distribution Distillation",
+      "url": "https://arxiv.org/pdf/2505.11044v1",
+      "year": 2025
+    },
+    "lobelcoins": {
+      "authors": [
+        "Sam Lobel",
+        "Akhil Bagaria",
+        "George Konidaris"
+      ],
+      "edition": "ICML 2023 · arXiv 2306.03186v1",
+      "pages": 20,
+      "sha256": "d15a863013181c365bb75bbf6bba976425a02e113a33353980e83c070335eb1a",
+      "title": "Flipping Coins to Estimate Pseudocounts for Exploration in Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2306.03186v1",
+      "year": 2023
+    },
+    "zangerrnd": {
+      "authors": [
+        "Moritz A. Zanger",
+        "Yijun Wu",
+        "Pascal R. Van der Vaart",
+        "Wendelin Boehmer",
+        "Matthijs T. J. Spaan"
+      ],
+      "edition": "arXiv 2602.19964v2",
+      "pages": 22,
+      "sha256": "7e767a602255e4acfc47309bdce053d42715086bee8bb179df2fd4ec66d8f4b6",
+      "title": "On the Equivalence of Random Network Distillation, Deep Ensembles, and Bayesian Inference",
+      "url": "https://arxiv.org/pdf/2602.19964v2",
+      "year": 2026
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "edition": "2026.33",
+  "posed": "2022-06-04",
+  "question": {
+    "boundary": "Uncompressed posterior-sampling information-ratio bounds (D = 0), exact PVE guarantees requiring the full deterministic policy class Π_det, or approximate value-equivalence tolerances for fixed unadapted (Π, V) pairs do not resolve uniform VSRL information ratios or minimal sufficient policy sets.",
+    "id": "FRL-772",
+    "lead": "Capacity-limited model-based RL via Value-Equivalent Sampling (VSRL) achieves rate-distortion Bayesian regret bounds contingent on an unproved uniform upper bound Γ_k ≤ Γ on the episodic information ratio, while Proper Value Equivalence currently certifies optimal planning only when enforced over all |A|^(|S|) deterministic policies. Establishing unconditional uniform information-ratio bounds and minimal sufficient policy sets Π ≪ Π_det remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mrow><mi mathvariant=\"normal\">B</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">y</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">g</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">t</mi></mrow><mo stretchy=\"false\">(</mo><mi>K</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><msqrt><mrow><mi mathvariant=\"normal\">Γ</mi><mi>K</mi><msubsup><mi>R</mi><mn>1</mn><mrow><mi mathvariant=\"normal\">Π</mi><mo separator=\"true\">,</mo><mi mathvariant=\"script\">V</mi></mrow></msubsup><mo stretchy=\"false\">(</mo><mi>D</mi><mo stretchy=\"false\">)</mo></mrow></msqrt><mo>+</mo><mn>2</mn><mi>K</mi><mi>H</mi><msqrt><mi>D</mi></msqrt><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi mathvariant=\"normal\">Γ</mi><mi>k</mi></msub><mo>≤</mo><mi mathvariant=\"normal\">Γ</mi><mtext> </mtext><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">Γ</mi><mo>≲</mo><msup><mi>H</mi><mn>2</mn></msup><mo stretchy=\"false\">)</mo><mtext> and </mtext><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"normal\">Π</mi><mi mathvariant=\"normal\">∣</mi><mo>≪</mo><mi mathvariant=\"normal\">∣</mi><msub><mi mathvariant=\"normal\">Π</mi><mrow><mi mathvariant=\"normal\">d</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">t</mi></mrow></msub><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathrm{BayesRegret}(K)\\le\\sqrt{\\Gamma K R_1^{\\Pi,\\mathcal{V}}(D)}+2KH\\sqrt{D},\\qquad \\Gamma_k\\le\\Gamma\\ (\\Gamma\\lesssim H^2)\\ \\text{and }|\\Pi|\\ll|\\Pi_{\\mathrm{det}}|.</annotation></semantics></math>",
+    "meaning": "First, prove an unconditional prior-independent uniform upper bound Γ_k ≤ Γ on the VSRL episodic information ratio across episodes (conjectured Γ ≲ H^2 for the Q*-distortion bottleneck in tabular MDPs) and extend it beyond tabular priors. Second, characterize the minimal (possibly adaptively collected) policy set Π ≪ Π_det of size poly(|S|) or poly(d) that preserves ε-optimal planning under approximate Proper Value Equivalence.",
+    "page": 11,
+    "paper": "arumugamvsrl",
+    "progress": [
+      {
+        "id": "FRL-772-E1",
+        "note": "Derives rate-distortion and capacity-limited Bayesian regret bounds for VSRL (including the d_{Q*} tightening in Theorem 5) while explicitly leaving uniform bounds Γ_k ≤ Γ on the information ratio open.",
+        "page": 11,
+        "paper": "arumugamvsrl",
+        "where": "Theorems 2–5, Corollaries 1–4, pp. 8–10, and Section 6, p. 11"
+      },
+      {
+        "id": "FRL-772-E2",
+        "note": "Eliminates value-class specification via Proper Value Equivalence on Π_det and explicitly leaves performance guarantees for smaller policy sets Π and approximate PVE open.",
+        "page": 10,
+        "paper": "grimmpve",
+        "where": "Corollary 1, p. 4, Section 5, p. 9, and Section 7, p. 10"
+      },
+      {
+        "id": "FRL-772-E3",
+        "note": "Introduces order-one value equivalence and raises how capacity-limited value-equivalent objectives interact with learned state representations.",
+        "page": 9,
+        "paper": "valueequivalence",
+        "where": "Proposition 2, p. 5, and Section 7, p. 9"
+      },
+      {
+        "id": "FRL-772-E4",
+        "note": "Connects rate-distortion theory to value-equivalence distortion functions without proving unconditional episodic information-ratio bounds.",
+        "page": 4,
+        "paper": "arumugamrdve",
+        "where": "Sections 3–4, pp. 3–5"
+      }
+    ],
+    "related": [
+      "FRL-508",
+      "FRL-771",
+      "FRL-773",
+      "FRL-775"
+    ],
+    "revision": 1,
+    "setup": "When the true MDP M* exceeds an agent's representational capacity R bits, Proper Value Equivalence (PVE) defines a surrogate M̃ satisfying V_{M̃}^π = V_{M*}^π for all π in Π, certifying optimal planning when Π = Π_det. At episode k, VSRL targets a lossy compressed model M̃_k minimizing mutual information I_k(M*; M̃) subject to value-equivalence distortion E_k[d_{Π,V}(M*, M̃)] ≤ D (or distortion-rate D_1(R) under R bits), achieving Bayesian regret √(Γ K R_1^{Π,V}(D)) + 2 K H √D under an assumed uniform bound Γ_k ≤ Γ on the episodic information ratio Γ_k := E_k[V*_{M̃_k,1} − V^{π^(k)}_{M̃_k,1}]^2 / I_k(M̃_k; H_{k+1} | H_k).",
+    "status": "Open question",
+    "tex": "\\mathrm{BayesRegret}(K)\\le\\sqrt{\\Gamma K R_1^{\\Pi,\\mathcal{V}}(D)}+2KH\\sqrt{D},\\qquad \\Gamma_k\\le\\Gamma\\ (\\Gamma\\lesssim H^2)\\ \\text{and }|\\Pi|\\ll|\\Pi_{\\mathrm{det}}|.",
+    "title": "Does Value-Equivalent Sampling admit a prior-independent uniform information-ratio bound, and what minimal policy set suffices for capacity-limited Proper Value Equivalence?",
+    "topic": "Learning theory",
+    "where": "Sections 5.1–5.3, Theorems 2–5 and Corollaries 1–4, pp. 8–10, and Section 6, p. 11",
+    "year": 2022
+  },
+  "source_versions": {
+    "arumugamrdve": "2022-06-04",
+    "arumugamvsrl": "2022-10-30",
+    "grimmpve": "2021-12-13",
+    "valueequivalence": "2020-12"
+  },
+  "sources": {
+    "arumugamrdve": {
+      "authors": [
+        "Dilip Arumugam",
+        "Benjamin Van Roy"
+      ],
+      "edition": "arXiv 2206.02025v1",
+      "pages": 5,
+      "sha256": "0175b2afd04fff86cc335a1f9a6dc268abeecd9713c2f495a6fb018a256303d0",
+      "title": "Between Rate-Distortion Theory and Value Equivalence in Model-Based Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2206.02025v1",
+      "year": 2022
+    },
+    "arumugamvsrl": {
+      "authors": [
+        "Dilip Arumugam",
+        "Benjamin Van Roy"
+      ],
+      "edition": "NeurIPS 2022 · arXiv 2206.02072v2",
+      "pages": 42,
+      "sha256": "631315b901632f392808f456f7360879446856a98a4951381a6a5d113990c840",
+      "title": "Deciding What to Model: Value-Equivalent Sampling for Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2206.02072v2",
+      "year": 2022
+    },
+    "grimmpve": {
+      "authors": [
+        "Christopher Grimm",
+        "André Barreto",
+        "Gregory Farquhar",
+        "David Silver",
+        "Satinder Singh"
+      ],
+      "edition": "NeurIPS 2021 · arXiv 2106.10316v2",
+      "pages": 24,
+      "sha256": "8e3c5604dbfc1041c9adb055647e314f4d43144ce03631e97fefc531a784a085",
+      "title": "Proper Value Equivalence",
+      "url": "https://arxiv.org/pdf/2106.10316v2",
+      "year": 2021
+    },
+    "valueequivalence": {
+      "authors": [
+        "Christopher Grimm",
+        "André Barreto",
+        "Satinder Singh",
+        "David Silver"
+      ],
+      "edition": "NeurIPS 2020",
+      "pages": 12,
+      "sha256": "84c0f30dba292cfa09d1fef89db30745878f726c66b347e62fa3dcf688fd761b",
+      "title": "The Value Equivalence Principle for Model-Based Reinforcement Learning",
+      "url": "https://papers.nips.cc/paper/2020/file/3bb585ea00014b0e3ebe4c6dd165a358-Paper.pdf",
+      "year": 2020
+    }
+  }
+}

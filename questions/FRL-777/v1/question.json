@@ -1,0 +1,117 @@
+{
+  "edition": "2026.33",
+  "posed": "2023-02-08",
+  "question": {
+    "boundary": "Known transition support and a seed safe subgraph G_{safe,0} are necessary for zero-violation sublinear regret. Action-only instantaneous constraints (where all states are safe), deterministic known-transition GP safety learners, and episode-averaged constrained MDPs with Slater margins do not resolve instantaneous hard state-and-action constraint tightness.",
+    "id": "FRL-777",
+    "lead": "Under instantaneous hard constraints where states themselves can be unsafe dead-ends and zero violations are permitted across all steps, LSVI-NEW attains regret Õ(d^(3/2) H^3 √K / Δ_c) against the lower bound Ω(max{d H √K, H / Δ_c^2}). Shi, Liang, and Shroff conjectured that the Õ(H^2 √d) gap can be closed, while the tension between multiplicative Δ_c^(−1)√K upper bounds and additive H / Δ_c^2 lower bounds remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">Ω</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">(</mo><mi>max</mi><mo>⁡</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">{</mo><mi>d</mi><mi>H</mi><msqrt><mi>K</mi></msqrt><mo separator=\"true\">,</mo><mtext> </mtext><mfrac><mi>H</mi><msubsup><mi mathvariant=\"normal\">Δ</mi><mi>c</mi><mn>2</mn></msubsup></mfrac><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">}</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">)</mo><mo>≤</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi>π</mi><mo>∈</mo><msub><mi mathvariant=\"normal\">Π</mi><mrow><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">f</mi><mi mathvariant=\"normal\">e</mi></mrow></msub></mrow></munder><msup><mi>R</mi><mi>π</mi></msup><mo stretchy=\"false\">(</mo><mi>K</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">(</mo><mfrac><mrow><msup><mi>d</mi><mrow><mn>3</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><msup><mi>H</mi><mn>3</mn></msup><msqrt><mi>K</mi></msqrt></mrow><msub><mi mathvariant=\"normal\">Δ</mi><mi>c</mi></msub></mfrac><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\Omega\\Bigl(\\max\\Bigl\\{dH\\sqrt{K},\\,\\frac{H}{\\Delta_c^2}\\Bigr\\}\\Bigr)\\le\\inf_{\\pi\\in\\Pi_{\\mathrm{safe}}}R^{\\pi}(K)\\le\\widetilde{O}\\Bigl(\\frac{d^{3/2}H^3\\sqrt{K}}{\\Delta_c}\\Bigr).</annotation></semantics></math>",
+    "meaning": "First, prove or refute the conjecture that the Õ(H^2 √d) gap between upper and lower regret bounds under instantaneous hard state-and-action constraints can be closed via variance-aware estimation over backward-safe subgraphs. Second, determine whether safety margin Δ_c^(−1) must multiply √K when unsafe states exist or enters only as an additive burn-in H / Δ_c^2, and whether star-convexity and Lipschitz assumptions can be relaxed for randomized safe policies.",
+    "page": 9,
+    "paper": "shihardsafe",
+    "progress": [
+      {
+        "id": "FRL-777-E1",
+        "note": "Proves the first zero-violation sublinear regret bound with both unsafe states and stochastic transitions via LSVI-NEW, establishes the Ω(max{d H √K, H / Δ_c^2}) lower bound, and conjectures closing the Õ(H^2 √d) gap.",
+        "page": 9,
+        "paper": "shihardsafe",
+        "where": "Section 4.1, Theorems 1–3 and Conjecture, pp. 8–9"
+      },
+      {
+        "id": "FRL-777-E2",
+        "note": "Achieves Õ(κ√(d^3 H^3 T)) zero-violation regret under instantaneous linear constraints assuming every state is safe and only actions can violate safety.",
+        "page": 7,
+        "paper": "amanisafe",
+        "where": "Theorems 2–3, pp. 7–9"
+      },
+      {
+        "id": "FRL-777-E3",
+        "note": "Guarantees zero-violation safe reachability under Gaussian-process safety functions assuming known deterministic state transitions.",
+        "page": 6,
+        "paper": "turchettasafe",
+        "where": "Theorem 1, p. 6"
+      },
+      {
+        "id": "FRL-777-E4",
+        "note": "Gives PAC-MDP safe exploration bounds under stochastic transitions and unknown unsafe states via analogies without minimax regret or Δ_c tightness.",
+        "page": 8,
+        "paper": "roderickanalogies",
+        "where": "Section 5, pp. 7–9"
+      }
+    ],
+    "related": [
+      "FRL-102",
+      "FRL-154",
+      "FRL-632",
+      "FRL-776"
+    ],
+    "revision": 1,
+    "setup": "Consider an episodic linear mixture MDP (S, A, H, P, r, c) with P_h(s' | s, a) = ⟨μ_h*, φ(s, a, s')⟩ and unknown per-step safety cost c_h(s, a, s') = ⟨γ_h*, φ(s, a, s')⟩ in [0, 1] observed with sub-Gaussian noise, requiring c_h(s_h^k, a_h^k, s_{h+1}^k) ≤ c̄ at every step h in [H] and episode k in [K] with probability 1 − p. Because states themselves may be unsafe dead-ends, the learner must expand dynamically certified backward-safe state-action subgraphs from a known seed safe subgraph G_{safe,0} with safety margin Δ_c := (c̄ − c̄_0)/(1 − Δ_φ(c)). Under star-convexity and Lipschitz dynamics, LSVI-NEW guarantees zero violations with regret Õ(d^(3/2) H^3 √K / Δ_c).",
+    "status": "Conjecture",
+    "tex": "\\Omega\\Bigl(\\max\\Bigl\\{dH\\sqrt{K},\\,\\frac{H}{\\Delta_c^2}\\Bigr\\}\\Bigr)\\le\\inf_{\\pi\\in\\Pi_{\\mathrm{safe}}}R^{\\pi}(K)\\le\\widetilde{O}\\Bigl(\\frac{d^{3/2}H^3\\sqrt{K}}{\\Delta_c}\\Bigr).",
+    "title": "What is the sharp minimax regret and safety-margin scaling under instantaneous hard state-and-action constraints with zero fatal violations?",
+    "topic": "Exploration",
+    "where": "Section 1.1, p. 2, and Section 4.1, Theorems 1–3 and Conjecture, pp. 8–9",
+    "year": 2023
+  },
+  "source_versions": {
+    "amanisafe": "2021-06-11",
+    "roderickanalogies": "2021-03-22",
+    "shihardsafe": "2023-02-08",
+    "turchettasafe": "2016-11-15"
+  },
+  "sources": {
+    "amanisafe": {
+      "authors": [
+        "Sanae Amani",
+        "Christos Thrampoulidis",
+        "Lin F. Yang"
+      ],
+      "edition": "NeurIPS 2021 · arXiv 2106.06239v1",
+      "pages": 25,
+      "sha256": "b5b8d5c125d0bd3ac8c25cf72d34d8fb27a8cb82d2f15283d91689dc4979b6a3",
+      "title": "Safe Reinforcement Learning with Linear Function Approximation",
+      "url": "https://arxiv.org/pdf/2106.06239v1",
+      "year": 2021
+    },
+    "roderickanalogies": {
+      "authors": [
+        "Melrose Roderick",
+        "Vaishnavh Nagarajan",
+        "J. Zico Kolter"
+      ],
+      "edition": "AISTATS 2021 · arXiv 2007.03574v2",
+      "pages": 43,
+      "sha256": "ed24010543ce2cd77f811021129bc23697e2d8c244e320709d0c83a82918c5a9",
+      "title": "Provably Safe PAC-MDP Exploration Using Analogies",
+      "url": "https://arxiv.org/pdf/2007.03574v2",
+      "year": 2021
+    },
+    "shihardsafe": {
+      "authors": [
+        "Ming Shi",
+        "Yingbin Liang",
+        "Ness Shroff"
+      ],
+      "edition": "ICML 2023 · arXiv 2302.04375v1",
+      "pages": 26,
+      "sha256": "8f16699dbf30c772a1207cc8628be9aed375b69d443be77216972e3a45b9afe6",
+      "title": "A Near-Optimal Algorithm for Safe Reinforcement Learning Under Instantaneous Hard Constraints",
+      "url": "https://arxiv.org/pdf/2302.04375v1",
+      "year": 2023
+    },
+    "turchettasafe": {
+      "authors": [
+        "Matteo Turchetta",
+        "Felix Berkenkamp",
+        "Andreas Krause"
+      ],
+      "edition": "NeurIPS 2016 · arXiv 1606.04753v2",
+      "pages": 15,
+      "sha256": "ebfa705da913d172d7ce5a4c7591c1580879fcec775528c5c33401069ef2c852",
+      "title": "Safe Exploration in Finite Markov Decision Processes with Gaussian Processes",
+      "url": "https://arxiv.org/pdf/1606.04753v2",
+      "year": 2016
+    }
+  }
+}

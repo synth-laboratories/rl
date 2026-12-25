@@ -1,0 +1,119 @@
+{
+  "edition": "2026.33",
+  "posed": "2024-04-15",
+  "question": {
+    "boundary": "Observation-space generative MLE, linear-quadratic-Gaussian (LQG) special cases, online Block MDP inverse-kinematics learners relying on disjoint emission supports, or offline bounds requiring exponential trajectory-level importance weights do not settle general stochastic decoder-free latent world-model learning.",
+    "id": "FRL-771",
+    "lead": "Observation-level MLE attains polynomial offline sample complexity under state-action coverage, whereas both standard decoder-free latent losses fail: self-predictive latent MLE suffers double-sampling entropy bias in stochastic MDPs, and multi-step reward prediction fails even with infinite stochastic data and needs Ω(2^H) samples even in deterministic MDPs with coverage two. Designing a tractable decoder-free loss—and verifiable model-side regularity conditions—that achieves polynomial sample complexity in general stochastic MDPs remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∣</mi><msub><mi>J</mi><mi>M</mi></msub><mo stretchy=\"false\">(</mo><mi>π</mi><mo stretchy=\"false\">)</mo><mo>−</mo><msub><mi>J</mi><msup><mi>M</mi><mo>∗</mo></msup></msub><mo stretchy=\"false\">(</mo><mi>π</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">∣</mi><mo>≤</mo><mi>ε</mi><mspace width=\"1em\"/><mtext>in </mtext><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>H</mi><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"script\">X</mi><mi mathvariant=\"normal\">∣</mi><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"script\">A</mi><mi mathvariant=\"normal\">∣</mi><mo separator=\"true\">,</mo><msub><mi>C</mi><mrow><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">a</mi></mrow></msub><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"normal\">Φ</mi><mi mathvariant=\"normal\">∣</mi><mo separator=\"true\">,</mo><msup><mi>ε</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy=\"false\">)</mo><mtext> samples via decoder-free </mtext><mi mathvariant=\"script\">L</mi><mo stretchy=\"false\">(</mo><mi>ϕ</mi><mo separator=\"true\">,</mo><msub><mi>P</mi><mrow><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">t</mi></mrow></msub><mo separator=\"true\">;</mo><mi mathvariant=\"script\">D</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">|J_M(\\pi)-J_{M^*}(\\pi)|\\le\\varepsilon\\quad\\text{in }\\mathrm{poly}(H,|\\mathcal{X}|,|\\mathcal{A}|,C_{\\mathrm{sa}},\\log|\\Phi|,\\varepsilon^{-1})\\text{ samples via decoder-free }\\mathcal{L}(\\phi,P_{\\mathrm{lat}};\\mathcal{D}).</annotation></semantics></math>",
+    "meaning": "Design a tractable decoder-free loss L(φ, P_lat; D)—and identify verifiable model-side structural conditions on the learned model M (such as model-side coverage d_M^π / d_D or smoothness of V_M^π beyond linear-quadratic systems)—that guarantees |J_M(π) − J_{M*}(π)| ≤ ε with poly(H, |X|, |A|, C_sa, log|Φ|, ε^(−1)) samples in general stochastic MDPs under state-action coverage.",
+    "page": 8,
+    "paper": "jiangloss",
+    "progress": [
+      {
+        "id": "FRL-771-E1",
+        "note": "Proves the stochastic infinite-data failure and deterministic Ω(2^H) state-action-coverage lower bound for multi-step reward-prediction losses, diagnoses self-predictive latent MLE bias, and poses model-side regularity and general decoder-free losses as open.",
+        "page": 8,
+        "paper": "jiangloss",
+        "where": "Sections 4.1–4.2, Propositions 2–3, pp. 4–7, and Section 5, p. 8"
+      },
+      {
+        "id": "FRL-771-E2",
+        "note": "Shows contrastive multistep inverse kinematics recovers decoder-free latent states in Block MDPs using online exploration rather than general offline state-action coverage.",
+        "page": 6,
+        "paper": "multistepinverse",
+        "where": "Theorem 3.2, p. 6"
+      },
+      {
+        "id": "FRL-771-E3",
+        "note": "Constructs decoder-free kinematic state abstractions in Block MDPs under online policy-cover exploration without addressing general stochastic offline coverage.",
+        "page": 11,
+        "paper": "misrahomer",
+        "where": "Section 4, Theorem 1, p. 11"
+      },
+      {
+        "id": "FRL-771-E4",
+        "note": "Characterizes when multi-step prediction mitigates compounding error in continuous control without establishing polynomial decoder-free latent learning under general stochastic state-action coverage.",
+        "page": 5,
+        "paper": "somalwarmultistep",
+        "where": "Sections 3–4, pp. 4–7"
+      }
+    ],
+    "related": [
+      "FRL-083",
+      "FRL-228",
+      "FRL-772",
+      "FRL-773",
+      "FRL-774",
+      "FRL-775"
+    ],
+    "revision": 1,
+    "setup": "Consider offline model-based RL from dataset D collected by behavior policy π_D with bounded state-action coverage C_sa(π) := max_{h,s,a} d_{M*}^π(s_h, a_h) / d_{M*}^{π_D}(s_h, a_h) ≤ C. A decoder-free latent world model learns an encoder φ : S → X and latent transitions P_lat : X × A → Δ(X) without modeling raw observations in S. Self-predictive latent MLE suffers unknown conditional-entropy bias H(P*_φ(· | s, a)), while multi-step open-loop reward regression (MuZero-style loss) fails under stochasticity with infinite data (Proposition 2) and incurs Ω(2^H) sample complexity under C_sa(π) ≤ 2 even in deterministic MDPs (Proposition 3) unless trajectory-level coverage holds.",
+    "status": "Open question",
+    "tex": "|J_M(\\pi)-J_{M^*}(\\pi)|\\le\\varepsilon\\quad\\text{in }\\mathrm{poly}(H,|\\mathcal{X}|,|\\mathcal{A}|,C_{\\mathrm{sa}},\\log|\\Phi|,\\varepsilon^{-1})\\text{ samples via decoder-free }\\mathcal{L}(\\phi,P_{\\mathrm{lat}};\\mathcal{D}).",
+    "title": "What decoder-free latent world-model loss and learned-model regularity condition achieve polynomial sample complexity under state-action coverage in stochastic MDPs?",
+    "topic": "Learning theory",
+    "where": "Sections 4.1–4.2, Propositions 2–3, pp. 4–7, and Section 5, p. 8",
+    "year": 2024
+  },
+  "source_versions": {
+    "jiangloss": "2024-04-15",
+    "misrahomer": "2019-11-13",
+    "multistepinverse": "2023-07",
+    "somalwarmultistep": "2025-04-02"
+  },
+  "sources": {
+    "jiangloss": {
+      "authors": [
+        "Nan Jiang"
+      ],
+      "edition": "arXiv 2404.09946v1",
+      "pages": 9,
+      "sha256": "83ec887d38b8c06767746e4ef0ce5e23c4eecb456dbc728d85ce1ff212a7e778",
+      "title": "A Note on Loss Functions and Error Compounding in Model-based Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2404.09946v1",
+      "year": 2024
+    },
+    "misrahomer": {
+      "authors": [
+        "Dipendra Misra",
+        "Mikael Henaff",
+        "Akshay Krishnamurthy",
+        "John Langford"
+      ],
+      "edition": "arXiv 1911.05815v1",
+      "pages": 45,
+      "sha256": "43e8371c451071e15269ac28058797b84b09ae95d56151b6dd8bf6ab1f33f720",
+      "title": "Kinematic State Abstraction and Provably Efficient Rich-Observation Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/1911.05815v1",
+      "year": 2019
+    },
+    "multistepinverse": {
+      "authors": [
+        "Zakaria Mhammedi",
+        "Dylan J. Foster",
+        "Alexander Rakhlin"
+      ],
+      "edition": "ICML 2023",
+      "pages": 42,
+      "sha256": "73e85951c6e80eb793ec2169f1ac8deb5a087579af4e0e2156b4783b22428f62",
+      "title": "Representation Learning with Multi-Step Inverse Kinematics: An Efficient and Optimal Approach to Rich-Observation RL",
+      "url": "https://proceedings.mlr.press/v202/mhammedi23a/mhammedi23a.pdf",
+      "year": 2023
+    },
+    "somalwarmultistep": {
+      "authors": [
+        "Anne Somalwar",
+        "Bruce D. Lee",
+        "George J. Pappas",
+        "Nikolai Matni"
+      ],
+      "edition": "arXiv 2504.01766v1",
+      "pages": 12,
+      "sha256": "01e1f6c30965e89b2fbc3875ab24c40eff66b010118d4a85fe817301578d225f",
+      "title": "Learning with Imperfect Models: When Multi-step Prediction Mitigates Compounding Error",
+      "url": "https://arxiv.org/pdf/2504.01766v1",
+      "year": 2025
+    }
+  }
+}

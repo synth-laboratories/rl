@@ -1,0 +1,117 @@
+{
+  "edition": "2026.33",
+  "posed": "2024-05-28",
+  "question": {
+    "boundary": "Contextual-bandit (H = 1) offline ℓ_2 reductions, tabular CMDP bounds scaling with p_min^(−1) or T^(3/4), Hellinger/MLE density-oracle algorithms, and low-rank CMDP analyses restricting the next-state measure μ_h(s') to be context-independent do not settle these questions.",
+    "id": "FRL-765",
+    "lead": "Layerwise exploration-exploitation achieves reachability-free Õ(√T) regret for tabular stochastic Contextual MDPs using O(H log log T) calls to an offline density-estimation oracle, whereas offline least-squares reductions still pay p_min^(−1) or T^(3/4) regret. Whether offline ℓ_2 regression suffices without reachability—and whether trusted-transition constructions extend to linear or low-rank CMDPs—remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">g</mi></mrow><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>H</mi><mo separator=\"true\">,</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>A</mi><mo stretchy=\"false\">)</mo><msqrt><mrow><mi>T</mi><mi>log</mi><mo>⁡</mo><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"script\">M</mi><mi mathvariant=\"normal\">∣</mi></mrow></msqrt><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mspace width=\"1em\"/><mtext>via </mtext><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>H</mi><mo separator=\"true\">,</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><mrow><mi mathvariant=\"normal\">O</mi><mi mathvariant=\"normal\">f</mi><mi mathvariant=\"normal\">f</mi><mi mathvariant=\"normal\">L</mi><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">R</mi></mrow><mtext> calls, free of </mtext><msubsup><mi>p</mi><mi>min</mi><mo>⁡</mo><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">∣</mi><mi>S</mi><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathrm{Reg}(T)=\\widetilde{O}\\bigl(\\mathrm{poly}(H,d,A)\\sqrt{T\\log|\\mathcal{M}|}\\bigr)\\quad\\text{via }\\mathrm{poly}(H,d,A,\\log T)\\ \\mathrm{OffLSR}\\text{ calls, free of }p_{\\min}^{-1},|S|.</annotation></semantics></math>",
+    "meaning": "First, can the Hellinger offline density-estimation oracle in reachability-free stochastic CMDPs be replaced by a weaker offline least-squares (ℓ_2) regression oracle while retaining Õ(√T) regret independent of p_min^(−1)? Second, can layerwise trusted-occupancy reductions extend from tabular state spaces |S| to d-dimensional linear or low-rank CMDPs whose transition factors vary with context c?",
+    "page": 10,
+    "paper": "contextlayerwise",
+    "progress": [
+      {
+        "id": "FRL-765-E1",
+        "note": "Gives the first reachability-free offline-oracle-efficient Õ(√T) regret bound for tabular stochastic CMDPs via LOLIPOP using offline density estimation, explicitly posing offline ℓ_2 regression and low-rank CMDPs as open.",
+        "page": 10,
+        "paper": "contextlayerwise",
+        "where": "Theorems 4.1–4.2 and Section 7, p. 10"
+      },
+      {
+        "id": "FRL-765-E2",
+        "note": "Proves the Ω(√(T H S A ln|G| / ln A)) CMDP lower bound and provides offline least-squares reductions that either depend on p_min^(−1) or degrade to O(T^(3/4)) regret.",
+        "page": 9,
+        "paper": "contextlower",
+        "where": "Theorem 5.1, Theorem 6.2, p. 9, and Sections 7–8"
+      },
+      {
+        "id": "FRL-765-E3",
+        "note": "Establishes Ω(H√(d S A K)) lower and Õ(d S H^2 √(A K)) upper regret bounds for GLM-parameterized CMDPs without extending beyond tabular state spaces.",
+        "page": 7,
+        "paper": "modiglm",
+        "where": "Theorem 4.1 and Theorem 5.1, pp. 4–7"
+      },
+      {
+        "id": "FRL-765-E4",
+        "note": "Achieves model-free exploration in single-context low-rank MDPs without resolving layerwise trusted-transition certification when dynamics depend on an arbitrary exogenous context.",
+        "page": 12,
+        "paper": "voxlowrank",
+        "where": "Section 3, Theorem 3.2, p. 12"
+      }
+    ],
+    "related": [
+      "FRL-219",
+      "FRL-246",
+      "FRL-635",
+      "FRL-764",
+      "FRL-766"
+    ],
+    "revision": 1,
+    "setup": "Consider a stochastic episodic Contextual MDP (C, S, A, H, D, M*) where each episode t in [T] draws context c_t ~ D governing horizon-H transitions P_h^{M*}(· | s, a, c_t) and rewards R_h^{M*}(s, a, c_t). Given a realizable model class M containing M* (or regression class F) and no minimum state-reachability lower bound p_min, LOLIPOP attains tabular regret Õ(√(H^7 S^4 A^3 T log(|M|/δ))) with O(H log log T) calls to an offline maximum-likelihood density oracle (OffDEM) supplying Hellinger error control.",
+    "status": "Open question",
+    "tex": "\\mathrm{Reg}(T)=\\widetilde{O}\\bigl(\\mathrm{poly}(H,d,A)\\sqrt{T\\log|\\mathcal{M}|}\\bigr)\\quad\\text{via }\\mathrm{poly}(H,d,A,\\log T)\\ \\mathrm{OffLSR}\\text{ calls, free of }p_{\\min}^{-1},|S|.",
+    "title": "Can reachability-free stochastic Contextual MDPs be reduced to offline least-squares regression with √T regret, and can oracle-efficient CMDP learning extend to low-rank CMDPs?",
+    "topic": "Learning theory",
+    "where": "Section 4, Theorems 4.1–4.2, and Section 7, p. 10",
+    "year": 2024
+  },
+  "source_versions": {
+    "contextlayerwise": "2024-12",
+    "contextlower": "2022-07-22",
+    "modiglm": "2020-08",
+    "voxlowrank": "2024-02-29"
+  },
+  "sources": {
+    "contextlayerwise": {
+      "authors": [
+        "Jian Qian",
+        "Haichen Hu",
+        "David Simchi-Levi"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 33,
+      "sha256": "19d27464955aa77bdb5abdbebae42b78528989830bcd6bbb4ddda99807ccf5d0",
+      "title": "Offline Oracle-Efficient Learning for Contextual MDPs via Layerwise Exploration-Exploitation Tradeoff",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/f18222190deda602622b3ed90d28bd98-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "contextlower": {
+      "authors": [
+        "Orin Levy",
+        "Yishay Mansour"
+      ],
+      "edition": "arXiv 2207.11126v1",
+      "pages": 82,
+      "sha256": "f91abf7f69c024af9d3ca461ca51af323d7b1c69ad2831a443118f51e8db5fb5",
+      "title": "Optimism in Face of a Context: Regret Guarantees for Stochastic Contextual MDP",
+      "url": "https://arxiv.org/pdf/2207.11126v1",
+      "year": 2022
+    },
+    "modiglm": {
+      "authors": [
+        "Aditya Modi",
+        "Ambuj Tewari"
+      ],
+      "edition": "UAI 2020",
+      "pages": 10,
+      "sha256": "65a660e519107c746ed1b3fbf004a528a5c0b052f8bbde721cd96b419b8740c6",
+      "title": "No-regret Exploration in Contextual Reinforcement Learning",
+      "url": "https://proceedings.mlr.press/v124/modi20a/modi20a.pdf",
+      "year": 2020
+    },
+    "voxlowrank": {
+      "authors": [
+        "Zakaria Mhammedi",
+        "Adam Block",
+        "Dylan J. Foster",
+        "Alexander Rakhlin"
+      ],
+      "edition": "arXiv 2307.03997v2",
+      "pages": 51,
+      "sha256": "32d768471928b91b51b90c8e0d22017494c815d7fa6a8d270c97279569895ea2",
+      "title": "Efficient Model-Free Exploration in Low-Rank MDPs",
+      "url": "https://arxiv.org/pdf/2307.03997v2",
+      "year": 2024
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "edition": "2026.33",
+  "posed": "2025-02-19",
+  "question": {
+    "boundary": "Without any mentor, prior knowledge, or recoverability, absorbing trap instances force Ω(T) regret. Communicating or reset-assisted continuous-state regret bounds, episodic imitation learning with resets, or post-mistake asymptotic guarantees do not resolve the irreversible multichain counterfactual regret–query frontier.",
+    "id": "FRL-776",
+    "lead": "In infinite-state multichain MDPs with absorbing catastrophic traps and no resets, asking a mentor for help via an exact ε-ball out-of-distribution detector yields Õ(T^((2n+1)/(2n+2))) counterfactual regret and mentor queries. Whether this curse-of-dimensionality exponent is optimal—and whether sublinear counterfactual regret survives without an exact OOD distance oracle or infallible mentor—remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mi mathvariant=\"normal\">Γ</mi></munder><mi>max</mi><mo>⁡</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">{</mo><msub><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">g</mi></mrow><mrow><mi mathvariant=\"normal\">M</mi><mi mathvariant=\"normal\">D</mi><mi mathvariant=\"normal\">P</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mtext> </mtext><mi>Q</mi><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">}</mo><mtext> vs. </mtext><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msup><mi>T</mi><mfrac><mrow><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mrow><mn>2</mn><mi>n</mi><mo>+</mo><mn>2</mn></mrow></mfrac></msup><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mspace width=\"1em\"/><mtext>in </mtext><mo stretchy=\"false\">(</mo><mi>T</mi><mo separator=\"true\">,</mo><mi>n</mi><mo separator=\"true\">,</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>σ</mi><mo separator=\"true\">,</mo><mi>L</mi><mo stretchy=\"false\">)</mo><mtext> without exact OOD oracle.</mtext></mrow><annotation encoding=\"application/x-tex\">\\inf_{\\Gamma}\\max\\bigl\\{\\mathrm{Reg}_{\\mathrm{MDP}}(T),\\,Q(T)\\bigr\\}\\ \\text{vs.}\\ \\widetilde{O}\\bigl(T^{\\frac{2n+1}{2n+2}}\\bigr)\\quad\\text{in }(T,n,d,\\sigma,L)\\text{ without exact OOD oracle.}</annotation></semantics></math>",
+    "meaning": "Determine the minimax Pareto frontier of counterfactual regret Reg_MDP(T) and mentor queries Q(T) in (T, n, d, σ, L) under irreversible multichain dynamics—whether the (2n+1)/(2n+2) exponent can be strictly improved via sharper analysis, intrinsic dimension, or offline warm-start data—and whether o(T) counterfactual regret and queries remain attainable with imperfect OOD detectors or non-fatal warning signals rather than an exact metric OOD oracle.",
+    "page": 18,
+    "paper": "plautirreversible",
+    "progress": [
+      {
+        "id": "FRL-776-E1",
+        "note": "Proves the first Õ(T^((2n+1)/(2n+2))) counterfactual regret and query bounds for infinite-state irreversible multichain MDPs, explicitly posing the dimension exponent, cover computation, imperfect OOD detection, and mentor-free cautious learning as open.",
+        "page": 18,
+        "paper": "plautirreversible",
+        "where": "Theorem 10 and Corollary 11, pp. 16–17, and Section 7, pp. 18–19"
+      },
+      {
+        "id": "FRL-776-E2",
+        "note": "Establishes Bayesian safety and asymptotic post-error optimality using mentor queries without counterfactual no-regret bounds against the mentor trajectory.",
+        "page": 8,
+        "paper": "cohenpessimism",
+        "where": "Section 4, Corollary 6, p. 8"
+      },
+      {
+        "id": "FRL-776-E3",
+        "note": "Achieves Õ((B + 1)√(d^3 H^4 K)) regret and external resets in linear MDPs, relying on external reset interventions after entering traps rather than preventing irreversible catastrophe.",
+        "page": 8,
+        "paper": "nguyenresetfree",
+        "where": "Theorem 5.3, p. 8"
+      },
+      {
+        "id": "FRL-776-E4",
+        "note": "Formalizes dead-end states and secure exploration value bounds in tabular MDPs without counterfactual online regret guarantees in continuous irreversible multichain spaces.",
+        "page": 5,
+        "paper": "fatemideadends",
+        "where": "Sections 3–4, pp. 3–6"
+      }
+    ],
+    "related": [
+      "FRL-021",
+      "FRL-110",
+      "FRL-457",
+      "FRL-777"
+    ],
+    "revision": 1,
+    "setup": "Consider a reset-free infinite-state multichain MDP with metric state space S ⊂ ℝ^n, finite actions A, unknown transition kernel P, reward r in [0, 1], and absorbing catastrophic traps. Over T steps, the learner has a policy class Π of VC dimension d containing a mentor policy π^m and may query π^m at step t (q_t in {0, 1}). Under σ-smooth visitation distributions (P, D_1, π^m) in V(σ) and L-local transition generalization (P, π^m) in P(L), algorithm Γ_final uses an exact ε-ball OOD detector to attain both counterfactual regret Reg_MDP(T) = E[Σ_{t=1}^T r(s_t^m, π^m(s_t^m)) − r(s_t, a_t)] and mentor queries Q(T) = E[Σ_{t=1}^T q_t] bounded by Õ(T^((2n+1)/(2n+2))).",
+    "status": "Open question",
+    "tex": "\\inf_{\\Gamma}\\max\\bigl\\{\\mathrm{Reg}_{\\mathrm{MDP}}(T),\\,Q(T)\\bigr\\}\\ \\text{vs.}\\ \\widetilde{O}\\bigl(T^{\\frac{2n+1}{2n+2}}\\bigr)\\quad\\text{in }(T,n,d,\\sigma,L)\\text{ without exact OOD oracle.}",
+    "title": "What is the optimal dimension-dependent regret–query frontier for safe learning under irreversible multichain dynamics, and does sublinear counterfactual regret survive without an exact OOD oracle?",
+    "topic": "Exploration",
+    "where": "Section 6.2, Theorem 10 and Corollary 11, pp. 16–17, and Section 7, pp. 18–19",
+    "year": 2025
+  },
+  "source_versions": {
+    "cohenpessimism": "2020-06-15",
+    "fatemideadends": "2019-06",
+    "nguyenresetfree": "2023-07-22",
+    "plautirreversible": "2026-09-11"
+  },
+  "sources": {
+    "cohenpessimism": {
+      "authors": [
+        "Michael K. Cohen",
+        "Marcus Hutter"
+      ],
+      "edition": "arXiv 2006.08753v1",
+      "pages": 30,
+      "sha256": "89e25c6f2e96921c60a5d890274254958b17137ed15c799ebde29f857b038315",
+      "title": "Pessimism About Unknown Unknowns Inspires Conservatism",
+      "url": "https://arxiv.org/pdf/2006.08753v1",
+      "year": 2020
+    },
+    "fatemideadends": {
+      "authors": [
+        "Mehdi Fatemi",
+        "Shikhar Sharma",
+        "Harm van Seijen",
+        "Samira Ebrahimi Kahou"
+      ],
+      "edition": "ICML 2019",
+      "pages": 9,
+      "sha256": "de3927adea3accff6355f7fccee4665f4ade21719815699960eea7ce9813cb36",
+      "title": "Dead-ends and Secure Exploration in Reinforcement Learning",
+      "url": "https://proceedings.mlr.press/v97/fatemi19a/fatemi19a.pdf",
+      "year": 2019
+    },
+    "nguyenresetfree": {
+      "authors": [
+        "Hoai-An Nguyen",
+        "Ching-An Cheng"
+      ],
+      "edition": "ICML 2023 · arXiv 2301.02389v3",
+      "pages": 18,
+      "sha256": "ff2545f31b8aa06ed8dfd1c2ba38405a78d2f57733f4e43b0ca79b5d0002b925",
+      "title": "Provable Reset-free Reinforcement Learning by No-Regret Reduction",
+      "url": "https://arxiv.org/pdf/2301.02389v3",
+      "year": 2023
+    },
+    "plautirreversible": {
+      "authors": [
+        "Benjamin Plaut",
+        "Juan Liévano-Karim",
+        "Hanlin Zhu",
+        "Stuart Russell"
+      ],
+      "edition": "JMLR 2026 · arXiv 2502.14043v4",
+      "pages": 42,
+      "sha256": "db24f6a4fa089697e1d97a6b84d93b1f4ce7e8d1dea2cc841d98d61dac25f6b1",
+      "title": "Safe Learning Under Irreversible Dynamics via Asking for Help",
+      "url": "https://arxiv.org/pdf/2502.14043v4",
+      "year": 2026
+    }
+  }
+}

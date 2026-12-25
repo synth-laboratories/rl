@@ -1,0 +1,102 @@
+{
+  "edition": "2026.33",
+  "posed": "2021-10-12",
+  "question": {
+    "boundary": "Separate questions on how many eigenoptions suffice to place every state in some option's termination set, NP-hardness of computing cover-time-minimizing point shortcuts, or single-shortcut cover-time non-monotonicity do not settle the off-policy ε-greedy covering-length conjecture and initiation-set separation.",
+    "id": "FRL-785",
+    "lead": "Empirically, augmenting off-policy ε-greedy Q-learning with just a handful of global-initiation eigenoptions derived from the Successor Representation dramatically accelerates learning across hard-exploration tabular MDPs, whereas point-initiation covering options fail to help. Machado, Barreto, Precup, and Bowling conjectured that global-initiation eigenoptions transform exponential random-walk covering lengths into polynomial ones under the Liu–Brunskill PAC criterion.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>L</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi>M</mi><mo separator=\"true\">,</mo><msubsup><mi mathvariant=\"script\">O</mi><mrow><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">g</mi></mrow><mrow><mo stretchy=\"false\">(</mo><mi>k</mi><mo stretchy=\"false\">)</mo></mrow></msubsup><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo>=</mo><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>S</mi><mo separator=\"true\">,</mo><mi>A</mi><mo stretchy=\"false\">)</mo><mo>≪</mo><mi>L</mi><mo stretchy=\"false\">(</mo><mi>M</mi><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">∅</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msup><mn>2</mn><mrow><mi mathvariant=\"normal\">Ω</mi><mo stretchy=\"false\">(</mo><mi>S</mi><mo stretchy=\"false\">)</mo></mrow></msup><mspace width=\"1em\"/><mtext>for </mtext><mi>k</mi><mo>=</mo><mi>O</mi><mo stretchy=\"false\">(</mo><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">g</mi></mrow><mtext> </mtext><mi>S</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mtext>while </mtext><msubsup><mi mathvariant=\"script\">O</mi><mrow><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">v</mi></mrow><mrow><mo stretchy=\"false\">(</mo><mi>k</mi><mo stretchy=\"false\">)</mo></mrow></msubsup><mtext> fails.</mtext></mrow><annotation encoding=\"application/x-tex\">L\\bigl(M,\\mathcal{O}_{\\mathrm{eig}}^{(k)}\\bigr)=\\mathrm{poly}(S,A)\\ll L(M,\\emptyset)=2^{\\Omega(S)}\\quad\\text{for }k=O(\\mathrm{polylog}\\,S),\\quad\\text{while }\\mathcal{O}_{\\mathrm{cov}}^{(k)}\\text{ fails.}</annotation></semantics></math>",
+    "meaning": "Prove or characterize the exact MDP classes and spectral/initiation-set conditions under which k = O(polylog S) broad-initiation eigenoptions collapse an exponentially large primitive covering length L(M, ∅) = 2^(Ω(S)) to polynomial L(M, O_eig^(k)) = poly(S, A) for off-policy ε-greedy Q-learning, and formally explain the separation between global-initiation eigenoptions and sparse-initiation covering options under online ε-greedy sampling.",
+    "page": 19,
+    "paper": "machadotemporal",
+    "progress": [
+      {
+        "id": "FRL-785-E1",
+        "note": "Empirically demonstrates that four global-initiation eigenoptions accelerate ε-greedy Q-learning while covering options do not, and explicitly conjectures the Liu–Brunskill random-walk covering-length transformation and initiation-set separation.",
+        "page": 19,
+        "paper": "machadotemporal",
+        "where": "Section 6.2, pp. 19–20"
+      },
+      {
+        "id": "FRL-785-E2",
+        "note": "Proves worst-case cover-time upper bounds for point-initiation covering options under uniform random walks without establishing the ε-greedy PAC covering-length separation against broad-initiation eigenoptions.",
+        "page": 4,
+        "paper": "coveringoptions",
+        "where": "Section 4, Theorem 2, p. 4"
+      },
+      {
+        "id": "FRL-785-E3",
+        "note": "Reviews spectral and cover-time option discovery methods and highlights open theoretical gaps linking initiation-set structure to online exploration sample complexity.",
+        "page": 64,
+        "paper": "temporalstructure",
+        "where": "Section 4.9.1, p. 64"
+      }
+    ],
+    "related": [
+      "FRL-157",
+      "FRL-158",
+      "FRL-452",
+      "FRL-783",
+      "FRL-784"
+    ],
+    "revision": 1,
+    "setup": "Consider a tabular MDP M = (S, A, P, R, γ) in which an agent learns primitive action-values Q(s, a) off-policy while performing temporally extended ε-greedy exploration with k precomputed options O = {o_1, …, o_k} (without enlarging the high-level value space). Let O_eig^(k) be the top-k eigenoptions from the Successor Representation or graph Laplacian (each with global initiation set I_o = S), and let O_cov^(k) be the top-k point-initiation covering options (|I_o| = 1). Let L(M, O) := inf{t in ℕ : ∀(s, a), P_{π_unif(A ∪ O)}[τ_{(s,a)} ≤ t] ≥ 1/2} denote the Liu–Brunskill covering length governing polynomial PAC sample complexity of simple ε-greedy exploration.",
+    "status": "Conjecture",
+    "tex": "L\\bigl(M,\\mathcal{O}_{\\mathrm{eig}}^{(k)}\\bigr)=\\mathrm{poly}(S,A)\\ll L(M,\\emptyset)=2^{\\Omega(S)}\\quad\\text{for }k=O(\\mathrm{polylog}\\,S),\\quad\\text{while }\\mathcal{O}_{\\mathrm{cov}}^{(k)}\\text{ fails.}",
+    "title": "Under what spectral and initiation-set conditions do global-initiation eigenoptions reduce the ε-greedy random-walk covering length to polynomial while point-initiation covering options fail?",
+    "topic": "Successor representations",
+    "where": "Section 6.2, pp. 19–20",
+    "year": 2021
+  },
+  "source_versions": {
+    "coveringoptions": "2019-06",
+    "machadotemporal": "2023-02",
+    "temporalstructure": "2026-09-09"
+  },
+  "sources": {
+    "coveringoptions": {
+      "authors": [
+        "Yuu Jinnai",
+        "Jee Won Park",
+        "David Abel",
+        "George Konidaris"
+      ],
+      "edition": "ICML 2019, PMLR 97",
+      "pages": 10,
+      "sha256": "b08710ed8429119b6766826a357920ee226b04ccd7fa540daf4967cf44e36fa3",
+      "title": "Discovering Options for Exploration by Minimizing Cover Time",
+      "url": "https://proceedings.mlr.press/v97/jinnai19b/jinnai19b.pdf",
+      "year": 2019
+    },
+    "machadotemporal": {
+      "authors": [
+        "Marlos C. Machado",
+        "André Barreto",
+        "Doina Precup",
+        "Michael Bowling"
+      ],
+      "edition": "JMLR 24(80), 2023",
+      "pages": 69,
+      "sha256": "a1b0004c142d5224b49800d2286732619ff87aa54bd0384d60f9590187746ae1",
+      "title": "Temporal Abstraction in Reinforcement Learning with the Successor Representation",
+      "url": "https://jmlr.org/papers/volume24/21-1213/21-1213.pdf",
+      "year": 2023
+    },
+    "temporalstructure": {
+      "authors": [
+        "Martin Klissarov",
+        "Akhil Bagaria",
+        "Ziyan Luo",
+        "George Konidaris",
+        "Doina Precup",
+        "Marlos C. Machado"
+      ],
+      "edition": "arXiv 2506.14045v2",
+      "pages": 143,
+      "sha256": "70463ca1b717e55535b7d0faa19662bf2d80e61f1716f11086671d2316058d2d",
+      "title": "Discovering Temporal Structure: An Overview of Hierarchical Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2506.14045v2",
+      "year": 2026
+    }
+  }
+}

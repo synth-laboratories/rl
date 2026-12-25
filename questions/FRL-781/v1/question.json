@@ -1,0 +1,98 @@
+{
+  "edition": "2026.33",
+  "posed": "2020-07-16",
+  "question": {
+    "boundary": "Global ℓ_∞ misspecification lower bounds affecting all algorithms equally, informal delusional-bias examples without sample-complexity lower bounds against general Bellman-backup algorithms, or positive guarantees requiring global Bellman completeness do not settle the algorithmic separation conjecture.",
+    "id": "FRL-781",
+    "lead": "Incremental policy-cover exploration (PC-PG) achieves polynomial sample complexity and suboptimality O(√(A ε_bias)/(1 − γ)) governed solely by average-case transfer error along the comparator policy π*, even when global ℓ_∞ linear misspecification is Θ(1). Agarwal, Henaff, Kakade, and Sun conjectured that this robustness is fundamentally algorithmic—separating incremental policy-cover methods from Bellman-backup and global-optimism value algorithms.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mi>V</mi><msup><mi>π</mi><mo>∗</mo></msup></msup><mo stretchy=\"false\">(</mo><msub><mi>s</mi><mn>0</mn></msub><mo stretchy=\"false\">)</mo><mo>−</mo><msup><mi>V</mi><mi>π</mi></msup><mo stretchy=\"false\">(</mo><msub><mi>s</mi><mn>0</mn></msub><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>ε</mi><mo>+</mo><mfrac><msqrt><mrow><mn>2</mn><mi>A</mi><mtext> </mtext><msub><mi>ε</mi><mrow><mi mathvariant=\"normal\">b</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">s</mi></mrow></msub></mrow></msqrt><mrow><mn>1</mn><mo>−</mo><mi>γ</mi></mrow></mfrac><mspace width=\"1em\"/><mtext>for PC-PG</mtext><mspace width=\"1em\"/><mtext>vs.</mtext><mspace width=\"1em\"/><mi mathvariant=\"normal\">Ω</mi><mo stretchy=\"false\">(</mo><msup><mn>2</mn><mi>H</mi></msup><mo stretchy=\"false\">)</mo><mtext> or </mtext><mi mathvariant=\"normal\">Ω</mi><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">∥</mi><msub><mi>ε</mi><mrow><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">c</mi></mrow></msub><msub><mi mathvariant=\"normal\">∥</mi><mi mathvariant=\"normal\">∞</mi></msub><mo stretchy=\"false\">)</mo><mtext> for Bellman backups.</mtext></mrow><annotation encoding=\"application/x-tex\">V^{\\pi^*}(s_0)-V^{\\pi}(s_0)\\le\\varepsilon+\\frac{\\sqrt{2A\\,\\varepsilon_{\\mathrm{bias}}}}{1-\\gamma}\\quad\\text{for PC-PG}\\quad\\text{vs.}\\quad\\Omega(2^H)\\text{ or }\\Omega(\\|\\varepsilon_{\\mathrm{misspec}}\\|_\\infty)\\text{ for Bellman backups.}</annotation></semantics></math>",
+    "meaning": "Prove or refute the conjecture that Bellman-backup and optimistic value-iteration methods (such as LSVI-UCB, Q-learning, or global-optimism fitted value algorithms) incur Ω(2^H) sample complexity or Ω(‖ε_misspec‖_∞) suboptimality on partially well-specified MDPs where incremental policy-cover exploration succeeds under small local transfer error ε_bias—and characterize the exact algorithm class achieving transfer-error robustness.",
+    "page": 14,
+    "paper": "agarwalpcpg",
+    "progress": [
+      {
+        "id": "FRL-781-E1",
+        "note": "Proves the first average-case transfer-error agnostic guarantee for incremental policy-cover exploration and explicitly conjectures an algorithmic separation from Bellman-backup methods via the Section 4.4 binary-tree construction.",
+        "page": 14,
+        "paper": "agarwalpcpg",
+        "where": "Theorems 4.2–4.3 and Sections 4.2 and 4.4, pp. 13–17"
+      },
+      {
+        "id": "FRL-781-E2",
+        "note": "Proves universal exponential sample-complexity lower bounds under global ℓ_∞ linear misspecification Ω(1/√d), which apply to all algorithms rather than separating Bellman backups from policy covers under local transfer error.",
+        "page": 3,
+        "paper": "featureapproxbandit",
+        "where": "Section 4 and Corollary 3.3, pp. 3–7"
+      },
+      {
+        "id": "FRL-781-E3",
+        "note": "Demonstrates that non-optimistic policy-cover construction avoids global-optimism failure modes in Block MDPs without establishing a formal separation lower bound against Bellman-backup algorithms.",
+        "page": 6,
+        "paper": "multistepinverse",
+        "where": "Theorem 3.2, p. 6"
+      }
+    ],
+    "related": [
+      "FRL-018",
+      "FRL-192",
+      "FRL-389",
+      "FRL-627",
+      "FRL-782"
+    ],
+    "revision": 1,
+    "setup": "Consider an episodic or discounted MDP with feature map φ : S × A → ℝ^d (or RKHS with maximum information gain I_N(1)) that is locally well-specified along the visitation distribution d^{π*} of a comparator π* yet arbitrarily misspecified off-support (‖ε_misspec‖_∞ = Θ(1), global linear dimension Ω(2^H), as in the Section 4.4 binary tree). Under bounded average-case transfer error ε_bias from cover distribution ρ_cov^n to d*(s, a) = d^{π*}(s) ∘ Unif_A(a), PC-PG uses poly((1 − γ)^(−1), log A, ε^(−1), I_N(1), W, ln(1/δ)) samples to achieve V^{π*}(s_0) − V^π(s_0) ≤ ε + √(2 A ε_bias)/(1 − γ).",
+    "status": "Conjecture",
+    "tex": "V^{\\pi^*}(s_0)-V^{\\pi}(s_0)\\le\\varepsilon+\\frac{\\sqrt{2A\\,\\varepsilon_{\\mathrm{bias}}}}{1-\\gamma}\\quad\\text{for PC-PG}\\quad\\text{vs.}\\quad\\Omega(2^H)\\text{ or }\\Omega(\\|\\varepsilon_{\\mathrm{misspec}}\\|_\\infty)\\text{ for Bellman backups.}",
+    "title": "Is there a formal algorithmic separation between incremental policy-cover exploration (PC-PG) and Bellman-backup methods under local transfer-error misspecification?",
+    "topic": "Exploration",
+    "where": "Sections 4.2–4.4, Theorems 4.2–4.3 and Conjecture, pp. 13–17",
+    "year": 2020
+  },
+  "source_versions": {
+    "agarwalpcpg": "2020-08-13",
+    "featureapproxbandit": "2020-07",
+    "multistepinverse": "2023-07"
+  },
+  "sources": {
+    "agarwalpcpg": {
+      "authors": [
+        "Alekh Agarwal",
+        "Mikael Henaff",
+        "Sham Kakade",
+        "Wen Sun"
+      ],
+      "edition": "NeurIPS 2020 · arXiv 2007.08459v2",
+      "pages": 57,
+      "sha256": "4a6efe6e4fe3d39098ff913bae3cb3edfdb7a1b1561d379953b30e6052316d60",
+      "title": "PC-PG: Policy Cover Directed Exploration for Provable Policy Gradient Learning",
+      "url": "https://arxiv.org/pdf/2007.08459v2",
+      "year": 2020
+    },
+    "featureapproxbandit": {
+      "authors": [
+        "Tor Lattimore",
+        "Csaba Szepesvári",
+        "Gellért Weisz"
+      ],
+      "edition": "ICML 2020",
+      "pages": 9,
+      "sha256": "e7311ae0769bcd4a0e55adf550a9fe2660cb356774e43bf44afb6b95adbaf42c",
+      "title": "Learning with Good Feature Representations in Bandits and in RL with a Generative Model",
+      "url": "https://proceedings.mlr.press/v119/lattimore20a/lattimore20a.pdf",
+      "year": 2020
+    },
+    "multistepinverse": {
+      "authors": [
+        "Zakaria Mhammedi",
+        "Dylan J. Foster",
+        "Alexander Rakhlin"
+      ],
+      "edition": "ICML 2023",
+      "pages": 42,
+      "sha256": "73e85951c6e80eb793ec2169f1ac8deb5a087579af4e0e2156b4783b22428f62",
+      "title": "Representation Learning with Multi-Step Inverse Kinematics: An Efficient and Optimal Approach to Rich-Observation RL",
+      "url": "https://proceedings.mlr.press/v202/mhammedi23a/mhammedi23a.pdf",
+      "year": 2023
+    }
+  }
+}

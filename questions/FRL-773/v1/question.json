@@ -1,0 +1,122 @@
+{
+  "edition": "2026.33",
+  "posed": "2020-06-01",
+  "question": {
+    "boundary": "Confirming VTR optimality in linear mixture MDPs alone, showing empirical differences without minimax lower bounds, or comparing VTR against model-free value iteration rather than observation-predictive MLE does not settle the general conjecture over arbitrary realizable families P.",
+    "id": "FRL-773",
+    "lead": "Value-Targeted Regression (VTR) fits transition models solely by regressing scalar next-state value predictions, discarding all observation information orthogonal to the value function, yet matches the minimax regret rate of observation-predictive models in linear mixture MDPs. Ayoub, Jia, Szepesvári, Wang, and Yang conjectured that predicting raw future observations offers no worst-case regret advantage over VTR in general.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><msub><mi mathvariant=\"script\">A</mi><mrow><mi mathvariant=\"normal\">V</mi><mi mathvariant=\"normal\">T</mi><mi mathvariant=\"normal\">R</mi></mrow></msub></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><msup><mi>P</mi><mo>∗</mo></msup><mo>∈</mo><mi mathvariant=\"script\">P</mi></mrow></munder><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><msub><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">g</mi></mrow><mi>K</mi></msub><mo stretchy=\"false\">(</mo><msub><mi mathvariant=\"script\">A</mi><mrow><mi mathvariant=\"normal\">V</mi><mi mathvariant=\"normal\">T</mi><mi mathvariant=\"normal\">R</mi></mrow></msub><mo separator=\"true\">,</mo><msup><mi>P</mi><mo>∗</mo></msup><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo><mtext> vs. </mtext><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><msub><mi mathvariant=\"script\">A</mi><mrow><mi mathvariant=\"normal\">M</mi><mi mathvariant=\"normal\">L</mi><mi mathvariant=\"normal\">E</mi></mrow></msub></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><msup><mi>P</mi><mo>∗</mo></msup><mo>∈</mo><mi mathvariant=\"script\">P</mi></mrow></munder><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><msub><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">g</mi></mrow><mi>K</mi></msub><mo stretchy=\"false\">(</mo><msub><mi mathvariant=\"script\">A</mi><mrow><mi mathvariant=\"normal\">M</mi><mi mathvariant=\"normal\">L</mi><mi mathvariant=\"normal\">E</mi></mrow></msub><mo separator=\"true\">,</mo><msup><mi>P</mi><mo>∗</mo></msup><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\inf_{\\mathcal{A}_{\\mathrm{VTR}}}\\sup_{P^*\\in\\mathcal{P}}\\mathbb{E}[\\mathrm{Reg}_K(\\mathcal{A}_{\\mathrm{VTR}},P^*)]\\ \\text{vs.}\\ \\inf_{\\mathcal{A}_{\\mathrm{MLE}}}\\sup_{P^*\\in\\mathcal{P}}\\mathbb{E}[\\mathrm{Reg}_K(\\mathcal{A}_{\\mathrm{MLE}},P^*)].</annotation></semantics></math>",
+    "meaning": "Prove or refute the conjecture that observation-predictive transition estimation (such as Optimistic MLE or full density estimation) never achieves a strictly smaller worst-case minimax regret than Value-Targeted Regression over general realizable transition classes P (up to polylog(K, H) factors)—or exhibit a natural realizable class P (such as factored, low-rank, or block MDPs) where full next-state observation supervision provably beats every scalar-value-targeted learner.",
+    "page": 9,
+    "paper": "ayoubvtr",
+    "progress": [
+      {
+        "id": "FRL-773-E1",
+        "note": "Introduces UCRL-VTR with Eluder-dimension regret bounds and explicitly conjectures that fitting transition models to predict future observations yields no worst-case regret improvement over VTR.",
+        "page": 9,
+        "paper": "ayoubvtr",
+        "where": "Section 4, Theorem 1, Theorem 3, and Conjecture, pp. 8–9"
+      },
+      {
+        "id": "FRL-773-E2",
+        "note": "Proves variance-aware VTR achieves minimax-optimal horizon-free regret in linear mixture MDPs, confirming the conjecture in the linear-mixture special case while leaving general transition classes open.",
+        "page": 7,
+        "paper": "zhouguhorizon",
+        "where": "Theorem 4.1, p. 7"
+      },
+      {
+        "id": "FRL-773-E3",
+        "note": "Shows observation-level Optimistic MLE achieves polynomial regret across low-rank MDPs, PSRs, and factored MDPs where scalar VTR Eluder dimensions can be exponentially large.",
+        "page": 5,
+        "paper": "liuomle",
+        "where": "Section 1, Challenge 2, p. 5, and Section 4"
+      },
+      {
+        "id": "FRL-773-E4",
+        "note": "Proves an exponential separation between model-based witness-rank learners and scalar Q*-realizable model-free learners on factored MDPs, pointing to factored classes as candidate separation tests.",
+        "page": 11,
+        "paper": "suncdp",
+        "where": "Theorem 8, p. 11"
+      }
+    ],
+    "related": [
+      "FRL-108",
+      "FRL-288",
+      "FRL-767",
+      "FRL-771",
+      "FRL-772"
+    ],
+    "revision": 1,
+    "setup": "Consider an episodic horizon-H MDP whose unknown transition kernel P* lies in a known realizable family P, with value-target class V = {V*_{P'} : P' in P} and regression class F = {(s, a, v) ↦ ∫ P(ds' | s, a) v(s') : P in P}. UCRL-VTR estimates P purely via scalar value-targeted regression onto V_{k,h+1}(s'_{k,h}), attaining regret Õ(√(dim_E(F) β_K K H)), which specializes to minimax-optimal Õ(d H √K) with Bernstein weighting in d-dimensional linear mixture MDPs.",
+    "status": "Conjecture",
+    "tex": "\\inf_{\\mathcal{A}_{\\mathrm{VTR}}}\\sup_{P^*\\in\\mathcal{P}}\\mathbb{E}[\\mathrm{Reg}_K(\\mathcal{A}_{\\mathrm{VTR}},P^*)]\\ \\text{vs.}\\ \\inf_{\\mathcal{A}_{\\mathrm{MLE}}}\\sup_{P^*\\in\\mathcal{P}}\\mathbb{E}[\\mathrm{Reg}_K(\\mathcal{A}_{\\mathrm{MLE}},P^*)].",
+    "title": "Can observation-predictive transition world models ever achieve strictly lower worst-case regret than Value-Targeted Regression over general realizable transition classes?",
+    "topic": "Learning theory",
+    "where": "Section 4, Theorems 1 and 3 and Conjecture, pp. 8–9",
+    "year": 2020
+  },
+  "source_versions": {
+    "ayoubvtr": "2020-06-01",
+    "liuomle": "2022-11-23",
+    "suncdp": "2019-05-30",
+    "zhouguhorizon": "2022-05-23"
+  },
+  "sources": {
+    "ayoubvtr": {
+      "authors": [
+        "Alex Ayoub",
+        "Zeyu Jia",
+        "Csaba Szepesvári",
+        "Mengdi Wang",
+        "Lin F. Yang"
+      ],
+      "edition": "ICML 2020 · arXiv 2006.01107v1",
+      "pages": 34,
+      "sha256": "707688021f47dd9576d779a2853bdd28742c6a33bbcc8b94b0d447be8eab4eea",
+      "title": "Model-Based Reinforcement Learning with Value-Targeted Regression",
+      "url": "https://arxiv.org/pdf/2006.01107v1",
+      "year": 2020
+    },
+    "liuomle": {
+      "authors": [
+        "Qinghua Liu",
+        "Praneeth Netrapalli",
+        "Csaba Szepesvári",
+        "Chi Jin"
+      ],
+      "edition": "arXiv 2209.14997v3",
+      "pages": 72,
+      "sha256": "8293a9dea5d67e19038bfe7ee20722c5bf2412ad18981ab1f58099c06c7acde9",
+      "title": "Optimistic MLE: A Generic Model-based Algorithm for Partially Observable Sequential Decision Making",
+      "url": "https://arxiv.org/pdf/2209.14997v3",
+      "year": 2022
+    },
+    "suncdp": {
+      "authors": [
+        "Wen Sun",
+        "Nan Jiang",
+        "Akshay Krishnamurthy",
+        "Alekh Agarwal",
+        "John Langford"
+      ],
+      "edition": "COLT 2019 · arXiv 1811.08540v3",
+      "pages": 36,
+      "sha256": "2fd9efbfea1e33152e07b4e9c55143253b941e3d00ae85616c2b0c0f08ff16c3",
+      "title": "Model-based RL in Contextual Decision Processes: PAC bounds and Exponential Improvements over Model-free Approaches",
+      "url": "https://arxiv.org/pdf/1811.08540v3",
+      "year": 2019
+    },
+    "zhouguhorizon": {
+      "authors": [
+        "Dongruo Zhou",
+        "Quanquan Gu"
+      ],
+      "edition": "NeurIPS 2022 · arXiv 2205.11507v1",
+      "pages": 33,
+      "sha256": "d53241f89b89becd54a57364c007104d3b7c36321db49105137f9702524e9897",
+      "title": "Computationally Efficient Horizon-Free Reinforcement Learning for Linear Mixture MDPs",
+      "url": "https://arxiv.org/pdf/2205.11507v1",
+      "year": 2022
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "edition": "2026.33",
+  "posed": "2021-01-01",
+  "question": {
+    "boundary": "Tightness of the O(β H) individual-oracle error term is known up to log H, and the separate question of whether policy-proximity slack α must scale linearly as Ω(α H) with horizon under Strong Proximity is excluded here. Results restricted to deterministic shared transitions (ξ_tr = 0), known state-alignment maps, or finite tabular policy covering numbers do not resolve the general necessary-and-sufficient condition C(D).",
+    "id": "FRL-764",
+    "lead": "Under Weak Proximity—where tasks share an optimal policy from the initial state—zero-shot RL generalization requires Ω(|A|^H) queries even with exact linear individual optimization and a generative reset oracle, whereas Strong Proximity with shared deterministic transitions admits polynomial query complexity. Characterizing the exact intermediate proximity condition, including stochastic transitions and unknown invariant feature maps, remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mrow><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">g</mi><mtext> </mtext><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">x</mi><mi mathvariant=\"normal\">.</mi></mrow><mo stretchy=\"false\">(</mo><msub><mi>ξ</mi><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">r</mi></mrow></msub><mo>=</mo><mn>0</mn><mo stretchy=\"false\">)</mo><mo>⊊</mo><mi mathvariant=\"script\">C</mi><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">D</mi><mo stretchy=\"false\">)</mo><mo>⊊</mo><mrow><mi mathvariant=\"normal\">W</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">k</mi><mtext> </mtext><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">x</mi><mi mathvariant=\"normal\">.</mi></mrow><mo>:</mo><mspace width=\"1em\"/><mi>q</mi><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">D</mi><mo separator=\"true\">,</mo><mi>ε</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>d</mi><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">∣</mi><mi>A</mi><mi mathvariant=\"normal\">∣</mi><mo separator=\"true\">,</mo><mi>H</mi><mo separator=\"true\">,</mo><msup><mi>ε</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy=\"false\">)</mo><mtext> vs. </mtext><mi mathvariant=\"normal\">Ω</mi><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">∣</mi><mi>A</mi><msup><mi mathvariant=\"normal\">∣</mi><mi>H</mi></msup><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathrm{Strong\\ Prox.}(\\xi_{\\mathrm{tr}}=0)\\subsetneq\\mathcal{C}(\\mathcal{D})\\subsetneq\\mathrm{Weak\\ Prox.}:\\quad q(\\mathcal{D},\\varepsilon)=\\mathrm{poly}(d,|A|,H,\\varepsilon^{-1})\\ \\text{vs.}\\ \\Omega(|A|^H).</annotation></semantics></math>",
+    "meaning": "Characterize the sharp structural condition C(D) lying strictly between Strong Proximity and Weak Proximity—accounting for stochastic transitions with ξ_tr strictly positive and unknown shared invariant feature maps φ—that is both necessary and sufficient for poly(d, |A|, H, ε^(−1)) query complexity in zero-shot RL generalization.",
+    "page": 9,
+    "paper": "malikproximity",
+    "progress": [
+      {
+        "id": "FRL-764-E1",
+        "note": "Proves an Ω(|A|^H) query lower bound under Weak Proximity with SIO and SQM (even at α = β = ξ_tr = 0) and a polynomial query upper bound under Strong Proximity with shared deterministic transitions, leaving the intermediate structural gap, stochastic dynamics, and learned invariant features open.",
+        "page": 9,
+        "paper": "malikproximity",
+        "where": "Theorems 1–2 and Section 5, pp. 7–10"
+      },
+      {
+        "id": "FRL-764-E2",
+        "note": "Shows finite training contexts induce an epistemic POMDP whose Bayes-optimal zero-shot policies are history-dependent, explaining why Markovian policy proximity from s_0 alone fails.",
+        "page": 6,
+        "paper": "ghoshepistemic",
+        "where": "Section 5, pp. 5–7"
+      },
+      {
+        "id": "FRL-764-E3",
+        "note": "Proves Õ(log N(Π, ε/(12H)) / ε^2) training MDPs suffice for ε-optimal zero-shot return via OMERM in tabular MDPs without resolving non-tabular structural proximity or invariant feature alignment.",
+        "page": 8,
+        "paper": "yepretraining",
+        "where": "Theorem 5.1, p. 8"
+      },
+      {
+        "id": "FRL-764-E4",
+        "note": "Formalizes contextual MDP zero-shot generalization regimes and highlights the absence of necessary-and-sufficient structural criteria for tractable stochastic zero-shot transfer.",
+        "page": 11,
+        "paper": "kirkzsg",
+        "where": "Sections 2–3, pp. 6–15"
+      }
+    ],
+    "related": [
+      "FRL-219",
+      "FRL-246",
+      "FRL-268",
+      "FRL-765",
+      "FRL-766"
+    ],
+    "revision": 1,
+    "setup": "Let D be a distribution over episodic horizon-H MDPs M = (S, A, T^M, R^M, H) sharing state-action space S × A ⊂ ℝ^d and start state s_0. A learner samples training MDPs M_1, …, M_n i.i.d. from D, interacts via episodic rollouts (WQM) or a generative reset oracle (SQM), and seeks a policy π maximizing zero-shot return E_{M ~ D}[V_M^{s_0}(π)]. Under Weak Proximity, tasks satisfy |R^{M_i} − R^{M_j}| ≤ ξ_r, TV(T^{M_i}, T^{M_j}) ≤ ξ_tr, and share a policy π* that is α-optimal from s_0; under Strong Proximity, π* is α-optimal from every state s in S. Individual MDPs admit either an optimal linear policy (SIO) or a β-accurate value oracle (WIO).",
+    "status": "Open question",
+    "tex": "\\mathrm{Strong\\ Prox.}(\\xi_{\\mathrm{tr}}=0)\\subsetneq\\mathcal{C}(\\mathcal{D})\\subsetneq\\mathrm{Weak\\ Prox.}:\\quad q(\\mathcal{D},\\varepsilon)=\\mathrm{poly}(d,|A|,H,\\varepsilon^{-1})\\ \\text{vs.}\\ \\Omega(|A|^H).",
+    "title": "What structural proximity condition between Weak and Strong Proximity is necessary and sufficient for polynomial-query zero-shot RL generalization?",
+    "topic": "Learning theory",
+    "where": "Section 4.2, Theorem 2, and Section 5, pp. 9–10",
+    "year": 2021
+  },
+  "source_versions": {
+    "ghoshepistemic": "2021-07-13",
+    "kirkzsg": "2023-01-19",
+    "malikproximity": "2021-12",
+    "yepretraining": "2023-07"
+  },
+  "sources": {
+    "ghoshepistemic": {
+      "authors": [
+        "Dibya Ghosh",
+        "Jad Rahme",
+        "Aviral Kumar",
+        "Amy Zhang",
+        "Ryan P. Adams",
+        "Sergey Levine"
+      ],
+      "edition": "NeurIPS 2021 · arXiv 2107.06277v1",
+      "pages": 23,
+      "sha256": "2023aca864d1faff0b62c517169d54ea960e2811f661b7039507ba922b782162",
+      "title": "Why Generalization in RL is Difficult: Epistemic POMDPs and Implicit Partial Observability",
+      "url": "https://arxiv.org/pdf/2107.06277v1",
+      "year": 2021
+    },
+    "kirkzsg": {
+      "authors": [
+        "Robert Kirk",
+        "Amy Zhang",
+        "Edward Grefenstette",
+        "Tim Rocktäschel"
+      ],
+      "edition": "JAIR 2023 · arXiv 2111.09794v6",
+      "pages": 64,
+      "sha256": "55cf137243bca83d183f78068fe9ed2c920ff7b7707e517e6cbae70f2473d395",
+      "title": "A Survey of Zero-shot Generalisation in Deep Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2111.09794v6",
+      "year": 2023
+    },
+    "malikproximity": {
+      "authors": [
+        "Dhruv Malik",
+        "Yuanzhi Li",
+        "Pradeep Ravikumar"
+      ],
+      "edition": "NeurIPS 2021 (paper with supplement)",
+      "pages": 27,
+      "sha256": "b78e70b40d7d0566e5ff1b1aa50a6b41c7f0b63309d20314e03bcaa29f1483d2",
+      "title": "When Is Generalizable Reinforcement Learning Tractable?",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2021/file/437d46a857214c997956eaf0e3b21a55-Supplemental.pdf",
+      "year": 2021
+    },
+    "yepretraining": {
+      "authors": [
+        "Haotian Ye",
+        "Xiaoyu Chen",
+        "Liwei Wang",
+        "Simon S. Du"
+      ],
+      "edition": "ICML 2023",
+      "pages": 31,
+      "sha256": "b6726cad1378d9b7082467ecc19181bc58641b959cc08c7127558901df17000e",
+      "title": "On the Power of Pre-training for Generalization in RL: Provable Benefits and Hardness",
+      "url": "https://proceedings.mlr.press/v202/ye23a/ye23a.pdf",
+      "year": 2023
+    }
+  }
+}
