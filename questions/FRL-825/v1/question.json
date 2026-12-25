@@ -1,0 +1,145 @@
+{
+  "edition": "2026.35",
+  "posed": "2026-02-03",
+  "question": {
+    "boundary": "Explicitly KL-regularized deterministic actor-only theorems, hinge-modified or Fisher–Rao surrogates, critic-free stationarity results, or closed-loop analyses restricted to Monte Carlo critics and assumed population KL budgets do not settle standard unregularized multi-epoch TD-critic PPO-Clip.",
+    "id": "FRL-825",
+    "lead": "Every recent PPO-Clip convergence theorem removes a central mechanism of practical PPO: global linear rates assume deterministic actor-only updates with explicit KL penalties, random-reshuffling analyses give stationarity without a critic, and closed-loop bounds assume Monte Carlo critics plus an explicit population KL trust region. Global optimality and TD-bootstrapped closed-loop stability of standard multi-epoch PPO-Clip remain open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>L</mi><mrow><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">O</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>θ</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msub><mover accent=\"true\"><mi mathvariant=\"double-struck\">E</mi><mo>^</mo></mover><mi>t</mi></msub><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">[</mo><mi>min</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><msub><mi>r</mi><mi>t</mi></msub><msub><mover accent=\"true\"><mi>A</mi><mo>^</mo></mover><mi>t</mi></msub><mo separator=\"true\">,</mo><mtext> </mtext><mrow><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">p</mi></mrow><mo stretchy=\"false\">(</mo><msub><mi>r</mi><mi>t</mi></msub><mo separator=\"true\">,</mo><mn>1</mn><mo>−</mo><msub><mi>ε</mi><mrow><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">w</mi></mrow></msub><mo separator=\"true\">,</mo><mn>1</mn><mo>+</mo><msub><mi>ε</mi><mrow><mi mathvariant=\"normal\">h</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">g</mi><mi mathvariant=\"normal\">h</mi></mrow></msub><mo stretchy=\"false\">)</mo><msub><mover accent=\"true\"><mi>A</mi><mo>^</mo></mover><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">]</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><munder><mrow><mi mathvariant=\"normal\">lim inf</mi><mo>⁡</mo></mrow><mrow><mi>n</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mo stretchy=\"false\">(</mo><msup><mi>V</mi><mo>∗</mo></msup><mo>−</mo><msup><mi>V</mi><msub><mi>π</mi><msub><mi>θ</mi><mi>n</mi></msub></msub></msup><mo stretchy=\"false\">)</mo><mo>=</mo><mn>0</mn><mtext> </mtext><mo stretchy=\"false\">(</mo><mi>λ</mi><mo>=</mo><mn>0</mn><mo separator=\"true\">,</mo><mtext> </mtext><mi>K</mi><mo>≥</mo><mn>2</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">L_{\\mathrm{PPO}}(\\theta)=\\hat{\\mathbb{E}}_t\\bigl[\\min(r_t\\hat{A}_t,\\,\\mathrm{clip}(r_t,1-\\varepsilon_{\\mathrm{low}},1+\\varepsilon_{\\mathrm{high}})\\hat{A}_t)\\bigr],\\qquad \\liminf_{n\\to\\infty}(V^*-V^{\\pi_{\\theta_n}})=0\\ (\\lambda=0,\\ K\\ge 2).</annotation></semantics></math>",
+    "meaning": "For standard unregularized (λ = 0) multi-epoch (K ≥ 2) PPO-Clip with a learned TD-bootstrapped critic V_{w_n} and no explicit KL projection: (1) does tabular or softmax PPO-Clip converge globally to V*, or can the non-smooth clipping boundary induce cycling or stalling? (2) What are the necessary and sufficient closed-loop coupling conditions on (η_a, η_c, K, ε_low, ε_high) under TD/GAE critics, including asymmetric clip-higher thresholds, and can closed-loop stationarity sharpen from O(T^(−2/5)) to O(T^(−1/2)) with a provable multi-epoch speedup over single-epoch A2C?",
+    "page": 13,
+    "paper": "pposampleascent",
+    "progress": [
+      {
+        "id": "FRL-825-E1",
+        "note": "Proves O(1/√T) best-iterate global convergence for a modified hinge-like generalized PPO-Clip with discrete actions and decoupled wide-neural-network regression.",
+        "page": 7,
+        "paper": "neuralppoclip",
+        "where": "Theorem 2, p. 6, and Section 7, p. 7"
+      },
+      {
+        "id": "FRL-825-E2",
+        "note": "Establishes monotonic policy improvement and sublinear global convergence by replacing Euclidean ratio clipping with a Fisher–Rao Bregman geometry surrogate.",
+        "page": 10,
+        "paper": "lascufrppo",
+        "where": "Section 4, p. 10, and Appendix F, p. 41"
+      },
+      {
+        "id": "FRL-825-E3",
+        "note": "Proves non-asymptotic linear global convergence only for deterministic actor-only tabular softmax PPO-Clip with strict explicit forward or reverse KL regularization (λ strictly positive).",
+        "page": 28,
+        "paper": "exactpporegular",
+        "where": "Section 1, pp. 2–3, and Theorem 4.7, p. 28"
+      },
+      {
+        "id": "FRL-825-E4",
+        "note": "Proves stationarity for unregularized multi-epoch random-reshuffling PPO-Clip without a learned critic, explicitly leaving global optimality, learned critics, asymmetric clipping, and multi-epoch speedup open.",
+        "page": 13,
+        "paper": "pposampleascent",
+        "where": "Theorem 6.2, p. 9, and Section 8, p. 13"
+      },
+      {
+        "id": "FRL-825-E5",
+        "note": "Proves closed-loop O(T^(−2/5)) stationarity and critic tracking only with Monte Carlo critics, local critic quadratic growth, and an assumed population KL trust-region budget, leaving TD critics and unregularized stability open.",
+        "page": 80,
+        "paper": "closedloopclip",
+        "where": "Section 1, p. 3, Theorem 3.1, p. 7, and Appendix M.1, pp. 80–81"
+      }
+    ],
+    "related": [
+      "FRL-145",
+      "FRL-444",
+      "FRL-826",
+      "FRL-827"
+    ],
+    "revision": 1,
+    "setup": "Standard multi-epoch PPO-Clip collects B on-policy rollouts under π_{θ_old}, estimates advantages Â_t via GAE with a learned TD-bootstrapped critic V_w, and runs K ≥ 1 minibatch ascent epochs on the non-smooth clipped objective L_PPO(θ; θ_old, w) = Ê_t[min(r_t(θ) Â_t, clip(r_t(θ), 1 − ε_low, 1 + ε_high) Â_t)] with likelihood ratio r_t(θ) = π_θ(a_t | s_t) / π_{θ_old}(a_t | s_t) and no explicit KL penalty (λ = 0) or population trust-region projection.",
+    "status": "Open question",
+    "tex": "L_{\\mathrm{PPO}}(\\theta)=\\hat{\\mathbb{E}}_t\\bigl[\\min(r_t\\hat{A}_t,\\,\\mathrm{clip}(r_t,1-\\varepsilon_{\\mathrm{low}},1+\\varepsilon_{\\mathrm{high}})\\hat{A}_t)\\bigr],\\qquad \\liminf_{n\\to\\infty}(V^*-V^{\\pi_{\\theta_n}})=0\\ (\\lambda=0,\\ K\\ge 2).",
+    "title": "Does standard unregularized multi-epoch PPO-Clip with TD-bootstrapped critics and no explicit KL trust region converge globally, and what is its sharp closed-loop stability boundary?",
+    "topic": "Optimization",
+    "where": "Theorem 6.2, p. 9, and Section 8, Conclusion and Future Work, p. 13",
+    "year": 2026
+  },
+  "source_versions": {
+    "closedloopclip": "2026-10-07",
+    "exactpporegular": "2026-09-12",
+    "lascufrppo": "2026-11-05",
+    "neuralppoclip": "2024-03-25",
+    "pposampleascent": "2026-02-03"
+  },
+  "sources": {
+    "closedloopclip": {
+      "authors": [
+        "Junwei Su",
+        "Mengfan Liu",
+        "Yanyong Zhang",
+        "Chuan Wu"
+      ],
+      "edition": "arXiv 2610.10273v1",
+      "pages": 87,
+      "sha256": "724bf511b00a1bf481f7caac28c80efa4554e1a7e0a336b47efbcdd91781c8a3",
+      "title": "A Closed-Loop Non-Asymptotic Convergence Analysis of PPO with Learned Critics and Clipping",
+      "url": "https://arxiv.org/pdf/2610.10273v1",
+      "year": 2026
+    },
+    "exactpporegular": {
+      "authors": [
+        "Qiming Dai",
+        "Yin Liu",
+        "Junyu Zhang",
+        "Zaiwen Wen"
+      ],
+      "edition": "arXiv 2512.16565v2",
+      "pages": 36,
+      "sha256": "8477502e12383e4a4c33029f59c44a599fd31aa6140ddca0bb71fd3f906cc6ab",
+      "title": "Non-Asymptotic Global Convergence of PPO-Clip",
+      "url": "https://arxiv.org/pdf/2512.16565v2",
+      "year": 2026
+    },
+    "lascufrppo": {
+      "authors": [
+        "Razvan-Andrei Lascu",
+        "David Šiška",
+        "Łukasz Szpruch"
+      ],
+      "edition": "arXiv 2506.03757v3",
+      "pages": 54,
+      "sha256": "8b24632d87b61a984a31465c4504a5a38f9616a72f6a5a5a97c79c8e76e2ab3b",
+      "title": "PPO in the Fisher–Rao geometry",
+      "url": "https://arxiv.org/pdf/2506.03757v3",
+      "year": 2026
+    },
+    "neuralppoclip": {
+      "authors": [
+        "Nai-Chieh Huang",
+        "Ping-Chun Hsieh",
+        "Kuo-Hao Ho",
+        "I-Chen Wu"
+      ],
+      "edition": "AAAI 2024 · arXiv 2312.12065v2",
+      "pages": 28,
+      "sha256": "e22ba15db27994afba139bdfd69d11b1fd3d771ddf5b07b4c2549b6241ca90be",
+      "title": "PPO-Clip Attains Global Optimality: Towards Deeper Understandings of Clipping",
+      "url": "https://arxiv.org/pdf/2312.12065v2",
+      "year": 2024
+    },
+    "pposampleascent": {
+      "authors": [
+        "Leif Döring",
+        "Daniel Schmidt",
+        "Moritz Melcher",
+        "Sebastian Kassing",
+        "Benedikt Wille",
+        "Tilman Aach",
+        "Simon Weissmann"
+      ],
+      "edition": "arXiv 2602.03386v1",
+      "pages": 63,
+      "sha256": "2bc1206cfbc6269e1936e5e78222e20ee1bf3c439ad2f9ed32686446bbba2c67",
+      "title": "An Approximate Ascent Approach To Prove Convergence of PPO",
+      "url": "https://arxiv.org/pdf/2602.03386v1",
+      "year": 2026
+    }
+  }
+}

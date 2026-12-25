@@ -1,0 +1,136 @@
+{
+  "edition": "2026.35",
+  "posed": "2025-05-28",
+  "question": {
+    "boundary": "Exact tabular Boltzmann tilting analyses (which predict neither pass-at-k inversion nor support expansion), empirical curve fits for R(H) = −a exp(H) + b, heuristic entropy interventions (Clip-Cov, KL-Cov), or single-prompt two-mode endpoint models without coupled neural parameter sharing do not settle these questions.",
+    "id": "FRL-827",
+    "lead": "Across large-scale RLVR runs, downstream accuracy empirically obeys R(H) = −a exp(H) + b as policy entropy H collapses, while finite-sample GRPO can boost pass-at-1 even as it shrinks large-k pass-at-k coverage on boundary prompts. Yet neither a first-principles derivation of optimal target entropy H*(t) nor a coupled parametric theory of collapse horizons and support expansion exists.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>R</mi><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">H</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mo>−</mo><mi>a</mi><msup><mi>e</mi><mi mathvariant=\"script\">H</mi></msup><mo>+</mo><mi>b</mi><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi mathvariant=\"normal\">Δ</mi><mi>k</mi></msub><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>:</mo><mo>=</mo><msub><mrow><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">s</mi></mrow><mi>k</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>π</mi><mi>T</mi></msub><mo separator=\"true\">;</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>−</mo><msub><mrow><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">s</mi></mrow><mi>k</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>π</mi><mn>0</mn></msub><mo separator=\"true\">;</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>τ</mi><mrow><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>G</mi><mo separator=\"true\">,</mo><mi>η</mi><mo separator=\"true\">,</mo><msub><mi mathvariant=\"script\">H</mi><mn>0</mn></msub><mo stretchy=\"false\">)</mo><mtext> and </mtext><msup><mi mathvariant=\"script\">H</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">R(\\mathcal{H})=-ae^{\\mathcal{H}}+b,\\qquad \\Delta_k(x):=\\mathrm{Pass}_k(\\pi_T;x)-\\mathrm{Pass}_k(\\pi_0;x),\\qquad \\tau_{\\mathrm{col}}(G,\\eta,\\mathcal{H}_0)\\ \\text{and }\\mathcal{H}^*(t).</annotation></semantics></math>",
+    "meaning": "First, can the empirical entropy–performance conversion law R(H) = −a exp(H) + b be derived from first principles, and what optimal entropy trajectory H*(t) maximizes expected pass-at-k under covariance-controlled or clipped RLVR updates? Second, under finite group size G and shared neural parameters θ, what closed-form collapse threshold τ_col(G, η, H_0) separates positive Δ_k from pass-at-k inversion, what is the minimax pass-at-1 versus pass-at-k Pareto frontier, and under what exact parametric generalization conditions can online RLVR achieve π_T(C_x | x) strictly positive when w*(x) = o(1/G) or w*(x) = 0?",
+    "page": 14,
+    "paper": "cuientropy",
+    "progress": [
+      {
+        "id": "FRL-827-E1",
+        "note": "Derives the covariance entropy-drift law for softmax PG and documents the empirical R(H) = −a exp(H) + b relation across RLVR runs, explicitly stating that whether an optimal target entropy exists remains open.",
+        "page": 14,
+        "paper": "cuientropy",
+        "where": "Theorem 1, p. 9, and Sections 4.4–4.5, pp. 14–15"
+      },
+      {
+        "id": "FRL-827-E2",
+        "note": "Introduces direct pass-at-k verifiable-reward training to balance exploration and exploitation empirically, explicitly leaving adaptive k-scheduling theory open.",
+        "page": 17,
+        "paper": "chenpassk",
+        "where": "Section 4.2, p. 17"
+      },
+      {
+        "id": "FRL-827-E3",
+        "note": "Proves exact KL-regularized GRPO acts as conservative reweighting bounded by pretrained support overlap, showing why tabular Boltzmann theory cannot capture support expansion.",
+        "page": 4,
+        "paper": "nigrpoorigin",
+        "where": "Theorem 1, p. 4"
+      },
+      {
+        "id": "FRL-827-E4",
+        "note": "Formalizes boundary mode-commitment pass-at-k inversion on prompts with sparse base mass w*(x), explicitly leaving coupled multi-prompt collapse-horizon dynamics and support expansion open.",
+        "page": 6,
+        "paper": "zhoupasskinv",
+        "where": "Section 5, Proposition 1, pp. 5–6, and Section 8, p. 13"
+      }
+    ],
+    "related": [
+      "FRL-270",
+      "FRL-746",
+      "FRL-753",
+      "FRL-825",
+      "FRL-826"
+    ],
+    "revision": 1,
+    "setup": "Consider online RLVR training of an autoregressive policy π_θ(·|x) initialized at base policy π_0 under binary verifiable reward r(x, y) in {0, 1}, with base correct-mode mass w*(x) = π_0(C_x | x) and pass-at-k score Pass_k(π; x) = 1 − (1 − π(C_x | x))^k. One-step softmax PG entropy drift obeys H(π^(t+1)|s) − H(π^t|s) ≈ −η Cov(log π^t, π^t A). While exact KL-regularized tilting monotonically amplifies every w*(x) strictly positive and cannot escape w*(x) = 0, finite-sample group size G draws all-zero rollouts with probability (1 − w*(x))^G and shared-parameter updates from easier prompts can trigger premature mode commitment destroying large-k coverage.",
+    "status": "Open question",
+    "tex": "R(\\mathcal{H})=-ae^{\\mathcal{H}}+b,\\qquad \\Delta_k(x):=\\mathrm{Pass}_k(\\pi_T;x)-\\mathrm{Pass}_k(\\pi_0;x),\\qquad \\tau_{\\mathrm{col}}(G,\\eta,\\mathcal{H}_0)\\ \\text{and }\\mathcal{H}^*(t).",
+    "title": "What first-principles theory governs the entropy–performance law, optimal entropy trajectory, and pass-at-1 versus pass-at-k inversion and support-expansion frontier in RLVR?",
+    "topic": "Exploration",
+    "where": "Theorem 1, p. 9, and Sections 4.4–4.5, pp. 14–15",
+    "year": 2025
+  },
+  "source_versions": {
+    "chenpassk": "2025-08-14",
+    "cuientropy": "2025-05-28",
+    "nigrpoorigin": "2025-10-14",
+    "zhoupasskinv": "2026-07-12"
+  },
+  "sources": {
+    "chenpassk": {
+      "authors": [
+        "Zhipeng Chen",
+        "Xiaobo Qin",
+        "Youbin Wu",
+        "Yue Ling",
+        "Qinghao Ye",
+        "Wayne Xin Zhao",
+        "Guang Shi"
+      ],
+      "edition": "arXiv 2508.10751v1",
+      "pages": 32,
+      "sha256": "e8e3f2e49c531c8530c775a111cc9a92ae78e51f1c9166cf7eaff5df5e96c910",
+      "title": "Pass-at-k Training for Adaptively Balancing Exploration and Exploitation of Large Reasoning Models",
+      "url": "https://arxiv.org/pdf/2508.10751v1",
+      "year": 2025
+    },
+    "cuientropy": {
+      "authors": [
+        "Ganqu Cui",
+        "Yuchen Zhang",
+        "Jiacheng Chen",
+        "Lifan Yuan",
+        "Zhi Wang",
+        "Yuxin Zuo",
+        "Haozhan Li",
+        "Yuchen Fan",
+        "Huayu Chen",
+        "Weize Chen",
+        "Zhiyuan Liu",
+        "Hao Peng",
+        "Lei Bai",
+        "Wanli Ouyang",
+        "Yu Cheng",
+        "Bowen Zhou",
+        "Ning Ding"
+      ],
+      "edition": "ICLR 2026 · arXiv 2505.22617v1",
+      "pages": 22,
+      "sha256": "8663280efe90c34f801776cbe5051dd3b700327d27940310e3a17f183e5f4f51",
+      "title": "The Entropy Mechanism of Reinforcement Learning for Reasoning Language Models",
+      "url": "https://arxiv.org/pdf/2505.22617v1",
+      "year": 2025
+    },
+    "nigrpoorigin": {
+      "authors": [
+        "Kangqi Ni",
+        "Zhen Tan",
+        "Zijie Liu",
+        "Pingzhi Li",
+        "Tianlong Chen"
+      ],
+      "edition": "arXiv 2510.15990v1",
+      "pages": 22,
+      "sha256": "4ceaae9279ff7d083db2b0614e66d5f6908b35b0dc23cd74e1017720024a2b77",
+      "title": "Can GRPO Help LLMs Transcend Their Pretraining Origin?",
+      "url": "https://arxiv.org/pdf/2510.15990v1",
+      "year": 2025
+    },
+    "zhoupasskinv": {
+      "authors": [
+        "Todd Y. Zhou"
+      ],
+      "edition": "arXiv 2607.20543v1",
+      "pages": 18,
+      "sha256": "f434defc4b4ac2c2a3d18c3f017f13f069593795aa2fe1fddb36c9e8b39a6d6a",
+      "title": "When RLVR Shrinks the Reasoning Boundary: Diagnosing Pass-at-k Inversion",
+      "url": "https://arxiv.org/pdf/2607.20543v1",
+      "year": 2026
+    }
+  }
+}

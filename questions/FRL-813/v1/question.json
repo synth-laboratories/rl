@@ -1,0 +1,95 @@
+{
+  "edition": "2026.35",
+  "posed": "2026-12-17",
+  "question": {
+    "boundary": "Uncountable real-valued encoding tricks over ℝ^d, zero-memory clamping results for d = 1 intervals or axis-aligned boxes, discrete Boolean-clause lower bounds, or adversarial finite-field VC-class constructions do not resolve finite-precision bit-model memory growth for Euclidean linear slabs in dimension d ≥ 2.",
+    "id": "FRL-813",
+    "lead": "A December 2026 Lean 4 audit disproved the widely cited ICML 2020 set-theoretic perfect-memory theorem for continual learning, showing that 1D intervals need zero auxiliary memory while discrete Boolean clauses need Ω(Tn) bits. Whether continuous linear regression slabs |y − θ^T x| ≤ ε in ℝ^d for d ≥ 2 force bit-model memory to grow with T remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msubsup><mi>B</mi><mrow><mi mathvariant=\"normal\">w</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">k</mi></mrow><mo>∗</mo></msubsup><mo stretchy=\"false\">(</mo><mi>T</mi><mo separator=\"true\">,</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>ε</mi><mo separator=\"true\">,</mo><mi>b</mi><mo stretchy=\"false\">)</mo><mo>:</mo><mo>=</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi mathvariant=\"script\">A</mi><mtext> </mtext><mrow><mi mathvariant=\"normal\">w</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">k</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi><mtext> </mtext><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">.</mi></mrow><mtext> </mtext><mrow><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">n</mi></mrow><mtext> </mtext><msubsup><mi mathvariant=\"script\">Q</mi><mrow><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">b</mi></mrow><mrow><mo stretchy=\"false\">(</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>ε</mi><mo stretchy=\"false\">)</mo></mrow></msubsup></mrow></munder><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mi mathvariant=\"normal\">∣</mi><msub><mi mathvariant=\"normal\">Θ</mi><mi>b</mi></msub><mo>×</mo><mi mathvariant=\"script\">I</mi><mi mathvariant=\"normal\">∣</mi><mo>=</mo><msub><mi>ω</mi><mi>T</mi></msub><mo stretchy=\"false\">(</mo><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>b</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mtext> vs. </mtext><mi>O</mi><mo stretchy=\"false\">(</mo><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>b</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mspace width=\"1em\"/><mo stretchy=\"false\">(</mo><mi>d</mi><mo>≥</mo><mn>2</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">B^*_{\\mathrm{weak}}(T,d,\\varepsilon,b):=\\inf_{\\mathcal{A}\\ \\mathrm{weakly\\ opt.}\\ \\mathrm{on}\\ \\mathcal{Q}_{\\mathrm{slab}}^{(d,\\varepsilon)}}\\log_2|\\Theta_b\\times\\mathcal{I}|=\\omega_T(\\mathrm{poly}(d,b))\\ \\text{vs.}\\ O(\\mathrm{poly}(d,b))\\quad(d\\ge 2).</annotation></semantics></math>",
+    "meaning": "Under a finite-precision bit model for continuous parameters in ℝ^d with d ≥ 2, does weakly optimal continual learning over ε-tube linear regression slabs require state memory growing unboundedly with the number of tasks T (such as Θ(T · f(d, ε, b)) or matching polytope-facet complexity), or can fixed-size poly(d, b)-bit geometric summaries achieve weak optimality for arbitrarily many tasks?",
+    "page": 9,
+    "paper": "knoblauchaudit",
+    "progress": [
+      {
+        "id": "FRL-813-E1",
+        "note": "Introduced the continual-learning feasible-set and slab/polytope framework claiming NP-hardness and perfect memory, whose set-theoretic cardinality argument was later shown to be flawed.",
+        "page": 4,
+        "paper": "knoblauchcl",
+        "where": "Example 1 and Theorems 1–2, pp. 3–5"
+      },
+      {
+        "id": "FRL-813-E2",
+        "note": "Proves a worst-case Ω(kdb/ε)-bit memory lower bound for single-pass continual learning over specially crafted finite-field VC-dimension-d classes rather than continuous Euclidean linear slabs.",
+        "page": 3,
+        "paper": "chenmemcl",
+        "where": "Theorem 1.1, p. 3"
+      },
+      {
+        "id": "FRL-813-E3",
+        "note": "Machine-checks the repaired weak-optimality state-separation theorem in Lean 4, proving O(1) memory for 1D intervals and axis-aligned boxes and Ω(Tn) bits for Boolean clauses, while explicitly posing d ≥ 2 linear slabs under a bit model as open.",
+        "page": 9,
+        "paper": "knoblauchaudit",
+        "where": "Definition 2.4, p. 3, Theorem 4.3, p. 5, Proposition 5.8, p. 7, and Section 6.4, p. 9"
+      }
+    ],
+    "related": [
+      "FRL-503",
+      "FRL-812",
+      "FRL-814",
+      "FRL-815"
+    ],
+    "revision": 1,
+    "setup": "In a continual learning setting (Θ, P, C, Q) with task feasible sets SAT(P̂) = {θ in Θ : C(θ, P̂) = 1} and joint intersection SAT_{1:t} = ⋂_{i=1}^t SAT(P̂_i), an algorithm maintaining state (θ_t, I_t) in Θ × I is weakly optimal if its update depends on P̂_t only through SAT(P̂_t) and outputs θ_t in SAT_{1:t} whenever SAT_{1:t} is nonempty. Under a finite-precision b-bit discretization of continuous parameters Θ_b ⊂ [−R, R]^d with d ≥ 2, consider the canonical geometric family Q_slab^(d,ε) of linear regression slabs SAT(x, y) = {θ in [−R, R]^d : |y − θ^T x| ≤ ε}.",
+    "status": "Open question",
+    "tex": "B^*_{\\mathrm{weak}}(T,d,\\varepsilon,b):=\\inf_{\\mathcal{A}\\ \\mathrm{weakly\\ opt.}\\ \\mathrm{on}\\ \\mathcal{Q}_{\\mathrm{slab}}^{(d,\\varepsilon)}}\\log_2|\\Theta_b\\times\\mathcal{I}|=\\omega_T(\\mathrm{poly}(d,b))\\ \\text{vs.}\\ O(\\mathrm{poly}(d,b))\\quad(d\\ge 2).",
+    "title": "Does weakly optimal continual learning of linear regression slabs in ℝ^d (d ≥ 2) force memory growth with the task count T under a finite-precision bit model?",
+    "topic": "Learning theory",
+    "where": "Definition 2.4, p. 3, Theorem 4.3, p. 5, Proposition 5.8, p. 7, and Section 6.4, p. 9",
+    "year": 2026
+  },
+  "source_versions": {
+    "chenmemcl": "2022-04-22",
+    "knoblauchaudit": "2026-12-17",
+    "knoblauchcl": "2020-06-09"
+  },
+  "sources": {
+    "chenmemcl": {
+      "authors": [
+        "Xi Chen",
+        "Christos Papadimitriou",
+        "Binghui Peng"
+      ],
+      "edition": "FOCS 2022 · arXiv 2204.10830v1",
+      "pages": 42,
+      "sha256": "21764b0b341257e9c21007a8fc7f04df604490b6b241c129261087180fa58692",
+      "title": "Memory Bounds for Continual Learning",
+      "url": "https://arxiv.org/pdf/2204.10830v1",
+      "year": 2022
+    },
+    "knoblauchaudit": {
+      "authors": [
+        "Jeremias Knoblauch",
+        "Tom Diethe"
+      ],
+      "edition": "arXiv 2612.28835v1",
+      "pages": 11,
+      "sha256": "96c57f6366d37c93b8be8dd8285cbf8c43a4a8c80df824d9327e56cf36a7d92d",
+      "title": "Optimal continual learning, revisited: a machine-checked audit of Optimal Continual Learning has Perfect Memory and is NP-hard, and what it means in practice",
+      "url": "https://arxiv.org/pdf/2612.28835v1",
+      "year": 2026
+    },
+    "knoblauchcl": {
+      "authors": [
+        "Jeremias Knoblauch",
+        "Hisham Husain",
+        "Tom Diethe"
+      ],
+      "edition": "ICML 2020 · arXiv 2006.05188v1",
+      "pages": 13,
+      "sha256": "a2491a6a150eaa306c3f32a7f81819ea96b8a6a4c1fe630dff5ed116afd9fa11",
+      "title": "Optimal Continual Learning has Perfect Memory and is NP-HARD",
+      "url": "https://arxiv.org/pdf/2006.05188v1",
+      "year": 2020
+    }
+  }
+}

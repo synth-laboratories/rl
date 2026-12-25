@@ -1,0 +1,99 @@
+{
+  "edition": "2026.35",
+  "posed": "2023-06-30",
+  "question": {
+    "boundary": "Deterministic parameter-distance contraction under global strong convexity in w, one-dimensional feature characterizations, classical on-policy L_2(d^π) operator contractions, or continuous-time population mean-field PDE analyses do not settle Open Questions I–IV.",
+    "id": "FRL-829",
+    "lead": "Reframing semi-gradient TD as minimizing a changing two-argument objective H(θ, w) yields global linear contraction whenever the optimization force dominates the target force (η = F_θ / F_w strictly less than 1), bypassing classical operator contraction. Yet monotonic decay of the TD gradient residual ‖∇_w H(θ_t, θ_t)‖, multi-dimensional (Φ, D) characterization, stochastic K-step updates, and non-convex neural extensions remain open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>η</mi><mo>=</mo><mfrac><msub><mi>F</mi><mi>θ</mi></msub><msub><mi>F</mi><mi>w</mi></msub></mfrac><mo>&lt;</mo><mn>1</mn><mtext>  </mtext><mo>⟹</mo><mtext>  </mtext><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">∥</mo><msub><mi mathvariant=\"normal\">∇</mi><mi>w</mi></msub><mi>H</mi><mo stretchy=\"false\">(</mo><msub><mi>θ</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo separator=\"true\">,</mo><msub><mi>θ</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">∥</mo><mo>≤</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">∥</mo><msub><mi mathvariant=\"normal\">∇</mi><mi>w</mi></msub><mi>H</mi><mo stretchy=\"false\">(</mo><msub><mi>θ</mi><mi>t</mi></msub><mo separator=\"true\">,</mo><msub><mi>θ</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">∥</mo><mtext> </mtext><mi mathvariant=\"normal\">∀</mi><mi>t</mi><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mtext>stochastic </mtext><mi>K</mi><mo>&gt;</mo><mn>1</mn><mtext> and non-convex </mtext><mi>H</mi><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\eta=\\frac{F_\\theta}{F_w}&lt;1\\implies\\bigl\\|\\nabla_w H(\\theta_{t+1},\\theta_{t+1})\\bigr\\|\\le\\bigl\\|\\nabla_w H(\\theta_t,\\theta_t)\\bigr\\|\\ \\forall t,\\qquad \\text{stochastic }K&gt;1\\text{ and non-convex }H.</annotation></semantics></math>",
+    "meaning": "Addressing Open Questions I–IV of Asadi et al.: (I) whenever η = F_θ / F_w is strictly less than 1, does vanilla semi-gradient TD automatically decrease the gradient residual norm ‖∇_w H(θ_t, θ_t)‖ monotonically at every step (matching Gradient TD for free)? (II) What multi-dimensional condition on feature matrix Φ and off-policy sampling distribution D ensures η strictly below 1? (III) Does the σ_K contraction extend to stochastic and Markovian K-step minibatch updates? (IV) Can F_w-strong convexity be replaced by non-convex PL or neural conditions to prove convergence of Deep TD?",
+    "page": 10,
+    "paper": "asaditdopt",
+    "progress": [
+      {
+        "id": "FRL-829-E1",
+        "note": "Stabilizes off-policy linear TD via emphatic state weighting within the classical positive-definite operator framework, without extending to non-quadratic losses or non-convex objectives.",
+        "page": 6,
+        "paper": "suttonemphatic",
+        "where": "Sections 2–4, pp. 4–9"
+      },
+      {
+        "id": "FRL-829-E2",
+        "note": "Establishes global σ_K parameter contraction for deterministic strongly-convex changing-objective TD whenever η = F_θ / F_w is strictly below 1, and explicitly poses Open Questions I–IV.",
+        "page": 10,
+        "paper": "asaditdopt",
+        "where": "Proposition 5 and Theorem 3, pp. 7–8, and Section 8, Open Questions I–IV, p. 10"
+      },
+      {
+        "id": "FRL-829-E3",
+        "note": "Adapts the changing-objective optimization-versus-target-force principle to continuous-time population mean-field Langevin TD under ρτ strictly exceeding L_p, without resolving discrete-time Open Questions I–IV.",
+        "page": 8,
+        "paper": "settaimftd",
+        "where": "Sections 1–4, Theorems 1–2, pp. 1–8"
+      }
+    ],
+    "related": [
+      "FRL-042",
+      "FRL-117",
+      "FRL-595",
+      "FRL-828",
+      "FRL-831"
+    ],
+    "revision": 1,
+    "setup": "Model K-step semi-gradient TD as θ_{t+1} = w_{t,K} with w_{t,k+1} = w_{t,k} − α ∇_w H(θ_t, w_{t,k}) from w_{t,0} = θ_t, where H(θ, w) is F_w-strongly convex and L-smooth in predictor w and has F_θ-Lipschitz gradient sensitivity in frozen target θ. With κ = F_w / L and η = F_θ / F_w strictly below 1, step size α = 1/L contracts parameter distance at rate σ_K = √((1 − κ)^K (1 − η^2) + η^2) strictly below 1 for every K ≥ 1.",
+    "status": "Open question",
+    "tex": "\\eta=\\frac{F_\\theta}{F_w}<1\\implies\\bigl\\|\\nabla_w H(\\theta_{t+1},\\theta_{t+1})\\bigr\\|\\le\\bigl\\|\\nabla_w H(\\theta_t,\\theta_t)\\bigr\\|\\ \\forall t,\\qquad \\text{stochastic }K>1\\text{ and non-convex }H.",
+    "title": "Under Asadi et al.'s changing-objective optimization paradigm for TD, does semi-gradient TD enjoy free monotonic residual descent, and how does it extend to stochastic K-step and non-convex neural TD?",
+    "topic": "Optimization",
+    "where": "Proposition 5 and Theorem 3, pp. 7–8, and Section 8, Open Questions I–IV, p. 10",
+    "year": 2023
+  },
+  "source_versions": {
+    "asaditdopt": "2023-11-08",
+    "settaimftd": "2026-10-14",
+    "suttonemphatic": "2015-04-21"
+  },
+  "sources": {
+    "asaditdopt": {
+      "authors": [
+        "Kavosh Asadi",
+        "Shoham Sabach",
+        "Yao Liu",
+        "Omer Gottesman",
+        "Rasool Fakoor"
+      ],
+      "edition": "NeurIPS 2023 · arXiv 2306.17750v2",
+      "pages": 18,
+      "sha256": "a07a05e33c2ec3d7cb8a8bf8cfeaf6eca0d5ad69af9a30094277d783ef40ab14",
+      "title": "TD Convergence: An Optimization Perspective",
+      "url": "https://arxiv.org/pdf/2306.17750v2",
+      "year": 2023
+    },
+    "settaimftd": {
+      "authors": [
+        "Haruki Settai",
+        "Tadashi Kozuno",
+        "Shinji Ito"
+      ],
+      "edition": "arXiv 2610.20014v1",
+      "pages": 24,
+      "sha256": "5cfb95a277f14af579e3bdfb0a2aec46a71adcf1a07b8c6cae63702d8a116ace",
+      "title": "On the Convergence of Semi-Gradient TD: A Mean Field Perspective",
+      "url": "https://arxiv.org/pdf/2610.20014v1",
+      "year": 2026
+    },
+    "suttonemphatic": {
+      "authors": [
+        "Richard S. Sutton",
+        "A. Rupam Mahmood",
+        "Martha White"
+      ],
+      "edition": "arXiv 1503.04269v2",
+      "pages": 29,
+      "sha256": "1fc651efafdb625ba59812a18c6a5cc8e93bc6e0f60925fd17f912ac202571b2",
+      "title": "An Emphatic Approach to the Problem of Off-policy Temporal-Difference Learning",
+      "url": "https://arxiv.org/pdf/1503.04269v2",
+      "year": 2015
+    }
+  }
+}

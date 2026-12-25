@@ -1,0 +1,117 @@
+{
+  "edition": "2026.35",
+  "posed": "2026-02-27",
+  "question": {
+    "boundary": "State-wise tabular PMD analyses, offline actor-critic bounds for implicit non-parametric policies, general-parameterization AMPO bounds assuming exact inner mirror projections, or parametric PMD guarantees requiring bounded smooth log-density scores ∇_θ log π_θ do not resolve deterministic or implicit generative actors.",
+    "id": "FRL-822",
+    "lead": "Standalone parametric actors suffer Ω(1) contextual-coupling regret under naive local updates, and recent breakthroughs (LSPU, DRPU, AMPO) resolve this only for explicit log-density stochastic policies with smooth score functions ∇_θ log π_θ or exact mirror-projection oracles. Extending parametric PMD theory to deterministic and implicit diffusion or flow-matching policies remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>J</mi><mo stretchy=\"false\">(</mo><msub><mi>π</mi><mrow><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">p</mi></mrow></msub><mo stretchy=\"false\">)</mo><mo>−</mo><mi>J</mi><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>π</mi><mo>^</mo></mover><mo stretchy=\"false\">)</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">(</mo><mfrac><mrow><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>C</mi><mo separator=\"true\">,</mo><mi>H</mi><mo separator=\"true\">,</mo><msub><mi>d</mi><mrow><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">f</mi><mi mathvariant=\"normal\">f</mi></mrow></msub><mo stretchy=\"false\">)</mo></mrow><msqrt><mi>N</mi></msqrt></mfrac><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">)</mo><mo>+</mo><mi>O</mi><mo stretchy=\"false\">(</mo><msub><mi>ε</mi><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">x</mi></mrow></msub><mo stretchy=\"false\">)</mo><mspace width=\"1em\"/><mtext>for </mtext><msub><mi>π</mi><mi>θ</mi></msub><mo>=</mo><msub><mi>δ</mi><msub><mi>μ</mi><mi>θ</mi></msub></msub><mtext> or diffusion </mtext><msub><mi>π</mi><mi>θ</mi></msub><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">J(\\pi_{\\mathrm{cp}})-J(\\hat{\\pi})\\le\\widetilde{O}\\!\\Bigl(\\frac{\\mathrm{poly}(C,H,d_{\\mathrm{eff}})}{\\sqrt{N}}\\Bigr)+O(\\varepsilon_{\\mathrm{approx}})\\quad\\text{for }\\pi_\\theta=\\delta_{\\mu_\\theta}\\text{ or diffusion }\\pi_\\theta.</annotation></semantics></math>",
+    "meaning": "Does there exist a computationally tractable parametric Policy Mirror Descent or actor-critic update (avoiding state-wise enumeration, explicit log-density regularity, and exact inner projection oracles) that neutralizes contextual coupling and achieves Õ(poly(C, H, d_eff) / √N) + O(ε_approx) regret for deterministic policies and implicit generative policies such as diffusion or flow-matching actors?",
+    "page": 10,
+    "paper": "paramactor",
+    "progress": [
+      {
+        "id": "FRL-822-E1",
+        "note": "Establishes linear convergence and O(ε^(−2)) sample complexity for tabular state-wise Policy Mirror Descent without parameter coupling across states.",
+        "page": 8,
+        "paper": "lanpmd",
+        "where": "Sections 3–5, Lemma 4, p. 8"
+      },
+      {
+        "id": "FRL-822-E2",
+        "note": "Proves offline actor-critic regret guarantees only for implicit state-wise mirror-descent policies rather than standalone parametric actors.",
+        "page": 5,
+        "paper": "chengatac",
+        "where": "Section 3–4, pp. 4–7"
+      },
+      {
+        "id": "FRL-822-E3",
+        "note": "Proves linear convergence for general-parameterization PMD (AMPO) using exact mirror-projection oracles, explicitly leaving explicit-update implementability and sample complexity open.",
+        "page": 23,
+        "paper": "alfanoampo",
+        "where": "Theorems 4.2–4.4 and Appendix A.3, Future work, p. 23"
+      },
+      {
+        "id": "FRL-822-E4",
+        "note": "Identifies Ω(1) contextual-coupling regret for naive parametric updates, resolves explicit log-density policies via LSPU and DRPU, and explicitly poses deterministic and diffusion policies as an open problem.",
+        "page": 10,
+        "paper": "paramactor",
+        "where": "Proposition 2, Section 5, pp. 7–9, and Section 6, p. 10"
+      }
+    ],
+    "related": [
+      "FRL-217",
+      "FRL-298",
+      "FRL-502",
+      "FRL-821",
+      "FRL-823"
+    ],
+    "revision": 1,
+    "setup": "Let Π_Θ = {π_θ : θ in Θ ⊂ ℝ^d} be a standalone parametric actor class (distinct from the critic class F) trained from offline data D with single-policy concentrability C = ‖d^(π_cp) / d_D‖_∞ (or online rollouts). Unlike tabular state-wise PMD, shared parameters θ couple updates across states. While LSPU and DRPU eliminate contextual coupling for explicit log-density classes using ∇_θ log π_θ, deterministic actors π_θ(s) = δ_{μ_θ(s)} and implicit generative diffusion policies π_θ(·|s) = (T_{θ,s})_# N(0, I) lack tractable log-densities and score functions.",
+    "status": "Open question",
+    "tex": "J(\\pi_{\\mathrm{cp}})-J(\\hat{\\pi})\\le\\widetilde{O}\\!\\Bigl(\\frac{\\mathrm{poly}(C,H,d_{\\mathrm{eff}})}{\\sqrt{N}}\\Bigr)+O(\\varepsilon_{\\mathrm{approx}})\\quad\\text{for }\\pi_\\theta=\\delta_{\\mu_\\theta}\\text{ or diffusion }\\pi_\\theta.",
+    "title": "Can computationally tractable parametric Policy Mirror Descent overcome contextual coupling for deterministic and implicit generative (diffusion) policies?",
+    "topic": "Optimization",
+    "where": "Proposition 2, Section 5, pp. 7–9, and Section 6, Conclusion, p. 10",
+    "year": 2026
+  },
+  "source_versions": {
+    "alfanoampo": "2024-02-13",
+    "chengatac": "2022-07-05",
+    "lanpmd": "2022-04-06",
+    "paramactor": "2026-11-10"
+  },
+  "sources": {
+    "alfanoampo": {
+      "authors": [
+        "Carlo Alfano",
+        "Rui Yuan",
+        "Patrick Rebeschini"
+      ],
+      "edition": "NeurIPS 2023 · arXiv 2301.13139v4",
+      "pages": 45,
+      "sha256": "392f05e54d1d0ff41db65777ec6c0b757047c1b64717e076b1254dea73b4ada2",
+      "title": "A Novel Framework for Policy Mirror Descent with General Parameterization and Linear Convergence",
+      "url": "https://arxiv.org/pdf/2301.13139v4",
+      "year": 2024
+    },
+    "chengatac": {
+      "authors": [
+        "Ching-An Cheng",
+        "Tengyang Xie",
+        "Nan Jiang",
+        "Alekh Agarwal"
+      ],
+      "edition": "arXiv 2202.02446v2",
+      "pages": 27,
+      "sha256": "f75d1524f2e7207553f9d29de72637e92f1d807a95ee448b6abedf0d863770fd",
+      "title": "Adversarially Trained Actor Critic for Offline Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2202.02446v2",
+      "year": 2022
+    },
+    "lanpmd": {
+      "authors": [
+        "Guanghui Lan"
+      ],
+      "edition": "Math. Program. 2023 · arXiv 2102.00135v6",
+      "pages": 33,
+      "sha256": "40f329007c9826c6aa36f396d0e5b1c4f937877d509c0a0548a63c4cc2a0922b",
+      "title": "Policy Mirror Descent for Reinforcement Learning: Linear Convergence, New Sampling Complexity, and Generalized Problem Classes",
+      "url": "https://arxiv.org/pdf/2102.00135v6",
+      "year": 2022
+    },
+    "paramactor": {
+      "authors": [
+        "Xiang Li",
+        "Yuheng Zhang",
+        "Nan Jiang"
+      ],
+      "edition": "arXiv 2602.23811v6",
+      "pages": 38,
+      "sha256": "e03b2a8584a858c2339f398f8c9a20e47dd81d202eb2eea2f24a369b094168e5",
+      "title": "Beyond State-Wise Mirror Descent: Offline Policy Optimization with Parametric Policies",
+      "url": "https://arxiv.org/pdf/2602.23811v6",
+      "year": 2026
+    }
+  }
+}

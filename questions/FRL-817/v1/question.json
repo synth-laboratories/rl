@@ -1,0 +1,99 @@
+{
+  "edition": "2026.35",
+  "posed": "2025-04-23",
+  "question": {
+    "boundary": "Model-based algorithms relying on transition estimation and Extended Value Iteration, stationary average-reward actor-critic convergence bounds, or episodic reset-based non-stationary policy-optimization rates do not settle the single-loop model-free average-reward NAC conjecture.",
+    "id": "FRL-817",
+    "lead": "Single-loop model-free Natural Actor-Critic (NS-NAC and parameter-free BORL-NS-NAC) achieves Õ(|S|^(1/2) |A|^(1/2) Δ_T^(1/6) T^(5/6)) dynamic regret in uniformly ergodic non-stationary average-reward MDPs, leaving a wide gap above the Ω(|S|^(1/3) |A|^(1/3) Δ_T^(1/3) T^(2/3)) lower bound. The authors conjecture that this gap is an analytical artifact of NAC's actor–critic norm mismatch.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">Ω</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi mathvariant=\"normal\">∣</mi><mi>S</mi><msup><mi mathvariant=\"normal\">∣</mi><mrow><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>3</mn></mrow></msup><mi mathvariant=\"normal\">∣</mi><mi>A</mi><msup><mi mathvariant=\"normal\">∣</mi><mrow><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>3</mn></mrow></msup><msubsup><mi mathvariant=\"normal\">Δ</mi><mi>T</mi><mrow><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>3</mn></mrow></msubsup><msup><mi>T</mi><mrow><mn>2</mn><mi mathvariant=\"normal\">/</mi><mn>3</mn></mrow></msup><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo>≤</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi mathvariant=\"normal\">N</mi><mi mathvariant=\"normal\">A</mi><mi mathvariant=\"normal\">C</mi></mrow></munder><mi mathvariant=\"double-struck\">E</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">[</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>T</mi><mo>−</mo><mn>1</mn></mrow></munderover><mo stretchy=\"false\">(</mo><msubsup><mi>J</mi><mi>t</mi><msubsup><mi>π</mi><mi>t</mi><mo>∗</mo></msubsup></msubsup><mo>−</mo><msub><mi>r</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">]</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi mathvariant=\"normal\">∣</mi><mi>S</mi><msup><mi mathvariant=\"normal\">∣</mi><mrow><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><mi mathvariant=\"normal\">∣</mi><mi>A</mi><msup><mi mathvariant=\"normal\">∣</mi><mrow><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow></msup><msubsup><mi mathvariant=\"normal\">Δ</mi><mi>T</mi><mrow><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>6</mn></mrow></msubsup><msup><mi>T</mi><mrow><mn>5</mn><mi mathvariant=\"normal\">/</mi><mn>6</mn></mrow></msup><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\Omega\\bigl(|S|^{1/3}|A|^{1/3}\\Delta_T^{1/3}T^{2/3}\\bigr)\\le\\inf_{\\mathrm{NAC}}\\mathbb{E}\\Bigl[\\sum_{t=0}^{T-1}(J_t^{\\pi_t^*}-r_t)\\Bigr]\\le\\widetilde{O}\\bigl(|S|^{1/2}|A|^{1/2}\\Delta_T^{1/6}T^{5/6}\\bigr).</annotation></semantics></math>",
+    "meaning": "Does a refined analysis or single-loop model-free policy-gradient / Natural Actor-Critic algorithm attain the minimax-optimal Õ(poly(|S|, |A|) Δ_T^(1/3) T^(2/3)) dynamic regret in non-stationary average-reward MDPs (both with known Δ_T and parameter-free), resolving the mismatch between the actor's L_2/L_∞ critic-error requirement and TD's squared-norm control—or does an inherent separation prevent single-loop model-free actor-critic from matching model-based T^(2/3) tracking?",
+    "page": 6,
+    "paper": "jalinonstat",
+    "progress": [
+      {
+        "id": "FRL-817-E1",
+        "note": "Establishes the fundamental Δ^(1/3) T^(2/3) minimax dynamic-regret scaling for non-stationary tabular MDPs using value-based restarts.",
+        "page": 9,
+        "paper": "maononstat",
+        "where": "Theorems 1–3, pp. 6–10"
+      },
+      {
+        "id": "FRL-817-E2",
+        "note": "Demonstrates that model-based MASTER-UCRL attains the sharp Õ(Δ^(1/3) T^(2/3)) dynamic regret in infinite-horizon average-reward MDPs via Extended Value Iteration when D_max is known.",
+        "page": 11,
+        "paper": "weiluomastercolt",
+        "where": "Table 1, p. 2, and Section 4.2, p. 11"
+      },
+      {
+        "id": "FRL-817-E3",
+        "note": "Proves Õ(|S|^(1/2) |A|^(1/2) Δ_T^(1/6) T^(5/6)) dynamic regret for model-free NS-NAC and BORL-NS-NAC and explicitly conjectures that Õ(Δ_T^(1/3) T^(2/3)) is attainable.",
+        "page": 6,
+        "paper": "jalinonstat",
+        "where": "Section 5.2, Theorems 5.3–5.4, Gap between Bounds, and Theorem 6.1, p. 6"
+      }
+    ],
+    "related": [
+      "FRL-445",
+      "FRL-636",
+      "FRL-816",
+      "FRL-823"
+    ],
+    "revision": 1,
+    "setup": "Consider an infinite-horizon average-reward non-stationary MDP {M_t = (S, A, P_t, r_t)}_{t=0}^{T−1} satisfying uniform ergodicity across policies and environments with total variation budget Δ_T = Σ_{t=0}^{T−1} (‖r_{t+1} − r_t‖_∞ + ‖P_{t+1} − P_t‖_∞). Model-free single-loop two-timescale Natural Actor-Critic with periodic restarts (NS-NAC) and its parameter-free BORL wrapper track instantaneous optimal average return J_t^(π_t*) without estimating transition models.",
+    "status": "Conjecture",
+    "tex": "\\Omega\\bigl(|S|^{1/3}|A|^{1/3}\\Delta_T^{1/3}T^{2/3}\\bigr)\\le\\inf_{\\mathrm{NAC}}\\mathbb{E}\\Bigl[\\sum_{t=0}^{T-1}(J_t^{\\pi_t^*}-r_t)\\Bigr]\\le\\widetilde{O}\\bigl(|S|^{1/2}|A|^{1/2}\\Delta_T^{1/6}T^{5/6}\\bigr).",
+    "title": "Can model-free Natural Actor-Critic attain the minimax Õ(Δ_T^(1/3) T^(2/3)) dynamic regret in non-stationary average-reward MDPs?",
+    "topic": "Optimization",
+    "where": "Section 5.2, Theorems 5.3–5.4, Gap between Bounds, and Theorem 6.1, p. 6",
+    "year": 2025
+  },
+  "source_versions": {
+    "jalinonstat": "2025-04-23",
+    "maononstat": "2020-10-07",
+    "weiluomastercolt": "2021-09-05"
+  },
+  "sources": {
+    "jalinonstat": {
+      "authors": [
+        "Neharika Jali",
+        "Eshika Pathak",
+        "Pranay Sharma",
+        "Guannan Qu",
+        "Gauri Joshi"
+      ],
+      "edition": "arXiv 2504.16415v1",
+      "pages": 42,
+      "sha256": "db2d78a4c24081e51bf87cfdf02cb81fab5cb26d0c2c9c705610a3c15561e342",
+      "title": "Natural Policy Gradient for Average Reward Non-Stationary RL",
+      "url": "https://arxiv.org/pdf/2504.16415v1",
+      "year": 2025
+    },
+    "maononstat": {
+      "authors": [
+        "Weichao Mao",
+        "Kaiqing Zhang",
+        "Ruihao Zhu",
+        "David Simchi-Levi",
+        "Tamer Başar"
+      ],
+      "edition": "arXiv 2010.03161v1",
+      "pages": 29,
+      "sha256": "4de1508877c50378e8042c32972daaa2a5cb1df45df488d5c34860d58f6d6c4c",
+      "title": "Model-Free Non-Stationary RL: Near-Optimal Regret and Applications in Multi-Agent RL and Inventory Control",
+      "url": "https://arxiv.org/pdf/2010.03161v1",
+      "year": 2020
+    },
+    "weiluomastercolt": {
+      "authors": [
+        "Chen-Yu Wei",
+        "Haipeng Luo"
+      ],
+      "edition": "COLT 2021 · arXiv 2102.05406v3",
+      "pages": 44,
+      "sha256": "22826689b1230b831358094650df4d1591beba15b721ddb4bd6f2f39f439bbf7",
+      "title": "Non-stationary Reinforcement Learning without Prior Knowledge: An Optimal Black-box Approach",
+      "url": "https://arxiv.org/pdf/2102.05406v3",
+      "year": 2021
+    }
+  }
+}

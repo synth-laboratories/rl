@@ -1,0 +1,95 @@
+{
+  "edition": "2026.35",
+  "posed": "2026-01-25",
+  "question": {
+    "boundary": "Supervised neural-regression bias–variance expansions, fixed-t pointwise N → ∞ expansions for shallow L = 2 networks without long-time control of higher-order bias terms, or regularized mean-field Langevin actor-critic guarantees at β = 1 alone do not resolve the persistent-bias conjecture or deep L ≥ 3 scaling laws.",
+    "id": "FRL-824",
+    "lead": "In shallow neural actor-critic of width N with scaling exponent β in (1/2, 1], finite-width bias scales as N^(max{β − 1, 1/2 − β}) (minimized at β = 3/4) while variance scales as N^(1/2 − β) (minimized at β = 1). Unlike supervised regression where finite-width bias vanishes rapidly in time, Georgoudios, Sirignano, and Spiliopoulos conjecture that online actor–critic coupling creates a persistent bias component, and leave deep L ≥ 3 scaling laws open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mrow><mi mathvariant=\"normal\">B</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">s</mi></mrow><mi>N</mi></msub><mo stretchy=\"false\">(</mo><mi>β</mi><mo separator=\"true\">,</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mo>≍</mo><msup><mi>N</mi><mrow><mi>max</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><mi>β</mi><mo>−</mo><mn>1</mn><mo separator=\"true\">,</mo><mtext> </mtext><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>−</mo><mi>β</mi><mo stretchy=\"false\">}</mo></mrow></msup><mi mathvariant=\"normal\">∥</mi><mo stretchy=\"false\">(</mo><msubsup><mi>P</mi><mi>t</mi><mrow><mo stretchy=\"false\">(</mo><mn>1</mn><mo stretchy=\"false\">)</mo></mrow></msubsup><mo separator=\"true\">,</mo><msubsup><mi>Q</mi><mi>t</mi><mrow><mo stretchy=\"false\">(</mo><mn>1</mn><mo stretchy=\"false\">)</mo></mrow></msubsup><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">∥</mi><mo separator=\"true\">,</mo><mspace width=\"2em\"/><munder><mrow><mi mathvariant=\"normal\">lim inf</mi><mo>⁡</mo></mrow><mrow><mi>t</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mi mathvariant=\"normal\">∥</mi><mo stretchy=\"false\">(</mo><msubsup><mi>P</mi><mi>t</mi><mrow><mo stretchy=\"false\">(</mo><mn>1</mn><mo stretchy=\"false\">)</mo></mrow></msubsup><mo separator=\"true\">,</mo><msubsup><mi>Q</mi><mi>t</mi><mrow><mo stretchy=\"false\">(</mo><mn>1</mn><mo stretchy=\"false\">)</mo></mrow></msubsup><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">∥</mi><mo>&gt;</mo><mn>0</mn><mtext> and deep </mtext><mo stretchy=\"false\">(</mo><msub><mi>β</mi><mn>1</mn></msub><mo separator=\"true\">,</mo><mo>…</mo><mo separator=\"true\">,</mo><msub><mi>β</mi><mi>L</mi></msub><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathrm{Bias}_N(\\beta,t)\\asymp N^{\\max\\{\\beta-1,\\,\\frac{1}{2}-\\beta\\}}\\|(P_t^{(1)},Q_t^{(1)})\\|,\\qquad \\liminf_{t\\to\\infty}\\|(P_t^{(1)},Q_t^{(1)})\\|&gt;0\\ \\text{and deep }(\\beta_1,\\dots,\\beta_L).</annotation></semantics></math>",
+    "meaning": "First (Persistent-Bias Conjecture), does liminf_{t → ∞} ‖(P_t^(1), Q_t^(1))‖ remain strictly positive (or decay strictly slower than in supervised neural regression) due to online Markovian updates, bootstrapping, or actor–critic coupling, and what joint (N, t) → ∞ scaling determines the MSE-optimal exponent β*(N, t)? Second, what is the asymptotic bias–variance expansion and optimal layerwise scaling vector (β_1, …, β_L) for deep (L ≥ 3) neural actor-critic architectures?",
+    "page": 42,
+    "paper": "georgoudiosac",
+    "progress": [
+      {
+        "id": "FRL-824-E1",
+        "note": "Analyzes global optimality of single-hidden-layer neural softmax policy gradient in the mean-field limit (β = 1) without characterizing finite-width bias–variance expansions across β in (1/2, 1].",
+        "page": 5,
+        "paper": "neuralpolicyflow",
+        "where": "Section 3–4, pp. 4–8"
+      },
+      {
+        "id": "FRL-824-E2",
+        "note": "Proves convergence of continuous-time entropy-regularized actor-critic gradient flows without finite-width bias expansions or depth-dependent parameterization scaling.",
+        "page": 6,
+        "paper": "actorcriticflow",
+        "where": "Section 3–4, pp. 5–9"
+      },
+      {
+        "id": "FRL-824-E3",
+        "note": "Establishes the full shallow neural actor-critic expansion across β in (1/2, 1] and leading-order convergence, explicitly conjecturing persistent finite-width bias from online actor–critic coupling and leaving multi-layer extensions open.",
+        "page": 42,
+        "paper": "georgoudiosac",
+        "where": "Theorems 3.1 and 3.3, pp. 2 and 11–13, and Section 8, p. 42"
+      }
+    ],
+    "related": [
+      "FRL-115",
+      "FRL-117",
+      "FRL-823",
+      "FRL-831"
+    ],
+    "revision": 1,
+    "setup": "Consider online SGD training of a width-N shallow neural actor P_θ^N(x, a) = N^(−β) Σ_{i=1}^N B_i σ(U_i · (x, a)) and critic Q_ω^N(x, a) = N^(−β) Σ_{i=1}^N C_i σ(W_i · (x, a)) with β in (1/2, 1] interpolating between NTK (β = 1/2) and mean-field (β = 1). For β in ((2n − 1)/(2n), (2n + 1)/(2n + 2)], Theorem 3.1 derives the exact large-width asymptotic expansion P_t^N ≈ P_t^(0) + Σ_{j=1}^{n−1} N^(j(β−1)) P_t^(j) + N^(1/2 − β) P_t^(n) (and analogously for Q_t^N), with deterministic bias terms j strictly less than n and Gaussian fluctuation term j = n.",
+    "status": "Conjecture",
+    "tex": "\\mathrm{Bias}_N(\\beta,t)\\asymp N^{\\max\\{\\beta-1,\\,\\frac{1}{2}-\\beta\\}}\\|(P_t^{(1)},Q_t^{(1)})\\|,\\qquad \\liminf_{t\\to\\infty}\\|(P_t^{(1)},Q_t^{(1)})\\|>0\\ \\text{and deep }(\\beta_1,\\dots,\\beta_L).",
+    "title": "Does online actor–critic coupling induce a persistent finite-width bias across NTK-to-mean-field scalings β in (1/2, 1], and what are the optimal layerwise scalings for deep neural Actor-Critic?",
+    "topic": "Optimization",
+    "where": "Theorems 3.1 and 3.3, pp. 2 and 11–13, and Section 8, Conclusion, p. 42",
+    "year": 2026
+  },
+  "source_versions": {
+    "actorcriticflow": "2026-06-01",
+    "georgoudiosac": "2026-01-25",
+    "neuralpolicyflow": "2021-05"
+  },
+  "sources": {
+    "actorcriticflow": {
+      "authors": [
+        "Denis Zorba",
+        "David Šiška",
+        "Lukasz Szpruch"
+      ],
+      "edition": "arXiv 2510.14898v2",
+      "pages": 23,
+      "sha256": "74050d0299882704ac1d3ca84b9d33f22595a5c7f7dc4f1d2a731023be0579a8",
+      "title": "Convergence of an actor-critic gradient flow for entropy regularised MDPs in general spaces",
+      "url": "https://arxiv.org/pdf/2510.14898v2",
+      "year": 2026
+    },
+    "georgoudiosac": {
+      "authors": [
+        "Nikos Georgoudios",
+        "Justin Sirignano",
+        "Konstantinos Spiliopoulos"
+      ],
+      "edition": "Found. Data Sci. 2026 · arXiv 2601.17954v1",
+      "pages": 72,
+      "sha256": "e250901df178aa304af999746d9f2384d7d01fad8de24a106658899d7de6fd7e",
+      "title": "Scaling Effects and Uncertainty Quantification in Neural Actor Critic Algorithms",
+      "url": "https://arxiv.org/pdf/2601.17954v1",
+      "year": 2026
+    },
+    "neuralpolicyflow": {
+      "authors": [
+        "Andrea Agazzi",
+        "Jianfeng Lu"
+      ],
+      "edition": "ICLR 2021",
+      "pages": 24,
+      "sha256": "2b9e4fdad55b8b4cdaa97b41203578bbe13abfae3b498294c592bb878d6a096f",
+      "title": "Global Optimality of Softmax Policy Gradient with Single Hidden Layer Neural Networks in the Mean-Field Regime",
+      "url": "https://openreview.net/references/pdf?id=0GD5epfQeM",
+      "year": 2021
+    }
+  }
+}

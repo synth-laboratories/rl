@@ -1,0 +1,127 @@
+{
+  "edition": "2026.35",
+  "posed": "2023-06-06",
+  "question": {
+    "boundary": "Zero-forgetting Fisher or null-space weighting theorems for continual linear regression, early-stopping equivalences restricted to squared-loss regression or single-sample classification tasks (|S_t| = 1), or asymptotic cyclic-ordering convergence bounds do not resolve multi-sample continual linear classification.",
+    "id": "FRL-811",
+    "lead": "In continual linear regression, full Fisher-information quadratic weighting achieves identically zero forgetting with O(D^2) memory and early-stopped gradient descent matches generalized ℓ_2 regularization. In continual linear classification, however, full Fisher weighting fails even in two dimensions and early stopping diverges from Sequential Max-Margin whenever tasks contain two or more samples.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><mtext> </mtext><msub><mi>B</mi><mi>t</mi></msub><mo>∈</mo><msubsup><mi mathvariant=\"double-struck\">S</mi><mrow><mo>+</mo><mo>+</mo></mrow><mi>D</mi></msubsup><mtext> s.t. </mtext><msubsup><mi mathvariant=\"script\">P</mi><mi>t</mi><mrow><mo stretchy=\"false\">(</mo><msub><mi>B</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo></mrow></msubsup><mo stretchy=\"false\">(</mo><msub><mi>w</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy=\"false\">)</mo><mo>∈</mo><munderover><mo>⋂</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>t</mi></munderover><msub><mi mathvariant=\"script\">W</mi><mi>i</mi></msub><mo separator=\"true\">,</mo><mspace width=\"2em\"/><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>ε</mi><mo>↓</mo><mn>0</mn></mrow></munder><mfrac><msubsup><mi>w</mi><mi>t</mi><mrow><mo stretchy=\"false\">(</mo><mi>ε</mi><mo stretchy=\"false\">)</mo></mrow></msubsup><mrow><mi mathvariant=\"normal\">∥</mi><msubsup><mi>w</mi><mi>t</mi><mrow><mo stretchy=\"false\">(</mo><mi>ε</mi><mo stretchy=\"false\">)</mo></mrow></msubsup><mi mathvariant=\"normal\">∥</mi></mrow></mfrac><mtext> vs. </mtext><msubsup><mi>w</mi><mi>t</mi><mrow><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">M</mi><mi mathvariant=\"normal\">M</mi></mrow></msubsup><mtext> </mtext><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">∣</mi><msub><mi>S</mi><mi>t</mi></msub><mi mathvariant=\"normal\">∣</mi><mo>≥</mo><mn>2</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\exists\\, B_t\\in\\mathbb{S}_{++}^D\\ \\text{s.t.}\\ \\mathcal{P}_t^{(B_t)}(w_{t-1})\\in\\bigcap_{i=1}^t\\mathcal{W}_i,\\qquad \\lim_{\\varepsilon\\downarrow 0}\\frac{w_t^{(\\varepsilon)}}{\\|w_t^{(\\varepsilon)}\\|}\\ \\text{vs.}\\ w_t^{\\mathrm{SMM}}\\ (|S_t|\\ge 2).</annotation></semantics></math>",
+    "meaning": "First, does there exist any online quadratic weighting rule B_t in S_{++}^D maintained with O(D^2) memory (without storing raw past datasets) that guarantees zero forgetting across all jointly separable linear classification task sequences, or is an impossibility lower bound unavoidable for inequality-constrained tasks? Second, for multi-sample tasks (|S_t| ≥ 2), what is the exact limiting direction and quantitative forgetting gap of unregularized early-stopped continual gradient flow on exponential or logistic loss relative to weak explicit regularization?",
+    "page": 8,
+    "paper": "evronlinclass",
+    "progress": [
+      {
+        "id": "FRL-811-E1",
+        "note": "Proves Fisher weighting yields zero forgetting in continual linear regression yet reverts to isotropic ℓ_2 and forgets in 2D classification, and proves early stopping diverges from Sequential Max-Margin when |S_t| ≥ 2, posing both questions as open.",
+        "page": 8,
+        "paper": "evronlinclass",
+        "where": "Section 5.2, Proposition 5.5 and Figure 5, p. 8, and Section 7.1–7.2, Figure 6, p. 9"
+      },
+      {
+        "id": "FRL-811-E2",
+        "note": "Establishes exact equivalence between matrix-learning-rate early stopping and generalized ℓ_2 regularization strictly for continual linear regression, explicitly leaving separable exponential/logistic classification open.",
+        "page": 7,
+        "paper": "zhaoregcl",
+        "where": "Theorems 4.2 and 5.1, pp. 5 and 7, and Section 6, p. 9"
+      },
+      {
+        "id": "FRL-811-E3",
+        "note": "Reduces explicit isotropic regularization and finite-step early stopping to incremental gradient descent in continual linear regression while noting that classification exhibits qualitatively different behavior.",
+        "page": 4,
+        "paper": "levinsteinreg",
+        "where": "Section 3, p. 4, and Section 6, pp. 9–10"
+      },
+      {
+        "id": "FRL-811-E4",
+        "note": "Extends the weak-regularization directional alignment characterization to homogeneous deep networks without resolving weighted B_t zero-forgetting schemes or early-stopping implicit bias in linear classification.",
+        "page": 5,
+        "paper": "schlisermandeepcl",
+        "where": "Theorem 1, p. 5"
+      }
+    ],
+    "related": [
+      "FRL-501",
+      "FRL-809",
+      "FRL-810",
+      "FRL-812"
+    ],
+    "revision": 1,
+    "setup": "Consider T ≥ 2 jointly separable binary linear classification tasks S_1, …, S_T ⊂ ℝ^D × {−1, +1} with feasible polyhedral cones W_m = {w in ℝ^D : y w^T x ≥ 1 for all (x, y) in S_m} and nonempty joint cone W* = ⋂_m W_m. Under weak weighted quadratic regularization with positive-definite matrices B_t ≻ 0, iterates align in direction with Weighted Sequential Max-Margin w_t = P_t^(B_t)(w_{t−1}) = argmin_{w in W_t} (w − w_{t−1})^T B_t (w − w_{t−1}) from w_0 = 0. Separately, unregularized continual gradient flow on exponential loss stops at L_t(w_t^(ε)) = ε before advancing to task t + 1.",
+    "status": "Open question",
+    "tex": "\\exists\\, B_t\\in\\mathbb{S}_{++}^D\\ \\text{s.t.}\\ \\mathcal{P}_t^{(B_t)}(w_{t-1})\\in\\bigcap_{i=1}^t\\mathcal{W}_i,\\qquad \\lim_{\\varepsilon\\downarrow 0}\\frac{w_t^{(\\varepsilon)}}{\\|w_t^{(\\varepsilon)}\\|}\\ \\text{vs.}\\ w_t^{\\mathrm{SMM}}\\ (|S_t|\\ge 2).",
+    "title": "Does any O(D^2)-memory quadratic weighting scheme prevent forgetting in continual linear classification, and what is the exact implicit bias of early-stopped continual gradient flow?",
+    "topic": "Learning theory",
+    "where": "Section 5.2, Theorem 5.4, Proposition 5.5 and Figure 5, p. 8, and Section 7.1–7.2, Figure 6, p. 9",
+    "year": 2023
+  },
+  "source_versions": {
+    "evronlinclass": "2023-06-06",
+    "levinsteinreg": "2025-10-24",
+    "schlisermandeepcl": "2026-06-29",
+    "zhaoregcl": "2024-06-10"
+  },
+  "sources": {
+    "evronlinclass": {
+      "authors": [
+        "Itay Evron",
+        "Edward Moroshko",
+        "Gon Buzaglo",
+        "Maroun Khriesh",
+        "Badea Marjieh",
+        "Nathan Srebro",
+        "Daniel Soudry"
+      ],
+      "edition": "ICML 2023 · arXiv 2306.03534v1",
+      "pages": 45,
+      "sha256": "43e4c109ade7ebe2f957e91c7bb9355836b6f2011210341890b6389059082b6f",
+      "title": "Continual Learning in Linear Classification on Separable Data",
+      "url": "https://arxiv.org/pdf/2306.03534v1",
+      "year": 2023
+    },
+    "levinsteinreg": {
+      "authors": [
+        "Ran Levinstein",
+        "Amit Attia",
+        "Matan Schliserman",
+        "Uri Sherman",
+        "Tomer Koren",
+        "Daniel Soudry",
+        "Itay Evron"
+      ],
+      "edition": "NeurIPS 2025 · arXiv 2506.06501v2",
+      "pages": 33,
+      "sha256": "07c5154eb9fe0235968b028dd7618752316ca1ab6e1dd61c4a41d85daff1e06b",
+      "title": "Optimal Rates in Continual Linear Regression via Increasing Regularization",
+      "url": "https://arxiv.org/pdf/2506.06501v2",
+      "year": 2025
+    },
+    "schlisermandeepcl": {
+      "authors": [
+        "Matan Schliserman",
+        "Gon Buzaglo",
+        "Itay Evron",
+        "Daniel Soudry"
+      ],
+      "edition": "COLT 2026 · arXiv 2606.30559v1",
+      "pages": 42,
+      "sha256": "a31e20415fe1b7537e7960375b0685893a92a51f3c7066a67827b86b8bae554c",
+      "title": "Convergence of Continual Learning in Homogeneous Deep Networks",
+      "url": "https://arxiv.org/pdf/2606.30559v1",
+      "year": 2026
+    },
+    "zhaoregcl": {
+      "authors": [
+        "Xuyang Zhao",
+        "Huiyuan Wang",
+        "Weiran Huang",
+        "Wei Lin"
+      ],
+      "edition": "ICML 2024 · arXiv 2406.06213v1",
+      "pages": 19,
+      "sha256": "b60d1066ca4a402fb32900d0a52ca59b9af40b4db43fa010aec243864e055152",
+      "title": "A Statistical Theory of Regularization-Based Continual Learning",
+      "url": "https://arxiv.org/pdf/2406.06213v1",
+      "year": 2024
+    }
+  }
+}

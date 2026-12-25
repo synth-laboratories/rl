@@ -1,0 +1,118 @@
+{
+  "edition": "2026.35",
+  "posed": "2026-10-14",
+  "question": {
+    "boundary": "Lazy NTK neural TD bounds where features stay frozen near initialization, finite-horizon [0, T] propagation of chaos without uniform-in-time stability, continuous-time population PDEs requiring τ bounded away from zero, or feature-evolution proofs restricted to bespoke quadratic-feature MDPs do not settle quantitative feature-learning Deep TD.",
+    "id": "FRL-831",
+    "lead": "Two late 2026 breakthroughs push neural TD beyond lazy NTK linearization: continuous-time population mean-field semi-gradient TD converges exponentially in W_2 when entropic noise satisfies ρτ strictly greater than L_p, and finite-width ReLU TD exhibits feature evolution on a constructed quadratic-feature MDP. Quantitative finite-width, discrete-time, vanishing-noise convergence and general-MDP separations over NTK remain open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">[</mo><msubsup><mi>W</mi><mn>2</mn><mn>2</mn></msubsup><mo stretchy=\"false\">(</mo><msubsup><mi>ν</mi><mi>M</mi><mrow><mo stretchy=\"false\">(</mo><mi>k</mi><mo stretchy=\"false\">)</mo></mrow></msubsup><mo separator=\"true\">,</mo><msup><mi>ν</mi><mo>∗</mo></msup><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">]</mo><mo>≤</mo><msub><mi>C</mi><mn>1</mn></msub><msup><mi>e</mi><mrow><mo>−</mo><mi>c</mi><mi>η</mi><mi>k</mi></mrow></msup><mo>+</mo><msub><mi>C</mi><mn>2</mn></msub><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">(</mo><mfrac><mn>1</mn><mi>M</mi></mfrac><mo>+</mo><mi>η</mi><mo>+</mo><mfrac><msubsup><mi>σ</mi><mrow><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">G</mi><mi mathvariant=\"normal\">D</mi></mrow><mn>2</mn></msubsup><mi>B</mi></mfrac><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">)</mo><mspace width=\"1em\"/><mtext>with </mtext><mi>τ</mi><mo>→</mo><mn>0</mn><mtext> and general-MDP NTK gap</mtext><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathbb{E}\\bigl[W_2^2(\\nu_M^{(k)},\\nu^*)\\bigr]\\le C_1 e^{-c\\eta k}+C_2\\Bigl(\\frac{1}{M}+\\eta+\\frac{\\sigma_{\\mathrm{SGD}}^2}{B}\\Bigr)\\quad\\text{with }\\tau\\to 0\\text{ and general-MDP NTK gap}.</annotation></semantics></math>",
+    "meaning": "First, for M-particle discrete-time stochastic neural semi-gradient TD and soft Q-learning, can one prove uniform-in-time propagation of chaos (1/M), time-discretization (η), and Markovian SGD convergence bounds, while breaking the strong-noise stability barrier ρτ strictly greater than L_p so that last-iterate convergence and vanishing Bellman bias (τ → 0) hold simultaneously? Second, on general non-quadratic and off-policy MDPs (and deep L ≥ 3 networks), what polynomial sample-complexity separation separates feature-learning finite-width neural TD/Q-learning from fixed-kernel NTK TD?",
+    "page": 11,
+    "paper": "settaimftd",
+    "progress": [
+      {
+        "id": "FRL-831-E1",
+        "note": "Establishes exponential convergence and annealing for conservative mean-field Langevin dynamics in supervised optimization, without non-conservative bootstrapped TD vector fields.",
+        "page": 3,
+        "paper": "chizatmfld",
+        "where": "Theorem 3.2 and Section 4, pp. 3–7"
+      },
+      {
+        "id": "FRL-831-E2",
+        "note": "Proves log-Sobolev convergence rates for mean-field Langevin flows under convex functionals, providing the convex-analytic baseline extended by Settai, Kozuno, and Ito.",
+        "page": 4,
+        "paper": "nitandamfld",
+        "where": "Theorem 1, pp. 4–6"
+      },
+      {
+        "id": "FRL-831-E3",
+        "note": "Proves the first exponential last-iterate W_2 convergence of continuous-time population mean-field semi-gradient TD and soft Q-learning under ρτ strictly exceeding L_p, explicitly leaving finite-width, time-discretization, and SGD counterparts open.",
+        "page": 11,
+        "paper": "settaimftd",
+        "where": "Theorems 1–2, p. 8, and Section 6, p. 11"
+      },
+      {
+        "id": "FRL-831-E4",
+        "note": "Proves the first finite-width two-layer ReLU feature evolution and 2(d + 1)-fold signal gain over lazy head-only TD on a constructed smooth quadratic-feature MDP, leaving general non-quadratic, deep, and off-policy MDPs open.",
+        "page": 17,
+        "paper": "lifeaturetd",
+        "where": "Section 1, pp. 1–2, Theorem 5.2, p. 7, and Theorem 5.10, p. 17"
+      }
+    ],
+    "related": [
+      "FRL-115",
+      "FRL-117",
+      "FRL-692",
+      "FRL-824",
+      "FRL-828",
+      "FRL-829"
+    ],
+    "revision": 1,
+    "setup": "Represent a two-layer neural value function by parameter law ν in P_2(ℝ^d), V(s; ν) = ∫ φ(s; θ) ν(dθ), with frozen-target objective F(μ, ν) = (1/2) E[(r + γ V(s'; μ) − V(s; ν))^2] + (λ/2) ∫ ‖θ‖^2 ν(dθ) − τ H(ν), target sensitivity L_p, and uniform log-Sobolev constant ρ. Under continuous-time population McKean–Vlasov semi-gradient dynamics, ρτ strictly greater than L_p yields exponential W_2 contraction to ν* with bias O(√(τ/(1 − γ))), creating a direct tension between stability (τ bounded away from 0) and vanishing Bellman bias (τ → 0). Meanwhile, finite-width ReLU feature evolution is proved only on specially constructed quadratic-feature episodic MDPs.",
+    "status": "Open question",
+    "tex": "\\mathbb{E}\\bigl[W_2^2(\\nu_M^{(k)},\\nu^*)\\bigr]\\le C_1 e^{-c\\eta k}+C_2\\Bigl(\\frac{1}{M}+\\eta+\\frac{\\sigma_{\\mathrm{SGD}}^2}{B}\\Bigr)\\quad\\text{with }\\tau\\to 0\\text{ and general-MDP NTK gap}.",
+    "title": "Can finite-width, discrete-time stochastic neural TD and soft Q-learning converge with vanishing noise bias in the mean-field regime and provably beat NTK on general MDPs?",
+    "topic": "Representation learning",
+    "where": "Theorems 1–2, p. 8, and Section 6, Scope and limitations, p. 11",
+    "year": 2026
+  },
+  "source_versions": {
+    "chizatmfld": "2022-02-02",
+    "lifeaturetd": "2026-11-03",
+    "nitandamfld": "2022-01-25",
+    "settaimftd": "2026-10-14"
+  },
+  "sources": {
+    "chizatmfld": {
+      "authors": [
+        "Lénaïc Chizat"
+      ],
+      "edition": "arXiv 2202.01009v1",
+      "pages": 14,
+      "sha256": "39cdb04503781ce374b93477c11065565aa67b60e43a9dd5556fb66243ee1d4b",
+      "title": "Mean-Field Langevin Dynamics: Exponential Convergence and Annealing",
+      "url": "https://arxiv.org/pdf/2202.01009v1",
+      "year": 2022
+    },
+    "lifeaturetd": {
+      "authors": [
+        "Shangzhe Li",
+        "Dechen Zhang",
+        "Difan Zou",
+        "Weitong Zhang"
+      ],
+      "edition": "arXiv 2611.04158v1",
+      "pages": 76,
+      "sha256": "c746487d2b8d8d987229d6dcfcfc2f49ec04516e428f224546de34f3ebf20f0a",
+      "title": "On the Feature Evolution of Temporal Difference Learning",
+      "url": "https://arxiv.org/pdf/2611.04158v1",
+      "year": 2026
+    },
+    "nitandamfld": {
+      "authors": [
+        "Atsushi Nitanda",
+        "Denny Wu",
+        "Taiji Suzuki"
+      ],
+      "edition": "arXiv 2201.10469v1",
+      "pages": 18,
+      "sha256": "195e52ed499388063a1ff1bc8ea6325222e06e8f692869dfb1a59ecbebbc03a3",
+      "title": "Convex Analysis of the Mean Field Langevin Dynamics",
+      "url": "https://arxiv.org/pdf/2201.10469v1",
+      "year": 2022
+    },
+    "settaimftd": {
+      "authors": [
+        "Haruki Settai",
+        "Tadashi Kozuno",
+        "Shinji Ito"
+      ],
+      "edition": "arXiv 2610.20014v1",
+      "pages": 24,
+      "sha256": "5cfb95a277f14af579e3bdfb0a2aec46a71adcf1a07b8c6cae63702d8a116ace",
+      "title": "On the Convergence of Semi-Gradient TD: A Mean Field Perspective",
+      "url": "https://arxiv.org/pdf/2610.20014v1",
+      "year": 2026
+    }
+  }
+}

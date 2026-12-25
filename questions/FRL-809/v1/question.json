@@ -1,0 +1,125 @@
+{
+  "edition": "2026.35",
+  "posed": "2026-10-18",
+  "question": {
+    "boundary": "Logarithm-free O(1/k) bounds for quadratic affine subspaces (continual linear regression / randomized Kaczmarz), rates using horizon-dependent or increasing regularization schedules, iterate-averaged SGD bounds, or logarithmic lower bounds built from non-smooth convex Lipschitz losses do not settle non-quadratic convex POCS or smooth interpolating last-iterate SGD.",
+    "id": "FRL-809",
+    "lead": "For quadratic affine tasks (continual linear regression), random-order sequential projections and constant-stepsize last-iterate SGD now match the exact logarithm-free O(‖x_1 − x*‖^2 / k) lower bound. Whether non-quadratic closed convex sets—such as polyhedral cones in continual linear classification—and general β-smooth convex interpolating losses also avoid logarithmic penalties, and what exact exponent governs (2 − βη)^(−1), remain open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mfrac><mrow><mi mathvariant=\"normal\">∥</mi><msub><mi>x</mi><mn>1</mn></msub><mo>−</mo><msup><mi>x</mi><mo>∗</mo></msup><msup><mi mathvariant=\"normal\">∥</mi><mn>2</mn></msup></mrow><mrow><mi>η</mi><mi>T</mi></mrow></mfrac><mo>≲</mo><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>f</mi><mo>∈</mo><msub><mi mathvariant=\"script\">F</mi><mrow><mi>β</mi><mo separator=\"true\">,</mo><mrow><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">p</mi></mrow></mrow></msub></mrow></munder><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><mi>F</mi><mo stretchy=\"false\">(</mo><msub><mi>x</mi><mi>T</mi></msub><mo stretchy=\"false\">)</mo><mo>−</mo><mi>F</mi><mo stretchy=\"false\">(</mo><msup><mi>x</mi><mo>∗</mo></msup><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo><mo>≲</mo><mfrac><mrow><mi mathvariant=\"normal\">∥</mi><msub><mi>x</mi><mn>1</mn></msub><mo>−</mo><msup><mi>x</mi><mo>∗</mo></msup><msup><mi mathvariant=\"normal\">∥</mi><mn>2</mn></msup><msup><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>3</mn></msup><mo stretchy=\"false\">(</mo><mi>e</mi><mi>T</mi><mo stretchy=\"false\">)</mo></mrow><mrow><mi>η</mi><mo stretchy=\"false\">(</mo><mn>2</mn><mo>−</mo><mi>β</mi><mi>η</mi><msup><mo stretchy=\"false\">)</mo><mn>3</mn></msup><mi>T</mi></mrow></mfrac><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><msub><mrow><mi mathvariant=\"normal\">F</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">g</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">g</mi></mrow><mi>k</mi></msub><mo stretchy=\"false\">]</mo><mo>≲</mo><mfrac><mrow><mi mathvariant=\"normal\">∥</mi><msub><mi>x</mi><mn>1</mn></msub><mo>−</mo><msup><mi>x</mi><mo>∗</mo></msup><msup><mi mathvariant=\"normal\">∥</mi><mn>2</mn></msup><msup><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msup><mo stretchy=\"false\">(</mo><mi>e</mi><mi>k</mi><mo stretchy=\"false\">)</mo></mrow><mi>k</mi></mfrac><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\frac{\\|x_1-x^*\\|^2}{\\eta T}\\lesssim\\sup_{f\\in\\mathcal{F}_{\\beta,\\mathrm{interp}}}\\mathbb{E}[F(x_T)-F(x^*)]\\lesssim\\frac{\\|x_1-x^*\\|^2\\log^3(eT)}{\\eta(2-\\beta\\eta)^3 T},\\quad \\mathbb{E}[\\mathrm{Forgetting}_k]\\lesssim\\frac{\\|x_1-x^*\\|^2\\log^2(ek)}{k}.</annotation></semantics></math>",
+    "meaning": "Does random-order continual linear classification (equivalently, random Projections Onto Convex Sets) and more generally constant-stepsize last-iterate SGD in the β-smooth convex interpolation regime satisfy an exact logarithm-free O(‖x_1 − x*‖^2 / k) universal forgetting and excess-risk rate, or are logarithmic factors Ω((log k)/k) unavoidable for non-quadratic convex solution sets with horizon-independent stepsizes? Additionally, what is the sharp exponent of (2 − βη)^(−1) as η approaches 2/β?",
+    "page": 3,
+    "paper": "interpolationforgetting",
+    "progress": [
+      {
+        "id": "FRL-809-E1",
+        "note": "Establishes the first dimension- and complexity-independent universal rate O(‖w_0 − w*‖^2 / k^(1/4)) for random-order convex POCS and weakly-regularized continual linear classification via reduction to stepwise-optimal SGD.",
+        "page": 10,
+        "paper": "continualrandomrates",
+        "where": "Section 6.1–6.2, Theorems 14–15, pp. 10–11"
+      },
+      {
+        "id": "FRL-809-E2",
+        "note": "Improves constant-stepsize last-iterate smooth convex interpolating SGD at the greedy stepsize η = 1/β from O(T^(−1/4)) to O(T^(−1/2)), and Õ(T^(−(1 − βη/2))) for general η strictly below 2/β.",
+        "page": 6,
+        "paper": "attialastiterate",
+        "where": "Table 1, p. 3, and Theorem 1, p. 6"
+      },
+      {
+        "id": "FRL-809-E3",
+        "note": "Achieves exact O(1/k) forgetting in random-order continual linear regression by introducing increasing regularization schedules rather than unregularized constant-stepsize projections.",
+        "page": 7,
+        "paper": "levinsteinreg",
+        "where": "Theorem 4.6, p. 7"
+      },
+      {
+        "id": "FRL-809-E4",
+        "note": "Uses multiscale virtual-iterate coupling to remove all logarithms in the quadratic affine case (exact 10‖x_1 − x*‖^2 / k) while reaching O(log^2(ek)/k) for general convex POCS and O(log^3(eT)/(η(2−βη)^3 T)) for smooth interpolating SGD, posing log-necessity and (2−βη) scaling as open.",
+        "page": 3,
+        "paper": "interpolationforgetting",
+        "where": "Section 1.1, pp. 3–4, Theorem 1, p. 5, Theorem 2, p. 11, and Corollaries 1 and 3, pp. 18–20"
+      }
+    ],
+    "related": [
+      "FRL-501",
+      "FRL-810",
+      "FRL-811",
+      "FRL-812"
+    ],
+    "revision": 1,
+    "setup": "Consider jointly realizable tasks z ~ Z with nonempty closed convex solution sets C_z ⊆ ℝ^d such that C* = ⋂_z C_z is nonempty and contains x*. In weakly-regularized continual linear classification on jointly separable binary tasks S_z, C_z = {w in ℝ^d : y_i w^T x_i ≥ 1 for all (x_i, y_i) in S_z} is a polyhedral cone, and sequential Euclidean projections x_{t+1} = Π_{C_{z_t}}(x_t) coincide with constant-stepsize (η = 1) SGD on the 1-smooth convex interpolating losses f(x; z) = (1/2) dist(x, C_z)^2. More generally, let f(·; z) be β-smooth and convex with zero gradient variance at x*, F(x) = E_z[f(x; z)], and x_{t+1} = x_t − η ∇f(x_t; z_t) for constant 0 strictly less than η strictly less than 2/β.",
+    "status": "Open question",
+    "tex": "\\frac{\\|x_1-x^*\\|^2}{\\eta T}\\lesssim\\sup_{f\\in\\mathcal{F}_{\\beta,\\mathrm{interp}}}\\mathbb{E}[F(x_T)-F(x^*)]\\lesssim\\frac{\\|x_1-x^*\\|^2\\log^3(eT)}{\\eta(2-\\beta\\eta)^3 T},\\quad \\mathbb{E}[\\mathrm{Forgetting}_k]\\lesssim\\frac{\\|x_1-x^*\\|^2\\log^2(ek)}{k}.",
+    "title": "Can random-order continual linear classification, convex POCS, and smooth interpolating last-iterate SGD achieve a logarithm-free O(1/k) rate?",
+    "topic": "Optimization",
+    "where": "Section 1.1, Open problems, pp. 3–4, Theorem 1, p. 5, and Appendix A.1–A.2, pp. 18–20",
+    "year": 2026
+  },
+  "source_versions": {
+    "attialastiterate": "2025-07-28",
+    "continualrandomrates": "2026-01-01",
+    "interpolationforgetting": "2026-10-18",
+    "levinsteinreg": "2025-10-24"
+  },
+  "sources": {
+    "attialastiterate": {
+      "authors": [
+        "Amit Attia",
+        "Matan Schliserman",
+        "Uri Sherman",
+        "Tomer Koren"
+      ],
+      "edition": "NeurIPS 2025 · arXiv 2507.11274v2",
+      "pages": 30,
+      "sha256": "07478185bce09f88e366c46e694c9c48d4b543b77f6ae2cf69b83e58db2c43a4",
+      "title": "Fast Last-Iterate Convergence of SGD in the Smooth Interpolation Regime",
+      "url": "https://arxiv.org/pdf/2507.11274v2",
+      "year": 2025
+    },
+    "continualrandomrates": {
+      "authors": [
+        "Itay Evron",
+        "Ran Levinstein",
+        "Matan Schliserman",
+        "Uri Sherman",
+        "Tomer Koren",
+        "Daniel Soudry",
+        "Nathan Srebro"
+      ],
+      "edition": "ALT 2026 · arXiv 2504.04579v3",
+      "pages": 50,
+      "sha256": "c699857fa35bff22f3c818b713ffddd52221ca651a571f74c6fed4cf1a38e30c",
+      "title": "From Continual Learning to SGD and Back: Better Rates for Continual Linear Models",
+      "url": "https://arxiv.org/pdf/2504.04579v3",
+      "year": 2026
+    },
+    "interpolationforgetting": {
+      "authors": [
+        "Matan Schliserman",
+        "Tomer Koren"
+      ],
+      "edition": "arXiv 2610.25469v1",
+      "pages": 23,
+      "sha256": "bba0d508171721b76738d6fb9ed4f5a4eedce665567fac3849d394706379f0b0",
+      "title": "Near-Optimal Last-Iterate Convergence of SGD in the Smooth Interpolation Regime",
+      "url": "https://arxiv.org/pdf/2610.25469v1",
+      "year": 2026
+    },
+    "levinsteinreg": {
+      "authors": [
+        "Ran Levinstein",
+        "Amit Attia",
+        "Matan Schliserman",
+        "Uri Sherman",
+        "Tomer Koren",
+        "Daniel Soudry",
+        "Itay Evron"
+      ],
+      "edition": "NeurIPS 2025 · arXiv 2506.06501v2",
+      "pages": 33,
+      "sha256": "07c5154eb9fe0235968b028dd7618752316ca1ab6e1dd61c4a41d85daff1e06b",
+      "title": "Optimal Rates in Continual Linear Regression via Increasing Regularization",
+      "url": "https://arxiv.org/pdf/2506.06501v2",
+      "year": 2025
+    }
+  }
+}

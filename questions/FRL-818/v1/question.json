@@ -1,0 +1,99 @@
+{
+  "edition": "2026.35",
+  "posed": "2024-11-05",
+  "question": {
+    "boundary": "Occupancy-measure algorithms requiring poly(|S|) runtime via Dykstra or LP projections over S × A × S polytopes, static-regret bounds, or policy-optimization bounds that assume known path length P_K or lose horizon/switching factors do not settle |S|-free minimax dynamic regret.",
+    "id": "FRL-818",
+    "lead": "In episodic adversarial linear mixture MDPs with unknown transitions, the hybrid occupancy-measure algorithm OOPE matches the exact minimax dynamic regret Θ(d √(H^3 K) + √(HK(H + P̄_K))) without knowing comparator path length P̄_K, yet computes OMD projections over |S|^2 A occupancy coordinates. Achieving this rate in poly(d, H, A, K) time independent of |S| remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mrow><mi mathvariant=\"normal\">D</mi><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">g</mi></mrow><mi>K</mi></msub><mo stretchy=\"false\">(</mo><msubsup><mi>π</mi><mrow><mn>1</mn><mo>:</mo><mi>K</mi></mrow><mi>c</mi></msubsup><mo stretchy=\"false\">)</mo><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">(</mo><mi>d</mi><msqrt><mrow><msup><mi>H</mi><mn>3</mn></msup><mi>K</mi></mrow></msqrt><mo>+</mo><msqrt><mrow><mi>H</mi><mi>K</mi><mo stretchy=\"false\">(</mo><mi>H</mi><mo>+</mo><msub><mover accent=\"true\"><mi>P</mi><mo>ˉ</mo></mover><mi>K</mi></msub><mo stretchy=\"false\">)</mo></mrow></msqrt><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">)</mo><mspace width=\"1em\"/><mtext>in </mtext><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>H</mi><mo separator=\"true\">,</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>K</mi><mo stretchy=\"false\">)</mo><mtext>-time (</mtext><mi mathvariant=\"normal\">∣</mi><mi>S</mi><mi mathvariant=\"normal\">∣</mi><mtext>-free)</mtext><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathrm{DReg}_K(\\pi_{1:K}^c)=\\widetilde{O}\\!\\Bigl(d\\sqrt{H^3 K}+\\sqrt{HK(H+\\bar{P}_K)}\\Bigr)\\quad\\text{in }\\mathrm{poly}(d,H,A,K)\\text{-time (}|S|\\text{-free)}.</annotation></semantics></math>",
+    "meaning": "Does there exist a computationally efficient, |S|-free poly(d, H, A, K)-time algorithm (such as a pure policy-optimization method) that attains the minimax-optimal dynamic regret Õ(d √(H^3 K) + √(HK(H + P̄_K))) without prior knowledge of P̄_K in adversarial linear mixture MDPs with unknown transitions—and what is the tight computationally efficient rate under bandit feedback?",
+    "page": 10,
+    "paper": "lizhaozhoumix",
+    "progress": [
+      {
+        "id": "FRL-818-E1",
+        "note": "Combines occupancy-measure OMD with variance-aware value-targeted regression for horizon-free static regret in adversarial linear mixture MDPs, inheriting poly(|S|) computation from occupancy projections.",
+        "page": 3,
+        "paper": "jiadvhorizon",
+        "where": "Section 1, pp. 1–3, and Section 4"
+      },
+      {
+        "id": "FRL-818-E2",
+        "note": "Develops policy-optimization techniques for adversarial linear MDPs under bandit feedback without matching unknown-path-length dynamic regret in unknown-transition linear mixture MDPs.",
+        "page": 3,
+        "paper": "liuweizimmert",
+        "where": "Section 1, Table 1, pp. 2–3"
+      },
+      {
+        "id": "FRL-818-E3",
+        "note": "Proves minimax-optimal Õ(d √(H^3 K) + √(HK(H + P̄_K))) dynamic regret without knowing P̄_K via OOPE using Dykstra projections in poly(|S|) time, explicitly posing |S|-free poly(d, H, A, K)-time attainment as the chief open question.",
+        "page": 10,
+        "paper": "lizhaozhoumix",
+        "where": "Table 1, p. 2, Section 1, p. 3, Section 4.2.1, p. 8, and Theorems 1–2 and Section 6, p. 10"
+      }
+    ],
+    "related": [
+      "FRL-386",
+      "FRL-615",
+      "FRL-752",
+      "FRL-819",
+      "FRL-820"
+    ],
+    "revision": 1,
+    "setup": "Consider an inhomogeneous episodic B-bounded linear mixture MDP (S, A, H, {P_h}, {r_{k,h}}) with unknown transition parameters θ_h* in ℝ^d satisfying P_h(s' | s, a) = φ(s' | s, a)^T θ_h*, ‖θ_h*‖_2 ≤ B, and adversarial rewards r_{k,h} in [0, 1] under full-information (or bandit) feedback. Against any comparator policy sequence π_{1:K}^c with visitation-weighted path length P̄_K = Σ_{k=2}^K Σ_{h=1}^H E_{s ~ q_{k,h}^{P, π_k^c}}[‖π_{k,h}^c(·|s) − π_{k−1,h}^c(·|s)‖_1], dynamic regret is D-Reg_K(π_{1:K}^c) = Σ_{k=1}^K (V_{k,1}^{π_k^c}(s_{k,1}) − V_{k,1}^{π_k}(s_{k,1})).",
+    "status": "Open question",
+    "tex": "\\mathrm{DReg}_K(\\pi_{1:K}^c)=\\widetilde{O}\\!\\Bigl(d\\sqrt{H^3 K}+\\sqrt{HK(H+\\bar{P}_K)}\\Bigr)\\quad\\text{in }\\mathrm{poly}(d,H,A,K)\\text{-time (}|S|\\text{-free)}.",
+    "title": "Can a state-space-free poly(d, H, A, K)-time algorithm attain minimax-optimal dynamic regret in adversarial linear mixture MDPs with unknown transitions?",
+    "topic": "Exploration",
+    "where": "Table 1, p. 2, Section 1, p. 3, Section 4.2.1, p. 8, and Theorems 1–2 and Section 6, p. 10",
+    "year": 2024
+  },
+  "source_versions": {
+    "jiadvhorizon": "2023-05-15",
+    "liuweizimmert": "2023-10-17",
+    "lizhaozhoumix": "2024-11-05"
+  },
+  "sources": {
+    "jiadvhorizon": {
+      "authors": [
+        "Kaixuan Ji",
+        "Qingyue Zhao",
+        "Jiafan He",
+        "Weitong Zhang",
+        "Quanquan Gu"
+      ],
+      "edition": "ICLR 2024 · arXiv 2305.08359v1",
+      "pages": 34,
+      "sha256": "a7523c7485baae763382625497f4fdb9b8e1fce0132e53d5929a39f7735963b5",
+      "title": "Horizon-free Reinforcement Learning in Adversarial Linear Mixture MDPs",
+      "url": "https://arxiv.org/pdf/2305.08359v1",
+      "year": 2023
+    },
+    "liuweizimmert": {
+      "authors": [
+        "Haolin Liu",
+        "Chen-Yu Wei",
+        "Julian Zimmert"
+      ],
+      "edition": "arXiv 2310.11550v1",
+      "pages": 48,
+      "sha256": "e78c0abd1793857d7e67f054ba9e1b7431de40e29a78d1381b9428ae9673227b",
+      "title": "Towards Optimal Regret in Adversarial Linear MDPs with Bandit Feedback",
+      "url": "https://arxiv.org/pdf/2310.11550v1",
+      "year": 2023
+    },
+    "lizhaozhoumix": {
+      "authors": [
+        "Long-Fei Li",
+        "Peng Zhao",
+        "Zhi-Hua Zhou"
+      ],
+      "edition": "NeurIPS 2024 · arXiv 2411.03107v1",
+      "pages": 20,
+      "sha256": "170e533a8da916884060045d6e076fba8c502beebf1c03ad6dd5ff9ae20c42a5",
+      "title": "Near-Optimal Dynamic Regret for Adversarial Linear Mixture MDPs",
+      "url": "https://arxiv.org/pdf/2411.03107v1",
+      "year": 2024
+    }
+  }
+}

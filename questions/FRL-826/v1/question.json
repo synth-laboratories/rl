@@ -1,0 +1,146 @@
+{
+  "edition": "2026.35",
+  "posed": "2025-08-04",
+  "question": {
+    "boundary": "Unclipped KL-regularized G = 2 or G → ∞ fixed-point derivations, variance-order-only comparisons without optimization lower bounds, or local-overlap ratio-only asynchronous upper bounds do not establish the sharp minimax (T, G, B, τ) frontier or clipped KL-free global convergence of GRPO.",
+    "id": "FRL-826",
+    "lead": "Trajectory-level importance correction (TIC-GRPO) improves synchronous GRPO stationarity bounds by √T over token-level GRPO, while group-mass capping (GMC-GRPO) achieves an N^(−4/5) G^(−2/5) τ_4^(1/5) asynchronous staleness rate. Yet minimax optimization lower bounds in (T, G, B, τ), sharp GSPO versus TIC-GRPO bias–variance comparisons, and global convergence of clipped finite-G KL-free GRPO remain open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mi mathvariant=\"normal\">G</mi><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">O</mi></mrow></munder><mfrac><mn>1</mn><mrow><mi>N</mi><mi>K</mi></mrow></mfrac><munder><mo>∑</mo><mrow><mi>n</mi><mo separator=\"true\">,</mo><mi>k</mi></mrow></munder><mi mathvariant=\"double-struck\">E</mi><mi mathvariant=\"normal\">∥</mi><mi mathvariant=\"normal\">∇</mi><mi>J</mi><mo stretchy=\"false\">(</mo><msub><mi>θ</mi><mrow><mi>n</mi><mo separator=\"true\">,</mo><mi>k</mi></mrow></msub><mo stretchy=\"false\">)</mo><msup><mi mathvariant=\"normal\">∥</mi><mn>2</mn></msup><mo>≍</mo><mi mathvariant=\"normal\">Θ</mi><mtext> ⁣</mtext><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">(</mo><mfrac><msup><mi>T</mi><mi>α</mi></msup><mi>N</mi></mfrac><mo>+</mo><msup><mi>T</mi><mi>β</mi></msup><msqrt><mfrac><mrow><msup><mi>B</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><msup><mi>G</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><mi>N</mi></mfrac></msqrt><mo>+</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">(</mo><mfrac><msub><mi>τ</mi><mn>4</mn></msub><mrow><msup><mi>G</mi><mn>2</mn></msup><msup><mi>ε</mi><mn>2</mn></msup><msup><mi>N</mi><mn>4</mn></msup></mrow></mfrac><msup><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">)</mo><mi>γ</mi></msup><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\min_{\\mathrm{GRPO}}\\frac{1}{NK}\\sum_{n,k}\\mathbb{E}\\|\\nabla J(\\theta_{n,k})\\|^2\\asymp\\Theta\\!\\Bigl(\\frac{T^\\alpha}{N}+T^\\beta\\sqrt{\\frac{B^{-1}+G^{-1}}{N}}+\\Bigl(\\frac{\\tau_4}{G^2\\varepsilon^2 N^4}\\Bigr)^\\gamma\\Bigr).</annotation></semantics></math>",
+    "meaning": "Under a fixed rollout budget M = NBG, what are the minimax-optimal exponents in horizon T, batch size B, group size G, and asynchronous delay τ_4 for critic-free group-relative RLVR (including non-ratio weighting rules)? How does length-geometric sequence weighting (GSPO) trade bias against variance relative to unbiased trajectory weighting (TIC-GRPO), and how do finite-G standard-deviation whitening, ratio clipping, and zero KL regularization (β_KL = 0) alter GRPO's fixed points and global convergence rate?",
+    "page": 9,
+    "paper": "pangticgrpo",
+    "progress": [
+      {
+        "id": "FRL-826-E1",
+        "note": "Derives exact GRPO stationary fixed-point equations in the unclipped G = 2 and G → ∞ limits, revealing non-logarithmic preference pooling and an effective policy-dependent KL weight β σ(π_θ).",
+        "page": 10,
+        "paper": "vojnovicgrpo",
+        "where": "Section 2.3, pp. 10–11"
+      },
+      {
+        "id": "FRL-826-E2",
+        "note": "Proves that unclipped KL-regularized GRPO induces an adaptive weighted contrastive loss with monotonic success-probability amplification, without covering clipping, finite-G bias, or β_KL = 0.",
+        "page": 6,
+        "paper": "mrouehgrpo",
+        "where": "Sections 2–5, pp. 2–11"
+      },
+      {
+        "id": "FRL-826-E3",
+        "note": "Introduces length-geometric sequence importance ratios (GSPO) to stabilize long-horizon and MoE training empirically, without a sharp bias–variance convergence comparison against full-trajectory ratios.",
+        "page": 3,
+        "paper": "zhenggspo",
+        "where": "Section 2–3, pp. 2–4"
+      },
+      {
+        "id": "FRL-826-E4",
+        "note": "Proves O(T/N + T √((B^(−1) + G^(−1))/N)) stationarity for TIC-GRPO versus T^(3/2) for token-level GRPO2 and exposes original GRPO's unattenuated length-variance bias, noting the lack of minimax optimization lower bounds and std-whitening analysis.",
+        "page": 9,
+        "paper": "pangticgrpo",
+        "where": "Theorems 5.1–5.2 and Sections 5.1–5.2, pp. 9–10"
+      },
+      {
+        "id": "FRL-826-E5",
+        "note": "Proves asynchronous GMC-GRPO converges with staleness rate (τ_4 / (G^2 ε^2 N^4))^(1/5) under local overlap, explicitly leaving optimal delay-tolerant weighting rules beyond ratio estimators and minimax staleness lower bounds open.",
+        "page": 9,
+        "paper": "hegmcgrpo",
+        "where": "Theorem 1 and Corollary 2, pp. 6–7, and Section 6, p. 9"
+      }
+    ],
+    "related": [
+      "FRL-270",
+      "FRL-753",
+      "FRL-825",
+      "FRL-827"
+    ],
+    "revision": 1,
+    "setup": "For prompt x ~ p, GRPO draws a group of G ≥ 2 responses y^(1), …, y^(G) ~ π_{θ_old}(·|x) of horizon up to T with verifiable rewards r_i in [0, R], computes group-relative advantages A_i = (r_i − r̄_G)/(σ̂_G + ε_std), and performs K updates using token ratios ρ_{i,t}(θ), full-trajectory ratios ρ_i(θ) = ∏_t ρ_{i,t}(θ) (TIC-GRPO), geometric length-normalized ratios ρ_i(θ)^(1/|y^(i)|) (GSPO), or group-mass-capped ratios ρ_i(θ)/max{1, ρ̄_G/(1 + ε)} (GMC-GRPO) under asynchronous rollout delay τ_n with fourth moment τ_4.",
+    "status": "Open question",
+    "tex": "\\min_{\\mathrm{GRPO}}\\frac{1}{NK}\\sum_{n,k}\\mathbb{E}\\|\\nabla J(\\theta_{n,k})\\|^2\\asymp\\Theta\\!\\Bigl(\\frac{T^\\alpha}{N}+T^\\beta\\sqrt{\\frac{B^{-1}+G^{-1}}{N}}+\\Bigl(\\frac{\\tau_4}{G^2\\varepsilon^2 N^4}\\Bigr)^\\gamma\\Bigr).",
+    "title": "What is the minimax horizon–group-size–staleness frontier for synchronous and asynchronous GRPO under trajectory versus token importance correction and finite-G normalization bias?",
+    "topic": "Optimization",
+    "where": "Theorems 5.1–5.2 and Sections 5.1–5.2, pp. 9–10",
+    "year": 2025
+  },
+  "source_versions": {
+    "hegmcgrpo": "2026-10-01",
+    "mrouehgrpo": "2025-10-20",
+    "pangticgrpo": "2026-11-01",
+    "vojnovicgrpo": "2025-03-13",
+    "zhenggspo": "2025-07-28"
+  },
+  "sources": {
+    "hegmcgrpo": {
+      "authors": [
+        "Qijia He",
+        "Ruinan Jin",
+        "Jun Luo",
+        "Shaofeng Zou",
+        "Yingbin Liang"
+      ],
+      "edition": "arXiv 2610.01896v1",
+      "pages": 40,
+      "sha256": "50a90dc6ef8f16322994d228b02b8d7b261472d2100585f9fe9b3577b88697c5",
+      "title": "Asynchronous LLM Post-Training: Group-Mass Capping and Convergence Analysis",
+      "url": "https://arxiv.org/pdf/2610.01896v1",
+      "year": 2026
+    },
+    "mrouehgrpo": {
+      "authors": [
+        "Youssef Mroueh"
+      ],
+      "edition": "arXiv 2503.06639v4",
+      "pages": 23,
+      "sha256": "d830077320a3bdf53532b90f2dceeaf0f2c17912250cd2d00ea8aeb2adc6a0c6",
+      "title": "Reinforcement Learning with Verifiable Rewards: GRPO's Effective Loss, Dynamics, and Success Amplification",
+      "url": "https://arxiv.org/pdf/2503.06639v4",
+      "year": 2025
+    },
+    "pangticgrpo": {
+      "authors": [
+        "Lei Pang",
+        "Jun Luo",
+        "Ruinan Jin"
+      ],
+      "edition": "NeurIPS 2026 · arXiv 2508.02833v8",
+      "pages": 29,
+      "sha256": "3bacab175304eb49ac3296834e6a665e19fb6a6a40ab78a0998739d79deaa49e",
+      "title": "TIC-GRPO: Provable and Efficient Optimization for Reinforcement Learning from Human Feedback",
+      "url": "https://arxiv.org/pdf/2508.02833v8",
+      "year": 2026
+    },
+    "vojnovicgrpo": {
+      "authors": [
+        "Milan Vojnovic",
+        "Se-Young Yun"
+      ],
+      "edition": "arXiv 2502.18548v3",
+      "pages": 19,
+      "sha256": "3de311c308fa670d659fa5721b051b768f727dbc6a1cc7edc0bfb713ce648e46",
+      "title": "What is the Alignment Objective of GRPO?",
+      "url": "https://arxiv.org/pdf/2502.18548v3",
+      "year": 2025
+    },
+    "zhenggspo": {
+      "authors": [
+        "Chujie Zheng",
+        "Shixuan Liu",
+        "Mingze Li",
+        "Xiong-Hui Chen",
+        "Bowen Yu",
+        "Chang Gao",
+        "Kai Dang",
+        "Yuqiong Liu",
+        "Rui Men",
+        "An Yang",
+        "Jingren Zhou",
+        "Junyang Lin"
+      ],
+      "edition": "arXiv 2507.18071v2",
+      "pages": 7,
+      "sha256": "b7b410b168894d8852289ca457b7bc11106ca4df3c06d3aff5a1c2838477167e",
+      "title": "Group Sequence Policy Optimization",
+      "url": "https://arxiv.org/pdf/2507.18071v2",
+      "year": 2025
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "edition": "2026.35",
+  "posed": "2022-03-04",
+  "question": {
+    "boundary": "Two-timescale O(ε^(−2.5)) actor-critic bounds, tail-averaged small-gain proofs without an explicit Lyapunov decay functional, or global Õ(ε^(−2)) PG bounds relying on uniform Fisher non-degeneracy F(θ) ⪰ μ_F I and Hessian-vector products do not settle either part of this question.",
+    "id": "FRL-823",
+    "lead": "Olshevsky and Gharesifard establish O(μ^(−2) ε^(−2)) stationarity for single-timescale actor-critic via a windowed small-gain argument and conjecture that an explicit pointwise Lyapunov function attains the same O(μ^(−1)/√t) rate. In parallel, Õ(ε^(−2)) global sample complexity for single-loop stochastic PG still requires both Hessian-vector products and uniform Fisher non-degeneracy that fails on softmax and neural policies.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><msub><mi mathvariant=\"script\">V</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi mathvariant=\"script\">V</mi><mi>t</mi></msub><mo stretchy=\"false\">]</mo><mo>≤</mo><mo>−</mo><msub><mi>c</mi><mn>1</mn></msub><msub><mi>β</mi><mi>t</mi></msub><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi mathvariant=\"normal\">∥</mi><mi mathvariant=\"normal\">∇</mi><mi>J</mi><mo stretchy=\"false\">(</mo><msub><mi>θ</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><msup><mi mathvariant=\"normal\">∥</mi><mn>2</mn></msup><mo>+</mo><mi>μ</mi><mi mathvariant=\"normal\">∥</mi><msub><mi>ω</mi><mi>t</mi></msub><mo>−</mo><msub><mi>ω</mi><msub><mi>θ</mi><mi>t</mi></msub></msub><msup><mi mathvariant=\"normal\">∥</mi><mn>2</mn></msup><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo>+</mo><msub><mi>c</mi><mn>2</mn></msub><msubsup><mi>β</mi><mi>t</mi><mn>2</mn></msubsup><mo>+</mo><msub><mi>c</mi><mn>3</mn></msub><msub><mi>β</mi><mi>t</mi></msub><msup><mi>δ</mi><mn>2</mn></msup><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><msup><mi>ε</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup><mo stretchy=\"false\">)</mo><mtext> without FND</mtext><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathbb{E}[\\mathcal{V}_{t+1}-\\mathcal{V}_t]\\le -c_1\\beta_t\\bigl(\\|\\nabla J(\\theta_t)\\|^2+\\mu\\|\\omega_t-\\omega_{\\theta_t}\\|^2\\bigr)+c_2\\beta_t^2+c_3\\beta_t\\delta^2,\\quad \\widetilde{O}(\\varepsilon^{-2})\\ \\text{without FND}.</annotation></semantics></math>",
+    "meaning": "First (Olshevsky–Gharesifard Conjecture), does there exist an explicit discrete-time Lyapunov function V_t(θ_t, ω_t) for single-timescale actor-critic certifying anytime O(μ^(−1)/√t + δ) convergence without tail-windowed small-gain bounds or artificial critic buffers? Second, can a purely first-order single-loop stochastic PG or AC algorithm achieve Õ(ε^(−2)) global sample complexity without Hessian-vector products and without uniform Fisher non-degeneracy F(θ) ⪰ μ_F I?",
+    "page": 25,
+    "paper": "olshevskysmallgain",
+    "progress": [
+      {
+        "id": "FRL-823-E1",
+        "note": "Establishes global optimality benchmarks for policy gradient methods and highlights how Fisher matrices of softmax and neural policies degenerate near deterministic optimal policies.",
+        "page": 14,
+        "paper": "agarwalpolicytheory",
+        "where": "Section 4–5, pp. 14–22"
+      },
+      {
+        "id": "FRL-823-E2",
+        "note": "Proves O(μ^(−2) ε^(−2)) sample complexity for single-timescale linear-critic AC via a nonlinear small-gain theorem over tail windows [T/2, T − 1] and explicitly conjectures an explicit Lyapunov function.",
+        "page": 25,
+        "paper": "olshevskysmallgain",
+        "where": "Theorem 4.1, p. 8, and Remark 5.18, p. 25"
+      },
+      {
+        "id": "FRL-823-E3",
+        "note": "Achieves Õ(ε^(−2.5)) first-order (N-PG-IGT) and Õ(ε^(−2)) Hessian-aided (N-HARPG) global sample complexity under uniform Fisher non-degeneracy, explicitly leaving relaxation of uniform FND and bounded score/Hessian regularity open.",
+        "page": 8,
+        "paper": "fatkhullinfnd",
+        "where": "Theorems 1–2, Section 5–6, p. 8, and Appendix B, p. 18"
+      }
+    ],
+    "related": [
+      "FRL-197",
+      "FRL-445",
+      "FRL-817",
+      "FRL-821",
+      "FRL-822"
+    ],
+    "revision": 1,
+    "setup": "Consider single-timescale Actor-Critic with linear critic Q_ω(s,a) = φ(s,a)^T ω and smooth actor π_θ performing one critic TD step and one actor PG step at proportional step sizes α_t ≍ β_t ≍ t^(−1/2) under critic exploration condition sup_θ λ_max((A_θ + A_θ^T)/2) ≤ −μ/2 strictly negative and approximation error δ. Separately, consider single-loop stochastic PG/AC aiming for ε-global optimality on smooth policies whose Fisher information matrix F(θ) can become singular (λ_min(F(θ)) → 0) near deterministic optima.",
+    "status": "Conjecture",
+    "tex": "\\mathbb{E}[\\mathcal{V}_{t+1}-\\mathcal{V}_t]\\le -c_1\\beta_t\\bigl(\\|\\nabla J(\\theta_t)\\|^2+\\mu\\|\\omega_t-\\omega_{\\theta_t}\\|^2\\bigr)+c_2\\beta_t^2+c_3\\beta_t\\delta^2,\\quad \\widetilde{O}(\\varepsilon^{-2})\\ \\text{without FND}.",
+    "title": "Does single-timescale Actor-Critic admit an explicit O(μ^(−1)/√t) discrete-time Lyapunov function, and can first-order single-loop PG achieve Õ(ε^(−2)) global sample complexity without uniform Fisher non-degeneracy?",
+    "topic": "Optimization",
+    "where": "Theorem 4.1, p. 8, and Remark 5.18, p. 25",
+    "year": 2022
+  },
+  "source_versions": {
+    "agarwalpolicytheory": "2021-02",
+    "fatkhullinfnd": "2023-11-08",
+    "olshevskysmallgain": "2023-05-25"
+  },
+  "sources": {
+    "agarwalpolicytheory": {
+      "authors": [
+        "Alekh Agarwal",
+        "Sham M. Kakade",
+        "Jason D. Lee",
+        "Gaurav Mahajan"
+      ],
+      "edition": "JMLR 22(98)",
+      "pages": 76,
+      "sha256": "4200e3b5cc1f0849dab3cc50883d3ed98e24a8388a4b8852c0579be48bc458db",
+      "title": "On the Theory of Policy Gradient Methods: Optimality, Approximation, and Distribution Shift",
+      "url": "https://jmlr.org/papers/volume22/19-736/19-736.pdf",
+      "year": 2021
+    },
+    "fatkhullinfnd": {
+      "authors": [
+        "Ilyas Fatkhullin",
+        "Anas Barakat",
+        "Anastasia Kireeva",
+        "Niao He"
+      ],
+      "edition": "ICML 2023 · arXiv 2302.01734v2",
+      "pages": 43,
+      "sha256": "f1155e9f781ecb772bdb473ad33eedbfda830d97d88cbb33c6145da8e5238161",
+      "title": "Stochastic Policy Gradient Methods: Improved Sample Complexity for Fisher-non-degenerate Policies",
+      "url": "https://arxiv.org/pdf/2302.01734v2",
+      "year": 2023
+    },
+    "olshevskysmallgain": {
+      "authors": [
+        "Alex Olshevsky",
+        "Bahman Gharesifard"
+      ],
+      "edition": "SIAM J. Control Optim. 2023 · arXiv 2203.02591v4",
+      "pages": 27,
+      "sha256": "1d0faa570204fe30b8c397d0f347c6387b263be65a777d1b43833330d9800ca2",
+      "title": "A Small-Gain Analysis of Single Timescale Actor Critic",
+      "url": "https://arxiv.org/pdf/2203.02591v4",
+      "year": 2023
+    }
+  }
+}

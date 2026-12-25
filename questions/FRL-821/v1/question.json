@@ -1,0 +1,95 @@
+{
+  "edition": "2026.35",
+  "posed": "2022-01-19",
+  "question": {
+    "boundary": "Equivalence of proximal-PL and KL-1/2 (Karimi et al.), discounted tabular weak gradient-mapping bounds, or qualitative stationary-point global optimality in finite-horizon MDPs without quantitative dominance constants do not settle Xiao's conjecture or quantitative finite-horizon gradient dominance.",
+    "id": "FRL-821",
+    "lead": "In composite non-convex optimization arising from direct-parameterization policy gradients, Karimi–Nutini–Schmidt's proximal-PL condition and Xiao's strong gradient-mapping domination take alternating pairs in a four-term interlacing chain, so neither implication is immediate. Xiao conjectures that the two conditions imply each other, while Bhandari and Russo leave quantitative finite-horizon gradient dominance open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mstyle displaystyle=\"false\" scriptlevel=\"0\"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msub><mi mathvariant=\"script\">D</mi><mi>L</mi></msub><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>≥</mo><msub><mi>μ</mi><mrow><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">L</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>−</mo><msup><mi>F</mi><mo>∗</mo></msup><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo>⟺</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mstyle displaystyle=\"false\" scriptlevel=\"0\"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi mathvariant=\"normal\">∥</mi><msub><mi>G</mi><mi>L</mi></msub><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><msubsup><mi mathvariant=\"normal\">∥</mi><mn>2</mn><mn>2</mn></msubsup><mo>≥</mo><msub><mi>μ</mi><mrow><mi mathvariant=\"normal\">G</mi><mi mathvariant=\"normal\">M</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>F</mi><mo stretchy=\"false\">(</mo><msup><mi>x</mi><mo>+</mo></msup><mo stretchy=\"false\">)</mo><mo>−</mo><msup><mi>F</mi><mo>∗</mo></msup><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\bigl(\\tfrac{1}{2}\\mathcal{D}_L(x)\\ge\\mu_{\\mathrm{PL}}(F(x)-F^*)\\bigr)\\Longleftrightarrow\\bigl(\\tfrac{1}{2}\\|G_L(x)\\|_2^2\\ge\\mu_{\\mathrm{GM}}(F(x^+)-F^*)\\bigr).</annotation></semantics></math>",
+    "meaning": "For general L-smooth f and proper closed convex Ψ, are proximal-PL (equivalently KL with exponent 1/2) and Xiao's strong gradient-mapping domination (1/2)‖G_L(x)‖_2^2 ≥ μ_GM (F(x^+) − F*) mutually equivalent up to constants depending on L, or does a composite non-convex function separate them? In parallel, what quantitative finite-horizon variational gradient-dominance inequality governs non-stationary policy classes Π = Π_0 × ⋯ × Π_{H−1}?",
+    "page": 32,
+    "paper": "xiaopgrates",
+    "progress": [
+      {
+        "id": "FRL-821-E1",
+        "note": "Establishes variational gradient dominance for tabular infinite-horizon discounted MDPs, showing how performance-difference bounds replace convexity in policy gradient analysis.",
+        "page": 14,
+        "paper": "agarwalpolicytheory",
+        "where": "Lemma 4.1, p. 14"
+      },
+      {
+        "id": "FRL-821-E2",
+        "note": "Introduces weak and strong gradient-mapping domination for projected PG and PMD, proves linear convergence under strong domination, and explicitly conjectures mutual equivalence with proximal-PL.",
+        "page": 32,
+        "paper": "xiaopgrates",
+        "where": "Theorem 8, Definition 16, Section 6, p. 30, and Appendix A.2, pp. 31–32"
+      },
+      {
+        "id": "FRL-821-E3",
+        "note": "Proves that all stationary points are globally optimal in finite-horizon MDPs under policy completeness while explicitly leaving a quantitative finite-horizon gradient-dominance condition for future work.",
+        "page": 18,
+        "paper": "bhandarirusso",
+        "where": "Section 4, Theorem 3, p. 18"
+      }
+    ],
+    "related": [
+      "FRL-005",
+      "FRL-049",
+      "FRL-217",
+      "FRL-822",
+      "FRL-823"
+    ],
+    "revision": 1,
+    "setup": "Consider min_x F(x) = f(x) + Ψ(x) with L-smooth non-convex f and proper closed convex Ψ (such as the policy-simplex indicator in direct-parameterization PG and PMD). Define x^+ = argmin_y {⟨∇f(x), y − x⟩ + (L/2)‖y − x‖_2^2 + Ψ(y)}, gradient mapping G_L(x) = L(x − x^+), and proximal-PL functional D_L(x) = −2L min_y {⟨∇f(x), y − x⟩ + (L/2)‖y − x‖_2^2 + Ψ(y) − Ψ(x)}. They satisfy the interlacing chain (1/2) D_L(x) ≥ (1/2)‖G_L(x)‖_2^2 and F(x) − F* ≥ F(x^+) − F*. In horizon-H MDPs with non-stationary policies π = (π_0, …, π_{H−1}), policy completeness rules out spurious stationary points without giving a quantitative dominance inequality.",
+    "status": "Conjecture",
+    "tex": "\\bigl(\\tfrac{1}{2}\\mathcal{D}_L(x)\\ge\\mu_{\\mathrm{PL}}(F(x)-F^*)\\bigr)\\Longleftrightarrow\\bigl(\\tfrac{1}{2}\\|G_L(x)\\|_2^2\\ge\\mu_{\\mathrm{GM}}(F(x^+)-F^*)\\bigr).",
+    "title": "Are Xiao's strong gradient-mapping domination and the proximal Polyak–Łojasiewicz condition mutually equivalent, and what quantitative gradient dominance holds in finite-horizon MDPs?",
+    "topic": "Optimization",
+    "where": "Section 6, p. 30, and Appendix A.2, Definition 16 and Equations (75)–(77), pp. 31–32",
+    "year": 2022
+  },
+  "source_versions": {
+    "agarwalpolicytheory": "2021-02",
+    "bhandarirusso": "2022-06-20",
+    "xiaopgrates": "2022-03-06"
+  },
+  "sources": {
+    "agarwalpolicytheory": {
+      "authors": [
+        "Alekh Agarwal",
+        "Sham M. Kakade",
+        "Jason D. Lee",
+        "Gaurav Mahajan"
+      ],
+      "edition": "JMLR 22(98)",
+      "pages": 76,
+      "sha256": "4200e3b5cc1f0849dab3cc50883d3ed98e24a8388a4b8852c0579be48bc458db",
+      "title": "On the Theory of Policy Gradient Methods: Optimality, Approximation, and Distribution Shift",
+      "url": "https://jmlr.org/papers/volume22/19-736/19-736.pdf",
+      "year": 2021
+    },
+    "bhandarirusso": {
+      "authors": [
+        "Jalaj Bhandari",
+        "Daniel Russo"
+      ],
+      "edition": "Operations Research 2024 · arXiv 1906.01786v3",
+      "pages": 53,
+      "sha256": "ce145b376fece8528a64fc91ab2e00cbc479a6fa5237483f5d0352ec105d7756",
+      "title": "Global Optimality Guarantees For Policy Gradient Methods",
+      "url": "https://arxiv.org/pdf/1906.01786v3",
+      "year": 2022
+    },
+    "xiaopgrates": {
+      "authors": [
+        "Lin Xiao"
+      ],
+      "edition": "JMLR 2022 · arXiv 2201.07443v2",
+      "pages": 36,
+      "sha256": "e5377f6be2f84fd6cb10f369588ba2c42470378807164d9232f9c5024c885c88",
+      "title": "On the Convergence Rates of Policy Gradient Methods",
+      "url": "https://arxiv.org/pdf/2201.07443v2",
+      "year": 2022
+    }
+  }
+}

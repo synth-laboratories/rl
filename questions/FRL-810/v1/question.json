@@ -1,0 +1,100 @@
+{
+  "edition": "2026.35",
+  "posed": "2026-06-29",
+  "question": {
+    "boundary": "Linear (r = 1) convex-POCS analyses, infinite-width lazy NTK linearizations, single-task stationary homogeneous max-margin theorems, or abstract (G, β) local convergence guarantees that degrade exponentially with depth L do not characterize architecture-dependent regularity moduli or non-smooth ReLU basins.",
+    "id": "FRL-810",
+    "lead": "Weakly-regularized continual learning in r-homogeneous deep networks Γ-converges to sequential projections onto nonconvex task margin sets, where global convergence fails even for four parameters while generic smoothness bounds yield local convergence radii and rates that decay exponentially with depth. Determining how concrete architectures govern these regularity moduli and prevent subspace trapping remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>m</mi></munder><msub><mi>F</mi><mi>m</mi></msub><mo stretchy=\"false\">(</mo><msub><mover accent=\"true\"><mi mathvariant=\"normal\">Θ</mi><mo>ˉ</mo></mover><mi>k</mi></msub><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo><mo>≤</mo><mi>G</mi><mi>exp</mi><mo>⁡</mo><mtext> ⁣</mtext><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">(</mo><mo>−</mo><mfrac><mrow><mi>k</mi><msup><mi>r</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn><mi>M</mi><msup><mi>G</mi><mn>2</mn></msup><mi mathvariant=\"normal\">∥</mi><msup><mi mathvariant=\"normal\">Θ</mi><mo>∗</mo></msup><msup><mi mathvariant=\"normal\">∥</mi><mn>2</mn></msup></mrow></mfrac><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">)</mo><mi>d</mi><mo stretchy=\"false\">(</mo><msub><mover accent=\"true\"><mi mathvariant=\"normal\">Θ</mi><mo>ˉ</mo></mover><mn>0</mn></msub><mo separator=\"true\">,</mo><msup><mi>C</mi><mo>∗</mo></msup><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi>δ</mi><mo>=</mo><mfrac><mrow><mi>ε</mi><mi>r</mi></mrow><mrow><mi>β</mi><mi mathvariant=\"normal\">∥</mi><msup><mi mathvariant=\"normal\">Θ</mi><mo>∗</mo></msup><mi mathvariant=\"normal\">∥</mi></mrow></mfrac><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathbb{E}[\\max_{m}F_m(\\bar{\\Theta}_k)]\\le G\\exp\\!\\Bigl(-\\frac{k r^2}{4 M G^2\\|\\Theta^*\\|^2}\\Bigr)d(\\bar{\\Theta}_0,C^*),\\qquad \\delta=\\frac{\\varepsilon r}{\\beta\\|\\Theta^*\\|}.</annotation></semantics></math>",
+    "meaning": "For concrete deep homogeneous architectures A (varying width, residual connections, normalization, and smooth versus non-smooth ReLU activations), what are the sharp prox-regularity and linear-regularity moduli (ε(A), δ(A), κ(A)) of the nonconvex task margin sets C_m(A)? Under what overparameterization or architectural conditions strictly beyond the lazy NTK linearization do sequential margin projections avoid trapped subspaces and achieve polynomial-in-depth contraction rates and non-vanishing basins of attraction?",
+    "page": 12,
+    "paper": "schlisermandeepcl",
+    "progress": [
+      {
+        "id": "FRL-810-E1",
+        "note": "Establishes the linear-model (r = 1) reduction of weakly-regularized continual classification to convex POCS with global linear and universal convergence rates under cyclic and random orderings.",
+        "page": 7,
+        "paper": "evronlinclass",
+        "where": "Theorems 3.1, 4.12 and 4.15, pp. 3–7"
+      },
+      {
+        "id": "FRL-810-E2",
+        "note": "Shows that even two-layer nonlinear convolutional representations exhibit fundamental proper continual-learning obstructions absent in linear feature extraction.",
+        "page": 5,
+        "paper": "pengristeski",
+        "where": "Theorem 2.12, p. 5, and Section 5, pp. 11–12"
+      },
+      {
+        "id": "FRL-810-E3",
+        "note": "Proves Γ-convergence to nonconvex margin projections for arbitrary-depth homogeneous DNNs, constructs a 4-parameter global failure counterexample, and proves generic (G, β)-dependent local linear rates, explicitly leaving architecture-specific moduli and depth effects open.",
+        "page": 12,
+        "paper": "schlisermandeepcl",
+        "where": "Theorems 1, 5, 6 and 15, pp. 5–12, and Section 5, p. 12"
+      }
+    ],
+    "related": [
+      "FRL-809",
+      "FRL-811",
+      "FRL-814",
+      "FRL-831"
+    ],
+    "revision": 1,
+    "setup": "Let f(·; Θ) : X → ℝ be an r-positively-homogeneous deep network (f(x; cΘ) = c^r f(x; Θ) for all c strictly positive) that is G-Lipschitz and β-smooth in Θ in ℝ^p. Given M jointly separable binary tasks {(X^(m), y^(m))}, define the nonconvex task margin sets C_m = {Θ̄ in ℝ^p : y_i^(m) f(x_i^(m); Θ̄) ≥ 1 for all i} with nonempty intersection C* = ⋂_m C_m. As weak regularization λ vanishes, continual iterates converge in direction to sequential nonconvex projections Θ̄_t in Π_{C_{τ(t)}}(Θ̄_{t−1}). Under (ε, δ)-prox-regularity of each C_m and κ-linear regularity of {C_m} on B_{δ/2}(Θ*), generic bounds give δ = εr/(β‖Θ*‖) and contraction exponent proportional to r^2/(G^2‖Θ*‖^2), both degrading exponentially in depth L.",
+    "status": "Open question",
+    "tex": "\\mathbb{E}[\\max_{m}F_m(\\bar{\\Theta}_k)]\\le G\\exp\\!\\Bigl(-\\frac{k r^2}{4 M G^2\\|\\Theta^*\\|^2}\\Bigr)d(\\bar{\\Theta}_0,C^*),\\qquad \\delta=\\frac{\\varepsilon r}{\\beta\\|\\Theta^*\\|}.",
+    "title": "How do deep network architectures determine the regularity moduli and non-exponential-in-depth convergence basins of continual learning in homogeneous DNNs?",
+    "topic": "Optimization",
+    "where": "Theorems 1, 5, 6 and 15, pp. 5–12, and Section 5, Discussion, p. 12",
+    "year": 2026
+  },
+  "source_versions": {
+    "evronlinclass": "2023-06-06",
+    "pengristeski": "2022-03-27",
+    "schlisermandeepcl": "2026-06-29"
+  },
+  "sources": {
+    "evronlinclass": {
+      "authors": [
+        "Itay Evron",
+        "Edward Moroshko",
+        "Gon Buzaglo",
+        "Maroun Khriesh",
+        "Badea Marjieh",
+        "Nathan Srebro",
+        "Daniel Soudry"
+      ],
+      "edition": "ICML 2023 · arXiv 2306.03534v1",
+      "pages": 45,
+      "sha256": "43e4c109ade7ebe2f957e91c7bb9355836b6f2011210341890b6389059082b6f",
+      "title": "Continual Learning in Linear Classification on Separable Data",
+      "url": "https://arxiv.org/pdf/2306.03534v1",
+      "year": 2023
+    },
+    "pengristeski": {
+      "authors": [
+        "Binghui Peng",
+        "Andrej Risteski"
+      ],
+      "edition": "NeurIPS 2022 · arXiv 2203.14383v1",
+      "pages": 26,
+      "sha256": "261e2cf4df71cd917a5953e397092ee1e0120264771fe659b9d40094a98841d4",
+      "title": "Continual learning: a feature extraction formalization, an efficient algorithm, and fundamental obstructions",
+      "url": "https://arxiv.org/pdf/2203.14383v1",
+      "year": 2022
+    },
+    "schlisermandeepcl": {
+      "authors": [
+        "Matan Schliserman",
+        "Gon Buzaglo",
+        "Itay Evron",
+        "Daniel Soudry"
+      ],
+      "edition": "COLT 2026 · arXiv 2606.30559v1",
+      "pages": 42,
+      "sha256": "a31e20415fe1b7537e7960375b0685893a92a51f3c7066a67827b86b8bae554c",
+      "title": "Convergence of Continual Learning in Homogeneous Deep Networks",
+      "url": "https://arxiv.org/pdf/2606.30559v1",
+      "year": 2026
+    }
+  }
+}

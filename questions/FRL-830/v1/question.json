@@ -1,0 +1,100 @@
+{
+  "edition": "2026.35",
+  "posed": "2021-09-29",
+  "question": {
+    "boundary": "V-independent noise models where f^std(TV) is trivially a γ-contraction in ℓ_∞, tabular unclipped Double Q-learning sample-complexity bounds, or heuristic bounding modifications do not resolve standard Q-learning fixed-point multiplicity under realistic value-dependent errors or finite-time convergence of correlated Clipped Double Q-learning.",
+    "id": "FRL-830",
+    "lead": "Double Q-learning and Clipped Double Q-learning (used in TD3 and SAC) can harbor multiple non-optimal approximate fixed points because their expected backup sensitivity ∂f_s/∂x_i can exceed 1. Standard Q-learning's single-maximum backup always has derivatives in [0, 1], leaving open whether overestimation bias can still induce multiple fixed points under value-dependent or correlated approximation errors, and leaving finite-time rates for correlated Clipped Double Q-learning open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>V</mi><mo stretchy=\"false\">(</mo><mi>s</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msub><mi mathvariant=\"double-struck\">E</mi><mi>e</mi></msub><mtext> ⁣</mtext><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">[</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>a</mi><mo>∈</mo><mi mathvariant=\"script\">A</mi></mrow></munder><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi>R</mi><mo stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mo>+</mo><mi>γ</mi><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><mi>V</mi><mo stretchy=\"false\">(</mo><msup><mi>s</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo><mo>+</mo><mi>e</mi><mo stretchy=\"false\">(</mo><mi>s</mi><mo separator=\"true\">,</mo><mi>a</mi><mo separator=\"true\">;</mo><mi>V</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">]</mo><mtext> unique</mtext><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">e</mi></mrow><mo stretchy=\"false\">(</mo><mtext>correlated Clipped Double Q</mtext><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">V(s)=\\mathbb{E}_e\\!\\Bigl[\\max_{a\\in\\mathcal{A}}\\bigl(R(s,a)+\\gamma\\mathbb{E}[V(s&#x27;)]+e(s,a;V)\\bigr)\\Bigr]\\ \\text{unique},\\qquad \\mathrm{Rate}(\\text{correlated Clipped Double Q}).</annotation></semantics></math>",
+    "meaning": "First (Ren et al.'s Open Question), does standard Q-learning with overestimation bias always possess a unique approximate fixed point across all finite MDPs and realistic approximation-error laws e(s, a; V) (including state-coupled or value-dependent errors where the Jacobian loses non-expansiveness), or can overestimation induce multiple suboptimal fixed points? Second, what is the sharp finite-time sample complexity and bias-control trade-off of Clipped Double Q-learning with shared-buffer correlated dual critics?",
+    "page": 5,
+    "paper": "rendoubleq",
+    "progress": [
+      {
+        "id": "FRL-830-E1",
+        "note": "Proves the first finite-time sample-complexity bounds for tabular synchronous and asynchronous Double Q-learning, without analyzing Clipped Double Q-learning under correlated dual critics.",
+        "page": 9,
+        "paper": "xiongdoubleq",
+        "where": "Section 3, pp. 5–8, and Section 4, p. 9"
+      },
+      {
+        "id": "FRL-830-E2",
+        "note": "Proves existence of multiple non-optimal approximate fixed points in Double and Clipped Double Q-learning, shows Proposition 2 never fires for standard Q-learning, and explicitly poses whether standard Q-learning with overestimation bias can have multiple fixed points.",
+        "page": 5,
+        "paper": "rendoubleq",
+        "where": "Section 3.2, Proposition 2, p. 4, Remark, p. 5, and Appendix A.5, Proposition 6"
+      },
+      {
+        "id": "FRL-830-E3",
+        "note": "Underscores fixed-point uniqueness as a recurring open obstruction when nonlinear Bellman backups interact with function approximation and truncation.",
+        "page": 20,
+        "paper": "chentruncq",
+        "where": "Appendix D.1, Equation (17), p. 20"
+      }
+    ],
+    "related": [
+      "FRL-174",
+      "FRL-828",
+      "FRL-829",
+      "FRL-831"
+    ],
+    "revision": 1,
+    "setup": "Model approximation error in Bellman backups by zero-mean perturbations e(s, a) (or pairs e_1, e_2) and define an approximate fixed point V in ℝ^|S| by E[T_alg V] = V, where f_s(X) = E[(T_alg V)(s)] with X_a = (TV)(s, a). For Double and Clipped Double Q-learning, ∂f_s / ∂x_i strictly exceeding 1 creates multiple suboptimal fixed points even in a two-state MDP. For standard Q-learning, f_s^std(X) = E_e[max_a (x_a + e(s, a))] satisfies Σ_a ∂f_s^std/∂x_a = 1 with ∂f_s^std/∂x_a in [0, 1] everywhere.",
+    "status": "Open question",
+    "tex": "V(s)=\\mathbb{E}_e\\!\\Bigl[\\max_{a\\in\\mathcal{A}}\\bigl(R(s,a)+\\gamma\\mathbb{E}[V(s')]+e(s,a;V)\\bigr)\\Bigr]\\ \\text{unique},\\qquad \\mathrm{Rate}(\\text{correlated Clipped Double Q}).",
+    "title": "Can standard Q-learning with overestimation bias admit multiple non-optimal approximate fixed points, and what is the finite-time sample complexity of correlated Clipped Double Q-learning?",
+    "topic": "Optimization",
+    "where": "Section 3.2, Proposition 2, p. 4, Remark, p. 5, and Appendix A.5, Proposition 6",
+    "year": 2021
+  },
+  "source_versions": {
+    "chentruncq": "2022-05-03",
+    "rendoubleq": "2022-01-14",
+    "xiongdoubleq": "2020-10-12"
+  },
+  "sources": {
+    "chentruncq": {
+      "authors": [
+        "Zaiwei Chen",
+        "John-Paul Clarke",
+        "Siva Theja Maguluri"
+      ],
+      "edition": "SIMODS 2023 · arXiv 2203.02628v2",
+      "pages": 24,
+      "sha256": "ab68af6345757cd6928e3adc4c14abdc24cbe1d5abf8db8597b20e21f813446a",
+      "title": "Target Network and Truncation Overcome the Deadly Triad in Q-Learning",
+      "url": "https://arxiv.org/pdf/2203.02628v2",
+      "year": 2022
+    },
+    "rendoubleq": {
+      "authors": [
+        "Zhizhou Ren",
+        "Guangxiang Zhu",
+        "Hao Hu",
+        "Beining Han",
+        "Jianglun Chen",
+        "Chongjie Zhang"
+      ],
+      "edition": "NeurIPS 2021 · arXiv 2109.14419v3",
+      "pages": 23,
+      "sha256": "55f34f897ac36b5e02d4c4ba823094ed510b0e4882156c81299f382be71ed4cd",
+      "title": "On the Estimation Bias in Double Q-Learning",
+      "url": "https://arxiv.org/pdf/2109.14419v3",
+      "year": 2022
+    },
+    "xiongdoubleq": {
+      "authors": [
+        "Huaqing Xiong",
+        "Lin Zhao",
+        "Yingbin Liang",
+        "Wei Zhang"
+      ],
+      "edition": "NeurIPS 2020 · arXiv 2009.14257v2",
+      "pages": 35,
+      "sha256": "1d45d7989adf3af6312b708559ba86d55018a05a13cfffc83f40dd497b51a41c",
+      "title": "Finite-Time Analysis for Double Q-learning",
+      "url": "https://arxiv.org/pdf/2009.14257v2",
+      "year": 2020
+    }
+  }
+}

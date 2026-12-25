@@ -1,12 +1,12 @@
 {
   "as_of": "2026-12-25",
   "catalogue": {
-    "archive": "https://frontierrltheory.com/downloads/frontierrl-2026.34.zip",
+    "archive": "https://frontierrltheory.com/downloads/frontierrl-2026.35.zip",
     "member": "catalogue.json",
     "schema": 1,
-    "sha256": "66b3b144e13c16b7f2e2cc895d61494ef89178063e2595056d9ec71c11188414"
+    "sha256": "03b56a7cc690e007c0060cb4e7fe1d1e4920936a5427ac4f01a8f2047f16afb1"
   },
-  "edition": "2026.34",
+  "edition": "2026.35",
   "questions": [
     {
       "id": "FRL-001",
@@ -8087,6 +8087,236 @@
       "title": "What governs the end-to-end nonlinear ICL-versus-TTT separation and trajectory-level Bayes-optimal test-time adaptation beyond frozen kernels?",
       "topic": "Learning theory",
       "year": 2025
+    },
+    {
+      "id": "FRL-809",
+      "path": "questions/FRL-809/v1/question.json",
+      "revision": 1,
+      "sha256": "9cf5504af53ca1f91a8262f29d41ee47adb384f39bda8d51696b1f9b3d102f45",
+      "status": "Open question",
+      "title": "Can random-order continual linear classification, convex POCS, and smooth interpolating last-iterate SGD achieve a logarithm-free O(1/k) rate?",
+      "topic": "Optimization",
+      "year": 2026
+    },
+    {
+      "id": "FRL-810",
+      "path": "questions/FRL-810/v1/question.json",
+      "revision": 1,
+      "sha256": "5ad53157d605ceac462527091d4b1d5a4c4906ed0eb089f74b1ff2879befaeb0",
+      "status": "Open question",
+      "title": "How do deep network architectures determine the regularity moduli and non-exponential-in-depth convergence basins of continual learning in homogeneous DNNs?",
+      "topic": "Optimization",
+      "year": 2026
+    },
+    {
+      "id": "FRL-811",
+      "path": "questions/FRL-811/v1/question.json",
+      "revision": 1,
+      "sha256": "275794590ecd7184d4c1e6b18d8e3d56889d15701433c9962dd9396118b9cf69",
+      "status": "Open question",
+      "title": "Does any O(D^2)-memory quadratic weighting scheme prevent forgetting in continual linear classification, and what is the exact implicit bias of early-stopped continual gradient flow?",
+      "topic": "Learning theory",
+      "year": 2023
+    },
+    {
+      "id": "FRL-812",
+      "path": "questions/FRL-812/v1/question.json",
+      "revision": 1,
+      "sha256": "8fed68967ba7b2dbfd156e59871bfb443c17e430e21f565f677a562889f3097c",
+      "status": "Open question",
+      "title": "What are the necessary and sufficient task-subspace geometric conditions for sample replay to reduce rather than increase forgetting in continual linear regression?",
+      "topic": "Learning theory",
+      "year": 2025
+    },
+    {
+      "id": "FRL-813",
+      "path": "questions/FRL-813/v1/question.json",
+      "revision": 1,
+      "sha256": "1f80df3ba1e531dded7d3117c9e1d5706d8417949e4c23eafac0efbe7ac39f7c",
+      "status": "Open question",
+      "title": "Does weakly optimal continual learning of linear regression slabs in ℝ^d (d ≥ 2) force memory growth with the task count T under a finite-precision bit model?",
+      "topic": "Learning theory",
+      "year": 2026
+    },
+    {
+      "id": "FRL-814",
+      "path": "questions/FRL-814/v1/question.json",
+      "revision": 1,
+      "sha256": "b6c9f500f715bde4bc45b57070bd9cb4486572d17d01178e0234239c76ab8ebe",
+      "status": "Open question",
+      "title": "What is the minimax memory–accuracy frontier for improper continual feature extraction with shared nonlinear representations?",
+      "topic": "Representation learning",
+      "year": 2022
+    },
+    {
+      "id": "FRL-815",
+      "path": "questions/FRL-815/v1/question.json",
+      "revision": 1,
+      "sha256": "9e8d1314aea81c868036e9884a9829d1d5e4d434457f32a3878adcd62829277e",
+      "status": "Open question",
+      "title": "Is the matrix-PSD condition necessary for zero incrementality loss in capacity-constrained LQG continual learning, and what is the optimal low-capacity rate-distortion and continual-RL frontier?",
+      "topic": "Learning theory",
+      "year": 2025
+    },
+    {
+      "id": "FRL-816",
+      "path": "questions/FRL-816/v1/question.json",
+      "revision": 1,
+      "sha256": "159b13a12bc9b81109cf8ca6eda575d9ab571ef6b67ce7e1cb09e61d8c8b99cc",
+      "status": "Open question",
+      "title": "Can a parameter-free algorithm attain minimax-optimal dynamic regret in infinite-horizon average-reward non-stationary MDPs when L, Δ, and D_max are all simultaneously unknown?",
+      "topic": "Exploration",
+      "year": 2021
+    },
+    {
+      "id": "FRL-817",
+      "path": "questions/FRL-817/v1/question.json",
+      "revision": 1,
+      "sha256": "14d8861ff028058f34de67c78b0cc1703abcb5f53731bb962c0bd9c097d52f36",
+      "status": "Conjecture",
+      "title": "Can model-free Natural Actor-Critic attain the minimax Õ(Δ_T^(1/3) T^(2/3)) dynamic regret in non-stationary average-reward MDPs?",
+      "topic": "Optimization",
+      "year": 2025
+    },
+    {
+      "id": "FRL-818",
+      "path": "questions/FRL-818/v1/question.json",
+      "revision": 1,
+      "sha256": "bf0b4cd1b40322bce98969f2a3006da2a80197ece389140168874ca7a3fae02b",
+      "status": "Open question",
+      "title": "Can a state-space-free poly(d, H, A, K)-time algorithm attain minimax-optimal dynamic regret in adversarial linear mixture MDPs with unknown transitions?",
+      "topic": "Exploration",
+      "year": 2024
+    },
+    {
+      "id": "FRL-819",
+      "path": "questions/FRL-819/v1/question.json",
+      "revision": 1,
+      "sha256": "70c55dce91b4b8683e5a9cf0e2127212c719bdfe17bf567723defd50966a19f2",
+      "status": "Conjecture",
+      "title": "Under SETH, does dynamic ε-value maintenance under local updates in linear or function-approximation MDPs require near-linear-in-d amortized update time?",
+      "topic": "Planning",
+      "year": 2023
+    },
+    {
+      "id": "FRL-820",
+      "path": "questions/FRL-820/v1/question.json",
+      "revision": 1,
+      "sha256": "fc08b0bc488298b351506e677bd3bcf329e5cb5e647f69787563127271475fe9",
+      "status": "Open question",
+      "title": "Can non-stationary MDPs with general function approximation achieve the sharp L^(1/3) variation-budget exponent without knowing local transition variations?",
+      "topic": "Exploration",
+      "year": 2023
+    },
+    {
+      "id": "FRL-821",
+      "path": "questions/FRL-821/v1/question.json",
+      "revision": 1,
+      "sha256": "2d4c4104a976d4a1898357a642b419a4f3ba1b548fae334927049b2e9f8252f5",
+      "status": "Conjecture",
+      "title": "Are Xiao's strong gradient-mapping domination and the proximal Polyak–Łojasiewicz condition mutually equivalent, and what quantitative gradient dominance holds in finite-horizon MDPs?",
+      "topic": "Optimization",
+      "year": 2022
+    },
+    {
+      "id": "FRL-822",
+      "path": "questions/FRL-822/v1/question.json",
+      "revision": 1,
+      "sha256": "870396b4f8afed83f342237e74a7e7d2ea27ef1beec5935e8bb2724f6ae57d2f",
+      "status": "Open question",
+      "title": "Can computationally tractable parametric Policy Mirror Descent overcome contextual coupling for deterministic and implicit generative (diffusion) policies?",
+      "topic": "Optimization",
+      "year": 2026
+    },
+    {
+      "id": "FRL-823",
+      "path": "questions/FRL-823/v1/question.json",
+      "revision": 1,
+      "sha256": "1178f2fbf4aabd4cb8d5c2d4c2e3138959b73a871dcd8c2a005864793bae1697",
+      "status": "Conjecture",
+      "title": "Does single-timescale Actor-Critic admit an explicit O(μ^(−1)/√t) discrete-time Lyapunov function, and can first-order single-loop PG achieve Õ(ε^(−2)) global sample complexity without uniform Fisher non-degeneracy?",
+      "topic": "Optimization",
+      "year": 2022
+    },
+    {
+      "id": "FRL-824",
+      "path": "questions/FRL-824/v1/question.json",
+      "revision": 1,
+      "sha256": "638f1fbc469bcbde1ed93e55d74ec141401309b4fb5ada68829e2ab4e206153e",
+      "status": "Conjecture",
+      "title": "Does online actor–critic coupling induce a persistent finite-width bias across NTK-to-mean-field scalings β in (1/2, 1], and what are the optimal layerwise scalings for deep neural Actor-Critic?",
+      "topic": "Optimization",
+      "year": 2026
+    },
+    {
+      "id": "FRL-825",
+      "path": "questions/FRL-825/v1/question.json",
+      "revision": 1,
+      "sha256": "e71ed24ef44b432cab499ae343cb02142d3fba166285e611ed7170b470b81365",
+      "status": "Open question",
+      "title": "Does standard unregularized multi-epoch PPO-Clip with TD-bootstrapped critics and no explicit KL trust region converge globally, and what is its sharp closed-loop stability boundary?",
+      "topic": "Optimization",
+      "year": 2026
+    },
+    {
+      "id": "FRL-826",
+      "path": "questions/FRL-826/v1/question.json",
+      "revision": 1,
+      "sha256": "340d076f32b73a6fdb1018ba35b49299bebbc64c026814f7c3451f1e590c15c6",
+      "status": "Open question",
+      "title": "What is the minimax horizon–group-size–staleness frontier for synchronous and asynchronous GRPO under trajectory versus token importance correction and finite-G normalization bias?",
+      "topic": "Optimization",
+      "year": 2025
+    },
+    {
+      "id": "FRL-827",
+      "path": "questions/FRL-827/v1/question.json",
+      "revision": 1,
+      "sha256": "7eaa1847cfffa597367471c87c5ff0c0ebbf8dc863a57bcb7478f2402e4cd26f",
+      "status": "Open question",
+      "title": "What first-principles theory governs the entropy–performance law, optimal entropy trajectory, and pass-at-1 versus pass-at-k inversion and support-expansion frontier in RLVR?",
+      "topic": "Exploration",
+      "year": 2025
+    },
+    {
+      "id": "FRL-828",
+      "path": "questions/FRL-828/v1/question.json",
+      "revision": 1,
+      "sha256": "03a83974725dc02ff79c33bfbf5667f7d0792d932b794b5917f447787e6969ea",
+      "status": "Open question",
+      "title": "When do target networks alone (η = 0) overcome the deadly triad, is the truncated projected Bellman fixed point unique, and can finite-sample DQN converge without Bellman completeness?",
+      "topic": "Optimization",
+      "year": 2021
+    },
+    {
+      "id": "FRL-829",
+      "path": "questions/FRL-829/v1/question.json",
+      "revision": 1,
+      "sha256": "79baa860dd9a2f99295eb76c1ec5c231ead31e9345870be6eebf724a6d35f504",
+      "status": "Open question",
+      "title": "Under Asadi et al.'s changing-objective optimization paradigm for TD, does semi-gradient TD enjoy free monotonic residual descent, and how does it extend to stochastic K-step and non-convex neural TD?",
+      "topic": "Optimization",
+      "year": 2023
+    },
+    {
+      "id": "FRL-830",
+      "path": "questions/FRL-830/v1/question.json",
+      "revision": 1,
+      "sha256": "2321684888891f050fbb143a5669dc2dfbc061e929168fd1a4fd290196a1f948",
+      "status": "Open question",
+      "title": "Can standard Q-learning with overestimation bias admit multiple non-optimal approximate fixed points, and what is the finite-time sample complexity of correlated Clipped Double Q-learning?",
+      "topic": "Optimization",
+      "year": 2021
+    },
+    {
+      "id": "FRL-831",
+      "path": "questions/FRL-831/v1/question.json",
+      "revision": 1,
+      "sha256": "85d065fe3ae6888cb57b9df61ffd56ceaa878b0d089c1d302829ddce93cc7d23",
+      "status": "Open question",
+      "title": "Can finite-width, discrete-time stochastic neural TD and soft Q-learning converge with vanishing noise bias in the mean-field regime and provably beat NTK on general MDPs?",
+      "topic": "Representation learning",
+      "year": 2026
     }
   ],
   "schema": 2
