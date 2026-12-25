@@ -1,0 +1,123 @@
+{
+  "edition": "2026.34",
+  "posed": "2023-01-31",
+  "question": {
+    "boundary": "Model-based MLE algorithms requiring generative transition and emission modeling with intractable optimistic belief-space planners, tabular or low-rank-only transition assumptions, or heuristic asymmetric actor–critic methods lacking finite-sample exploration guarantees do not settle model-free HOMDP complexity.",
+    "id": "FRL-790",
+    "lead": "Hindsight observability—revealing latent states after each episode while deploying observation-history policies during execution—eliminates all observability and revealing barriers for tabular and low-rank latent transition POMDPs via model-based MLE and optimistic belief planning. Whether a general model-free Bellman-error theory and tractable privileged-critic algorithm exist for HOMDPs remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>K</mi><mrow><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">A</mi><mi mathvariant=\"normal\">C</mi></mrow></msub><mo stretchy=\"false\">(</mo><msub><mi mathvariant=\"script\">A</mi><mrow><mi mathvariant=\"normal\">M</mi><mi mathvariant=\"normal\">F</mi></mrow></msub><mo separator=\"true\">,</mo><mi>ε</mi><mo separator=\"true\">,</mo><mi>δ</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>H</mi><mo separator=\"true\">,</mo><mi>A</mi><mo separator=\"true\">,</mo><msub><mi mathvariant=\"script\">C</mi><mrow><mi mathvariant=\"normal\">H</mi><mi mathvariant=\"normal\">O</mi><mi mathvariant=\"normal\">M</mi><mi mathvariant=\"normal\">D</mi><mi mathvariant=\"normal\">P</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">F</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mi>log</mi><mo>⁡</mo><mi mathvariant=\"script\">N</mi><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">F</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><msup><mi>ε</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mspace width=\"1em\"/><mtext>indep. of </mtext><msub><mi>σ</mi><mi>min</mi><mo>⁡</mo></msub><mo stretchy=\"false\">(</mo><msup><mi>O</mi><mo>∗</mo></msup><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><msub><mi>τ</mi><mrow><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">x</mi></mrow></msub><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">K_{\\mathrm{PAC}}(\\mathcal{A}_{\\mathrm{MF}},\\varepsilon,\\delta)=\\widetilde{O}\\bigl(\\mathrm{poly}(H,A,\\mathcal{C}_{\\mathrm{HOMDP}}(\\mathcal{F}),\\log\\mathcal{N}(\\mathcal{F}))\\varepsilon^{-2}\\bigr)\\quad\\text{indep. of }\\sigma_{\\min}(O^*),\\tau_{\\mathrm{mix}}.</annotation></semantics></math>",
+    "meaning": "Define a general Bellman-error-type structural complexity measure C_HOMDP(F) (analogous to Bellman rank, bilinear classes, or Bellman Eluder dimension) strictly generalizing low-rank latent transitions for history-dependent value functions paired with hindsight latent states, and design model-free, computationally efficient algorithms (such as unbiased asymmetric actor–critic) achieving polynomial sample complexity independent of observability or revealing parameters.",
+    "page": 8,
+    "paper": "leehindsight",
+    "progress": [
+      {
+        "id": "FRL-790-E1",
+        "note": "Establishes polynomial-sample learning in standard observable POMDPs without hindsight, with unavoidable dependence on emission observability γ.",
+        "page": 5,
+        "paper": "observable",
+        "where": "Theorem 1.1, pp. 4–6"
+      },
+      {
+        "id": "FRL-790-E2",
+        "note": "Proves polynomial sample complexity for weakly revealing POMDPs via OMLE, requiring bounded inverse revealing constants absent in HOMDPs.",
+        "page": 6,
+        "paper": "liupomdpnotscary",
+        "where": "Sections 3–4, pp. 5–10"
+      },
+      {
+        "id": "FRL-790-E3",
+        "note": "Introduces HOMDPs, proves observability-free bounds for tabular HOP-B and low-rank model-based HOP-V, and explicitly leaves model-free RL and Bellman-error structural conditions for HOMDPs open.",
+        "page": 8,
+        "paper": "leehindsight",
+        "where": "Theorem 4.2, p. 5, Theorem 6.3, p. 8, and Section 7, p. 8"
+      },
+      {
+        "id": "FRL-790-E4",
+        "note": "Extends hindsight observability to multiple noisy hindsight observations rather than exact latent states, remaining model-based under low-rank structure.",
+        "page": 5,
+        "paper": "multisensorhindsight",
+        "where": "Sections 3–4, pp. 4–8"
+      }
+    ],
+    "related": [
+      "FRL-002",
+      "FRL-015",
+      "FRL-631",
+      "FRL-787",
+      "FRL-789"
+    ],
+    "revision": 1,
+    "setup": "In a Hindsight-Observable MDP (HOMDP), at each episode k in [K] the agent executes an observation-history policy π(· | τ_h) with τ_h = (y_1, a_1, ..., y_h) and receives the true latent state trajectory x_{1:H+1} only after the episode ends. Under low-rank latent transitions T*(x' | x, a) = φ*(x, a)^T ψ*(x') of rank d, model-based HOP-V attains Õ(A H^5 d ε^(−2) log(|Θ||T|/δ)) sample complexity with zero dependence on emission singular values σ_min(O*) or mixing time τ_mix, but requires learning generative models (T, O) and solving an intractable optimistic POMDP planner.",
+    "status": "Open question",
+    "tex": "K_{\\mathrm{PAC}}(\\mathcal{A}_{\\mathrm{MF}},\\varepsilon,\\delta)=\\widetilde{O}\\bigl(\\mathrm{poly}(H,A,\\mathcal{C}_{\\mathrm{HOMDP}}(\\mathcal{F}),\\log\\mathcal{N}(\\mathcal{F}))\\varepsilon^{-2}\\bigr)\\quad\\text{indep. of }\\sigma_{\\min}(O^*),\\tau_{\\mathrm{mix}}.",
+    "title": "What model-free Bellman-error structural complexity measure and computationally efficient algorithm solve Hindsight-Observable POMDPs without revealing assumptions?",
+    "topic": "Partial observability",
+    "where": "Section 7, p. 8, and Section 6.3, Theorem 6.3, pp. 7–8",
+    "year": 2023
+  },
+  "source_versions": {
+    "leehindsight": "2023-02-03",
+    "liupomdpnotscary": "2022-05-24",
+    "multisensorhindsight": "2024-05",
+    "observable": "2022-06-07"
+  },
+  "sources": {
+    "leehindsight": {
+      "authors": [
+        "Jonathan N. Lee",
+        "Alekh Agarwal",
+        "Christoph Dann",
+        "Tong Zhang"
+      ],
+      "edition": "ICML 2023 · arXiv 2301.13857v2",
+      "pages": 41,
+      "sha256": "7a4eb2b079371a630d1dee23f04485d6a74638cffcdb55e46502f326d0f62da2",
+      "title": "Learning in POMDPs is Sample-Efficient with Hindsight Observability",
+      "url": "https://arxiv.org/pdf/2301.13857v2",
+      "year": 2023
+    },
+    "liupomdpnotscary": {
+      "authors": [
+        "Qinghua Liu",
+        "Alan Chung",
+        "Csaba Szepesvári",
+        "Chi Jin"
+      ],
+      "edition": "COLT 2022 · arXiv 2204.08967v2",
+      "pages": 46,
+      "sha256": "0a890312f20c4b4b57504a7957fdea218e3c3c63d0e8b0f25bd45145ab75b934",
+      "title": "When Is Partially Observable Reinforcement Learning Not Scary?",
+      "url": "https://arxiv.org/pdf/2204.08967v2",
+      "year": 2022
+    },
+    "multisensorhindsight": {
+      "authors": [
+        "Jiacheng Guo",
+        "Minshuo Chen",
+        "Huan Wang",
+        "Caiming Xiong",
+        "Mengdi Wang",
+        "Yu Bai"
+      ],
+      "edition": "ICLR 2024",
+      "pages": 19,
+      "sha256": "2f49a8aa64f9c0b741d2b96e37e7b69a9c1dde28236809c0cbd4d3a7713657ee",
+      "title": "Sample-Efficient Learning of POMDPs with Multiple Observations in Hindsight",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/4958a8ad01f524de2ec5274678ffa5a4-Paper-Conference.pdf",
+      "year": 2024
+    },
+    "observable": {
+      "authors": [
+        "Noah Golowich",
+        "Ankur Moitra",
+        "Dhruv Rohatgi"
+      ],
+      "edition": "arXiv 2206.03446v1",
+      "pages": 49,
+      "sha256": "a6fef23aaef5a89dbe95c6aab995bd8fa189683e18de3920534600304b916387",
+      "title": "Learning in Observable POMDPs, without Computationally Intractable Oracles",
+      "url": "https://arxiv.org/pdf/2206.03446v1",
+      "year": 2022
+    }
+  }
+}

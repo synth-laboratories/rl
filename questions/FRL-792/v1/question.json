@@ -1,0 +1,131 @@
+{
+  "edition": "2026.34",
+  "posed": "2025-09-26",
+  "question": {
+    "boundary": "Static frozen-gate NTK proofs under squared supervised loss, deep-linear KFAC regularizer analyses with i.i.d. targets, or purely empirical Hessian-rank correlations do not establish causal finite-width SGD collapse dynamics or non-symmetric RL semi-gradient thresholds.",
+    "id": "FRL-792",
+    "lead": "In linearized supervised continual learning, collapsing the fast eigenspace of the Generalized Gauss–Newton matrix limits K-step task learnability, yet the causal link from finite-width SGD to spectral collapse remains empirical and the theory breaks down in deep RL where semi-gradient TD operators are non-symmetric and driven by moving targets and shifting policy occupancies.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>τ</mi></mrow></mfrac><msub><mrow><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">k</mi></mrow><mi>ε</mi></msub><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msub><mi>H</mi><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">L</mi></mrow></msub><mo stretchy=\"false\">(</mo><msub><mi>θ</mi><mi>τ</mi></msub><mo separator=\"true\">,</mo><msup><mi>d</mi><msub><mi>π</mi><mi>τ</mi></msub></msup><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo>&lt;</mo><mn>0</mn><mspace width=\"1em\"/><mtext>vs.</mtext><mspace width=\"1em\"/><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">∥</mo><msubsup><mi>P</mi><msub><mi mathvariant=\"script\">F</mi><mi>τ</mi></msub><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">L</mi></mrow></msubsup><msubsup><mi>δ</mi><mrow><mi mathvariant=\"normal\">T</mi><mi mathvariant=\"normal\">D</mi></mrow><mrow><mo stretchy=\"false\">(</mo><mn>0</mn><mo stretchy=\"false\">)</mo></mrow></msubsup><msub><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">∥</mo><mn>2</mn></msub><mo>≥</mo><mi>c</mi><mo stretchy=\"false\">(</mo><mi>τ</mi><mo separator=\"true\">,</mo><mi>K</mi><mo separator=\"true\">,</mo><mi>γ</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">∥</mi><msubsup><mi>δ</mi><mrow><mi mathvariant=\"normal\">T</mi><mi mathvariant=\"normal\">D</mi></mrow><mrow><mo stretchy=\"false\">(</mo><mn>0</mn><mo stretchy=\"false\">)</mo></mrow></msubsup><msub><mi mathvariant=\"normal\">∥</mi><mn>2</mn></msub><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\frac{d}{d\\tau}\\mathrm{erank}_{\\varepsilon}\\bigl(H_{\\mathrm{RL}}(\\theta_{\\tau},d^{\\pi_{\\tau}})\\bigr)&lt;0\\quad\\text{vs.}\\quad\\bigl\\|P_{\\mathcal{F}_{\\tau}}^{\\mathrm{RL}}\\delta_{\\mathrm{TD}}^{(0)}\\bigr\\|_2\\ge c(\\tau,K,\\gamma)\\|\\delta_{\\mathrm{TD}}^{(0)}\\|_2.</annotation></semantics></math>",
+    "meaning": "First, prove from stochastic gradient dynamics or singular learning theory why finite-width nonlinear continual training drives monotonic decay of the fast Hessian and GGN eigenspace rank. Second, extend the spectral-collapse learnability threshold and curvature-preserving regularization (such as L_2-ER) to non-symmetric bootstrapped RL semi-gradient operators under coupled policy and Bellman-target non-stationarity.",
+    "page": 9,
+    "paper": "prakashspectral",
+    "progress": [
+      {
+        "id": "FRL-792-E1",
+        "note": "Introduces empirical neural-tangent-kernel rank diagnostics and links curvature degradation to plasticity loss in deep reinforcement learning.",
+        "page": 5,
+        "paper": "lyleplasticity",
+        "where": "Sections 3–4, pp. 4–7"
+      },
+      {
+        "id": "FRL-792-E2",
+        "note": "Empirically links declining partial-Hessian stable rank and vanishing curvature directions to plasticity loss in continual supervised training.",
+        "page": 4,
+        "paper": "lewandowskicurvature",
+        "where": "Sections 3–4, pp. 3–7"
+      },
+      {
+        "id": "FRL-792-E3",
+        "note": "Analyzes rank-expansion and invariant-manifold attraction in continual gradient dynamics without characterizing full GGN spectral collapse under RL semi-gradients.",
+        "page": 6,
+        "paper": "joudakiplasticity",
+        "where": "Section 3, Theorem 3.1, pp. 5–7"
+      },
+      {
+        "id": "FRL-792-E4",
+        "note": "Proves linearized NTK fast-eigenspace learnability bounds, proposes L_2-ER, and explicitly leaves dynamical proofs of Hessian spectral collapse and adaptation to non-stationary RL dynamics open.",
+        "page": 5,
+        "paper": "prakashspectral",
+        "where": "Lemmas 4.6–4.7, p. 5, Section 6, pp. 6–8, and Sections 8–9, p. 9"
+      }
+    ],
+    "related": [
+      "FRL-692",
+      "FRL-791",
+      "FRL-793",
+      "FRL-794"
+    ],
+    "revision": 1,
+    "setup": "Across continual tasks τ = 1, ..., T with step size η and K updates per task, let G_{LW, τ} = C_τ^{1/2} J_τ J_τ^T C_τ^{1/2} be the loss-weighted Gram matrix (spectrally equivalent to the Generalized Gauss–Newton matrix H_{GGN, τ} = J_τ^T C_τ J_τ), with fast eigenspace F_τ = {q : λ_q ≥ (1 − γ^{1/K})/η} and slow projector P_τ^S = I − P_τ^F. In linearized supervised regression, K-step υ-learnability requires γ ‖P_τ^S r_τ^{(0)}‖_2 ≤ √(2υ) (Lemma 4.7), whereas bootstrapped RL updates follow asymmetric semi-gradient Jacobians A_{TD}(θ) under endogenous policy shift d^{π_k} and moving Bellman targets.",
+    "status": "Open question",
+    "tex": "\\frac{d}{d\\tau}\\mathrm{erank}_{\\varepsilon}\\bigl(H_{\\mathrm{RL}}(\\theta_{\\tau},d^{\\pi_{\\tau}})\\bigr)<0\\quad\\text{vs.}\\quad\\bigl\\|P_{\\mathcal{F}_{\\tau}}^{\\mathrm{RL}}\\delta_{\\mathrm{TD}}^{(0)}\\bigr\\|_2\\ge c(\\tau,K,\\gamma)\\|\\delta_{\\mathrm{TD}}^{(0)}\\|_2.",
+    "title": "What stochastic gradient dynamics drive Hessian spectral collapse across continual tasks, and how do they generalize to non-symmetric bootstrapped RL semi-gradients?",
+    "topic": "Optimization",
+    "where": "Sections 8–9, p. 9, Lemmas 4.6–4.7, p. 5, and Section 6, pp. 6–8",
+    "year": 2025
+  },
+  "source_versions": {
+    "joudakiplasticity": "2026-05-17",
+    "lewandowskicurvature": "2024-10-05",
+    "lyleplasticity": "2023-11-27",
+    "prakashspectral": "2026-05-29"
+  },
+  "sources": {
+    "joudakiplasticity": {
+      "authors": [
+        "Amir Joudaki",
+        "Giulia Lanzillotta",
+        "Mohammad Samragh Razlighi",
+        "Iman Mirzadeh",
+        "Keivan Alizadeh",
+        "Thomas Hofmann",
+        "Mehrdad Farajtabar",
+        "Fartash Faghri"
+      ],
+      "edition": "ICLR 2026 · arXiv 2510.00304v3",
+      "pages": 29,
+      "sha256": "371c9d81d683200771f01fdb6d39923f1ba7725bd2f1f3ce42dd07ade45d2ff9",
+      "title": "Barriers for Learning in an Evolving World: Mathematical Understanding of Loss of Plasticity",
+      "url": "https://arxiv.org/pdf/2510.00304v3",
+      "year": 2026
+    },
+    "lewandowskicurvature": {
+      "authors": [
+        "Alex Lewandowski",
+        "Haruto Tanaka",
+        "Dale Schuurmans",
+        "Marlos C. Machado"
+      ],
+      "edition": "arXiv 2312.00246v4",
+      "pages": 16,
+      "sha256": "38ab8a91908946593d58f8f2efa77ddc3b181a80533f5d828f6e56414649057c",
+      "title": "Directions of Curvature as an Explanation for Loss of Plasticity",
+      "url": "https://arxiv.org/pdf/2312.00246v4",
+      "year": 2024
+    },
+    "lyleplasticity": {
+      "authors": [
+        "Clare Lyle",
+        "Zeyu Zheng",
+        "Evgenii Nikishin",
+        "Bernardo Avila Pires",
+        "Razvan Pascanu",
+        "Will Dabney"
+      ],
+      "edition": "ICML 2023 · arXiv 2303.01486v4",
+      "pages": 22,
+      "sha256": "bae256930c249f7cc7e102de255f721b6126f8dd630a40a36a5f8540a5e66d78",
+      "title": "Understanding Plasticity in Neural Networks",
+      "url": "https://arxiv.org/pdf/2303.01486v4",
+      "year": 2023
+    },
+    "prakashspectral": {
+      "authors": [
+        "Arjun Prakash",
+        "Naicheng He",
+        "Kaicheng Guo",
+        "Saket Tiwari",
+        "Tyrone Serapio",
+        "Ruo Yu Tao",
+        "Amy Greenwald",
+        "George Konidaris"
+      ],
+      "edition": "ICML 2026 · arXiv 2509.22335v3",
+      "pages": 48,
+      "sha256": "61ed678e5a91c2a1cd07f35e1d5c71c3b8b0eca447778359d47807d9f1f52cc6",
+      "title": "Spectral Collapse Drives Loss of Plasticity in Deep Continual Learning",
+      "url": "https://arxiv.org/pdf/2509.22335v3",
+      "year": 2026
+    }
+  }
+}

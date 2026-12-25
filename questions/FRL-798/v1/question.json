@@ -1,0 +1,95 @@
+{
+  "edition": "2026.34",
+  "posed": "2021-10-25",
+  "question": {
+    "boundary": "Tabular-only action-elimination algorithms with high-order horizon penalties, competitive-ratio schemes assuming a known robust baseline policy, or transfer bounds restricted to β-separable gaps without worst-case robustness tradeoffs do not resolve function-approximation learning-augmented RL.",
+    "id": "FRL-798",
+    "lead": "Tabular Q-learning with untrusted approximate-distillation value advice achieves a consistency–robustness regret tradeoff at an H^10 horizon penalty, while grey-box Q-value advice breaks black-box action-advice barriers only when a known robust baseline policy and smooth dynamics are given. The tight Pareto frontier under function approximation, sharp H^2 scaling, and general structural advice remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msup><mi mathvariant=\"script\">P</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><msub><mi mathvariant=\"script\">I</mi><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">r</mi></mrow></msub><mo stretchy=\"false\">)</mo><mo>≍</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">{</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">(</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msqrt><mrow><mi>λ</mi><msub><mi>d</mi><mi mathvariant=\"script\">F</mi></msub><msup><mi>H</mi><mn>2</mn></msup><mi>T</mi></mrow></msqrt><mo>+</mo><msqrt><mrow><msub><mi>d</mi><mrow><mi mathvariant=\"normal\">f</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi></mrow></msub><msup><mi>H</mi><mn>2</mn></msup><mi>T</mi></mrow></msqrt><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo separator=\"true\">,</mo><mtext> </mtext><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msqrt><mrow><msub><mi>d</mi><mi mathvariant=\"script\">F</mi></msub><msup><mi>H</mi><mn>2</mn></msup><mi>T</mi><mi mathvariant=\"normal\">/</mi><mi>λ</mi></mrow></msqrt><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">}</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathcal{P}^*(\\mathcal{I}_{\\mathrm{prior}})\\asymp\\Bigl\\{\\Bigl(\\widetilde{O}\\bigl(\\sqrt{\\lambda d_{\\mathcal{F}}H^2 T}+\\sqrt{d_{\\mathrm{fool}}H^2 T}\\bigr),\\ \\widetilde{O}\\bigl(\\sqrt{d_{\\mathcal{F}}H^2 T/\\lambda}\\bigr)\\Bigr)\\Bigr\\}.</annotation></semantics></math>",
+    "meaning": "Characterize the minimax consistency–robustness Pareto frontier for learning-augmented online RL under linear and general function approximation—improving horizon scaling from H^10 to sharp H^2, replacing the tabular fooling set |F| with an effective feature-space fooling dimension d_fool(I_prior), and quantifying the value of non-Q-value structural side information without assuming a pre-existing robust baseline policy.",
+    "page": 6,
+    "paper": "golowichadvice",
+    "progress": [
+      {
+        "id": "FRL-798-E1",
+        "note": "Establishes the first tabular consistency–robustness regret bounds for Q-learning with approximate-distillation value advice, relying on tabular action-elimination sets and incurring an H^10 factor.",
+        "page": 11,
+        "paper": "golowichadvice",
+        "where": "Theorem 1.2, p. 6, Definitions 3.1–3.3 and Theorems 3.1–3.2, pp. 11–13"
+      },
+      {
+        "id": "FRL-798-E2",
+        "note": "Proves grey-box Q-value advice achieves (1 + o(1))-consistency and near-optimal robustness given a known robust baseline policy, explicitly leaving other forms of structural advice and systematic quantification open.",
+        "page": 9,
+        "paper": "liqadvice",
+        "where": "Section 5, Theorems 5.1–5.4, pp. 9–10, and Section 6, p. 10"
+      },
+      {
+        "id": "FRL-798-E3",
+        "note": "Studies general function-approximation adaptation from a pretrained Q_ref under β-separable gaps without arbitrary adversarial-advice consistency–robustness tradeoffs or approximate distillations.",
+        "page": 6,
+        "paper": "valueadaptation",
+        "where": "Theorems 4.1 and 6.2, pp. 6–12"
+      }
+    ],
+    "related": [
+      "FRL-307",
+      "FRL-346",
+      "FRL-796",
+      "FRL-797"
+    ],
+    "revision": 1,
+    "setup": "An online RL agent interacts for K episodes (T = K H steps) with an unknown linear or general function-approximation MDP of complexity d_F while given untrusted prior advice I_prior (predicted Q-values Q̃, partial transition rules, action rankings, or subgoal hints). In tabular MDPs, QLearningPreds with tradeoff parameter λ in [S A H^4 / T, 1] and fooling set F achieves consistency regret Õ(√(λ S A T H^10) + √(|F| T H^5)) and worst-case adversarial-advice robustness regret Õ(√(T S A H^10 / λ)).",
+    "status": "Open question",
+    "tex": "\\mathcal{P}^*(\\mathcal{I}_{\\mathrm{prior}})\\asymp\\Bigl\\{\\Bigl(\\widetilde{O}\\bigl(\\sqrt{\\lambda d_{\\mathcal{F}}H^2 T}+\\sqrt{d_{\\mathrm{fool}}H^2 T}\\bigr),\\ \\widetilde{O}\\bigl(\\sqrt{d_{\\mathcal{F}}H^2 T/\\lambda}\\bigr)\\Bigr)\\Bigr\\}.",
+    "title": "What is the tight consistency–robustness Pareto frontier for learning-augmented RL with untrusted value or structural advice under function approximation?",
+    "topic": "Exploration",
+    "where": "Theorem 1.2, p. 6, and Section 3, Definitions 3.1–3.2 and Theorems 3.1–3.2, pp. 11–13",
+    "year": 2021
+  },
+  "source_versions": {
+    "golowichadvice": "2021-10-25",
+    "liqadvice": "2026-07-31",
+    "valueadaptation": "2026-10-07"
+  },
+  "sources": {
+    "golowichadvice": {
+      "authors": [
+        "Noah Golowich",
+        "Ankur Moitra"
+      ],
+      "edition": "COLT 2022 · arXiv 2110.13052v1",
+      "pages": 69,
+      "sha256": "d9c4cfff1132be16fd006bd270e22575b19a55c14f1b8be1a8b068f7cfeaf9da",
+      "title": "Can Q-Learning be Improved with Advice?",
+      "url": "https://arxiv.org/pdf/2110.13052v1",
+      "year": 2022
+    },
+    "liqadvice": {
+      "authors": [
+        "Tongxin Li",
+        "Yiheng Lin",
+        "Shaolei Ren",
+        "Adam Wierman"
+      ],
+      "edition": "NeurIPS 2023 · arXiv 2307.10524v3",
+      "pages": 33,
+      "sha256": "78308868fda00711892c78827dc20f7a22ef8933d7606e5f87b53e7b5dbcd091",
+      "title": "Beyond Black-Box Advice: Learning-Augmented Algorithms for MDPs with Q-Value Predictions",
+      "url": "https://arxiv.org/pdf/2307.10524v3",
+      "year": 2023
+    },
+    "valueadaptation": {
+      "authors": [
+        "Shangzhe Li",
+        "Weitong Zhang"
+      ],
+      "edition": "arXiv 2604.13966v2",
+      "pages": 62,
+      "sha256": "1fe4f494fc7fe6fc785ecbc86b188191cef080d1eb666ed89ffe1b4b92141ec4",
+      "title": "Provably Efficient Offline-to-Online Value Adaptation with General Function Approximation",
+      "url": "https://arxiv.org/pdf/2604.13966v2",
+      "year": 2026
+    }
+  }
+}

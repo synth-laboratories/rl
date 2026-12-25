@@ -1,0 +1,123 @@
+{
+  "edition": "2026.34",
+  "posed": "2025-02-06",
+  "question": {
+    "boundary": "Supervised i.i.d. kernel scaling derivations lacking moving TD targets and endogenous policy shift, tabular replay update-count bounds, or purely empirical power-law curve fits at fixed model size without resets do not resolve the theoretical scaling law problem.",
+    "id": "FRL-794",
+    "lead": "Empirical scaling studies reveal predictable power-law Pareto frontiers relating data D_J(σ), compute C_J(σ), batch size B*(σ), and learning rate η*(σ) as functions of the updates-to-data ratio σ in off-policy value-based RL. Whether these laws follow from first-principles TD stochastic approximation and plasticity theory—and how model size, weight decay, and reset frequency scale optimally with σ—remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>D</mi><mi>J</mi></msub><mo stretchy=\"false\">(</mo><mi>σ</mi><mo separator=\"true\">,</mo><mi>N</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msubsup><mi>D</mi><mi>J</mi><mi>min</mi><mo>⁡</mo></msubsup><mo>+</mo><mo stretchy=\"false\">(</mo><msub><mi>β</mi><mi>J</mi></msub><mi mathvariant=\"normal\">/</mi><mi>σ</mi><msup><mo stretchy=\"false\">)</mo><msub><mi>α</mi><mi>J</mi></msub></msup><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi>arg</mi><mo>⁡</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mo stretchy=\"false\">(</mo><mi>B</mi><mo separator=\"true\">,</mo><mi>η</mi><mo separator=\"true\">,</mo><msub><mi>λ</mi><mrow><mi mathvariant=\"normal\">w</mi><mi mathvariant=\"normal\">d</mi></mrow></msub><mo separator=\"true\">,</mo><msub><mi>T</mi><mrow><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">t</mi></mrow></msub><mo separator=\"true\">,</mo><mi>σ</mi><mo stretchy=\"false\">)</mo></mrow></munder><mi>J</mi><mtext> s.t. </mtext><mi>C</mi><mo>+</mo><mi>δ</mi><mi>D</mi><mo>≤</mo><msub><mi>F</mi><mn>0</mn></msub><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">D_J(\\sigma,N)=D_J^{\\min}+(\\beta_J/\\sigma)^{\\alpha_J},\\quad\\arg\\max_{(B,\\eta,\\lambda_{\\mathrm{wd}},T_{\\mathrm{reset}},\\sigma)}J\\ \\text{s.t.}\\ C+\\delta D\\le F_0.</annotation></semantics></math>",
+    "meaning": "Derive from first principles of bootstrapped TD stochastic approximation, replay overfitting, and plasticity degradation the exact compute–data–UTD Pareto frontier (D_J(σ, N), C_J(σ, N)) (determining whether power laws or refined functional forms are fundamental), and establish the optimal joint scaling laws for model size N, weight decay λ_wd*(σ), and weight-reset interval T_reset*(σ) as σ grows.",
+    "page": 9,
+    "paper": "rybkinscaling",
+    "progress": [
+      {
+        "id": "FRL-794-E1",
+        "note": "Analyzes sample and update tradeoffs for tabular Q-learning with replay buffers without addressing deep nonlinear UTD scaling, plasticity loss, or parameter resets.",
+        "page": 5,
+        "paper": "szlakreplay",
+        "where": "Sections 2–4, pp. 4–12"
+      },
+      {
+        "id": "FRL-794-E2",
+        "note": "Identifies primacy bias at high replay ratios and introduces periodic parameter resets empirically without deriving optimal reset-frequency scaling laws.",
+        "page": 4,
+        "paper": "nikishinprimacy",
+        "where": "Sections 3–5, pp. 3–8"
+      },
+      {
+        "id": "FRL-794-E3",
+        "note": "Documents how increasing replay ratio accelerates neuron dormancy in value networks, motivating plasticity controls without an analytical compute–data frontier.",
+        "page": 5,
+        "paper": "sokardormant",
+        "where": "Sections 4–5, pp. 5–8"
+      },
+      {
+        "id": "FRL-794-E4",
+        "note": "Establishes empirical power-law compute–data–UTD frontiers and optimal batch-size/learning-rate schedules, explicitly leaving theoretical grounding and weight-decay/reset-frequency dependence on σ open.",
+        "page": 5,
+        "paper": "rybkinscaling",
+        "where": "Section 3, p. 3, Eqs. 4.1–4.6, pp. 4–6, and Section 7, p. 9"
+      }
+    ],
+    "related": [
+      "FRL-193",
+      "FRL-481",
+      "FRL-792",
+      "FRL-793"
+    ],
+    "revision": 1,
+    "setup": "Consider off-policy value-based deep RL trained by TD updates with updates-to-data ratio σ, batch size B, learning rate η, parameter count N, weight decay λ_wd, and periodic reset period T_reset under combined resource budget F_0 = C + δ D. Empirically, reaching return J follows power laws D_J(σ) ≈ D_J^{min} + (β_J / σ)^{α_J}, C_J(σ) ≈ 10 N B*(σ) σ D_J(σ), B*(σ) ≈ (β_B / σ)^{α_B}, and σ*(F_0) ≈ (β_σ / F_0)^{α_σ}, fitted at fixed N without weight resets or offline-to-online coupling.",
+    "status": "Open question",
+    "tex": "D_J(\\sigma,N)=D_J^{\\min}+(\\beta_J/\\sigma)^{\\alpha_J},\\quad\\arg\\max_{(B,\\eta,\\lambda_{\\mathrm{wd}},T_{\\mathrm{reset}},\\sigma)}J\\ \\text{s.t.}\\ C+\\delta D\\le F_0.",
+    "title": "Can value-based deep RL compute–data–UTD power laws and optimal weight-reset and decay schedules be derived from first principles?",
+    "topic": "Optimization",
+    "where": "Section 7, Items 1–2, p. 9, and Section 4, Eqs. 4.1–4.6, pp. 4–6",
+    "year": 2025
+  },
+  "source_versions": {
+    "nikishinprimacy": "2022-05-16",
+    "rybkinscaling": "2025-07-25",
+    "sokardormant": "2023-06-13",
+    "szlakreplay": "2021-12-08"
+  },
+  "sources": {
+    "nikishinprimacy": {
+      "authors": [
+        "Evgenii Nikishin",
+        "Max Schwarzer",
+        "Pierluca D'Oro",
+        "Pierre-Luc Bacon",
+        "Aaron Courville"
+      ],
+      "edition": "ICML 2022 · arXiv 2205.07802v1",
+      "pages": 20,
+      "sha256": "48c07912b3adc648ae9979718aea24e58c78191a3b1d144bb5a3d6b2bc6c7d44",
+      "title": "The Primacy Bias in Deep Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2205.07802v1",
+      "year": 2022
+    },
+    "rybkinscaling": {
+      "authors": [
+        "Oleh Rybkin",
+        "Michal Nauman",
+        "Preston Fu",
+        "Charlie Snell",
+        "Pieter Abbeel",
+        "Sergey Levine",
+        "Aviral Kumar"
+      ],
+      "edition": "ICML 2025 · arXiv 2502.04327v2",
+      "pages": 21,
+      "sha256": "36a11971bd3bf5a3d135990be0d4bf89a2e91446dd8c46d7e3bc96d80fd79873",
+      "title": "Value-Based Deep RL Scales Predictably",
+      "url": "https://arxiv.org/pdf/2502.04327v2",
+      "year": 2025
+    },
+    "sokardormant": {
+      "authors": [
+        "Ghada Sokar",
+        "Rishabh Agarwal",
+        "Pablo Samuel Castro",
+        "Utku Evci"
+      ],
+      "edition": "ICML 2023 · arXiv 2302.12902v2",
+      "pages": 24,
+      "sha256": "b4c284de0c66f20210985bdd1e532a8a4131cf16f18b8125bd64eee6ac834f4a",
+      "title": "The Dormant Neuron Phenomenon in Deep Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2302.12902v2",
+      "year": 2023
+    },
+    "szlakreplay": {
+      "authors": [
+        "Liran Szlak",
+        "Ohad Shamir"
+      ],
+      "edition": "arXiv 2112.04213v1",
+      "pages": 47,
+      "sha256": "dfd5ff6f45682c0f1d0da747db765bab3fbdd872859e1135353d68cf0fcab91f",
+      "title": "Convergence Results For Q-Learning With Experience Replay",
+      "url": "https://arxiv.org/pdf/2112.04213v1",
+      "year": 2021
+    }
+  }
+}

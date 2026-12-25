@@ -1,0 +1,123 @@
+{
+  "edition": "2026.34",
+  "posed": "2026-03-09",
+  "question": {
+    "boundary": "Outcome-only Best-of-N bounds without per-step resampling, non-myopic L_∞ total-query lower bounds incomparable to per-step particle counts under unconstrained depth-h queries, or TV bounds requiring D_{χ^2} strictly below N do not resolve these questions.",
+    "id": "FRL-800",
+    "lead": "Sequential Monte Carlo and SMC with Rejection Sampling achieve Õ(H)-particle upper bounds and O(1/√N) total-variation decay under χ^2 or L_∞ process-verifier error, while myopic particle filters require at least Ω(log H / log log H) particles and vanilla SMC faces an Ω(√H / N) lower bound. Closing the exponential horizon gap, the 1/√N vs. 1/N rate gap, and explaining low-temperature PRM success beyond χ^2 divergence remain open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">Ω</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">(</mo><mfrac><mrow><mi>log</mi><mo>⁡</mo><mi>H</mi></mrow><mrow><mi>log</mi><mo>⁡</mo><mi>log</mi><mo>⁡</mo><mi>H</mi></mrow></mfrac><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">)</mo><mo>≤</mo><msubsup><mi>N</mi><mrow><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">y</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">p</mi></mrow><mo>∗</mo></msubsup><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><mi>H</mi><msubsup><mi>C</mi><mi mathvariant=\"normal\">∞</mi><mn>4</mn></msubsup><msubsup><mi>C</mi><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">t</mi></mrow><mn>2</mn></msubsup><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi mathvariant=\"normal\">Ω</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">(</mo><mfrac><msqrt><mi>H</mi></msqrt><mi>N</mi></mfrac><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">)</mo><mo>≤</mo><msub><mi>D</mi><mrow><mi mathvariant=\"normal\">T</mi><mi mathvariant=\"normal\">V</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><msub><mi>ν</mi><mi>H</mi></msub><mo stretchy=\"false\">]</mo><mo separator=\"true\">,</mo><msubsup><mi>π</mi><mi>H</mi><mo>∗</mo></msubsup><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>O</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">(</mo><msqrt><mfrac><mrow><mi>H</mi><mo>+</mo><munder><mo>∑</mo><mi>h</mi></munder><msub><mi>D</mi><msup><mi>χ</mi><mn>2</mn></msup></msub></mrow><mi>N</mi></mfrac></msqrt><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\Omega\\Bigl(\\frac{\\log H}{\\log\\log H}\\Bigr)\\le N^*_{\\mathrm{myop}}\\le\\widetilde{O}(HC_{\\infty}^4C_{\\mathrm{act}}^2),\\quad \\Omega\\Bigl(\\frac{\\sqrt{H}}{N}\\Bigr)\\le D_{\\mathrm{TV}}(\\mathbb{E}[\\nu_H],\\pi_H^*)\\le O\\Bigl(\\sqrt{\\frac{H+\\sum_h D_{\\chi^2}}{N}}\\Bigr).</annotation></semantics></math>",
+    "meaning": "Close three sharp open gaps in parallel particle filtering for language-model reasoning: (1) tighten the myopic particle-count horizon dependence between Ω(log H / log log H) and Õ(H) (and between Ω(√H) and O(H^2) for vanilla SMC even when V = V*); (2) determine whether the tight TV decay in particle count N is 1/√N or 1/N; and (3) formulate weaker-than-χ^2 discrepancy and non-TV accuracy criteria explaining why low-temperature PRMs succeed when D_{χ^2} far exceeds N.",
+    "page": 12,
+    "paper": "golowichsmc",
+    "progress": [
+      {
+        "id": "FRL-800-E1",
+        "note": "Introduces verifier-guided backtracking avoiding exponential horizon amplification in O(H^2)–O(H^3) sequential queries, motivating parallel particle alternatives.",
+        "page": 13,
+        "paper": "rohatgibacktracking",
+        "where": "Theorems 4.1–4.2, pp. 8–10, and Section 6, p. 13"
+      },
+      {
+        "id": "FRL-800-E2",
+        "note": "Establishes SMC and SMC-RS bounds under χ^2 and L_∞ error and proves the Ω(log H / log log H) myopic impossibility, explicitly leaving the H-gap, N-rate, and weaker-than-χ^2 accuracy laws open.",
+        "page": 7,
+        "paper": "golowichsmc",
+        "where": "Theorems 3.2–3.9 and Footnote 5, pp. 6–8, Section 5, p. 12, and Remark F.3, p. 31"
+      },
+      {
+        "id": "FRL-800-E3",
+        "note": "Proves an Ω̃(H^2) total-query lower bound for unrestricted non-TTT algorithms under L_∞ error, which remains formally incomparable to myopic particle counts and leaves χ^2 and non-TV regimes open.",
+        "page": 7,
+        "paper": "golowichtttsampling",
+        "where": "Theorem 1.1, p. 7"
+      },
+      {
+        "id": "FRL-800-E4",
+        "note": "Analyzes allocating test-time compute among sampling, mixing, and imperfect outcome verification without settling multi-step myopic particle-filter horizon scaling.",
+        "page": 5,
+        "paper": "iyengarcomputeverify",
+        "where": "Sections 3–4, pp. 4–10"
+      }
+    ],
+    "related": [
+      "FRL-746",
+      "FRL-751",
+      "FRL-799",
+      "FRL-803"
+    ],
+    "revision": 1,
+    "setup": "Given an autoregressive base policy π_ref in Δ(A^H), terminal reward r*, exact value V*(a_{1:h}) = E_{π_ref}[r* | a_{1:h}], and imperfect process reward model V inducing π_h ∝ π_ref V with action coverage C_act = O(1) and either L_∞ error C_∞ or χ^2 error D_{χ^2}(π*_h ‖ π_h), a myopic particle filter maintains at most N particles per step h using only π_ref and V up to depth h (no lookahead to k exceeding h) and outputs x_H from the final particle set.",
+    "status": "Open question",
+    "tex": "\\Omega\\Bigl(\\frac{\\log H}{\\log\\log H}\\Bigr)\\le N^*_{\\mathrm{myop}}\\le\\widetilde{O}(HC_{\\infty}^4C_{\\mathrm{act}}^2),\\quad \\Omega\\Bigl(\\frac{\\sqrt{H}}{N}\\Bigr)\\le D_{\\mathrm{TV}}(\\mathbb{E}[\\nu_H],\\pi_H^*)\\le O\\Bigl(\\sqrt{\\frac{H+\\sum_h D_{\\chi^2}}{N}}\\Bigr).",
+    "title": "What is the sharp horizon–particle frontier, N-rate, and weaker-than-χ^2 accuracy law for parallel particle filtering with imperfect process verifiers?",
+    "topic": "Exploration",
+    "where": "Section 5, p. 12, Theorems 3.2–3.9 and Footnote 5, pp. 6–8, and Remark F.3, p. 31",
+    "year": 2026
+  },
+  "source_versions": {
+    "golowichsmc": "2026-03-09",
+    "golowichtttsampling": "2026-06-09",
+    "iyengarcomputeverify": "2026-10-16",
+    "rohatgibacktracking": "2025-10-03"
+  },
+  "sources": {
+    "golowichsmc": {
+      "authors": [
+        "Noah Golowich",
+        "Carles Domingo-Enrich",
+        "Fan Chen",
+        "Dhruv Rohatgi",
+        "Dylan J. Foster",
+        "Raghav Singhal",
+        "Akshay Krishnamurthy"
+      ],
+      "edition": "arXiv 2603.07887v1",
+      "pages": 41,
+      "sha256": "7cf64f78f70efc131107c8e2ad98b5af11b0ddf811d89440aa1beea7eb8f85c9",
+      "title": "Reject, Resample, Repeat: Understanding Parallel Reasoning in Language Model Inference",
+      "url": "https://arxiv.org/pdf/2603.07887v1",
+      "year": 2026
+    },
+    "golowichtttsampling": {
+      "authors": [
+        "Noah Golowich",
+        "Ankur Moitra",
+        "Dhruv Rohatgi"
+      ],
+      "edition": "arXiv 2606.11437v1",
+      "pages": 57,
+      "sha256": "008be1e4f76218d8984592c481e8ed4f791c625fbfafde5a21085c4afea40ed6",
+      "title": "The Power of Test-Time Training for Approximate Sampling",
+      "url": "https://arxiv.org/pdf/2606.11437v1",
+      "year": 2026
+    },
+    "iyengarcomputeverify": {
+      "authors": [
+        "Srinivasan Iyengar"
+      ],
+      "edition": "arXiv 2610.23255v1",
+      "pages": 27,
+      "sha256": "c14cd3166bdbe5cbdcc485af999db38bc63b9230c76a96f53872d5ef25882f4b",
+      "title": "Sample, Mix, or Verify? Allocating Test-Time Compute under Imperfect Verifiers",
+      "url": "https://arxiv.org/pdf/2610.23255v1",
+      "year": 2026
+    },
+    "rohatgibacktracking": {
+      "authors": [
+        "Dhruv Rohatgi",
+        "Ankur Moitra",
+        "Abhishek Shetty",
+        "Andrej Risteski",
+        "Donya Saless",
+        "Yuchen Li",
+        "Dylan J. Foster"
+      ],
+      "edition": "arXiv 2510.03149v1",
+      "pages": 79,
+      "sha256": "fecd829b9bd59e51607805b750ef11bb1816f15d6faa375c393591e3a8bc31d3",
+      "title": "Taming Imperfect Process Verifiers: A Sampling Perspective on Backtracking",
+      "url": "https://arxiv.org/pdf/2510.03149v1",
+      "year": 2025
+    }
+  }
+}

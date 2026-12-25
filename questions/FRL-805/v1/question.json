@@ -1,0 +1,120 @@
+{
+  "edition": "2026.34",
+  "posed": "2025-11-11",
+  "question": {
+    "boundary": "Distribution-space projection proofs treating suboptimality η as a black box, rigidity proofs restricted to affine or polyhedral constraints with relative-interior solutions, or fixed known invariance maps Φ do not settle these open problems.",
+    "id": "FRL-805",
+    "lead": "In distribution space, Bregman projection onto a convex coherence set C_coh is the unique mechanism guaranteeing Pythagorean label-free self-improvement, and exhibits generator-invariant rigidity on affine and polyhedral constraint sets. Bridging this theory to non-convex neural SGD dynamics, general curved convex constraints, and jointly learned invariance maps Φ remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>η</mi><mi>T</mi></msub><mo>:</mo><mo>=</mo><msub><mi>J</mi><mi>λ</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>θ</mi><mi>T</mi></msub><mo stretchy=\"false\">)</mo><mo>−</mo><msub><mi>J</mi><mi>λ</mi></msub><mo stretchy=\"false\">(</mo><msub><mover accent=\"true\"><mi>π</mi><mo>^</mo></mover><mi>λ</mi></msub><mo stretchy=\"false\">)</mo><mo>&lt;</mo><mfrac><mi>α</mi><mn>2</mn></mfrac><msub><mrow><mi mathvariant=\"normal\">I</mi><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">v</mi></mrow><msup><mi>π</mi><mo>∗</mo></msup></msub><mo stretchy=\"false\">(</mo><msub><mover accent=\"true\"><mi>π</mi><mo>^</mo></mover><mi>λ</mi></msub><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi mathvariant=\"script\">T</mi><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">Π</mi><mo separator=\"true\">,</mo><msub><mi>π</mi><mn>0</mn></msub><mo stretchy=\"false\">)</mo><mo>:</mo><mo>=</mo><mo stretchy=\"false\">{</mo><mo stretchy=\"false\">(</mo><mi>x</mi><mo separator=\"true\">,</mo><msup><mi>x</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mo stretchy=\"false\">)</mo><mo>:</mo><msub><mover accent=\"true\"><mi>π</mi><mo>^</mo></mover><mi>F</mi></msub><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msub><mover accent=\"true\"><mi>π</mi><mo>^</mo></mover><mi>F</mi></msub><mo stretchy=\"false\">(</mo><msup><mi>x</mi><mo mathvariant=\"normal\" lspace=\"0em\" rspace=\"0em\">′</mo></msup><mo stretchy=\"false\">)</mo><mtext> </mtext><mi mathvariant=\"normal\">∀</mi><mi>F</mi><mo stretchy=\"false\">}</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\eta_T:=J_{\\lambda}(\\theta_T)-J_{\\lambda}(\\hat{\\pi}_{\\lambda})&lt;\\frac{\\alpha}{2}\\mathrm{Improv}_{\\pi^*}(\\hat{\\pi}_{\\lambda})^2,\\quad \\mathcal{T}(\\Pi,\\pi_0):=\\{(x,x&#x27;):\\hat{\\pi}_F(x)=\\hat{\\pi}_F(x&#x27;)\\ \\forall F\\}.</annotation></semantics></math>",
+    "meaning": "Resolve three open problems in coherence-based self-improvement: (1) analyze first-order non-convex neural SGD dynamics on J_λ(θ) to prove when optimization error η_T stays strictly below (α/2) Improv_{π*}(π̂_λ)^2; (2) extend dual-subspace parametrization and local generator-invariant rigidity beyond affine and polyhedral sets to general curved convex constraint sets (such as spectral, entropic, calibration, or KL-ball constraints); and (3) characterize joint learning of Φ and π without transformation bias overwhelming the coherence gain.",
+    "page": 51,
+    "paper": "mohricoherence",
+    "progress": [
+      {
+        "id": "FRL-805-E1",
+        "note": "Analyzes label-free self-improvement through likelihood sharpening rather than convex coherence projections or Bregman Pythagorean guarantees.",
+        "page": 8,
+        "paper": "huangsharpening",
+        "where": "Sections 3–4, pp. 7–13"
+      },
+      {
+        "id": "FRL-805-E2",
+        "note": "Studies KL-tilted self-consistency updates without establishing general Bregman uniqueness, rigidity, or non-convex parametric coherence dynamics.",
+        "page": 11,
+        "paper": "corderocertified",
+        "where": "Sections 3–4, pp. 10–13"
+      },
+      {
+        "id": "FRL-805-E3",
+        "note": "Applies Bregman tilting to inference-time iterative LLM guidance with environment feedback rather than label-free parametric coherence projection.",
+        "page": 5,
+        "paper": "blockbregmantilting",
+        "where": "Sections 3–4, pp. 4–10"
+      },
+      {
+        "id": "FRL-805-E4",
+        "note": "Proves Bregman projection uniqueness, multi-divergence orbit-averaging dichotomies, and affine/polyhedral rigidity, explicitly posing parametric SGD dynamics, general convex rigidity, and joint invariance learning as open.",
+        "page": 51,
+        "paper": "mohricoherence",
+        "where": "Theorems 6.5, 8.4, 8.6, 9.1–9.2, Lemma 9.4, pp. 22–36, and Sections 11–12, pp. 51–52"
+      }
+    ],
+    "related": [
+      "FRL-755",
+      "FRL-804",
+      "FRL-806"
+    ],
+    "revision": 1,
+    "setup": "Let π_0 : X → Δ(Y) be a baseline model, π* an unknown ground truth in a closed convex coherence set C_coh ⊂ Π_all (e.g., π(x) = π(Φ(x)) or logical/calibration constraints), and B_F the Bregman divergence of a Legendre generator F. Exact projection π̂_F satisfies E[B_F(π* ‖ π̂_F)] ≤ E[B_F(π* ‖ π_0)] − E[B_F(π̂_F ‖ π_0)], while parametric training minimizes J_λ(θ) = E[B_F(π_θ(x) ‖ π_0(x))] + λ E[D(π_θ(x), π_θ(Φ(x)))] with suboptimality η = J_λ(θ̃) − inf_{π in Π_all} J_λ(π) and improvement margin −√(2η/α).",
+    "status": "Open question",
+    "tex": "\\eta_T:=J_{\\lambda}(\\theta_T)-J_{\\lambda}(\\hat{\\pi}_{\\lambda})<\\frac{\\alpha}{2}\\mathrm{Improv}_{\\pi^*}(\\hat{\\pi}_{\\lambda})^2,\\quad \\mathcal{T}(\\Pi,\\pi_0):=\\{(x,x'):\\hat{\\pi}_F(x)=\\hat{\\pi}_F(x')\\ \\forall F\\}.",
+    "title": "When do non-convex neural optimization dynamics achieve coherence-based Bregman self-improvement, and how does generator-invariant rigidity extend to general convex sets?",
+    "topic": "Learning theory",
+    "where": "Sections 11–12, pp. 51–52, Theorem 6.5, p. 22, and Theorems 9.1–9.2 and Lemma 9.4, pp. 32–36",
+    "year": 2025
+  },
+  "source_versions": {
+    "blockbregmantilting": "2026-11-25",
+    "corderocertified": "2025-10-23",
+    "huangsharpening": "2024-12-04",
+    "mohricoherence": "2026-12-07"
+  },
+  "sources": {
+    "blockbregmantilting": {
+      "authors": [
+        "Jacob L. Block",
+        "Aryan Mokhtari",
+        "Sanjay Shakkottai"
+      ],
+      "edition": "arXiv 2611.35277v1",
+      "pages": 56,
+      "sha256": "6007a571dfd83822e646cbd94bf6031b98f6343eb4b51b24c8980c4e940e4d12",
+      "title": "Guiding LLMs at Inference Time via Bregman Tilting",
+      "url": "https://arxiv.org/pdf/2611.35277v1",
+      "year": 2026
+    },
+    "corderocertified": {
+      "authors": [
+        "Paula Cordero-Encinar",
+        "Andrew B. Duncan"
+      ],
+      "edition": "arXiv 2510.17472v2",
+      "pages": 48,
+      "sha256": "8ebbd60124b2562262638b647eb62223aace2cf8b270b4b4f6f07d7924ff205b",
+      "title": "Certified Self-Consistency: Statistical Guarantees and Test-Time Training for Reliable Reasoning in LLMs",
+      "url": "https://arxiv.org/pdf/2510.17472v2",
+      "year": 2025
+    },
+    "huangsharpening": {
+      "authors": [
+        "Audrey Huang",
+        "Cyril Zhang",
+        "Adam Block",
+        "Max Simchowitz",
+        "Dylan J. Foster",
+        "Jordan T. Ash",
+        "Dhruv Rohatgi",
+        "Akshay Krishnamurthy"
+      ],
+      "edition": "ICLR 2025 · arXiv 2412.01951v2",
+      "pages": 59,
+      "sha256": "df66bfb7d1cc8a34033a4783da1b21d4d9854ddcd87240f7d65930c5067b81fc",
+      "title": "Self-Improvement in Language Models: The Sharpening Mechanism",
+      "url": "https://arxiv.org/pdf/2412.01951v2",
+      "year": 2025
+    },
+    "mohricoherence": {
+      "authors": [
+        "Mehryar Mohri",
+        "Jon Schneider",
+        "Yifan Wu"
+      ],
+      "edition": "arXiv 2511.08440v2",
+      "pages": 62,
+      "sha256": "da304d7ae152359772cf6c4f204943ab2269615f9d060a08e63860e40cd206f2",
+      "title": "Coherence Mechanisms for Provable Self-Improvement",
+      "url": "https://arxiv.org/pdf/2511.08440v2",
+      "year": 2026
+    }
+  }
+}

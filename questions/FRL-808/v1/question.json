@@ -1,0 +1,122 @@
+{
+  "edition": "2026.34",
+  "posed": "2025-09-30",
+  "question": {
+    "boundary": "Linear-attention linear-regression TTT separations, decoupled multi-stage single-index constructions, one-layer-only softmax ICL lower bounds, or frozen-Jacobian local quadratic analyses do not resolve end-to-end nonlinear TTT and trajectory-level feature-learning adaptation.",
+    "id": "FRL-808",
+    "lead": "On nonlinear single-index tasks, one-layer softmax ICL suffers persistent Hermite bias at fixed dimension while a decoupled three-stage LoRA-TTT procedure achieves vanishing risk under OOD link shifts; separately, decision-theoretic TTT derives Bayes-optimal stopping horizons and update subspaces only in a frozen-Jacobian linearized quadratic regime. End-to-end joint nonlinear TTT guarantees, multi-layer softmax ICL lower bounds, and evolving-kernel trajectory theory remain open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi mathvariant=\"normal\">lim inf</mi><mo>⁡</mo></mrow><mrow><msub><mi>N</mi><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">t</mi></mrow></msub><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><msubsup><mi mathvariant=\"script\">R</mi><mrow><mi mathvariant=\"normal\">I</mi><mi mathvariant=\"normal\">C</mi><mi mathvariant=\"normal\">L</mi></mrow><mrow><mi>L</mi><mtext>-layer</mtext></mrow></msubsup><mo>−</mo><mi>τ</mi><mtext> vs. </mtext><msubsup><mi mathvariant=\"script\">R</mi><mrow><mi mathvariant=\"normal\">T</mi><mi mathvariant=\"normal\">T</mi><mi mathvariant=\"normal\">T</mi></mrow><mrow><mi mathvariant=\"normal\">e</mi><mn>2</mn><mi mathvariant=\"normal\">e</mi></mrow></msubsup><mo stretchy=\"false\">(</mo><msub><mi>N</mi><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">t</mi></mrow></msub><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msup><mi>T</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><msub><mi>P</mi><mi>n</mi></msub><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><msup><mi>U</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><msub><mi>P</mi><mi>n</mi></msub><mo separator=\"true\">,</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mtext> under </mtext><msub><mi>K</mi><mi>t</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>P</mi><mi>n</mi></msub><mo stretchy=\"false\">)</mo><mo>=</mo><msub><mi mathvariant=\"normal\">Φ</mi><mi>t</mi></msub><msubsup><mi mathvariant=\"normal\">Φ</mi><mi>t</mi><mi mathvariant=\"normal\">⊤</mi></msubsup><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\liminf_{N_{\\mathrm{test}}\\to\\infty}\\mathcal{R}_{\\mathrm{ICL}}^{L\\text{-layer}}-\\tau\\ \\text{vs.}\\ \\mathcal{R}_{\\mathrm{TTT}}^{\\mathrm{e2e}}(N_{\\mathrm{test}}),\\qquad \\bigl(T^*(P_n),U^*(P_n,x)\\bigr)\\text{ under }K_t(P_n)=\\Phi_t\\Phi_t^{\\top}.</annotation></semantics></math>",
+    "meaning": "First, prove matching excess-risk and sample-complexity bounds for standard end-to-end joint nonlinear TTT beyond decoupled three-stage training and single-index polynomials (covering multi-index and compositional classes), paired with sharp multi-layer (L ≥ 2) softmax ICL lower bounds under OOD link shifts. Second, extend Bayes-optimal stopping horizon T*(P_n) and update-subspace selection U*(P_n, x) from frozen-kernel quadratic surrogates to trajectory-level evolving feature kernels K_t = Φ_t Φ_t^T under nonlinear and self-supervised TTT losses.",
+    "page": 10,
+    "paper": "kuwatakattt",
+    "progress": [
+      {
+        "id": "FRL-808-E1",
+        "note": "Demonstrates large empirical gains of LoRA-TTT over ICL on structurally novel few-shot reasoning tasks, explicitly noting that characterizing which tasks benefit more from TTT than ICL remains open.",
+        "page": 8,
+        "paper": "akyurekttt",
+        "where": "Section 5, p. 8"
+      },
+      {
+        "id": "FRL-808-E2",
+        "note": "Establishes a TTT-versus-ICL separation for linear regression with linear attention, without addressing nonlinear softmax Hermite bias or OOD link-function shifts.",
+        "page": 6,
+        "paper": "gozetenttt",
+        "where": "Sections 3–4, pp. 5–9"
+      },
+      {
+        "id": "FRL-808-E3",
+        "note": "Proves 1-layer softmax ICL retains asymptotic Hermite bias while 3-stage LoRA-TTT achieves vanishing risk under link shifts, explicitly leaving end-to-end joint TTT, multi-index classes, and multi-layer ICL tradeoffs open.",
+        "page": 10,
+        "paper": "kuwatakattt",
+        "where": "Theorem 1.1, p. 2, Remark 2.3 and Section 3, pp. 5–8, and Section 6, p. 10"
+      },
+      {
+        "id": "FRL-808-E4",
+        "note": "Establishes conditional Bayes-gap, PAC-Bayes stopping, and optimal update-subspace theory in the local frozen-kernel quadratic regime, explicitly leaving evolving-kernel feature learning and self-supervised TTT losses open.",
+        "page": 9,
+        "paper": "wakayamattt",
+        "where": "Proposition 4.1, Theorems 5.2, 7.2, and 8.2, pp. 3–8, and Section 10, p. 9"
+      }
+    ],
+    "related": [
+      "FRL-749",
+      "FRL-799",
+      "FRL-801",
+      "FRL-807"
+    ],
+    "revision": 1,
+    "setup": "Consider nonlinear in-context regression y_i = σ_t*(⟨β_t, x_i⟩) + ξ_i with x_i ~ N(0, I_d), β_t in S^{r−1} ⊂ ℝ^d (r ≪ d), and shifting link functions σ_t* of generative exponent ge(σ*). Compare L-layer softmax ICL against end-to-end joint LoRA/MLP TTT updates. In decision-theoretic TTT, adapting within parameter subspace U ⊂ ℝ^p under frozen Jacobian kernel K(P_n) = J_w Π_U J_w^T acts as spectral filter g_T(λ) = 1 − (1 − ρ λ)^T with exact Bayes-gap, stopping horizon T*(P_n), and optimal subspace U*(P_n, x) only while K_t remains frozen and the loss is quadratic.",
+    "status": "Open question",
+    "tex": "\\liminf_{N_{\\mathrm{test}}\\to\\infty}\\mathcal{R}_{\\mathrm{ICL}}^{L\\text{-layer}}-\\tau\\ \\text{vs.}\\ \\mathcal{R}_{\\mathrm{TTT}}^{\\mathrm{e2e}}(N_{\\mathrm{test}}),\\qquad \\bigl(T^*(P_n),U^*(P_n,x)\\bigr)\\text{ under }K_t(P_n)=\\Phi_t\\Phi_t^{\\top}.",
+    "title": "What governs the end-to-end nonlinear ICL-versus-TTT separation and trajectory-level Bayes-optimal test-time adaptation beyond frozen kernels?",
+    "topic": "Learning theory",
+    "where": "Section 6, p. 10, and Theorem 1.1 and Remark 2.3, pp. 2 and 5–8",
+    "year": 2025
+  },
+  "source_versions": {
+    "akyurekttt": "2025-03-25",
+    "gozetenttt": "2026-02-21",
+    "kuwatakattt": "2026-09-10",
+    "wakayamattt": "2026-10-19"
+  },
+  "sources": {
+    "akyurekttt": {
+      "authors": [
+        "Ekin Akyürek",
+        "Mehul Damani",
+        "Adam Zweiger",
+        "Linlu Qiu",
+        "Han Guo",
+        "Jyothish Pari",
+        "Yoon Kim",
+        "Jacob Andreas"
+      ],
+      "edition": "ICML 2025 · arXiv 2411.07279v2",
+      "pages": 22,
+      "sha256": "9da8f434864b90ec18378dfa8c920e1d128e5bb694343f8a5a524302e17a5dad",
+      "title": "The Surprising Effectiveness of Test-Time Training for Few-Shot Learning",
+      "url": "https://arxiv.org/pdf/2411.07279v2",
+      "year": 2025
+    },
+    "gozetenttt": {
+      "authors": [
+        "Halil Alperen Gozeten",
+        "M. Emrullah Ildiz",
+        "Xuechen Zhang",
+        "Mahdi Soltanolkotabi",
+        "Marco Mondelli",
+        "Samet Oymak"
+      ],
+      "edition": "ICML 2025 · arXiv 2503.11842v2",
+      "pages": 38,
+      "sha256": "5353b3a5618f66f30c47055c6c3be571da7361adf118ffefd306acd43ec4d150",
+      "title": "Test-Time Training Provably Improves Transformers as In-Context Learners",
+      "url": "https://arxiv.org/pdf/2503.11842v2",
+      "year": 2026
+    },
+    "kuwatakattt": {
+      "authors": [
+        "Kento Kuwataka",
+        "Taiji Suzuki"
+      ],
+      "edition": "arXiv 2509.25741v3",
+      "pages": 44,
+      "sha256": "1f768f808f9df04d30e9031ea17e7f5ce3ea714cf02e359729fc0e5eb73b3aa0",
+      "title": "Test Time Training Enhances In-Context Learning of Nonlinear Functions",
+      "url": "https://arxiv.org/pdf/2509.25741v3",
+      "year": 2026
+    },
+    "wakayamattt": {
+      "authors": [
+        "Tomoya Wakayama"
+      ],
+      "edition": "arXiv 2606.15569v2",
+      "pages": 39,
+      "sha256": "9ecb26a02d736dd1ce2dd50dbd1d3b5b9390c81a8884263a25e963c47a5701a9",
+      "title": "A Decision-Theoretic View of Test-Time Training: When, How Far, and Which Directions to Adapt",
+      "url": "https://arxiv.org/pdf/2606.15569v2",
+      "year": 2026
+    }
+  }
+}

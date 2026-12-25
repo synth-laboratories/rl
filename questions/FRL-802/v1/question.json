@@ -1,0 +1,133 @@
+{
+  "edition": "2026.34",
+  "posed": "2026-12-07",
+  "question": {
+    "boundary": "Convex zero-momentum strict-stability analyses, linear quadratic stability conditions without nonlinear outer-loop training dynamics, or empirical comparisons of write stabilizers without capacity and non-collapse proofs do not settle this frontier.",
+    "id": "FRL-802",
+    "lead": "Strictly stable convex zero-momentum TTT layers are confined to aperiodic star-free automata whereas sitting at the exact stability edge β_eff = 2 solves NC^1-hard S_5 via Householder reflections; meanwhile, deep nonlinear TTT memories suffer state-dependent curvature divergence when unbounded and outer-loop silent rank collapse under orthogonalized write rules. The full expressivity–stability–capacity frontier remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>β</mi><mrow><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">f</mi><mi mathvariant=\"normal\">f</mi></mrow></msub><mo>≤</mo><mn>2</mn><mo>−</mo><mi>δ</mi><mo separator=\"true\">,</mo><mtext> </mtext><mi>μ</mi><mo>=</mo><mn>0</mn><mtext>  </mtext><mo>⟹</mo><mtext>  </mtext><mtext>star-free</mtext><mspace width=\"1em\"/><mtext>vs.</mtext><mspace width=\"1em\"/><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>t</mi><mo>≥</mo><mn>1</mn></mrow></munder><mi mathvariant=\"normal\">∥</mi><msub><mi>W</mi><mi>t</mi></msub><mi mathvariant=\"normal\">∥</mi><mo>&lt;</mo><mi mathvariant=\"normal\">∞</mi><mtext> </mtext><mo>∧</mo><mtext> </mtext><msub><mi>r</mi><mrow><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">f</mi><mi mathvariant=\"normal\">f</mi></mrow></msub><mo stretchy=\"false\">(</mo><msub><mi>W</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo>=</mo><mi mathvariant=\"normal\">Ω</mi><mo stretchy=\"false\">(</mo><mi>d</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\beta_{\\mathrm{eff}}\\le 2-\\delta,\\ \\mu=0\\implies\\text{star-free}\\quad\\text{vs.}\\quad \\sup_{t\\ge 1}\\|W_t\\|&lt;\\infty\\ \\wedge\\ r_{\\mathrm{eff}}(W_t)=\\Omega(d).</annotation></semantics></math>",
+    "meaning": "First, characterize the formal-language and state-tracking expressivity of TTT stacks with momentum μ strictly above 0, nonconvex deep inner losses, finite-precision write errors, and growing KV-cache hybrids. Second, prove necessary and sufficient write rules U_t(S_t) and outer-loop optimization conditions that simultaneously prevent forward-pass divergence and learned silent rank collapse—explaining why coupled bounded orthogonalization preserves rank while unit orthogonalization collapses—and bound their exact associative-memory capacity.",
+    "page": 36,
+    "paper": "licountingttt",
+    "progress": [
+      {
+        "id": "FRL-802-E1",
+        "note": "Introduces TTT-Linear and TTT-MLP layers treating fast weights as expressive linear-complexity hidden states without formal stability-vs-expressivity or silent-collapse proofs.",
+        "page": 4,
+        "paper": "suntttrnn",
+        "where": "Sections 2–3, pp. 3–7"
+      },
+      {
+        "id": "FRL-802-E2",
+        "note": "Shows linear KV-binding TTT layers reduce to learned linear attention, sharpening the distinction between linear and deep nonlinear fast-weight memories.",
+        "page": 4,
+        "paper": "liukvbinding",
+        "where": "Sections 3–4, pp. 3–7"
+      },
+      {
+        "id": "FRL-802-E3",
+        "note": "Proves strictly stable convex zero-momentum TTT stacks are aperiodic while β_eff = 2 solves S_5, explicitly leaving momentum, nonconvex deep inner losses, finite precision, and growing-cache hybrids open.",
+        "page": 7,
+        "paper": "licountingttt",
+        "where": "Theorems 2, 7, 8, and 10, pp. 5–8, and Appendix F, p. 36"
+      },
+      {
+        "id": "FRL-802-E4",
+        "note": "Identifies state-dependent curvature divergence and learned silent rank collapse in deep TTT memories, explicitly leaving open why coupled bounded orthogonalization prevents collapse and general non-collapse capacity bounds.",
+        "page": 10,
+        "paper": "legerdeepttt",
+        "where": "Proposition 1, p. 4, Section 3.2, p. 4, and Sections 6–7, pp. 10–11"
+      }
+    ],
+    "related": [
+      "FRL-720",
+      "FRL-788",
+      "FRL-793",
+      "FRL-807"
+    ],
+    "revision": 1,
+    "setup": "A TTT memory layer maintains fast weights W_t updated at each token x_t by M_t = μ M_{t−1} − η(x_t) ∇ℓ_{x_t}(W_{t−1}) and W_t = α(x_t) W_{t−1} + M_t with effective step size β_eff(x) = (η(x) L_x + 1 − α(x)) / (1 − μ). For deep nonlinear memories M_W(k) = W_2 σ(W_1 k), Gauss–Newton curvature scales with ‖W_t‖^2, causing single-pass divergence unless writes U_t(S_t) are bounded (e.g., unit vs. coupled usq Newton–Schulz orthogonalization), which can trigger outer-loop training to drive momentum gates toward zero and collapse effective rank r_eff(W_t) = (∑_i σ_i(W_t))^2 / ∑_i σ_i(W_t)^2.",
+    "status": "Open question",
+    "tex": "\\beta_{\\mathrm{eff}}\\le 2-\\delta,\\ \\mu=0\\implies\\text{star-free}\\quad\\text{vs.}\\quad \\sup_{t\\ge 1}\\|W_t\\|<\\infty\\ \\wedge\\ r_{\\mathrm{eff}}(W_t)=\\Omega(d).",
+    "title": "What governs the stability–expressivity–capacity frontier and silent rank collapse of deep Test-Time-Training memory layers with momentum and nonconvex inner losses?",
+    "topic": "Representation learning",
+    "where": "Appendix F, p. 36, and Theorems 2, 7, 8, and 10, pp. 5–8",
+    "year": 2026
+  },
+  "source_versions": {
+    "legerdeepttt": "2026-12-17",
+    "licountingttt": "2026-12-07",
+    "liukvbinding": "2026-05-12",
+    "suntttrnn": "2025-08-31"
+  },
+  "sources": {
+    "legerdeepttt": {
+      "authors": [
+        "Joseph Léger",
+        "Amaury Planquart",
+        "Lai Xing Ng",
+        "Joo Hwee Lim",
+        "Christophe Jouffrais",
+        "Benoit R. Cottereau",
+        "Qianli Xu"
+      ],
+      "edition": "ICLR 2027 · arXiv 2612.29065v1",
+      "pages": 22,
+      "sha256": "e2ed771691bc2e6b00f3625e696d28bac6d99fb62c22c00e8d96b8c549b2b130",
+      "title": "Stability of Deep Test-Time-Training Memories: Divergence and Silent Collapse",
+      "url": "https://arxiv.org/pdf/2612.29065v1",
+      "year": 2026
+    },
+    "licountingttt": {
+      "authors": [
+        "Yunhe Li",
+        "Tao Jiang",
+        "Haoyu Zhang",
+        "Linqi Song"
+      ],
+      "edition": "arXiv 2612.10530v1",
+      "pages": 36,
+      "sha256": "b79c5c7a1e8bec774595a4f80cf6dd11b4c2e0d900c461c851bc06a4a19a6caa",
+      "title": "Strict Stability Limits Reliable Counting with Test-Time Gradient Updates",
+      "url": "https://arxiv.org/pdf/2612.10530v1",
+      "year": 2026
+    },
+    "liukvbinding": {
+      "authors": [
+        "Junchen Liu",
+        "Sven Elflein",
+        "Or Litany",
+        "Zan Gojcic",
+        "Ruilong Li"
+      ],
+      "edition": "arXiv 2602.21204v4",
+      "pages": 20,
+      "sha256": "d84398005dad0b95d64a66a850eb8b114b76951387afd670442f95e21b898cd4",
+      "title": "Test-Time Training with KV Binding Is Secretly Linear Attention",
+      "url": "https://arxiv.org/pdf/2602.21204v4",
+      "year": 2026
+    },
+    "suntttrnn": {
+      "authors": [
+        "Yu Sun",
+        "Xinhao Li",
+        "Karan Dalal",
+        "Jiarui Xu",
+        "Arjun Vikram",
+        "Genghan Zhang",
+        "Yann Dubois",
+        "Xinlei Chen",
+        "Xiaolong Wang",
+        "Sanmi Koyejo",
+        "Tatsunori Hashimoto",
+        "Carlos Guestrin"
+      ],
+      "edition": "arXiv 2407.04620v4",
+      "pages": 33,
+      "sha256": "46c960fa5abc08a651d52ffba5e2e59d9b4cd2ebecda02f4fb999a1873102163",
+      "title": "Learning to (Learn at Test Time): RNNs with Expressive Hidden States",
+      "url": "https://arxiv.org/pdf/2407.04620v4",
+      "year": 2025
+    }
+  }
+}

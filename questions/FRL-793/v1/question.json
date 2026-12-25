@@ -1,0 +1,127 @@
+{
+  "edition": "2026.34",
+  "posed": "2020-10-27",
+  "question": {
+    "boundary": "Fixed-policy evaluation proofs with normal transition-kernel operators, deep-linear surrogate-penalty analyses where the actual implicit regularizer h is assumed rather than derived, or heuristic regularizers without non-asymptotic nonlinear convergence proofs to Q* do not resolve this problem.",
+    "id": "FRL-793",
+    "lead": "Bootstrapped value-based deep RL suffers severe penultimate-layer effective-rank collapse at high replay ratios, yet existing rank-collapse proofs treat only fixed-policy normal kernel operators or deep linear networks with an assumed explicit rank surrogate. Exact finite-width nonlinear ReLU dynamics under max-backup control and provable collapse-preventing regularizers converging to Q* remain open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><msub><mrow><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">k</mi></mrow><mi>δ</mi></msub><mo stretchy=\"false\">(</mo><msub><mi mathvariant=\"normal\">Φ</mi><mi>k</mi></msub><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo><mo>=</mo><mi>f</mi><mo stretchy=\"false\">(</mo><mi>k</mi><mo separator=\"true\">,</mo><mi>σ</mi><mo separator=\"true\">,</mo><msub><mi>τ</mi><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">g</mi></mrow></msub><mo separator=\"true\">,</mo><mi>γ</mi><mo separator=\"true\">,</mo><mi>m</mi><mo stretchy=\"false\">)</mo><mo>→</mo><msub><mi>r</mi><mi mathvariant=\"normal\">∞</mi></msub><mo>≪</mo><mi>d</mi><mtext> </mtext><mo>⟺</mo><mtext> </mtext><mi mathvariant=\"normal\">∃</mi><mtext> </mtext><mi mathvariant=\"script\">R</mi><mo stretchy=\"false\">(</mo><mi>θ</mi><mo stretchy=\"false\">)</mo><mo>:</mo><munder><mrow><mi mathvariant=\"normal\">lim inf</mi><mo>⁡</mo></mrow><mrow><mi>k</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><msub><mrow><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">k</mi></mrow><mi>δ</mi></msub><mo stretchy=\"false\">(</mo><msub><mi mathvariant=\"normal\">Φ</mi><mi>k</mi></msub><mo stretchy=\"false\">)</mo><mo>≥</mo><msub><mi>r</mi><mrow><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">t</mi></mrow></msub><mtext> </mtext><mo>∧</mo><mtext> </mtext><msub><mi>Q</mi><msub><mi>θ</mi><mi>k</mi></msub></msub><mo>→</mo><msup><mi>Q</mi><mo>∗</mo></msup><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathbb{E}[\\mathrm{srank}_{\\delta}(\\Phi_k)]=f(k,\\sigma,\\tau_{\\mathrm{targ}},\\gamma,m)\\to r_{\\infty}\\ll d\\ \\Longleftrightarrow\\ \\exists\\,\\mathcal{R}(\\theta):\\liminf_{k\\to\\infty}\\mathrm{srank}_{\\delta}(\\Phi_k)\\ge r_{\\mathrm{opt}}\\ \\wedge\\ Q_{\\theta_k}\\to Q^*.</annotation></semantics></math>",
+    "meaning": "Characterize the exact finite-width nonlinear (ReLU) SGD and gradient-flow dynamics of feature effective rank srank_δ(Φ_k) under off-policy control bootstrapping (Bellman optimality operator T*, non-normal P^{π_k}, moving target networks, and high UTD σ), and determine the minimal explicit regularizer or normalization that provably prevents rank collapse while guaranteeing convergence to Q*.",
+    "page": 7,
+    "paper": "kumarunderparam",
+    "progress": [
+      {
+        "id": "FRL-793-E1",
+        "note": "Identifies implicit under-parameterization in bootstrapped deep Q-learning, proves collapse in fixed-policy kernel and deep-linear surrogate models while noting the true nonlinear implicit penalty is unknown, and proposes a heuristic singular-value regularizer.",
+        "page": 6,
+        "paper": "kumarunderparam",
+        "where": "Theorems 4.1–4.2, pp. 5–7, and Section 5, Eq. 6, p. 8"
+      },
+      {
+        "id": "FRL-793-E2",
+        "note": "Demonstrates that high replay ratios exacerbate dormant ReLU neurons alongside representation rank drop in deep RL and proposes heuristic neuron recycling without finite-width nonlinear rank-dynamics proofs.",
+        "page": 6,
+        "paper": "sokardormant",
+        "where": "Sections 3–6, pp. 4–9"
+      },
+      {
+        "id": "FRL-793-E3",
+        "note": "Shows that representation rank collapse interacts with activation saturation and optimization curvature in deep RL, leaving nonlinear control bootstrapping dynamics open.",
+        "page": 5,
+        "paper": "lyleplasticity",
+        "where": "Sections 3–5, pp. 4–8"
+      },
+      {
+        "id": "FRL-793-E4",
+        "note": "Analyzes target-network refresh schedules for linear and tabular Q-learning stability without characterizing finite-width nonlinear feature-rank collapse.",
+        "page": 4,
+        "paper": "willecycles",
+        "where": "Sections 2–4, pp. 3–10"
+      }
+    ],
+    "related": [
+      "FRL-174",
+      "FRL-193",
+      "FRL-480",
+      "FRL-481",
+      "FRL-791",
+      "FRL-792",
+      "FRL-794"
+    ],
+    "revision": 1,
+    "setup": "Let Φ_k in ℝ^{|D| × d} be the penultimate-layer feature matrix of a finite-width nonlinear (ReLU) Q-network Q_{θ_k}(s, a) = w_k^T φ_{θ_k}(s, a) after k iterations of bootstrapped fitted Q-iteration or DQN with control targets y_k(s, a) = r(s, a) + γ max_{a'} Q_{\\bar{θ}_k}(s', a'), replay ratio (UTD) σ, and target update rate τ_targ. Define the δ-effective rank srank_δ(Φ) := min{r : ∑_{i=1}^r σ_i(Φ) / ∑_{j=1}^d σ_j(Φ) ≥ 1 − δ}. Existing theory covers only fixed-policy normal kernel operators (Theorem 4.1) or deep linear networks with an assumed penalty (Theorem 4.2).",
+    "status": "Open question",
+    "tex": "\\mathbb{E}[\\mathrm{srank}_{\\delta}(\\Phi_k)]=f(k,\\sigma,\\tau_{\\mathrm{targ}},\\gamma,m)\\to r_{\\infty}\\ll d\\ \\Longleftrightarrow\\ \\exists\\,\\mathcal{R}(\\theta):\\liminf_{k\\to\\infty}\\mathrm{srank}_{\\delta}(\\Phi_k)\\ge r_{\\mathrm{opt}}\\ \\wedge\\ Q_{\\theta_k}\\to Q^*.",
+    "title": "What are the exact finite-width nonlinear effective-rank collapse dynamics in bootstrapped Q-learning, and what minimal regularizer guarantees both non-collapse and convergence to Q*?",
+    "topic": "Representation learning",
+    "where": "Section 4.2, Eq. 5 and Theorem 4.2, pp. 6–7, and Section 5, p. 8",
+    "year": 2020
+  },
+  "source_versions": {
+    "kumarunderparam": "2021-10-25",
+    "lyleplasticity": "2023-11-27",
+    "sokardormant": "2023-06-13",
+    "willecycles": "2026-12-16"
+  },
+  "sources": {
+    "kumarunderparam": {
+      "authors": [
+        "Aviral Kumar",
+        "Rishabh Agarwal",
+        "Dibya Ghosh",
+        "Sergey Levine"
+      ],
+      "edition": "ICLR 2021 · arXiv 2010.14498v2",
+      "pages": 36,
+      "sha256": "91cd3a192e50b97da8102726cd6744513764a42a9a9d38e205680528de1044ac",
+      "title": "Implicit Under-Parameterization Inhibits Data-Efficient Deep Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2010.14498v2",
+      "year": 2021
+    },
+    "lyleplasticity": {
+      "authors": [
+        "Clare Lyle",
+        "Zeyu Zheng",
+        "Evgenii Nikishin",
+        "Bernardo Avila Pires",
+        "Razvan Pascanu",
+        "Will Dabney"
+      ],
+      "edition": "ICML 2023 · arXiv 2303.01486v4",
+      "pages": 22,
+      "sha256": "bae256930c249f7cc7e102de255f721b6126f8dd630a40a36a5f8540a5e66d78",
+      "title": "Understanding Plasticity in Neural Networks",
+      "url": "https://arxiv.org/pdf/2303.01486v4",
+      "year": 2023
+    },
+    "sokardormant": {
+      "authors": [
+        "Ghada Sokar",
+        "Rishabh Agarwal",
+        "Pablo Samuel Castro",
+        "Utku Evci"
+      ],
+      "edition": "ICML 2023 · arXiv 2302.12902v2",
+      "pages": 24,
+      "sha256": "b4c284de0c66f20210985bdd1e532a8a4131cf16f18b8125bd64eee6ac834f4a",
+      "title": "The Dormant Neuron Phenomenon in Deep Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2302.12902v2",
+      "year": 2023
+    },
+    "willecycles": {
+      "authors": [
+        "Benedikt Wille",
+        "Simon Weissmann",
+        "Tilman Aach",
+        "Sebastian Kassing",
+        "Leif Döring"
+      ],
+      "edition": "arXiv 2612.27450v1",
+      "pages": 66,
+      "sha256": "13e998cd1c55839ba334416a608ab48c50cc6ffd6397850063561fe43be890a6",
+      "title": "On Target Update Schedules in Q-learning Under Independent and Markovian Sampling",
+      "url": "https://arxiv.org/pdf/2612.27450v1",
+      "year": 2026
+    }
+  }
+}

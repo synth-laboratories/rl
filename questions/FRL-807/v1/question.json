@@ -1,0 +1,123 @@
+{
+  "edition": "2026.34",
+  "posed": "2024-10-10",
+  "question": {
+    "boundary": "Expressivity constructions without training-dynamics proofs, single-layer linear attention convergence, or looped convergence requiring exponentially large prompt lengths n ≫ d^4 L^2 2^{4L} do not resolve these questions.",
+    "id": "FRL-807",
+    "lead": "Global gradient-flow convergence to in-context gradient descent is proved only for single-layer linear self-attention and for weight-shared looped linear Transformers in the exponentially large context regime n ≫ d^4 L^2 2^{4L}. Proving global convergence for non-looped multi-layer Transformers, practical small contexts n ≲ d, test-time loop extrapolation L_test ≫ L_train, and multi-layer softmax attention under varying covariates remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>θ</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mo>−</mo><msub><mi mathvariant=\"normal\">∇</mi><mi>θ</mi></msub><msub><mi mathvariant=\"script\">L</mi><mi>L</mi></msub><mo stretchy=\"false\">(</mo><mi>θ</mi><mo stretchy=\"false\">)</mo><mo>→</mo><msubsup><mi>θ</mi><mrow><mi mathvariant=\"normal\">G</mi><mi mathvariant=\"normal\">D</mi></mrow><mo>∗</mo></msubsup><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mn>1</mn><mo>&lt;</mo><mi>n</mi><mo>≲</mo><mi>d</mi><mo>:</mo><mtext> </mtext><msub><mi mathvariant=\"script\">L</mi><msub><mi>L</mi><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">t</mi></mrow></msub></msub><mo stretchy=\"false\">(</mo><msub><mi>A</mi><mrow><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">t</mi></mrow></msub><mo stretchy=\"false\">(</mo><msub><mi>L</mi><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">n</mi></mrow></msub><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mn>0</mn><mo stretchy=\"false\">)</mo><mo>↓</mo><mn>0</mn><mtext> as </mtext><msub><mi>L</mi><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">t</mi></mrow></msub><mo>→</mo><mi mathvariant=\"normal\">∞</mi><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\frac{d\\theta}{dt}=-\\nabla_{\\theta}\\mathcal{L}_L(\\theta)\\to\\theta_{\\mathrm{GD}}^*,\\qquad 1&lt;n\\lesssim d:\\ \\mathcal{L}_{L_{\\mathrm{test}}}(A_{\\mathrm{opt}}(L_{\\mathrm{train}}),0)\\downarrow 0\\text{ as }L_{\\mathrm{test}}\\to\\infty.</annotation></semantics></math>",
+    "meaning": "Resolve four coupled optimization questions for in-context gradient descent: (1) characterize all critical points and prove global convergence for non-looped multi-layer (L ≥ 2) Transformers without weight sharing; (2) prove looped linear Transformer convergence in the practical regime 1 strictly below n ≲ d (removing the exponential 2^{4L} context-length requirement); (3) prove test-time loop extrapolation L_test ≫ L_train monotonically decreases risk; and (4) extend global convergence to multi-layer softmax attention and prompt-varying covariates Σ_t ~ P_Σ.",
+    "page": 10,
+    "paper": "gatmirylooped",
+    "progress": [
+      {
+        "id": "FRL-807-E1",
+        "note": "Characterizes 1-layer global optima as preconditioned GD and multi-layer stationary points with multiple critical points, explicitly leaving the full multi-layer landscape and softmax attention open.",
+        "page": 10,
+        "paper": "ahnpreconditioned",
+        "where": "Theorems 1–5, pp. 4–9, and Section 6, p. 10"
+      },
+      {
+        "id": "FRL-807-E2",
+        "note": "Proves 1-layer linear self-attention global gradient-flow convergence via a PL inequality and shows covariate-shift brittleness, explicitly leaving multi-layer nonlinear and varying-Σ_t dynamics open.",
+        "page": 20,
+        "paper": "zhangtrainedicl",
+        "where": "Theorem 4.1, Lemma 5.4, and Section 6, pp. 18–20"
+      },
+      {
+        "id": "FRL-807-E3",
+        "note": "Proves expressivity and statistical generalization for multi-step in-context algorithm selection without proving gradient-flow global convergence.",
+        "page": 8,
+        "paper": "baistatisticians",
+        "where": "Sections 3–5, pp. 6–14"
+      },
+      {
+        "id": "FRL-807-E4",
+        "note": "Proves global gradient-flow convergence for weight-shared looped linear Transformers when 8 L d^2 / √n ≤ 2^{−2L}, explicitly leaving non-looped layers, small n ≲ d, test-time loop extrapolation, and softmax attention open.",
+        "page": 10,
+        "paper": "gatmirylooped",
+        "where": "Theorems 3.2–3.4 and 4.5, pp. 6–9, and Sections 5.2 and 6, p. 10"
+      }
+    ],
+    "related": [
+      "FRL-720",
+      "FRL-723",
+      "FRL-749",
+      "FRL-795",
+      "FRL-808"
+    ],
+    "revision": 1,
+    "setup": "Consider in-context linear regression prompts Z_0 = [[x_1, ..., x_n, x_q], [y_1, ..., y_n, 0]] in ℝ^{(d+1) × (n+1)} with x_i, x_q ~ N(0, Σ*), w* ~ N(0, (Σ*)^(−1)), and y_i = ⟨w*, x_i⟩. An L-layer Transformer TF_L(Z_0; θ) (non-looped with distinct {P_ℓ, Q_ℓ} or looped with shared weights, linear or softmax attention) is trained by gradient flow dθ/dt = −∇_θ L_L(θ) on population squared risk; for looped linear attention with u = 0, L_L(A, 0) = E_X[tr((I − A^{1/2} Σ̂ A^{1/2})^{2L})].",
+    "status": "Open question",
+    "tex": "\\frac{d\\theta}{dt}=-\\nabla_{\\theta}\\mathcal{L}_L(\\theta)\\to\\theta_{\\mathrm{GD}}^*,\\qquad 1<n\\lesssim d:\\ \\mathcal{L}_{L_{\\mathrm{test}}}(A_{\\mathrm{opt}}(L_{\\mathrm{train}}),0)\\downarrow 0\\text{ as }L_{\\mathrm{test}}\\to\\infty.",
+    "title": "Does gradient flow on multi-layer non-looped, small-context looped, or softmax Transformers globally converge to multi-step in-context gradient descent with test-time loop extrapolation?",
+    "topic": "Optimization",
+    "where": "Section 5.2 and Section 6, p. 10, and Theorems 3.2–3.4 and 4.5, pp. 6–9",
+    "year": 2024
+  },
+  "source_versions": {
+    "ahnpreconditioned": "2023-11-09",
+    "baistatisticians": "2023-07-06",
+    "gatmirylooped": "2024-10-10",
+    "zhangtrainedicl": "2023-10-19"
+  },
+  "sources": {
+    "ahnpreconditioned": {
+      "authors": [
+        "Kwangjun Ahn",
+        "Xiang Cheng",
+        "Hadi Daneshmand",
+        "Suvrit Sra"
+      ],
+      "edition": "NeurIPS 2023 · arXiv 2306.00297v2",
+      "pages": 37,
+      "sha256": "c4e289190be427951832691607e75622ca3f0ccab2523e6e8c5c25c34439ae2b",
+      "title": "Transformers Learn to Implement Preconditioned Gradient Descent for In-Context Learning",
+      "url": "https://arxiv.org/pdf/2306.00297v2",
+      "year": 2023
+    },
+    "baistatisticians": {
+      "authors": [
+        "Yu Bai",
+        "Fan Chen",
+        "Huan Wang",
+        "Caiming Xiong",
+        "Song Mei"
+      ],
+      "edition": "NeurIPS 2023 · arXiv 2306.04637v2",
+      "pages": 93,
+      "sha256": "ccec22655e87374fbdc818ccaa636d2b0e5ee985e52e6f50c08e702ce6f845bc",
+      "title": "Transformers as Statisticians: Provable In-Context Learning with In-Context Algorithm Selection",
+      "url": "https://arxiv.org/pdf/2306.04637v2",
+      "year": 2023
+    },
+    "gatmirylooped": {
+      "authors": [
+        "Khashayar Gatmiry",
+        "Nikunj Saunshi",
+        "Sashank J. Reddi",
+        "Stefanie Jegelka",
+        "Sanjiv Kumar"
+      ],
+      "edition": "ICLR 2025 · arXiv 2410.08292v1",
+      "pages": 23,
+      "sha256": "f63796c02112146114081a7f7a5e37bd6e9086e1ae67fccb3fe5c37a93c79ea6",
+      "title": "Can Looped Transformers Learn to Implement Multi-step Gradient Descent for In-context Learning?",
+      "url": "https://arxiv.org/pdf/2410.08292v1",
+      "year": 2025
+    },
+    "zhangtrainedicl": {
+      "authors": [
+        "Ruiqi Zhang",
+        "Spencer Frei",
+        "Peter L. Bartlett"
+      ],
+      "edition": "JMLR 2024 · arXiv 2306.09927v3",
+      "pages": 50,
+      "sha256": "209c52659e02a9383410ea8919ac16d645cc1ace01ce766330f55a5a9cb2cf99",
+      "title": "Trained Transformers Learn Linear Models In-Context",
+      "url": "https://arxiv.org/pdf/2306.09927v3",
+      "year": 2024
+    }
+  }
+}

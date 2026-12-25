@@ -1,0 +1,131 @@
+{
+  "edition": "2026.34",
+  "posed": "2025-10-01",
+  "question": {
+    "boundary": "Analyses restricted to affine frozen- or cloned-unit subspaces, training-loss-only recovery experiments that do not certify out-of-distribution generalization, or empirical perturbation benchmarks where Vision Transformers fail to leave cloned manifolds do not settle these questions.",
+    "id": "FRL-791",
+    "lead": "Affine frozen-unit and cloned-unit manifolds are invariant traps for gradient descent, SGD, momentum, and Adam across arbitrary continual task sequences, yet practical neural training exhibits broader plasticity collapse. Whether curved nonlinear LoP manifolds exist, how normal-bundle curvature governs perturbation escape time, and whether recovered networks match fresh-initialization generalization remain open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi mathvariant=\"normal\">∇</mi><mi>θ</mi></msub><msub><mi>L</mi><mi>τ</mi></msub><mo>∈</mo><msub><mi>T</mi><mi>θ</mi></msub><msub><mi mathvariant=\"script\">M</mi><mrow><mi mathvariant=\"normal\">N</mi><mi mathvariant=\"normal\">L</mi></mrow></msub><mo separator=\"true\">,</mo><mspace width=\"1em\"/><msub><mi>T</mi><mrow><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">c</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>σ</mi><mo separator=\"true\">,</mo><msubsup><mi mathvariant=\"normal\">∇</mi><mo lspace=\"0em\" rspace=\"0em\">⊥</mo><mn>2</mn></msubsup><mi>L</mi><msub><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"script\">M</mi></msub><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><mi mathvariant=\"script\">R</mi><mo stretchy=\"false\">(</mo><msub><mi>θ</mi><mrow><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">c</mi></mrow></msub><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo><mo>≤</mo><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><mi mathvariant=\"script\">R</mi><mo stretchy=\"false\">(</mo><msub><mi>θ</mi><mrow><mi mathvariant=\"normal\">f</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">h</mi></mrow></msub><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo><mo>+</mo><mi>o</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\nabla_{\\theta}L_{\\tau}\\in T_{\\theta}\\mathcal{M}_{\\mathrm{NL}},\\quad T_{\\mathrm{esc}}(\\sigma,\\nabla^2_{\\perp}L|_{\\mathcal{M}}),\\quad \\mathbb{E}[\\mathcal{R}(\\theta_{\\mathrm{rec}})]\\le\\mathbb{E}[\\mathcal{R}(\\theta_{\\mathrm{fresh}})]+o(1).</annotation></semantics></math>",
+    "meaning": "Resolve three coupled dynamical-systems questions for continual loss of plasticity: (1) do non-affine curved LoP manifolds exist and attract finite-step SGD or Adam in practical deep networks; (2) how does the normal-bundle Hessian spectrum ∇^2_⊥ L|_M determine the minimum perturbation scale and step count required to escape a saddle LoP manifold; and (3) once escaped via noise, shrink-and-perturb, or neuron regeneration, can post-recovery trajectories match the out-of-distribution generalization of a freshly initialized network?",
+    "page": 9,
+    "paper": "joudakiplasticity",
+    "progress": [
+      {
+        "id": "FRL-791-E1",
+        "note": "Formalizes continual reinforcement learning as perpetual non-stationary adaptation where agents must retain ongoing learning capacity across unbounded experience.",
+        "page": 5,
+        "paper": "abelcontinualrl",
+        "where": "Sections 2–4, pp. 3–8"
+      },
+      {
+        "id": "FRL-791-E2",
+        "note": "Establishes continual plasticity collapse across supervised and RL benchmarks and introduces Continual Backpropagation empirically without manifold escape proofs.",
+        "page": 4,
+        "paper": "dohareplasticity",
+        "where": "Sections 2–4, pp. 3–10"
+      },
+      {
+        "id": "FRL-791-E3",
+        "note": "Empirically disentangles normalization, weight decay, and feature-rank pathologies behind plasticity loss without proving escape-time or post-recovery generalization laws.",
+        "page": 6,
+        "paper": "lyledisentangle",
+        "where": "Sections 3–5, pp. 5–12"
+      },
+      {
+        "id": "FRL-791-E4",
+        "note": "Proves affine frozen- and cloned-unit LoP manifolds trap first-order optimizers and explicitly poses curved nonlinear LoP manifolds, normal-curvature escape dynamics, and post-recovery generalization equivalence as open.",
+        "page": 4,
+        "paper": "joudakiplasticity",
+        "where": "Definition 2.1, p. 3, Theorems 2.1–2.2, pp. 4–5, Theorem 3.1, p. 6, and Section 5, p. 9"
+      }
+    ],
+    "related": [
+      "FRL-501",
+      "FRL-792",
+      "FRL-793",
+      "FRL-795"
+    ],
+    "revision": 1,
+    "setup": "Let parameters θ(t) in Θ ⊆ ℝ^p evolve under gradient flow or discrete SGD/Adam across a non-stationary sequence of tasks τ = 1, 2, .... A submanifold M ⊂ Θ is a functional Loss-of-Plasticity (LoP) manifold if ∇_θ L_τ(θ) in T_θ M for all θ in M and all tasks τ. While affine frozen-unit manifolds M_F and equitable cloned-unit manifolds M_C are exact invariant traps (Theorem 2.1) approached by rich-regime rank dynamics (Theorem 3.1), curved manifolds, normal-bundle Hessian spectra ∇^2_⊥ L|_M, and post-escape generalization risk R_gen remain uncharacterized.",
+    "status": "Open question",
+    "tex": "\\nabla_{\\theta}L_{\\tau}\\in T_{\\theta}\\mathcal{M}_{\\mathrm{NL}},\\quad T_{\\mathrm{esc}}(\\sigma,\\nabla^2_{\\perp}L|_{\\mathcal{M}}),\\quad \\mathbb{E}[\\mathcal{R}(\\theta_{\\mathrm{rec}})]\\le\\mathbb{E}[\\mathcal{R}(\\theta_{\\mathrm{fresh}})]+o(1).",
+    "title": "Do nonlinear loss-of-plasticity manifolds trap finite-step SGD, what normal-curvature law governs escape time, and does recovery restore fresh-initialization generalization?",
+    "topic": "Optimization",
+    "where": "Section 5, p. 9, Definition 2.1, p. 3, and Theorem 2.1, p. 4",
+    "year": 2025
+  },
+  "source_versions": {
+    "abelcontinualrl": "2023-12-01",
+    "dohareplasticity": "2024-04-09",
+    "joudakiplasticity": "2026-05-17",
+    "lyledisentangle": "2024-02-29"
+  },
+  "sources": {
+    "abelcontinualrl": {
+      "authors": [
+        "David Abel",
+        "André Barreto",
+        "Benjamin Van Roy",
+        "Doina Precup",
+        "Hado van Hasselt",
+        "Satinder Singh"
+      ],
+      "edition": "NeurIPS 2023 · arXiv 2307.11046v2",
+      "pages": 31,
+      "sha256": "b24e617906b2c9c1bbf6f09bc9595239071af6501b1514d69520cb94301f9c7a",
+      "title": "A Definition of Continual Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2307.11046v2",
+      "year": 2023
+    },
+    "dohareplasticity": {
+      "authors": [
+        "Shibhansh Dohare",
+        "J. Fernando Hernandez-Garcia",
+        "Parash Rahman",
+        "A. Rupam Mahmood",
+        "Richard S. Sutton"
+      ],
+      "edition": "Nature 2024 · arXiv 2306.13812v3",
+      "pages": 44,
+      "sha256": "c2f26141e758865926a7063c36344a01de615b8ba87e3e376e298fbe5882fa5f",
+      "title": "Maintaining Plasticity in Deep Continual Learning",
+      "url": "https://arxiv.org/pdf/2306.13812v3",
+      "year": 2024
+    },
+    "joudakiplasticity": {
+      "authors": [
+        "Amir Joudaki",
+        "Giulia Lanzillotta",
+        "Mohammad Samragh Razlighi",
+        "Iman Mirzadeh",
+        "Keivan Alizadeh",
+        "Thomas Hofmann",
+        "Mehrdad Farajtabar",
+        "Fartash Faghri"
+      ],
+      "edition": "ICLR 2026 · arXiv 2510.00304v3",
+      "pages": 29,
+      "sha256": "371c9d81d683200771f01fdb6d39923f1ba7725bd2f1f3ce42dd07ade45d2ff9",
+      "title": "Barriers for Learning in an Evolving World: Mathematical Understanding of Loss of Plasticity",
+      "url": "https://arxiv.org/pdf/2510.00304v3",
+      "year": 2026
+    },
+    "lyledisentangle": {
+      "authors": [
+        "Clare Lyle",
+        "Zeyu Zheng",
+        "Khimya Khetarpal",
+        "Will Dabney",
+        "Hado van Hasselt",
+        "Razvan Pascanu",
+        "James Martens"
+      ],
+      "edition": "CoLLAs 2024 · arXiv 2402.18762v1",
+      "pages": 32,
+      "sha256": "815b00d9d87eb371ef001d8798ea6fe7ee173b46a2b486b99902e5750b82b7b8",
+      "title": "Disentangling the Causes of Plasticity Loss in Neural Networks",
+      "url": "https://arxiv.org/pdf/2402.18762v1",
+      "year": 2024
+    }
+  }
+}

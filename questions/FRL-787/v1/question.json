@@ -1,0 +1,119 @@
+{
+  "edition": "2026.34",
+  "posed": "2026-11-02",
+  "question": {
+    "boundary": "Action-independent noiseless beacon–odometry cycles (Proposition 1), window-length bounds requiring exponential Dobrushin filter contraction, or predictive-sufficiency upper bounds without bit-budget converses do not resolve general controlled or non-contractive POMDPs where γ Λ_δ ≥ 1 and RECAP's bound diverges.",
+    "id": "FRL-787",
+    "lead": "Decision-witness Fano bounds establish a general information-theoretic converse on the value loss D_e(B) of any B-bit finite-state controller in a discounted POMDP, while predictive quantization via RECAP gives a constructive upper bound only under a contractive regularized Bayes filter condition γ Λ_δ strictly below 1. The tight decay law of D_e(B) and matching non-contractive constructions remain open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>D</mi><mi>e</mi></msub><mo stretchy=\"false\">(</mo><mi>B</mi><mo stretchy=\"false\">)</mo><mo>:</mo><mo>=</mo><msubsup><mi>V</mi><mi>e</mi><mo>∗</mo></msubsup><mo>−</mo><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>κ</mi><mo>∈</mo><msub><mi mathvariant=\"normal\">Π</mi><mi>B</mi></msub></mrow></munder><msubsup><mi>V</mi><mi>e</mi><mi>κ</mi></msubsup><mo>≥</mo><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mo stretchy=\"false\">(</mo><mi>ψ</mi><mo separator=\"true\">,</mo><msub><mi mathvariant=\"script\">Y</mi><mn>0</mn></msub><mo separator=\"true\">,</mo><msup><mi>a</mi><mo>∗</mo></msup><mo separator=\"true\">,</mo><mi>η</mi><mo stretchy=\"false\">)</mo></mrow></munder><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi>κ</mi><mo>∈</mo><msub><mi mathvariant=\"normal\">Π</mi><mi>B</mi></msub></mrow></munder><munder><mo>∑</mo><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow></munder><msup><mi>γ</mi><mi>t</mi></msup><mi>η</mi><mtext> </mtext><msubsup><mi mathvariant=\"double-struck\">P</mi><mi>e</mi><mi>κ</mi></msubsup><mo stretchy=\"false\">(</mo><msub><mi>E</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">(</mo><mfrac><mrow><mi>H</mi><mo stretchy=\"false\">(</mo><msub><mi mathvariant=\"normal\">Θ</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>Y</mi><mi>t</mi></msub><mo separator=\"true\">,</mo><msub><mi>E</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo>−</mo><mi>I</mi><mo stretchy=\"false\">(</mo><msub><mi mathvariant=\"normal\">Θ</mi><mi>t</mi></msub><mo separator=\"true\">;</mo><msub><mover accent=\"true\"><mi>Z</mi><mo>~</mo></mover><mi>t</mi></msub><mo>∣</mo><msub><mi>Y</mi><mi>t</mi></msub><mo separator=\"true\">,</mo><msub><mi>E</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo>−</mo><mn>1</mn></mrow><mrow><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mi>N</mi></mrow></mfrac><msub><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">)</mo><mo>+</mo></msub><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">D_e(B):=V_e^*-\\sup_{\\kappa\\in\\Pi_B}V_e^{\\kappa}\\ge\\sup_{(\\psi,\\mathcal{Y}_0,a^*,\\eta)}\\inf_{\\kappa\\in\\Pi_B}\\sum_{t\\ge 0}\\gamma^t\\eta\\,\\mathbb{P}_e^{\\kappa}(E_t)\\Bigl(\\frac{H(\\Theta_t\\mid Y_t,E_t)-I(\\Theta_t;\\tilde{Z}_t\\mid Y_t,E_t)-1}{\\log_2 N}\\Bigr)_+.</annotation></semantics></math>",
+    "meaning": "Trace the tight rate-distortion decay law D_e(B) as a function of memory budget B for general discounted POMDPs, and construct a predictive-quantization or recurrent-summary controller whose achievable value loss matches the decision-witness information-theoretic converse without requiring the contractive filter-stability assumption γ Λ_δ strictly below 1.",
+    "page": 10,
+    "paper": "budgetrecap",
+    "progress": [
+      {
+        "id": "FRL-787-E1",
+        "note": "Derives value-loss upper bounds for approximate information states via predictive sufficiency errors (ε, δ), without a matching bit-budget converse or non-contractive tightness guarantee.",
+        "page": 21,
+        "paper": "subramanianais",
+        "where": "Theorems 9 and 27, pp. 18–26"
+      },
+      {
+        "id": "FRL-787-E2",
+        "note": "Establishes finite-memory belief approximation and contraction rates under filter stability for POMDPs, leaving non-mixing regimes without belief contraction open.",
+        "page": 4,
+        "paper": "averagebeliefapprox",
+        "where": "Sections 2–4, pp. 4–14"
+      },
+      {
+        "id": "FRL-787-E3",
+        "note": "Bounds closed-loop cost gaps by Wasserstein belief error for restarted finite-memory filters and shows window truncation can destabilize optimal controllers when filter forgetting is slow.",
+        "page": 3,
+        "paper": "kimfinitememory",
+        "where": "Theorems 1–3, pp. 2–4"
+      },
+      {
+        "id": "FRL-787-E4",
+        "note": "Proves the decision-witness converse and tight beacon–odometry case, establishes RECAP's upper bound under γ Λ_δ strictly below 1, and explicitly poses tracing the full rate-distortion curve D_e(B) as open.",
+        "page": 7,
+        "paper": "budgetrecap",
+        "where": "Theorem 1, p. 4, Proposition 1, p. 5, Theorem 2, p. 7, and Section 6, p. 10"
+      }
+    ],
+    "related": [
+      "FRL-014",
+      "FRL-048",
+      "FRL-055",
+      "FRL-232",
+      "FRL-302",
+      "FRL-603",
+      "FRL-788"
+    ],
+    "revision": 1,
+    "setup": "Consider a discounted finite POMDP e = (P_e, O_e, r_e, ξ_e, γ) with optimal full-history value V_e*, belief states b_t in Δ(S), and the class Π_B of B-bit finite-state controllers κ = (Z, ν_0, {π_t}, {φ_t}) with |Z| ≤ 2^B, memory transitions Z_{t+1} ~ φ_t(· | Z_t, Y_t, A_t), and actions A_t ~ π_t(· | Z_t, Y_t). Define the B-bit rate-distortion value gap D_e(B) := V_e* − sup_{κ in Π_B} V_e^κ. A decision witness (ψ, Y_0, a*, η) partitions beliefs into N classes Θ_t = ψ(b_t) with Bellman action margin η on event E_t = {Θ_t in [N], Y_t in Y_0}.",
+    "status": "Open question",
+    "tex": "D_e(B):=V_e^*-\\sup_{\\kappa\\in\\Pi_B}V_e^{\\kappa}\\ge\\sup_{(\\psi,\\mathcal{Y}_0,a^*,\\eta)}\\inf_{\\kappa\\in\\Pi_B}\\sum_{t\\ge 0}\\gamma^t\\eta\\,\\mathbb{P}_e^{\\kappa}(E_t)\\Bigl(\\frac{H(\\Theta_t\\mid Y_t,E_t)-I(\\Theta_t;\\tilde{Z}_t\\mid Y_t,E_t)-1}{\\log_2 N}\\Bigr)_+.",
+    "title": "What is the exact rate-distortion curve D_e(B) for B-bit finite-memory control in general discounted POMDPs beyond contractive filters?",
+    "topic": "Partial observability",
+    "where": "Section 6, p. 10, Theorem 1, p. 4, and Theorem 2, p. 7",
+    "year": 2026
+  },
+  "source_versions": {
+    "averagebeliefapprox": "2024-07-30",
+    "budgetrecap": "2026-11-02",
+    "kimfinitememory": "2026-12-13",
+    "subramanianais": "2021-09-03"
+  },
+  "sources": {
+    "averagebeliefapprox": {
+      "authors": [
+        "Yunus Emre Demirci",
+        "Ali Devran Kara",
+        "Serdar Yüksel"
+      ],
+      "edition": "arXiv 2312.14111v3",
+      "pages": 28,
+      "sha256": "aafc3f98cbc6e6f975c279a376d5a8106542f643ca7d04d947e07f57565a21c5",
+      "title": "Average Cost Optimality of Partially Observed MDPs: Contraction of Non-linear Filters, Optimal Solutions and Approximations",
+      "url": "https://arxiv.org/pdf/2312.14111v3",
+      "year": 2024
+    },
+    "budgetrecap": {
+      "authors": [
+        "Emrecan Kutay",
+        "Atilla Eryilmaz",
+        "Ness Shroff"
+      ],
+      "edition": "arXiv 2611.03414v1",
+      "pages": 42,
+      "sha256": "50aba911a77c4bbb066727c3e7e8fe51268cc1f0f265f3dbaf79f94334774525",
+      "title": "Finite-Memory Control of POMDPs: Fundamental Limits and Efficient Design",
+      "url": "https://arxiv.org/pdf/2611.03414v1",
+      "year": 2026
+    },
+    "kimfinitememory": {
+      "authors": [
+        "Mintae Kim"
+      ],
+      "edition": "arXiv 2601.03132v2",
+      "pages": 6,
+      "sha256": "7cb0dc668f91205dea6ed0636025efc641a167207149095e7dfa7a7c6afddf9f",
+      "title": "Finite-Memory Belief Approximation for Optimal Control in Partially Observable Markov Decision Processes",
+      "url": "https://arxiv.org/pdf/2601.03132v2",
+      "year": 2026
+    },
+    "subramanianais": {
+      "authors": [
+        "Jayakumar Subramanian",
+        "Amit Sinha",
+        "Raihan Seraj",
+        "Aditya Mahajan"
+      ],
+      "edition": "JMLR 2022 · arXiv 2010.08843v2",
+      "pages": 83,
+      "sha256": "76be18f403ed6b215e94362c577df196237e07a94d29f7559d32fa6df9c964a8",
+      "title": "Approximate Information State for Approximate Planning and Reinforcement Learning in Partially Observed Systems",
+      "url": "https://arxiv.org/pdf/2010.08843v2",
+      "year": 2022
+    }
+  }
+}

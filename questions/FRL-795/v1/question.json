@@ -1,0 +1,123 @@
+{
+  "edition": "2026.34",
+  "posed": "2025-03-25",
+  "question": {
+    "boundary": "Stationary pretraining constructions showing Transformers can represent gradient descent or TD(0), empirical continual-learning comparisons without non-asymptotic dynamical-systems proofs, or methods relying on explicit resets or regularization do not settle the conjecture.",
+    "id": "FRL-795",
+    "lead": "Empirical evidence on continual regression and continual Markov policy evaluation shows that feeding a FIFO experience-replay buffer as an in-context prompt to a pure self-attention Transformer trained by unmodified SGD or Adam prevents plasticity collapse across thousands of tasks, whereas RNNs and flattened MLPs consuming the identical buffer still lose plasticity. A rigorous proof and architectural separation remain open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi mathvariant=\"normal\">lim sup</mi><mo>⁡</mo></mrow><mrow><mi>k</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><mrow><mi mathvariant=\"normal\">M</mi><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">V</mi><mi mathvariant=\"normal\">E</mi></mrow><mo stretchy=\"false\">(</mo><msubsup><mi>f</mi><msub><mi>θ</mi><mi>k</mi></msub><mrow><mi mathvariant=\"normal\">T</mi><mi mathvariant=\"normal\">F</mi></mrow></msubsup><mo stretchy=\"false\">(</mo><msub><mi>Z</mi><mi>k</mi></msub><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><msup><mi>v</mi><msub><mi>τ</mi><mi>k</mi></msub></msup><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo><mo>≤</mo><msub><mi>ε</mi><mrow><mi mathvariant=\"normal\">I</mi><mi mathvariant=\"normal\">C</mi><mi mathvariant=\"normal\">L</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>n</mi><mo stretchy=\"false\">)</mo><mo>≪</mo><munder><mrow><mi mathvariant=\"normal\">lim inf</mi><mo>⁡</mo></mrow><mrow><mi>k</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><mrow><mi mathvariant=\"normal\">M</mi><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">V</mi><mi mathvariant=\"normal\">E</mi></mrow><mo stretchy=\"false\">(</mo><msubsup><mi>f</mi><msub><mi>θ</mi><mi>k</mi></msub><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">N</mi><mi mathvariant=\"normal\">N</mi></mrow></msubsup><mo stretchy=\"false\">(</mo><msub><mi>Z</mi><mi>k</mi></msub><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><msup><mi>v</mi><msub><mi>τ</mi><mi>k</mi></msub></msup><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\limsup_{k\\to\\infty}\\mathbb{E}[\\mathrm{MSVE}(f_{\\theta_k}^{\\mathrm{TF}}(Z_k),v^{\\tau_k})]\\le\\varepsilon_{\\mathrm{ICL}}(n)\\ll\\liminf_{k\\to\\infty}\\mathbb{E}[\\mathrm{MSVE}(f_{\\theta_k}^{\\mathrm{RNN}}(Z_k),v^{\\tau_k})].</annotation></semantics></math>",
+    "meaning": "Prove or refute the in-context plasticity preservation conjecture: characterize when and why unmodified gradient descent on a self-attention Transformer over a replay context converges to a stationary forward-pass in-context learning fixed point immune to continual loss of plasticity—including under control RL and out-of-distribution task shifts—and prove the exact separation explaining why RNNs and flattened MLPs still lose plasticity on the same buffer.",
+    "page": 2,
+    "paper": "wangreplayplasticity",
+    "progress": [
+      {
+        "id": "FRL-795-E1",
+        "note": "Characterizes global optima of linear self-attention implementing preconditioned gradient descent on stationary i.i.d. linear tasks without studying non-stationary continual plasticity loss.",
+        "page": 4,
+        "paper": "ahnpreconditioned",
+        "where": "Theorems 1–3, pp. 4–7"
+      },
+      {
+        "id": "FRL-795-E2",
+        "note": "Establishes in-context algorithm implementation and selection by Transformers in stationary pretraining settings, without analyzing unbounded online continual SGD.",
+        "page": 6,
+        "paper": "baistatisticians",
+        "where": "Sections 3–5, pp. 5–14"
+      },
+      {
+        "id": "FRL-795-E3",
+        "note": "Analyzes forgetting dynamics under repeated task cycles in linear parameter-space updates without in-context attention over replay buffers.",
+        "page": 3,
+        "paper": "cyclicforgetting",
+        "where": "Theorems 1–2, pp. 3–6"
+      },
+      {
+        "id": "FRL-795-E4",
+        "note": "Empirically demonstrates that pure-attention Transformers with experience-replay contexts resist plasticity loss across 7,000 tasks and continual policy evaluation while RNNs and MLPs fail, explicitly conjecturing an in-context algorithm explanation without proof.",
+        "page": 2,
+        "paper": "wangreplayplasticity",
+        "where": "Abstract, p. 1, Section 1, p. 2, Eq. 1, p. 4, and Figures 1–2, p. 5"
+      }
+    ],
+    "related": [
+      "FRL-501",
+      "FRL-723",
+      "FRL-791",
+      "FRL-792",
+      "FRL-807"
+    ],
+    "revision": 1,
+    "setup": "Consider a continual learner facing an unbounded non-stationary task stream τ_1, τ_2, ... drawn i.i.d. from Δ(T) (including continual policy evaluation on Markov Reward Processes with unknown task boundaries), maintaining a FIFO replay buffer B_t of the n most recent transitions formatted as context matrix Z_{B_t}. At each step, an attention-only Transformer f_θ^{TF}(Z_{B_t}, ·) is updated by unmodified backpropagation without resets, weight decay, or neuron regeneration, and compared against an RNN or flattened ER-MLP consuming the identical context Z_{B_t}.",
+    "status": "Conjecture",
+    "tex": "\\limsup_{k\\to\\infty}\\mathbb{E}[\\mathrm{MSVE}(f_{\\theta_k}^{\\mathrm{TF}}(Z_k),v^{\\tau_k})]\\le\\varepsilon_{\\mathrm{ICL}}(n)\\ll\\liminf_{k\\to\\infty}\\mathbb{E}[\\mathrm{MSVE}(f_{\\theta_k}^{\\mathrm{RNN}}(Z_k),v^{\\tau_k})].",
+    "title": "Why does unmodified gradient descent on self-attention over an experience-replay context prevent continual loss of plasticity while RNNs and MLPs collapse?",
+    "topic": "Optimization",
+    "where": "Abstract, p. 1, Section 1, p. 2, and Sections 2–3, pp. 2–4",
+    "year": 2025
+  },
+  "source_versions": {
+    "ahnpreconditioned": "2023-11-09",
+    "baistatisticians": "2023-07-06",
+    "cyclicforgetting": "2023-12",
+    "wangreplayplasticity": "2025-03-25"
+  },
+  "sources": {
+    "ahnpreconditioned": {
+      "authors": [
+        "Kwangjun Ahn",
+        "Xiang Cheng",
+        "Hadi Daneshmand",
+        "Suvrit Sra"
+      ],
+      "edition": "NeurIPS 2023 · arXiv 2306.00297v2",
+      "pages": 37,
+      "sha256": "c4e289190be427951832691607e75622ca3f0ccab2523e6e8c5c25c34439ae2b",
+      "title": "Transformers Learn to Implement Preconditioned Gradient Descent for In-Context Learning",
+      "url": "https://arxiv.org/pdf/2306.00297v2",
+      "year": 2023
+    },
+    "baistatisticians": {
+      "authors": [
+        "Yu Bai",
+        "Fan Chen",
+        "Huan Wang",
+        "Caiming Xiong",
+        "Song Mei"
+      ],
+      "edition": "NeurIPS 2023 · arXiv 2306.04637v2",
+      "pages": 93,
+      "sha256": "ccec22655e87374fbdc818ccaa636d2b0e5ee985e52e6f50c08e702ce6f845bc",
+      "title": "Transformers as Statisticians: Provable In-Context Learning with In-Context Algorithm Selection",
+      "url": "https://arxiv.org/pdf/2306.04637v2",
+      "year": 2023
+    },
+    "cyclicforgetting": {
+      "authors": [
+        "Halyun Jeong",
+        "Mark Kong",
+        "Deanna Needell",
+        "William Swartworth",
+        "Rachel Ward"
+      ],
+      "edition": "NeurIPS 2023",
+      "pages": 10,
+      "sha256": "5175a93e5319a4b4c098f00b9f58d646588aef1dda03e6af58932ea6971e2ecf",
+      "title": "Nearly Optimal Bounds for Cyclic Forgetting",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/d72ae75abaa70a3b19c5d4f436c680d1-Paper-Conference.pdf",
+      "year": 2023
+    },
+    "wangreplayplasticity": {
+      "authors": [
+        "Jiuqi Wang",
+        "Rohan Chandra",
+        "Shangtong Zhang"
+      ],
+      "edition": "arXiv 2503.20018v1",
+      "pages": 14,
+      "sha256": "36c048abbb9383b1501cd5dfd3cc04391a819aca90f20a8d09ce8cf33b8fd489",
+      "title": "Experience Replay Addresses Loss of Plasticity in Continual Learning",
+      "url": "https://arxiv.org/pdf/2503.20018v1",
+      "year": 2025
+    }
+  }
+}

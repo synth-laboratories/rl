@@ -1,0 +1,140 @@
+{
+  "edition": "2026.34",
+  "posed": "2026-03-09",
+  "question": {
+    "boundary": "Fixed-behavior-policy single-step risk bounds, decoupled per-prompt frozen-mode tilting proofs, or i.i.d.-rollout martingale certificates do not explain cross-prompt wrong-mode transfer, the M_crit collapse transition, or adaptive stopping.",
+    "id": "FRL-804",
+    "lead": "Single-step and per-prompt decoupled analyses of majority-vote Test-Time Reinforcement Learning predict irreducible population-majority bias and geometric sharpening toward frozen initial modes—contradicting empirical discoveries of positive out-of-distribution transfer from 100% wrong-mode prompts and a sharp prompt-count phase transition separating stable TTRL from rise-and-collapse. A coupled multi-prompt theory and adaptive stopping certificates remain open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>θ</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi mathvariant=\"script\">T</mi><mo stretchy=\"false\">(</mo><msub><mi>θ</mi><mi>k</mi></msub><mo separator=\"true\">;</mo><msub><mi mathvariant=\"script\">B</mi><mi>k</mi></msub><mo separator=\"true\">,</mo><mi>N</mi><mo separator=\"true\">,</mo><mi>β</mi><mo separator=\"true\">,</mo><mi>M</mi><mo stretchy=\"false\">)</mo><mtext>  </mtext><mo>⟹</mo><mtext>  </mtext><msub><mi mathvariant=\"normal\">Φ</mi><mrow><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">t</mi></mrow></msub><mo stretchy=\"false\">(</mo><msub><mi>α</mi><mn>0</mn></msub><mo separator=\"true\">,</mo><mo stretchy=\"false\">{</mo><msub><mi mathvariant=\"normal\">Δ</mi><mn>0</mn></msub><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">}</mo><mo separator=\"true\">,</mo><mi>M</mi><mo separator=\"true\">,</mo><mi>N</mi><mo separator=\"true\">,</mo><mi>β</mi><mo separator=\"true\">,</mo><msub><mi mathvariant=\"script\">K</mi><mi>θ</mi></msub><mo stretchy=\"false\">)</mo><mo>:</mo><mtext> </mtext><mi>M</mi><mo>≤</mo><msub><mi>M</mi><mrow><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">t</mi></mrow></msub><mtext> vs. </mtext><msub><mi>T</mi><mrow><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">e</mi></mrow></msub><mo>&lt;</mo><mi mathvariant=\"normal\">∞</mi><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\theta_{k+1}=\\mathcal{T}(\\theta_k;\\mathcal{B}_k,N,\\beta,M)\\implies\\Phi_{\\mathrm{crit}}(\\alpha_0,\\{\\Delta_0(x)\\},M,N,\\beta,\\mathcal{K}_{\\theta}):\\ M\\le M_{\\mathrm{crit}}\\text{ vs. }T_{\\mathrm{collapse}}&lt;\\infty.</annotation></semantics></math>",
+    "meaning": "Analyze the coupled multi-prompt stochastic dynamical system of shared-parameter majority-voting TTRL to establish: (1) necessary and sufficient conditions under feature-coupling kernel K_θ for positive OOD transfer even from wrong-mode prompts; (2) the sharp phase-transition threshold Φ_crit determining critical dataset size M_crit and collapse time T_collapse; and (3) anytime-valid sequential stopping certificates τ_stop valid for correlated, adaptive TTRL trajectories halting before collapse.",
+    "page": 16,
+    "paper": "heunsupervisedrlvr",
+    "progress": [
+      {
+        "id": "FRL-804-E1",
+        "note": "Models multi-round LLM self-correction probabilistically without shared-parameter RL policy updates or majority-vote collapse thresholds.",
+        "page": 5,
+        "paper": "yangselfcorrection",
+        "where": "Sections 3–4, pp. 4–8"
+      },
+      {
+        "id": "FRL-804-E2",
+        "note": "Proves decoupled exponential tilting SNR monotonicity and Martingale Majority Certificates for conditionally i.i.d. rollouts, explicitly leaving correlated adaptive TTRL trajectories open.",
+        "page": 16,
+        "paper": "corderocertified",
+        "where": "Sections 3–4, pp. 10–12, and Sections 8–9, p. 16"
+      },
+      {
+        "id": "FRL-804-E3",
+        "note": "Proves geometric sharpening under frozen majority modes while empirically revealing positive OOD transfer from wrong-mode prompts and a sharp M ≤ 128 vs. M ≥ 512 collapse transition.",
+        "page": 16,
+        "paper": "heunsupervisedrlvr",
+        "where": "Theorem 1, p. 11, Sections 4.2.2 and 5.1, pp. 15–16, and Sections 7–8, pp. 21–23"
+      },
+      {
+        "id": "FRL-804-E4",
+        "note": "Decomposes single-step online-DPO TTRL risk under a fixed behavior policy into population-majority bias α_b and finite-rollout concentration error (K − 1) e^{−N γ^2 / 2}.",
+        "page": 4,
+        "paper": "wangmajorityttrl",
+        "where": "Theorem 1, Lemma 1, and Corollary 1, pp. 3–4"
+      }
+    ],
+    "related": [
+      "FRL-590",
+      "FRL-753",
+      "FRL-801",
+      "FRL-805",
+      "FRL-806"
+    ],
+    "revision": 1,
+    "setup": "On an unlabeled prompt set D_test = {x_1, ..., x_M} with shared policy parameters θ_k in Θ, each iteration k samples N rollouts per prompt in batch B_k, computes the empirical majority answer a_{N, k}(x), and applies KL-regularized RL (GRPO, PPO, or online DPO) with self-reward 1{ans(y) = a_{N, k}(x)} and KL weight β. Let α_k be the population-majority error rate and Δ_k(x) the mode margin. Static single-step risk decomposes as R(f) ≤ R̂ + α_b + (K − 1) e^{−N γ^2 / 2} + G_N, and decoupled frozen-mode multi-step tilting obeys 1 − p_{maj}^{(k)} = O(e^{−k/β}), failing to capture cross-prompt parameter coupling K_θ.",
+    "status": "Open question",
+    "tex": "\\theta_{k+1}=\\mathcal{T}(\\theta_k;\\mathcal{B}_k,N,\\beta,M)\\implies\\Phi_{\\mathrm{crit}}(\\alpha_0,\\{\\Delta_0(x)\\},M,N,\\beta,\\mathcal{K}_{\\theta}):\\ M\\le M_{\\mathrm{crit}}\\text{ vs. }T_{\\mathrm{collapse}}<\\infty.",
+    "title": "What coupled phase-transition threshold separates stable learning from collapse in label-free majority-voting Test-Time RL, and how can adaptive TTRL be certified anytime?",
+    "topic": "Optimization",
+    "where": "Section 3, Theorem 1, pp. 9–11, Sections 4.2.2 and 5.1, pp. 15–16, and Sections 7–8, pp. 21–23",
+    "year": 2026
+  },
+  "source_versions": {
+    "corderocertified": "2025-10-23",
+    "heunsupervisedrlvr": "2026-03-09",
+    "wangmajorityttrl": "2026-12-06",
+    "yangselfcorrection": "2025-08-22"
+  },
+  "sources": {
+    "corderocertified": {
+      "authors": [
+        "Paula Cordero-Encinar",
+        "Andrew B. Duncan"
+      ],
+      "edition": "arXiv 2510.17472v2",
+      "pages": 48,
+      "sha256": "8ebbd60124b2562262638b647eb62223aace2cf8b270b4b4f6f07d7924ff205b",
+      "title": "Certified Self-Consistency: Statistical Guarantees and Test-Time Training for Reliable Reasoning in LLMs",
+      "url": "https://arxiv.org/pdf/2510.17472v2",
+      "year": 2025
+    },
+    "heunsupervisedrlvr": {
+      "authors": [
+        "Bingxiang He",
+        "Yuxin Zuo",
+        "Zeyuan Liu",
+        "Shangziqi Zhao",
+        "Zixuan Fu",
+        "Junlin Yang",
+        "Cheng Qian",
+        "Kaiyan Zhang",
+        "Yuchen Fan",
+        "Ganqu Cui",
+        "Xiusi Chen",
+        "Youbang Sun",
+        "Xingtai Lv",
+        "Xuekai Zhu",
+        "Li Sheng",
+        "Ran Li",
+        "Huan-ang Gao",
+        "Yuchen Zhang",
+        "Bowen Zhou",
+        "Zhiyuan Liu",
+        "Ning Ding"
+      ],
+      "edition": "ICLR 2026 · arXiv 2603.08660v1",
+      "pages": 54,
+      "sha256": "9bf37f76baf5c2cde723e36c5628744f5a6a6c0f901b1c3da047637d241aaaed",
+      "title": "How Far Can Unsupervised RLVR Scale LLM Training?",
+      "url": "https://arxiv.org/pdf/2603.08660v1",
+      "year": 2026
+    },
+    "wangmajorityttrl": {
+      "authors": [
+        "Haoyu Wang",
+        "Ru Wang",
+        "Yuanyuan Wang",
+        "Jiaxian Guo",
+        "Mingming Gong"
+      ],
+      "edition": "arXiv 2611.09872v2",
+      "pages": 19,
+      "sha256": "29f89839b07e652032ec32144e0168b3363edcf5f470b9d69d1d4082d4c30a2d",
+      "title": "On the Reliability of Majority-Vote Pseudo-Labels in Test-Time Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2611.09872v2",
+      "year": 2026
+    },
+    "yangselfcorrection": {
+      "authors": [
+        "Zhe Yang",
+        "Yichang Zhang",
+        "Yudong Wang",
+        "Ziyao Xu",
+        "Junyang Lin",
+        "Zhifang Sui"
+      ],
+      "edition": "arXiv 2508.16456v1",
+      "pages": 15,
+      "sha256": "2c8bd265acee7e393c07f351de6e64fc652ac5915c4bdd3e490286839d275929",
+      "title": "A Probabilistic Inference Scaling Theory for LLM Self-Correction",
+      "url": "https://arxiv.org/pdf/2508.16456v1",
+      "year": 2025
+    }
+  }
+}

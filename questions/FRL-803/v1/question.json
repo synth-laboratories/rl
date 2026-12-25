@@ -1,0 +1,121 @@
+{
+  "edition": "2026.34",
+  "posed": "2025-05-27",
+  "question": {
+    "boundary": "Oracle-restricted VQM separations without direct Transformer circuit proofs, constant-length CoT separations under TC^0 assumptions, or small-ε high-margin sequential bounds with exact outcome verifiers do not resolve the parallel–sequential frontier.",
+    "id": "FRL-803",
+    "lead": "Long sequential chains of thought beat exponentially many short parallel chains inside the heuristic Vertex Query Model, and sequential reward filtering beats parallel Best-of-N over mixture-of-reference language models with an extra square-root overhead under margin assumptions. Proving the VQM barrier directly for bounded-depth Transformers, removing the sequential-filtering gap and margin/ORM assumptions, and characterizing optimal parallel–sequential mixes remain open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msubsup><mi>M</mi><mrow><msup><mi>τ</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo></mrow><mrow><mi>x</mi><mo separator=\"true\">,</mo><mi>ε</mi></mrow></msubsup><mo>≤</mo><msubsup><mi>n</mi><mrow><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">q</mi></mrow><mo>∗</mo></msubsup><mo stretchy=\"false\">(</mo><mi>x</mi><mo separator=\"true\">,</mo><mi>ε</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">(</mo><msubsup><mi>M</mi><mrow><msup><mi>τ</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo></mrow><mrow><mi>x</mi><mo separator=\"true\">,</mo><mi>ε</mi></mrow></msubsup><mo>+</mo><mover accent=\"true\"><mi>n</mi><mo>ˉ</mo></mover><msqrt><mrow><msubsup><mi>M</mi><mrow><mi mathvariant=\"normal\">L</mi><mi mathvariant=\"normal\">L</mi><mi mathvariant=\"normal\">M</mi></mrow><mrow><mi>x</mi><mo separator=\"true\">,</mo><mi>ε</mi></mrow></msubsup><mo>−</mo><msubsup><mi>M</mi><mrow><msup><mi>τ</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo></mrow><mrow><mi>x</mi><mo separator=\"true\">,</mo><mi>ε</mi></mrow></msubsup></mrow></msqrt><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">)</mo><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mo stretchy=\"false\">(</mo><msup><mi>K</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mi>B</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><msup><mi>T</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mi>B</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">M_{\\tau^*(x)}^{x,\\varepsilon}\\le n_{\\mathrm{seq}}^*(x,\\varepsilon)\\le\\widetilde{O}\\Bigl(M_{\\tau^*(x)}^{x,\\varepsilon}+\\bar{n}\\sqrt{M_{\\mathrm{LLM}}^{x,\\varepsilon}-M_{\\tau^*(x)}^{x,\\varepsilon}}\\Bigr),\\quad (K^*(B),T^*(B)).</annotation></semantics></math>",
+    "meaning": "First, prove or refute that bounded-depth Transformers on graph connectivity are restricted by the Vertex Query Model for super-constant T_par = ω(1), and determine the compute-optimal parallel–sequential allocation (K*(B), T*(B)). Second, close the n̄ √(M_{LLM}^{x, ε} − M_{τ*(x)}^{x, ε}) statistical gap in sequential reward filtering for general (ε, π*) without identifiability-margin assumptions, and characterize sequential filtering under imperfect, hackable outcome reward models.",
+    "page": 13,
+    "paper": "mirtahericot",
+    "progress": [
+      {
+        "id": "FRL-803-E1",
+        "note": "Separates verifier-based RL from verifier-free test-time scaling without establishing tight parallel-vs-sequential budget allocation or VQM Transformer lower bounds.",
+        "page": 6,
+        "paper": "setlurverify",
+        "where": "Sections 3–4, pp. 5–10"
+      },
+      {
+        "id": "FRL-803-E2",
+        "note": "Proves conditional L ⊈ TC^0 and exponential RVQM parallel-vs-sequential separations, explicitly leaving direct VQM bounds for bounded-depth Transformers and optimal parallel–sequential mixes open.",
+        "page": 5,
+        "paper": "mirtahericot",
+        "where": "Theorems 1–3, pp. 4–7, Theorem 4, p. 21, and Section 6, p. 13"
+      },
+      {
+        "id": "FRL-803-E3",
+        "note": "Proves the first statistical separation between parallel BoN and sequential RF-SeqBoN on mixture-of-reference LLMs, explicitly leaving the square-root gap, general (ε, π*), and ORM over-optimization open.",
+        "page": 9,
+        "paper": "yuseqttc",
+        "where": "Theorem 4.3, p. 6, Theorem 5.5 and Remark 5.7, pp. 8–9, and Section 6.1, p. 12"
+      },
+      {
+        "id": "FRL-803-E4",
+        "note": "Establishes conditional NL ⊈ TC^0 separations between inference-time search scaffolds and distilled short-CoT students without resolving VQM-for-Transformers or sequential filtering optimality.",
+        "page": 3,
+        "paper": "gaiscaffolds",
+        "where": "Section 1.1, pp. 2–3, and Appendix A, p. 14"
+      }
+    ],
+    "related": [
+      "FRL-720",
+      "FRL-746",
+      "FRL-751",
+      "FRL-800"
+    ],
+    "revision": 1,
+    "setup": "Compare parallel versus sequential test-time compute in two regimes: (1) bounded-depth log-precision Transformers on n-vertex graph connectivity comparing K parallel chains of length T_par against one sequential chain of length T_seq under budget K · Cost(T) ≤ B; and (2) sequential interactive inference from a mixture-of-reference LLM π_LLM(· | h) = ∑_τ π_ref^τ(· | x) P_D(τ | h) with reward feedback r(a_i, x), where parallel BoN needs Θ(M_{LLM}^{x, ε}) samples while sequential inference has lower bound M_{τ*(x)}^{x, ε} and RF-SeqBoN upper bound Õ(M_{τ*(x)}^{x, ε} + n̄ √(M_{LLM}^{x, ε} − M_{τ*(x)}^{x, ε})).",
+    "status": "Open question",
+    "tex": "M_{\\tau^*(x)}^{x,\\varepsilon}\\le n_{\\mathrm{seq}}^*(x,\\varepsilon)\\le\\widetilde{O}\\Bigl(M_{\\tau^*(x)}^{x,\\varepsilon}+\\bar{n}\\sqrt{M_{\\mathrm{LLM}}^{x,\\varepsilon}-M_{\\tau^*(x)}^{x,\\varepsilon}}\\Bigr),\\quad (K^*(B),T^*(B)).",
+    "title": "What is the exact parallel-versus-sequential test-time compute frontier for bounded-depth Transformers and sequential reward-filtered inference?",
+    "topic": "Learning theory",
+    "where": "Section 6, p. 13, and Theorems 1–3, pp. 4–7",
+    "year": 2025
+  },
+  "source_versions": {
+    "gaiscaffolds": "2026-10-19",
+    "mirtahericot": "2026-01-09",
+    "setlurverify": "2025-02-18",
+    "yuseqttc": "2025-12-04"
+  },
+  "sources": {
+    "gaiscaffolds": {
+      "authors": [
+        "Jingchu Gai",
+        "Adam Block",
+        "Andrej Risteski"
+      ],
+      "edition": "arXiv 2610.27157v1",
+      "pages": 25,
+      "sha256": "8c545688b67030de4c3d545697aed21324343ad4baa7d66024ac7e0f7b2a25ea",
+      "title": "Understanding the Benefits of Scaffolds through Computational Separations",
+      "url": "https://arxiv.org/pdf/2610.27157v1",
+      "year": 2026
+    },
+    "mirtahericot": {
+      "authors": [
+        "Parsa Mirtaheri",
+        "Ezra Edelman",
+        "Eran Malach",
+        "Samy Jelassi",
+        "Enric Boix-Adserà"
+      ],
+      "edition": "NeurIPS 2025 · arXiv 2505.21825v2",
+      "pages": 30,
+      "sha256": "61bb8247bdf188b483df7b103a4ffb7e4f9c4eb591a7cb50ec22a1fa84dd37d4",
+      "title": "Let Me Think! A Long Chain-of-Thought Can Be Worth Exponentially Many Short Ones",
+      "url": "https://arxiv.org/pdf/2505.21825v2",
+      "year": 2025
+    },
+    "setlurverify": {
+      "authors": [
+        "Amrith Setlur",
+        "Nived Rajaraman",
+        "Sergey Levine",
+        "Aviral Kumar"
+      ],
+      "edition": "ICML 2025 · arXiv 2502.12118v2",
+      "pages": 50,
+      "sha256": "8b34352448f43e17c171621f29253dc501d11b0faf2fa1f5c7b9d1a897c418c2",
+      "title": "Scaling Test-Time Compute Without Verification or RL is Suboptimal",
+      "url": "https://arxiv.org/pdf/2502.12118v2",
+      "year": 2025
+    },
+    "yuseqttc": {
+      "authors": [
+        "Yue Yu",
+        "Qiwei Di",
+        "Quanquan Gu",
+        "Dongruo Zhou"
+      ],
+      "edition": "arXiv 2512.04558v1",
+      "pages": 45,
+      "sha256": "d2799aac6fc1410dbb3a50cb20c26e54b24839bfec86fe5ee55e98be12e18241",
+      "title": "On the Limits of Test-Time Compute: Sequential Reward Filtering for Better Inference",
+      "url": "https://arxiv.org/pdf/2512.04558v1",
+      "year": 2025
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "edition": "2026.34",
+  "posed": "2026-04",
+  "question": {
+    "boundary": "Hard-switching certification intervals that permanently lock into Õ(H K τ) bias for 0 strictly below τ ≤ β/2, algorithms requiring retained offline replay datasets, or tabular dynamics-transfer bounds do not resolve dataset-free general-function-approximation value adaptation.",
+    "id": "FRL-797",
+    "lead": "In dataset-free offline-to-online value adaptation with general function approximation, uniform accuracy of a pretrained Q-function cannot beat learning from scratch, whereas β-separable value gaps allow O2O-LSVI to scale with the inaccuracy occupancy ρ—at the cost of a linear Õ(H K τ) misspecification floor and an extra Õ(d H) gap. Necessary conditions, misspecification robustness, and sharp horizon–dimension scaling remain open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">g</mi></mrow><mo stretchy=\"false\">(</mo><mi>K</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">(</mo><mi>min</mi><mo>⁡</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">{</mo><mfrac><mrow><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>H</mi><mo separator=\"true\">,</mo><msub><mi>d</mi><mi mathvariant=\"script\">F</mi></msub><mo stretchy=\"false\">)</mo></mrow><mi>β</mi></mfrac><mo>+</mo><msqrt><mrow><mi>ρ</mi><msup><mi>H</mi><mn>3</mn></msup><msup><mi>d</mi><mn>2</mn></msup><mi>K</mi></mrow></msqrt><mo>+</mo><mi>o</mi><mo stretchy=\"false\">(</mo><mi>H</mi><mi>K</mi><mi>τ</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mtext> </mtext><msqrt><mrow><msup><mi>H</mi><mn>3</mn></msup><msup><mi>d</mi><mn>2</mn></msup><mi>K</mi></mrow></msqrt><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">}</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">)</mo><mspace width=\"1em\"/><mtext>for unknown </mtext><mi>τ</mi><mo>&gt;</mo><mn>0.</mn></mrow><annotation encoding=\"application/x-tex\">\\mathrm{Reg}(K)=\\widetilde{O}\\Bigl(\\min\\Bigl\\{\\frac{\\mathrm{poly}(H,d_{\\mathcal{F}})}{\\beta}+\\sqrt{\\rho H^3 d^2 K}+o(HK\\tau),\\ \\sqrt{H^3 d^2 K}\\Bigr\\}\\Bigr)\\quad\\text{for unknown }\\tau&gt;0.</annotation></semantics></math>",
+    "meaning": "Resolve three open gaps for dataset-free pretrained value adaptation: (1) characterize necessary and sufficient structural conditions on (Q̃_ref, Q*) that beat the pure-online Ω(H^3 d^2 / ε^2) lower bound beyond exact β-separability; (2) for unknown small misspecification τ strictly above 0, avoid the linear Õ(H K τ) regret floor and gracefully revert to pure-online Õ(√(H^3 d^2 K)) regret; and (3) close the remaining Õ(d H) horizon-and-dimension gap via variance-aware value adaptation.",
+    "page": 18,
+    "paper": "valueadaptation",
+    "progress": [
+      {
+        "id": "FRL-797-E1",
+        "note": "Analyzes leveraging offline datasets in online RL through dataset-retained exploration costs rather than dataset-free pretrained value functions.",
+        "page": 6,
+        "paper": "fineoriginal",
+        "where": "Sections 3–4, pp. 5–10"
+      },
+      {
+        "id": "FRL-797-E2",
+        "note": "Proves tabular reward-agnostic hybrid RL speedups when offline data are retained, without addressing general function-approximation value adaptation.",
+        "page": 5,
+        "paper": "hybridrewardagnostic",
+        "where": "Theorems 1–2, pp. 4–8"
+      },
+      {
+        "id": "FRL-797-E3",
+        "note": "Studies calibrated Q-function pretraining for online fine-tuning while retaining offline data and assuming offline-calibrated value bounds.",
+        "page": 6,
+        "paper": "nakamotocalql",
+        "where": "Theorem 6.1, pp. 5–7"
+      },
+      {
+        "id": "FRL-797-E4",
+        "note": "Proves uniform accuracy cannot beat pure online RL, establishes O2O-LSVI under β-separable gaps, and explicitly leaves necessary transfer conditions, removing the Õ(H K τ) floor, and closing the Õ(d H) gap open.",
+        "page": 11,
+        "paper": "valueadaptation",
+        "where": "Theorem 4.1, p. 6, Theorem 6.2 and Remarks 6.4–6.5, pp. 11–12, and Theorem A.2, p. 18"
+      }
+    ],
+    "related": [
+      "FRL-035",
+      "FRL-106",
+      "FRL-145",
+      "FRL-389",
+      "FRL-796",
+      "FRL-798"
+    ],
+    "revision": 1,
+    "setup": "A learner receives only an imperfect pretrained value function Q̃_ref without retaining the offline dataset, and adapts over K online episodes in a Bellman-complete class F with generalized Eluder dimension d_F. Under β-separable gaps |Q*_h(s, a) − Q_{ref, h}(s, a)| in {0} ∪ [β, H], inaccuracy occupancy ρ = sup_{π, h} P_{d_h^π}(Q_{ref, h} ≠ Q*_h), and uniform misspecification |Q̃_ref − Q_ref| ≤ τ ≤ β/2, O2O-LSVI attains regret Õ(min{H^4 d_F log(N_F N_B)/β + H^2 √(ρ K d_F log(N_F N_B)), H^2 √(K d_F log(N_F N_B))} + H K τ), leaving an Õ(d H) gap against Ω(H^3 d^2 / ε^2) and a linear H K τ floor.",
+    "status": "Open question",
+    "tex": "\\mathrm{Reg}(K)=\\widetilde{O}\\Bigl(\\min\\Bigl\\{\\frac{\\mathrm{poly}(H,d_{\\mathcal{F}})}{\\beta}+\\sqrt{\\rho H^3 d^2 K}+o(HK\\tau),\\ \\sqrt{H^3 d^2 K}\\Bigr\\}\\Bigr)\\quad\\text{for unknown }\\tau>0.",
+    "title": "What structural conditions are necessary for pretrained value adaptation, and can online adaptation avoid linear misspecification regret and close the dH scaling gap?",
+    "topic": "Learning theory",
+    "where": "Appendix A, Theorem A.2 and Remarks A.3–A.4, p. 18, and Section 6.1, Remarks 6.4–6.5, pp. 11–12",
+    "year": 2026
+  },
+  "source_versions": {
+    "fineoriginal": "2022-11-09",
+    "hybridrewardagnostic": "2023-12",
+    "nakamotocalql": "2024-01-20",
+    "valueadaptation": "2026-10-07"
+  },
+  "sources": {
+    "fineoriginal": {
+      "authors": [
+        "Andrew Wagenmaker",
+        "Aldo Pacchiano"
+      ],
+      "edition": "arXiv 2211.04974v1",
+      "pages": 51,
+      "sha256": "2213e033ff6d618cbedd1a7dd755fb94d9d602675e8a3e566b5023baec52315c",
+      "title": "Leveraging Offline Data in Online Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2211.04974v1",
+      "year": 2022
+    },
+    "hybridrewardagnostic": {
+      "authors": [
+        "Gen Li",
+        "Wenhao Zhan",
+        "Jason D. Lee",
+        "Yuejie Chi",
+        "Yuxin Chen"
+      ],
+      "edition": "NeurIPS 2023",
+      "pages": 34,
+      "sha256": "ce695798e452b6edcba2477d9583f2b3197594d1e33b2fa0b7877f4a0106df29",
+      "title": "Reward-agnostic Fine-tuning: Provable Statistical Benefits of Hybrid Reinforcement Learning",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/ade04fd4f26263f86b47ffb535c4cafb-Paper-Conference.pdf",
+      "year": 2023
+    },
+    "nakamotocalql": {
+      "authors": [
+        "Mitsuhiko Nakamoto",
+        "Yuexiang Zhai",
+        "Anikait Singh",
+        "Max Sobol Mark",
+        "Yi Ma",
+        "Chelsea Finn",
+        "Aviral Kumar",
+        "Sergey Levine"
+      ],
+      "edition": "NeurIPS 2023 · arXiv 2303.05479v4",
+      "pages": 26,
+      "sha256": "594c85f6e0df2da1ce0a9a182fe2971afeede5dde6665706e78b752626ee01c6",
+      "title": "Cal-QL: Calibrated Offline RL Pre-Training for Efficient Online Fine-Tuning",
+      "url": "https://arxiv.org/pdf/2303.05479v4",
+      "year": 2023
+    },
+    "valueadaptation": {
+      "authors": [
+        "Shangzhe Li",
+        "Weitong Zhang"
+      ],
+      "edition": "arXiv 2604.13966v2",
+      "pages": 62,
+      "sha256": "1fe4f494fc7fe6fc785ecbc86b188191cef080d1eb666ed89ffe1b4b92141ec4",
+      "title": "Provably Efficient Offline-to-Online Value Adaptation with General Function Approximation",
+      "url": "https://arxiv.org/pdf/2604.13966v2",
+      "year": 2026
+    }
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "edition": "2026.34",
+  "posed": "2024-12-02",
+  "question": {
+    "boundary": "Lower bounds restricted to sample-and-evaluate oracles, external-verifier BoN or RLVR analyses, or architecture-agnostic likelihood-sharpening proofs that cannot surpass the base policy's argmax do not resolve these questions.",
+    "id": "FRL-806",
+    "lead": "Amortized self-improvement via SFT-Sharpening is minimax-optimal in the sample-and-evaluate oracle model while online RLHF-Sharpening (XPO) achieves an exponential separation on linear softmax classes using arbitrary base-model likelihood queries. Extending the C_cov lower bound to arbitrary queries, explaining neural representation learning under non-likelihood self-rewards, and optimizing generator–self-verifier compute splits remain open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><msub><mi mathvariant=\"script\">A</mi><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">b</mi></mrow></msub></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><msub><mi>π</mi><mrow><mi mathvariant=\"normal\">b</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">e</mi></mrow></msub><mo>∈</mo><mi mathvariant=\"normal\">Π</mi></mrow></munder><mi>m</mi><mo stretchy=\"false\">(</mo><msub><mi mathvariant=\"script\">A</mi><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">b</mi></mrow></msub><mo stretchy=\"false\">)</mo><mo>≳</mo><mfrac><mrow><msub><mi>C</mi><mrow><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">v</mi></mrow></msub><mi>log</mi><mo>⁡</mo><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"normal\">Π</mi><mi mathvariant=\"normal\">∣</mi></mrow><mrow><msup><mi>ε</mi><mn>2</mn></msup><mo stretchy=\"false\">(</mo><mn>1</mn><mo>+</mo><mi>log</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><msub><mi>C</mi><mrow><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">v</mi></mrow></msub><mi mathvariant=\"normal\">/</mi><mi>ε</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo></mrow></mfrac><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mo stretchy=\"false\">(</mo><msubsup><mi>C</mi><mrow><mi mathvariant=\"normal\">g</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">n</mi></mrow><mo>∗</mo></msubsup><mo separator=\"true\">,</mo><msubsup><mi>C</mi><mrow><mi mathvariant=\"normal\">v</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">r</mi></mrow><mo>∗</mo></msubsup><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\inf_{\\mathcal{A}_{\\mathrm{arb}}}\\sup_{\\pi_{\\mathrm{base}}\\in\\Pi}m(\\mathcal{A}_{\\mathrm{arb}})\\gtrsim\\frac{C_{\\mathrm{cov}}\\log|\\Pi|}{\\varepsilon^2(1+\\log(C_{\\mathrm{cov}}/\\varepsilon))},\\qquad (C_{\\mathrm{gen}}^*,C_{\\mathrm{ver}}^*).</annotation></semantics></math>",
+    "meaning": "Resolve three open questions in supervision-free amortized self-improvement: (1) prove or refute the worst-case C_cov lower bound under the arbitrary-query oracle model (closing the oracle-model mismatch between SFT and XPO); (2) characterize Transformer representation-learning dynamics and non-likelihood self-rewards (such as self-critique and self-verification) that yield provable task-accuracy gains beyond base-model argmax sharpening; and (3) determine when self-trained verifiers reliably verify with references and find the compute-optimal generator–verifier allocation (C_gen*, C_ver*).",
+    "page": 12,
+    "paper": "huangsharpening",
+    "progress": [
+      {
+        "id": "FRL-806-E1",
+        "note": "Formalizes amortized self-improvement as sharpening, separates SFT-Sharpening from XPO on linear softmax classes, and explicitly leaves arbitrary-query lower bounds, representation dynamics, and richer self-rewards open.",
+        "page": 12,
+        "paper": "huangsharpening",
+        "where": "Theorem 3.1, pp. 7–8, Theorems 4.3–4.4 and Footnote 6, p. 12, and Section 6, pp. 17–18"
+      },
+      {
+        "id": "FRL-806-E2",
+        "note": "Analyzes scaling with an external verifier versus verifier-free behavior cloning, without addressing supervision-free self-trained verifiers or arbitrary-query sharpening lower bounds.",
+        "page": 7,
+        "paper": "setlurverify",
+        "where": "Sections 3–5, pp. 6–12"
+      },
+      {
+        "id": "FRL-806-E3",
+        "note": "Shows empirically that self-verification exploiting generation–verification asymmetry resists the collapse of intrinsic likelihood sharpening, lacking a formal convergence theory.",
+        "page": 21,
+        "paper": "heunsupervisedrlvr",
+        "where": "Section 7, pp. 21–23"
+      },
+      {
+        "id": "FRL-806-E4",
+        "note": "Demonstrates self-trained verification for training- and test-time self-improvement, explicitly posing verification-with-reference conditions and the compute-optimal generator–verifier split as open.",
+        "page": 10,
+        "paper": "wuselfverify",
+        "where": "Section 7, p. 10"
+      }
+    ],
+    "related": [
+      "FRL-747",
+      "FRL-751",
+      "FRL-804",
+      "FRL-805"
+    ],
+    "revision": 1,
+    "setup": "Given a pretrained autoregressive policy π_base : X → Δ(V^H) and a self-reward r_self derived solely from π_base (such as log π_base(y | x) or a self-trained verifier V_φ), amortized self-improvement outputs π̂ in Π achieving (ε, δ)-sharpening P_{x ~ μ}[π̂(y*(x) | x) ≥ 1 − δ] ≥ 1 − ε. With base coverage C_cov = E_μ[1 / π_base(y*(x) | x)] and Sequential Extrapolation Coefficient SEC(Π), sample-and-evaluate algorithms need m ≳ C_cov log |Π| / (ε^2 (1 + log(C_cov / ε))), whereas arbitrary-query XPO achieves O(SEC(Π) log(|Π|/ρ) / (γ_margin^2 δ^2 ε^2)).",
+    "status": "Open question",
+    "tex": "\\inf_{\\mathcal{A}_{\\mathrm{arb}}}\\sup_{\\pi_{\\mathrm{base}}\\in\\Pi}m(\\mathcal{A}_{\\mathrm{arb}})\\gtrsim\\frac{C_{\\mathrm{cov}}\\log|\\Pi|}{\\varepsilon^2(1+\\log(C_{\\mathrm{cov}}/\\varepsilon))},\\qquad (C_{\\mathrm{gen}}^*,C_{\\mathrm{ver}}^*).",
+    "title": "What are the arbitrary-query lower bounds, neural representation dynamics, and generator–verifier compute laws for amortized self-improvement?",
+    "topic": "Learning theory",
+    "where": "Theorems 4.3–4.4 and Footnote 6, p. 12, and Section 6, pp. 17–18",
+    "year": 2024
+  },
+  "source_versions": {
+    "heunsupervisedrlvr": "2026-03-09",
+    "huangsharpening": "2024-12-04",
+    "setlurverify": "2025-02-18",
+    "wuselfverify": "2026-05-31"
+  },
+  "sources": {
+    "heunsupervisedrlvr": {
+      "authors": [
+        "Bingxiang He",
+        "Yuxin Zuo",
+        "Zeyuan Liu",
+        "Shangziqi Zhao",
+        "Zixuan Fu",
+        "Junlin Yang",
+        "Cheng Qian",
+        "Kaiyan Zhang",
+        "Yuchen Fan",
+        "Ganqu Cui",
+        "Xiusi Chen",
+        "Youbang Sun",
+        "Xingtai Lv",
+        "Xuekai Zhu",
+        "Li Sheng",
+        "Ran Li",
+        "Huan-ang Gao",
+        "Yuchen Zhang",
+        "Bowen Zhou",
+        "Zhiyuan Liu",
+        "Ning Ding"
+      ],
+      "edition": "ICLR 2026 · arXiv 2603.08660v1",
+      "pages": 54,
+      "sha256": "9bf37f76baf5c2cde723e36c5628744f5a6a6c0f901b1c3da047637d241aaaed",
+      "title": "How Far Can Unsupervised RLVR Scale LLM Training?",
+      "url": "https://arxiv.org/pdf/2603.08660v1",
+      "year": 2026
+    },
+    "huangsharpening": {
+      "authors": [
+        "Audrey Huang",
+        "Cyril Zhang",
+        "Adam Block",
+        "Max Simchowitz",
+        "Dylan J. Foster",
+        "Jordan T. Ash",
+        "Dhruv Rohatgi",
+        "Akshay Krishnamurthy"
+      ],
+      "edition": "ICLR 2025 · arXiv 2412.01951v2",
+      "pages": 59,
+      "sha256": "df66bfb7d1cc8a34033a4783da1b21d4d9854ddcd87240f7d65930c5067b81fc",
+      "title": "Self-Improvement in Language Models: The Sharpening Mechanism",
+      "url": "https://arxiv.org/pdf/2412.01951v2",
+      "year": 2025
+    },
+    "setlurverify": {
+      "authors": [
+        "Amrith Setlur",
+        "Nived Rajaraman",
+        "Sergey Levine",
+        "Aviral Kumar"
+      ],
+      "edition": "ICML 2025 · arXiv 2502.12118v2",
+      "pages": 50,
+      "sha256": "8b34352448f43e17c171621f29253dc501d11b0faf2fa1f5c7b9d1a897c418c2",
+      "title": "Scaling Test-Time Compute Without Verification or RL is Suboptimal",
+      "url": "https://arxiv.org/pdf/2502.12118v2",
+      "year": 2025
+    },
+    "wuselfverify": {
+      "authors": [
+        "Chen Henry Wu",
+        "Aditi Raghunathan"
+      ],
+      "edition": "arXiv 2605.30290v2",
+      "pages": 17,
+      "sha256": "219b4a8d5f348634b36b0c3be753ef8044b8d504537fc37480dee7d8d0488abb",
+      "title": "Self-Trained Verification for Training- and Test-Time Self-Improvement",
+      "url": "https://arxiv.org/pdf/2605.30290v2",
+      "year": 2026
+    }
+  }
+}

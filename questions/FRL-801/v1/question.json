@@ -1,0 +1,121 @@
+{
+  "edition": "2026.34",
+  "posed": "2022-10-18",
+  "question": {
+    "boundary": "Binary population-only analyses, recovery bounds that assume exogenous local (α, ζ)-alignment and strong convexity rather than deriving them from shift geometry, or heuristic reset/filtering recipes without collapse thresholds do not settle the problem.",
+    "id": "FRL-801",
+    "lead": "Population gradient descent with conjugate pseudo-labels is understood only for binary classification, while minimax recovery-complexity bounds for streaming unsupervised Test-Time Adaptation assume exogenous local gradient alignment and strong convexity that fail empirically under temporal correlation and label shift. Sharp multi-class finite-sample convergence-vs-collapse thresholds, endogenous alignment conditions, and momentum speedups remain open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>τ</mi><mo stretchy=\"false\">(</mo><mi>ε</mi><mo separator=\"true\">,</mo><mi>δ</mi><mo stretchy=\"false\">)</mo><mo>∈</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">[</mo><mi mathvariant=\"normal\">Ω</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">(</mo><mfrac><msub><mi>C</mi><mi>ϕ</mi></msub><mrow><mi>B</mi><mi>α</mi><mo stretchy=\"false\">(</mo><msqrt><mrow><mi>ζ</mi><mo>+</mo><mn>2</mn><mi>α</mi><mi>ε</mi></mrow></msqrt><mo>+</mo><msqrt><mi>ζ</mi></msqrt><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup></mrow></mfrac><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">)</mo><mo separator=\"true\">,</mo><mtext> </mtext><mi>O</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">(</mo><mfrac><msub><mi>C</mi><mi>ϕ</mi></msub><mrow><mi>B</mi><msup><mi>α</mi><mn>2</mn></msup><mi>ε</mi></mrow></mfrac><mi>log</mi><mo>⁡</mo><mfrac><mrow><msub><mi mathvariant=\"normal\">Δ</mi><mi>W</mi></msub><mo>+</mo><mi>ε</mi></mrow><mi>ε</mi></mfrac><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">]</mo><mo separator=\"true\">,</mo><mspace width=\"1em\"/><msub><mi mathvariant=\"normal\">Γ</mi><mi>K</mi></msub><mo stretchy=\"false\">(</mo><mi>B</mi><mo separator=\"true\">,</mo><mi>ψ</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\tau(\\varepsilon,\\delta)\\in\\Bigl[\\Omega\\Bigl(\\frac{C_{\\phi}}{B\\alpha(\\sqrt{\\zeta+2\\alpha\\varepsilon}+\\sqrt{\\zeta})^2}\\Bigr),\\ O\\Bigl(\\frac{C_{\\phi}}{B\\alpha^2\\varepsilon}\\log\\frac{\\Delta_W+\\varepsilon}{\\varepsilon}\\Bigr)\\Bigr],\\quad \\Gamma_K(B,\\psi).</annotation></semantics></math>",
+    "meaning": "Establish distribution-level necessary and sufficient conditions (without assuming exogenous local (α, ζ)-alignment or strong convexity) determining when multi-class (K ≥ 3) finite-sample mini-batch unsupervised TTA converges toward Bayes risk versus suffering single-class collapse under combined covariate and label shift, and determine whether momentum or second-order TTA provably beats vanilla GD recovery and Ω(log t) logistic-conjugate rates.",
+    "page": 9,
+    "paper": "wangwibisonotta",
+    "progress": [
+      {
+        "id": "FRL-801-E1",
+        "note": "Proves one-step risk reduction for self-supervised Test-Time Training under convex losses assuming positive inner product between main and auxiliary gradients.",
+        "page": 4,
+        "paper": "suntttoriginal",
+        "where": "Section 3, Theorem 1, pp. 4–5"
+      },
+      {
+        "id": "FRL-801-E2",
+        "note": "Analyzes binary population gradient descent for hard and conjugate pseudo-labels, explicitly leaving multi-class dynamics, finite-sample SGD, and momentum acceleration open.",
+        "page": 8,
+        "paper": "wangwibisonotta",
+        "where": "Propositions 1–3, pp. 6–8, and Section 6, pp. 9–10"
+      },
+      {
+        "id": "FRL-801-E3",
+        "note": "Demonstrates online test-time fine-tuning on retrieved neighbors for language models without establishing unsupervised multi-class collapse boundaries.",
+        "page": 4,
+        "paper": "hardttttnn",
+        "where": "Sections 2–4, pp. 3–8"
+      },
+      {
+        "id": "FRL-801-E4",
+        "note": "Establishes minimax (ε, δ)-recovery complexity under assumed local (α, ζ)-alignment and strong convexity, while empirically showing alignment turns negative and Tent collapses under correlated streams.",
+        "page": 6,
+        "paper": "zhourecoverytta",
+        "where": "Theorems 3.3 and 3.9, pp. 5–7, Section 5.2, p. 9, and Section 7, p. 9"
+      }
+    ],
+    "related": [
+      "FRL-749",
+      "FRL-791",
+      "FRL-804",
+      "FRL-808"
+    ],
+    "revision": 1,
+    "setup": "A pretrained classifier f_{θ_1} : X → ℝ^K (K ≥ 2) receives a non-stationary unlabeled test stream {D_t}_{t=1}^T of mini-batches |D_t| = B from shifting φ-mixing distributions {P_t} under covariate and label shift, updating θ_{t+1} = θ_t − η ∇_θ ψ̂_t(θ_t) via an unsupervised proxy loss ψ such as Shannon entropy or convex-conjugate pseudo-labels. Under local (α, ζ)-gradient alignment ⟨∇ψ_t, ∇ℓ_t⟩ ≥ α ‖∇ℓ_t‖^2 − ζ and strong convexity, (ε, δ)-recovery time τ(ε, δ) lies between Ω(C_φ / (B α (√(ζ + 2 α ε) + √ζ)^2)) and O((C_φ / (B α^2 ε)) log((Δ_W + ε)/ε)).",
+    "status": "Open question",
+    "tex": "\\tau(\\varepsilon,\\delta)\\in\\Bigl[\\Omega\\Bigl(\\frac{C_{\\phi}}{B\\alpha(\\sqrt{\\zeta+2\\alpha\\varepsilon}+\\sqrt{\\zeta})^2}\\Bigr),\\ O\\Bigl(\\frac{C_{\\phi}}{B\\alpha^2\\varepsilon}\\log\\frac{\\Delta_W+\\varepsilon}{\\varepsilon}\\Bigr)\\Bigr],\\quad \\Gamma_K(B,\\psi).",
+    "title": "What distribution-level threshold separates multi-class finite-sample convergence from class collapse in unsupervised Test-Time Adaptation, and does momentum accelerate recovery?",
+    "topic": "Optimization",
+    "where": "Section 6, pp. 9–10, and Proposition 3, p. 8",
+    "year": 2022
+  },
+  "source_versions": {
+    "hardttttnn": "2024-02-02",
+    "suntttoriginal": "2020-07-01",
+    "wangwibisonotta": "2023-02-26",
+    "zhourecoverytta": "2026-06-09"
+  },
+  "sources": {
+    "hardttttnn": {
+      "authors": [
+        "Moritz Hardt",
+        "Yu Sun"
+      ],
+      "edition": "ICLR 2024 · arXiv 2305.18466v3",
+      "pages": 16,
+      "sha256": "a3ec81002e6732bd701552eba3bfbff249e6e3d935d7c4491bfd42df320e5619",
+      "title": "Test-Time Training on Nearest Neighbors for Large Language Models",
+      "url": "https://arxiv.org/pdf/2305.18466v3",
+      "year": 2024
+    },
+    "suntttoriginal": {
+      "authors": [
+        "Yu Sun",
+        "Xiaolong Wang",
+        "Zhuang Liu",
+        "John Miller",
+        "Alexei A. Efros",
+        "Moritz Hardt"
+      ],
+      "edition": "ICML 2020 · arXiv 1909.13231v3",
+      "pages": 20,
+      "sha256": "adb1633d4084b757073a88fe64a3472f764e47c3bf82e243c6e9661de67f075e",
+      "title": "Test-Time Training with Self-Supervision for Generalization under Distribution Shifts",
+      "url": "https://arxiv.org/pdf/1909.13231v3",
+      "year": 2020
+    },
+    "wangwibisonotta": {
+      "authors": [
+        "Jun-Kun Wang",
+        "Andre Wibisono"
+      ],
+      "edition": "ICLR 2023 · arXiv 2210.10019v4",
+      "pages": 15,
+      "sha256": "d6d87f38f926797e9df64ef41b09cf88cd90c6c415561d8fc90e83f5a6ac51a6",
+      "title": "Towards Understanding GD with Hard and Conjugate Pseudo-labels for Test-Time Adaptation",
+      "url": "https://arxiv.org/pdf/2210.10019v4",
+      "year": 2023
+    },
+    "zhourecoverytta": {
+      "authors": [
+        "Zhi Zhou",
+        "Ming Yang",
+        "Shi-Yu Tian",
+        "Kun-Yang Yu",
+        "Lan-Zhe Guo",
+        "Yu-Feng Li"
+      ],
+      "edition": "ICML 2026 · arXiv 2605.28057v2",
+      "pages": 24,
+      "sha256": "790cdc9976f648834f0845f99a398d08e79b4591c9e39f1cb19da19141976f26",
+      "title": "On the Learnability of Test-Time Adaptation: A Recovery Complexity Perspective",
+      "url": "https://arxiv.org/pdf/2605.28057v2",
+      "year": 2026
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "edition": "2026.34",
+  "posed": "2024-08-08",
+  "question": {
+    "boundary": "This entry covers the unified hybrid offline-plus-online algorithm and optimism–pessimism conjecture without single-policy concentrability, separate from the purely offline cubic-horizon linear-MDP question posed on the same page. Algorithms requiring finite global C*, tabular-only PAC bounds, or pairs of separate algorithms for offline and online improvements do not settle the conjecture.",
+    "id": "FRL-796",
+    "lead": "Without single-policy concentrability in linear MDPs, two separate hybrid algorithms—RAPPEL (reward-agnostic exploration plus pessimism) and HYRULE (warm-started optimism)—individually beat offline-only and online-only minimax barriers. Whether one unified polynomial-time algorithm can dominate both rates simultaneously (including beyond linear MDPs), and whether optimism and pessimism are strictly needed in hybrid RL, remains an open conjecture.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mrow><mi mathvariant=\"normal\">S</mi><mi mathvariant=\"normal\">u</mi><mi mathvariant=\"normal\">b</mi><mi mathvariant=\"normal\">O</mi><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">t</mi></mrow><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>π</mi><mo>^</mo></mover><mo stretchy=\"false\">)</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">(</mo><mi>min</mi><mo>⁡</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">{</mo><msubsup><mi mathvariant=\"script\">E</mi><mrow><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">f</mi><mi mathvariant=\"normal\">f</mi></mrow><mo>∗</mo></msubsup><mo separator=\"true\">,</mo><msubsup><mi mathvariant=\"script\">E</mi><mrow><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">n</mi></mrow><mo>∗</mo></msubsup><mo separator=\"true\">,</mo><msqrt><mfrac><mrow><msub><mi>c</mi><mrow><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">f</mi><mi mathvariant=\"normal\">f</mi></mrow></msub><mi>d</mi><msup><mi>H</mi><mn>3</mn></msup></mrow><msub><mi>N</mi><mrow><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">f</mi><mi mathvariant=\"normal\">f</mi></mrow></msub></mfrac></msqrt><mo>+</mo><msqrt><mfrac><mrow><msub><mi>d</mi><mrow><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">n</mi></mrow></msub><mi>d</mi><msup><mi>H</mi><mn>3</mn></msup></mrow><msub><mi>N</mi><mrow><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">n</mi></mrow></msub></mfrac></msqrt><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">}</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">)</mo><mspace width=\"1em\"/><mtext>at </mtext><msup><mi>C</mi><mo>∗</mo></msup><mo>=</mo><mi mathvariant=\"normal\">∞</mi><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathrm{SubOpt}(\\hat{\\pi})\\le\\widetilde{O}\\Bigl(\\min\\Bigl\\{\\mathcal{E}_{\\mathrm{off}}^*,\\mathcal{E}_{\\mathrm{on}}^*,\\sqrt{\\frac{c_{\\mathrm{off}}dH^3}{N_{\\mathrm{off}}}}+\\sqrt{\\frac{d_{\\mathrm{on}}dH^3}{N_{\\mathrm{on}}}}\\Bigr\\}\\Bigr)\\quad\\text{at }C^*=\\infty.</annotation></semantics></math>",
+    "meaning": "Determine whether a single polynomial-time hybrid RL algorithm can simultaneously beat both offline-only and online-only minimax lower bounds without single-policy concentrability (in linear MDPs and general function approximation), and prove or refute the optimism–pessimism conjecture by quantifying the minimax separation among greedy (neither optimistic nor pessimistic), purely optimistic, purely pessimistic, and combined optimistic–pessimistic hybrid algorithms.",
+    "page": 14,
+    "paper": "fineexcept",
+    "progress": [
+      {
+        "id": "FRL-796-E1",
+        "note": "Proves Hy-Q achieves polynomial hybrid regret under finite single-policy concentrability C* and bilinear rank d without explicit optimism or pessimism, sharpening the question when C* = ∞.",
+        "page": 5,
+        "paper": "songhybridrl",
+        "where": "Theorem 1, pp. 4–6"
+      },
+      {
+        "id": "FRL-796-E2",
+        "note": "Derives general function-approximation hybrid regret via density ratios, with suboptimal d, H scaling and without dominating offline-only minimax bounds.",
+        "page": 7,
+        "paper": "ratios",
+        "where": "Sections 3–5, pp. 6–12"
+      },
+      {
+        "id": "FRL-796-E3",
+        "note": "Separately beats offline-only and online-only linear-MDP barriers without C* via RAPPEL and HYRULE, explicitly posing a single unified algorithm and conjecturing strict benefits of optimism and pessimism in hybrid RL.",
+        "page": 14,
+        "paper": "fineexcept",
+        "where": "Table 2, p. 4, Theorems 1–2, pp. 8–11, and Section 5, p. 14"
+      },
+      {
+        "id": "FRL-796-E4",
+        "note": "Analyzes balancing optimism and pessimism in bandit and structured offline-to-online learning without resolving unified linear-MDP or general function-approximation hybrid RL.",
+        "page": 5,
+        "paper": "sentenacfixedcounts",
+        "where": "Sections 2–4, pp. 4–10"
+      }
+    ],
+    "related": [
+      "FRL-010",
+      "FRL-035",
+      "FRL-052",
+      "FRL-483",
+      "FRL-797",
+      "FRL-798"
+    ],
+    "revision": 1,
+    "setup": "In hybrid RL over a d-dimensional linear MDP (or Bellman-complete class F), a learner receives N_off offline episodes from an arbitrary behavior policy π_b without assuming finite single-policy concentrability C* and conducts N_on online episodes. Partition the state–action space X = X_off ⊔ X_on with projected feature dimensions d_off, d_on and partial offline concentrability c_off(X_off). RAPPEL beats the offline-only minimax suboptimality bound, while HYRULE achieves regret Õ(√(c_off(X_off)^2 d H^3 N_on^2 / N_off) + √(d_on d H^3 N_on)) beating online-only minimax √(d^2 H^3 N_on), using two distinct algorithms.",
+    "status": "Conjecture",
+    "tex": "\\mathrm{SubOpt}(\\hat{\\pi})\\le\\widetilde{O}\\Bigl(\\min\\Bigl\\{\\mathcal{E}_{\\mathrm{off}}^*,\\mathcal{E}_{\\mathrm{on}}^*,\\sqrt{\\frac{c_{\\mathrm{off}}dH^3}{N_{\\mathrm{off}}}}+\\sqrt{\\frac{d_{\\mathrm{on}}dH^3}{N_{\\mathrm{on}}}}\\Bigr\\}\\Bigr)\\quad\\text{at }C^*=\\infty.",
+    "title": "Can a single hybrid RL algorithm simultaneously beat offline-only and online-only minimax rates without single-policy concentrability, and are optimism and pessimism strictly beneficial?",
+    "topic": "Learning theory",
+    "where": "Section 5, p. 14, Table 2, p. 4, and Theorems 1–2, pp. 7–11",
+    "year": 2024
+  },
+  "source_versions": {
+    "fineexcept": "2024-08-08",
+    "ratios": "2024-06-04",
+    "sentenacfixedcounts": "2026-12-07",
+    "songhybridrl": "2023-03-11"
+  },
+  "sources": {
+    "fineexcept": {
+      "authors": [
+        "Kevin Tan",
+        "Wei Fan",
+        "Yuting Wei"
+      ],
+      "edition": "arXiv 2408.04526v1",
+      "pages": 37,
+      "sha256": "6805a4495fd67666b2d2d4f3778f13111f0a546107fd3bf050391775cd7f32f4",
+      "title": "Hybrid Reinforcement Learning Breaks Sample Size Barriers in Linear MDPs",
+      "url": "https://arxiv.org/pdf/2408.04526v1",
+      "year": 2024
+    },
+    "ratios": {
+      "authors": [
+        "Philip Amortila",
+        "Dylan J. Foster",
+        "Nan Jiang",
+        "Ayush Sekhari",
+        "Tengyang Xie"
+      ],
+      "edition": "arXiv 2401.09681v2",
+      "pages": 51,
+      "sha256": "2679792a5f7219739f953fdda3e5730df4f41e3807cf6be99ca0b2bdb16eebae",
+      "title": "Harnessing Density Ratios for Online Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2401.09681v2",
+      "year": 2024
+    },
+    "sentenacfixedcounts": {
+      "authors": [
+        "Flore Sentenac",
+        "Ilbin Lee",
+        "Csaba Szepesvári"
+      ],
+      "edition": "arXiv 2502.08259v3",
+      "pages": 56,
+      "sha256": "1db3492d682b7811a785038f0aff2b41230ca6a5575a00db071b5fec3397cc94",
+      "title": "Balancing optimism and pessimism in offline-to-online learning",
+      "url": "https://arxiv.org/pdf/2502.08259v3",
+      "year": 2026
+    },
+    "songhybridrl": {
+      "authors": [
+        "Yuda Song",
+        "Yifei Zhou",
+        "Ayush Sekhari",
+        "J. Andrew Bagnell",
+        "Akshay Krishnamurthy",
+        "Wen Sun"
+      ],
+      "edition": "ICLR 2023 · arXiv 2210.06718v3",
+      "pages": 42,
+      "sha256": "3098365084e053792d105cdfcdc96ee675d23047a605b26534b8d924e6c9f702",
+      "title": "Hybrid RL: Using Both Offline and Online Data Can Make RL Efficient",
+      "url": "https://arxiv.org/pdf/2210.06718v3",
+      "year": 2023
+    }
+  }
+}
