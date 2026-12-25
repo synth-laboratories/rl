@@ -1,0 +1,118 @@
+{
+  "edition": "2026.36",
+  "posed": "2020-07",
+  "question": {
+    "boundary": "Asymptotic δ → 0 Track-and-Stop or Top-Two optimality, worst-case O(√(k/n)) simple-regret bounds, Bayesian prior-averaged simple-regret rates, or fixed-budget exact-identification error exponents do not resolve finite-time Theorem 33.5 tightness or the frequentist instance-dependent distribution of Δ_{A_{n+1}}.",
+    "id": "FRL-836",
+    "lead": "In fixed-confidence best-arm identification, Track-and-Stop matches the non-asymptotic lower bound c*(ν) log(1/(4δ)) only as δ → 0 while relying on arbitrary C t^p forced exploration that leaves loose finite-δ bounds. In parallel, fixed-budget pure exploration still lacks tight instance-dependent upper and lower bounds on simple regret E[Δ_{A_{n+1}}] and the full distribution of Δ_{A_{n+1}}.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msubsup><mi mathvariant=\"double-struck\">E</mi><mi>ν</mi><mi>π</mi></msubsup><mo stretchy=\"false\">[</mo><mi>τ</mi><mo stretchy=\"false\">]</mo><mo>≥</mo><msup><mi>c</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mi>ν</mi><mo stretchy=\"false\">)</mo><mi>log</mi><mo>⁡</mo><mfrac><mn>1</mn><mrow><mn>4</mn><mi>δ</mi></mrow></mfrac><mtext> (finite-time tight)</mtext><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msubsup><mi>R</mi><mi>n</mi><mrow><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">e</mi></mrow></msubsup><mo stretchy=\"false\">(</mo><mi>π</mi><mo separator=\"true\">,</mo><mi>ν</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msubsup><mi mathvariant=\"double-struck\">E</mi><mi>ν</mi><mi>π</mi></msubsup><mo stretchy=\"false\">[</mo><msub><mi mathvariant=\"normal\">Δ</mi><msub><mi>A</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub></msub><mo stretchy=\"false\">]</mo><mo separator=\"true\">,</mo><mtext> </mtext><msubsup><mi mathvariant=\"double-struck\">P</mi><mi>ν</mi><mi>π</mi></msubsup><mo stretchy=\"false\">(</mo><msub><mi mathvariant=\"normal\">Δ</mi><msub><mi>A</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub></msub><mo>&gt;</mo><mi>ε</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathbb{E}_\\nu^\\pi[\\tau]\\ge c^*(\\nu)\\log\\frac{1}{4\\delta}\\ \\text{(finite-time tight)},\\qquad R_n^{\\mathrm{simple}}(\\pi,\\nu)=\\mathbb{E}_\\nu^\\pi[\\Delta_{A_{n+1}}],\\ \\mathbb{P}_\\nu^\\pi(\\Delta_{A_{n+1}}&gt;\\varepsilon).</annotation></semantics></math>",
+    "meaning": "First, determine the extent to which finite-time fixed-confidence best-arm identification upper bounds can match Theorem 33.5's non-asymptotic lower bound at moderate δ without arbitrary C t^p forced-exploration schedules. Second, establish matching instance-dependent upper and lower bounds on fixed-budget simple regret E_ν^π[Δ_{A_{n+1}}]—and characterize the sharp tail distribution of Δ_{A_{n+1}} across arbitrary gap profiles—beyond the exponentially loose reduction (max_i Δ_i) P(Δ_{A_{n+1}} ≠ 0).",
+    "page": 424,
+    "paper": "lattimorebook",
+    "progress": [
+      {
+        "id": "FRL-836-E1",
+        "note": "Establishes the fundamental change-of-measure KL sample-complexity lower bounds for fixed-confidence pure exploration in multi-armed bandit models.",
+        "page": 18,
+        "paper": "kaufmanncomplexity",
+        "where": "Theorem 12 and Section 4, pp. 18–22"
+      },
+      {
+        "id": "FRL-836-E2",
+        "note": "Eliminates per-round saddle-point optimization via online-learning game solvers to obtain non-asymptotic Track-and-Stop bounds, still carrying non-matching lower-order finite-time overhead relative to Theorem 33.5.",
+        "page": 2,
+        "paper": "explorationgames",
+        "where": "Equation (1), p. 2, and Theorem 2, p. 6"
+      },
+      {
+        "id": "FRL-836-E3",
+        "note": "Presents the non-asymptotic fixed-confidence lower bound and explicitly poses finite-time matching of Theorem 33.5 without ad-hoc C t^p forced exploration, plus instance-dependent bounds on simple regret and the distribution of Δ_{A_{n+1}}, as open.",
+        "page": 424,
+        "paper": "lattimorebook",
+        "where": "Chapter 33, Theorem 33.5, PDF p. 416, and Section 33.4, Notes 5, 7, and 9, PDF pp. 423–424"
+      },
+      {
+        "id": "FRL-836-E4",
+        "note": "Proves parameter-free Sequential Halving guarantees for returning an ε-good arm under fixed budgets, while leaving a tight instance-dependent minimax characterization of E[Δ_{A_{n+1}}] and its full tail law open.",
+        "page": 4,
+        "paper": "manyarm",
+        "where": "Theorem 1, p. 4, and Theorem 11, p. 30"
+      }
+    ],
+    "related": [
+      "FRL-314",
+      "FRL-315",
+      "FRL-347",
+      "FRL-349",
+      "FRL-431"
+    ],
+    "revision": 1,
+    "setup": "Let ν = (ν_1, ..., ν_k) in E be a k-armed stochastic bandit with optimal arm i*(ν) and suboptimality gaps Δ_i = μ_{i*} − μ_i. Under fixed confidence δ in (0, 1), every δ-sound policy (π, τ, ψ) satisfies Theorem 33.5's non-asymptotic lower bound E_ν^π[τ] ≥ c*(ν) log(1/(4δ)), where c*(ν)^(−1) = sup_{α in P_{k−1}} inf_{ν' in E_alt(ν)} ∑_i α_i D(ν_i, ν'_i). Under fixed budget n, the learner recommends A_{n+1} with simple regret R_n^{simple}(π, ν) = E_ν^π[Δ_{A_{n+1}}] and suboptimality law Law(Δ_{A_{n+1}}).",
+    "status": "Open question",
+    "tex": "\\mathbb{E}_\\nu^\\pi[\\tau]\\ge c^*(\\nu)\\log\\frac{1}{4\\delta}\\ \\text{(finite-time tight)},\\qquad R_n^{\\mathrm{simple}}(\\pi,\\nu)=\\mathbb{E}_\\nu^\\pi[\\Delta_{A_{n+1}}],\\ \\mathbb{P}_\\nu^\\pi(\\Delta_{A_{n+1}}>\\varepsilon).",
+    "title": "Can fixed-confidence pure exploration match Theorem 33.5 in finite time without ad-hoc forced exploration, and what characterizes instance-dependent simple regret?",
+    "topic": "Exploration",
+    "where": "Chapter 33, Section 33.4, Notes 5, 7, and 9, printed pp. 414–415 (PDF pp. 423–424)",
+    "year": 2020
+  },
+  "source_versions": {
+    "explorationgames": "2019-12",
+    "kaufmanncomplexity": "2016-01",
+    "lattimorebook": "2020-07",
+    "manyarm": "2023-07"
+  },
+  "sources": {
+    "explorationgames": {
+      "authors": [
+        "Rémy Degenne",
+        "Wouter M. Koolen",
+        "Pierre Ménard"
+      ],
+      "edition": "NeurIPS 2019",
+      "pages": 10,
+      "sha256": "6d10b4bc7e0f601fceaeb5966b8030f0f3cc08ce7a3a04f252733c0e9be91c30",
+      "title": "Non-Asymptotic Pure Exploration by Solving Games",
+      "url": "https://papers.neurips.cc/paper_files/paper/2019/file/8d1de7457fa769ece8d93a13a59c8552-Paper.pdf",
+      "year": 2019
+    },
+    "kaufmanncomplexity": {
+      "authors": [
+        "Emilie Kaufmann",
+        "Olivier Cappé",
+        "Aurélien Garivier"
+      ],
+      "edition": "JMLR 17(1)",
+      "pages": 42,
+      "sha256": "034fbca521666f7eea11a77f7f169f962de7f80a3f731b110d07eb1e6b6e4a4a",
+      "title": "On the Complexity of Best-Arm Identification in Multi-Armed Bandit Models",
+      "url": "https://www.jmlr.org/papers/volume17/kaufman16a/kaufman16a.pdf",
+      "year": 2016
+    },
+    "lattimorebook": {
+      "authors": [
+        "Tor Lattimore",
+        "Csaba Szepesvári"
+      ],
+      "edition": "Cambridge University Press, 2020",
+      "pages": 597,
+      "sha256": "b71acb03034d73ca0ea148c9c6a91c34a88dd8c7ab8471af38035b34399bad9f",
+      "title": "Bandit Algorithms",
+      "url": "https://tor-lattimore.com/downloads/book/book.pdf",
+      "year": 2020
+    },
+    "manyarm": {
+      "authors": [
+        "Yao Zhao",
+        "Connor James Stephens",
+        "Csaba Szepesvári",
+        "Kwang-Sung Jun"
+      ],
+      "edition": "ICML 2023 · PMLR 202",
+      "pages": 49,
+      "sha256": "6f27abd0f43656e22f406335c82433dc8503f272fd7bcc4654e4fef255b8ba9c",
+      "title": "Revisiting Simple Regret: Fast Rates for Returning a Good Arm",
+      "url": "https://proceedings.mlr.press/v202/zhao23g/zhao23g.pdf",
+      "year": 2023
+    }
+  }
+}

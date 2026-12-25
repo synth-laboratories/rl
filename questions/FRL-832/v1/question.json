@@ -1,0 +1,117 @@
+{
+  "edition": "2026.36",
+  "posed": "2025-06",
+  "question": {
+    "boundary": "Exact noiseless entry-query bounds, exact equilibrium support identification restricted to unique-equilibrium matrices, strict pure-strategy (k = 1) or n × 2 special cases, and worst-case Õ((n + m) log(1/δ) / ε^2) minimax bounds do not characterize (H_1(A, ε), H_2(A, ε)) for general noisy n × m games or close the uncoupled no-regret gap.",
+    "id": "FRL-832",
+    "lead": "Two worst-case no-regret learners find an ε-approximate Nash equilibrium of an n × m noisy zero-sum matrix game in Õ((n + m) log(1/δ) / ε^2) queries, ignoring game structure. While strict pure-strategy equilibria and unique-equilibrium n × 2 games admit sharp gap-based bounds, the general instance-dependent complexity functional (H_1(A, ε), H_2(A, ε))—including non-unique and degenerate games—and whether uncoupled no-regret learners can match it remain open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi mathvariant=\"script\">A</mi><mtext> is </mtext><mo stretchy=\"false\">(</mo><mi>ε</mi><mo separator=\"true\">,</mo><mi>δ</mi><mo stretchy=\"false\">)</mo><mtext>-PAC</mtext></mrow></munder><msub><mi mathvariant=\"double-struck\">E</mi><mi>A</mi></msub><mo stretchy=\"false\">[</mo><msub><mi>τ</mi><mi mathvariant=\"script\">A</mi></msub><mo stretchy=\"false\">]</mo><mo>=</mo><mover accent=\"true\"><mi mathvariant=\"normal\">Θ</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">(</mo><msub><mi>H</mi><mn>1</mn></msub><mo stretchy=\"false\">(</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>ε</mi><mo stretchy=\"false\">)</mo><mi>log</mi><mo>⁡</mo><mfrac><mn>1</mn><mi>δ</mi></mfrac><mo>+</mo><msub><mi>H</mi><mn>2</mn></msub><mo stretchy=\"false\">(</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>ε</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">)</mo><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi>A</mi><mo>∈</mo><msup><mi mathvariant=\"double-struck\">R</mi><mrow><mi>n</mi><mo>×</mo><mi>m</mi></mrow></msup><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\inf_{\\mathcal{A}\\text{ is }(\\varepsilon,\\delta)\\text{-PAC}}\\mathbb{E}_A[\\tau_{\\mathcal{A}}]=\\widetilde{\\Theta}\\Bigl(H_1(A,\\varepsilon)\\log\\frac{1}{\\delta}+H_2(A,\\varepsilon)\\Bigr),\\quad A\\in\\mathbb{R}^{n\\times m}.</annotation></semantics></math>",
+    "meaning": "Characterize the instance-dependent complexity functionals H_1(A, ε) and H_2(A, ε) governing optimal (ε, δ)-PAC Nash equilibrium identification for arbitrary n × m zero-sum matrices—capturing support size k, interior submatrix conditioning, non-support gaps, and non-unique or degenerate equilibria—and determine whether uncoupled no-regret learners can close the √(n + m) suboptimality gap relative to centralized algorithms even on strict pure-strategy Nash instances.",
+    "page": 2,
+    "paper": "noisymatrix",
+    "progress": [
+      {
+        "id": "FRL-832-E1",
+        "note": "Resolves n × 2 noisy zero-sum matrix games with a unique Nash equilibrium using the non-support gap Δ_g, establishing an Õ(1/ε^2 + n/Δ_g^2) upper bound and a matching Ω(1/Δ_g^2) lower bound for 3 × 2 games.",
+        "page": 8,
+        "paper": "rectangularmix",
+        "where": "Theorems 7–8 and Section 4, pp. 8–10"
+      },
+      {
+        "id": "FRL-832-E2",
+        "note": "Achieves near-optimal instance-dependent sample complexity Õ(H* log(1/δ)) for strict pure-strategy Nash equilibria (k = 1) via centralized median-of-means and MidSearch, removing earlier O(n m / Δ) burn-in terms.",
+        "page": 3,
+        "paper": "strictmidsearch",
+        "where": "Theorem 1, p. 3"
+      },
+      {
+        "id": "FRL-832-E3",
+        "note": "Proves uncoupled Tsallis-INF self-play under bandit feedback achieves instance-dependent external regret depending on support size and non-support gaps, yet remains suboptimal by a √(n + m) factor for strict-PSNE sample complexity.",
+        "page": 10,
+        "paper": "uncoupledregret",
+        "where": "Theorem 8 and Section 4.3, pp. 10–11"
+      },
+      {
+        "id": "FRL-832-E4",
+        "note": "Poses the general n × m instance-dependent characterization of (H_1(A, ε), H_2(A, ε)) for ε-approximate Nash equilibrium identification (including non-unique equilibria) and highlights the √(n + m) uncoupled-versus-centralized gap on p. 4.",
+        "page": 2,
+        "paper": "noisymatrix",
+        "where": "Section 2, boxed Open Problem, p. 2, and Section 3, p. 4"
+      }
+    ],
+    "related": [
+      "FRL-071",
+      "FRL-072",
+      "FRL-616",
+      "FRL-836"
+    ],
+    "revision": 1,
+    "setup": "Let A in ℝ^{n × m} be an unknown two-player zero-sum payoff matrix. In each round t, a learner adaptively queries an entry (i_t, j_t) in [n] × [m] and observes Y_t = A_{i_t, j_t} + η_t with zero-mean 1-subgaussian noise η_t. Given positive ε and δ in (0, 1), an (ε, δ)-PAC algorithm stops at random time τ and outputs (x̂, ŷ) in Δ_n × Δ_m satisfying max_{x in Δ_n} ⟨x, A ŷ⟩ − ε ≤ ⟨x̂, A ŷ⟩ ≤ min_{y in Δ_m} ⟨x̂, A y⟩ + ε with probability at least 1 − δ. Distinct from exact equilibrium support identification for unique equilibria, approximate equilibrium identification remains well-posed even when A has multiple or degenerate equilibria.",
+    "status": "Open question",
+    "tex": "\\inf_{\\mathcal{A}\\text{ is }(\\varepsilon,\\delta)\\text{-PAC}}\\mathbb{E}_A[\\tau_{\\mathcal{A}}]=\\widetilde{\\Theta}\\Bigl(H_1(A,\\varepsilon)\\log\\frac{1}{\\delta}+H_2(A,\\varepsilon)\\Bigr),\\quad A\\in\\mathbb{R}^{n\\times m}.",
+    "title": "What is the optimal instance-dependent sample complexity for finding an ε-approximate Nash equilibrium in general noisy two-player zero-sum matrix games?",
+    "topic": "Learning theory",
+    "where": "Section 2, boxed Open Problem, p. 2, and Section 3, p. 4",
+    "year": 2025
+  },
+  "source_versions": {
+    "noisymatrix": "2025-06",
+    "rectangularmix": "2023-04",
+    "strictmidsearch": "2024-05",
+    "uncoupledregret": "2025-06"
+  },
+  "sources": {
+    "noisymatrix": {
+      "authors": [
+        "Arnab Maiti"
+      ],
+      "edition": "COLT 2025 · PMLR 291",
+      "pages": 5,
+      "sha256": "c139cf2e5da13df4e84e48ca1ea1a493e7b4cf7e972949d844bd0355ab7de2bf",
+      "title": "Open Problem: Optimal Instance-Dependent Sample Complexity for finding Nash Equilibrium in Two Player Zero-Sum Matrix games",
+      "url": "https://raw.githubusercontent.com/mlresearch/v291/main/assets/maiti25b/maiti25b.pdf",
+      "year": 2025
+    },
+    "rectangularmix": {
+      "authors": [
+        "Arnab Maiti",
+        "Kevin Jamieson",
+        "Lillian J. Ratliff"
+      ],
+      "edition": "AISTATS 2023 · PMLR 206",
+      "pages": 41,
+      "sha256": "5733754255d094d16d898d56960b7303ef9c88b7e1b67e30fc8d8e7adf06db8f",
+      "title": "Instance-dependent Sample Complexity Bounds for Zero-sum Matrix Games",
+      "url": "https://proceedings.mlr.press/v206/maiti23a/maiti23a.pdf",
+      "year": 2023
+    },
+    "strictmidsearch": {
+      "authors": [
+        "Arnab Maiti",
+        "Ross Boczar",
+        "Kevin Jamieson",
+        "Lillian J. Ratliff"
+      ],
+      "edition": "AISTATS 2024 · PMLR 238",
+      "pages": 16,
+      "sha256": "a2433101dad36e9054b6beb8ba33da77934779b1fc915bf0878ffe9e25adb124",
+      "title": "Near-Optimal Pure Exploration in Matrix Games: A Generalization of Stochastic Bandits & Dueling Bandits",
+      "url": "https://proceedings.mlr.press/v238/maiti24a/maiti24a.pdf",
+      "year": 2024
+    },
+    "uncoupledregret": {
+      "authors": [
+        "Shinji Ito",
+        "Haipeng Luo",
+        "Taira Tsuchiya",
+        "Yue Wu"
+      ],
+      "edition": "COLT 2025 · PMLR 291",
+      "pages": 35,
+      "sha256": "35ff76946ce348b38e2ce6546033ade136b06e988320d74cebbca482d9411bb8",
+      "title": "Instance-Dependent Regret Bounds for Learning Two-Player Zero-Sum Games with Bandit Feedback",
+      "url": "https://raw.githubusercontent.com/mlresearch/v291/main/assets/ito25a/ito25a.pdf",
+      "year": 2025
+    }
+  }
+}

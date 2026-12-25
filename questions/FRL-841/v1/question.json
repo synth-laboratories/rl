@@ -1,0 +1,119 @@
+{
+  "edition": "2026.36",
+  "posed": "2022-10-22",
+  "question": {
+    "boundary": "Unconstrained LTV MPC dynamic regret, local nonlinear MPC cost bounds that assume recursive feasibility and clairvoyant terminal proximity, offline noisy linear Willems-lemma stability results without online dynamic regret, and unconstrained nonstochastic linear control do not unify recursive feasibility and tight dynamic regret for constrained nonlinear MPC.",
+    "id": "FRL-841",
+    "lead": "Perturbation-based MPC analysis yields exponentially decaying dynamic regret globally for unconstrained LTV systems, but in constrained nonlinear systems it assumes recursive feasibility and requires terminal states inside a ball around the unknown clairvoyant optimal trajectory. Unifying hard recursive feasibility, reference-free terminal design, and tight dynamic regret under learned dynamics remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∀</mi><mi>t</mi><mo>∈</mo><mo stretchy=\"false\">[</mo><mi>T</mi><mo stretchy=\"false\">]</mo><mo>:</mo><mtext> </mtext><mo stretchy=\"false\">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo separator=\"true\">,</mo><msub><mi>u</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo>∈</mo><msub><mi mathvariant=\"script\">C</mi><mi>t</mi></msub><mtext> (recursively feasible, no </mtext><msubsup><mi>x</mi><mrow><mi>t</mi><mo>+</mo><mi>k</mi></mrow><mo>∗</mo></msubsup><mtext> oracle) </mtext><mo>∧</mo><mtext> </mtext><msubsup><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">g</mi></mrow><mi>T</mi><mrow><mi mathvariant=\"normal\">d</mi><mi mathvariant=\"normal\">y</mi><mi mathvariant=\"normal\">n</mi></mrow></msubsup><mo stretchy=\"false\">(</mo><msub><mrow><mi mathvariant=\"normal\">M</mi><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">C</mi></mrow><mi>k</mi></msub><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>O</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mrow><mi mathvariant=\"normal\">E</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">r</mi></mrow><mo stretchy=\"false\">(</mo><msub><mover accent=\"true\"><mi>g</mi><mo>^</mo></mover><mrow><mn>0</mn><mo>:</mo><mi>T</mi></mrow></msub><mo separator=\"true\">,</mo><mi>k</mi><mo stretchy=\"false\">)</mo><mo>+</mo><msup><mi>λ</mi><mrow><mn>2</mn><mi>k</mi></mrow></msup><mi>T</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\forall t\\in[T]:\\ (x_t,u_t)\\in\\mathcal{C}_t\\ \\text{(recursively feasible, no }x^*_{t+k}\\text{ oracle)}\\ \\wedge\\ \\mathrm{Reg}_T^{\\mathrm{dyn}}(\\mathrm{MPC}_k)\\le O\\bigl(\\mathrm{Err}(\\hat{g}_{0:T},k)+\\lambda^{2k}T\\bigr).</annotation></semantics></math>",
+    "meaning": "Design an online receding-horizon MPC scheme for constrained nonlinear plants with learned dynamics and prediction errors—and extend it to partial observability—that simultaneously (1) avoids oracle terminal proximity to the unknown offline optimal trajectory x*_{t+k}, (2) provably guarantees recursive feasibility and hard constraint satisfaction at every step under online model updates, and (3) attains tight dynamic regret scaling with discounted prediction error plus exponentially decaying horizon truncation λ^{2k} T, while clarifying structural conditions under which nominal controllers stabilize unknown plants.",
+    "page": 10,
+    "paper": "linperturbationmpc",
+    "progress": [
+      {
+        "id": "FRL-841-E1",
+        "note": "Illustrates nominal-controller instability on unknown dynamics and poses finding reasonable structural assumptions under which nominal or certainty-equivalent controllers stabilize unknown plants as a central open problem.",
+        "page": 18,
+        "paper": "rechtcontroltour",
+        "where": "Section 5.2, Figure 3, p. 18"
+      },
+      {
+        "id": "FRL-841-E2",
+        "note": "Proves direct state-space and multi-trajectory versions of Willems' Fundamental Lemma foundational to data-driven behavioral linear predictive control and LQR, without addressing constrained nonlinear dynamics or online dynamic regret.",
+        "page": 4,
+        "paper": "vanwaardewillems",
+        "where": "Theorems 1–2, pp. 2–4, and Section IV, pp. 5–6"
+      },
+      {
+        "id": "FRL-841-E3",
+        "note": "Establishes global perturbation-based dynamic regret for unconstrained LTV MPC and local dynamic regret for constrained nonlinear MPC, explicitly leaving reference-free terminal design, joint recursive feasibility, and partial observability open.",
+        "page": 10,
+        "paper": "linperturbationmpc",
+        "where": "Theorems 4.1–4.2, pp. 8–9, Theorem 5.1 and Limitations, pp. 9–10, and Appendix, p. 15"
+      },
+      {
+        "id": "FRL-841-E4",
+        "note": "Analyzes receding-horizon policy gradient for polytopic linear controller synthesis via backward stage decomposition, leaving general constrained nonlinear MPC with online-learned dynamics unresolved.",
+        "page": 3,
+        "paper": "recedingpolytopic",
+        "where": "Section III, p. 3"
+      }
+    ],
+    "related": [
+      "FRL-103",
+      "FRL-104",
+      "FRL-625",
+      "FRL-632",
+      "FRL-840"
+    ],
+    "revision": 1,
+    "setup": "Consider constrained time-varying nonlinear online optimal control minimizing ∑_{t=0}^{T−1} f_t(x_t, u_t; ξ_t*) + F_T(x_T; ξ_T*) subject to x_{t+1} = g_t(x_t, u_t; ξ_t*) and hard constraints (x_t, u_t) in C_t(ξ_t*), where ξ_t* encodes unknown or learned dynamics, costs, and disturbances. At step t, receding-horizon MPC_k uses imperfect k-step predictions ξ_{t:t+k|t} with squared errors P(τ) = ∑_t ‖ξ_{t+τ|t} − ξ_{t+τ}*‖^2 to solve a constrained k-step finite-time optimal control problem with terminal cost F_{t+k}.",
+    "status": "Open question",
+    "tex": "\\forall t\\in[T]:\\ (x_t,u_t)\\in\\mathcal{C}_t\\ \\text{(recursively feasible, no }x^*_{t+k}\\text{ oracle)}\\ \\wedge\\ \\mathrm{Reg}_T^{\\mathrm{dyn}}(\\mathrm{MPC}_k)\\le O\\bigl(\\mathrm{Err}(\\hat{g}_{0:T},k)+\\lambda^{2k}T\\bigr).",
+    "title": "Can constrained nonlinear Model Predictive Control with learned dynamics simultaneously guarantee recursive feasibility, reference-free terminal design, and tight dynamic regret?",
+    "topic": "Planning",
+    "where": "Section 1, p. 2, and Section 5, Theorem 5.1 and Limitations, pp. 9–10",
+    "year": 2022
+  },
+  "source_versions": {
+    "linperturbationmpc": "2022-10-22",
+    "recedingpolytopic": "2026-03-31",
+    "rechtcontroltour": "2018-11-10",
+    "vanwaardewillems": "2020-05-07"
+  },
+  "sources": {
+    "linperturbationmpc": {
+      "authors": [
+        "Yiheng Lin",
+        "Yang Hu",
+        "Guannan Qu",
+        "Tongxin Li",
+        "Adam Wierman"
+      ],
+      "edition": "NeurIPS 2022 · arXiv 2210.12312v1",
+      "pages": 32,
+      "sha256": "785b59875420c634f84a25397228dca0decd2d935361edb165607acf80289d19",
+      "title": "Bounded-Regret MPC via Perturbation Analysis: Prediction Error, Constraints, and Nonlinearity",
+      "url": "https://arxiv.org/pdf/2210.12312v1",
+      "year": 2022
+    },
+    "recedingpolytopic": {
+      "authors": [
+        "Shiva Shakeri",
+        "Péter Baranyi",
+        "Mehran Mesbahi"
+      ],
+      "edition": "arXiv 2603.29283v1",
+      "pages": 8,
+      "sha256": "2d7bf9eebbfc172436da3feaf81f7ca22d149e68b49bdc12d02d80e8a0bf0d67",
+      "title": "Receding-Horizon Policy Gradient for Polytopic Controller Synthesis",
+      "url": "https://arxiv.org/pdf/2603.29283v1",
+      "year": 2026
+    },
+    "rechtcontroltour": {
+      "authors": [
+        "Benjamin Recht"
+      ],
+      "edition": "ARCRAS 2019 · arXiv 1806.09460v2",
+      "pages": 28,
+      "sha256": "3b8d16b6346c047c75826a6b6f14685d2c4cc9cf4e5ecf814fbb3950abb8c648",
+      "title": "A Tour of Reinforcement Learning: The View from Continuous Control",
+      "url": "https://arxiv.org/pdf/1806.09460v2",
+      "year": 2019
+    },
+    "vanwaardewillems": {
+      "authors": [
+        "Henk J. van Waarde",
+        "Claudio De Persis",
+        "M. Kanat Camlibel",
+        "Pietro Tesi"
+      ],
+      "edition": "IEEE Control Systems Letters 2020 · arXiv 2002.01023v2",
+      "pages": 6,
+      "sha256": "59a69e1c1554eea718719cf3a122fb82cacd3ae7f6e396d9f762554791bd62ea",
+      "title": "Willems' Fundamental Lemma for State-space Systems and its Extension to Multiple Datasets",
+      "url": "https://arxiv.org/pdf/2002.01023v2",
+      "year": 2020
+    }
+  }
+}

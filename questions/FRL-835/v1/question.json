@@ -1,0 +1,101 @@
+{
+  "edition": "2026.36",
+  "posed": "2024-07",
+  "question": {
+    "boundary": "Worst-case gap-independent pure ε-DP rates Θ̃(√(T log K) + (log K log T)/ε), uniform-gap instances where all Δ_j equal Δ_min, approximate (ε, δ)-DP relaxations, or non-private FTL guarantees do not settle the multi-scale gap-dependent rate under pure ε-DP.",
+    "id": "FRL-835",
+    "lead": "Without privacy, Follow-the-Leader attains horizon-free O(log K / Δ_min) pseudo-regret in stochastic full-information experts. Under pure ε-differential privacy, RNM-FTNL matches the Ω(log K / min{Δ_min, ε}) lower bound when all suboptimal gaps tie, yet degrades by a multiplicative log T factor on doubling-gap instances—leaving the exact instance-dependent privacy rate open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">Ω</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">(</mo><mfrac><mrow><mi>log</mi><mo>⁡</mo><mi>K</mi></mrow><mrow><mi>min</mi><mo>⁡</mo><mo stretchy=\"false\">{</mo><msub><mi mathvariant=\"normal\">Δ</mi><mi>min</mi><mo>⁡</mo></msub><mo separator=\"true\">,</mo><mi>ε</mi><mo stretchy=\"false\">}</mo></mrow></mfrac><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">)</mo><mo>≤</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi mathvariant=\"script\">M</mi><mtext> is </mtext><mi>ε</mi><mtext>-DP</mtext></mrow></munder><msub><mrow><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">s</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">u</mi><mi mathvariant=\"normal\">d</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">g</mi></mrow><mi>T</mi></msub><mo stretchy=\"false\">(</mo><mi mathvariant=\"script\">M</mi><mo separator=\"true\">;</mo><mi mathvariant=\"normal\">Δ</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>O</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">(</mo><mfrac><mrow><mi>log</mi><mo>⁡</mo><mi>K</mi></mrow><msub><mi mathvariant=\"normal\">Δ</mi><mi>min</mi><mo>⁡</mo></msub></mfrac><mo>+</mo><mfrac><mrow><mi>log</mi><mo>⁡</mo><mi>K</mi><mi>log</mi><mo>⁡</mo><mi>T</mi></mrow><mi>ε</mi></mfrac><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\Omega\\Bigl(\\frac{\\log K}{\\min\\{\\Delta_{\\min},\\varepsilon\\}}\\Bigr)\\le\\inf_{\\mathcal{M}\\text{ is }\\varepsilon\\text{-DP}}\\mathrm{PseudoReg}_T(\\mathcal{M};\\Delta)\\le O\\Bigl(\\frac{\\log K}{\\Delta_{\\min}}+\\frac{\\log K\\log T}{\\varepsilon}\\Bigr).</annotation></semantics></math>",
+    "meaning": "Determine the sharp gap-dependent minimax pseudo-regret for pure ε-DP stochastic DTOL across arbitrary gap vectors Δ = (Δ_2, ..., Δ_K)—in particular on the doubling-gaps construction—resolving whether the horizon-independent rate O(log K / min{Δ_min, ε}) is achievable, whether RNM-FTNL satisfies the Uniform Hypothesis yielding O((log^2 K)/ε), or whether a super-Ω(log K / ε) lower bound forces a log K or log T penalty.",
+    "page": 2,
+    "paper": "humehtadp",
+    "progress": [
+      {
+        "id": "FRL-835-E1",
+        "note": "Summarizes the tight worst-case pure ε-DP DTOL rate and records RNM-FTNL's dyadic-bracket gap-dependent upper bound O(log K / Δ_min + ∑_{m : nonempty J_m, Δ^(m) exceeding ε} (1 + log |J_m|)/ε) against the Ω(log K / min{Δ_min, ε}) lower bound.",
+        "page": 2,
+        "paper": "humehtadp",
+        "where": "Section 1, Definition 1, Eqs. (1)–(2), and Section 2, Eqs. (3)–(4), p. 2"
+      },
+      {
+        "id": "FRL-835-E2",
+        "note": "Constructs the √K-group doubling-gaps instance where larger suboptimal gaps paradoxically worsen RNM-FTNL's bound to O(log K / Δ_min + (log K log T)/ε), shows the Uniform Hypothesis would tighten it to O((log^2 K)/ε), and leaves the exact rate open.",
+        "page": 3,
+        "paper": "humehtadp",
+        "where": "Section 2, Doubling Gaps Construction and Uniform Hypothesis, pp. 3–4"
+      },
+      {
+        "id": "FRL-835-E3",
+        "note": "Establishes instance-dependent differentially private pure-exploration bounds for Bernoulli best-arm identification via DP-TT, contrasting with the unresolved full-information gap-dependent privacy penalty in stochastic DTOL.",
+        "page": 9,
+        "paper": "privquantilebernoulli",
+        "where": "Theorem 7, p. 9"
+      },
+      {
+        "id": "FRL-835-E4",
+        "note": "Isolates a parallel unresolved gap between upper and lower privacy-dependent regret rates in linear contextual bandits under joint differential privacy.",
+        "page": 4,
+        "paper": "azizebasujdp",
+        "where": "Section 3, pp. 4–5"
+      }
+    ],
+    "related": [
+      "FRL-351",
+      "FRL-612",
+      "FRL-694",
+      "FRL-700",
+      "FRL-701"
+    ],
+    "revision": 1,
+    "setup": "Consider stochastic decision-theoretic online learning (full-information experts) with K actions and i.i.d. [0, 1]-valued losses ℓ_{j, t} having means μ* = μ_1 ≤ μ_2 ≤ ... ≤ μ_K and gaps Δ_j = μ_j − μ*, Δ_min = Δ_2. At each round t ≤ T, the learner selects I_t in [K], suffers ℓ_{I_t, t}, and observes the full vector ℓ_t. A randomized mechanism M is pure ε-differentially private if adjacent loss sequences differing in one round satisfy Pr(M(ℓ_{1:t}) in D) ≤ e^ε Pr(M(ℓ'_{1:t}) in D) for all t ≤ T and measurable D. Define dyadic gap brackets J_m = {j in [K] : 2^{m−1} Δ_min ≤ Δ_j ≤ 2^m Δ_min} with Δ^(m) = 2^{m−1} Δ_min.",
+    "status": "Open question",
+    "tex": "\\Omega\\Bigl(\\frac{\\log K}{\\min\\{\\Delta_{\\min},\\varepsilon\\}}\\Bigr)\\le\\inf_{\\mathcal{M}\\text{ is }\\varepsilon\\text{-DP}}\\mathrm{PseudoReg}_T(\\mathcal{M};\\Delta)\\le O\\Bigl(\\frac{\\log K}{\\Delta_{\\min}}+\\frac{\\log K\\log T}{\\varepsilon}\\Bigr).",
+    "title": "What is the optimal gap-dependent pseudo-regret for stochastic decision-theoretic online learning under pure ε-differential privacy?",
+    "topic": "Learning theory",
+    "where": "Sections 1–2, Eqs. (1)–(4), pp. 1–4",
+    "year": 2024
+  },
+  "source_versions": {
+    "azizebasujdp": "2024-06",
+    "humehtadp": "2024-07",
+    "privquantilebernoulli": "2025-12"
+  },
+  "sources": {
+    "azizebasujdp": {
+      "authors": [
+        "Achraf Azize",
+        "Debabrota Basu"
+      ],
+      "edition": "COLT 2024 · PMLR 247",
+      "pages": 6,
+      "sha256": "ce6285909bab7be7587b3c68a417a6b8969d4a09c341019663ef39665bbf889e",
+      "title": "Open Problem: What is the Complexity of Joint Differential Privacy in Linear Contextual Bandits?",
+      "url": "https://proceedings.mlr.press/v247/azize24a/azize24a.pdf",
+      "year": 2024
+    },
+    "humehtadp": {
+      "authors": [
+        "Bingshan Hu",
+        "Nishant A. Mehta"
+      ],
+      "edition": "COLT 2024 · PMLR 247",
+      "pages": 5,
+      "sha256": "88191bc72d6ac1cfe1b4c820683e5a33342f945125ff076ba6695b412bd37a96",
+      "title": "Open Problem: Optimal Rates for Stochastic Decision-Theoretic Online Learning Under Differentially Privacy",
+      "url": "https://proceedings.mlr.press/v247/hu24a/hu24a.pdf",
+      "year": 2024
+    },
+    "privquantilebernoulli": {
+      "authors": [
+        "Marc Jourdan",
+        "Achraf Azize"
+      ],
+      "edition": "NeurIPS 2025",
+      "pages": 92,
+      "sha256": "5283dbc7cbcc72646acd5a6f99c048583c43ef928bb5f54f7002214f1913a8f1",
+      "title": "Optimal Best Arm Identification under Differential Privacy",
+      "url": "https://papers.neurips.cc/paper_files/paper/2025/file/96cf59aa75ff4c283e698913e690e6ec-Paper-Conference.pdf",
+      "year": 2025
+    }
+  }
+}

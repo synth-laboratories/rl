@@ -1,0 +1,114 @@
+{
+  "edition": "2026.36",
+  "posed": "2015-06",
+  "question": {
+    "boundary": "Exponential-time O(D) specialist algorithms, polynomial-time algorithms restricted to i.i.d. stochastic edge sabotage, unsabotaged combinatorial mirror descent, and computational hardness results for the stronger ranking-based policy regret do not settle collapsed polynomial-time specialist regret under adversarial sabotage.",
+    "id": "FRL-833",
+    "lead": "Without edge outages, combinatorial online learning maintains one weight per edge and achieves √(K T ln D) regret in polynomial time. Under adversarial edge sabotage, running Specialist Hedge over all D source–sink paths achieves K √(T ln D) specialist regret but requires exponential O(D) time and space per round—leaving both collapsed polynomial-time algorithms and the √K range-factor improvement open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">g</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">t</mi></mrow><mi>T</mi></msub><mo stretchy=\"false\">(</mo><mi>P</mi><mo stretchy=\"false\">)</mo><mo>:</mo><mo>=</mo><mi mathvariant=\"double-struck\">E</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"3em\" maxsize=\"3em\">[</mo><munder><mo>∑</mo><mrow><mi>τ</mi><mo>≤</mo><mi>T</mi><mo>:</mo><mtext> </mtext><mi>P</mi><mo>⊆</mo><msub><mi>A</mi><mi>τ</mi></msub></mrow></munder><mo stretchy=\"false\">(</mo><msub><mi>P</mi><mi>τ</mi></msub><mo>⋅</mo><msub><mi mathvariant=\"normal\">ℓ</mi><mi>τ</mi></msub><mo>−</mo><mi>P</mi><mo>⋅</mo><msub><mi mathvariant=\"normal\">ℓ</mi><mi>τ</mi></msub><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"3em\" maxsize=\"3em\">]</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi>K</mi><msqrt><mrow><mi>T</mi><mi>ln</mi><mo>⁡</mo><mi>D</mi></mrow></msqrt><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mtext> or </mtext><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msqrt><mrow><mi>K</mi><mi>T</mi><mi>ln</mi><mo>⁡</mo><mi>D</mi></mrow></msqrt><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mtext> in </mtext><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">∣</mi><mi>V</mi><mi mathvariant=\"normal\">∣</mi><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">∣</mi><mi>E</mi><mi mathvariant=\"normal\">∣</mi><mo stretchy=\"false\">)</mo><mtext> time</mtext><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathrm{Regret}_T(P):=\\mathbb{E}\\Biggl[\\sum_{\\tau\\le T:\\,P\\subseteq A_\\tau}(P_\\tau\\cdot\\ell_\\tau-P\\cdot\\ell_\\tau)\\Biggr]\\le\\widetilde{O}\\bigl(K\\sqrt{T\\ln D}\\bigr)\\text{ or }\\widetilde{O}\\bigl(\\sqrt{K T\\ln D}\\bigr)\\text{ in }\\mathrm{poly}(|V|,|E|)\\text{ time}.</annotation></semantics></math>",
+    "meaning": "Does there exist a collapsed poly(|V|, |E|)-time-per-round algorithm for Online Sabotaged Shortest Path under adversarial edge availability that guarantees specialist regret Õ(K √(T ln D))—or even the range-optimal Õ(√(K T ln D))—simultaneously for every s–t path P, or does adversarial sabotage impose a computational hardness barrier even for specialist regret?",
+    "page": 3,
+    "paper": "koolensabotage",
+    "progress": [
+      {
+        "id": "FRL-833-E1",
+        "note": "Establishes collapsed polynomial-time mirror-descent bounds in unsabotaged online combinatorial optimization that eliminate the spurious √K range factor on path-like structures.",
+        "page": 12,
+        "paper": "centralcombinatorial",
+        "where": "Theorem 4 and Section 3, pp. 11–13"
+      },
+      {
+        "id": "FRL-833-E2",
+        "note": "Reduces Online Sabotaged Shortest Path to Specialist Hedge with K √(T ln D) regret in O(D) per-round time and space, and explicitly poses both collapsed poly(|V|, |E|)-time algorithms and improving the range factor from K to √K as open.",
+        "page": 3,
+        "paper": "koolensabotage",
+        "where": "Figure 1, Eq. (1), p. 2, and Discussion, p. 3"
+      },
+      {
+        "id": "FRL-833-E3",
+        "note": "Refines per-action specialist regret bounds for unstructured sleeping experts and bandits using exponential weights and Tsallis-entropy FTRL, still scaling explicitly with the number of actions rather than collapsing over graph edges.",
+        "page": 4,
+        "paper": "sleepperaction",
+        "where": "Theorems 2 and 7, pp. 4–6"
+      },
+      {
+        "id": "FRL-833-E4",
+        "note": "Provides black-box OLO and parameter-free coin-betting reductions for unstructured sleeping experts maintaining one coordinate per specialist, illustrating why naive reductions cannot collapse exponentially many paths.",
+        "page": 214,
+        "paper": "orabonaonline",
+        "where": "Section 12.2, Algorithm 12.2, pp. 213–215, and Section 13.8, pp. 234–236"
+      }
+    ],
+    "related": [
+      "FRL-358",
+      "FRL-375",
+      "FRL-623",
+      "FRL-647"
+    ],
+    "revision": 1,
+    "setup": "Let G = (V, E) be a directed graph with source s, sink t, maximum path length K, and D source–sink paths. In each round τ = 1, ..., T, an adversary reveals the subset A_τ ⊆ E of awake (non-sabotaged) edges; the learner chooses a possibly randomized s–t path P_τ in (V, A_τ) (ignoring disconnected rounds); the adversary reveals full-information edge losses ℓ_τ in [0, 1]^{A_τ} and the learner suffers P_τ · ℓ_τ. A reference path P is awake at round τ iff P ⊆ A_τ, and specialist regret is Regret_T(P) = E[∑_{τ ≤ T : P ⊆ A_τ} (P_τ · ℓ_τ − P · ℓ_τ)].",
+    "status": "Open question",
+    "tex": "\\mathrm{Regret}_T(P):=\\mathbb{E}\\Biggl[\\sum_{\\tau\\le T:\\,P\\subseteq A_\\tau}(P_\\tau\\cdot\\ell_\\tau-P\\cdot\\ell_\\tau)\\Biggr]\\le\\widetilde{O}\\bigl(K\\sqrt{T\\ln D}\\bigr)\\text{ or }\\widetilde{O}\\bigl(\\sqrt{K T\\ln D}\\bigr)\\text{ in }\\mathrm{poly}(|V|,|E|)\\text{ time}.",
+    "title": "Does Online Sabotaged Shortest Path admit a polynomial-time collapsed algorithm with low specialist regret?",
+    "topic": "Optimization",
+    "where": "Figure 1 and Eq. (1), p. 2, and Discussion, p. 3",
+    "year": 2015
+  },
+  "source_versions": {
+    "centralcombinatorial": "2013-03-29",
+    "koolensabotage": "2015-06",
+    "orabonaonline": "2026-06-21",
+    "sleepperaction": "2024-05"
+  },
+  "sources": {
+    "centralcombinatorial": {
+      "authors": [
+        "Jean-Yves Audibert",
+        "Sébastien Bubeck",
+        "Gábor Lugosi"
+      ],
+      "edition": "arXiv 1204.4710v2",
+      "pages": 24,
+      "sha256": "9d2e47d48a6042ae125b08c584ee76164d0bcc5ea843c7159cf6792ad488d9e3",
+      "title": "Regret in Online Combinatorial Optimization",
+      "url": "https://arxiv.org/pdf/1204.4710v2",
+      "year": 2013
+    },
+    "koolensabotage": {
+      "authors": [
+        "Wouter M. Koolen",
+        "Manfred K. Warmuth",
+        "Dmitry Adamskiy"
+      ],
+      "edition": "COLT 2015 · PMLR 40",
+      "pages": 3,
+      "sha256": "39e279a5ad9e1071b4dc7641d5d2a68a9ff9cf4ce37783d410f6db4f3f081203",
+      "title": "Open Problem: Online Sabotaged Shortest Path",
+      "url": "https://proceedings.mlr.press/v40/Koolen15b.pdf",
+      "year": 2015
+    },
+    "orabonaonline": {
+      "authors": [
+        "Francesco Orabona"
+      ],
+      "edition": "arXiv 1912.13213v10",
+      "pages": 328,
+      "sha256": "cef4edfa97a6e063e53e9c532717c50aa156e5bc782ea49f969b3385011a1b17",
+      "title": "Online Learning: A Modern Introduction Using Convex Optimization",
+      "url": "https://arxiv.org/pdf/1912.13213v10",
+      "year": 2026
+    },
+    "sleepperaction": {
+      "authors": [
+        "Quan Nguyen",
+        "Nishant A. Mehta"
+      ],
+      "edition": "AISTATS 2024",
+      "pages": 36,
+      "sha256": "ac83bbf52833a4395669112a3ee36b6ed956dec40411c176bb7075160426a914",
+      "title": "Near-optimal Per-Action Regret Bounds for Sleeping Bandits",
+      "url": "https://proceedings.mlr.press/v238/nguyen24d/nguyen24d.pdf",
+      "year": 2024
+    }
+  }
+}

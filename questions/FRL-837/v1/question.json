@@ -1,0 +1,121 @@
+{
+  "edition": "2026.36",
+  "posed": "2023-02-18",
+  "question": {
+    "boundary": "Global occupancy-measure convex solvers, known-transition first-order policy optimization, purely adversarial unknown-transition bounds without stochastic adaptivity, or bounds restricted to π = π* with worst-case √T scaling do not resolve either open question.",
+    "id": "FRL-837",
+    "lead": "Under known transitions, log-barrier policy optimization attains simultaneous first-order √(H^2 S A L*(π)) adversarial regret and clean Õ(U + √(U C)) corrupted-stochastic regret. Under unknown transitions, best-of-both-worlds policy optimization drops to worst-case √(H^4 S^2 A T) adversarial regret and incurs an extra comparator-dependent corruption term C(π)—leaving both gaps explicitly open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">g</mi></mrow><mi>T</mi></msub><mo stretchy=\"false\">(</mo><mi>π</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>H</mi><mo separator=\"true\">,</mo><mi>S</mi><mo separator=\"true\">,</mo><mi>A</mi><mo stretchy=\"false\">)</mo><msqrt><mrow><msup><mi>L</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mi>π</mi><mo stretchy=\"false\">)</mo></mrow></msqrt><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mtext> (adv.) </mtext><mo>∧</mo><mtext> </mtext><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi>U</mi><mo>+</mo><msqrt><mrow><mi>U</mi><mi>C</mi></mrow></msqrt><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mtext> (stoch., no </mtext><mi>C</mi><mo stretchy=\"false\">(</mo><mi>π</mi><mo stretchy=\"false\">)</mo><mtext>) via PO, unknown </mtext><mi>P</mi><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathrm{Reg}_T(\\pi)\\le\\widetilde{O}\\bigl(\\mathrm{poly}(H,S,A)\\sqrt{L^*(\\pi)}\\bigr)\\ \\text{(adv.)}\\ \\wedge\\ \\widetilde{O}\\bigl(U+\\sqrt{U C}\\bigr)\\ \\text{(stoch., no }C(\\pi)\\text{)}\\ \\text{via PO, unknown }P.</annotation></semantics></math>",
+    "meaning": "First, can a local policy optimization algorithm under unknown transitions simultaneously attain a first-order adversarial bound scaling as √(L*(π)) and logarithmic corrupted-stochastic regret? Second, under unknown transitions, can best-of-both-worlds policy optimization eliminate the extra comparator-dependent corruption term C(π) from Õ(U + √(U (C + C(π)))) (and recover fine-grained per-state gap sums instead of Δ_min^(−1)) to match the known-transition guarantee?",
+    "page": 5,
+    "paper": "dannbobwpo",
+    "progress": [
+      {
+        "id": "FRL-837-E1",
+        "note": "Establishes best-of-both-worlds regret in unknown-transition episodic MDPs for π = π* using global occupancy-measure FTRL rather than local state-wise policy optimization.",
+        "page": 8,
+        "paper": "jinhuangluobestworlds",
+        "where": "Section 2, p. 2, and Theorem 4.1.2, p. 8"
+      },
+      {
+        "id": "FRL-837-E2",
+        "note": "Introduces dilated exploration bonuses to achieve √T adversarial policy-optimization regret under unknown transitions, without stochastic gap adaptivity or first-order loss dependence.",
+        "page": 3,
+        "paper": "luoweilee",
+        "where": "Theorem 1, pp. 2–4"
+      },
+      {
+        "id": "FRL-837-E3",
+        "note": "Proves the first best-of-both-worlds policy optimization bounds and known-transition first-order BoBW PO via log-barrier regularization, explicitly leaving unknown-transition first-order BoBW PO and removal of C(π) open.",
+        "page": 5,
+        "paper": "dannbobwpo",
+        "where": "Section 2, p. 2, and Section 4, Theorems 2–3 and Eqs. (3)–(4), p. 5"
+      },
+      {
+        "id": "FRL-837-E4",
+        "note": "Extends stochastic-versus-adversarial adaptivity to episodic MDPs with aggregate bandit feedback, without closing first-order unknown-transition BoBW policy optimization or eliminating C(π).",
+        "page": 9,
+        "paper": "adaptiveaggregateloss",
+        "where": "Theorem 3, p. 9"
+      }
+    ],
+    "related": [
+      "FRL-287",
+      "FRL-446",
+      "FRL-521",
+      "FRL-615",
+      "FRL-647",
+      "FRL-721"
+    ],
+    "revision": 1,
+    "setup": "Consider an episodic tabular MDP (S, A, H, P, {ℓ_t}_{t=1}^T) with unknown fixed transition kernel P and bandit-feedback losses ℓ_t : S × A → [0, 1]. Policy optimization performs state-wise regularized local policy updates rather than global occupancy-measure convex optimization. Under the self-bounding corruption model V^π(s_0; ℓ_t) − V^{π*}(s_0; ℓ_t) = ∑_{s, a ≠ π*(s)} μ^π(s, a) Δ(s, a) − λ_t(π), define learner corruption C = [∑_t λ_t(π_t)]_+, comparator corruption C(π) = [∑_t λ_t(π)]_+, and comparator cumulative loss L*(π) = ∑_t V^π(s_0; ℓ_t).",
+    "status": "Open question",
+    "tex": "\\mathrm{Reg}_T(\\pi)\\le\\widetilde{O}\\bigl(\\mathrm{poly}(H,S,A)\\sqrt{L^*(\\pi)}\\bigr)\\ \\text{(adv.)}\\ \\wedge\\ \\widetilde{O}\\bigl(U+\\sqrt{U C}\\bigr)\\ \\text{(stoch., no }C(\\pi)\\text{)}\\ \\text{via PO, unknown }P.",
+    "title": "Can local policy optimization under unknown transitions achieve first-order best-of-both-worlds regret and eliminate the comparator corruption penalty C(π)?",
+    "topic": "Exploration",
+    "where": "Section 2, p. 2, and Section 4, Theorem 2 and Eq. (4), p. 5",
+    "year": 2023
+  },
+  "source_versions": {
+    "adaptiveaggregateloss": "2025-10-27",
+    "dannbobwpo": "2023-02-18",
+    "jinhuangluobestworlds": "2021-12",
+    "luoweilee": "2021-07-18"
+  },
+  "sources": {
+    "adaptiveaggregateloss": {
+      "authors": [
+        "Shinji Ito",
+        "Kevin Jamieson",
+        "Haipeng Luo",
+        "Arnab Maiti",
+        "Taira Tsuchiya"
+      ],
+      "edition": "arXiv 2510.17103v2",
+      "pages": 49,
+      "sha256": "3299642da8af16454bbd806c97c113f1ee902dc63845eaa215a527b5b5eada13",
+      "title": "Adapting to Stochastic and Adversarial Losses in Episodic MDPs with Aggregate Bandit Feedback",
+      "url": "https://arxiv.org/pdf/2510.17103v2",
+      "year": 2025
+    },
+    "dannbobwpo": {
+      "authors": [
+        "Christoph Dann",
+        "Chen-Yu Wei",
+        "Julian Zimmert"
+      ],
+      "edition": "ICML 2023 · arXiv 2302.09408v1",
+      "pages": 47,
+      "sha256": "bbde2de42619ebf27fb203301a6e3b6ec5a31f60fc8d77c0326abe51c7fb2166",
+      "title": "Best of Both Worlds Policy Optimization",
+      "url": "https://arxiv.org/pdf/2302.09408v1",
+      "year": 2023
+    },
+    "jinhuangluobestworlds": {
+      "authors": [
+        "Tiancheng Jin",
+        "Longbo Huang",
+        "Haipeng Luo"
+      ],
+      "edition": "NeurIPS 2021 proceedings",
+      "pages": 12,
+      "sha256": "72c81974882efd150d573c873014fa723944acec5002d4867e4c62e9667f0947",
+      "title": "The best of both worlds: stochastic and adversarial episodic MDPs with unknown transition",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2021/file/abb9d15b3293a96a3ea116867b2b16d5-Paper.pdf",
+      "year": 2021
+    },
+    "luoweilee": {
+      "authors": [
+        "Haipeng Luo",
+        "Chen-Yu Wei",
+        "Chung-Wei Lee"
+      ],
+      "edition": "arXiv 2107.08346v1",
+      "pages": 37,
+      "sha256": "8d29062fa2f262c46a11fb4a931783971683c842885b8534e9b47916c805caae",
+      "title": "Policy Optimization in Adversarial MDPs: Improved Exploration via Dilated Bonuses",
+      "url": "https://arxiv.org/pdf/2107.08346v1",
+      "year": 2021
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "edition": "2026.36",
+  "posed": "2020-06-22",
+  "question": {
+    "boundary": "Computational tractability results for bilinear or adversarially switched linear systems, fast nonlinear control bounds assuming positive-definite Fisher information or persistence of excitation, continuous-time q-learning diffusions, and discrete Matérn-kernel MDP bounds do not settle KNR's (H^2, √J*, minimax) statistical rates or PE-free discrete-time admissibility.",
+    "id": "FRL-840",
+    "lead": "In the episodic Kernelized Nonlinear Regulator, LC3 achieves Õ(√(d_φ (d_φ + d_X) H^3 T)) regret and linear-in-J* localized rates, leaving conjectured O(√(H^2 T)) horizon scaling, √J* localized scaling, and sharp KNR lower bounds open—distinct from polynomial-time bilinear or switched-LDS tractability. In parallel, single-trajectory adaptive nonlinear control still lacks an online law guaranteeing disturbance admissibility without persistence of excitation.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">Ω</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msqrt><mrow><msub><mi>d</mi><mi>ϕ</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>d</mi><mi>ϕ</mi></msub><mo>+</mo><msub><mi>d</mi><mi>X</mi></msub><mo stretchy=\"false\">)</mo><msup><mi>H</mi><mn>2</mn></msup><mi>T</mi></mrow></msqrt><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo>↔</mo><msubsup><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">g</mi></mrow><mi>T</mi><mrow><mi mathvariant=\"normal\">K</mi><mi mathvariant=\"normal\">N</mi><mi mathvariant=\"normal\">R</mi></mrow></msubsup><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msqrt><mrow><msub><mi>d</mi><mi>ϕ</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>d</mi><mi>ϕ</mi></msub><mo>+</mo><msub><mi>d</mi><mi>X</mi></msub><mo stretchy=\"false\">)</mo><msup><mi>H</mi><mn>3</mn></msup><mi>T</mi></mrow></msqrt><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo separator=\"true\">,</mo><mspace width=\"1em\"/><msup><mi>J</mi><mo>∗</mo></msup><mo>→</mo><msqrt><msup><mi>J</mi><mo>∗</mo></msup></msqrt><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mrow><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">E</mi></mrow><mtext>-free </mtext><mo stretchy=\"false\">(</mo><mrow><mi mathvariant=\"normal\">G</mi><mn>.9</mn></mrow><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\Omega\\bigl(\\sqrt{d_\\phi(d_\\phi+d_X)H^2 T}\\bigr)\\leftrightarrow\\mathrm{Reg}_T^{\\mathrm{KNR}}\\le\\widetilde{O}\\bigl(\\sqrt{d_\\phi(d_\\phi+d_X)H^3 T}\\bigr),\\quad J^*\\to\\sqrt{J^*},\\quad \\mathrm{PE}\\text{-free}\\ (\\mathrm{G.9}).</annotation></semantics></math>",
+    "meaning": "First, settle the KNR conjectures of Kakade et al.: establish sharp minimax lower bounds in (d_φ, d_X, H, T), close the √H gap between H^2 and H^3 horizon scaling, and resolve whether bounded index of dispersion yields √J* localized regret instead of J*. Second, resolve Boffi, Tu, and Slotine's Appendix G open problem: does any online adaptive nonlinear control law produce admissible disturbance sequences satisfying Eqs. (G.2) and (G.9) without persistence of excitation or parameter convergence, overcoming the √((t − k) log T) strongly adaptive regret barrier?",
+    "page": 14,
+    "paper": "kakadenonlinear",
+    "progress": [
+      {
+        "id": "FRL-840-E1",
+        "note": "Proves LC3 achieves Õ(√(d_φ (d_φ + d_X) H^3 T)) bounded-cost regret and linear-in-J* localized regret under bounded coefficient of variation for the Kernelized Nonlinear Regulator.",
+        "page": 8,
+        "paper": "kakadenonlinear",
+        "where": "Corollary 3.3 and Remark 3.5, p. 8"
+      },
+      {
+        "id": "FRL-840-E2",
+        "note": "Explicitly conjectures optimal O(√(H^2 T)) horizon scaling and √J* localized cost scaling under bounded index of dispersion, while identifying sharp minimax KNR lower bounds in (d_φ, d_X, H, T) as open.",
+        "page": 14,
+        "paper": "kakadenonlinear",
+        "where": "Section 1, p. 4, and Section 5, p. 14"
+      },
+      {
+        "id": "FRL-840-E3",
+        "note": "Establishes the first finite-time discrete-time regret bounds for adaptive nonlinear control under persistence of excitation and explicitly leaves open whether any online algorithm produces admissible disturbance sequences (G.2)/(G.9) without parameter convergence.",
+        "page": 57,
+        "paper": "boffiadaptive",
+        "where": "Section 7, p. 11, and Appendix G, Eqs. (G.2) and (G.9), pp. 48 and 57"
+      },
+      {
+        "id": "FRL-840-E4",
+        "note": "Proves polylogarithmic regret for nonlinearly parameterized control when the Fisher information matrix at the optimal policy is positive definite, underscoring that PE-free admissible adaptive control and sharp KNR statistical rates remain open.",
+        "page": 8,
+        "paper": "adaptexcite",
+        "where": "Theorem 3 and Corollary 4, p. 8, and Appendix A, Theorem 5, p. 16"
+      }
+    ],
+    "related": [
+      "FRL-056",
+      "FRL-621",
+      "FRL-642",
+      "FRL-643",
+      "FRL-841"
+    ],
+    "revision": 1,
+    "setup": "In the episodic Kernelized Nonlinear Regulator (KNR), continuous states evolve over horizon H for T episodes as x_{h+1} = W* φ(x_h, u_h) + ε_h with ε_h i.i.d. N(0, σ^2 I_{d_X}), known feature map φ into dimension d_φ (or an RKHS), unknown W*, and optimal episode cost J*. In single-trajectory matched-uncertainty discrete-time adaptive nonlinear control, x_{t+1} = f(x_t, u_t) + B_t Y(x_t, t) α* with unknown α* and parameter-mismatch disturbances d_t = B_t Y_t α̃_t; closed-loop stability without parameter convergence requires the admissibility condition sup_{0 ≤ k ≤ t ≤ T} (∑_{s=k}^{t−1} ‖d_s‖ − (t − k) ψ) ≤ B.",
+    "status": "Conjecture",
+    "tex": "\\Omega\\bigl(\\sqrt{d_\\phi(d_\\phi+d_X)H^2 T}\\bigr)\\leftrightarrow\\mathrm{Reg}_T^{\\mathrm{KNR}}\\le\\widetilde{O}\\bigl(\\sqrt{d_\\phi(d_\\phi+d_X)H^3 T}\\bigr),\\quad J^*\\to\\sqrt{J^*},\\quad \\mathrm{PE}\\text{-free}\\ (\\mathrm{G.9}).",
+    "title": "What are the sharp horizon, localized-cost, and minimax lower bounds for the Kernelized Nonlinear Regulator, and can PE-free adaptive nonlinear control produce admissible disturbances?",
+    "topic": "Optimization",
+    "where": "Section 1, p. 4, Remark 3.5, p. 8, and Section 5, p. 14",
+    "year": 2020
+  },
+  "source_versions": {
+    "adaptexcite": "2025-04-11",
+    "boffiadaptive": "2020-11-26",
+    "kakadenonlinear": "2020-06-22"
+  },
+  "sources": {
+    "adaptexcite": {
+      "authors": [
+        "James Wang",
+        "Bruce D. Lee",
+        "Ingvar Ziemann",
+        "Nikolai Matni"
+      ],
+      "edition": "arXiv 2501.10261v2",
+      "pages": 27,
+      "sha256": "9b6809056aa9220e1f3ea4c8c351fd8ab76018d22f97ad7de90cd73702e053ef",
+      "title": "Logarithmic Regret for Nonlinear Control",
+      "url": "https://arxiv.org/pdf/2501.10261v2",
+      "year": 2025
+    },
+    "boffiadaptive": {
+      "authors": [
+        "Nicholas M. Boffi",
+        "Stephen Tu",
+        "Jean-Jacques E. Slotine"
+      ],
+      "edition": "L4DC 2021 · arXiv 2011.13101v1",
+      "pages": 57,
+      "sha256": "103061b0cbaa085e1957cd45c38014dc6d9e34552489f969739e0b8de0546fcc",
+      "title": "Regret Bounds for Adaptive Nonlinear Control",
+      "url": "https://arxiv.org/pdf/2011.13101v1",
+      "year": 2021
+    },
+    "kakadenonlinear": {
+      "authors": [
+        "Sham Kakade",
+        "Akshay Krishnamurthy",
+        "Kendall Lowrey",
+        "Motoya Ohnishi",
+        "Wen Sun"
+      ],
+      "edition": "arXiv 2006.12466v1",
+      "pages": 36,
+      "sha256": "4a1c1589abca182579e8e55a04b14add0709cbc406b2e20f407794e8b6e608a0",
+      "title": "Information Theoretic Regret Bounds for Online Nonlinear Control",
+      "url": "https://arxiv.org/pdf/2006.12466v1",
+      "year": 2020
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "edition": "2026.36",
+  "posed": "2019-06",
+  "question": {
+    "boundary": "Iterate-averaged outputs that are never queried, known-horizon last-iterate schedules that degrade before T, lower bounds restricted to vanilla SGD stepsize sequences, or monotone variational inequality rates do not settle anytime query-point optimality for general non-adaptive linear-span algorithms.",
+    "id": "FRL-834",
+    "lead": "Polyak–Ruppert averaging attains anytime minimax risk in stochastic convex optimization without ever querying the averaged iterate, whereas vanilla anytime SGD must query iterates worse than minimax by Ω(log t) in non-smooth SCO and Ω(κ) in strongly convex least squares infinitely often. Whether every non-adaptive linear-span stochastic first-order algorithm suffers this query-point suboptimality barrier remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>w</mi><mi>t</mi></msub><mo>=</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo>&lt;</mo><mi>t</mi></mrow></munder><msubsup><mi>α</mi><mi>j</mi><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></msubsup><mi mathvariant=\"normal\">∇</mi><mi>f</mi><mo stretchy=\"false\">(</mo><msub><mi>w</mi><mi>j</mi></msub><mo separator=\"true\">;</mo><msub><mi>ξ</mi><mi>j</mi></msub><mo stretchy=\"false\">)</mo><mtext> </mtext><mo>⟹</mo><mtext> </mtext><munder><mrow><mi mathvariant=\"normal\">lim sup</mi><mo>⁡</mo></mrow><mrow><mi>t</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><mfrac><mrow><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><mi>F</mi><mo stretchy=\"false\">(</mo><msub><mi>w</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo><mo>−</mo><mi>F</mi><mo stretchy=\"false\">(</mo><msup><mi>w</mi><mo>∗</mo></msup><mo stretchy=\"false\">)</mo></mrow><mrow><msup><mi mathvariant=\"script\">R</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mfrac><mo>=</mo><mi>ω</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mspace width=\"1em\"/><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">Ω</mi><mo stretchy=\"false\">(</mo><mi>log</mi><mo>⁡</mo><mi>t</mi><mo stretchy=\"false\">)</mo><mtext> or </mtext><mover accent=\"true\"><mi mathvariant=\"normal\">Ω</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><mi>κ</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">w_t=\\sum_{j&lt;t}\\alpha_j^{(t)}\\nabla f(w_j;\\xi_j)\\ \\Longrightarrow\\ \\limsup_{t\\to\\infty}\\frac{\\mathbb{E}[F(w_t)]-F(w^*)}{\\mathcal{R}^*(t)}=\\omega(1)\\quad(\\Omega(\\log t)\\text{ or }\\widetilde{\\Omega}(\\kappa)).</annotation></semantics></math>",
+    "meaning": "Does every non-adaptive first-order stochastic approximation algorithm inevitably query iterates whose expected excess risk exceeds the minimax rate R*(t) by a diverging factor infinitely often—specifically Ω(log t) in non-smooth SCO or Ω(κ) in κ-conditioned streaming least squares, and analogously for gradient norm—or can general linear-span query rules (such as querying averaged or momentum-coupled iterates) achieve anytime minimax optimality at every queried point?",
+    "page": 3,
+    "paper": "gequerybad",
+    "progress": [
+      {
+        "id": "FRL-834-E1",
+        "note": "Synthesizes fixed-horizon last-iterate breakthroughs for non-smooth SCO and step-decay streaming least squares alongside lower bounds showing every polynomially decaying SGD stepsize fails by Ω(κ) in strongly convex least squares and Ω(√T) in smooth least squares.",
+        "page": 2,
+        "paper": "gequerybad",
+        "where": "Section 2.1, pp. 2–3"
+      },
+      {
+        "id": "FRL-834-E2",
+        "note": "Defines general non-adaptive linear-span algorithms w_t = ∑_{j ≤ t − 1} α_j^(t) ∇f(w_j; ξ_j) and explicitly poses whether anytime query-point suboptimality (the log t non-smooth gap, the κ least-squares gap, and gradient-norm analogs) is unavoidable beyond vanilla SGD.",
+        "page": 3,
+        "paper": "gequerybad",
+        "where": "Section 2.2, p. 3"
+      },
+      {
+        "id": "FRL-834-E3",
+        "note": "Establishes simultaneous robust and fast anytime rates for unprojected linear TD(0) via Polyak–Ruppert averaging with a single stepsize schedule, reinforcing the contrast between averaged outputs and individual queried iterates.",
+        "page": 10,
+        "paper": "leeorabonarates",
+        "where": "Theorem 7, p. 10, and Section 5, pp. 12–14"
+      },
+      {
+        "id": "FRL-834-E4",
+        "note": "Improves anytime last-iterate rates for constrained single-call stochastic monotone variational inequalities to O(t^(−1/4)), while leaving the general non-adaptive SCO log t and least-squares κ query-point barriers unresolved.",
+        "page": 3,
+        "paper": "kimalacaoglu",
+        "where": "Section 1, pp. 3–4"
+      }
+    ],
+    "related": [
+      "FRL-080",
+      "FRL-300",
+      "FRL-455",
+      "FRL-657"
+    ],
+    "revision": 1,
+    "setup": "Consider minimizing F(w) = E_{ξ ~ D}[f(w; ξ)] via an unbiased stochastic first-order oracle under uniform variance E‖∇f(w; ξ) − ∇F(w)‖^2 ≤ σ^2 or multiplicative least-squares noise E[∇f(w*; ξ) ∇f(w*; ξ)^T] ≼ σ^2 ∇^2 F(w*). A non-adaptive algorithm queries iterates w_t = ∑_{j ≤ t − 1} α_j^(t) ∇f(w_j; ξ_j) with deterministic pre-specified weights α_j^(t) in ℝ. Let R*(t) be the minimax excess risk at time t (such as G/√t for non-smooth convex SCO, G^2/(μ t) for non-smooth μ-strongly convex SCO, or d σ^2/t for κ-conditioned strongly convex streaming least squares).",
+    "status": "Open question",
+    "tex": "w_t=\\sum_{j<t}\\alpha_j^{(t)}\\nabla f(w_j;\\xi_j)\\ \\Longrightarrow\\ \\limsup_{t\\to\\infty}\\frac{\\mathbb{E}[F(w_t)]-F(w^*)}{\\mathcal{R}^*(t)}=\\omega(1)\\quad(\\Omega(\\log t)\\text{ or }\\widetilde{\\Omega}(\\kappa)).",
+    "title": "Must every non-adaptive stochastic approximation algorithm query suboptimal iterates infinitely often?",
+    "topic": "Optimization",
+    "where": "Section 2.2, p. 3",
+    "year": 2019
+  },
+  "source_versions": {
+    "gequerybad": "2019-06",
+    "kimalacaoglu": "2026-09-14",
+    "leeorabonarates": "2026-06-29"
+  },
+  "sources": {
+    "gequerybad": {
+      "authors": [
+        "Rong Ge",
+        "Prateek Jain",
+        "Sham M. Kakade",
+        "Rahul Kidambi",
+        "Dheeraj M. Nagaraj",
+        "Praneeth Netrapalli"
+      ],
+      "edition": "COLT 2019 · PMLR 99",
+      "pages": 4,
+      "sha256": "bde9d5340ce7157eb45e569430033c3a204074099040f2dec2735bd9c8b26155",
+      "title": "Open Problem: Do Good Algorithms Necessarily Query Bad Points?",
+      "url": "https://proceedings.mlr.press/v99/ge19b/ge19b.pdf",
+      "year": 2019
+    },
+    "kimalacaoglu": {
+      "authors": [
+        "Jun-Hyun Kim",
+        "Ahmet Alacaoglu"
+      ],
+      "edition": "arXiv 2609.15257v1",
+      "pages": 16,
+      "sha256": "81bfa36297714fa463a675f19c989464d971b65aed93241bf2c489eed8d7974e",
+      "title": "Improving the Last-Iterate Guarantees of Anytime Algorithms for Stochastic Monotone Variational Inequalities",
+      "url": "https://arxiv.org/pdf/2609.15257v1",
+      "year": 2026
+    },
+    "leeorabonarates": {
+      "authors": [
+        "Wei-Cheng Lee",
+        "Francesco Orabona"
+      ],
+      "edition": "COLT 2026",
+      "pages": 47,
+      "sha256": "6a0b7597756aa61f086cb0e5950977cc6738b2acc5a75e1bf23c9bf963874470",
+      "title": "A Single Stepsize Suffices for Unprojected Linear TD(0): Simultaneous Robust and Fast Rates via Polyak–Ruppert Averaging",
+      "url": "https://raw.githubusercontent.com/mlresearch/v336/main/assets/lee26d/lee26d.pdf",
+      "year": 2026
+    }
+  }
+}
