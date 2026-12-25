@@ -1,0 +1,94 @@
+{
+  "edition": "2026.29",
+  "posed": "2023-07-24",
+  "question": {
+    "boundary": "Cutting-plane algorithms restricted to constant-curvature manifolds (Euclidean, hyperbolic, or spherical spaces via projective Klein maps) or dimension-independent O(ζ_r / ε^2) subgradient methods do not answer general variable-curvature Hadamard manifolds.",
+    "id": "FRL-695",
+    "lead": "Ellipsoid-like methods attain O(d^2 log^2(1/ε)) queries on constant-curvature spaces, and the dimension-independent hyperbolic rate is now pinned at Θ(ζ_r / ε^2). Whether general d-dimensional variable-curvature Hadamard manifolds such as SPD(m) admit a poly(d) log(1/ε)-query, poly(d)-time deterministic first-order algorithm remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>f</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>−</mo><mi>f</mi><mo stretchy=\"false\">(</mo><msup><mi>x</mi><mo>∗</mo></msup><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>ε</mi><mi>M</mi><mi>r</mi><mspace width=\"1em\"/><mtext>in </mtext><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>K</mi><msup><mi>r</mi><mn>2</mn></msup><mo stretchy=\"false\">)</mo><mtext> </mtext><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">g</mi></mrow><mo stretchy=\"false\">(</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>ε</mi><mo stretchy=\"false\">)</mo><mtext> queries and </mtext><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>d</mi><mo stretchy=\"false\">)</mo><mtext> time/query</mtext><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">f(x)-f(x^*)\\le \\varepsilon M r\\quad \\text{in }\\mathrm{poly}(d, K r^2)\\,\\mathrm{polylog}(1/\\varepsilon)\\text{ queries and }\\mathrm{poly}(d)\\text{ time/query}.</annotation></semantics></math>",
+    "meaning": "Can a deterministic first-order algorithm minimize every M-Lipschitz geodesically convex function on a geodesically convex ball of radius r in an arbitrary d-dimensional Hadamard manifold—or even on the variable-curvature symmetric space SPD(m)—to accuracy ε M r using poly(d, K r^2) polylog(1/ε) subgradient queries and poly(d) per-query computation, or does variable negative curvature impose an exponential-in-d or poly(1/ε) barrier?",
+    "page": 2,
+    "paper": "criscitielloopen",
+    "progress": [
+      {
+        "id": "FRL-695-E1",
+        "note": "Proves curvature-dependent first-order lower bounds on hyperbolic space, exposes obstructions to geodesically convex interpolation, and conjectures the multiplicative ζ_r / ε^2 dimension-independent rate.",
+        "page": 10,
+        "paper": "criscitiellocurv",
+        "where": "Section 1, p. 2, Theorem 11, p. 10, and Section 5, p. 25"
+      },
+      {
+        "id": "FRL-695-E2",
+        "note": "Poses the COLT 2023 Open Problem for general d-dimensional Riemannian manifolds and constructs an O(d^2 log^2(1/ε))-query ellipsoid-like method only for constant-curvature spaces via geodesic maps.",
+        "page": 2,
+        "paper": "criscitielloopen",
+        "where": "Section 1, Open Question 1, p. 2, and Sections 2–3, pp. 2–4"
+      },
+      {
+        "id": "FRL-695-E3",
+        "note": "Resolves the dimension-independent hyperbolic rate at Θ(ζ_r / ε^2) matching Riemannian subgradient descent while leaving the low-dimensional variable-curvature cutting-plane open problem unresolved.",
+        "page": 4,
+        "paper": "criscitiellohyp",
+        "where": "Section 1, Theorem 1.1, p. 4, and Discussion, p. 38"
+      }
+    ],
+    "related": [
+      "FRL-101",
+      "FRL-604",
+      "FRL-622",
+      "FRL-696",
+      "FRL-700"
+    ],
+    "revision": 1,
+    "setup": "Let (M, g) be a complete, simply connected d-dimensional Riemannian manifold with sectional curvatures bounded in [−K, 0] (or [−K, K] on a geodesically convex ball B̄(x_ref, r) of radius r containing a minimizer x*). Let f : B̄(x_ref, r) → ℝ be M-Lipschitz and geodesically convex along every geodesic segment in B̄(x_ref, r). A deterministic algorithm queries an oracle returning (f(x_k), g_k) with g_k in ∂f(x_k) ⊂ T_{x_k} M and uses exact exponential/logarithm maps and parallel transport.",
+    "status": "Open question",
+    "tex": "f(x)-f(x^*)\\le \\varepsilon M r\\quad \\text{in }\\mathrm{poly}(d, K r^2)\\,\\mathrm{polylog}(1/\\varepsilon)\\text{ queries and }\\mathrm{poly}(d)\\text{ time/query}.",
+    "title": "Does there exist a polynomial-time, poly(d) log(1/ε)-query deterministic first-order method for geodesically convex optimization on general Hadamard manifolds?",
+    "topic": "Optimization",
+    "where": "Section 1, Open Question 1, p. 2, and Section 3, p. 3",
+    "year": 2023
+  },
+  "source_versions": {
+    "criscitiellocurv": "2023-06-05",
+    "criscitiellohyp": "2026-10-19",
+    "criscitielloopen": "2023-07-24"
+  },
+  "sources": {
+    "criscitiellocurv": {
+      "authors": [
+        "Christopher Criscitiello",
+        "Nicolas Boumal"
+      ],
+      "edition": "arXiv 2306.02959v1",
+      "pages": 45,
+      "sha256": "c18073cc7d46f129457843ddf7f62c65c945533d7d873fa3fb78c0f410302073",
+      "title": "Curvature and complexity: Better lower bounds for geodesically convex optimization",
+      "url": "https://arxiv.org/pdf/2306.02959v1",
+      "year": 2023
+    },
+    "criscitiellohyp": {
+      "authors": [
+        "Christopher Criscitiello"
+      ],
+      "edition": "arXiv 2610.26815v1",
+      "pages": 41,
+      "sha256": "48a12afd457a8ade98379c5bd3bddc462accae4cb5bf337975344c79f571a868",
+      "title": "Tight lower bounds for Lipschitz geodesically convex optimization on hyperbolic space",
+      "url": "https://arxiv.org/pdf/2610.26815v1",
+      "year": 2026
+    },
+    "criscitielloopen": {
+      "authors": [
+        "Christopher Criscitiello",
+        "David Martínez-Rubio",
+        "Nicolas Boumal"
+      ],
+      "edition": "arXiv 2307.12743v1",
+      "pages": 7,
+      "sha256": "e73e6d67fd3d752f7a5198952dd4f86dc115e1227d93a55bbfa57ce9fdbf2102",
+      "title": "Open Problem: Polynomial linearly-convergent method for geodesically convex optimization?",
+      "url": "https://arxiv.org/pdf/2307.12743v1",
+      "year": 2023
+    }
+  }
+}

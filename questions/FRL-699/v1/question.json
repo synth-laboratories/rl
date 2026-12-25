@@ -1,0 +1,119 @@
+{
+  "edition": "2026.29",
+  "posed": "2025-05-23",
+  "question": {
+    "boundary": "Inefficient group-enumeration algorithms achieving Õ(T^(2/3)), batch or deterministic offline algorithms, and oracle-efficient online omniprediction algorithms that bypass ℓ1-multicalibration do not resolve oracle-efficient online ℓ1-multicalibration.",
+    "id": "FRL-699",
+    "lead": "Information-theoretic online ℓ1-multicalibration is pinned at Θ̃(T^(2/3)), and offline deterministic multicalibration is settled at Õ(ε^{−3}). Yet oracle-efficient online ℓ1-multicalibration over large or infinite group classes H currently reaches only Õ(T^(3/4)), leaving an unresolved computational–statistical gap.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mrow><mi mathvariant=\"normal\">M</mi><mi mathvariant=\"normal\">C</mi></mrow><msub><mi mathvariant=\"normal\">ℓ</mi><mn>1</mn></msub></msub><mo stretchy=\"false\">(</mo><mi>T</mi><mo separator=\"true\">;</mo><mi mathvariant=\"script\">H</mi><mo stretchy=\"false\">)</mo><mo>:</mo><mo>=</mo><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>h</mi><mo>∈</mo><mi mathvariant=\"script\">H</mi></mrow></munder><munder><mo>∑</mo><mi>v</mi></munder><mrow><mo fence=\"true\">∣</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><mn mathvariant=\"bold\">1</mn><mo stretchy=\"false\">{</mo><msub><mi>p</mi><mi>t</mi></msub><mo>=</mo><mi>v</mi><mo stretchy=\"false\">}</mo><mtext> </mtext><mi>h</mi><mo stretchy=\"false\">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">(</mo><msub><mi>y</mi><mi>t</mi></msub><mo>−</mo><msub><mi>p</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo fence=\"true\">∣</mo></mrow><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msup><mi>T</mi><mrow><mn>2</mn><mi mathvariant=\"normal\">/</mi><mn>3</mn></mrow></msup><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">g</mi></mrow><mi mathvariant=\"normal\">∣</mi><mi mathvariant=\"script\">H</mi><mi mathvariant=\"normal\">∣</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathrm{MC}_{\\ell_1}(T;\\mathcal{H}):=\\sup_{h\\in\\mathcal{H}}\\sum_{v}\\left|\\sum_{t=1}^{T}\\mathbf{1}\\{p_t=v\\}\\,h(x_t)(y_t-p_t)\\right|\\le \\widetilde{O}\\bigl(T^{2/3}\\mathrm{polylog}|\\mathcal{H}|\\bigr).</annotation></semantics></math>",
+    "meaning": "Does there exist an oracle-efficient online algorithm making poly(T) calls per round to an offline optimization oracle over H that attains expected cumulative ℓ1-multicalibration error Õ(T^(2/3) polylog |H|), matching the information-theoretic Θ̃(T^(2/3)) rate? Or does any poly(T)-oracle algorithm suffer an unavoidable Ω(T^{2/3 + c}) (for instance Ω(T^(3/4))) oracle-complexity lower bound?",
+    "page": 21,
+    "paper": "ghugemulticalib",
+    "progress": [
+      {
+        "id": "FRL-699-E1",
+        "note": "Initiates oracle-efficient online multicalibration and omniprediction for large function classes, obtaining initial oracle-efficient bounds and posing optimal oracle-efficient rates as open.",
+        "page": 20,
+        "paper": "gargoracleomni",
+        "where": "Section 1, Theorem 1.1, p. 4, and Section 3, p. 20"
+      },
+      {
+        "id": "FRL-699-E2",
+        "note": "Directly targets ℓ1-multicalibration to attain Õ(T^(2/3)) via enumeration and Õ(T^(3/4)) via an offline optimization oracle, explicitly highlighting the rate discrepancy between inefficient and oracle-efficient algorithms.",
+        "page": 21,
+        "paper": "ghugemulticalib",
+        "where": "Section 1, Theorems 1.1–1.2, pp. 3–4, and Section 6, p. 21"
+      },
+      {
+        "id": "FRL-699-E3",
+        "note": "Proves tight Ω(T^(2/3)) and Ω̃(T^(2/3)) information-theoretic lower bounds for online multicalibration, pinning the statistical benchmark at Θ̃(T^(2/3)) and separating it from marginal calibration.",
+        "page": 13,
+        "paper": "collinamultilb",
+        "where": "Section 3, Theorem 1, p. 13, and Section 5, p. 48"
+      },
+      {
+        "id": "FRL-699-E4",
+        "note": "Resolves the deterministic batch multicalibration and omniprediction rate at Õ(ε^{−3}), leaving the online oracle-efficient Õ(T^(3/4)) vs. Θ̃(T^(2/3)) gap open.",
+        "page": 12,
+        "paper": "noarovdetmc",
+        "where": "Abstract, p. 1, and Section 3, Theorem 3.1, p. 12"
+      }
+    ],
+    "related": [
+      "FRL-597",
+      "FRL-623",
+      "FRL-635",
+      "FRL-704",
+      "FRL-707"
+    ],
+    "revision": 1,
+    "setup": "Over T adversarial rounds, an adversary selects a context x_t in X, a randomized learner outputs a forecast p_t in [0, 1], and the adversary reveals y_t in {0, 1}. Given a (possibly exponentially large or infinite) class H ⊆ [−1, 1]^X of group weight functions, define cumulative ℓ1-multicalibration error MC_{ℓ1}(T; H) = sup_{h in H} ∑_v |∑_{t=1}^T 1{p_t = v} h(x_t)(y_t − p_t)|. An algorithm is oracle-efficient if each round makes at most poly(T, log |H|) (or poly(T, d)) calls to an offline weighted optimization oracle arg max_{h in H} ∑_{s=1}^t w_s h(x_s).",
+    "status": "Open question",
+    "tex": "\\mathrm{MC}_{\\ell_1}(T;\\mathcal{H}):=\\sup_{h\\in\\mathcal{H}}\\sum_{v}\\left|\\sum_{t=1}^{T}\\mathbf{1}\\{p_t=v\\}\\,h(x_t)(y_t-p_t)\\right|\\le \\widetilde{O}\\bigl(T^{2/3}\\mathrm{polylog}|\\mathcal{H}|\\bigr).",
+    "title": "Can an oracle-efficient online algorithm achieve the minimax Õ(T^(2/3)) cumulative ℓ1-multicalibration error, closing the gap from Õ(T^(3/4))?",
+    "topic": "Learning theory",
+    "where": "Section 1, Theorems 1.1–1.2, pp. 3–4, and Section 6, p. 21",
+    "year": 2025
+  },
+  "source_versions": {
+    "collinamultilb": "2026-01-08",
+    "gargoracleomni": "2023-07-18",
+    "ghugemulticalib": "2025-05-23",
+    "noarovdetmc": "2026-06-18"
+  },
+  "sources": {
+    "collinamultilb": {
+      "authors": [
+        "Natalie Collina",
+        "Jiuyao Lu",
+        "Georgy Noarov",
+        "Aaron Roth"
+      ],
+      "edition": "arXiv 2601.05245v1",
+      "pages": 61,
+      "sha256": "7912841390ce5eb52d455e69187ea2aa0636fa7fcf92a474d492f5ef3c80f565",
+      "title": "Optimal Lower Bounds for Online Multicalibration",
+      "url": "https://arxiv.org/pdf/2601.05245v1",
+      "year": 2026
+    },
+    "gargoracleomni": {
+      "authors": [
+        "Sumegha Garg",
+        "Christopher Jung",
+        "Omer Reingold",
+        "Aaron Roth"
+      ],
+      "edition": "arXiv 2307.08999v1",
+      "pages": 61,
+      "sha256": "17a7cfcea35a5d724e0f80da4a78d4b74ff50f10a99e0938fb75043c3f5b270f",
+      "title": "Oracle Efficient Online Multicalibration and Omniprediction",
+      "url": "https://arxiv.org/pdf/2307.08999v1",
+      "year": 2023
+    },
+    "ghugemulticalib": {
+      "authors": [
+        "Rohan Ghuge",
+        "Vidya Muthukumar",
+        "Sahil Singla"
+      ],
+      "edition": "arXiv 2505.17365v1",
+      "pages": 30,
+      "sha256": "0a6145395aa720065773e33a77978452e7486211081ced6a3373c6a7668f19f4",
+      "title": "Improved and Oracle-Efficient Online ℓ1-Multicalibration",
+      "url": "https://arxiv.org/pdf/2505.17365v1",
+      "year": 2025
+    },
+    "noarovdetmc": {
+      "authors": [
+        "Georgy Noarov",
+        "Aaron Roth"
+      ],
+      "edition": "arXiv 2606.20557v1",
+      "pages": 46,
+      "sha256": "3cde97b7560a19102ddf01de5c98ec15107ac56db3e8349ec50a69fa2afd3b17",
+      "title": "Optimal Deterministic Multicalibration and Omniprediction",
+      "url": "https://arxiv.org/pdf/2606.20557v1",
+      "year": 2026
+    }
+  }
+}

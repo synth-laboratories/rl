@@ -1,0 +1,137 @@
+{
+  "edition": "2026.29",
+  "posed": "2021-02-15",
+  "question": {
+    "boundary": "Algorithms converging only to performatively stable points θ_PS (pure or mixed), or performative optimization methods assuming mixture dominance, location-scale maps, or known parametric families for D(θ), do not settle general non-parametric performative optimality.",
+    "id": "FRL-703",
+    "lead": "Randomized no-regret learners unconditionally reach mixed performatively stable equilibria, yet stable models can be arbitrarily suboptimal for true performative risk PR(θ). Without mixture dominance or known parametric distribution families, the sharp sample and deployment complexities of finding performative optima or stationary points remain open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mrow><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">R</mi></mrow><mo stretchy=\"false\">(</mo><mi>θ</mi><mo stretchy=\"false\">)</mo><mo>:</mo><mo>=</mo><msub><mi mathvariant=\"double-struck\">E</mi><mrow><mi>z</mi><mo>∼</mo><mi mathvariant=\"script\">D</mi><mo stretchy=\"false\">(</mo><mi>θ</mi><mo stretchy=\"false\">)</mo></mrow></msub><mo stretchy=\"false\">[</mo><mi mathvariant=\"normal\">ℓ</mi><mo stretchy=\"false\">(</mo><mi>θ</mi><mo separator=\"true\">;</mo><mi>z</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>θ</mi><mrow><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">O</mi></mrow></msub><mo>∈</mo><mi>arg</mi><mo>⁡</mo><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mi>θ</mi><mo>∈</mo><mi mathvariant=\"normal\">Θ</mi></mrow></munder><mrow><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">R</mi></mrow><mo stretchy=\"false\">(</mo><mi>θ</mi><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi mathvariant=\"normal\">∥</mi><mi mathvariant=\"normal\">∇</mi><mrow><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">R</mi></mrow><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>θ</mi><mo>^</mo></mover><mo stretchy=\"false\">)</mo><msub><mi mathvariant=\"normal\">∥</mi><mn>2</mn></msub><mo>≤</mo><mi>ε</mi><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathrm{PR}(\\theta):=\\mathbb{E}_{z\\sim \\mathcal{D}(\\theta)}[\\ell(\\theta;z)],\\qquad \\theta_{\\mathrm{PO}}\\in\\arg\\min_{\\theta\\in\\Theta}\\mathrm{PR}(\\theta),\\qquad \\|\\nabla \\mathrm{PR}(\\hat{\\theta})\\|_2\\le \\varepsilon.</annotation></semantics></math>",
+    "meaning": "For an unknown non-parametric smooth distribution map D(θ), what are the exact minimax sample complexity N*(d, ε_perf, ε) and deployment complexity M*(d, ε_perf, ε) to find an ε-stationary point (or global ε-performative optimum when PR is unimodal)? Can exploiting the known partial gradient ∇_1 ℓ(θ; z) and full sample distributions strictly beat black-box d-dimensional zeroth-order nonconvex complexity, or does non-parametric performativity force a reduction to zeroth-order optimization?",
+    "page": 11,
+    "paper": "izzoperfgd",
+    "progress": [
+      {
+        "id": "FRL-703-E1",
+        "note": "Formalizes performative prediction, distinguishes performative optimality from stability, and proves repeated risk minimization converges to stable points when ε_perf is strictly below γ/β.",
+        "page": 9,
+        "paper": "perdomoperf",
+        "where": "Section 2, p. 4, and Section 3, Theorem 3.5 and Proposition 3.6, p. 9"
+      },
+      {
+        "id": "FRL-703-E2",
+        "note": "Analyzes stochastic algorithms for decision-dependent distributions with logarithmic deployment complexity for performative stability, highlighting the structural gap to performative optimality.",
+        "page": 8,
+        "paper": "drusvyatskiydd",
+        "where": "Section 1, p. 1, Corollary 3.1, p. 8, and Proposition 3.3, p. 9"
+      },
+      {
+        "id": "FRL-703-E3",
+        "note": "Introduces Performative Gradient Descent to reach performative optima under known parametric distribution families and poses extension to non-parametric distribution maps as a core open direction.",
+        "page": 11,
+        "paper": "izzoperfgd",
+        "where": "Section 4, Theorem 2, p. 7, and Section 6, p. 11"
+      },
+      {
+        "id": "FRL-703-E4",
+        "note": "Shows performatively stable points can be far from performative optima and proves convexity and tractability of performative risk under mixture dominance and location-scale maps.",
+        "page": 6,
+        "paper": "millerperfopt",
+        "where": "Section 3, Theorem 3.1, p. 6"
+      },
+      {
+        "id": "FRL-703-E5",
+        "note": "Proves unconditionally that randomized no-regret learners converge to mixed performatively stable equilibria without sensitivity restrictions, sharpening the gap to true performative optimality.",
+        "page": 3,
+        "paper": "farinaperfstab",
+        "where": "Section 1, Theorem 1, p. 3, and Section 5, p. 13"
+      }
+    ],
+    "related": [
+      "FRL-604",
+      "FRL-622",
+      "FRL-705",
+      "FRL-708"
+    ],
+    "revision": 1,
+    "setup": "Let Θ ⊂ ℝ^d be a compact convex set, ℓ : Θ × Z → [0, 1] be a known smooth, γ-strongly convex loss in θ with β-Lipschitz gradient in (θ, z), and D : Θ → P(Z) be an unknown non-parametric distribution map satisfying W_1(D(θ), D(θ')) ≤ ε_perf ‖θ − θ'‖_2 (and smooth in W_2 or TV) without mixture dominance or parametric density form. Over M deployments, the learner deploys θ_t in Θ and observes n_t i.i.d. samples from D(θ_t) (total samples N = ∑ n_t), aiming to minimize performative risk PR(θ) = E_{z ~ D(θ)}[ℓ(θ; z)].",
+    "status": "Open question",
+    "tex": "\\mathrm{PR}(\\theta):=\\mathbb{E}_{z\\sim \\mathcal{D}(\\theta)}[\\ell(\\theta;z)],\\qquad \\theta_{\\mathrm{PO}}\\in\\arg\\min_{\\theta\\in\\Theta}\\mathrm{PR}(\\theta),\\qquad \\|\\nabla \\mathrm{PR}(\\hat{\\theta})\\|_2\\le \\varepsilon.",
+    "title": "What are the minimax sample and deployment complexities of finding performative optima under unknown non-parametric smooth distribution maps?",
+    "topic": "Optimization",
+    "where": "Section 4, Theorem 2, p. 7, and Section 6, Future work, p. 11",
+    "year": 2021
+  },
+  "source_versions": {
+    "drusvyatskiydd": "2020-11-23",
+    "farinaperfstab": "2026-02-27",
+    "izzoperfgd": "2021-02-15",
+    "millerperfopt": "2021-02-17",
+    "perdomoperf": "2020-02-16"
+  },
+  "sources": {
+    "drusvyatskiydd": {
+      "authors": [
+        "Dmitriy Drusvyatskiy",
+        "Lin Xiao"
+      ],
+      "edition": "arXiv 2011.11173v1",
+      "pages": 60,
+      "sha256": "9fc47aa3dde4123c514b5755a48385e421141653e2d47defb24cdd0dbc412480",
+      "title": "Stochastic optimization with decision-dependent distributions",
+      "url": "https://arxiv.org/pdf/2011.11173v1",
+      "year": 2020
+    },
+    "farinaperfstab": {
+      "authors": [
+        "Gabriele Farina",
+        "Juan Carlos Perdomo"
+      ],
+      "edition": "arXiv 2602.24207v1",
+      "pages": 16,
+      "sha256": "74b19071ac295001e9ef1c2c46dd00ee017d20cb633d21f629f91a2e0f770a28",
+      "title": "The Stability of Online Algorithms in Performative Prediction",
+      "url": "https://arxiv.org/pdf/2602.24207v1",
+      "year": 2026
+    },
+    "izzoperfgd": {
+      "authors": [
+        "Zachary Izzo",
+        "Lexing Ying",
+        "James Zou"
+      ],
+      "edition": "arXiv 2102.07698v1",
+      "pages": 21,
+      "sha256": "9b93726853254379bf867bfa36bd29169f6421507e9cff6ca2bb58bba8a58315",
+      "title": "How to Learn when Data Reacts to Your Model: Performative Gradient Descent",
+      "url": "https://arxiv.org/pdf/2102.07698v1",
+      "year": 2021
+    },
+    "millerperfopt": {
+      "authors": [
+        "John Miller",
+        "Juan C. Perdomo",
+        "Tijana Zrnic"
+      ],
+      "edition": "arXiv 2102.08570v1",
+      "pages": 31,
+      "sha256": "f4ea0fc940dfce5df1dd795a63081d333a5dcf6342afe362ea4ec15c4ca2413a",
+      "title": "Outside the Echo Chamber: Optimizing the Performative Risk",
+      "url": "https://arxiv.org/pdf/2102.08570v1",
+      "year": 2021
+    },
+    "perdomoperf": {
+      "authors": [
+        "Juan C. Perdomo",
+        "Tijana Zrnic",
+        "Celestine Mendler-Dünner",
+        "Moritz Hardt"
+      ],
+      "edition": "arXiv 2002.06673v1",
+      "pages": 31,
+      "sha256": "93348ff74bc81698a8160c1dfca06f27e6c654f78cad515ca498d05a80bd7f69",
+      "title": "Performative Prediction",
+      "url": "https://arxiv.org/pdf/2002.06673v1",
+      "year": 2020
+    }
+  }
+}

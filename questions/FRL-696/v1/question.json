@@ -1,0 +1,97 @@
+{
+  "edition": "2026.29",
+  "posed": "2026-05-15",
+  "question": {
+    "boundary": "Bounds requiring global isoperimetry (log-Sobolev or Poincaré inequalities), exact restricted Gaussian oracles, or dimension-free query lower bounds with no polynomial dependence on d do not settle the minimax exponent α*.",
+    "id": "FRL-696",
+    "lead": "Proximal sampling with approximate restricted Gaussian oracles lowered non-log-concave relative Fisher information sampling from O(L^2 d^2 / ε^2) to inherit the Õ(d^(1/2)) high-accuracy log-concave scaling, with a converse reduction linking both frontiers. The exact minimax dimension exponent and unconditional polynomial-in-d query lower bounds remain open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mrow><mi mathvariant=\"normal\">F</mi><mi mathvariant=\"normal\">I</mi></mrow><mo stretchy=\"false\">(</mo><mi>μ</mi><mi mathvariant=\"normal\">∥</mi><mi>π</mi><mo stretchy=\"false\">)</mo><mo>:</mo><mo>=</mo><msub><mi mathvariant=\"double-struck\">E</mi><mi>μ</mi></msub><mtext> ⁣</mtext><mrow><mo fence=\"true\">[</mo><msubsup><mrow><mo fence=\"true\">∥</mo><mi mathvariant=\"normal\">∇</mi><mi>log</mi><mo>⁡</mo><mfrac><mrow><mi mathvariant=\"normal\">d</mi><mi>μ</mi></mrow><mrow><mi mathvariant=\"normal\">d</mi><mi>π</mi></mrow></mfrac><mo fence=\"true\">∥</mo></mrow><mn>2</mn><mn>2</mn></msubsup><mo fence=\"true\">]</mo></mrow><mo>≤</mo><msup><mi>ε</mi><mn>2</mn></msup><mo separator=\"true\">,</mo><mspace width=\"1em\"/><msup><mi>N</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>L</mi><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">Δ</mi><mo separator=\"true\">,</mo><mi>ε</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi mathvariant=\"normal\">Θ</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><msup><mi>d</mi><msup><mi>α</mi><mo>∗</mo></msup></msup><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>L</mi><mo separator=\"true\">,</mo><mi mathvariant=\"normal\">Δ</mi><mo separator=\"true\">,</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>ε</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathrm{FI}(\\mu\\|\\pi):=\\mathbb{E}_{\\mu}\\!\\left[\\left\\|\\nabla\\log\\frac{\\mathrm{d}\\mu}{\\mathrm{d}\\pi}\\right\\|_2^2\\right]\\le \\varepsilon^2,\\quad N^*(d,L,\\Delta,\\varepsilon)=\\Theta\\bigl(d^{\\alpha^*}\\mathrm{poly}(L,\\Delta,1/\\varepsilon)\\bigr).</annotation></semantics></math>",
+    "meaning": "What is the exact minimax first-order query complexity N*(d, L, Δ_KL, ε) for achieving FI(μ ‖ π) ≤ ε^2 on arbitrary L-smooth non-log-concave potentials? Specifically, can any sampler beat d^(1/2) dimension scaling—which by Chewi and Wibisono's converse reduction would simultaneously break the Õ(d^(1/2)) frontier for high-accuracy strongly log-concave sampling—or is an Ω(d^{α*}) lower bound with α* strictly above 0 unavoidable?",
+    "page": 15,
+    "paper": "chewiwibisonofi",
+    "progress": [
+      {
+        "id": "FRL-696-E1",
+        "note": "Initiates non-log-concave first-order stationarity theory in relative Fisher information, proving O(L^2 d^2 / ε^2) query complexity for averaged Langevin Monte Carlo and posing sharper complexity bounds as open.",
+        "page": 10,
+        "paper": "balasubramanianlmc",
+        "where": "Section 4, Theorems 2–3, p. 5, and Section 7, p. 10"
+      },
+      {
+        "id": "FRL-696-E2",
+        "note": "Establishes Õ(d^(1/2)) high-accuracy Rényi mixing for strongly log-concave sampling via algorithmic warm starts (underdamped LMC plus MALA), setting the log-concave benchmark inherited by proximal sampling.",
+        "page": 5,
+        "paper": "altschulerwarm",
+        "where": "Section 1, Theorem 1.1, p. 5, and Open Question, p. 6"
+      },
+      {
+        "id": "FRL-696-E3",
+        "note": "Uses the proximal sampler with approximate RGOs to transfer Õ(d^(1/2)) log-concave scaling to non-log-concave Fisher-information sampling, proves a converse reduction, and highlights polynomial-in-d lower bounds as open.",
+        "page": 15,
+        "paper": "chewiwibisonofi",
+        "where": "Theorems 2–3, pp. 11–12, and Section 5, p. 15"
+      }
+    ],
+    "related": [
+      "FRL-182",
+      "FRL-622",
+      "FRL-695",
+      "FRL-698",
+      "FRL-702"
+    ],
+    "revision": 1,
+    "setup": "Let π ∝ exp(−V) be a target probability density on ℝ^d whose potential V is L-gradient-Lipschitz (possibly non-convex), initialized at μ_0 with initial KL divergence KL(μ_0 ‖ π) ≤ Δ_KL. A randomized first-order sampler queries an oracle returning (V(x), ∇V(x)) to draw a sample X ~ μ with ε^2-relative Fisher information FI(μ ‖ π) = E_μ[‖∇ log(dμ/dπ)‖_2^2] ≤ ε^2, the squared Wasserstein-2 gradient norm of KL(· ‖ π).",
+    "status": "Open question",
+    "tex": "\\mathrm{FI}(\\mu\\|\\pi):=\\mathbb{E}_{\\mu}\\!\\left[\\left\\|\\nabla\\log\\frac{\\mathrm{d}\\mu}{\\mathrm{d}\\pi}\\right\\|_2^2\\right]\\le \\varepsilon^2,\\quad N^*(d,L,\\Delta,\\varepsilon)=\\Theta\\bigl(d^{\\alpha^*}\\mathrm{poly}(L,\\Delta,1/\\varepsilon)\\bigr).",
+    "title": "What is the exact first-order query complexity of non-log-concave sampling in relative Fisher information, and can any sampler break the d^(1/2) dimension barrier?",
+    "topic": "Markov chains",
+    "where": "Section 1, pp. 5–6, Theorems 2–3, pp. 11–12, and Section 5, p. 15",
+    "year": 2026
+  },
+  "source_versions": {
+    "altschulerwarm": "2023-02-20",
+    "balasubramanianlmc": "2022-02-10",
+    "chewiwibisonofi": "2026-05-15"
+  },
+  "sources": {
+    "altschulerwarm": {
+      "authors": [
+        "Jason M. Altschuler",
+        "Sinho Chewi"
+      ],
+      "edition": "arXiv 2302.10249v1",
+      "pages": 59,
+      "sha256": "2c7b65da7612857818de17755b8264184df87fec10442dec3dd77e8b57cde14c",
+      "title": "Faster high-accuracy log-concave sampling via algorithmic warm starts",
+      "url": "https://arxiv.org/pdf/2302.10249v1",
+      "year": 2023
+    },
+    "balasubramanianlmc": {
+      "authors": [
+        "Krishnakumar Balasubramanian",
+        "Sinho Chewi",
+        "Murat A. Erdogdu",
+        "Adil Salim",
+        "Matthew Zhang"
+      ],
+      "edition": "arXiv 2202.05214v1",
+      "pages": 24,
+      "sha256": "9a3cc7b6a305eb742a8ba3bbb986d2de420498b9fe34c041abd2b518131e2d17",
+      "title": "Towards a Theory of Non-Log-Concave Sampling: First-Order Stationarity Guarantees for Langevin Monte Carlo",
+      "url": "https://arxiv.org/pdf/2202.05214v1",
+      "year": 2022
+    },
+    "chewiwibisonofi": {
+      "authors": [
+        "Sinho Chewi",
+        "Andre Wibisono"
+      ],
+      "edition": "arXiv 2605.15859v1",
+      "pages": 36,
+      "sha256": "7b1c3d1275fe1066726dd95cc2b1167f8b940951bd4b8baf929dfad08f5faac2",
+      "title": "Complexity of Non-Log-Concave Sampling in Fisher Information",
+      "url": "https://arxiv.org/pdf/2605.15859v1",
+      "year": 2026
+    }
+  }
+}

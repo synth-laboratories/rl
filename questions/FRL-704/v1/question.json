@@ -1,0 +1,120 @@
+{
+  "edition": "2026.29",
+  "posed": "2023-05-22",
+  "question": {
+    "boundary": "Impossibility proofs for unrestricted measurable conditional coverage, exact validity bounds limited to finite-dimensional shift spaces F, or asymptotic coverage-bias corrections in proportional linear regimes do not settle the infinite-dimensional minimax coverage-versus-length frontier.",
+    "id": "FRL-704",
+    "lead": "Exact finite-sample pointwise conditional coverage is impossible distribution-free, whereas covariate-shift conformal prediction achieves exact validity for finite-dimensional shift classes and penalized upper bounds for infinite-dimensional RKHS classes. The sharp minimax Pareto frontier linking worst-case shift-coverage error, excess interval length, and class complexity remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mrow><mi mathvariant=\"normal\">E</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">r</mi></mrow><mi mathvariant=\"script\">F</mi></msub><mo stretchy=\"false\">(</mo><msub><mover accent=\"true\"><mi>C</mi><mo>^</mo></mover><mi>n</mi></msub><mo separator=\"true\">;</mo><mi>P</mi><mo stretchy=\"false\">)</mo><mo>:</mo><mo>=</mo><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>f</mi><mo>∈</mo><mi mathvariant=\"script\">F</mi></mrow></munder><mrow><mo fence=\"true\">∣</mo><msub><mi mathvariant=\"double-struck\">E</mi><mi>P</mi></msub><mtext> ⁣</mtext><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">[</mo><mi>f</mi><mo stretchy=\"false\">(</mo><mi>X</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">(</mo><mn mathvariant=\"bold\">1</mn><mo stretchy=\"false\">{</mo><mi>Y</mi><mo>∈</mo><msub><mover accent=\"true\"><mi>C</mi><mo>^</mo></mover><mi>n</mi></msub><mo stretchy=\"false\">(</mo><mi>X</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">}</mo><mo>−</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">]</mo><mo fence=\"true\">∣</mo></mrow><mo>≤</mo><msub><mi>ε</mi><mi>n</mi></msub><mo separator=\"true\">,</mo><mspace width=\"1em\"/><msub><mi mathvariant=\"script\">L</mi><mrow><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">x</mi><mi mathvariant=\"normal\">c</mi></mrow></msub><mo stretchy=\"false\">(</mo><msub><mover accent=\"true\"><mi>C</mi><mo>^</mo></mover><mi>n</mi></msub><mo separator=\"true\">;</mo><mi>P</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><msub><mi mathvariant=\"normal\">Δ</mi><mi>n</mi></msub><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathrm{Err}_{\\mathcal{F}}(\\hat{C}_n;P):=\\sup_{f\\in\\mathcal{F}}\\left|\\mathbb{E}_{P}\\!\\bigl[f(X)(\\mathbf{1}\\{Y\\in\\hat{C}_n(X)\\}-(1-\\alpha))\\bigr]\\right|\\le\\varepsilon_n,\\quad \\mathcal{L}_{\\mathrm{exc}}(\\hat{C}_n;P)\\le\\Delta_n.</annotation></semantics></math>",
+    "meaning": "For an infinite-dimensional covariate-shift class F, what is the exact distribution-free minimax Pareto curve (ε_n, Δ_n) simultaneously governing universal coverage validity sup_P Err_F(Ĉ_n; P) ≤ ε_n and excess interval length sup_{P in P_0} L_exc(Ĉ_n; P) ≤ Δ_n over regular target distributions P_0? Can a tractable conformal method simultaneously attain the local-Rademacher coverage rate ε_n = Θ(R_n(F)) and vanishing length inflation Δ_n → 0, or does tightening ε_n force Ω(1) width blowup?",
+    "page": 12,
+    "paper": "gibbscondcp",
+    "progress": [
+      {
+        "id": "FRL-704-E1",
+        "note": "Proves that exact distribution-free pointwise conditional coverage forces vacuous intervals and asks which covariate classes yield non-trivial prediction-set efficiency.",
+        "page": 15,
+        "paper": "barbercondlim",
+        "where": "Section 3, Theorem 2, p. 9, Theorem 3, p. 12, and Discussion, p. 15"
+      },
+      {
+        "id": "FRL-704-E2",
+        "note": "Develops practical adversarial multivalid conformal prediction achieving finite-sample group-conditional and threshold-calibrated coverage guarantees over finite group families.",
+        "page": 9,
+        "paper": "bastanimvp",
+        "where": "Section 1, p. 1, and Section 3, Theorem 3.1, p. 9"
+      },
+      {
+        "id": "FRL-704-E3",
+        "note": "Reformulates conditional validity via covariate-shift classes F, achieving exact validity for finite-dimensional F and regularized RKHS upper bounds while leaving optimal error-versus-volume tradeoffs open.",
+        "page": 12,
+        "paper": "gibbscondcp",
+        "where": "Section 3, Theorem 3.1, p. 11, and Section 3.1, p. 12"
+      },
+      {
+        "id": "FRL-704-E4",
+        "note": "Characterizes high-dimensional quantile-regression coverage bias via leave-one-out duality in the proportional d/n → γ regime, sharpening the finite-sample overfitting-versus-validity tension.",
+        "page": 15,
+        "paper": "gibbsqbias",
+        "where": "Section 3, Proposition 3.1 and Theorem 3.1, pp. 14–15"
+      }
+    ],
+    "related": [
+      "FRL-597",
+      "FRL-699",
+      "FRL-707"
+    ],
+    "revision": 1,
+    "setup": "Let (X_1, Y_1), …, (X_n, Y_n), (X_{n+1}, Y_{n+1}) be drawn i.i.d. from an unknown atomless distribution P on X × ℝ, fix miscoverage α in (0, 1), and let F be an infinite-dimensional class of covariate-shift weights (such as a Sobolev RKHS unit ball with eigenvalue decay λ_j ≍ j^{−2ν} or an s-Hölder ball on [0, 1]^d). For a conformal set procedure Ĉ_n(x), measure worst-case F-conditional coverage error Err_F(Ĉ_n; P) = sup_{f in F} |E_P[f(X_{n+1})(1{Y_{n+1} in Ĉ_n(X_{n+1})} − (1 − α))]| and expected excess length L_exc(Ĉ_n; P) = E_P[Leb(Ĉ_n(X_{n+1})) − Leb(C*_P(X_{n+1}))] relative to the oracle conditional quantile interval C*_P.",
+    "status": "Open question",
+    "tex": "\\mathrm{Err}_{\\mathcal{F}}(\\hat{C}_n;P):=\\sup_{f\\in\\mathcal{F}}\\left|\\mathbb{E}_{P}\\!\\bigl[f(X)(\\mathbf{1}\\{Y\\in\\hat{C}_n(X)\\}-(1-\\alpha))\\bigr]\\right|\\le\\varepsilon_n,\\quad \\mathcal{L}_{\\mathrm{exc}}(\\hat{C}_n;P)\\le\\Delta_n.",
+    "title": "What is the exact distribution-free minimax Pareto frontier between conditional-coverage error and prediction-set efficiency over infinite-dimensional covariate-shift classes?",
+    "topic": "Learning theory",
+    "where": "Section 3, Theorem 3.1, p. 11, and Section 3.1, RKHS classes, p. 12",
+    "year": 2023
+  },
+  "source_versions": {
+    "barbercondlim": "2019-03-12",
+    "bastanimvp": "2022-06-02",
+    "gibbscondcp": "2023-05-22",
+    "gibbsqbias": "2025-11-02"
+  },
+  "sources": {
+    "barbercondlim": {
+      "authors": [
+        "Rina Foygel Barber",
+        "Emmanuel J. Candès",
+        "Aaditya Ramdas",
+        "Ryan J. Tibshirani"
+      ],
+      "edition": "arXiv 1903.04684v1",
+      "pages": 28,
+      "sha256": "5c75c2af9c940896f60cb6e09b018aa3b2f968405e6c6103dfdfc2678c5081e5",
+      "title": "The limits of distribution-free conditional predictive inference",
+      "url": "https://arxiv.org/pdf/1903.04684v1",
+      "year": 2019
+    },
+    "bastanimvp": {
+      "authors": [
+        "Osbert Bastani",
+        "Varun Gupta",
+        "Christopher Jung",
+        "Georgy Noarov",
+        "Ramya Ramalingam",
+        "Aaron Roth"
+      ],
+      "edition": "arXiv 2206.01067v1",
+      "pages": 33,
+      "sha256": "1573450c39a4d3f4f7404cfdc53eba7520a64bbcb61977ae8dd587cb3c8d8666",
+      "title": "Practical Adversarial Multivalid Conformal Prediction",
+      "url": "https://arxiv.org/pdf/2206.01067v1",
+      "year": 2022
+    },
+    "gibbscondcp": {
+      "authors": [
+        "Isaac Gibbs",
+        "John Cherian",
+        "Emmanuel Candès"
+      ],
+      "edition": "arXiv 2305.12616v1",
+      "pages": 54,
+      "sha256": "c432ddf30102919dabc01134fee89a2e2c2fc8c610f6f3bf21721954a3c3ed74",
+      "title": "Conformal Prediction With Conditional Guarantees",
+      "url": "https://arxiv.org/pdf/2305.12616v1",
+      "year": 2023
+    },
+    "gibbsqbias": {
+      "authors": [
+        "Isaac Gibbs",
+        "John J. Cherian",
+        "Emmanuel J. Candès"
+      ],
+      "edition": "arXiv 2511.00820v1",
+      "pages": 59,
+      "sha256": "3823c8040d9e1358e100c00839b6d893dc7bba1fd14ffca20459324a3c4dea92",
+      "title": "Correcting the Coverage Bias of Quantile Regression",
+      "url": "https://arxiv.org/pdf/2511.00820v1",
+      "year": 2025
+    }
+  }
+}

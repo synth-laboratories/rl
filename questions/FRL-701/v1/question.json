@@ -1,0 +1,158 @@
+{
+  "edition": "2026.29",
+  "posed": "2025-04-12",
+  "question": {
+    "boundary": "Private contextual bandit bounds (horizon H = 1), tabular JDP algorithms, or linear-MDP JDP bounds with a multiplicative √K / ε privacy term do not settle additive JDP privacy cost in linear MDPs or sharp LDP episodic RL rates.",
+    "id": "FRL-701",
+    "lead": "Tabular ε-JDP RL attains additive privacy cost Õ(√(S A H^2 T) + S^2 A H^3 / ε), yet state-of-the-art Bernstein-privatized linear-MDP JDP still incurs a multiplicative H^(15/4) d^(7/6) √K / ε penalty, and ε-LDP tabular and linear MDPs retain wide polynomial gaps in (S, A, H, d).",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msubsup><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">g</mi></mrow><mrow><mi mathvariant=\"normal\">J</mi><mi mathvariant=\"normal\">D</mi><mi mathvariant=\"normal\">P</mi></mrow><mrow><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">n</mi></mrow></msubsup><mo stretchy=\"false\">(</mo><mi>K</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mi>d</mi><msqrt><mrow><msup><mi>H</mi><mn>3</mn></msup><mi>K</mi></mrow></msqrt><mo>+</mo><mfrac><mrow><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>H</mi><mo stretchy=\"false\">)</mo></mrow><mi>ε</mi></mfrac><mo fence=\"true\">)</mo></mrow><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msubsup><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">g</mi></mrow><mrow><mi mathvariant=\"normal\">L</mi><mi mathvariant=\"normal\">D</mi><mi mathvariant=\"normal\">P</mi></mrow><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">b</mi></mrow></msubsup><mo stretchy=\"false\">(</mo><mi>K</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi mathvariant=\"normal\">Ω</mi><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mfrac><msqrt><mrow><mi>S</mi><mi>A</mi><msup><mi>H</mi><mn>3</mn></msup><mi>K</mi></mrow></msqrt><mi>ε</mi></mfrac><mo fence=\"true\">)</mo></mrow><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathrm{Reg}_{\\mathrm{JDP}}^{\\mathrm{lin}}(K)\\le \\widetilde{O}\\!\\left(d\\sqrt{H^3 K}+\\frac{\\mathrm{poly}(d,H)}{\\varepsilon}\\right),\\qquad \\mathrm{Reg}_{\\mathrm{LDP}}^{\\mathrm{tab}}(K)=\\Omega\\!\\left(\\frac{\\sqrt{SAH^3 K}}{\\varepsilon}\\right).</annotation></semantics></math>",
+    "meaning": "Does a computationally efficient (ε, δ)-JDP algorithm for episodic linear MDPs achieve regret Õ(d √(H^3 K) + poly(d, H)/ε) with purely lower-order additive privacy cost, or does multi-stage linear function approximation force an Ω(poly(d, H) √K / ε) lower bound? In parallel, what are the tight minimax (S, A, H, K, ε) and (d, H, K, ε) regret rates under ε-LDP?",
+    "page": 8,
+    "paper": "sahudplinear",
+    "progress": [
+      {
+        "id": "FRL-701-E1",
+        "note": "Introduces JDP for episodic tabular RL with PUCB regret and PAC bounds plus initial privacy lower bounds.",
+        "page": 8,
+        "paper": "vietridprl",
+        "where": "Section 4, Theorems 1 and 3, pp. 7–8, and p. 18"
+      },
+      {
+        "id": "FRL-701-E2",
+        "note": "Establishes the first multiplicative Ω(√K / ε) lower bound and optimistic upper bound for ε-LDP tabular RL, noting polynomial gaps in S, A, and H.",
+        "page": 7,
+        "paper": "garcelonldprl",
+        "where": "Section 3, Theorems 1–2, p. 6, and Open Question, p. 7"
+      },
+      {
+        "id": "FRL-701-E3",
+        "note": "Provides unified JDP and LDP policy-optimization and value-iteration frameworks for episodic tabular MDPs with explicit privatizer error propagation.",
+        "page": 7,
+        "paper": "chowdhurydprl",
+        "where": "Section 4, Theorem, p. 7"
+      },
+      {
+        "id": "FRL-701-E4",
+        "note": "Achieves the first Õ(√K) JDP regret in linear MDPs using O(log K)-switching updates, still paying suboptimal (d, H) factors and a √K privacy penalty.",
+        "page": 11,
+        "paper": "ngodplinear",
+        "where": "Section 4, Theorems 10 and 14, pp. 9–11"
+      },
+      {
+        "id": "FRL-701-E5",
+        "note": "Closes tabular ε-JDP to additive privacy cost Õ(√(S A H^2 T) + S^2 A H^3 / ε) via DP-UCBVI while highlighting open LDP gaps for tabular and linear MDPs.",
+        "page": 19,
+        "paper": "qiaodprl",
+        "where": "Theorem 5.2, p. 10, Theorem 5.7, p. 12, and Discussion, p. 19"
+      },
+      {
+        "id": "FRL-701-E6",
+        "note": "Privatizes LSVI-UCB++ to match the optimal non-private leading term d √(H^3 K) in linear MDPs, yet retains a multiplicative H^(15/4) d^(7/6) √K / ε privacy term.",
+        "page": 8,
+        "paper": "sahudplinear",
+        "where": "Section 3, Theorems 3.1–3.2, p. 7, and Section 5, p. 8"
+      }
+    ],
+    "related": [
+      "FRL-247",
+      "FRL-288",
+      "FRL-351",
+      "FRL-612",
+      "FRL-615"
+    ],
+    "revision": 1,
+    "setup": "Consider an inhomogeneous episodic MDP with horizon H and K episodes (T = H K), where each episode k corresponds to one user's sensitive trajectory τ_k = (s_{k,1}, a_{k,1}, r_{k,1}, …, s_{k,H}, a_{k,H}, r_{k,H}). Under (ε, δ)-Joint Differential Privacy (JDP), replacing user k's trajectory changes the joint distribution of policies deployed to all other users by at most (ε, δ)-DP; under ε-Local Differential Privacy (LDP), each user locally privatizes τ_k before transmission. Study both tabular MDPs (|S| = S, |A| = A) and d-dimensional linear MDPs with known features φ(s, a) in ℝ^d.",
+    "status": "Open question",
+    "tex": "\\mathrm{Reg}_{\\mathrm{JDP}}^{\\mathrm{lin}}(K)\\le \\widetilde{O}\\!\\left(d\\sqrt{H^3 K}+\\frac{\\mathrm{poly}(d,H)}{\\varepsilon}\\right),\\qquad \\mathrm{Reg}_{\\mathrm{LDP}}^{\\mathrm{tab}}(K)=\\Omega\\!\\left(\\frac{\\sqrt{SAH^3 K}}{\\varepsilon}\\right).",
+    "title": "Can joint differentially private linear MDPs achieve an additive poly(d, H)/ε privacy cost in regret, and what is the sharp minimax regret of ε-LDP episodic RL?",
+    "topic": "Exploration",
+    "where": "Section 3, Theorems 3.1–3.2, p. 7, and Section 5, p. 8",
+    "year": 2025
+  },
+  "source_versions": {
+    "chowdhurydprl": "2021-12-20",
+    "garcelonldprl": "2020-10-15",
+    "ngodplinear": "2022-02-02",
+    "qiaodprl": "2022-12-09",
+    "sahudplinear": "2025-04-12",
+    "vietridprl": "2020-09-18"
+  },
+  "sources": {
+    "chowdhurydprl": {
+      "authors": [
+        "Sayak Ray Chowdhury",
+        "Xingyu Zhou"
+      ],
+      "edition": "arXiv 2112.10599v1",
+      "pages": 34,
+      "sha256": "10ec243445aee228e8f6868e719e037155d1f0bdf381e0c9cd9128238dc0d1a7",
+      "title": "Differentially Private Regret Minimization in Episodic Markov Decision Processes",
+      "url": "https://arxiv.org/pdf/2112.10599v1",
+      "year": 2021
+    },
+    "garcelonldprl": {
+      "authors": [
+        "Evrard Garcelon",
+        "Vianney Perchet",
+        "Ciara Pike-Burke",
+        "Matteo Pirotta"
+      ],
+      "edition": "arXiv 2010.07778v1",
+      "pages": 32,
+      "sha256": "910657159683fb25b2a6c73a3e8f325df7dce3551c0575725145ae24f6164708",
+      "title": "Local Differentially Private Regret Minimization in Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2010.07778v1",
+      "year": 2020
+    },
+    "ngodplinear": {
+      "authors": [
+        "Dung Daniel Ngo",
+        "Giuseppe Vietri",
+        "Zhiwei Steven Wu"
+      ],
+      "edition": "arXiv 2202.01292v1",
+      "pages": 30,
+      "sha256": "c2cfaecf2aad5336eb37671a2432ea76f6abd7754640115cb333dfbd0286a910",
+      "title": "Improved Regret for Differentially Private Exploration in Linear MDP",
+      "url": "https://arxiv.org/pdf/2202.01292v1",
+      "year": 2022
+    },
+    "qiaodprl": {
+      "authors": [
+        "Dan Qiao",
+        "Yu-Xiang Wang"
+      ],
+      "edition": "arXiv 2212.04680v1",
+      "pages": 38,
+      "sha256": "d2efcd2f0ee1e0f060bff1a82f304b38aa833e36e693c36b722e185aceaa4d03",
+      "title": "Near-Optimal Differentially Private Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2212.04680v1",
+      "year": 2022
+    },
+    "sahudplinear": {
+      "authors": [
+        "Sharan Sahu"
+      ],
+      "edition": "arXiv 2504.09339v1",
+      "pages": 28,
+      "sha256": "f5a9486324bf237e082eb4ff5fd581d9321c5a82c4a6496ffe41181146a58cfb",
+      "title": "Towards Optimal Differentially Private Regret Bounds in Linear MDPs",
+      "url": "https://arxiv.org/pdf/2504.09339v1",
+      "year": 2025
+    },
+    "vietridprl": {
+      "authors": [
+        "Giuseppe Vietri",
+        "Borja Balle",
+        "Akshay Krishnamurthy",
+        "Zhiwei Steven Wu"
+      ],
+      "edition": "arXiv 2009.09052v1",
+      "pages": 36,
+      "sha256": "edd286c6937f8ab34d5281c27c2b8ea8ebd1e6d0faab4e399aec061d0418f5cc",
+      "title": "Private Reinforcement Learning with PAC and Regret Guarantees",
+      "url": "https://arxiv.org/pdf/2009.09052v1",
+      "year": 2020
+    }
+  }
+}

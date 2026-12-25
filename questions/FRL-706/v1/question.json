@@ -1,0 +1,141 @@
+{
+  "edition": "2026.29",
+  "posed": "2023-05-21",
+  "question": {
+    "boundary": "Full-information gradient algorithms, discrete cardinality-constrained submodular bandits, multi-linear-only DR-submodular algorithms, or bounds targeting relaxed 1/2-regret do not settle general continuous DR-submodular one-point (1 − 1/e)-regret.",
+    "id": "FRL-706",
+    "lead": "Multi-linear continuous DR-submodular one-point bandits achieve Õ(T^(2/3)) (1 − 1/e)-regret, yet general smooth monotone continuous DR-submodular functions over downward-closed convex bodies remain stuck at Õ(T^(3/4)) to O(T^(5/6)) with no lower bound above Ω(√T), and tight delayed-bandit lower bounds remain open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">g</mi></mrow><mrow><mn>1</mn><mo>−</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mi>e</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo>:</mo><mo>=</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">(</mo><mn>1</mn><mo>−</mo><mfrac><mn>1</mn><mi>e</mi></mfrac><mo fence=\"true\" stretchy=\"true\" minsize=\"1.8em\" maxsize=\"1.8em\">)</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><msup><mi>x</mi><mo>∗</mo></msup><mo>∈</mo><mi mathvariant=\"script\">K</mi></mrow></munder><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><msub><mi>f</mi><mi>t</mi></msub><mo stretchy=\"false\">(</mo><msup><mi>x</mi><mo>∗</mo></msup><mo stretchy=\"false\">)</mo><mo>−</mo><mi mathvariant=\"double-struck\">E</mi><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><msub><mi>f</mi><mi>t</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo>=</mo><mover accent=\"true\"><mi mathvariant=\"normal\">Θ</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>d</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><msup><mi>T</mi><msup><mi>α</mi><mo>∗</mo></msup></msup><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo separator=\"true\">,</mo><mspace width=\"1em\"/><msup><mi>α</mi><mo>∗</mo></msup><mo>∈</mo><mo stretchy=\"false\">[</mo><mn>1</mn><mi mathvariant=\"normal\">/</mi><mn>2</mn><mo separator=\"true\">,</mo><mn>3</mn><mi mathvariant=\"normal\">/</mi><mn>4</mn><mo stretchy=\"false\">]</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathrm{Reg}_{1-1/e}(T):=\\Bigl(1-\\frac{1}{e}\\Bigr)\\max_{x^*\\in\\mathcal{K}}\\sum_{t=1}^{T}f_t(x^*)-\\mathbb{E}\\sum_{t=1}^{T}f_t(x_t)=\\widetilde{\\Theta}\\bigl(\\mathrm{poly}(d)\\,T^{\\alpha^*}\\bigr),\\quad \\alpha^*\\in[1/2,3/4].</annotation></semantics></math>",
+    "meaning": "What is the exact minimax exponent α* in [1/2, 3/4] of polynomial-time (1 − 1/e)-regret for general smooth monotone continuous DR-submodular functions over arbitrary downward-closed convex bodies under one-point bandit feedback—specifically, can Õ(poly(d) T^(2/3)) or Õ(poly(d) √T) be achieved without multilinearity, or does a provable Ω(T^(2/3)) or Ω(T^(3/4)) lower bound separate continuous DR-submodular bandits from bandit convex optimization? Under delayed one-point feedback, what is the tight joint (T, d̄) minimax rate?",
+    "page": 9,
+    "paper": "wanmultilinear",
+    "progress": [
+      {
+        "id": "FRL-706-E1",
+        "note": "Establishes Õ(T^(2/3)) regret bounds for stochastic submodular bandits under delayed composite anonymous bandit feedback.",
+        "page": 7,
+        "paper": "pedramfardelay",
+        "where": "Section 4, Theorems 1–3, p. 7"
+      },
+      {
+        "id": "FRL-706-E2",
+        "note": "Achieves O(T^(2/3) log T) (1 − 1/e)-regret for multi-linear DR-submodular bandits and O(T^(3/4) log T) for general monotone DR-submodular bandits, highlighting the sharp bandit exponent as open.",
+        "page": 9,
+        "paper": "wanmultilinear",
+        "where": "Section 1, Table 1, p. 4, and Section 6, Open problems, p. 9"
+      },
+      {
+        "id": "FRL-706-E3",
+        "note": "Provides a unified Frank–Wolfe framework for stochastic and adversarial continuous DR-submodular maximization, yielding O(T^(3/4)) to O(T^(5/6)) one-point (1 − 1/e)-regret bounds.",
+        "page": 4,
+        "paper": "pedramfarunified",
+        "where": "Section 1, Table 1, p. 4"
+      },
+      {
+        "id": "FRL-706-E4",
+        "note": "Decouples delay and horizon for weakly DR-submodular one-point bandits to O(n(T^(2/3) + √(d T))) and O(n d̄^(1/3) T^(2/3)) without a matching bandit lower bound.",
+        "page": 7,
+        "paper": "yangdelayeddr",
+        "where": "Section 1, Table 1, p. 2, and Section 5, Conclusion and Future Work, p. 7"
+      },
+      {
+        "id": "FRL-706-E5",
+        "note": "Closes full-information centralized-to-decentralized continuous submodular reductions to √T while underscoring persistent approximate-regret gaps under bandit feedback.",
+        "page": 8,
+        "paper": "wandecentdr",
+        "where": "Section 3, Theorem 1, p. 8, and Theorem 2, p. 10"
+      }
+    ],
+    "related": [
+      "FRL-168",
+      "FRL-359",
+      "FRL-604",
+      "FRL-639"
+    ],
+    "revision": 1,
+    "setup": "Let K ⊆ [0, 1]^d be a compact downward-closed convex body containing 0. Over T rounds, an oblivious adversary chooses smooth L-Lipschitz monotone continuous DR-submodular functions f_1, …, f_T : K → [0, 1] (meaning ∇f_t(x) ≥ 0 and ∇f_t(x) ≥ ∇f_t(y) entrywise whenever x ≤ y). At round t the learner plays x_t in K and observes only one-point scalar bandit feedback f_t(x_t) (possibly after delay d_t ≥ 0 with average delay d̄). Performance is measured by (1 − 1/e)-approximate regret Reg_{1−1/e}(T) = (1 − 1/e) max_{x* in K} ∑_{t=1}^T f_t(x*) − E[∑_{t=1}^T f_t(x_t)].",
+    "status": "Open question",
+    "tex": "\\mathrm{Reg}_{1-1/e}(T):=\\Bigl(1-\\frac{1}{e}\\Bigr)\\max_{x^*\\in\\mathcal{K}}\\sum_{t=1}^{T}f_t(x^*)-\\mathbb{E}\\sum_{t=1}^{T}f_t(x_t)=\\widetilde{\\Theta}\\bigl(\\mathrm{poly}(d)\\,T^{\\alpha^*}\\bigr),\\quad \\alpha^*\\in[1/2,3/4].",
+    "title": "What is the exact minimax (1 − 1/e)-regret exponent for online continuous monotone DR-submodular maximization under one-point bandit and delayed feedback?",
+    "topic": "Exploration",
+    "where": "Section 1, Table 1, p. 4, and Section 6, Open problems, p. 9",
+    "year": 2023
+  },
+  "source_versions": {
+    "pedramfardelay": "2023-03-23",
+    "pedramfarunified": "2023-05-26",
+    "wandecentdr": "2026-02-10",
+    "wanmultilinear": "2023-05-21",
+    "yangdelayeddr": "2025-08-01"
+  },
+  "sources": {
+    "pedramfardelay": {
+      "authors": [
+        "Mohammad Pedramfar",
+        "Vaneet Aggarwal"
+      ],
+      "edition": "arXiv 2303.13604v1",
+      "pages": 24,
+      "sha256": "b5bd6bc4240b8713ed4f0369f9104e56b1e6ae7fb10cdd3dae29f917a72c1f3b",
+      "title": "Stochastic Submodular Bandits with Delayed Composite Anonymous Bandit Feedback",
+      "url": "https://arxiv.org/pdf/2303.13604v1",
+      "year": 2023
+    },
+    "pedramfarunified": {
+      "authors": [
+        "Mohammad Pedramfar",
+        "Christopher John Quinn",
+        "Vaneet Aggarwal"
+      ],
+      "edition": "arXiv 2305.16671v1",
+      "pages": 38,
+      "sha256": "e0dde18d22afd3c34cab93e1544230b6ec829db4b02eb50b47638ebdb2549470",
+      "title": "A Unified Approach for Maximizing Continuous DR-submodular Functions",
+      "url": "https://arxiv.org/pdf/2305.16671v1",
+      "year": 2023
+    },
+    "wandecentdr": {
+      "authors": [
+        "Yuanyu Wan",
+        "Yu Shen",
+        "Dingzhi Yu",
+        "Bo Xue",
+        "Mingli Song"
+      ],
+      "edition": "arXiv 2602.09502v1",
+      "pages": 39,
+      "sha256": "aa3406d5d50f73dc7307400398e068720555857e3dc1a04ea2923a0d59ca02b9",
+      "title": "Improved Approximate Regret for Decentralized Online Continuous Submodular Maximization via Reductions",
+      "url": "https://arxiv.org/pdf/2602.09502v1",
+      "year": 2026
+    },
+    "wanmultilinear": {
+      "authors": [
+        "Zongqi Wan",
+        "Jialin Zhang",
+        "Wei Chen",
+        "Xiaoming Sun",
+        "Zhijie Zhang"
+      ],
+      "edition": "arXiv 2305.12402v1",
+      "pages": 34,
+      "sha256": "1f015006edc63cac17570592fb552fb46bbef743aa16d53c5d767e8e17c69753",
+      "title": "Bandit Multi-linear DR-Submodular Maximization and Its Applications on Adversarial Submodular Bandits",
+      "url": "https://arxiv.org/pdf/2305.12402v1",
+      "year": 2023
+    },
+    "yangdelayeddr": {
+      "authors": [
+        "Sifan Yang",
+        "Yuanyu Wan",
+        "Lijun Zhang"
+      ],
+      "edition": "arXiv 2508.00523v1",
+      "pages": 9,
+      "sha256": "da36c7119e7587fd2c30b11eabd49f14529b9709a72fc70354bc7ca15c6c323f",
+      "title": "Online Nonsubmodular Optimization with Delayed Feedback in the Bandit Setting",
+      "url": "https://arxiv.org/pdf/2508.00523v1",
+      "year": 2025
+    }
+  }
+}

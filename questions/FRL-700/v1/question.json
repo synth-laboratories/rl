@@ -1,0 +1,122 @@
+{
+  "edition": "2026.29",
+  "posed": "2023-01-01",
+  "question": {
+    "boundary": "Linear-time algorithms requiring gradient smoothness, Euclidean algorithms requiring n ≳ d^2 ε^{−3}, or function-value exponential-mechanism samplers using Õ(n min(d, n)) queries do not resolve universal near-linear-time nonsmooth DP-SCO.",
+    "id": "FRL-700",
+    "lead": "While smooth DP-SCO achieves optimal excess risk in O(n) queries, near-linear Õ(n) subgradient complexity for nonsmooth Lipschitz convex losses is known in ℓ2 only when n ≳ d^2 ε^{−3}, and nonsmooth ℓ1 DP-SCO still requires O(n^(3/2)) queries. Closing the remaining regimes or proving an ω(n) query lower bound remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"double-struck\">E</mi><mo stretchy=\"false\">[</mo><mi>F</mi><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>x</mi><mo>^</mo></mover><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo><mo>−</mo><mi>F</mi><mo stretchy=\"false\">(</mo><msup><mi>x</mi><mo>∗</mo></msup><mo stretchy=\"false\">)</mo><mo>=</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><mfrac><msqrt><mrow><mi>log</mi><mo>⁡</mo><mi>d</mi></mrow></msqrt><msqrt><mi>n</mi></msqrt></mfrac><mo>+</mo><mfrac><msqrt><mi>d</mi></msqrt><mrow><mi>ε</mi><mi>n</mi></mrow></mfrac><mo fence=\"true\">)</mo></mrow><mspace width=\"1em\"/><mtext>in </mtext><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><mi>n</mi><mo stretchy=\"false\">)</mo><mtext> subgradient queries for all </mtext><mo stretchy=\"false\">(</mo><mi>n</mi><mo separator=\"true\">,</mo><mi>d</mi><mo separator=\"true\">,</mo><mi>ε</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\mathbb{E}[F(\\hat{x})]-F(x^*)=\\widetilde{O}\\!\\left(\\frac{\\sqrt{\\log d}}{\\sqrt{n}}+\\frac{\\sqrt{d}}{\\varepsilon n}\\right)\\quad \\text{in }\\widetilde{O}(n)\\text{ subgradient queries for all }(n,d,\\varepsilon).</annotation></semantics></math>",
+    "meaning": "Does there exist an (ε, δ)-DP first-order algorithm attaining optimal nonsmooth excess population risk in Õ(n) subgradient queries across all (n, d, ε)—specifically closing the Euclidean regime n ≪ d^2 ε^{−3} and reducing nonsmooth ℓ1 DP-SCO from n^(3/2) to Õ(n)—or do nonsmoothness and privacy jointly force an unconditional ω(n) subgradient query lower bound?",
+    "page": 6,
+    "paper": "carmonresque",
+    "progress": [
+      {
+        "id": "FRL-700-E1",
+        "note": "Establishes optimal excess risk in linear O(n) gradient queries for smooth non-Euclidean DP-SCO for p in (1, 2], leaving nonsmooth losses open.",
+        "page": 6,
+        "paper": "bassilynoneuc",
+        "where": "Abstract, p. 1, and Section 3, Theorems 3.1–3.2, p. 6"
+      },
+      {
+        "id": "FRL-700-E2",
+        "note": "Proves the optimal Θ̃(√(log d / n) + √d / (ε n)) excess risk for ℓ1 DP-SCO using O(n^(3/2)) gradient queries in the nonsmooth case, leaving linear-time nonsmooth ℓ1 optimization open.",
+        "page": 2,
+        "paper": "asidpsco",
+        "where": "Section 1, Theorems 1–2, p. 2, and Appendix, p. 21"
+      },
+      {
+        "id": "FRL-700-E3",
+        "note": "Shows the regularized exponential mechanism recovers optimal nonsmooth DP-SCO risk using Õ(n min(d, n)) zeroth-order queries and leaves faster query complexity open.",
+        "page": 6,
+        "paper": "gopiexpmech",
+        "where": "Abstract, p. 1, Theorem 1.5, p. 5, and Open Problem, p. 6"
+      },
+      {
+        "id": "FRL-700-E4",
+        "note": "Introduces ReSQue Gaussian-convolution estimators with ball acceleration to reach near-linear Õ(n) subgradient complexity for nonsmooth Euclidean DP-SCO when n ≳ d^2 ε^{−3}, explicitly leaving smaller n open.",
+        "page": 6,
+        "paper": "carmonresque",
+        "where": "Section 1, p. 6, and Section 4, Theorems 3–4, pp. 35–39"
+      }
+    ],
+    "related": [
+      "FRL-622",
+      "FRL-694",
+      "FRL-695",
+      "FRL-701"
+    ],
+    "revision": 1,
+    "setup": "Let K ⊂ ℝ^d be the unit ball in norm ‖·‖_p for p in {1, 2}, and let S = (z_1, …, z_n) be drawn i.i.d. from an unknown distribution D where each f(·; z) : K → ℝ is convex and 1-Lipschitz with respect to ‖·‖_p with no smoothness assumption. An (ε, δ)-differentially private algorithm accesses S only through a subgradient oracle returning ∂f(x; z_i) and outputs x̂ in K minimizing excess population risk F(x̂) − min_{x in K} F(x), whose minimax rates are Θ̃(n^{−1/2} + √d / (ε n)) for p = 2 and Θ̃(√(log d / n) + √d / (ε n)) for p = 1.",
+    "status": "Open question",
+    "tex": "\\mathbb{E}[F(\\hat{x})]-F(x^*)=\\widetilde{O}\\!\\left(\\frac{\\sqrt{\\log d}}{\\sqrt{n}}+\\frac{\\sqrt{d}}{\\varepsilon n}\\right)\\quad \\text{in }\\widetilde{O}(n)\\text{ subgradient queries for all }(n,d,\\varepsilon).",
+    "title": "Can a differentially private algorithm attain optimal nonsmooth stochastic convex optimization risk in near-linear Õ(n) subgradient queries across all (n, d, ε) in ℓ2 and ℓ1 geometries?",
+    "topic": "Optimization",
+    "where": "Section 1, p. 6, and Section 4, Theorem 4, p. 39",
+    "year": 2023
+  },
+  "source_versions": {
+    "asidpsco": "2021-03-02",
+    "bassilynoneuc": "2021-03-01",
+    "carmonresque": "2023-01-01",
+    "gopiexpmech": "2022-03-01"
+  },
+  "sources": {
+    "asidpsco": {
+      "authors": [
+        "Hilal Asi",
+        "Vitaly Feldman",
+        "Tomer Koren",
+        "Kunal Talwar"
+      ],
+      "edition": "arXiv 2103.01516v1",
+      "pages": 26,
+      "sha256": "cb849c7d348b5e9a0e9137b4c1f997ba332c537086f9053a8d6e63788cf222c9",
+      "title": "Private Stochastic Convex Optimization: Optimal Rates in ℓ1 Geometry",
+      "url": "https://arxiv.org/pdf/2103.01516v1",
+      "year": 2021
+    },
+    "bassilynoneuc": {
+      "authors": [
+        "Raef Bassily",
+        "Cristóbal Guzmán",
+        "Anupama Nandi"
+      ],
+      "edition": "arXiv 2103.01278v1",
+      "pages": 21,
+      "sha256": "35c612e73a8d8bc47b6f81a113e9227b7d31715e9408abde86cda22cada2c123",
+      "title": "Non-Euclidean Differentially Private Stochastic Convex Optimization",
+      "url": "https://arxiv.org/pdf/2103.01278v1",
+      "year": 2021
+    },
+    "carmonresque": {
+      "authors": [
+        "Yair Carmon",
+        "Arun Jambulapati",
+        "Yujia Jin",
+        "Yin Tat Lee",
+        "Daogao Liu",
+        "Aaron Sidford",
+        "Kevin Tian"
+      ],
+      "edition": "arXiv 2301.00457v1",
+      "pages": 50,
+      "sha256": "f182d9dfedd9b90ba5947e6f906d19164b27f917482e4da9cc325128ce9ca544",
+      "title": "ReSQueing Parallel and Private Stochastic Convex Optimization",
+      "url": "https://arxiv.org/pdf/2301.00457v1",
+      "year": 2023
+    },
+    "gopiexpmech": {
+      "authors": [
+        "Sivakanth Gopi",
+        "Yin Tat Lee",
+        "Daogao Liu"
+      ],
+      "edition": "arXiv 2203.00263v1",
+      "pages": 35,
+      "sha256": "1b757aaed12b746e086897d14c188ce5fa844cd636a1e5598299fcc35f8708ad",
+      "title": "Private Convex Optimization via Exponential Mechanism",
+      "url": "https://arxiv.org/pdf/2203.00263v1",
+      "year": 2022
+    }
+  }
+}

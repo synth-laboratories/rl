@@ -1,0 +1,116 @@
+{
+  "edition": "2026.29",
+  "posed": "2019-06-11",
+  "question": {
+    "boundary": "Convergence proofs that modify the transport geometry (adding Fisher–Rao birth–death terms), assume a uniform-in-time Holley–Stroock LSI constant, or hold only locally in a χ^2 neighborhood of π do not answer pure W_2 and low-temperature mean-field Langevin dynamics.",
+    "id": "FRL-698",
+    "lead": "Pure Wasserstein-2 gradient flows for MMD and KSD lack displacement convexity and can stall at spurious particle configurations, while quantitative mean-field Langevin rates rely on uniform-in-time log-Sobolev constants that degenerate exponentially in 1/τ. Explicit global convergence criteria and polynomial-time rates without uniform LSI remain open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi mathvariant=\"normal\">∂</mi><mi>t</mi></msub><msub><mi>μ</mi><mi>t</mi></msub><mo>=</mo><mi mathvariant=\"normal\">∇</mi><mtext> ⁣</mtext><mo>⋅</mo><mtext> ⁣</mtext><mrow><mo fence=\"true\">(</mo><msub><mi>μ</mi><mi>t</mi></msub><mi mathvariant=\"normal\">∇</mi><mfrac><mrow><mi>δ</mi><mi>F</mi></mrow><mrow><mi>δ</mi><mi>μ</mi></mrow></mfrac><mo stretchy=\"false\">(</mo><msub><mi>μ</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo fence=\"true\">)</mo></mrow><mo>+</mo><mi>τ</mi><mi mathvariant=\"normal\">Δ</mi><msub><mi>μ</mi><mi>t</mi></msub><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi>F</mi><mrow><mi mathvariant=\"normal\">M</mi><mi mathvariant=\"normal\">M</mi><mi mathvariant=\"normal\">D</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>μ</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msubsup><mrow><mi mathvariant=\"normal\">M</mi><mi mathvariant=\"normal\">M</mi><mi mathvariant=\"normal\">D</mi></mrow><mi>k</mi><mn>2</mn></msubsup><mo stretchy=\"false\">(</mo><mi>μ</mi><mo separator=\"true\">,</mo><mi>π</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\partial_t \\mu_t=\\nabla\\!\\cdot\\!\\left(\\mu_t\\nabla\\frac{\\delta F}{\\delta \\mu}(\\mu_t)\\right)+\\tau\\Delta\\mu_t,\\qquad F_{\\mathrm{MMD}}(\\mu)=\\frac{1}{2}\\mathrm{MMD}_k^2(\\mu,\\pi).</annotation></semantics></math>",
+    "meaning": "For which explicit kernels k and full-support initializations μ_0 does the pure W_2 gradient flow of F_MMD (or KSD) converge globally to π at an explicit non-asymptotic rate without assuming an a priori trajectory Łojasiewicz inequality? Furthermore, for linearly convex smooth energies F with non-convex first variation, can mean-field Langevin dynamics (or annealed schedules τ_t → 0) converge in poly(1/ε, 1/τ) time without uniform LSI, or is exp(Ω(1/τ)) metastability unavoidable?",
+    "page": 6,
+    "paper": "arbelmmdflow",
+    "progress": [
+      {
+        "id": "FRL-698-E1",
+        "note": "Constructs the Wasserstein-2 gradient flow of squared MMD, proves energy dissipation, and establishes global convergence only under a trajectory-dependent Łojasiewicz condition or noise injection.",
+        "page": 6,
+        "paper": "arbelmmdflow",
+        "where": "Section 3, Propositions 1–4, pp. 3–4, Conjecture, p. 6, and p. 8"
+      },
+      {
+        "id": "FRL-698-E2",
+        "note": "Analyzes the Wasserstein-2 gradient flow of Kernel Stein Discrepancy, proving local exponential decay near equilibrium while exhibiting spurious stationary traps for finite particle systems.",
+        "page": 6,
+        "paper": "korbaksd",
+        "where": "Section 1, p. 2, Proposition 2, p. 4, Theorem 7, p. 6, and p. 9"
+      },
+      {
+        "id": "FRL-698-E3",
+        "note": "Proves global exponential convergence of continuous and discrete mean-field Langevin dynamics under a uniform proximal-Gibbs LSI constant, leaving avoidance of exponential-in-1/τ Holley–Stroock dependence open.",
+        "page": 7,
+        "paper": "nitandamfld",
+        "where": "Section 3, Theorems 1–2, p. 6, and Future work, p. 7"
+      },
+      {
+        "id": "FRL-698-E4",
+        "note": "Establishes exponential convergence and annealing guarantees for mean-field Langevin dynamics under a uniform family of log-Sobolev inequalities whose constant still degrades exponentially at low temperature.",
+        "page": 6,
+        "paper": "chizatmfld",
+        "where": "Section 3, Theorem 3.2, p. 6, and Section 4, Theorem 4.1, p. 2"
+      }
+    ],
+    "related": [
+      "FRL-115",
+      "FRL-696",
+      "FRL-702"
+    ],
+    "revision": 1,
+    "setup": "Let P_2(ℝ^d) be the space of Borel probability measures with finite second moment under the quadratic Wasserstein metric W_2. Consider (i) the pure MMD Wasserstein-2 gradient flow ∂_t μ_t = ∇ · (μ_t ∇((μ_t − π) * k)) of F_MMD(μ) = (1/2) MMD_k^2(μ, π) for a characteristic kernel k and target π in P_2(ℝ^d) (and its KSD analogue), and (ii) mean-field Langevin dynamics ∂_t μ_t = ∇ · (μ_t ∇(δF/δμ)(μ_t)) + τ Δμ_t minimizing F_τ(μ) = F(μ) + τ Ent(μ) for a linearly convex smooth functional F with non-convex first variation δF/δμ and positive temperature τ.",
+    "status": "Open question",
+    "tex": "\\partial_t \\mu_t=\\nabla\\!\\cdot\\!\\left(\\mu_t\\nabla\\frac{\\delta F}{\\delta \\mu}(\\mu_t)\\right)+\\tau\\Delta\\mu_t,\\qquad F_{\\mathrm{MMD}}(\\mu)=\\frac{1}{2}\\mathrm{MMD}_k^2(\\mu,\\pi).",
+    "title": "Under what kernel and energy conditions do pure Wasserstein-2 MMD/KSD flows and low-temperature mean-field Langevin dynamics converge globally without uniform log-Sobolev inequalities?",
+    "topic": "Optimization",
+    "where": "Section 3, p. 6, and Section 5, Future work, p. 8",
+    "year": 2019
+  },
+  "source_versions": {
+    "arbelmmdflow": "2019-06-11",
+    "chizatmfld": "2022-02-02",
+    "korbaksd": "2021-05-20",
+    "nitandamfld": "2022-01-25"
+  },
+  "sources": {
+    "arbelmmdflow": {
+      "authors": [
+        "Michael Arbel",
+        "Anna Korba",
+        "Adil Salim",
+        "Arthur Gretton"
+      ],
+      "edition": "arXiv 1906.04370v1",
+      "pages": 34,
+      "sha256": "5d71321dd51aada886808b51f97fde5919b893f92ce49e23418244f522b84dd6",
+      "title": "Maximum Mean Discrepancy Gradient Flow",
+      "url": "https://arxiv.org/pdf/1906.04370v1",
+      "year": 2019
+    },
+    "chizatmfld": {
+      "authors": [
+        "Lénaïc Chizat"
+      ],
+      "edition": "arXiv 2202.01009v1",
+      "pages": 14,
+      "sha256": "39cdb04503781ce374b93477c11065565aa67b60e43a9dd5556fb66243ee1d4b",
+      "title": "Mean-Field Langevin Dynamics: Exponential Convergence and Annealing",
+      "url": "https://arxiv.org/pdf/2202.01009v1",
+      "year": 2022
+    },
+    "korbaksd": {
+      "authors": [
+        "Anna Korba",
+        "Pierre-Cyril Aubin-Frankowski",
+        "Szymon Majewski",
+        "Pierre Ablin"
+      ],
+      "edition": "arXiv 2105.09994v1",
+      "pages": 29,
+      "sha256": "1c906a1659d074b030f1b545c279b1fbfc2fbd04c4d131864f58f48247b076bc",
+      "title": "Kernel Stein Discrepancy Descent",
+      "url": "https://arxiv.org/pdf/2105.09994v1",
+      "year": 2021
+    },
+    "nitandamfld": {
+      "authors": [
+        "Atsushi Nitanda",
+        "Denny Wu",
+        "Taiji Suzuki"
+      ],
+      "edition": "arXiv 2201.10469v1",
+      "pages": 18,
+      "sha256": "195e52ed499388063a1ff1bc8ea6325222e06e8f692869dfb1a59ecbebbc03a3",
+      "title": "Convex Analysis of the Mean Field Langevin Dynamics",
+      "url": "https://arxiv.org/pdf/2201.10469v1",
+      "year": 2022
+    }
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "edition": "2026.29",
+  "posed": "2025-10-06",
+  "question": {
+    "boundary": "Algorithms converging only to performatively stable policies, stateless performative RL algorithms assuming regularizer-induced gradient dominance, or stateful schemes requiring known geometric decay rates and frozen mixing epochs do not settle unregularized stateful performative optimality.",
+    "id": "FRL-705",
+    "lead": "Polynomial-time convergence to stateless performatively optimal policies currently requires strong regularizer dominance, while stateful and gradually shifting performative RL guarantees only stable fixed points or incurs epoch-freezing penalties. Achieving unregularized performative optimality and tight mixing-time regret in stateful performative MDPs remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>M</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi mathvariant=\"script\">T</mi><mo stretchy=\"false\">(</mo><msub><mi>M</mi><mi>t</mi></msub><mo separator=\"true\">,</mo><msub><mi>π</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mspace width=\"1em\"/><msub><mrow><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">g</mi></mrow><mrow><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">O</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo><mo>:</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi>V</mi><mo stretchy=\"false\">(</mo><msub><mi>π</mi><mrow><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">O</mi></mrow></msub><mo separator=\"true\">;</mo><msup><mi>M</mi><mi mathvariant=\"normal\">∞</mi></msup><mo stretchy=\"false\">(</mo><msub><mi>π</mi><mrow><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">O</mi></mrow></msub><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo>−</mo><mi>V</mi><mo stretchy=\"false\">(</mo><msub><mover accent=\"true\"><mi>π</mi><mo>^</mo></mover><mi>t</mi></msub><mo separator=\"true\">;</mo><msub><mi>M</mi><mi>t</mi></msub><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo>≤</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">y</mi></mrow><mo stretchy=\"false\">(</mo><mi>S</mi><mo separator=\"true\">,</mo><mi>A</mi><mo separator=\"true\">,</mo><mi>H</mi><mo stretchy=\"false\">)</mo><msqrt><mrow><msub><mi>t</mi><mrow><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">x</mi></mrow></msub><mi>T</mi></mrow></msqrt><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">M_{t+1}=\\mathcal{T}(M_t,\\pi_t),\\quad \\mathrm{Reg}_{\\mathrm{PO}}(T):=\\sum_{t=1}^{T}\\bigl(V(\\pi_{\\mathrm{PO}};M^{\\infty}(\\pi_{\\mathrm{PO}}))-V(\\hat{\\pi}_t;M_t)\\bigr)\\le \\widetilde{O}\\bigl(\\mathrm{poly}(S,A,H)\\sqrt{t_{\\mathrm{mix}}T}\\bigr).</annotation></semantics></math>",
+    "meaning": "First, in tabular performative MDPs without regularizer dominance (λ = 0 or λ ≪ ε_perf), is computing an ε-performative optimum NP-hard or PPAD-hard in general, or polynomial-time tractable under structural (e.g. affine) performative transitions? Second, for unknown stateful transitions T with unknown mixing time t_mix, can an online learner attain Õ(poly(S, A, H) √(t_mix T)) regret against π_PO—avoiding epoch-freezing T^(2/3) penalties—and characterize when non-stationary policy sequences strictly outperform π_PO?",
+    "page": 10,
+    "paper": "chenperfpo",
+    "progress": [
+      {
+        "id": "FRL-705-E1",
+        "note": "Formalizes stateful performative prediction where population transitions depend on both the deployed model and prior distribution, proving fixed-point convergence under contraction.",
+        "page": 6,
+        "paper": "brownstateful",
+        "where": "Section 2, Theorems 1–2, p. 3, and Discussion, p. 6"
+      },
+      {
+        "id": "FRL-705-E2",
+        "note": "Analyzes epoch-based mixing wait schedules for decision-dependent risk minimization in geometrically decaying environments, requiring known decay parameters.",
+        "page": 8,
+        "paper": "raygeomdecay",
+        "where": "Section 3, Theorems 1–2, pp. 7–8, and Section 5, p. 11"
+      },
+      {
+        "id": "FRL-705-E3",
+        "note": "Introduces Performative Reinforcement Learning and proves convergence to regularized performatively stable policies via occupancy-measure duality.",
+        "page": 12,
+        "paper": "mandalperfrl",
+        "where": "Section 3, Theorems 1–3, pp. 6–9, and Future work, p. 12"
+      },
+      {
+        "id": "FRL-705-E4",
+        "note": "Extends performative RL to gradually shifting stateful environments via delayed repeated retraining, guaranteeing convergence only to performatively stable policies.",
+        "page": 6,
+        "paper": "rankgradperf",
+        "where": "Section 4, Theorems 1–2 and 4, pp. 5–6"
+      },
+      {
+        "id": "FRL-705-E5",
+        "note": "Achieves polynomial-time convergence to stateless performatively optimal policies via zeroth-order Frank–Wolfe under strong regularizer dominance, leaving unregularized and stateful settings open.",
+        "page": 10,
+        "paper": "chenperfpo",
+        "where": "Theorem 1, p. 5, Theorem 2, p. 7, and Theorem 4, p. 10"
+      }
+    ],
+    "related": [
+      "FRL-386",
+      "FRL-636",
+      "FRL-703",
+      "FRL-708"
+    ],
+    "revision": 1,
+    "setup": "Consider a stateful performative tabular MDP in which deploying policy π_t in Π at round t drives the environment parameters M_t = (P_t, r_t) through an unknown controlled Markov transition M_{t+1} = T(M_t, π_t) (for instance P_{t+1} = (1 − α) P_t + α P(π_t)) with unknown mixing time t_mix, without imposing a large policy regularizer λ Ψ(π) dominating the performative sensitivity ε_perf. Let π_PO maximize stationary performative value V(π; M^∞(π)), and define dynamic performative regret Reg_dyn(T) = max_{π_{1:T}} ∑_{t=1}^T V(π_t; M_t(π_{1:t−1})) − ∑_{t=1}^T V(π̂_t; M_t(π̂_{1:t−1})).",
+    "status": "Open question",
+    "tex": "M_{t+1}=\\mathcal{T}(M_t,\\pi_t),\\quad \\mathrm{Reg}_{\\mathrm{PO}}(T):=\\sum_{t=1}^{T}\\bigl(V(\\pi_{\\mathrm{PO}};M^{\\infty}(\\pi_{\\mathrm{PO}}))-V(\\hat{\\pi}_t;M_t)\\bigr)\\le \\widetilde{O}\\bigl(\\mathrm{poly}(S,A,H)\\sqrt{t_{\\mathrm{mix}}T}\\bigr).",
+    "title": "Can online RL achieve dynamic performative optimality and sharp √(t_mix T) mixing-time regret in stateful performative MDPs without regularizer dominance?",
+    "topic": "Exploration",
+    "where": "Section 1, p. 1, Theorem 1, p. 5, and Theorem 4, p. 10",
+    "year": 2025
+  },
+  "source_versions": {
+    "brownstateful": "2020-11-08",
+    "chenperfpo": "2025-10-06",
+    "mandalperfrl": "2022-06-30",
+    "rankgradperf": "2024-02-15",
+    "raygeomdecay": "2022-04-19"
+  },
+  "sources": {
+    "brownstateful": {
+      "authors": [
+        "Gavin Brown",
+        "Shlomi Hod",
+        "Iden Kalemaj"
+      ],
+      "edition": "arXiv 2011.03885v1",
+      "pages": 10,
+      "sha256": "e3bb445d8bd0a97705a4487f992a27a64663880438066716ec4afb907fb6eedc",
+      "title": "Performative Prediction in a Stateful World",
+      "url": "https://arxiv.org/pdf/2011.03885v1",
+      "year": 2020
+    },
+    "chenperfpo": {
+      "authors": [
+        "Ziyi Chen",
+        "Heng Huang"
+      ],
+      "edition": "arXiv 2510.04430v1",
+      "pages": 47,
+      "sha256": "ff081e3992b5c1adff46518b4bc1b888e108b0b8196e535a4f68a4d9e1708f8c",
+      "title": "Achieve Performatively Optimal Policy for Performative Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2510.04430v1",
+      "year": 2025
+    },
+    "mandalperfrl": {
+      "authors": [
+        "Debmalya Mandal",
+        "Stelios Triantafyllou",
+        "Goran Radanovic"
+      ],
+      "edition": "arXiv 2207.00046v1",
+      "pages": 42,
+      "sha256": "d85fe154729849c653f48fb5b5c2b7d340bd093d45c22ac50cf48f32636ac5c1",
+      "title": "Performative Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2207.00046v1",
+      "year": 2022
+    },
+    "rankgradperf": {
+      "authors": [
+        "Ben Rank",
+        "Stelios Triantafyllou",
+        "Debmalya Mandal",
+        "Goran Radanovic"
+      ],
+      "edition": "arXiv 2402.09838v1",
+      "pages": 33,
+      "sha256": "d386ed589c54d3e9884f82acd7f09419df531cb67e0dc23b5ebe8177369a4f5c",
+      "title": "Performative Reinforcement Learning in Gradually Shifting Environments",
+      "url": "https://arxiv.org/pdf/2402.09838v1",
+      "year": 2024
+    },
+    "raygeomdecay": {
+      "authors": [
+        "Mitas Ray",
+        "Dmitriy Drusvyatskiy",
+        "Maryam Fazel",
+        "Lillian J. Ratliff"
+      ],
+      "edition": "arXiv 2204.08281v1",
+      "pages": 30,
+      "sha256": "28f9a09c0fc8b34424757cbc3328fb67233086e445faf594e0168cc25a0b2675",
+      "title": "Decision-Dependent Risk Minimization in Geometrically Decaying Dynamic Environments",
+      "url": "https://arxiv.org/pdf/2204.08281v1",
+      "year": 2022
+    }
+  }
+}

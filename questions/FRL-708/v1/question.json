@@ -1,0 +1,139 @@
+{
+  "edition": "2026.29",
+  "posed": "2022-01-10",
+  "question": {
+    "boundary": "Convergence proofs restricted to myopic performatively stable equilibria (pure or mixed), strongly monotone games with known parametric distribution maps, or single-agent outcome performativity do not settle strategic Performative Nash computation or sharp multi-agent chaos thresholds.",
+    "id": "FRL-708",
+    "lead": "Uncoupled randomized no-regret learners converge unconditionally to mixed performatively stable equilibria, yet computing true Performative Nash Equilibria currently requires strong monotonicity and parametric map knowledge, while multi-agent gradient dynamics can transition sharply into Li–Yorke chaos.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msubsup><mi>θ</mi><mi>i</mi><mrow><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">N</mi><mi mathvariant=\"normal\">E</mi></mrow></msubsup><mo>∈</mo><mi>arg</mi><mo>⁡</mo><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><msub><mi>θ</mi><mi>i</mi></msub><mo>∈</mo><msub><mi mathvariant=\"normal\">Θ</mi><mi>i</mi></msub></mrow></munder><msub><mi mathvariant=\"double-struck\">E</mi><mrow><mi>z</mi><mo>∼</mo><msub><mi mathvariant=\"script\">D</mi><mi>i</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>θ</mi><mi>i</mi></msub><mo separator=\"true\">,</mo><msubsup><mi>θ</mi><mrow><mo>−</mo><mi>i</mi></mrow><mrow><mi mathvariant=\"normal\">P</mi><mi mathvariant=\"normal\">N</mi><mi mathvariant=\"normal\">E</mi></mrow></msubsup><mo stretchy=\"false\">)</mo></mrow></msub><mo stretchy=\"false\">[</mo><msub><mi mathvariant=\"normal\">ℓ</mi><mi>i</mi></msub><mo stretchy=\"false\">(</mo><msub><mi>θ</mi><mi>i</mi></msub><mo separator=\"true\">;</mo><mi>z</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo><mspace width=\"1em\"/><mi mathvariant=\"normal\">∀</mi><mtext> </mtext><mi>i</mi><mo>∈</mo><mo stretchy=\"false\">[</mo><mi>m</mi><mo stretchy=\"false\">]</mo><mo separator=\"true\">,</mo><mspace width=\"2em\"/><mi>η</mi><mo>≶</mo><msup><mi>η</mi><mo>∗</mo></msup><mo stretchy=\"false\">(</mo><mi>m</mi><mo separator=\"true\">,</mo><msub><mi>ε</mi><mrow><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">f</mi></mrow></msub><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\theta_i^{\\mathrm{PNE}}\\in\\arg\\min_{\\theta_i\\in\\Theta_i}\\mathbb{E}_{z\\sim \\mathcal{D}_i(\\theta_i,\\theta_{-i}^{\\mathrm{PNE}})}[\\ell_i(\\theta_i;z)]\\quad \\forall\\,i\\in[m],\\qquad \\eta\\lessgtr\\eta^*(m,\\varepsilon_{\\mathrm{perf}}).</annotation></semantics></math>",
+    "meaning": "Beyond strong monotonicity, under what minimal structural conditions (e.g. potential structure, weak Minty inequalities, or bounded performative power) do uncoupled sample-based dynamics converge in polynomial complexity to Performative Nash Equilibria or Performative CCE—or is approximate local Performative Nash computation PPAD-hard even for strongly convex quadratic losses with linear-Gaussian shifts? Moreover, what is the exact critical step-size/coupling threshold η*(m, ε_perf) separating global convergence from Li–Yorke chaos and the tight welfare gap between θ^{PS}, θ^{PNE}, and the social optimum?",
+    "page": 7,
+    "paper": "narangmultiperf",
+    "progress": [
+      {
+        "id": "FRL-708-E1",
+        "note": "Formulates multiplayer performative prediction, proves convergence to Performative Nash Equilibria under strong monotonicity, and leaves efficiency comparisons and weaker game structures open.",
+        "page": 7,
+        "paper": "narangmultiperf",
+        "where": "Section 2, Theorem 1 and Open Question, p. 7, Theorem 3, p. 10, and p. 29"
+      },
+      {
+        "id": "FRL-708-E2",
+        "note": "Proves phase transitions in multi-agent performative learning from global stability and optimality to formal Li–Yorke chaos when collective influence crosses critical regimes.",
+        "page": 7,
+        "paper": "piliouraschaos",
+        "where": "Section 1, p. 2, and Section 4, Theorems 4.1–4.2 and 4.6, pp. 6–7"
+      },
+      {
+        "id": "FRL-708-E3",
+        "note": "Defines firm-level performative power and connects strategic distribution steering in Nash equilibria to market competition.",
+        "page": 8,
+        "paper": "hardtperfpower",
+        "where": "Section 3, Theorem 1, p. 7, and Proposition 2, p. 8"
+      },
+      {
+        "id": "FRL-708-E4",
+        "note": "Introduces performative omniprediction for single-agent outcome performativity, leaving multi-agent competing performative learners open.",
+        "page": 18,
+        "paper": "kimoutcomeperf",
+        "where": "Section 2, Theorem 1, p. 5, and Section 3, Future work, p. 18"
+      },
+      {
+        "id": "FRL-708-E5",
+        "note": "Proves uncoupled randomized no-regret learners converge unconditionally to mixed performatively stable equilibria in multiplayer games, sharpening the boundary to strategic Performative Nash Equilibria.",
+        "page": 3,
+        "paper": "farinaperfstab",
+        "where": "Section 1, Theorem 1, p. 3, and Section 5, p. 13"
+      }
+    ],
+    "related": [
+      "FRL-626",
+      "FRL-634",
+      "FRL-653",
+      "FRL-690",
+      "FRL-703",
+      "FRL-705"
+    ],
+    "revision": 1,
+    "setup": "Consider an m-player multiplayer performative prediction game where each player i in [m] selects a model θ_i in Θ_i ⊂ ℝ^{d_i} (joint profile θ = (θ_1, …, θ_m)), inducing decision-dependent distributions D_i(θ) and performative risk PR_i(θ_i, θ_{−i}) = E_{z ~ D_i(θ)}[ℓ_i(θ_i; z)]. Contrast myopic performatively stable equilibria θ^{PS} (where θ_i^{PS} minimizes E_{D_i(θ^{PS})}[ℓ_i(·; z)]) with strategic Performative Nash Equilibria θ^{PNE} (where θ_i^{PNE} minimizes PR_i(·, θ_{−i}^{PNE}) accounting for player i's own performative power).",
+    "status": "Open question",
+    "tex": "\\theta_i^{\\mathrm{PNE}}\\in\\arg\\min_{\\theta_i\\in\\Theta_i}\\mathbb{E}_{z\\sim \\mathcal{D}_i(\\theta_i,\\theta_{-i}^{\\mathrm{PNE}})}[\\ell_i(\\theta_i;z)]\\quad \\forall\\,i\\in[m],\\qquad \\eta\\lessgtr\\eta^*(m,\\varepsilon_{\\mathrm{perf}}).",
+    "title": "Under what conditions beyond strong monotonicity can uncoupled learning compute Performative Nash Equilibria, and what is the sharp multi-agent stability-versus-chaos boundary?",
+    "topic": "Planning",
+    "where": "Section 2, Theorem 1 and Open Question, p. 7, and Section 6, p. 29",
+    "year": 2022
+  },
+  "source_versions": {
+    "farinaperfstab": "2026-02-27",
+    "hardtperfpower": "2022-03-31",
+    "kimoutcomeperf": "2022-10-04",
+    "narangmultiperf": "2022-01-10",
+    "piliouraschaos": "2022-01-25"
+  },
+  "sources": {
+    "farinaperfstab": {
+      "authors": [
+        "Gabriele Farina",
+        "Juan Carlos Perdomo"
+      ],
+      "edition": "arXiv 2602.24207v1",
+      "pages": 16,
+      "sha256": "74b19071ac295001e9ef1c2c46dd00ee017d20cb633d21f629f91a2e0f770a28",
+      "title": "The Stability of Online Algorithms in Performative Prediction",
+      "url": "https://arxiv.org/pdf/2602.24207v1",
+      "year": 2026
+    },
+    "hardtperfpower": {
+      "authors": [
+        "Moritz Hardt",
+        "Meena Jagadeesan",
+        "Celestine Mendler-Dünner"
+      ],
+      "edition": "arXiv 2203.17232v1",
+      "pages": 27,
+      "sha256": "7ae2a557edeb8bda4f2205c81d8a4ff816bfc6b042d24c17adcaeb3928596886",
+      "title": "Performative Power",
+      "url": "https://arxiv.org/pdf/2203.17232v1",
+      "year": 2022
+    },
+    "kimoutcomeperf": {
+      "authors": [
+        "Michael P. Kim",
+        "Juan C. Perdomo"
+      ],
+      "edition": "arXiv 2210.01745v1",
+      "pages": 36,
+      "sha256": "258a15f0795d135ea407aef32bcb967d7318d95bd08c12be0a3db888319e2c8f",
+      "title": "Making Decisions under Outcome Performativity",
+      "url": "https://arxiv.org/pdf/2210.01745v1",
+      "year": 2022
+    },
+    "narangmultiperf": {
+      "authors": [
+        "Adhyyan Narang",
+        "Evan Faulkner",
+        "Dmitriy Drusvyatskiy",
+        "Maryam Fazel",
+        "Lillian J. Ratliff"
+      ],
+      "edition": "arXiv 2201.03398v1",
+      "pages": 36,
+      "sha256": "c6cbdadb142ca75ebe4eec4ab0b73889a5b9041400348bbe2891d1d762dc86cd",
+      "title": "Multi-player performative prediction: learning in decision-dependent games",
+      "url": "https://arxiv.org/pdf/2201.03398v1",
+      "year": 2022
+    },
+    "piliouraschaos": {
+      "authors": [
+        "Georgios Piliouras",
+        "Fang-Yi Yu"
+      ],
+      "edition": "arXiv 2201.10483v1",
+      "pages": 20,
+      "sha256": "0ea8550a6594182e77cd213b96cdc85e4d93200ca206a0de14d61c549ba1242b",
+      "title": "Multi-agent Performative Prediction: From Global Stability and Optimality to Chaos",
+      "url": "https://arxiv.org/pdf/2201.10483v1",
+      "year": 2022
+    }
+  }
+}

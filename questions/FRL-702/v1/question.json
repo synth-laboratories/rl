@@ -1,0 +1,136 @@
+{
+  "edition": "2026.29",
+  "posed": "2024-07-01",
+  "question": {
+    "boundary": "Minimax map rates assuming convex supports and C^{s+1} strongly convex Brenier potentials, entropic cost or coupling-density rates, and Sinkhorn contraction bounds restricted to log-concave marginals do not resolve discontinuous maps or non-log-concave Sinkhorn scaling.",
+    "id": "FRL-702",
+    "lead": "Joint minimax rates for entropic OT cost and coupling density on [0, 1]^d were recently settled, and continuous Sinkhorn reached 1 − Θ(λ^2/c_∞^2) contraction for bounded log-densities versus 1 − Θ(λ/c_∞) for log-concave marginals. Both the sharp minimax L2 rate for discontinuous Brenier maps on non-convex supports and the λ vs. λ^2 Sinkhorn exponent remain open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mover accent=\"true\"><mi>T</mi><mo>^</mo></mover></munder><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mo stretchy=\"false\">(</mo><mi>μ</mi><mo separator=\"true\">,</mo><mi>ν</mi><mo stretchy=\"false\">)</mo></mrow></munder><mi mathvariant=\"double-struck\">E</mi><mi mathvariant=\"normal\">∥</mi><mover accent=\"true\"><mi>T</mi><mo>^</mo></mover><mo>−</mo><msub><mi>T</mi><mn>0</mn></msub><msubsup><mi mathvariant=\"normal\">∥</mi><mrow><msup><mi>L</mi><mn>2</mn></msup><mo stretchy=\"false\">(</mo><mi>μ</mi><mo stretchy=\"false\">)</mo></mrow><mn>2</mn></msubsup><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi mathvariant=\"normal\">Δ</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>≤</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mn>1</mn><mo>−</mo><mi mathvariant=\"normal\">Θ</mi><mo stretchy=\"false\">(</mo><msup><mi>λ</mi><mi>γ</mi></msup><mi mathvariant=\"normal\">/</mi><msubsup><mi>c</mi><mi mathvariant=\"normal\">∞</mi><mi>γ</mi></msubsup><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><msub><mi mathvariant=\"normal\">Δ</mi><mi>k</mi></msub><mspace width=\"1em\"/><mo stretchy=\"false\">(</mo><mi>γ</mi><mo>∈</mo><mo stretchy=\"false\">{</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn><mo stretchy=\"false\">}</mo><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\inf_{\\hat{T}}\\sup_{(\\mu,\\nu)}\\mathbb{E}\\|\\hat{T}-T_0\\|_{L^2(\\mu)}^2,\\qquad \\Delta_{k+1}\\le \\bigl(1-\\Theta(\\lambda^{\\gamma}/c_\\infty^{\\gamma})\\bigr)\\Delta_k\\quad (\\gamma\\in\\{1,2\\}).</annotation></semantics></math>",
+    "meaning": "First, when μ and ν have smooth bounded densities on possibly non-convex or disconnected compact supports so that T_0 = ∇φ_0 has a codimension-one jump set (violating Caffarelli smoothness), what is the exact minimax L2(μ) estimation risk for T_0 and can an entropic barycentric estimator attain it? Second, for general non-log-concave continuous marginals with bounded log-density oscillation and cost bound c_∞, is worst-case Sinkhorn dual contraction 1 − Θ(λ/c_∞) or is Ω(c_∞^2/λ^2) iterations unavoidable?",
+    "page": 2,
+    "paper": "chizatsinkhorn",
+    "progress": [
+      {
+        "id": "FRL-702-E1",
+        "note": "Establishes the minimax rate n^{−2α/(2α − 2 + d)} for smooth C^α strongly convex Brenier potentials while showing no uniform rate exists without regularity assumptions.",
+        "page": 6,
+        "paper": "hutterotmaps",
+        "where": "Section 1, Theorem 4, p. 2, and Section 3, Theorem 2, p. 6"
+      },
+      {
+        "id": "FRL-702-E2",
+        "note": "Proves plug-in optimal transport estimators match minimax rates under Lipschitz and Caffarelli convex-support regularity, leaving discontinuous Brenier maps open.",
+        "page": 8,
+        "paper": "manolepluginot",
+        "where": "Section 1, p. 3, and Section 2, Theorem 3, p. 8"
+      },
+      {
+        "id": "FRL-702-E3",
+        "note": "Analyzes the Sinkhorn barycentric entropic map estimator under smoothness and strong-convexity assumptions, conjecturing sharper convergence rates.",
+        "page": 7,
+        "paper": "pooladianeot",
+        "where": "Section 1, Conjecture, p. 2, and Section 3, Theorems 3–5, pp. 7–8"
+      },
+      {
+        "id": "FRL-702-E4",
+        "note": "Proves polynomial-in-λ continuous Sinkhorn contraction of 1 − Θ(λ/c_∞) for log-concave marginals and 1 − Θ(λ^2/c_∞^2) for bounded log-densities, leaving the sharp non-log-concave exponent open.",
+        "page": 2,
+        "paper": "chizatsinkhorn",
+        "where": "Section 1, Theorems 1.1–1.3, pp. 2–3"
+      },
+      {
+        "id": "FRL-702-E5",
+        "note": "Resolves joint (n, ε) minimax estimation rates for entropic OT cost and coupling density on [0, 1]^d while leaving unregularized discontinuous Brenier map rates open.",
+        "page": 2,
+        "paper": "leungeot",
+        "where": "Section 1, Theorem 1.1, p. 2, and Section 4, p. 17"
+      }
+    ],
+    "related": [
+      "FRL-686",
+      "FRL-696",
+      "FRL-698"
+    ],
+    "revision": 1,
+    "setup": "Let μ, ν in P_2(ℝ^d) be compactly supported probability measures with μ absolutely continuous, quadratic cost c(x, y) = (1/2)‖x − y‖_2^2, and unique Brenier optimal transport map T_0 = ∇φ_0 pushing μ to ν. For positive regularization λ, consider the entropic OT problem min_{π in Π(μ, ν)} ∫ c dπ + λ KL(π ‖ μ ⊗ ν) solved by Sinkhorn iterates (f_k, g_k) with dual sub-optimality gap Δ_k, and empirical estimators T̂ built from n i.i.d. samples from μ and ν.",
+    "status": "Open question",
+    "tex": "\\inf_{\\hat{T}}\\sup_{(\\mu,\\nu)}\\mathbb{E}\\|\\hat{T}-T_0\\|_{L^2(\\mu)}^2,\\qquad \\Delta_{k+1}\\le \\bigl(1-\\Theta(\\lambda^{\\gamma}/c_\\infty^{\\gamma})\\bigr)\\Delta_k\\quad (\\gamma\\in\\{1,2\\}).",
+    "title": "What is the minimax L2 estimation rate for discontinuous Brenier optimal transport maps, and is continuous Sinkhorn contraction 1 − Θ(λ/c_∞) or 1 − Θ(λ^2/c_∞^2) for general bounded log-densities?",
+    "topic": "Optimization",
+    "where": "Section 1, Theorems 1.1–1.2 and Open Questions, pp. 2–3",
+    "year": 2024
+  },
+  "source_versions": {
+    "chizatsinkhorn": "2024-07-01",
+    "hutterotmaps": "2019-05-14",
+    "leungeot": "2026-12-22",
+    "manolepluginot": "2021-07-26",
+    "pooladianeot": "2021-09-24"
+  },
+  "sources": {
+    "chizatsinkhorn": {
+      "authors": [
+        "Lénaïc Chizat",
+        "Alex Delalande",
+        "Tomas Vaškevičius"
+      ],
+      "edition": "arXiv 2407.01202v1",
+      "pages": 36,
+      "sha256": "823dcdc46a0003b2d3bbea7e6cbc643c7d583d9281e8cf245dfc17ff2d8f63bb",
+      "title": "Sharper Exponential Convergence Rates for Sinkhorn's Algorithm in Continuous Settings",
+      "url": "https://arxiv.org/pdf/2407.01202v1",
+      "year": 2024
+    },
+    "hutterotmaps": {
+      "authors": [
+        "Jan-Christian Hütter",
+        "Philippe Rigollet"
+      ],
+      "edition": "arXiv 1905.05828v1",
+      "pages": 34,
+      "sha256": "2ece108c027ee4e82d6d03af022df6ff5dba5b3d8dcffbe2138d2a648f6550d4",
+      "title": "Minimax rates of estimation for smooth optimal transport maps",
+      "url": "https://arxiv.org/pdf/1905.05828v1",
+      "year": 2019
+    },
+    "leungeot": {
+      "authors": [
+        "Pui Kuen Leung",
+        "Riku Okada",
+        "Samuel Lok-Hei Wong"
+      ],
+      "edition": "arXiv 2612.36049v1",
+      "pages": 23,
+      "sha256": "601ae674da94c742d43803976e2b7da512c873c122c8e049fa56c629afd6f082",
+      "title": "Minimax estimation in entropic optimal transport",
+      "url": "https://arxiv.org/pdf/2612.36049v1",
+      "year": 2026
+    },
+    "manolepluginot": {
+      "authors": [
+        "Tudor Manole",
+        "Sivaraman Balakrishnan",
+        "Jonathan Niles-Weed",
+        "Larry Wasserman"
+      ],
+      "edition": "arXiv 2107.12364v1",
+      "pages": 62,
+      "sha256": "481ad7b1eec0809dda6941131e67d33eed4fbf81d6d17c468cb5d2533f448aeb",
+      "title": "Plugin Estimation of Smooth Optimal Transport Maps",
+      "url": "https://arxiv.org/pdf/2107.12364v1",
+      "year": 2021
+    },
+    "pooladianeot": {
+      "authors": [
+        "Aram-Alexandre Pooladian",
+        "Jonathan Niles-Weed"
+      ],
+      "edition": "arXiv 2109.12004v1",
+      "pages": 30,
+      "sha256": "907715a0cf298169e7dc39b056d75ba577ed82842689fa3a80de65d0babaee9e",
+      "title": "Entropic estimation of optimal transport maps",
+      "url": "https://arxiv.org/pdf/2109.12004v1",
+      "year": 2021
+    }
+  }
+}

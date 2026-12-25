@@ -1,0 +1,120 @@
+{
+  "edition": "2026.29",
+  "posed": "2026-07",
+  "question": {
+    "boundary": "Qualitative equivalence theorems for infinite classes, pure-DP (δ = 0) representation-dimension bounds, or bounds restricted to proper learners do not resolve the quantitative approximate-DP sample complexity of arbitrary finite classes.",
+    "id": "FRL-694",
+    "lead": "Approximate differentially private PAC learnability is qualitatively equivalent to finite Littlestone dimension, yet quantitatively the universal bounds span Ω(VC(C) + log* LD(C)) to min{Õ(LD(C)^6), O(log |C|)}. Whether any finite concept class forces sample complexity near log |C| or polynomial in LD(C) remains open.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">Ω</mi><mtext> ⁣</mtext><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mrow><mi mathvariant=\"normal\">V</mi><mi mathvariant=\"normal\">C</mi></mrow><mo stretchy=\"false\">(</mo><mi>C</mi><mo stretchy=\"false\">)</mo><mo>+</mo><msup><mrow><mi>log</mi><mo>⁡</mo></mrow><mo lspace=\"0em\" rspace=\"0em\">∗</mo></msup><mrow><mi mathvariant=\"normal\">L</mi><mi mathvariant=\"normal\">D</mi></mrow><mo stretchy=\"false\">(</mo><mi>C</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mtext> </mtext><mo>≤</mo><mtext> </mtext><msub><mi>n</mi><mrow><mi mathvariant=\"normal\">D</mi><mi mathvariant=\"normal\">P</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>C</mi><mo stretchy=\"false\">)</mo><mtext> </mtext><mo>≤</mo><mtext> </mtext><mi>min</mi><mo>⁡</mo><mtext> ⁣</mtext><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">{</mo><mover accent=\"true\"><mi>O</mi><mo stretchy=\"true\">~</mo></mover><mo stretchy=\"false\">(</mo><mrow><mi mathvariant=\"normal\">L</mi><mi mathvariant=\"normal\">D</mi></mrow><mo stretchy=\"false\">(</mo><mi>C</mi><msup><mo stretchy=\"false\">)</mo><mn>6</mn></msup><mo stretchy=\"false\">)</mo><mo separator=\"true\">,</mo><mtext> </mtext><mi>O</mi><mo stretchy=\"false\">(</mo><mi>log</mi><mo>⁡</mo><mi mathvariant=\"normal\">∣</mi><mi>C</mi><mi mathvariant=\"normal\">∣</mi><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">}</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\Omega\\!\\bigl(\\mathrm{VC}(C)+\\log^{*}\\mathrm{LD}(C)\\bigr)\\ \\le\\ n_{\\mathrm{DP}}(C)\\ \\le\\ \\min\\!\\bigl\\{\\widetilde{O}(\\mathrm{LD}(C)^6),\\ O(\\log |C|)\\bigr\\}.</annotation></semantics></math>",
+    "meaning": "What combinatorial quantity tightly characterizes n_DP(C) for every finite concept class C? Specifically, does there exist a sequence of finite classes {C_κ} with log |C_κ| superpolynomial in VC(C_κ) whose private PAC sample complexity is Ω(log |C_κ|)—or even superpolynomial in VC(C_κ) + log* |C_κ|—or does the universal upper bound collapse from Õ(LD(C)^6) to a subpolynomial function of LD(C)?",
+    "page": 3,
+    "paper": "nissimpacdp",
+    "progress": [
+      {
+        "id": "FRL-694-E1",
+        "note": "Proves that every (ε, δ)-DP learner (even improper) for a class of Littlestone dimension d requires Ω(log* d) examples, showing thresholds over the integers are not privately learnable.",
+        "page": 3,
+        "paper": "alonprivpac",
+        "where": "Abstract, p. 1, and Theorem 1, p. 3"
+      },
+      {
+        "id": "FRL-694-E2",
+        "note": "Establishes the converse via global stability, proving every class with finite Littlestone dimension d is privately learnable with 2^{O(d)} samples and posing sharper quantitative bounds as a central open question.",
+        "page": 3,
+        "paper": "bunprivonline",
+        "where": "Section 1.1, Theorem 1, p. 3, and Future Work, p. 18"
+      },
+      {
+        "id": "FRL-694-E3",
+        "note": "Reduces the universal proper approximate-DP sample-complexity upper bound from exponential to Õ(d^6) via irreducibility, while leaving a tight combinatorial characterization open.",
+        "page": 2,
+        "paper": "ghaziprivproper",
+        "where": "Section 1.1, Theorem 1.1, p. 2, and Discussion, p. 30"
+      },
+      {
+        "id": "FRL-694-E4",
+        "note": "Poses as a COLT 2026 Invited Open Problem whether any finite concept class family has private PAC sample complexity Ω(log |C_κ|) or superpolynomial in VC(C_κ) + log* |C_κ|.",
+        "page": 3,
+        "paper": "nissimpacdp",
+        "where": "Section 2, Open Questions 1–2, pp. 3–4"
+      }
+    ],
+    "related": [
+      "FRL-008",
+      "FRL-351",
+      "FRL-612",
+      "FRL-700",
+      "FRL-701"
+    ],
+    "revision": 1,
+    "setup": "Let X be a domain and C ⊆ {0, 1}^X be a finite binary concept class with Vapnik–Chervonenkis dimension VC(C) and Littlestone dimension LD(C) satisfying VC(C) ≤ LD(C) ≤ log_2 |C|. Fix constant accuracy α = 1/10, confidence β = 1/10, and approximate differential privacy parameters ε = 1/10 and δ = n^{−ω(1)} (or δ ≪ 1/n). Let n_DP(C) denote the smallest sample size n for which an (ε, δ)-differentially private learner (possibly improper) achieves population error at most α with probability at least 1 − β over S ~ D^n for every realizable distribution D over X × {0, 1}.",
+    "status": "Open question",
+    "tex": "\\Omega\\!\\bigl(\\mathrm{VC}(C)+\\log^{*}\\mathrm{LD}(C)\\bigr)\\ \\le\\ n_{\\mathrm{DP}}(C)\\ \\le\\ \\min\\!\\bigl\\{\\widetilde{O}(\\mathrm{LD}(C)^6),\\ O(\\log |C|)\\bigr\\}.",
+    "title": "What is the exact sample complexity of differentially private PAC learning, and can any finite concept class force a superpolynomial gap over VC(C) + log* |C|?",
+    "topic": "Learning theory",
+    "where": "Section 2, Open Questions 1–2, pp. 3–4",
+    "year": 2026
+  },
+  "source_versions": {
+    "alonprivpac": "2018-06-04",
+    "bunprivonline": "2020-03-01",
+    "ghaziprivproper": "2020-12-07",
+    "nissimpacdp": "2026-07"
+  },
+  "sources": {
+    "alonprivpac": {
+      "authors": [
+        "Noga Alon",
+        "Roi Livni",
+        "Maryanthe Malliaris",
+        "Shay Moran"
+      ],
+      "edition": "arXiv 1806.00949v1",
+      "pages": 18,
+      "sha256": "1f9c5576328731626c34654b18c299c914166431978197b184a7e275ee1787d8",
+      "title": "Private PAC learning implies finite Littlestone dimension",
+      "url": "https://arxiv.org/pdf/1806.00949v1",
+      "year": 2018
+    },
+    "bunprivonline": {
+      "authors": [
+        "Mark Bun",
+        "Roi Livni",
+        "Shay Moran"
+      ],
+      "edition": "arXiv 2003.00563v1",
+      "pages": 25,
+      "sha256": "db25a760a3108b8b3b1c2b679d2895b233343901667e9e300ffd01696e155709",
+      "title": "An Equivalence Between Private Classification and Online Prediction",
+      "url": "https://arxiv.org/pdf/2003.00563v1",
+      "year": 2020
+    },
+    "ghaziprivproper": {
+      "authors": [
+        "Badih Ghazi",
+        "Noah Golowich",
+        "Ravi Kumar",
+        "Pasin Manurangsi"
+      ],
+      "edition": "arXiv 2012.03893v1",
+      "pages": 40,
+      "sha256": "190f65b30e03e60f4259ed39b82f76bf4bd511d7216b8be49a67e28ebddadcf1",
+      "title": "Sample-efficient proper PAC learning with approximate differential privacy",
+      "url": "https://arxiv.org/pdf/2012.03893v1",
+      "year": 2020
+    },
+    "nissimpacdp": {
+      "authors": [
+        "Kobbi Nissim",
+        "Uri Stemmer",
+        "Eliad Tsfadia"
+      ],
+      "edition": "COLT 2026 · PMLR 336",
+      "pages": 7,
+      "sha256": "da24d2070b1757154ccb6ad8dc7efd6b2f107fd64b117bd6e852bbb2237a92b5",
+      "title": "Invited Open Problem: Does Differential Privacy Make PAC Learning Much Harder?",
+      "url": "https://raw.githubusercontent.com/mlresearch/v336/main/assets/nissim26a/nissim26a.pdf",
+      "year": 2026
+    }
+  }
+}
