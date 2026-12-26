@@ -1365,6 +1365,37 @@
   },
   {
     "authorship": "model-generated",
+    "checked_declarations": 166,
+    "claim": "The original deterministic rule has a finite expected time to permanent correct leadership and sufficient exploration. The tail decays exponentially, and all counts eventually grow at least linearly. The manuscript also determines when an added logarithmic challenger penalty restores a finite mean in the presence of inferior ties and gives a pairwise stopping test with a sharp second term.",
+    "comparison": "Lean proves the stated Gaussian exploration conclusion, a common bound over tie choices, an infinite-moment obstruction with equal inferior means and a finite tracking estimate. The full tie classification, stopping-time expansions, optimal quantiles and moderate deviations use further arguments in the manuscript.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local verification)"
+      ],
+      "model_design": [
+        "OpenAI (Codex and GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-26",
+    "directory": "solutions/FRL-347/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-347",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-347/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "e975cc7a6c05de06d6d591a57dd378d2b3c643da804b50a948f48efdd9d3b136",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "21cfe5c2e4a420e7f4815f5dff3b7105ce84908a0adf102a7736afd693750240",
+    "theorem": "TopTwo.first_delay",
+    "title": "Can deterministic Top Two explore every arm quickly enough without forced exploration?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Exponential exploration without forced pulls for distinct Gaussian means",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
     "checked_declarations": 7,
     "claim": "No. For every K >= 2, the consistent pointwise supremum error exponent on unit-variance Gaussian thresholding bandits is (1/2) min_i mu_i^2, whereas every consistent fixed-budget learner suffers a hypercube minimax ceiling of at most 2K / (K + 1)^2 < 1/2.",
     "comparison": "Lean checks the exact K-stream coupling, consistent upper bound, sequential certification family attaining (1/2) min_i mu_i^2, hypercube Bayes lower bound, minimax ceiling 2K / (K + 1)^2, and main disproof.",

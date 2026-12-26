@@ -4,7 +4,7 @@
 
 Edition 2026.36 · Reviewed 26 Dec 2026
 
-The 841 questions come from the reinforcement learning literature. **694** have no listed answer, **136** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 841 questions come from the reinforcement learning literature. **693** have no listed answer, **137** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -834,6 +834,12 @@ For unit-variance Gaussian arms the manuscript gives a fixed-confidence bound wi
 
 [One-pager](solutions/FRL-836/v1/summary.md) · [Paper](solutions/FRL-836/v1/manuscript.md) · [Lean](solutions/FRL-836/v1/lean/Solution.lean) · [Prior work](solutions/FRL-836/v1/review/literature.md)
 
+[**FRL-347 · Can deterministic Top Two explore every arm quickly enough without forced exploration?**](solutions/FRL-347/v1/) · Exponential exploration without forced pulls for distinct Gaussian means
+
+The original deterministic rule has a finite expected time to permanent correct leadership and sufficient exploration. The tail decays exponentially, and all counts eventually grow at least linearly. The manuscript also determines when an added logarithmic challenger penalty restores a finite mean in the presence of inferior ties and gives a pairwise stopping test with a sharp second term.
+
+[One-pager](solutions/FRL-347/v1/summary.md) · [Paper](solutions/FRL-347/v1/manuscript.md) · [Lean](solutions/FRL-347/v1/lean/Solution.lean) · [Prior work](solutions/FRL-347/v1/review/literature.md)
+
 ## Published elsewhere
 
 The authors below published these results independently. Their entries record the literature.
@@ -1200,7 +1206,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-344](questions/FRL-344/v1/) | [Can independent symmetric noise reproduce two-arm Tsallis exploration?](questions/FRL-344/v1/) | Exploration | [Lean submission](solutions/FRL-344/v1/) |
 | [FRL-345](questions/FRL-345/v1/) | [Can Tsallis-INF tolerate a fixed fraction of corrupted losses?](questions/FRL-345/v1/) | Exploration | Open question |
 | [FRL-346](questions/FRL-346/v1/) | [Does an oblivious adversary force optimal-order regret in bandits with expert advice?](questions/FRL-346/v1/) | Learning theory | Conjecture |
-| [FRL-347](questions/FRL-347/v1/) | [Can deterministic Top Two explore every arm quickly enough without forced exploration?](questions/FRL-347/v1/) | Exploration | Open question |
+| [FRL-347](questions/FRL-347/v1/) | [Can deterministic Top Two explore every arm quickly enough without forced exploration?](questions/FRL-347/v1/) | Exploration | [Lean submission](solutions/FRL-347/v1/) |
 | [FRL-348](questions/FRL-348/v1/) | [Can one fixed-budget learner attain the best error exponent on every thresholding instance?](questions/FRL-348/v1/) | Exploration | [Lean submission](solutions/FRL-348/v1/) |
 | [FRL-349](questions/FRL-349/v1/) | [Does uniform top-two sampling attain at least half the optimal best-set rate?](questions/FRL-349/v1/) | Exploration | Conjecture |
 | [FRL-350](questions/FRL-350/v1/) | [Can information-directed top-two sampling attain the optimal best-set sample rate?](questions/FRL-350/v1/) | Exploration | Open question |

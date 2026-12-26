@@ -1,0 +1,76 @@
+{
+  "articles": {
+    "exercise.md": "7c931ca795035f680637ab69510ea07662c58a05fa6410b4163ede9434311bd5",
+    "manuscript.md": "7d40c809f4a45e15b13db261eda4d92add5070e3121931567c6c96d504f70691",
+    "review/literature.md": "011f80b3368210bbf4f7c54bf0aca449e178b55697fd84ca21cb57f90ab82425",
+    "review/scope.md": "61f127c08cd5faa593fa323a123745bba6bf3dc252a3a0dc3e34ad7492eda7ac",
+    "summary.md": "405a493ed7349c0f70aa7986ad8e959b1ae85f501eb8208a114f75de1b683793"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "atwofluid",
+      "sha256": "e711fdb07ae1da0180b0d5ce4ef3799473c1a3175da3d6693da00acb4939a855"
+    },
+    {
+      "paper": "chenboldfull",
+      "sha256": "c97902de8eca0389d09796d9a2fcad78cb358ca0d06159b9e0da06b43403e90e"
+    },
+    {
+      "paper": "jourdantopthesis",
+      "sha256": "c079059152aa7ad0faa45cd152ff06b909d0f35f97046905f3778831023a70e4"
+    }
+  ],
+  "coverage": "Model-generated research. Lean proves the stated Gaussian exploration conclusion, a common bound over tie choices, an infinite-moment obstruction with equal inferior means and a finite tracking estimate. The full tie classification, stopping-time expansions, optimal quantiles and moderate deviations use further arguments in the manuscript. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "6650654f893713f5e84a006651a6e257c4e4b67f5d59e981fd2663dfdc7d4e56",
+      "source_sha256": "21cfe5c2e4a420e7f4815f5dff3b7105ce84908a0adf102a7736afd693750240"
+    },
+    "inputs": [
+      "21cfe5c2e4a420e7f4815f5dff3b7105ce84908a0adf102a7736afd693750240"
+    ],
+    "released_source_sha256": "21cfe5c2e4a420e7f4815f5dff3b7105ce84908a0adf102a7736afd693750240"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-347",
+  "question_source_pdf_sha256": "c079059152aa7ad0faa45cd152ff06b909d0f35f97046905f3778831023a70e4",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Two independent referees checked the six results against the frozen rule. The checks included the transient under ties, the likelihood calculation with an unknown common mean and the use of recent noise at a random stopping time. The result on moderate deviations with ties permits an initial batch. The exploration result uses the original initialization."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 166 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}
