@@ -3876,6 +3876,37 @@
   },
   {
     "authorship": "model-generated",
+    "checked_declarations": 54,
+    "claim": "With a learned TD critic, a second PPO-Clip epoch can drive a two-action softmax policy to the strictly worse action almost surely. The binary family has an exact worst-case threshold for a zero liminf value gap. In layered tabular problems, an iterated logarithm test controls global convergence. Small effective steps give an inverse-square-root stationarity and critic tracking rate at fixed batch size.",
+    "comparison": "Lean checks the limiting drift reversal, exploration and critic clocks, conditional row selection, stopped-process bounds, and inequalities for the rate. The manuscript derives the stochastic hypotheses from sampled updates. The constant-step threshold concerns a binary family with frozen advantages. It permits oscillation. The finite-time proof uses steps small enough to keep clipping inactive.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local verification)"
+      ],
+      "model_design": [
+        "OpenAI (Codex and GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-26",
+    "directory": "solutions/FRL-825/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-825",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-825/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "e71ed24ef44b432cab499ae343cb02142d3fba166285e611ed7170b470b81365",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "3b909d93464c4c7b74c8b67b23e837ee1dafff6044da746678e0629c0ed12b1c",
+    "theorem": "ClosedLoop.reversal_iff",
+    "title": "Does standard unregularized multi-epoch PPO-Clip with TD-bootstrapped critics and no explicit KL trust region converge globally, and what is its sharp closed-loop stability boundary?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Convergence criteria and counterexamples",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
     "checked_declarations": 12,
     "claim": "A clipped projected Bellman iteration can cycle even with a unique fixed point. Fixed-behavior linear evaluation admits exact stability tests for two target-network models. General control with changing behavior remains open.",
     "comparison": "Lean checks the algebraic witnesses and conditional inequalities. The manuscript proves the stability criteria and the sampled convergence and nonconvergence results under specified schedules.",

@@ -1,0 +1,84 @@
+{
+  "articles": {
+    "exercise.md": "7e7136362ca92b561041943f4d976c667b761bf84b7e5c1791c894b3b93dd0c2",
+    "manuscript.md": "c8582ae250fb3cde599767d67818e6dae368bf8ec46ce2fa28b3e5727cbccde2",
+    "review/literature.md": "01166cf3e37ae379db776cf32d6efe3f63f4b48537f47abf651ba46ad543452e",
+    "review/scope.md": "306ac7efc7dd4ad0a70fb233eefb50cfb38f30dcc1456a4db37529f359948d9d",
+    "summary.md": "038bca5e6c67dcfbd73b6a025ad934e2201d34a4b40fd0768f127370fff7ed29"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "closedloopclip",
+      "sha256": "724bf511b00a1bf481f7caac28c80efa4554e1a7e0a336b47efbcdd91781c8a3"
+    },
+    {
+      "paper": "exactpporegular",
+      "sha256": "8477502e12383e4a4c33029f59c44a599fd31aa6140ddca0bb71fd3f906cc6ab"
+    },
+    {
+      "paper": "lascufrppo",
+      "sha256": "8b24632d87b61a984a31465c4504a5a38f9616a72f6a5a5a97c79c8e76e2ab3b"
+    },
+    {
+      "paper": "neuralppoclip",
+      "sha256": "e22ba15db27994afba139bdfd69d11b1fd3d771ddf5b07b4c2549b6241ca90be"
+    },
+    {
+      "paper": "pposampleascent",
+      "sha256": "2bc1206cfbc6269e1936e5e78222e20ee1bf3c439ad2f9ed32686446bbba2c67"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the limiting drift reversal, exploration and critic clocks, conditional row selection, stopped-process bounds, and inequalities for the rate. The manuscript derives the stochastic hypotheses from sampled updates. The constant-step threshold concerns a binary family with frozen advantages. It permits oscillation. The finite-time proof uses steps small enough to keep clipping inactive. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "5beea39e39b81491c77db41c487888318824b5312508f980e626d4be5c91eb9d",
+      "source_sha256": "3b909d93464c4c7b74c8b67b23e837ee1dafff6044da746678e0629c0ed12b1c"
+    },
+    "inputs": [
+      "3b909d93464c4c7b74c8b67b23e837ee1dafff6044da746678e0629c0ed12b1c"
+    ],
+    "released_source_sha256": "3b909d93464c4c7b74c8b67b23e837ee1dafff6044da746678e0629c0ed12b1c"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-825",
+  "question_source_pdf_sha256": "2bc1206cfbc6269e1936e5e78222e20ee1bf3c439ad2f9ed32686446bbba2c67",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The two referees tested the clipping equality cases, zero drift, history dependence and the slow-critic chain. The second also checked 135 single-rare observation patterns and 4,000 trace identities. The independent final review distinguishes earlier expected movement away from optimality from the present almost-sure limit."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 54 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

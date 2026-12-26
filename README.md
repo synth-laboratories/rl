@@ -4,7 +4,7 @@
 
 Edition 2026.36 · Reviewed 26 Dec 2026
 
-The 841 questions come from the reinforcement learning literature. **701** have no listed answer, **129** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 841 questions come from the reinforcement learning literature. **700** have no listed answer, **130** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -791,6 +791,12 @@ Waiting for returns to observed states yields an online off-policy TD learner wi
 With a unique optimal policy, exact laws and unclipped categorical updates converge under the stated sampling conditions. Clipped C51 and sampled quantile regression can cycle almost surely in three states despite strict true action gaps. The limiting action gaps trace a six-sided polygon. A separate theorem gives point convergence for sampled policy evaluation.
 
 [One-pager](solutions/FRL-618/v1/summary.md) · [Paper](solutions/FRL-618/v1/manuscript.md) · [Lean](solutions/FRL-618/v1/lean/Solution.lean) · [Prior work](solutions/FRL-618/v1/review/literature.md)
+
+[**FRL-825 · Does standard unregularized multi-epoch PPO-Clip with TD-bootstrapped critics and no explicit KL trust region converge globally, and what is its sharp closed-loop stability boundary?**](solutions/FRL-825/v1/) · Convergence criteria and counterexamples
+
+With a learned TD critic, a second PPO-Clip epoch can drive a two-action softmax policy to the strictly worse action almost surely. The binary family has an exact worst-case threshold for a zero liminf value gap. In layered tabular problems, an iterated logarithm test controls global convergence. Small effective steps give an inverse-square-root stationarity and critic tracking rate at fixed batch size.
+
+[One-pager](solutions/FRL-825/v1/summary.md) · [Paper](solutions/FRL-825/v1/manuscript.md) · [Lean](solutions/FRL-825/v1/lean/Solution.lean) · [Prior work](solutions/FRL-825/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -1636,7 +1642,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-822](questions/FRL-822/v1/) | [Can computationally tractable parametric Policy Mirror Descent overcome contextual coupling for deterministic and implicit generative (diffusion) policies?](questions/FRL-822/v1/) | Optimization | Open question |
 | [FRL-823](questions/FRL-823/v1/) | [Does single-timescale Actor-Critic admit an explicit O(μ^(−1)/√t) discrete-time Lyapunov function, and can first-order single-loop PG achieve Õ(ε^(−2)) global sample complexity without uniform Fisher non-degeneracy?](questions/FRL-823/v1/) | Optimization | Conjecture |
 | [FRL-824](questions/FRL-824/v1/) | [Does online actor–critic coupling induce a persistent finite-width bias across NTK-to-mean-field scalings β in (1/2, 1], and what are the optimal layerwise scalings for deep neural Actor-Critic?](questions/FRL-824/v1/) | Optimization | Conjecture |
-| [FRL-825](questions/FRL-825/v1/) | [Does standard unregularized multi-epoch PPO-Clip with TD-bootstrapped critics and no explicit KL trust region converge globally, and what is its sharp closed-loop stability boundary?](questions/FRL-825/v1/) | Optimization | Open question |
+| [FRL-825](questions/FRL-825/v1/) | [Does standard unregularized multi-epoch PPO-Clip with TD-bootstrapped critics and no explicit KL trust region converge globally, and what is its sharp closed-loop stability boundary?](questions/FRL-825/v1/) | Optimization | [Lean submission](solutions/FRL-825/v1/) |
 | [FRL-826](questions/FRL-826/v1/) | [What is the minimax horizon–group-size–staleness frontier for synchronous and asynchronous GRPO under trajectory versus token importance correction and finite-G normalization bias?](questions/FRL-826/v1/) | Optimization | Open question |
 | [FRL-827](questions/FRL-827/v1/) | [What first-principles theory governs the entropy–performance law, optimal entropy trajectory, and pass-at-1 versus pass-at-k inversion and support-expansion frontier in RLVR?](questions/FRL-827/v1/) | Exploration | Open question |
 | [FRL-828](questions/FRL-828/v1/) | [When do target networks alone (η = 0) overcome the deadly triad, is the truncated projected Bellman fixed point unique, and can finite-sample DQN converge without Bellman completeness?](questions/FRL-828/v1/) | Optimization | [Lean submission](solutions/FRL-828/v1/) |
