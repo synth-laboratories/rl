@@ -4,7 +4,7 @@
 
 Edition 2026.36 · Reviewed 26 Dec 2026
 
-The 841 questions come from the reinforcement learning literature. **692** have no listed answer, **138** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 841 questions come from the reinforcement learning literature. **691** have no listed answer, **139** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -846,6 +846,12 @@ Use an equal pilot, shorten one arm according to the second-largest pilot count,
 
 [One-pager](solutions/FRL-314/v1/summary.md) · [Paper](solutions/FRL-314/v1/manuscript.md) · [Lean](solutions/FRL-314/v1/lean/Solution.lean) · [Prior work](solutions/FRL-314/v1/review/literature.md)
 
+[**FRL-050 · Can a learner find a best arm without losing a logarithm?**](solutions/FRL-050/v1/) · Adapting to an unknown gap costs a logarithm even when a quarter of the arms are optimal
+
+Three Bernoulli means suffice. The learner must spread its error exponent over possible gap scales. Some scale loses a full logarithm in the budget, even if the fraction of optimal arms is known. A tournament and a noisy vote attain the matching rate using only the budget.
+
+[One-pager](solutions/FRL-050/v1/summary.md) · [Paper](solutions/FRL-050/v1/manuscript.md) · [Lean](solutions/FRL-050/v1/lean/Solution.lean) · [Prior work](solutions/FRL-050/v1/review/literature.md)
+
 ## Published elsewhere
 
 The authors below published these results independently. Their entries record the literature.
@@ -915,7 +921,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-047](questions/FRL-047/v1/) | [Can policy iteration visit all 27 policies?](questions/FRL-047/v1/) | Optimization | Open question |
 | [FRL-048](questions/FRL-048/v1/) | [How fast does more memory help distinguish two coins?](questions/FRL-048/v1/) | Partial observability | Open question |
 | [FRL-049](questions/FRL-049/v1/) | [When does softmax policy gradient find the best action?](questions/FRL-049/v1/) | Optimization | Open question |
-| [FRL-050](questions/FRL-050/v1/) | [Can a learner find a best arm without losing a logarithm?](questions/FRL-050/v1/) | Exploration | Open question |
+| [FRL-050](questions/FRL-050/v1/) | [Can a learner find a best arm without losing a logarithm?](questions/FRL-050/v1/) | Exploration | [Lean submission](solutions/FRL-050/v1/) |
 | [FRL-051](questions/FRL-051/v1/) | [Can we learn an expert’s rewards efficiently despite random transitions?](questions/FRL-051/v1/) | Imitation learning | [Lean submission](solutions/FRL-051/v1/) |
 | [FRL-052](questions/FRL-052/v1/) | [Can offline learning achieve a cubic horizon cost with linear features?](questions/FRL-052/v1/) | Learning theory | [Lean submission](solutions/FRL-052/v1/) |
 | [FRL-053](questions/FRL-053/v1/) | [How does the length of a preview change the cost of learning?](questions/FRL-053/v1/) | Exploration | Open question |
