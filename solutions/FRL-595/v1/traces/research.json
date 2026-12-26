@@ -1,0 +1,76 @@
+{
+  "articles": {
+    "exercise.md": "ce806ede7c963d6f4c7b35d952107d9f50ce7f75b57f71e3d4652757909bbcd0",
+    "manuscript.md": "a526068cceefa47c52d3b789c113ec7b4a1f4b2f688d0a167d09835a1b1bb068",
+    "review/literature.md": "68ac720596c6a925bf03a22e081c5bd4070cc3fd90f7f4ee3322b6bdc972887e",
+    "review/scope.md": "658a3b84c368ec879ddc052002e8f604cac165f1a17ea3125cb0df606c063de7",
+    "summary.md": "fec4aac128ae390415de5323522d55305b02b4359c42adae566808cab1aa4cb2"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "kolteroffpolicy",
+      "sha256": "358192f166d43609db980e27a53229b276a7775a91645fab12e4b3b767459139"
+    },
+    {
+      "paper": "suttonemphatic",
+      "sha256": "1fc651efafdb625ba59812a18c6a5cc8e93bc6e0f60925fd17f912ac202571b2"
+    },
+    {
+      "paper": "yuemphatic",
+      "sha256": "44969411261db436365c60d8f865747dc741db510c7743b5a73f019c9d90e716"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the projected solution and approximation bound, finite sampling identities, estimates for averaging and the raw clock, and the coupled risk inequality. The manuscript connects these results through the Markov and martingale arguments and constructs the heavy-tailed law. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "70f68cd526cbf2b0261490be40a8e13fdf1d5f926681aa46d16a33efa91aafa5",
+      "source_sha256": "85490a41ade1b3e2350051ac1804ce8a7cc3450ed60cfdd82172efe8b885a83d"
+    },
+    "inputs": [
+      "85490a41ade1b3e2350051ac1804ce8a7cc3450ed60cfdd82172efe8b885a83d"
+    ],
+    "released_source_sha256": "85490a41ade1b3e2350051ac1804ce8a7cc3450ed60cfdd82172efe8b885a83d"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-595",
+  "question_source_pdf_sha256": "1fc651efafdb625ba59812a18c6a5cc8e93bc6e0f60925fd17f912ac202571b2",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The independent review tested the sampling law, online storage, original stream clock and random waiting times. The final argument separates finite conditional second moments from arbitrary finite means and includes a single-law impossibility in the latter case."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 20 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

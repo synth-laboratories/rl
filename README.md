@@ -4,7 +4,7 @@
 
 Edition 2026.36 · Reviewed 26 Dec 2026
 
-The 841 questions come from the reinforcement learning literature. **703** have no listed answer, **127** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 841 questions come from the reinforcement learning literature. **701** have no listed answer, **129** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -780,6 +780,18 @@ The best asymptotic loss at precommitted streaming least-squares queries costs a
 
 [One-pager](solutions/FRL-834/v1/summary.md) · [Paper](solutions/FRL-834/v1/manuscript.md) · [Lean](solutions/FRL-834/v1/lean/Solution.lean) · [Prior work](solutions/FRL-834/v1/review/literature.md)
 
+[**FRL-595 · Can an online linear off-policy TD method achieve bounded approximation error with finite variance?**](solutions/FRL-595/v1/) · Resolution by reward class
+
+Waiting for returns to observed states yields an online off-policy TD learner with linear work and storage, a feature-independent approximation factor and mean-square error of order 1/t in the original stream. The guarantee uses finite conditional reward second moments. With arbitrary finite-mean rewards a single-law obstruction defeats the rate.
+
+[One-pager](solutions/FRL-595/v1/summary.md) · [Paper](solutions/FRL-595/v1/manuscript.md) · [Lean](solutions/FRL-595/v1/lean/Solution.lean) · [Prior work](solutions/FRL-595/v1/review/literature.md)
+
+[**FRL-618 · Do unregularized exact, categorical, or quantile distributional Q-learning converge in tabular control?**](solutions/FRL-618/v1/) · Convergence criteria and counterexamples
+
+With a unique optimal policy, exact laws and unclipped categorical updates converge under the stated sampling conditions. Clipped C51 and sampled quantile regression can cycle almost surely in three states despite strict true action gaps. The limiting action gaps trace a six-sided polygon. A separate theorem gives point convergence for sampled policy evaluation.
+
+[One-pager](solutions/FRL-618/v1/summary.md) · [Paper](solutions/FRL-618/v1/manuscript.md) · [Lean](solutions/FRL-618/v1/lean/Solution.lean) · [Prior work](solutions/FRL-618/v1/review/literature.md)
+
 ## Published elsewhere
 
 The authors below published these results independently. Their entries record the literature.
@@ -1394,7 +1406,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-592](questions/FRL-592/v1/) | [Can adaptive preference queries make the confidence cost depend on shortlist size?](questions/FRL-592/v1/) | Learning theory | [Lean submission](solutions/FRL-592/v1/) |
 | [FRL-593](questions/FRL-593/v1/) | [Can the log K screening factor be removed against an adaptive opponent?](questions/FRL-593/v1/) | Exploration | [Lean submission](solutions/FRL-593/v1/) |
 | [FRL-594](questions/FRL-594/v1/) | [Can REINFORCE with an exploration bonus learn from episode totals in polynomially many episodes?](questions/FRL-594/v1/) | Learning theory | [Lean submission](solutions/FRL-594/v1/) |
-| [FRL-595](questions/FRL-595/v1/) | [Can an online linear off-policy TD method achieve bounded approximation error with finite variance?](questions/FRL-595/v1/) | Optimization | Open question |
+| [FRL-595](questions/FRL-595/v1/) | [Can an online linear off-policy TD method achieve bounded approximation error with finite variance?](questions/FRL-595/v1/) | Optimization | [Lean submission](solutions/FRL-595/v1/) |
 | [FRL-596](questions/FRL-596/v1/) | [Does every finite three-player stochastic game with two non-absorbing states admit a uniform equilibrium?](questions/FRL-596/v1/) | Planning | Open question |
 | [FRL-597](questions/FRL-597/v1/) | [What is the exact minimax exponent of sequential binary calibration?](questions/FRL-597/v1/) | Learning theory | Open question |
 | [FRL-598](questions/FRL-598/v1/) | [Is there a strongly polynomial-time algorithm for discounted MDPs with a variable discount factor?](questions/FRL-598/v1/) | Optimization | Open question |
@@ -1417,7 +1429,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-615](questions/FRL-615/v1/) | [Can a polynomial-time algorithm achieve √K regret in adversarial linear MDPs with unknown transitions and bandit feedback?](questions/FRL-615/v1/) | Exploration | Open question |
 | [FRL-616](questions/FRL-616/v1/) | [Can online self-play learn a Markovian Nash equilibrium in zero-sum Markov games with Õ(H³ S (A+B)/ε²) episodes?](questions/FRL-616/v1/) | Exploration | Open question |
 | [FRL-617](questions/FRL-617/v1/) | [Can an oracle-efficient offline RL algorithm achieve the O(N^(−1/2)) rate under Bellman-consistent pessimism?](questions/FRL-617/v1/) | Learning theory | Open question |
-| [FRL-618](questions/FRL-618/v1/) | [Do unregularized exact, categorical, or quantile distributional Q-learning converge in tabular control?](questions/FRL-618/v1/) | Optimization | Open question |
+| [FRL-618](questions/FRL-618/v1/) | [Do unregularized exact, categorical, or quantile distributional Q-learning converge in tabular control?](questions/FRL-618/v1/) | Optimization | [Lean submission](solutions/FRL-618/v1/) |
 | [FRL-619](questions/FRL-619/v1/) | [Can streaming asynchronous Markovian Q-learning match the instance-optimal local minimax l_∞ rate?](questions/FRL-619/v1/) | Optimization | Open question |
 | [FRL-620](questions/FRL-620/v1/) | [Does direct policy gradient converge globally on the noisy dynamic output-feedback LQG landscape?](questions/FRL-620/v1/) | Optimization | Open question |
 | [FRL-621](questions/FRL-621/v1/) | [Can online kernel-based reinforcement learning achieve order-optimal regret across all Matérn smoothness regimes?](questions/FRL-621/v1/) | Exploration | Open question |

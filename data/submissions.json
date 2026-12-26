@@ -3473,6 +3473,68 @@
   },
   {
     "authorship": "model-generated",
+    "checked_declarations": 20,
+    "claim": "Waiting for returns to observed states yields an online off-policy TD learner with linear work and storage, a feature-independent approximation factor and mean-square error of order 1/t in the original stream. The guarantee uses finite conditional reward second moments. With arbitrary finite-mean rewards a single-law obstruction defeats the rate.",
+    "comparison": "Lean checks the projected solution and approximation bound, finite sampling identities, estimates for averaging and the raw clock, and the coupled risk inequality. The manuscript connects these results through the Markov and martingale arguments and constructs the heavy-tailed law.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local verification)"
+      ],
+      "model_design": [
+        "OpenAI (Codex and GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-26",
+    "directory": "solutions/FRL-595/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-595",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-595/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "2d110934963792555d796e941d57bc9cdf3c6b2a57b54e4258cf43bc2c52e2b0",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "85490a41ade1b3e2350051ac1804ce8a7cc3450ed60cfdd82172efe8b885a83d",
+    "theorem": "StreamingTD.universal_approximation",
+    "title": "Can an online linear off-policy TD method achieve bounded approximation error with finite variance?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Resolution by reward class",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 54,
+    "claim": "With a unique optimal policy, exact laws and unclipped categorical updates converge under the stated sampling conditions. Clipped C51 and sampled quantile regression can cycle almost surely in three states despite strict true action gaps. The limiting action gaps trace a six-sided polygon. A separate theorem gives point convergence for sampled policy evaluation.",
+    "comparison": "Lean checks the population categorical and quantile counterexamples, pathwise convergence and obstruction results, and the switching-time calculation. The sampling, escape and scaling arguments are in the manuscript. Law averaging, location averaging and loss gradients have distinct guarantees. The results concern tabular updates.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local verification)"
+      ],
+      "model_design": [
+        "OpenAI (Codex and GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-26",
+    "directory": "solutions/FRL-618/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-618",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-618/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "8fc335c9bde86242ee55b84e6ebea7ca454c451e294a7acbd60220cbdcc41823",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "9efecef9b737f6e57580da04608abb6443646ee60d549f3e9dcf13f8f88bc71c",
+    "theorem": "HardControl.clipped_control",
+    "title": "Do unregularized exact, categorical, or quantile distributional Q-learning converge in tabular control?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Convergence criteria and counterexamples",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
     "checked_declarations": 34,
     "claim": "Two minimax-debiased one-step latent objectives (MLE-DF and DVL-Bellman) break both self-predictive collapse and open-loop compounding simultaneously to achieve polynomial offline sample complexity under state-action coverage C_sa(pi) with zero observation decoder, paired with verifiable model-side coverage C_M(pi) and Lipschitz value smoothness L_M (while a sharp counterexample refutes rescuing open-loop reward prediction via C_M and 1-Lipschitz V_M alone).",
     "comparison": "Lean checks the 34 structural, information-theoretic, population-debiasing, latent-simulation, Hellinger-variance, coverage change-of-measure, dual-coverage, Kantorovich-Rubinstein, and parametric counterexample theorems; i.i.d. finite-sample concentration and variance-telescoping sharpening are proved in the manuscript.",

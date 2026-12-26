@@ -1,0 +1,76 @@
+{
+  "articles": {
+    "exercise.md": "28248091113c20ba00a2fa2ac64c0f592aa9c720a6d3fbcf8f7e9a44ca27de9d",
+    "manuscript.md": "341e2b49e22a3581c2705aa7834ad07a657a6855608309f13f2cceb37c767dc7",
+    "review/literature.md": "38febbf5ff21195c77a4daaeb9c8ac8bedf14714339a1e86af49c50cf6db8653",
+    "review/scope.md": "b616be30cb28b50d789557d5aa637057280c8f295226b8ac73ff32feed48a3b3",
+    "summary.md": "518d3f5f87b5dada2e0925721ff780f465037ad821d722d8c1fbb82c13abc78f"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "bellemarec",
+      "sha256": "a176a82385802ed7c7073eb9634fe01741da5789bd58063f8274033524e48524"
+    },
+    {
+      "paper": "dabneyqrdqn",
+      "sha256": "f848937967d6f353c48e278d62636353136467c876980bf0551179d2d63917bd"
+    },
+    {
+      "paper": "rowlandc",
+      "sha256": "a2b01c3263c1203a4067d202c1a63f3d67ca5408c80ab0309742e932f7f0da9c"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the population categorical and quantile counterexamples, pathwise convergence and obstruction results, and the switching-time calculation. The sampling, escape and scaling arguments are in the manuscript. Law averaging, location averaging and loss gradients have distinct guarantees. The results concern tabular updates. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "4506b7a9f45c92a324385d98fc466de796184708e185921e0f58954629453a10",
+      "source_sha256": "9efecef9b737f6e57580da04608abb6443646ee60d549f3e9dcf13f8f88bc71c"
+    },
+    "inputs": [
+      "9efecef9b737f6e57580da04608abb6443646ee60d549f3e9dcf13f8f88bc71c"
+    ],
+    "released_source_sha256": "9efecef9b737f6e57580da04608abb6443646ee60d549f3e9dcf13f8f88bc71c"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-618",
+  "question_source_pdf_sha256": "a176a82385802ed7c7073eb9634fe01741da5789bd58063f8274033524e48524",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The first referee independently tested the clipped asynchronous cycle and the Huber score margins. The second checked the escape proof, the point-convergence theorem and the effect of update order with a single action per state. The final statement distinguishes an initial tie pattern from a strictly mixed vector."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 54 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}
