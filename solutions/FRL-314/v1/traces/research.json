@@ -1,0 +1,80 @@
+{
+  "articles": {
+    "exercise.md": "fa6d54930954d701542ad00e947601390bcab24fd74cb649daad390da3f34442",
+    "manuscript.md": "57dda5840550d3582cb9b723fb6dc8d34f96348f440cd2762a6c2bdcbd4d19cf",
+    "review/literature.md": "8bdd9ae8ececf37e289ebef72057382775a785590078b1858cc2033d342193ac",
+    "review/scope.md": "03b32a13340562af1803ec7d7ea1c0b8e0e5d92090623a47cd78ed6a318a3ec4",
+    "summary.md": "0558e64316fc0cbafca363e5a5b21355ba5dab8e545cd4854dc3d04f3e012346"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "imbensdominance",
+      "sha256": "5895a2db8a684f597d6bd420a610a0bcd879c8acdabb2beb52f22d19f00cb7e4"
+    },
+    {
+      "paper": "liwantracking",
+      "sha256": "e1628a19c1a73735191ebfecdff6102bdc43b39138ac8261724951fb74cb07b5"
+    },
+    {
+      "paper": "pengwudominance",
+      "sha256": "1971af6c0a7e1085307acbac631049799f6a534ce86e70953f1de4d82cc6b09c"
+    },
+    {
+      "paper": "wanguniform",
+      "sha256": "1184d348d9d666307b466deab58ff1146bc3af98371ca7df5b9910a2b8a26d7d"
+    }
+  ],
+  "coverage": "Model-generated research. Lean proves strict improvement, the compact-interval guarantee and the Bernoulli price with a randomized rule represented by its probabilities on observed prefixes. The comparison concerns asymptotic exponents. A particular finite budget can favor equal allocation. The manuscript proves the allocation-menu threshold and the general exponential-family results. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "8d717168a1042c80bb0602f4cd4966443237bb6b362a23f56218f1b553d75268",
+      "source_sha256": "f45152dcee5f4b8e53c33a1f1b16d1826574a94a6a4dc410b394cb56abafec60"
+    },
+    "inputs": [
+      "f45152dcee5f4b8e53c33a1f1b16d1826574a94a6a4dc410b394cb56abafec60"
+    ],
+    "released_source_sha256": "f45152dcee5f4b8e53c33a1f1b16d1826574a94a6a4dc410b394cb56abafec60"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-314",
+  "question_source_pdf_sha256": "1184d348d9d666307b466deab58ff1146bc3af98371ca7df5b9910a2b8a26d7d",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent checks compared the two-batch experiment with fixed-prefix calculations, including tied pilots and zero transfers. The proof keeps the hard instance fixed on a subsequence. The sharp compact coefficient refers to the exponential bound and does not assert optimality among sampling rules."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 154 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

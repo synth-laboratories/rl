@@ -4,7 +4,7 @@
 
 Edition 2026.36 · Reviewed 26 Dec 2026
 
-The 841 questions come from the reinforcement learning literature. **693** have no listed answer, **137** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 841 questions come from the reinforcement learning literature. **692** have no listed answer, **138** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -840,6 +840,12 @@ Version 1 proved nonexistence and a sharp upper bound on simultaneous performanc
 
 [One-pager](solutions/FRL-348/v2/summary.md) · [Paper](solutions/FRL-348/v2/manuscript.md) · [Lean](solutions/FRL-348/v2/lean/Solution.lean) · [Prior work](solutions/FRL-348/v2/review/literature.md)
 
+[**FRL-314 · Can adaptive sampling universally beat equal allocation with three or more Bernoulli arms?**](solutions/FRL-314/v1/) · Two batches beat equal allocation on every Bernoulli instance with at least three arms
+
+Use an equal pilot, shorten one arm according to the second-largest pilot count, then compare all empirical means. The error exponent strictly improves at every unique-best instance. On [δ, 1−δ] the relative improvement is at least δ/[8(K−1)]. No positive percentage holds over the full open interval. The worst-case price against an oracle that chooses static weights is exactly K.
+
+[One-pager](solutions/FRL-314/v1/summary.md) · [Paper](solutions/FRL-314/v1/manuscript.md) · [Lean](solutions/FRL-314/v1/lean/Solution.lean) · [Prior work](solutions/FRL-314/v1/review/literature.md)
+
 ## Published elsewhere
 
 The authors below published these results independently. Their entries record the literature.
@@ -1173,7 +1179,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-311](questions/FRL-311/v1/) | [Can a one-pass learner identify the best arm at the instance-sensitive sample rate?](questions/FRL-311/v1/) | Exploration | Open question |
 | [FRL-312](questions/FRL-312/v1/) | [Can a one-pass bandit keep just one past arm and attain optimal expected regret?](questions/FRL-312/v1/) | Exploration | Open question |
 | [FRL-313](questions/FRL-313/v1/) | [Can a learner eliminate a few actions with optimal cumulative regret?](questions/FRL-313/v1/) | Exploration | Conjecture |
-| [FRL-314](questions/FRL-314/v1/) | [Can adaptive sampling universally beat equal allocation with three or more Bernoulli arms?](questions/FRL-314/v1/) | Exploration | Open question |
+| [FRL-314](questions/FRL-314/v1/) | [Can adaptive sampling universally beat equal allocation with three or more Bernoulli arms?](questions/FRL-314/v1/) | Exploration | [Lean submission](solutions/FRL-314/v1/) |
 | [FRL-315](questions/FRL-315/v1/) | [Can a fixed-budget best-arm learner match its optimal rate uniformly across instances?](questions/FRL-315/v1/) | Exploration | Open question |
 | [FRL-316](questions/FRL-316/v2/) | [Does the original LUCB1 stopping time have an exponential tail?](questions/FRL-316/v2/) | Exploration | [Lean submission](solutions/FRL-316/v1/) |
 | [FRL-317](questions/FRL-317/v1/) | [Can comparing ordinary sample means match the local optimal error exponent?](questions/FRL-317/v1/) | Exploration | [Lean submission](solutions/FRL-317/v1/) |
