@@ -4121,5 +4121,36 @@
     "trace_coverage": "Stage records with redactions",
     "verdict": "Sharp quadratic query bounds",
     "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 110,
+    "claim": "For every horizon and list of gaps, including ties, a binomial calculation determines the minimax pseudo-regret up to universal factors when action losses are independent. Three noisy selection rules attain this rate after Bernoulli conversion. With a unique best action, a simpler horizon-free formula also covers dependence within each round. Two actions and two records expose a privacy calibration error.",
+    "comparison": "Cesari and Colomboni already settle the worst-case minimum-gap rate. The manuscript treats each gap profile separately, proves the full-block Laplace bound and tests the proposed uniformity of mistakes. Lean checks the row swap, binomial comparison, block costs, privacy ratios and conditional winner estimates. The passage to stochastic regret, including the concentration and lower-bound arguments, is completed in prose.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local verification)"
+      ],
+      "model_design": [
+        "OpenAI (Codex and GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-26",
+    "directory": "solutions/FRL-835/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-835",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-835/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "da30f780b8d8466f46e30320b2086003a9f715f324faea654796de57ef0e5ec0",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "cddc63900f7786c12dd05953daa84aab615ad80705dbf1255bb0b3501f774bb3",
+    "theorem": "PrivateExperts.transported_winner",
+    "title": "What is the optimal gap-dependent pseudo-regret for stochastic decision-theoretic online learning under pure ε-differential privacy?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Sharp rates across private expert gap profiles",
+    "version": 1
   }
 ]

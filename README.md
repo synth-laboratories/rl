@@ -4,7 +4,7 @@
 
 Edition 2026.36 · Reviewed 26 Dec 2026
 
-The 841 questions come from the reinforcement learning literature. **697** have no listed answer, **133** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 841 questions come from the reinforcement learning literature. **696** have no listed answer, **134** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -815,6 +815,12 @@ A shared policy can represent near-perfect answers to all prompts and still stop
 In three dimensions a single new example can force a learner to recover any chosen bit of the history. With unit-bounded inputs, a positive margin and sufficiently fine dyadic precision, a compressed geometric table gives matching retained-bit bounds at fixed dimension. For exponential and logistic gradient flow, a finite polygonal procedure determines the early-stopping limit. Either method can preserve an old label that the other loses.
 
 [One-pager](solutions/FRL-811/v1/summary.md) · [Paper](solutions/FRL-811/v1/manuscript.md) · [Lean](solutions/FRL-811/v1/lean/Solution.lean) · [Prior work](solutions/FRL-811/v1/review/literature.md)
+
+[**FRL-835 · What is the optimal gap-dependent pseudo-regret for stochastic decision-theoretic online learning under pure ε-differential privacy?**](solutions/FRL-835/v1/) · Sharp rates across private expert gap profiles
+
+For every horizon and list of gaps, including ties, a binomial calculation determines the minimax pseudo-regret up to universal factors when action losses are independent. Three noisy selection rules attain this rate after Bernoulli conversion. With a unique best action, a simpler horizon-free formula also covers dependence within each round. Two actions and two records expose a privacy calibration error.
+
+[One-pager](solutions/FRL-835/v1/summary.md) · [Paper](solutions/FRL-835/v1/manuscript.md) · [Lean](solutions/FRL-835/v1/lean/Solution.lean) · [Prior work](solutions/FRL-835/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -1670,7 +1676,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-832](questions/FRL-832/v1/) | [What is the optimal instance-dependent sample complexity for finding an ε-approximate Nash equilibrium in general noisy two-player zero-sum matrix games?](questions/FRL-832/v1/) | Learning theory | Open question |
 | [FRL-833](questions/FRL-833/v1/) | [Does Online Sabotaged Shortest Path admit a polynomial-time collapsed algorithm with low specialist regret?](questions/FRL-833/v1/) | Optimization | [Lean submission](solutions/FRL-833/v1/) |
 | [FRL-834](questions/FRL-834/v1/) | [Must every non-adaptive stochastic approximation algorithm query suboptimal iterates infinitely often?](questions/FRL-834/v1/) | Optimization | [Lean submission](solutions/FRL-834/v1/) |
-| [FRL-835](questions/FRL-835/v1/) | [What is the optimal gap-dependent pseudo-regret for stochastic decision-theoretic online learning under pure ε-differential privacy?](questions/FRL-835/v1/) | Learning theory | Open question |
+| [FRL-835](questions/FRL-835/v1/) | [What is the optimal gap-dependent pseudo-regret for stochastic decision-theoretic online learning under pure ε-differential privacy?](questions/FRL-835/v1/) | Learning theory | [Lean submission](solutions/FRL-835/v1/) |
 | [FRL-836](questions/FRL-836/v1/) | [Can fixed-confidence pure exploration match Theorem 33.5 in finite time without ad-hoc forced exploration, and what characterizes instance-dependent simple regret?](questions/FRL-836/v1/) | Exploration | Open question |
 | [FRL-837](questions/FRL-837/v1/) | [Can local policy optimization under unknown transitions achieve first-order best-of-both-worlds regret and eliminate the comparator corruption penalty C(π)?](questions/FRL-837/v1/) | Exploration | Open question |
 | [FRL-838](questions/FRL-838/v1/) | [What is the optimal non-asymptotic sample complexity of partially observed linear system identification under process noise, and how do weighted subspace realizations compare?](questions/FRL-838/v1/) | Partial observability | Open question |

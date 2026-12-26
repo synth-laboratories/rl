@@ -1,0 +1,76 @@
+{
+  "articles": {
+    "exercise.md": "a42cfd25ad077ee34fa1580196ab311049cd93b6e1ef2afe1ab8653ca55ea015",
+    "manuscript.md": "689a4112dd42c34e544576643d5352682dd35ed5aa72c3d58f874abb11e59291",
+    "review/literature.md": "00286c302083e272d5ae691db4997ff56a114c21530877102121e4c41a0025f1",
+    "review/scope.md": "5fa1c1474cba40181f2c6ac27a784094eea1317fb66896e9bfa5bb97c5428a30",
+    "summary.md": "2942468a466bb6f6d20fedb428a737fba5c0eed0fa62c3db60ed9b6676a62cfb"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "azizebasujdp",
+      "sha256": "ce6285909bab7be7587b3c68a417a6b8969d4a09c341019663ef39665bbf889e"
+    },
+    {
+      "paper": "humehtadp",
+      "sha256": "88191bc72d6ac1cfe1b4c820683e5a33342f945125ff076ba6695b412bd37a96"
+    },
+    {
+      "paper": "privquantilebernoulli",
+      "sha256": "5283dbc7cbcc72646acd5a6f99c048583c43ef928bb5f54f7002214f1913a8f1"
+    }
+  ],
+  "coverage": "Model-generated research. Cesari and Colomboni already settle the worst-case minimum-gap rate. The manuscript treats each gap profile separately, proves the full-block Laplace bound and tests the proposed uniformity of mistakes. Lean checks the row swap, binomial comparison, block costs, privacy ratios and conditional winner estimates. The passage to stochastic regret, including the concentration and lower-bound arguments, is completed in prose. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "150cdc857a93309538e22aef2a267f6e85166c4fdaac5eab1d582c04a6a9adf9",
+      "source_sha256": "cddc63900f7786c12dd05953daa84aab615ad80705dbf1255bb0b3501f774bb3"
+    },
+    "inputs": [
+      "cddc63900f7786c12dd05953daa84aab615ad80705dbf1255bb0b3501f774bb3"
+    ],
+    "released_source_sha256": "cddc63900f7786c12dd05953daa84aab615ad80705dbf1255bb0b3501f774bb3"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-835",
+  "question_source_pdf_sha256": "88191bc72d6ac1cfe1b4c820683e5a33342f945125ff076ba6695b412bd37a96",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Both independent referees passed the four theorems. The first caught another scale issue in the prior literature and checked the revised three-noise result. The second tested both tails near the endpoints, subsampling probabilities and the distinction between the product and vector models."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 110 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}
