@@ -1,0 +1,82 @@
+{
+  "articles": {
+    "exercise.md": "c625abb1e2e31ff73f8301f454fa5cffd9d0dd17f9cf90ef3ca45ff21ead074b",
+    "manuscript.md": "4ab1861bfaa70a7c46069cec5255791e2b7615b9881588fa34764311dc8397aa",
+    "review/literature.md": "84004eea9eb65c635e9c9d704b75b3c0bc5641e9377bd25412485417165d7174",
+    "review/scope.md": "f718ec4ca8c790441f591b0cfdc95a00fc4ae6019f5c984e70141c135a70fe74",
+    "summary.md": "4eba19ee4a212dbec18e576f99d017aa056a0ff6b9c35e82758d4eb5efd290b4"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "averagebeliefapprox",
+      "sha256": "aafc3f98cbc6e6f975c279a376d5a8106542f643ca7d04d947e07f57565a21c5"
+    },
+    {
+      "paper": "budgetrecap",
+      "sha256": "50aba911a77c4bbb066727c3e7e8fe51268cc1f0f265f3dbaf79f94334774525"
+    },
+    {
+      "paper": "kimfinitememory",
+      "sha256": "7cb0dc668f91205dea6ed0636025efc641a167207149095e7dfa7a7c6afddf9f"
+    },
+    {
+      "paper": "subramanianais",
+      "sha256": "76be18f403ed6b215e94362c577df196237e07a94d29f7559d32fa6df9c964a8"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the filter inequalities and finite control certificates. The paper connects these calculations to the controller models and identifies the remaining converse gaps. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "4b6b653d0a93572f7dbf6e87d792f1a5a34dd9ce52cbb40a764b4055cabacea7",
+      "source_sha256": "725bd976893b866549326a428bef236a14ec30ed6fae809177e356e1270aecca"
+    },
+    "inputs": [
+      "725bd976893b866549326a428bef236a14ec30ed6fae809177e356e1270aecca"
+    ],
+    "released_source_sha256": "725bd976893b866549326a428bef236a14ec30ed6fae809177e356e1270aecca"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "Earlier draft (solver unconfirmed)",
+      "OpenAI Codex"
+    ],
+    "research": [
+      "Earlier model-generated draft (solver unconfirmed)",
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-787",
+  "question_source_pdf_sha256": "50aba911a77c4bbb066727c3e7e8fe51268cc1f0f265f3dbaf79f94334774525",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The review separated a source filter certificate from the actual filter modulus and replaced a purported universal zero-bit optimum by bounds. The five-position example includes a separate odd-cycle argument."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 21 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

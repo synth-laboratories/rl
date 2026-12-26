@@ -1,0 +1,82 @@
+{
+  "articles": {
+    "exercise.md": "c38d037b1a6ea56e9dca6a9255fee755e87c08ecea7ac44a59b43d2ccd5ae5cf",
+    "manuscript.md": "9fdc71b9ed01741a7289fdabc102ebf00f59fabf8044f825dea9f630fc7a0d07",
+    "review/literature.md": "82041609c023e7752cee51da0e8a58618f72e6147d12a74c48177f6fca5319ff",
+    "review/scope.md": "716c20579c550ea526eca470dec4a2176fa72fc102aaa57cba6aad3b68e4e09d",
+    "summary.md": "c14bec1e59ceec458e5a806a4ab45424089bfdaca8eecb0713abd626e10a4058"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "attialastiterate",
+      "sha256": "07478185bce09f88e366c46e694c9c48d4b543b77f6ae2cf69b83e58db2c43a4"
+    },
+    {
+      "paper": "continualrandomrates",
+      "sha256": "c699857fa35bff22f3c818b713ffddd52221ca651a571f74c6fed4cf1a38e30c"
+    },
+    {
+      "paper": "interpolationforgetting",
+      "sha256": "bba0d508171721b76738d6fb9ed4f5a4eedce665567fac3849d394706379f0b0"
+    },
+    {
+      "paper": "levinsteinreg",
+      "sha256": "07c5154eb9fe0235968b028dd7618752316ca1ab6e1dd61c4a41d85daff1e06b"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the quadratic estimates and projection obstructions. Zhong and Zhou separately settled the general smooth SGD logarithm question at the greedy step. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "44e83b61fb1023d8b5184be7f1fa3f3ab2f385f6d98cab2f8482db0a3208b7bb",
+      "source_sha256": "2d8f109b2b4a4b41a73e30547d26fd5fe476de3aae0a0123e76b837f0d80dcb7"
+    },
+    "inputs": [
+      "2d8f109b2b4a4b41a73e30547d26fd5fe476de3aae0a0123e76b837f0d80dcb7"
+    ],
+    "released_source_sha256": "2d8f109b2b4a4b41a73e30547d26fd5fe476de3aae0a0123e76b837f0d80dcb7"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "Earlier draft (solver unconfirmed)",
+      "OpenAI Codex"
+    ],
+    "research": [
+      "Earlier model-generated draft (solver unconfirmed)",
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-809",
+  "question_source_pdf_sha256": "bba0d508171721b76738d6fb9ed4f5a4eedce665567fac3849d394706379f0b0",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The review identified a December lower bound for general smooth SGD and separated it from the quadratic and projection results. The paper retains the open stepsize and projection questions."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 25 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "articles": {
+    "exercise.md": "fe70062ff2bb1090c0a6a29e1141fe8e092a9045f5eea793504fd952c90189f3",
+    "manuscript.md": "b86e407f54585a6d9fc23994ba846977c69f6ded0c4777cacd423e75cfc2333a",
+    "review/literature.md": "7a52c0dbdc0b61810d1a73813de8c95f247ccdc00fe02a1abf976654f7b6b83a",
+    "review/scope.md": "c0e97c1e3b21195fdfd1db7232aba68878a7446130e142d24bd373b6de01c477",
+    "summary.md": "986f3641f8ae578481e5918e968f75908a22e7939aed70e4c219fb319a376891"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "ayoubvtr",
+      "sha256": "707688021f47dd9576d779a2853bdd28742c6a33bbcc8b94b0d447be8eab4eea"
+    },
+    {
+      "paper": "liuomle",
+      "sha256": "8293a9dea5d67e19038bfe7ee20722c5bf2412ad18981ab1f58099c06c7acde9"
+    },
+    {
+      "paper": "suncdp",
+      "sha256": "2fd9efbfea1e33152e07b4e9c55143253b941e3d00ae85616c2b0c0f08ff16c3"
+    },
+    {
+      "paper": "zhouguhorizon",
+      "sha256": "d53241f89b89becd54a57364c007104d3b7c36321db49105137f9702524e9897"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the information inequalities and reduced regret bounds. The manuscript gives the horizon-four embedding and the likelihood confidence argument. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "2d9a798a6bd301f10bdfdafffddfee2b4a08e2df0b0f9ed44687ac12868c2907",
+      "source_sha256": "3f3ce17a4f82b29916f9842122b2e7ccfa6dd0204d4d33a72a644be1e61bdd43"
+    },
+    "inputs": [
+      "3f3ce17a4f82b29916f9842122b2e7ccfa6dd0204d4d33a72a644be1e61bdd43"
+    ],
+    "released_source_sha256": "3f3ce17a4f82b29916f9842122b2e7ccfa6dd0204d4d33a72a644be1e61bdd43"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "Earlier draft (solver unconfirmed)",
+      "OpenAI Codex"
+    ],
+    "research": [
+      "Earlier model-generated draft (solver unconfirmed)",
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-773",
+  "question_source_pdf_sha256": "707688021f47dd9576d779a2853bdd28742c6a33bbcc8b94b0d447be8eab4eea",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "A forced move to a common decision state closes a current-state leak in an earlier example. The protocol restriction is essential. The review separates two first-query conventions for Eluder dimension."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 18 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

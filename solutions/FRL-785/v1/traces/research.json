@@ -1,0 +1,78 @@
+{
+  "articles": {
+    "exercise.md": "ed5f1438551c1a43121ac4e120d6e673d00fbd2c8ea0cff58ba9a15e0daec433",
+    "manuscript.md": "c8a026eaf474d621a02f1bf826c156dcd0be8b2bfd0a1bd0b7651edd3538e32c",
+    "review/literature.md": "6991df37e719d5c4bd28f3f430cff74ce2078b9cf9577e1af1aa3075f0d4a9e9",
+    "review/scope.md": "490965cce22a188041f9fc25763e9d464c726f946abb70a416c3e4d4a8e51765",
+    "summary.md": "8b096bdd9062370474d1fbc42f29fd6407ddb3b3290549e39312662de7a70ba0"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "coveringoptions",
+      "sha256": "b08710ed8429119b6766826a357920ee226b04ccd7fa540daf4967cf44e36fa3"
+    },
+    {
+      "paper": "machadotemporal",
+      "sha256": "a1b0004c142d5224b49800d2286732619ff87aa54bd0384d60f9590187746ae1"
+    },
+    {
+      "paper": "temporalstructure",
+      "sha256": "70463ca1b717e55535b7d0faa19662bf2d80e61f1716f11086671d2316058d2d"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the spectral and conditional hitting-time arguments. The paper derives the model-specific hypotheses and distinguishes the worst individual median from joint coverage. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "8394cee8a4a03a3e15eaa93e4c50789c32fc87c4e18bac86724749d76385b389",
+      "source_sha256": "9baf71d66d8a96891e7e76c9b3ad4834d88483ab44e5eb4bda9f81218b280aee"
+    },
+    "inputs": [
+      "9baf71d66d8a96891e7e76c9b3ad4834d88483ab44e5eb4bda9f81218b280aee"
+    ],
+    "released_source_sha256": "9baf71d66d8a96891e7e76c9b3ad4834d88483ab44e5eb4bda9f81218b280aee"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "Earlier draft (solver unconfirmed)",
+      "OpenAI Codex"
+    ],
+    "research": [
+      "Earlier model-generated draft (solver unconfirmed)",
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-785",
+  "question_source_pdf_sha256": "a1b0004c142d5224b49800d2286732619ff87aa54bd0384d60f9590187746ae1",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "A counterexample invalidated an earlier mean bound. A uniform two-decision success probability gives the stated median bound of sixteen. The Lean proof uses this corrected premise."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 12 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

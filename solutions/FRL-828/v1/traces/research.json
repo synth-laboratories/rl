@@ -1,0 +1,82 @@
+{
+  "articles": {
+    "exercise.md": "9412fca2f955e26669b65694e9211463c2a7b58ff97b3a7ae820d743f06263c9",
+    "manuscript.md": "c296e03b94f3ee30ec75f5df4cf45f5392e882bb41239bb2abd010e4087bae8a",
+    "review/literature.md": "276b5060d7c44be8e1bf2a72c450200b85ddfebdfc2061f559ec0c5c8dd11c83",
+    "review/scope.md": "e2cde0e902c825da5292ca316c215eea675564bad8ba655b68bcef2571463da9",
+    "summary.md": "575708033f3e2eb6df99df7029bdaeaf006c8bba9573a6aca8d75336065e35da"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "chentruncq",
+      "sha256": "ab68af6345757cd6928e3adc4c14abdc24cbe1d5abf8db8597b20e21f813446a"
+    },
+    {
+      "paper": "fandqn",
+      "sha256": "cd3ed0ae1163c213eba203c3bfec53eafe5fca7ffc243ab34a699ecdb805994b"
+    },
+    {
+      "paper": "fellowstarget",
+      "sha256": "72e07f7448258b3723bc4a71df7d1e2c754823b937c863affc144b1d6e247407"
+    },
+    {
+      "paper": "zhangtargetnet",
+      "sha256": "0ac6142c7248beab95c1a20d1e670dea7f0d3c375fc7b3bd4f77c63a5ca5ce51"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the algebraic witnesses and conditional inequalities. The manuscript proves the stability criteria and the sampled convergence and nonconvergence results under specified schedules. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "f757238f299b6478f9401c5115cf3f57a515b4cb8f1faa7e60abdf174f9ae5b4",
+      "source_sha256": "30bc38d9331f02d97f9ae4783883077d83455fe283691b538c3db6117167da9c"
+    },
+    "inputs": [
+      "30bc38d9331f02d97f9ae4783883077d83455fe283691b538c3db6117167da9c"
+    ],
+    "released_source_sha256": "30bc38d9331f02d97f9ae4783883077d83455fe283691b538c3db6117167da9c"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "Earlier draft (solver unconfirmed)",
+      "OpenAI Codex"
+    ],
+    "research": [
+      "Earlier model-generated draft (solver unconfirmed)",
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-828",
+  "question_source_pdf_sha256": "0ac6142c7248beab95c1a20d1e670dea7f0d3c375fc7b3bd4f77c63a5ca5ce51",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The review separated population and sampled dynamics. The stochastic guarantee includes an explicit product of mixing time and step size required by the cited convergence theorem."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 12 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}
