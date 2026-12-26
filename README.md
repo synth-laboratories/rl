@@ -4,7 +4,7 @@
 
 Edition 2026.36 · Reviewed 26 Dec 2026
 
-The 841 questions come from the reinforcement learning literature. **700** have no listed answer, **130** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 841 questions come from the reinforcement learning literature. **698** have no listed answer, **132** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -797,6 +797,18 @@ With a unique optimal policy, exact laws and unclipped categorical updates conve
 With a learned TD critic, a second PPO-Clip epoch can drive a two-action softmax policy to the strictly worse action almost surely. The binary family has an exact worst-case threshold for a zero liminf value gap. In layered tabular problems, an iterated logarithm test controls global convergence. Small effective steps give an inverse-square-root stationarity and critic tracking rate at fixed batch size.
 
 [One-pager](solutions/FRL-825/v1/summary.md) · [Paper](solutions/FRL-825/v1/manuscript.md) · [Lean](solutions/FRL-825/v1/lean/Solution.lean) · [Prior work](solutions/FRL-825/v1/review/literature.md)
+
+[**FRL-826 · What is the minimax horizon–group-size–staleness frontier for synchronous and asynchronous GRPO under trajectory versus token importance correction and finite-G normalization bias?**](solutions/FRL-826/v1/) · Minimax bounds and convergence criteria
+
+When a verifier is accessible only through samples, the effective batch size can count prompts, responses, or the smaller of the two group dimensions. The stationarity bounds match up to logarithms for sufficiently long horizons. With independent logits, refreshed finite-group updates converge almost surely under the stated step schedule. With a shared logit, two clipped passes can select the worse policy.
+
+[One-pager](solutions/FRL-826/v1/summary.md) · [Paper](solutions/FRL-826/v1/manuscript.md) · [Lean](solutions/FRL-826/v1/lean/Solution.lean) · [Prior work](solutions/FRL-826/v1/review/literature.md)
+
+[**FRL-827 · What first-principles theory governs the entropy–performance law, optimal entropy trajectory, and pass-at-1 versus pass-at-k inversion and support-expansion frontier in RLVR?**](solutions/FRL-827/v1/) · Interference threshold and coverage tradeoffs
+
+A shared policy can represent near-perfect answers to all prompts and still stop learning one of them permanently. For binary logits with a positive definite feature Gram matrix and nonpositive cross terms, an exact test classifies the possible outcomes. The two-prompt model gives a sharp rescue exponent. A three-prompt example separates per-prompt floors from the optimal aggregate pass-at-k tradeoff.
+
+[One-pager](solutions/FRL-827/v1/summary.md) · [Paper](solutions/FRL-827/v1/manuscript.md) · [Lean](solutions/FRL-827/v1/lean/Solution.lean) · [Prior work](solutions/FRL-827/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -1643,8 +1655,8 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-823](questions/FRL-823/v1/) | [Does single-timescale Actor-Critic admit an explicit O(μ^(−1)/√t) discrete-time Lyapunov function, and can first-order single-loop PG achieve Õ(ε^(−2)) global sample complexity without uniform Fisher non-degeneracy?](questions/FRL-823/v1/) | Optimization | Conjecture |
 | [FRL-824](questions/FRL-824/v1/) | [Does online actor–critic coupling induce a persistent finite-width bias across NTK-to-mean-field scalings β in (1/2, 1], and what are the optimal layerwise scalings for deep neural Actor-Critic?](questions/FRL-824/v1/) | Optimization | Conjecture |
 | [FRL-825](questions/FRL-825/v1/) | [Does standard unregularized multi-epoch PPO-Clip with TD-bootstrapped critics and no explicit KL trust region converge globally, and what is its sharp closed-loop stability boundary?](questions/FRL-825/v1/) | Optimization | [Lean submission](solutions/FRL-825/v1/) |
-| [FRL-826](questions/FRL-826/v1/) | [What is the minimax horizon–group-size–staleness frontier for synchronous and asynchronous GRPO under trajectory versus token importance correction and finite-G normalization bias?](questions/FRL-826/v1/) | Optimization | Open question |
-| [FRL-827](questions/FRL-827/v1/) | [What first-principles theory governs the entropy–performance law, optimal entropy trajectory, and pass-at-1 versus pass-at-k inversion and support-expansion frontier in RLVR?](questions/FRL-827/v1/) | Exploration | Open question |
+| [FRL-826](questions/FRL-826/v1/) | [What is the minimax horizon–group-size–staleness frontier for synchronous and asynchronous GRPO under trajectory versus token importance correction and finite-G normalization bias?](questions/FRL-826/v1/) | Optimization | [Lean submission](solutions/FRL-826/v1/) |
+| [FRL-827](questions/FRL-827/v1/) | [What first-principles theory governs the entropy–performance law, optimal entropy trajectory, and pass-at-1 versus pass-at-k inversion and support-expansion frontier in RLVR?](questions/FRL-827/v1/) | Exploration | [Lean submission](solutions/FRL-827/v1/) |
 | [FRL-828](questions/FRL-828/v1/) | [When do target networks alone (η = 0) overcome the deadly triad, is the truncated projected Bellman fixed point unique, and can finite-sample DQN converge without Bellman completeness?](questions/FRL-828/v1/) | Optimization | [Lean submission](solutions/FRL-828/v1/) |
 | [FRL-829](questions/FRL-829/v1/) | [Under Asadi et al.'s changing-objective optimization paradigm for TD, does semi-gradient TD enjoy free monotonic residual descent, and how does it extend to stochastic K-step and non-convex neural TD?](questions/FRL-829/v1/) | Optimization | [Lean submission](solutions/FRL-829/v1/) |
 | [FRL-830](questions/FRL-830/v1/) | [Can standard Q-learning with overestimation bias admit multiple non-optimal approximate fixed points, and what is the finite-time sample complexity of correlated Clipped Double Q-learning?](questions/FRL-830/v1/) | Optimization | Open question |

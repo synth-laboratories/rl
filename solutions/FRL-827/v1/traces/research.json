@@ -1,0 +1,80 @@
+{
+  "articles": {
+    "exercise.md": "d0b208802dc68964c159dc51fd28c60a5e9a55db74bb33c673a6bd70ea875fe2",
+    "manuscript.md": "0e9fdbfe2676bec28229b0d8a23c468bc8bc48ccd0ad40a3b745e1966554e765",
+    "review/literature.md": "7bb2a092288c4d0965c4337b20c6fcdd035f39f509b231f981fe31d279786f10",
+    "review/scope.md": "3e6387ed2682646f0b45212e06d15f8b364092c837725f28535460ea0d01140d",
+    "summary.md": "89d147ba9771d21b30f5bd579f2a09630ea11b40d8d3c357b7bb66c17f86bd83"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "chenpassk",
+      "sha256": "e8e3f2e49c531c8530c775a111cc9a92ae78e51f1c9166cf7eaff5df5e96c910"
+    },
+    {
+      "paper": "cuientropy",
+      "sha256": "8663280efe90c34f801776cbe5051dd3b700327d27940310e3a17f183e5f4f51"
+    },
+    {
+      "paper": "nigrpoorigin",
+      "sha256": "4ceaae9279ff7d083db2b0614e66d5f6908b35b0dc23cd74e1017720024a2b77"
+    },
+    {
+      "paper": "zhoupasskinv",
+      "sha256": "f434defc4b4ac2c2a3d18c3f017f13f069593795aa2fe1fddb36c9e8b39a6d6a"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the drift bound, path costs, optimal target comparison, all-budget counterexample, entropy bounds and a graph test for activation. The manuscript supplies the probabilistic arguments, including the almost-sure classification. The optimal entropy policy uses capped group updates, and the general network problem remains open. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "0b4fd8da5b095a55471c645d83ad9a2c1c05892f07947bb0e558982ac1df727c",
+      "source_sha256": "e07fbed2715be492ad1bc7e5952bf2f2776f8ab81efa55483bba8c8d6740a9d8"
+    },
+    "inputs": [
+      "e07fbed2715be492ad1bc7e5952bf2f2776f8ab81efa55483bba8c8d6740a9d8"
+    ],
+    "released_source_sha256": "e07fbed2715be492ad1bc7e5952bf2f2776f8ab81efa55483bba8c8d6740a9d8"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-827",
+  "question_source_pdf_sha256": "8663280efe90c34f801776cbe5051dd3b700327d27940310e3a17f183e5f4f51",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent referees checked the interference threshold, the extension to all sign patterns and the variable-group rescue bounds. The second round compared 384 adaptive-control instances in exact arithmetic. The review distinguishes the aggregate frontier from the earlier prompt-floor program."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 79 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

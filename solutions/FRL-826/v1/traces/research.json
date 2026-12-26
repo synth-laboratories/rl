@@ -1,0 +1,84 @@
+{
+  "articles": {
+    "exercise.md": "df24836c271ae5fbd4ec82bc20ef8adb353f98753b612281ac49567c2b9bcdac",
+    "manuscript.md": "075428cd855df7ec0a85290b9305e3f39736f2dbeea53b82ea30d29f95bdfddc",
+    "review/literature.md": "f2d9d0e68a1d62eacd6d801d9c547f6ed430a0b06764be122a8e5fbfb3422c70",
+    "review/scope.md": "cb52349bcc13ece7fec6eb22afa40155a41d11febb8bf27df9a7a3a7c3f30a4b",
+    "summary.md": "4336118d84642c8bdbeaf2a53ae90ed218023473f106d87de4ae813ca222e947"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "hegmcgrpo",
+      "sha256": "50a90dc6ef8f16322994d228b02b8d7b261472d2100585f9fe9b3577b88697c5"
+    },
+    {
+      "paper": "mrouehgrpo",
+      "sha256": "d830077320a3bdf53532b90f2dceeaf0f2c17912250cd2d00ea8aeb2adc6a0c6"
+    },
+    {
+      "paper": "pangticgrpo",
+      "sha256": "3bacab175304eb49ac3296834e6a665e19fb6a6a40ab78a0998739d79deaa49e"
+    },
+    {
+      "paper": "vojnovicgrpo",
+      "sha256": "3de311c308fa670d659fa5721b051b768f727dbc6a1cc7edc0bfb713ce648e46"
+    },
+    {
+      "paper": "zhenggspo",
+      "sha256": "b7b410b168894d8852289ca457b7bc11106ca4df3c06d3aff5a1c2838477167e"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the tracking inequality, information bounds, group moments, clipping tests and a drift reversal. The manuscript proves the sampling reductions and stochastic convergence. The minimax upper bound permits a different update. It does not settle the exact rate for a fixed number of reuse steps of a named algorithm. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "efc9f77c82bdfbbe977db6833e525d09508778847acbcc44c9d030f10373b6dc",
+      "source_sha256": "20fe4f30fce0b9f9cde6b1e3f13b5d777b5636d2c55e3740f90726deb60e371b"
+    },
+    "inputs": [
+      "20fe4f30fce0b9f9cde6b1e3f13b5d777b5636d2c55e3740f90726deb60e371b"
+    ],
+    "released_source_sha256": "20fe4f30fce0b9f9cde6b1e3f13b5d777b5636d2c55e3740f90726deb60e371b"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-826",
+  "question_source_pdf_sha256": "3bacab175304eb49ac3296834e6a665e19fb6a6a40ab78a0998739d79deaa49e",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The first referee constructed an observation-dependent stepsize counterexample and found a length-normalization condition. The revised proof fixes the schedule before sampling and states the missing factor. The second referee checked the repaired results. Independent replay and review cover the estimator and finite-tree hypotheses separately."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 70 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

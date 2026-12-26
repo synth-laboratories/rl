@@ -1,0 +1,31 @@
+{
+  "authorship": "model-generated",
+  "checked_declarations": 70,
+  "claim": "When a verifier is accessible only through samples, the effective batch size can count prompts, responses, or the smaller of the two group dimensions. The stationarity bounds match up to logarithms for sufficiently long horizons. With independent logits, refreshed finite-group updates converge almost surely under the stated step schedule. With a shared logit, two clipped passes can select the worse policy.",
+  "comparison": "Lean checks the tracking inequality, information bounds, group moments, clipping tests and a drift reversal. The manuscript proves the sampling reductions and stochastic convergence. The minimax upper bound permits a different update. It does not settle the exact rate for a fixed number of reuse steps of a named algorithm.",
+  "credits": {
+    "compute": [
+      "OpenAI (inference)",
+      "Synth Laboratories (local verification)"
+    ],
+    "model_design": [
+      "OpenAI (Codex and GPT-6.2 Sol)"
+    ]
+  },
+  "date": "2026-12-26",
+  "directory": "solutions/FRL-826/v1",
+  "human_technical_review": "pending",
+  "id": "FRL-826",
+  "lean_checked": true,
+  "priority": "unestablished",
+  "question_file": "questions/FRL-826/v1/question.json",
+  "question_revision": 1,
+  "question_sha256": "340d076f32b73a6fdb1018ba35b49299bebbc64c026814f7c3451f1e590c15c6",
+  "reader_confirmation": "unrecorded",
+  "source_sha256": "20fe4f30fce0b9f9cde6b1e3f13b5d777b5636d2c55e3740f90726deb60e371b",
+  "theorem": "Relative.tracked_rate",
+  "title": "What is the minimax horizon–group-size–staleness frontier for synchronous and asynchronous GRPO under trajectory versus token importance correction and finite-G normalization bias?",
+  "trace_coverage": "Stage records with redactions",
+  "verdict": "Minimax bounds and convergence criteria",
+  "version": 1
+}
