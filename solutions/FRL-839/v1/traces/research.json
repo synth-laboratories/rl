@@ -1,0 +1,80 @@
+{
+  "articles": {
+    "exercise.md": "b2ad0c4ffe3ed6a0fae056f6a5086bbb38448f820d681de458c514e98481a8cd",
+    "manuscript.md": "9d24d9734d5f90989516fe5ee5c896b498a61df710481da2924bbb617dbb7ead",
+    "review/literature.md": "65d1a725841dde4e3466f93ac0998f57e1a2f2622afb721ec992c3db971afb2c",
+    "review/scope.md": "d158c77d5f6514bddb3a9a06b7fa2ce9a53756ac02ef8151fbcbbaaf4be23d85",
+    "summary.md": "0b0541f2631e873c1d5dee65bf1ad262d9272fae57e5c3fe8642e59735aaa5c8"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "coarseidlqr",
+      "sha256": "f7cba222b0e95dd9d7a9015189304c082808cd8f627a7fb6042f2b8395e8dbb7"
+    },
+    {
+      "paper": "simchowitzlqr",
+      "sha256": "676aa2cdcacd99886f366b0713ddc06198cc4804d25cde4af99327114d091397"
+    },
+    {
+      "paper": "tsiamiscontrol",
+      "sha256": "d31b20ab6f06828ce7c8d3e2969b24554e54f9fc970c014b46a877634e6f6c3c"
+    },
+    {
+      "paper": "ziemanntac",
+      "sha256": "bc60d7b8dcb0e4ea44d55ed567e0109da07250b18a45faec75b362f62d86a7cf"
+    }
+  ],
+  "coverage": "Model-generated research. Earlier work identifies the horizon rates and advocates early excitation in approximate design models. Here the cost and information of any causal controller are compared on the same trajectory. Lean checks matrix identities, the deterministic cost and design inequalities and finite query constructions. The stochastic limits, information bounds and controller analysis are in prose. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "653c00a1bf0a7368dbb9ad58d4256067348a70c4eeb3eeccbebea6a1bb17094c",
+      "source_sha256": "8df427669bc97539dbe11dd67a7392abf44d4fa740be5bf3f0327913d868d3f3"
+    },
+    "inputs": [
+      "8df427669bc97539dbe11dd67a7392abf44d4fa740be5bf3f0327913d868d3f3"
+    ],
+    "released_source_sha256": "8df427669bc97539dbe11dd67a7392abf44d4fa740be5bf3f0327913d868d3f3"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-839",
+  "question_source_pdf_sha256": "d31b20ab6f06828ce7c8d3e2969b24554e54f9fc970c014b46a877634e6f6c3c",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Two independent referees passed the five theorems under the stated model. They examined the residual information argument, stability on failure paths, the change of scale at a zero transition matrix, the two transition experiments and the relation to earlier rate bounds."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 131 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 
 Edition 2026.36 · Reviewed 26 Dec 2026
 
-The 841 questions come from the reinforcement learning literature. **696** have no listed answer, **134** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 841 questions come from the reinforcement learning literature. **695** have no listed answer, **135** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -821,6 +821,12 @@ In three dimensions a single new example can force a learner to recover any chos
 For every horizon and list of gaps, including ties, a binomial calculation determines the minimax pseudo-regret up to universal factors when action losses are independent. Three noisy selection rules attain this rate after Bernoulli conversion. With a unique best action, a simpler horizon-free formula also covers dependence within each round. Two actions and two records expose a privacy calibration error.
 
 [One-pager](solutions/FRL-835/v1/summary.md) · [Paper](solutions/FRL-835/v1/manuscript.md) · [Lean](solutions/FRL-835/v1/lean/Solution.lean) · [Prior work](solutions/FRL-835/v1/review/literature.md)
+
+[**FRL-839 · What is the exact system-theoretic parameter dependence in finite-sample adaptive LQR regret?**](solutions/FRL-839/v1/) · Sharp local regret for state-feedback LQR
+
+For a fully observed linear system with both dynamics matrices unknown, full-rank Gaussian noise and a Riccati terminal cost, the manuscript derives exact leading regret constants on shrinking neighborhoods. It also gives bounds within universal factors at every shrinking radius, a policy that needs no known stabilizer, and a sharp cost for isotropic residual excitation.
+
+[One-pager](solutions/FRL-839/v1/summary.md) · [Paper](solutions/FRL-839/v1/manuscript.md) · [Lean](solutions/FRL-839/v1/lean/Solution.lean) · [Prior work](solutions/FRL-839/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -1680,7 +1686,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-836](questions/FRL-836/v1/) | [Can fixed-confidence pure exploration match Theorem 33.5 in finite time without ad-hoc forced exploration, and what characterizes instance-dependent simple regret?](questions/FRL-836/v1/) | Exploration | Open question |
 | [FRL-837](questions/FRL-837/v1/) | [Can local policy optimization under unknown transitions achieve first-order best-of-both-worlds regret and eliminate the comparator corruption penalty C(π)?](questions/FRL-837/v1/) | Exploration | Open question |
 | [FRL-838](questions/FRL-838/v1/) | [What is the optimal non-asymptotic sample complexity of partially observed linear system identification under process noise, and how do weighted subspace realizations compare?](questions/FRL-838/v1/) | Partial observability | Open question |
-| [FRL-839](questions/FRL-839/v1/) | [What is the exact system-theoretic parameter dependence in finite-sample adaptive LQR regret?](questions/FRL-839/v1/) | Optimization | Open question |
+| [FRL-839](questions/FRL-839/v1/) | [What is the exact system-theoretic parameter dependence in finite-sample adaptive LQR regret?](questions/FRL-839/v1/) | Optimization | [Lean submission](solutions/FRL-839/v1/) |
 | [FRL-840](questions/FRL-840/v1/) | [What are the sharp horizon, localized-cost, and minimax lower bounds for the Kernelized Nonlinear Regulator, and can PE-free adaptive nonlinear control produce admissible disturbances?](questions/FRL-840/v1/) | Optimization | Conjecture |
 | [FRL-841](questions/FRL-841/v1/) | [Can constrained nonlinear Model Predictive Control with learned dynamics simultaneously guarantee recursive feasibility, reference-free terminal design, and tight dynamic regret?](questions/FRL-841/v1/) | Planning | Open question |
 
