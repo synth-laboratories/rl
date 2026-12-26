@@ -1,0 +1,77 @@
+{
+  "articles": {
+    "exercise.md": "510b47b31519164f839ae8f7c218c2edb2065d62543dcd4f40b7859f1759e23c",
+    "manuscript.md": "20eb922abc562743c3c452910bbe488f32af04f16ae1312368bcdfba5f2e7c02",
+    "review/literature.md": "11d4acea8d21335c24d85648bed8c284bedf95ed3260f9b2e6ec93094adf7d59",
+    "review/scope.md": "1fdf3299da7119de7a0981517778bd345d6a0d028ea4c1f8d21e4ad389fef50b",
+    "summary.md": "0738520c9a89caa3277440e8995e529aefccc091cae1edf6fabd68e0d8691721"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "golowichsmc",
+      "sha256": "7cf64f78f70efc131107c8e2ad98b5af11b0ddf811d89440aa1beea7eb8f85c9"
+    },
+    {
+      "paper": "golowichtttsampling",
+      "sha256": "008be1e4f76218d8984592c481e8ed4f791c625fbfafde5a21085c4afea40ed6"
+    },
+    {
+      "paper": "rohatgibacktracking",
+      "sha256": "fecd829b9bd59e51607805b750ef11bb1816f15d6faa375c393591e3a8bc31d3"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks trial probabilities, population and cost inequalities, support and prediction tests and the geometric cut. The manuscript supplies the process arguments, lower-bound construction and computational reductions. The full minimax crossover and general oracle efficiency remain open. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "2deba182ce4e8dbfbac7901d8019d4c056709388e4f77d674020a034ec43eae0",
+      "source_sha256": "032c49a67ac6d19d4fe51dcb360f835f043cc6f891a95c434d276f9ea69a0bf5"
+    },
+    "inputs": [
+      "032c49a67ac6d19d4fe51dcb360f835f043cc6f891a95c434d276f9ea69a0bf5"
+    ],
+    "released_source_sha256": "032c49a67ac6d19d4fe51dcb360f835f043cc6f891a95c434d276f9ea69a0bf5"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "Earlier model-generated draft (solver unconfirmed)",
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-799",
+  "question_source_pdf_sha256": "008be1e4f76218d8984592c481e8ed4f791c625fbfafde5a21085c4afea40ed6",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The pinned paper already attains square-root dependence on log class size. The revised argument compares the distortion exponents under the same oracle model. It also charges errors at any sibling of a sampled prefix and specifies the exact arithmetic used by the softmax example."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 25 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

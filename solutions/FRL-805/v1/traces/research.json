@@ -1,0 +1,81 @@
+{
+  "articles": {
+    "exercise.md": "a7478018c45316af149dbbc4b28a2492856128f6b689d6ba81ddd93020296844",
+    "manuscript.md": "b81dfea41cd4863b67969400128b43918183b1c51b9f033b2d44a85c3938288d",
+    "review/literature.md": "e07bc98eedc029a1cfe048919fa4687b52305a00c8c41c69eb9034e3ce814b45",
+    "review/scope.md": "3cb86feaafe46dc791ff689f46f15cc03d3a744e6da2306ff618565c43e95e29",
+    "summary.md": "a4e05df10d8820c93252d94f17c09ffa5f3c54c259480eebafc9b30ef8c288e7"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "blockbregmantilting",
+      "sha256": "6007a571dfd83822e646cbd94bf6031b98f6343eb4b51b24c8980c4e940e4d12"
+    },
+    {
+      "paper": "corderocertified",
+      "sha256": "8ebbd60124b2562262638b647eb62223aace2cf8b270b4b4f6f07d7924ff205b"
+    },
+    {
+      "paper": "huangsharpening",
+      "sha256": "df66bfb7d1cc8a34033a4783da1b21d4d9854ddcd87240f7d65930c5067b81fc"
+    },
+    {
+      "paper": "mohricoherence",
+      "sha256": "da304d7ae152359772cf6c4f204943ab2269615f9d060a08e63860e40cd206f2"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the finite-direction path bound, sampled steps and selected gradient, interpolation, transformation and geometric inequalities. The analytic network, convex extension and minimax arguments are in the manuscript. The results do not identify the true map or cover arbitrary neural networks. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "5997f28ab35f2eec295dab079bdb522fdde5f62ddd57823b3f5c976ca8f5abde",
+      "source_sha256": "364980b312d34d619b435d5ed04c336311826bee2e3398c09bd33b9faf76c2b3"
+    },
+    "inputs": [
+      "364980b312d34d619b435d5ed04c336311826bee2e3398c09bd33b9faf76c2b3"
+    ],
+    "released_source_sha256": "364980b312d34d619b435d5ed04c336311826bee2e3398c09bd33b9faf76c2b3"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "Earlier model-generated draft (solver unconfirmed)",
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-805",
+  "question_source_pdf_sha256": "da304d7ae152359772cf6c4f204943ab2269615f9d060a08e63860e40cd206f2",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The first review separated uniform control of Hessians from the paper's topology on generator values and gradients. The revised argument gives a criterion for each and a five-prompt example distinguishing them. The second review checked the sampled-label extension and the finite-jet construction as data points merge."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 35 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

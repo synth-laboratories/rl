@@ -4,7 +4,7 @@
 
 Edition 2026.36 · Reviewed 26 Dec 2026
 
-The 841 questions come from the reinforcement learning literature. **707** have no listed answer, **123** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 841 questions come from the reinforcement learning literature. **703** have no listed answer, **127** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -755,6 +755,30 @@ For interpolating quadratic SGD, a noncommuting tree example separates the risk 
 A clipped projected Bellman iteration can cycle even with a unique fixed point. Fixed-behavior linear evaluation admits exact stability tests for two target-network models. General control with changing behavior remains open.
 
 [One-pager](solutions/FRL-828/v1/summary.md) · [Paper](solutions/FRL-828/v1/manuscript.md) · [Lean](solutions/FRL-828/v1/lean/Solution.lean) · [Prior work](solutions/FRL-828/v1/review/literature.md)
+
+[**FRL-799 · What is the exact query complexity and structural capacity dimension of Test-Time Training for approximate sampling from tilted sequence distributions?**](solutions/FRL-799/v1/) · Partial bounds
+
+Conditional prediction gives approximate sampling with fifth-power dependence on prefix distortion for finite classes. Exact leaf queries attain the optimal linear order in the small-class regime. A cutting-plane argument covers log-concave conditional models with a parameter margin.
+
+[One-pager](solutions/FRL-799/v1/summary.md) · [Paper](solutions/FRL-799/v1/manuscript.md) · [Lean](solutions/FRL-799/v1/lean/Solution.lean) · [Prior work](solutions/FRL-799/v1/review/literature.md)
+
+[**FRL-805 · When do non-convex neural optimization dynamics achieve coherence-based Bregman self-improvement, and how does generator-invariant rigidity extend to general convex sets?**](solutions/FRL-805/v1/) · Scoped guarantees
+
+A uniform trajectory bound yields convergence of sampled SGD for shared logits with a full-row-rank feature path. Finite interpolation tests detect rigidity on arbitrary closed convex constraints. A convex program learns a mixture of candidate transformations under a bound on task distortion.
+
+[One-pager](solutions/FRL-805/v1/summary.md) · [Paper](solutions/FRL-805/v1/manuscript.md) · [Lean](solutions/FRL-805/v1/lean/Solution.lean) · [Prior work](solutions/FRL-805/v1/review/literature.md)
+
+[**FRL-815 · Is the matrix-PSD condition necessary for zero incrementality loss in capacity-constrained LQG continual learning, and what is the optimal low-capacity rate-distortion and continual-RL frontier?**](solutions/FRL-815/v1/) · Variational solution and control bounds
+
+A precision inequality on the filtered signal is necessary and sufficient for zero incremental loss. A posterior optimization gives the exact value and an optimal learner at finite horizons. In the 300-coordinate example the gap is positive exactly up to a threshold between 99.048 and 99.049 bits. A scalar action cost can force a strict gap from directed-information control.
+
+[One-pager](solutions/FRL-815/v1/summary.md) · [Paper](solutions/FRL-815/v1/manuscript.md) · [Lean](solutions/FRL-815/v1/lean/Solution.lean) · [Prior work](solutions/FRL-815/v1/review/literature.md)
+
+[**FRL-834 · Must every non-adaptive stochastic approximation algorithm query suboptimal iterates infinitely often?**](solutions/FRL-834/v1/) · Sharp quadratic query bounds
+
+The best asymptotic loss at precommitted streaming least-squares queries costs a square-root condition factor over a separate estimate. With no curvature floor the sharp uniform anytime rates are t^(−2/3) for excess loss and t^(−4/5) for squared gradient on quadratics under their respective noise bounds. A variational formula gives the leading scalar-coefficient constant.
+
+[One-pager](solutions/FRL-834/v1/summary.md) · [Paper](solutions/FRL-834/v1/manuscript.md) · [Lean](solutions/FRL-834/v1/lean/Solution.lean) · [Prior work](solutions/FRL-834/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -1574,13 +1598,13 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-796](questions/FRL-796/v1/) | [Can a single hybrid RL algorithm simultaneously beat offline-only and online-only minimax rates without single-policy concentrability, and are optimism and pessimism strictly beneficial?](questions/FRL-796/v1/) | Learning theory | Conjecture |
 | [FRL-797](questions/FRL-797/v1/) | [What structural conditions are necessary for pretrained value adaptation, and can online adaptation avoid linear misspecification regret and close the dH scaling gap?](questions/FRL-797/v1/) | Learning theory | Open question |
 | [FRL-798](questions/FRL-798/v1/) | [What is the tight consistency–robustness Pareto frontier for learning-augmented RL with untrusted value or structural advice under function approximation?](questions/FRL-798/v1/) | Exploration | Open question |
-| [FRL-799](questions/FRL-799/v1/) | [What is the exact query complexity and structural capacity dimension of Test-Time Training for approximate sampling from tilted sequence distributions?](questions/FRL-799/v1/) | Learning theory | Open question |
+| [FRL-799](questions/FRL-799/v1/) | [What is the exact query complexity and structural capacity dimension of Test-Time Training for approximate sampling from tilted sequence distributions?](questions/FRL-799/v1/) | Learning theory | [Lean submission](solutions/FRL-799/v1/) |
 | [FRL-800](questions/FRL-800/v1/) | [What is the sharp horizon–particle frontier, N-rate, and weaker-than-χ^2 accuracy law for parallel particle filtering with imperfect process verifiers?](questions/FRL-800/v1/) | Exploration | Open question |
 | [FRL-801](questions/FRL-801/v1/) | [What distribution-level threshold separates multi-class finite-sample convergence from class collapse in unsupervised Test-Time Adaptation, and does momentum accelerate recovery?](questions/FRL-801/v1/) | Optimization | Open question |
 | [FRL-802](questions/FRL-802/v1/) | [What governs the stability–expressivity–capacity frontier and silent rank collapse of deep Test-Time-Training memory layers with momentum and nonconvex inner losses?](questions/FRL-802/v1/) | Representation learning | Open question |
 | [FRL-803](questions/FRL-803/v1/) | [What is the exact parallel-versus-sequential test-time compute frontier for bounded-depth Transformers and sequential reward-filtered inference?](questions/FRL-803/v1/) | Learning theory | Open question |
 | [FRL-804](questions/FRL-804/v1/) | [What coupled phase-transition threshold separates stable learning from collapse in label-free majority-voting Test-Time RL, and how can adaptive TTRL be certified anytime?](questions/FRL-804/v1/) | Optimization | Open question |
-| [FRL-805](questions/FRL-805/v1/) | [When do non-convex neural optimization dynamics achieve coherence-based Bregman self-improvement, and how does generator-invariant rigidity extend to general convex sets?](questions/FRL-805/v1/) | Learning theory | Open question |
+| [FRL-805](questions/FRL-805/v1/) | [When do non-convex neural optimization dynamics achieve coherence-based Bregman self-improvement, and how does generator-invariant rigidity extend to general convex sets?](questions/FRL-805/v1/) | Learning theory | [Lean submission](solutions/FRL-805/v1/) |
 | [FRL-806](questions/FRL-806/v1/) | [What are the arbitrary-query lower bounds, neural representation dynamics, and generator–verifier compute laws for amortized self-improvement?](questions/FRL-806/v1/) | Learning theory | Open question |
 | [FRL-807](questions/FRL-807/v1/) | [Does gradient flow on multi-layer non-looped, small-context looped, or softmax Transformers globally converge to multi-step in-context gradient descent with test-time loop extrapolation?](questions/FRL-807/v1/) | Optimization | Open question |
 | [FRL-808](questions/FRL-808/v1/) | [What governs the end-to-end nonlinear ICL-versus-TTT separation and trajectory-level Bayes-optimal test-time adaptation beyond frozen kernels?](questions/FRL-808/v1/) | Learning theory | Open question |
@@ -1590,7 +1614,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-812](questions/FRL-812/v1/) | [What are the necessary and sufficient task-subspace geometric conditions for sample replay to reduce rather than increase forgetting in continual linear regression?](questions/FRL-812/v1/) | Learning theory | [Lean submission](solutions/FRL-812/v1/) |
 | [FRL-813](questions/FRL-813/v1/) | [Does weakly optimal continual learning of linear regression slabs in ℝ^d (d ≥ 2) force memory growth with the task count T under a finite-precision bit model?](questions/FRL-813/v1/) | Learning theory | [Lean submission](solutions/FRL-813/v1/) |
 | [FRL-814](questions/FRL-814/v1/) | [What is the minimax memory–accuracy frontier for improper continual feature extraction with shared nonlinear representations?](questions/FRL-814/v1/) | Representation learning | Open question |
-| [FRL-815](questions/FRL-815/v1/) | [Is the matrix-PSD condition necessary for zero incrementality loss in capacity-constrained LQG continual learning, and what is the optimal low-capacity rate-distortion and continual-RL frontier?](questions/FRL-815/v1/) | Learning theory | Open question |
+| [FRL-815](questions/FRL-815/v1/) | [Is the matrix-PSD condition necessary for zero incrementality loss in capacity-constrained LQG continual learning, and what is the optimal low-capacity rate-distortion and continual-RL frontier?](questions/FRL-815/v1/) | Learning theory | [Lean submission](solutions/FRL-815/v1/) |
 | [FRL-816](questions/FRL-816/v1/) | [Can a parameter-free algorithm attain minimax-optimal dynamic regret in infinite-horizon average-reward non-stationary MDPs when L, Δ, and D_max are all simultaneously unknown?](questions/FRL-816/v1/) | Exploration | Open question |
 | [FRL-817](questions/FRL-817/v1/) | [Can model-free Natural Actor-Critic attain the minimax Õ(Δ_T^(1/3) T^(2/3)) dynamic regret in non-stationary average-reward MDPs?](questions/FRL-817/v1/) | Optimization | Conjecture |
 | [FRL-818](questions/FRL-818/v1/) | [Can a state-space-free poly(d, H, A, K)-time algorithm attain minimax-optimal dynamic regret in adversarial linear mixture MDPs with unknown transitions?](questions/FRL-818/v1/) | Exploration | Open question |
@@ -1609,7 +1633,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-831](questions/FRL-831/v1/) | [Can finite-width, discrete-time stochastic neural TD and soft Q-learning converge with vanishing noise bias in the mean-field regime and provably beat NTK on general MDPs?](questions/FRL-831/v1/) | Representation learning | Open question |
 | [FRL-832](questions/FRL-832/v1/) | [What is the optimal instance-dependent sample complexity for finding an ε-approximate Nash equilibrium in general noisy two-player zero-sum matrix games?](questions/FRL-832/v1/) | Learning theory | Open question |
 | [FRL-833](questions/FRL-833/v1/) | [Does Online Sabotaged Shortest Path admit a polynomial-time collapsed algorithm with low specialist regret?](questions/FRL-833/v1/) | Optimization | [Lean submission](solutions/FRL-833/v1/) |
-| [FRL-834](questions/FRL-834/v1/) | [Must every non-adaptive stochastic approximation algorithm query suboptimal iterates infinitely often?](questions/FRL-834/v1/) | Optimization | Open question |
+| [FRL-834](questions/FRL-834/v1/) | [Must every non-adaptive stochastic approximation algorithm query suboptimal iterates infinitely often?](questions/FRL-834/v1/) | Optimization | [Lean submission](solutions/FRL-834/v1/) |
 | [FRL-835](questions/FRL-835/v1/) | [What is the optimal gap-dependent pseudo-regret for stochastic decision-theoretic online learning under pure ε-differential privacy?](questions/FRL-835/v1/) | Learning theory | Open question |
 | [FRL-836](questions/FRL-836/v1/) | [Can fixed-confidence pure exploration match Theorem 33.5 in finite time without ad-hoc forced exploration, and what characterizes instance-dependent simple regret?](questions/FRL-836/v1/) | Exploration | Open question |
 | [FRL-837](questions/FRL-837/v1/) | [Can local policy optimization under unknown transitions achieve first-order best-of-both-worlds regret and eliminate the comparator corruption penalty C(π)?](questions/FRL-837/v1/) | Exploration | Open question |

@@ -1,0 +1,77 @@
+{
+  "articles": {
+    "exercise.md": "b0b8142226ccf7b556c027c74a77283b95b5c01512dba14ad4d92b9bf3e771ce",
+    "manuscript.md": "75d2d2cb00c79dd80c0aa826266180ae4821cbd17163902f9f4f453387104577",
+    "review/literature.md": "066d02a91397e69a0fe01871cb05e7c095d6ee3dbcaa53026cefb19bd2e1850a",
+    "review/scope.md": "a050f6289669e9b4eaf3b2a8ed7c4ce3e3e38d34c2f64f3acabafbd76c8d93b9",
+    "summary.md": "c1c14497cc06228d04d7b4176546c43b05e766c76efbdf5df45fc54598de291d"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "gequerybad",
+      "sha256": "bde9d5340ce7157eb45e569430033c3a204074099040f2dec2735bd9c8b26155"
+    },
+    {
+      "paper": "kimalacaoglu",
+      "sha256": "81bfa36297714fa463a675f19c989464d971b65aed93241bf2c489eed8d7974e"
+    },
+    {
+      "paper": "leeorabonarates",
+      "sha256": "6a0b7597756aa61f086cb0e5950977cc6738b2acc5a75e1bf23c9bf963874470"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks a finite noisy and noiseless query lower bound, energy and coefficient identities, determinant inequalities and selected rate estimates. The stochastic limits, variational formula and sharp constants use manuscript arguments. The streaming theorem uses a fourth-moment envelope. The general smooth nonlinear question remains open. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "6e23c3fc500754f2ee3128b14baaa36483b9544ed3397ee6e6cefdb3bc94708a",
+      "source_sha256": "dddb217816a65987a24ed898a05b8654214e1dac848d326042231eb2f8b24650"
+    },
+    "inputs": [
+      "dddb217816a65987a24ed898a05b8654214e1dac848d326042231eb2f8b24650"
+    ],
+    "released_source_sha256": "dddb217816a65987a24ed898a05b8654214e1dac848d326042231eb2f8b24650"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "Earlier model-generated draft (solver unconfirmed)",
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-834",
+  "question_source_pdf_sha256": "bde9d5340ce7157eb45e569430033c3a204074099040f2dec2735bd9c8b26155",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Two independent referees checked the lower bounds and the sharp scalar optimization separately. The revised argument handles randomized arrays without integrability at early queries and keeps the fixed-law lower bound distinct from the uniform polynomial rates."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 60 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}
