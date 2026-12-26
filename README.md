@@ -4,7 +4,7 @@
 
 Edition 2026.36 · Reviewed 26 Dec 2026
 
-The 841 questions come from the reinforcement learning literature. **698** have no listed answer, **132** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 841 questions come from the reinforcement learning literature. **697** have no listed answer, **133** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -809,6 +809,12 @@ When a verifier is accessible only through samples, the effective batch size can
 A shared policy can represent near-perfect answers to all prompts and still stop learning one of them permanently. For binary logits with a positive definite feature Gram matrix and nonpositive cross terms, an exact test classifies the possible outcomes. The two-prompt model gives a sharp rescue exponent. A three-prompt example separates per-prompt floors from the optimal aggregate pass-at-k tradeoff.
 
 [One-pager](solutions/FRL-827/v1/summary.md) · [Paper](solutions/FRL-827/v1/manuscript.md) · [Lean](solutions/FRL-827/v1/lean/Solution.lean) · [Prior work](solutions/FRL-827/v1/review/literature.md)
+
+[**FRL-811 · Does any O(D^2)-memory quadratic weighting scheme prevent forgetting in continual linear classification, and what is the exact implicit bias of early-stopped continual gradient flow?**](solutions/FRL-811/v1/) · Memory bounds and early-stopping limits
+
+In three dimensions a single new example can force a learner to recover any chosen bit of the history. With unit-bounded inputs, a positive margin and sufficiently fine dyadic precision, a compressed geometric table gives matching retained-bit bounds at fixed dimension. For exponential and logistic gradient flow, a finite polygonal procedure determines the early-stopping limit. Either method can preserve an old label that the other loses.
+
+[One-pager](solutions/FRL-811/v1/summary.md) · [Paper](solutions/FRL-811/v1/manuscript.md) · [Lean](solutions/FRL-811/v1/lean/Solution.lean) · [Prior work](solutions/FRL-811/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -1640,7 +1646,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-808](questions/FRL-808/v1/) | [What governs the end-to-end nonlinear ICL-versus-TTT separation and trajectory-level Bayes-optimal test-time adaptation beyond frozen kernels?](questions/FRL-808/v1/) | Learning theory | Open question |
 | [FRL-809](questions/FRL-809/v1/) | [Can random-order continual linear classification, convex POCS, and smooth interpolating last-iterate SGD achieve a logarithm-free O(1/k) rate?](questions/FRL-809/v1/) | Optimization | [Lean submission](solutions/FRL-809/v1/) |
 | [FRL-810](questions/FRL-810/v1/) | [How do deep network architectures determine the regularity moduli and non-exponential-in-depth convergence basins of continual learning in homogeneous DNNs?](questions/FRL-810/v1/) | Optimization | Open question |
-| [FRL-811](questions/FRL-811/v1/) | [Does any O(D^2)-memory quadratic weighting scheme prevent forgetting in continual linear classification, and what is the exact implicit bias of early-stopped continual gradient flow?](questions/FRL-811/v1/) | Learning theory | Open question |
+| [FRL-811](questions/FRL-811/v1/) | [Does any O(D^2)-memory quadratic weighting scheme prevent forgetting in continual linear classification, and what is the exact implicit bias of early-stopped continual gradient flow?](questions/FRL-811/v1/) | Learning theory | [Lean submission](solutions/FRL-811/v1/) |
 | [FRL-812](questions/FRL-812/v1/) | [What are the necessary and sufficient task-subspace geometric conditions for sample replay to reduce rather than increase forgetting in continual linear regression?](questions/FRL-812/v1/) | Learning theory | [Lean submission](solutions/FRL-812/v1/) |
 | [FRL-813](questions/FRL-813/v1/) | [Does weakly optimal continual learning of linear regression slabs in ℝ^d (d ≥ 2) force memory growth with the task count T under a finite-precision bit model?](questions/FRL-813/v1/) | Learning theory | [Lean submission](solutions/FRL-813/v1/) |
 | [FRL-814](questions/FRL-814/v1/) | [What is the minimax memory–accuracy frontier for improper continual feature extraction with shared nonlinear representations?](questions/FRL-814/v1/) | Representation learning | Open question |

@@ -1,0 +1,80 @@
+{
+  "articles": {
+    "exercise.md": "6149ebf47a57610ceeeb5c343c10057d5fa23de1f31d953de91c99c18af5e806",
+    "manuscript.md": "ff6f5215da0c57e896d47a8cdd43a40d9bd881b287f5bf2dcef400fb42e9040d",
+    "review/literature.md": "c06584608dc44dcc2a376f04a063793cf67fe2a1368c3f88e0b84166eac99349",
+    "review/scope.md": "ea1aa9c2dcf0617b50f5b787948fdc2b7b5e8fbd2e0d27cb75d1ccf456482472",
+    "summary.md": "3928a080c85833406f8a38a147056becfaa4032950852bbfe64249f7de64d4e7"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "evronlinclass",
+      "sha256": "43e4c109ade7ebe2f957e91c7bb9355836b6f2011210341890b6389059082b6f"
+    },
+    {
+      "paper": "levinsteinreg",
+      "sha256": "07c5154eb9fe0235968b028dd7618752316ca1ab6e1dd61c4a41d85daff1e06b"
+    },
+    {
+      "paper": "schlisermandeepcl",
+      "sha256": "a31e20415fe1b7537e7960375b0685893a92a51f3c7066a67827b86b8bae554c"
+    },
+    {
+      "paper": "zhaoregcl",
+      "sha256": "b60d1066ca4a402fb32900d0a52ca59b9af40b4db43fa010aec243864e055152"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the projection criterion, the randomized bit lower bound, compression and rounding estimates, the uniform path comparison under explicit trajectory conditions, and the example from Figure 6. The manuscript proves the analytic-state obstruction, supplies the streaming implementation and connects the comparison to the original losses. Computation time is unrestricted. Xiao and Jia already give the logistic path geometry and a related fixed-data rate. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "4dec39cf7ac0d82869ece2e052018d4c2c3a01663f29adffe856424b2c72ee65",
+      "source_sha256": "76592eb76f624f687b823510a27c41aabd21ab4cf35604981d5de9fc4843c5f5"
+    },
+    "inputs": [
+      "76592eb76f624f687b823510a27c41aabd21ab4cf35604981d5de9fc4843c5f5"
+    ],
+    "released_source_sha256": "76592eb76f624f687b823510a27c41aabd21ab4cf35604981d5de9fc4843c5f5"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-811",
+  "question_source_pdf_sha256": "43e4c109ade7ebe2f957e91c7bb9355836b6f2011210341890b6389059082b6f",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Two independent referees tested the memory model, projection conditions, path estimates and sharpness examples. The first prompted clearer attribution. The second checked the revised argument, including 65,536 mixed-loss visits. The formal scope distinguishes finite trajectory certificates from the construction of a continuous flow."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 85 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}
