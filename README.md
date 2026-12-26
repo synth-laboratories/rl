@@ -534,12 +534,6 @@ Yes. There exists a unique symmetric Borel probability distribution D on R whose
 
 [One-pager](solutions/FRL-344/v1/summary.md) · [Paper](solutions/FRL-344/v1/manuscript.md) · [Lean](solutions/FRL-344/v1/lean/Solution.lean) · [Prior work](solutions/FRL-344/v1/review/literature.md)
 
-[**FRL-348 · Can one fixed-budget learner attain the best error exponent on every thresholding instance?**](solutions/FRL-348/v1/) · Disproof
-
-No. For every K >= 2, the consistent pointwise supremum error exponent on unit-variance Gaussian thresholding bandits is (1/2) min_i mu_i^2, whereas every consistent fixed-budget learner suffers a hypercube minimax ceiling of at most 2K / (K + 1)^2 < 1/2.
-
-[One-pager](solutions/FRL-348/v1/summary.md) · [Paper](solutions/FRL-348/v1/manuscript.md) · [Lean](solutions/FRL-348/v1/lean/Solution.lean) · [Prior work](solutions/FRL-348/v1/review/literature.md)
-
 [**FRL-387 · Can goal-reaching regret depend only on the optimal policy's return scale?**](solutions/FRL-387/v1/) · Sharp characterization
 
 No burn-in-free all-K bound holds (single-episode regret is Omega(R_* (S + A)) for signed rewards), whereas SM-OVO achieves minimax leading-term regret 130 R_* sqrt(S A K) Lambda_max + 102000 R_* S^2 A Lambda_max^2 depending on non-optimal horizon T_max only logarithmically.
@@ -839,6 +833,12 @@ For unit-variance Gaussian arms the manuscript gives a fixed-confidence bound wi
 The original deterministic rule has a finite expected time to permanent correct leadership and sufficient exploration. The tail decays exponentially, and all counts eventually grow at least linearly. The manuscript also determines when an added logarithmic challenger penalty restores a finite mean in the presence of inferior ties and gives a pairwise stopping test with a sharp second term.
 
 [One-pager](solutions/FRL-347/v1/summary.md) · [Paper](solutions/FRL-347/v1/manuscript.md) · [Lean](solutions/FRL-347/v1/lean/Solution.lean) · [Prior work](solutions/FRL-347/v1/review/literature.md)
+
+[**FRL-348 · Can one fixed-budget learner attain the best error exponent on every thresholding instance?**](solutions/FRL-348/v2/) · No universal optimum for Gaussian signs. The sharp simultaneous fraction is 4K/(K+1)²
+
+Version 1 proved nonexistence and a sharp upper bound on simultaneous performance. Version 2 attains that bound and gives a single rule beating the static oracle at every fixed instance. It also brackets the finite-budget minimax error within K−1 observations and quantifies the cost of allowing the worst instance to vary with the budget.
+
+[One-pager](solutions/FRL-348/v2/summary.md) · [Paper](solutions/FRL-348/v2/manuscript.md) · [Lean](solutions/FRL-348/v2/lean/Solution.lean) · [Prior work](solutions/FRL-348/v2/review/literature.md)
 
 ## Published elsewhere
 
@@ -1207,7 +1207,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-345](questions/FRL-345/v1/) | [Can Tsallis-INF tolerate a fixed fraction of corrupted losses?](questions/FRL-345/v1/) | Exploration | Open question |
 | [FRL-346](questions/FRL-346/v1/) | [Does an oblivious adversary force optimal-order regret in bandits with expert advice?](questions/FRL-346/v1/) | Learning theory | Conjecture |
 | [FRL-347](questions/FRL-347/v1/) | [Can deterministic Top Two explore every arm quickly enough without forced exploration?](questions/FRL-347/v1/) | Exploration | [Lean submission](solutions/FRL-347/v1/) |
-| [FRL-348](questions/FRL-348/v1/) | [Can one fixed-budget learner attain the best error exponent on every thresholding instance?](questions/FRL-348/v1/) | Exploration | [Lean submission](solutions/FRL-348/v1/) |
+| [FRL-348](questions/FRL-348/v1/) | [Can one fixed-budget learner attain the best error exponent on every thresholding instance?](questions/FRL-348/v1/) | Exploration | [Lean submission](solutions/FRL-348/v2/) |
 | [FRL-349](questions/FRL-349/v1/) | [Does uniform top-two sampling attain at least half the optimal best-set rate?](questions/FRL-349/v1/) | Exploration | Conjecture |
 | [FRL-350](questions/FRL-350/v1/) | [Can information-directed top-two sampling attain the optimal best-set sample rate?](questions/FRL-350/v1/) | Exploration | Open question |
 | [FRL-351](questions/FRL-351/v1/) | [Can private quantile best-arm identification avoid linear privacy cost in the number of arms?](questions/FRL-351/v1/) | Exploration | Open question |
