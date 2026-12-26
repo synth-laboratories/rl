@@ -4,7 +4,7 @@
 
 Edition 2026.36 · Reviewed 26 Dec 2026
 
-The 841 questions come from the reinforcement learning literature. **695** have no listed answer, **135** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 841 questions come from the reinforcement learning literature. **694** have no listed answer, **136** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -827,6 +827,12 @@ For every horizon and list of gaps, including ties, a binomial calculation deter
 For a fully observed linear system with both dynamics matrices unknown, full-rank Gaussian noise and a Riccati terminal cost, the manuscript derives exact leading regret constants on shrinking neighborhoods. It also gives bounds within universal factors at every shrinking radius, a policy that needs no known stabilizer, and a sharp cost for isotropic residual excitation.
 
 [One-pager](solutions/FRL-839/v1/summary.md) · [Paper](solutions/FRL-839/v1/manuscript.md) · [Lean](solutions/FRL-839/v1/lean/Solution.lean) · [Prior work](solutions/FRL-839/v1/review/literature.md)
+
+[**FRL-836 · Can fixed-confidence pure exploration match Theorem 33.5 in finite time without ad-hoc forced exploration, and what characterizes instance-dependent simple regret?**](solutions/FRL-836/v1/) · Finite confidence bounds and exact Gaussian exploration prices
+
+For unit-variance Gaussian arms the manuscript gives a fixed-confidence bound with the exact leading coefficient, lower bounds on its additive cost and a sharp two-arm range law. At fixed budget it describes attainable recommendation tails over permutation and translation families and gives exact worst-case pointwise error prices for two benchmarks at every fixed arm count.
+
+[One-pager](solutions/FRL-836/v1/summary.md) · [Paper](solutions/FRL-836/v1/manuscript.md) · [Lean](solutions/FRL-836/v1/lean/Solution.lean) · [Prior work](solutions/FRL-836/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -1683,7 +1689,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-833](questions/FRL-833/v1/) | [Does Online Sabotaged Shortest Path admit a polynomial-time collapsed algorithm with low specialist regret?](questions/FRL-833/v1/) | Optimization | [Lean submission](solutions/FRL-833/v1/) |
 | [FRL-834](questions/FRL-834/v1/) | [Must every non-adaptive stochastic approximation algorithm query suboptimal iterates infinitely often?](questions/FRL-834/v1/) | Optimization | [Lean submission](solutions/FRL-834/v1/) |
 | [FRL-835](questions/FRL-835/v1/) | [What is the optimal gap-dependent pseudo-regret for stochastic decision-theoretic online learning under pure ε-differential privacy?](questions/FRL-835/v1/) | Learning theory | [Lean submission](solutions/FRL-835/v1/) |
-| [FRL-836](questions/FRL-836/v1/) | [Can fixed-confidence pure exploration match Theorem 33.5 in finite time without ad-hoc forced exploration, and what characterizes instance-dependent simple regret?](questions/FRL-836/v1/) | Exploration | Open question |
+| [FRL-836](questions/FRL-836/v1/) | [Can fixed-confidence pure exploration match Theorem 33.5 in finite time without ad-hoc forced exploration, and what characterizes instance-dependent simple regret?](questions/FRL-836/v1/) | Exploration | [Lean submission](solutions/FRL-836/v1/) |
 | [FRL-837](questions/FRL-837/v1/) | [Can local policy optimization under unknown transitions achieve first-order best-of-both-worlds regret and eliminate the comparator corruption penalty C(π)?](questions/FRL-837/v1/) | Exploration | Open question |
 | [FRL-838](questions/FRL-838/v1/) | [What is the optimal non-asymptotic sample complexity of partially observed linear system identification under process noise, and how do weighted subspace realizations compare?](questions/FRL-838/v1/) | Partial observability | Open question |
 | [FRL-839](questions/FRL-839/v1/) | [What is the exact system-theoretic parameter dependence in finite-sample adaptive LQR regret?](questions/FRL-839/v1/) | Optimization | [Lean submission](solutions/FRL-839/v1/) |

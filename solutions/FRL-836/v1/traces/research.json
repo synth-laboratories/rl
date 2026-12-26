@@ -1,0 +1,80 @@
+{
+  "articles": {
+    "exercise.md": "648ed4180a40c53cd82799bb21b22e9dfe58b051ab7d5c3929c1631be030f091",
+    "manuscript.md": "b81f0c1f86c63f10485603eeb92dd2c87ce10505f2fc867b098272499290ede4",
+    "review/literature.md": "bb5d11d824c2de1c9df6e079ebd5e0e98847276c6f442d1de96ad6213dea795e",
+    "review/scope.md": "8fcc20e5130869c7768c3d122e21f4bd8f41dcfbf5106601fc215c97fce69965",
+    "summary.md": "f8497a8f7456ddd3a82ee99136bfd6ce7d9bddcc075154f29292e917c054bf8a"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "explorationgames",
+      "sha256": "6d10b4bc7e0f601fceaeb5966b8030f0f3cc08ce7a3a04f252733c0e9be91c30"
+    },
+    {
+      "paper": "kaufmanncomplexity",
+      "sha256": "034fbca521666f7eea11a77f7f169f962de7f80a3f731b110d07eb1e6b6e4a4a"
+    },
+    {
+      "paper": "lattimorebook",
+      "sha256": "b71acb03034d73ca0ea148c9c6a91c34a88dd8c7ab8471af38035b34399bad9f"
+    },
+    {
+      "paper": "manyarm",
+      "sha256": "6f27abd0f43656e22f406335c82433dc8503f272fd7bcc4654e4fef255b8ba9c"
+    }
+  ],
+  "coverage": "Model-generated research. The finite-budget calculation keeps all thresholds on the same recommendation. A sampling rule that lets arms return matches information bounds from unequal displacements. Lean checks finite reductions, the signed observation norm, weight transfers and a deterministic error-path bound under explicit schedule and support conditions. The probability arguments, construction of general schedules from rankings and limit passages are in prose. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "dc19d8a899bef454ccba78e29492fc5be5a80548ec283069b4fec089dc760e09",
+      "source_sha256": "0e27b1e59a90ead3d233afe8fcc164c645c22b4134a6ed0a8b01c7dcfb14a089"
+    },
+    "inputs": [
+      "0e27b1e59a90ead3d233afe8fcc164c645c22b4134a6ed0a8b01c7dcfb14a089"
+    ],
+    "released_source_sha256": "0e27b1e59a90ead3d233afe8fcc164c645c22b4134a6ed0a8b01c7dcfb14a089"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-836",
+  "question_source_pdf_sha256": "b71acb03034d73ca0ea148c9c6a91c34a88dd8c7ab8471af38035b34399bad9f",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Formalization exposed an incorrect signed covariance identity in an earlier draft. The revised proof accounts for negative contributions and rounds that enlarge the set of labels. Two fresh independent referees passed the six scoped theorems and tested the replacement argument on exact histories and constrained projections."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 190 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}
