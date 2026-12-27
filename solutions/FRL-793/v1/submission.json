@@ -1,0 +1,31 @@
+{
+  "authorship": "model-generated",
+  "checked_declarations": 139,
+  "claim": "Replay count alone cannot predict rank or optimality. In a two-action problem, the parity of replay counts selects between different limiting policies. For a shared ReLU network, sufficiently scaled and well-conditioned initial features permit convergence with both layers trained.",
+  "comparison": "Lean checks the two-action updates, the exact basin split, the lasting-correction criterion, a finite-horizon recovery bound, pathwise delay and rebalancing estimates, and a sufficient convergence theorem for shared features. The paper develops the stochastic limits, local stability beyond balanced rows and further control examples.",
+  "credits": {
+    "compute": [
+      "OpenAI (inference)",
+      "Synth Laboratories (local verification)"
+    ],
+    "model_design": [
+      "OpenAI (Codex and GPT-6.2 Sol)"
+    ]
+  },
+  "date": "2026-12-27",
+  "directory": "solutions/FRL-793/v1",
+  "human_technical_review": "pending",
+  "id": "FRL-793",
+  "lean_checked": true,
+  "priority": "unestablished",
+  "question_file": "questions/FRL-793/v1/question.json",
+  "question_revision": 1,
+  "question_sha256": "54784f1b1be2db567860717364b9ca46ea7fcaba3d2d4319b292a0acad289a44",
+  "reader_confirmation": "unrecorded",
+  "source_sha256": "79c8e53183af519b91c3a4a17f26b0356c388c92f4ebbfc108db612288c235b3",
+  "theorem": "Replay.copy_bad_policy",
+  "title": "What are the exact finite-width nonlinear effective-rank collapse dynamics in bootstrapped Q-learning, and what minimal regularizer guarantees both non-collapse and convergence to Q*?",
+  "trace_coverage": "Stage records with redactions",
+  "verdict": "Full effective rank can persist while every copied policy takes the wrong action. A single extra replay visit can correct it.",
+  "version": 1
+}

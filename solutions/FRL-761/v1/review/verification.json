@@ -1,0 +1,196 @@
+{
+  "command": [
+    "lean",
+    "--trust=0",
+    "-M3600",
+    "-j2",
+    "-DwarningAsError=true",
+    "Solution.lean"
+  ],
+  "source_sha256": "137e6d8e1e9f7ce941bd770a7f32a801763e3a6a4d9d27f4909ee0b356e5bd9a",
+  "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "binary_sha256_on_review_host": "9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+  "platform": "macOS arm64",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "mathlib_manifest_sha256": "d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8",
+  "package_revisions": {
+    "plausible": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+    "LeanSearchClient": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+    "importGraph": "d768126816be17600904726ca7976b185786e6b9",
+    "proofwidgets": "556caed0eadb7901e068131d1be208dd907d07a2",
+    "aesop": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+    "Qq": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+    "batteries": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+    "Cli": "91c18fa62838ad0ab7384c03c9684d99d306e1da"
+  },
+  "date": "2026-12-27",
+  "exit_code": 0,
+  "stdout": "'FrontierRL.Dimensions.negativeEdge' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Dimensions.thresholdColors' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Dimensions.thresholdIff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Dimensions.separateLists' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Dimensions.beatsTrans' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Dimensions.higherTotal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Dimensions.topBound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Dimensions.frontPositive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Dimensions.edgeExceedsBase' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Dimensions.frontColors' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Dimensions.columnSigns' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Dimensions.baseAntichain' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Dimensions.defeated' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Dimensions.paretoIff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Dimensions.levelPositive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Dimensions.levelsIff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Dimensions.tagGap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Dimensions.vertexLoss' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Dimensions.rowBound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Dimensions.maxMinUpper' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Dimensions.maxMinSharp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Dimensions.lowerTailUnit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Dimensions.variancePenalty' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Dimensions.varianceBranch' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Dimensions.twoAttemptIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Dimensions.twoAttemptGap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Dimensions.strictTradeoffIff' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "stderr": "",
+  "checks": {
+    "FrontierRL.Dimensions.negativeEdge": "∀ {V C : Type} [Fintype V] [DecidableEq V] [DecidableEq C] (E : Finset (Finset V)) (c : V → C) (_hc : proper E c) (e : Finset V) (_he : e ∈ E) (j : C), score (columns c) e j < 0",
+    "FrontierRL.Dimensions.thresholdColors": "∀ {V C : Type} [DecidableEq V] (E : Finset (Finset V)) (r : V → C → ℝ) (t : C → ℝ) (_h : thresholds E r t) (_hh : ∀ e ∈ E, e.Nonempty), ∃ c : V → C, proper E c",
+    "FrontierRL.Dimensions.thresholdIff": "∀ {V C : Type} [Fintype V] [DecidableEq V] [DecidableEq C] (E : Finset (Finset V)) (_hh : ∀ e ∈ E, e.Nonempty), (∃ r : V → C → ℝ, ∃ t, thresholds E r t) ↔ ∃ c : V → C, proper E c",
+    "FrontierRL.Dimensions.separateLists": "∀ {V : Type} [DecidableEq V] (E : Finset (Finset V)) (_hh : ∀ e ∈ E, 1 < e.card) (x : Finset V) (_hx : rejected E x), ¬base x",
+    "FrontierRL.Dimensions.beatsTrans": "∀ {V C : Type} (r : V → C → ℝ) (x y z : Finset V) (_h : beats r x y) (_g : beats r y z), beats r x z",
+    "FrontierRL.Dimensions.higherTotal": "∀ {V C : Type} [Fintype C] (r : V → C → ℝ) (x y : Finset V) (_h : beats r x y), ∑ j, score r y j < ∑ j, score r x j",
+    "FrontierRL.Dimensions.topBound": "∀ {V C : Type} [Fintype V] [Fintype C] [DecidableEq V] (E : Finset (Finset V)) (r : V → C → ℝ) (_hf : front E r) (x : Finset V) (_hx : base x ∨ rejected E x), ∃ y, base y ∧ ∀ j, score r x j ≤ score r y j",
+    "FrontierRL.Dimensions.frontPositive": "∀ {V C : Type} [DecidableEq V] (E : Finset (Finset V)) (r : V → C → ℝ) (_hf : front E r) (_hh : ∀ e ∈ E, 1 < e.card) (_hp : paired E) (i : V), ∃ j, 0 < r i j",
+    "FrontierRL.Dimensions.edgeExceedsBase": "∀ {V C : Type} [DecidableEq V] (E : Finset (Finset V)) (r : V → C → ℝ) (e : Finset V) (_he : e ∈ E) (_hh : 1 < e.card) (j : C) (_hs : ∀ i ∈ e, 0 < r i j) (x : Finset V) (_hx : base x), ∃ y, rejected E y ∧ score r x j < score r y j",
+    "FrontierRL.Dimensions.frontColors": "∀ {V C : Type} [Fintype V] [Fintype C] [DecidableEq V] (E : Finset (Finset V)) (r : V → C → ℝ) (_hf : front E r) (_hh : ∀ e ∈ E, 1 < e.card) (_hp : paired E), ∃ c : V → C, proper E c",
+    "FrontierRL.Dimensions.columnSigns": "∀ {V C : Type} [Fintype V] [Nontrivial C] [DecidableEq C] (c : V → C) (i : V), (∃ j, 0 < columns c i j) ∧ ∃ j, columns c i j < 0",
+    "FrontierRL.Dimensions.baseAntichain": "∀ {V C : Type} [Fintype V] [Nontrivial C] [DecidableEq C] (c : V → C) (x y : Finset V) (_hx : base x) (_hy : base y), ¬ beats (columns c) x y",
+    "FrontierRL.Dimensions.defeated": "∀ {V C : Type} [Fintype V] [Nonempty C] [DecidableEq V] [DecidableEq C] (E : Finset (Finset V)) (c : V → C) (_hc : proper E c) (x : Finset V) (_hx : rejected E x), ∃ y, base y ∧ beats (columns c) y x",
+    "FrontierRL.Dimensions.paretoIff": "∀ {V C : Type} [Fintype V] [Fintype C] [Nontrivial C] [DecidableEq V] [DecidableEq C] (E : Finset (Finset V)) (_hh : ∀ e ∈ E, 1 < e.card) (_hp : paired E), (∃ r : V → C → ℝ, front E r) ↔ ∃ c : V → C, proper E c",
+    "FrontierRL.Dimensions.levelPositive": "∀ {V C : Type} [DecidableEq V] (E : Finset (Finset V)) (r : V → C → ℝ) (_h : levelTests E r) (_hp : paired E) (i : V), ∃ j, 0 < r i j",
+    "FrontierRL.Dimensions.levelsIff": "∀ {V C : Type} [Fintype V] [Nontrivial C] [DecidableEq V] [DecidableEq C] (E : Finset (Finset V)) (_hh : ∀ e ∈ E, e.Nonempty) (_hp : paired E), (∃ r : V → C → ℝ, levelTests E r) ↔ ∃ c : V → C, proper E c",
+    "FrontierRL.Dimensions.tagGap": "∀ (p x y : ℝ) (i j : ℕ) (_hp : 0 ≤ p) (_hx : x ≤ p*(p+1)) (_hy : -(p*(p+1)) ≤ y) (_h : i < j), 4*(p+1)^2*i+x < 4*(p+1)^2*j+y",
+    "FrontierRL.Dimensions.vertexLoss": "∀ {P V R : Type} (opt : R → P → Prop) (fiber : V → P → Prop) (U : P → ℝ) (floor : V → ℝ) (best : ℝ) (v : V) (_hv : ∀ w, floor w ≤ floor v) (_hl : ∀ w p, fiber w p → floor w ≤ U p) (_hu : ∀ w a, (∀ p, fiber w p → a ≤ U p) → a ≤ floor w) (_hface : ∀ r, ∃ w, ∀ p, fiber w p → opt r p) (_hexpose : ∃ r, ∀ p, opt r p → fiber v p), IsLeast {gap | guaranteed opt U best gap} (best - floor v)",
+    "FrontierRL.Dimensions.rowBound": "∀ {K : Type} [Fintype K] [DecidableEq K] (z : K → ℝ) (b : ℝ) (_h1 : ∀ i, z i ≤ 1) (_hb : ∃ i, z i ≤ b), ∑ i, z i ≤ (Fintype.card K:ℝ) - 1 + b",
+    "FrontierRL.Dimensions.maxMinUpper": "∀ {K Z : Type} [Fintype K] [Nonempty K] [DecidableEq K] [Fintype Z] (z : Z → K → ℝ) (w : Z → ℝ) (b u : ℝ) (_h1 : ∀ p i, z p i ≤ 1) (_hb : ∀ p, ∃ i, z p i ≤ b) (_hw : ∀ p, 0 ≤ w p) (_hm : ∑ p, w p = 1) (_hu : ∀ i, u ≤ ∑ p, w p * z p i), u-b ≤ (1-1/(Fintype.card K:ℝ))*(1-b)",
+    "FrontierRL.Dimensions.maxMinSharp": "∀ {K : Type} [Fintype K] [Nonempty K] [DecidableEq K] (b : ℝ) (_hb : b ≤ 1), ∃ (z : K → K → ℝ) (w : K → ℝ), (∀ p i, b ≤ z p i ∧ z p i ≤ 1) ∧ (∀ p, z p p = b) ∧ (∀ p, 0 ≤ w p) ∧ ∑ p, w p = 1 ∧ ∀ i, (∑ p, w p * z p i) - b = (1-1/(Fintype.card K:ℝ))*(1-b)",
+    "FrontierRL.Dimensions.lowerTailUnit": "∀ (α w m u : ℝ) (_h1 : α ≤ 1) (_hz : 0 ≤ u) (_hw : m-(1-α)*w ≤ α*u), m-u ≤ (1-α)*w",
+    "FrontierRL.Dimensions.variancePenalty": "∀ (w m q lam : ℝ) (_hl : 0 ≤ lam) (_h : q ≤ w*m), lam * (q-m^2) ≤ lam*w^2/4",
+    "FrontierRL.Dimensions.varianceBranch": "∀ (w lam : ℝ), (w/2-lam*(w^2*(1-3/5)/(8*(1+3/5))))-(3*w/4-lam*w^2/16) = lam*w^2/32-w/4",
+    "FrontierRL.Dimensions.twoAttemptIdentity": "∀ (α b p q : ℝ) (_hab : b = 1-α), (b-q*(b-p))*(1+q*(1-p)) = b + (q*p*α-q^2*(b-p)*(1-p))",
+    "FrontierRL.Dimensions.twoAttemptGap": "∀ (α b p q g : ℝ) (_ha : 0 < α) (_hb : 0 < b) (_hab : b = 1-α) (_hp : p = b/4) (_hq : q = α/4) (_hg : g = α*b/128), 0 < p ∧ 2*p < b ∧ 0 < q ∧ q < 1 ∧ 0 < g ∧ g < 1 ∧ 2*g^2 ≤ g * ((b-q*(b-p))*(1+q*(1-p))-b) / α",
+    "FrontierRL.Dimensions.strictTradeoffIff": "∀ {V C : Type} [Fintype V] [Nontrivial C] [DecidableEq V] [DecidableEq C] (E : Finset (Finset V)) (_hh : ∀ e ∈ E, e.Nonempty) (_hp : paired E), (∃ r : V → C → ℝ, levelTests E r ∧ ∀ i, (∃ j, 0 < r i j) ∧ ∃ j, r i j < 0) ↔ ∃ c : V → C, proper E c"
+  },
+  "axioms": {
+    "FrontierRL.Dimensions.negativeEdge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Dimensions.thresholdColors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Dimensions.thresholdIff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Dimensions.separateLists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Dimensions.beatsTrans": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Dimensions.higherTotal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Dimensions.topBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Dimensions.frontPositive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Dimensions.edgeExceedsBase": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Dimensions.frontColors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Dimensions.columnSigns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Dimensions.baseAntichain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Dimensions.defeated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Dimensions.paretoIff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Dimensions.levelPositive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Dimensions.levelsIff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Dimensions.tagGap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Dimensions.vertexLoss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Dimensions.rowBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Dimensions.maxMinUpper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Dimensions.maxMinSharp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Dimensions.lowerTailUnit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Dimensions.variancePenalty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Dimensions.varianceBranch": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Dimensions.twoAttemptIdentity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Dimensions.twoAttemptGap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Dimensions.strictTradeoffIff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

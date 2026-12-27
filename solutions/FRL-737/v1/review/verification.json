@@ -1,0 +1,268 @@
+{
+  "command": [
+    "lean",
+    "--trust=0",
+    "-M3600",
+    "-j2",
+    "-DwarningAsError=true",
+    "Solution.lean"
+  ],
+  "source_sha256": "289007cc681048eab4608d9d6eb07312ef3508b0a8b8f5774be063d68843d090",
+  "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "binary_sha256_on_review_host": "9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+  "platform": "macOS arm64",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "mathlib_manifest_sha256": "d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8",
+  "package_revisions": {
+    "plausible": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+    "LeanSearchClient": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+    "importGraph": "d768126816be17600904726ca7976b185786e6b9",
+    "proofwidgets": "556caed0eadb7901e068131d1be208dd907d07a2",
+    "aesop": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+    "Qq": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+    "batteries": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+    "Cli": "91c18fa62838ad0ab7384c03c9684d99d306e1da"
+  },
+  "date": "2026-12-27",
+  "exit_code": 0,
+  "stdout": "'FrontierRL.Library.backup_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Library.improvement' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Library.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Library.projection_error' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Library.color_valid' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Library.offer_payoff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Library.payoff_max' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Library.fallback_guarantee' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Library.color_exact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Library.wrong_entry' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Library.correct_entry' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Library.substantial_mass' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Library.extract_color' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Library.unavoidable_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Library.greedy_exists' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Library.coeff_floor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Library.threshold_conflict' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Library.side_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Library.coord_conflict' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Library.grid_conflict' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Library.grid_size' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Library.separate_entries' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Library.calibrate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Library.calibrate_pair' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Library.universal_small' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Library.universal_sign' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Library.sign_consistency' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Library.blocked_clause' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Library.high_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Library.clause_margin' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Library.forced_progress' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Library.no_worst_task' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Library.tasks_approach' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Library.loss_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Library.missed_entry' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Library.no_zero_library' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Library.entry_score_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Library.uniform_small_loss' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Library.zero_infimum' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "stderr": "",
+  "checks": {
+    "FrontierRL.Library.backup_gap": "∀ {S : Type} [Fintype S] (P : S → S → ℝ) (r : S → ℝ) (γ c : ℝ) (v u : S → ℝ) (s : S) (_hn : ∀ t, 0 ≤ P s t) (_hs : ∑ t, P s t = 1) (_hg : 0 ≤ γ) (_hu : ∀ t, v t - u t ≤ c), backup P r γ v s - backup P r γ u s ≤ γ * c",
+    "FrontierRL.Library.improvement": "∀ {S I : Type} [Fintype S] [Fintype I] (P : S → S → ℝ) (r : S → ℝ) (γ : ℝ) (v : I → S → ℝ) (g : S → ℝ) (hit : S → I) (_hn : ∀ s t, 0 ≤ P s t) (_hs : ∀ s, ∑ t, P s t = 1) (_hg : 0 ≤ γ) (_hd : γ < 1) (_hfix : ∀ s, g s = backup P r γ g s) (_hsel : ∀ s i, v i s ≤ backup P r γ (v (hit s)) s), ∀ s, backup P r γ (v (hit s)) s ≤ g s",
+    "FrontierRL.Library.transfer": "∀ {S : Type} [Fintype S] (P : S → S → ℝ) (r : S → ℝ) (γ R δ : ℝ) (v opt g : S → ℝ) (s : S) (_hn : ∀ t, 0 ≤ P s t) (_hs : ∑ t, P s t = 1) (_hg : 0 ≤ γ) (_hnet : ∀ t, opt t - v t ≤ 2 * R * δ) (_ho : opt s = backup P r γ opt s) (_hi : backup P r γ v s ≤ g s), opt s - g s ≤ 2 * γ * R * δ",
+    "FrontierRL.Library.projection_error": "∀ (t R ε δ D gap : ℝ) (_hr : 0 < R) (_h : R ≤ t) (_hp : t * gap ≤ δ * D - D ^ 2) (_he : δ ^ 2 ≤ 4 * R * ε), gap ≤ ε",
+    "FrontierRL.Library.color_valid": "∀ {V I : Type} [DecidableEq I] (G : Graph V) (c : V → I) (_hc : proper G c), valid G (colorTable c)",
+    "FrontierRL.Library.offer_payoff": "∀ {V I : Type} (G : Graph V) (p : I → V → V → ℝ) (α : ℝ) (w : V → ℝ) (u : Move V I) (_hp : valid G p), offer G p α w u ≤ payoff G α w u",
+    "FrontierRL.Library.payoff_max": "∀ {V I : Type} (G : Graph V) (α : ℝ) (w : V → ℝ) (u : Move V I) (i : V) (_ha : 0 ≤ α) (_hn : ∀ j, 0 ≤ w j) (_hm : ∀ j, w j ≤ w i), payoff G α w u ≤ w i",
+    "FrontierRL.Library.fallback_guarantee": "∀ {V I : Type} (G : Graph V) (p : I → V → V → ℝ) (α : ℝ) (w : V → ℝ) (u : Move V I) (i : V) (_hp : valid G p) (_h : greedy G p α w u), (1 - α) * w i ≤ payoff G α w u",
+    "FrontierRL.Library.color_exact": "∀ {V I : Type} [DecidableEq I] (G : Graph V) (c : V → I) (α : ℝ) (w : V → ℝ) (u : Move V I) (i : V) (_hc : proper G c) (_ha : 0 ≤ α) (_hn : ∀ j, 0 ≤ w j) (_hm : ∀ j, w j ≤ w i) (_h : greedy G (colorTable c) α w u), payoff G α w u = w i",
+    "FrontierRL.Library.wrong_entry": "∀ {V I : Type} [DecidableEq V] (G : Graph V) (α : ℝ) (i j : V) (a : I) (_hne : i ≠ j), payoff G α (pureTask i) (.enter j a) ≤ 1 / 2",
+    "FrontierRL.Library.correct_entry": "∀ {V I : Type} [DecidableEq V] (G : Graph V) (p : I → V → V → ℝ) (α : ℝ) (i : V) (a : I) (_h : greedy G p α (pureTask i) (.enter i a)), (∑ j ∈ G.adj i, (1 - p a i j)) ≤ α * G.D",
+    "FrontierRL.Library.substantial_mass": "∀ {V I : Type} [DecidableEq V] (G : Graph V) (p : I → V → V → ℝ) (α : ℝ) (i : V) (a : I) (_hk : α * G.D ≤ 1 / 4) (_hp : valid G p) (_h : greedy G p α (pureTask i) (.enter i a)), ∀ j ∈ G.adj i, 3 / 4 ≤ p a i j",
+    "FrontierRL.Library.extract_color": "∀ {V I : Type} [DecidableEq V] (G : Graph V) (p : I → V → V → ℝ) (α : ℝ) (_hk : α * G.D ≤ 1 / 4) (_hp : valid G p) (_h : ∀ i, ∃ u : Move V I, greedy G p α (pureTask i) u ∧ 1 - α < payoff G α (pureTask i) u), ∃ c : V → I, proper G c",
+    "FrontierRL.Library.unavoidable_gap": "∀ {V I : Type} [DecidableEq V] (G : Graph V) (p : I → V → V → ℝ) (α : ℝ) (_hk : α * G.D ≤ 1 / 4) (_hp : valid G p) (_hn : ¬ ∃ c : V → I, proper G c), ∃ i, ∀ u : Move V I, greedy G p α (pureTask i) u → payoff G α (pureTask i) u = 1 - α",
+    "FrontierRL.Library.greedy_exists": "∀ {V I : Type} [Fintype V] [Fintype I] [Nonempty V] (G : Graph V) (p : I → V → V → ℝ) (α : ℝ) (w : V → ℝ), ∃ u : Move V I, greedy G p α w u",
+    "FrontierRL.Library.coeff_floor": "∀ (n k : ℕ) (_hn : 1 ≤ n) (_hk : n ≤ k), 1 / (k : ℝ) ≤ coeff n",
+    "FrontierRL.Library.threshold_conflict": "∀ (p q : ℕ) (x : ℕ → ℝ) (_h : p < q) (_hx : ∀ j, 0 ≤ x j ∧ x j ≤ 1), 1 ≤ ∑ j ∈ Finset.Ico p q, (coeff (j+1-p) * x j + coeff (q-j) * (1 - x j))",
+    "FrontierRL.Library.side_nonneg": "∀ (p j : ℕ) (x : ℝ) (_h : 0 ≤ x ∧ x ≤ 1), 0 ≤ side p j x",
+    "FrontierRL.Library.coord_conflict": "∀ (m p q : ℕ) (x : ℕ → ℝ) (_h : p < q) (_hk : q < m) (_hx : ∀ j, 0 ≤ x j ∧ x j ≤ 1), 1 ≤ diag m p x + diag m q x",
+    "FrontierRL.Library.grid_conflict": "∀ {r m : ℕ} (p q : Grid r m) (x : Fin r → ℕ → ℝ) (_hne : p ≠ q) (_hx : ∀ i j, 0 ≤ x i j ∧ x i j ≤ 1), 1 ≤ cost p x + cost q x",
+    "FrontierRL.Library.grid_size": "∀ {r m : ℕ} {I : Type} [Fintype I] (x : I → Fin r → ℕ → ℝ) (_hx : ∀ a i j, 0 ≤ x a i j ∧ x a i j ≤ 1) (_cover : ∀ p : Grid r m, ∃ a, cost p (x a) ≤ 1 / 4), m ^ r ≤ Fintype.card I",
+    "FrontierRL.Library.separate_entries": "∀ (A B δ D τ : ℝ) (_ha : 0 ≤ A) (_hb : 0 ≤ B) (_hd : 0 ≤ δ) (_hsep : δ ≤ D) (_ht : τ ≤ B * δ) (_he : B ≤ A * δ / 8), A * (1 - D ^ 2 / 2) + 2 * B * D ≤ A - τ",
+    "FrontierRL.Library.calibrate": "∀ (p bprob : ℝ) (_hl : 0 ≤ bprob) (_hp : 1 ≤ p * (1 + bprob)), 1 - bprob ≤ p",
+    "FrontierRL.Library.calibrate_pair": "∀ (p bprob score : ℝ) (_hw : score ≤ p * (2 + bprob) + (1 - p) * (1 + bprob)) (_hp : 2 ≤ score), 1 - bprob ≤ p",
+    "FrontierRL.Library.universal_small": "∀ (bprob h l : ℝ) (_hl : 0 < bprob) (_hu : bprob ≤ 1 / 16) (_hh : 3 / 4 ≤ h) (_hx : l ≤ 1), (-(2 - bprob) * h + l - 8 * bprob) / (1 - bprob) < 0",
+    "FrontierRL.Library.universal_sign": "∀ (bprob h l : ℝ) (_hu : bprob ≤ 1 / 16), (1 - bprob) * ((-(2 - bprob) * h + l - 8 * bprob) / (1 - bprob)) + bprob * (-h) - (-2*h) = l - 8 * bprob",
+    "FrontierRL.Library.sign_consistency": "∀ {X Y : Type} (x : X → Bool) (v : Y → ℝ) (bprob h : ℝ) (l : Lit X Y) (_hl : 0 < bprob) (_hu : bprob ≤ 1/16) (_hh : h ≤ 1) (_ha : 0 ≤ aligned x v bprob h l), truth x (completeSigns v) l",
+    "FrontierRL.Library.blocked_clause": "∀ {X Y K : Type} (C : K → Lit X Y → Prop) (x : X → Bool) (v : Y → ℝ) (bprob h : ℝ) (_hl : 0 < bprob) (_hu : bprob ≤ 1/16) (_hh : h ≤ 1) (_hw : ∀ y, ¬ sat C x y), ∃ k, ∀ l, C k l → aligned x v bprob h l < 0",
+    "FrontierRL.Library.high_expectation": "∀ (p bprob z : ℝ) (_hp : 1 - bprob ≤ p) (_hb : p * (-3 / 2) + (1 - p) * (-5 / 2) ≤ z), -3 / 2 - bprob ≤ z",
+    "FrontierRL.Library.clause_margin": "∀ {X Y : Type} (l : Lit X Y) (bprob z V : ℝ) (_hl : 0 < bprob) (_hu : bprob ≤ 1 / 16) (_hz : floorScore bprob l ≤ z) (_hv : -4 ≤ V), -2 + 2 * bprob < (1 - bprob) * z + bprob * V",
+    "FrontierRL.Library.forced_progress": "∀ {X Y K : Type} (C : K → Lit X Y → Prop) (x : X → Bool) (y : Y → Bool) (V : K → ℝ) (z : Lit X Y → ℝ) (bprob pc pb : ℝ) (_hl : 0 < bprob) (_hu : bprob ≤ 1 / 16) (_hc : 1 - bprob ≤ pc) (_hb : 1 - bprob ≤ pb) (_hs : sat C x y) (_hz : ∀ l, truth x y l → floorScore bprob l ≤ z l) (_hv : ∀ k, -4 ≤ V k), -2 * pc < -1 ∧ ∀ k, ∃ l, C k l ∧ max (-2 * pc) (-4 * pb) < (1 - bprob) * z l + bprob * V k",
+    "FrontierRL.Library.no_worst_task": "∀ (x : ℝ), taskGap x < 1 / 4",
+    "FrontierRL.Library.tasks_approach": "∀ (ε : ℝ) (_he : 0 < ε), ∃ x : ℝ, 0 ≤ x ∧ x ≤ 1 ∧ 1 / 4 - ε < taskGap x",
+    "FrontierRL.Library.loss_nonneg": "∀ (p x b : ℝ), 0 ≤ localLoss p x b",
+    "FrontierRL.Library.missed_entry": "∀ (p : ℝ) (_hp : 0 < p), p / 32 ≤ libraryLoss p (1 / 4 - p / 16)",
+    "FrontierRL.Library.no_zero_library": "∀ (p : ℝ) (_hp : 0 ≤ p) (_hu : p ≤ 1), ∃ x : ℝ, 0 ≤ x ∧ x ≤ 1 ∧ 0 < libraryLoss p x",
+    "FrontierRL.Library.entry_score_bounds": "∀ (p x : ℝ) (_hp : 0 < p) (_hu : p < 1) (_hx : 0 ≤ x) (_ho : x ≤ 1), 0 < estimate p x ∧ estimate p x ≤ actual x",
+    "FrontierRL.Library.uniform_small_loss": "∀ (p x : ℝ) (_hp : 0 < p) (_hu : p < 1) (_hx : 0 ≤ x) (_ho : x ≤ 1), libraryLoss p x ≤ p / 4",
+    "FrontierRL.Library.zero_infimum": "∀ (ε : ℝ) (_he : 0 < ε), ∃ p : ℝ, 0 < p ∧ p < 1 ∧ ∀ x : ℝ, 0 ≤ x → x ≤ 1 → libraryLoss p x < ε"
+  },
+  "axioms": {
+    "FrontierRL.Library.backup_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Library.improvement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Library.transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Library.projection_error": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Library.color_valid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Library.offer_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Library.payoff_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Library.fallback_guarantee": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Library.color_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Library.wrong_entry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Library.correct_entry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Library.substantial_mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Library.extract_color": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Library.unavoidable_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Library.greedy_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Library.coeff_floor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Library.threshold_conflict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Library.side_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Library.coord_conflict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Library.grid_conflict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Library.grid_size": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Library.separate_entries": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Library.calibrate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Library.calibrate_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Library.universal_small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Library.universal_sign": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Library.sign_consistency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Library.blocked_clause": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Library.high_expectation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Library.clause_margin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Library.forced_progress": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Library.no_worst_task": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Library.tasks_approach": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Library.loss_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Library.missed_entry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Library.no_zero_library": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Library.entry_score_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Library.uniform_small_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Library.zero_infimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

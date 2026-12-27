@@ -1,0 +1,79 @@
+{
+  "articles": {
+    "exercise.md": "dfb308dd8fcb4297bade02dacbbd514d2a658f12394d789a6a05cbec26288d16",
+    "manuscript.md": "328190fdb328d26cee7491f42ca1a376a98f9360dc2b81ff798dcfaf09799f2d",
+    "review/literature.md": "e5868b141d8a4e268ac4b5cee1feb1f55f697c570793a5dda20110a711d2c223",
+    "review/scope.md": "fece8f3e9d3f7ac2f2e43de52f2640dfd4ec0dbf5a0949842aa9e38e1e719f65",
+    "summary.md": "8c811a790988a3e98f9710af92d6179f889703fc3d55ace57d2c4b25ef5879d4"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "hackorder",
+      "sha256": "d9a8567f6d5bc9fa23754b93391b02aac7750c29240b86a89c5248b048cbe8fc"
+    },
+    {
+      "paper": "karwowskigoodhart",
+      "sha256": "691739d9c473a7d9813e6045a8bd5136494f127d592a9ea64d245e9730c9f94e"
+    },
+    {
+      "paper": "laidlawproxies",
+      "sha256": "0269af77c966735713aa3f914311ca96fbec6c0c4584c1209e99eabf9470b1e5"
+    },
+    {
+      "paper": "skalsestarc",
+      "sha256": "aac643c31953496899fadfa5ad9edc0dd1e90134c3bc6eb5a8ffbc93edc4730f"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the geometric criterion, analytic rigidity, compact construction, angular support and conic feasibility. The paper gives the occupancy interpretation, matching regret certificates and thresholds. The angular model compares each policy with the optimizer of the same hidden reward. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "4b31a5a9d3c42f5e315fa1991a6715e34da867b8f33c8c09bc915463cb5a1c9c",
+      "source_sha256": "6b6829ced32b612f4150c21cf56f6894aa5b3766fe91399227b9b8d10138c6ea"
+    },
+    "inputs": [
+      "6b6829ced32b612f4150c21cf56f6894aa5b3766fe91399227b9b8d10138c6ea"
+    ],
+    "released_source_sha256": "6b6829ced32b612f4150c21cf56f6894aa5b3766fe91399227b9b8d10138c6ea"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-760",
+  "question_source_pdf_sha256": "d9a8567f6d5bc9fa23754b93391b02aac7750c29240b86a89c5248b048cbe8fc",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The review distinguished projected reward geometry from reference-weighted Pearson correlation. The paper specifies the projection space, treats the case of a unique proxy maximizer equal to the baseline and separates losing optimality, falling below the baseline and complete reversal."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 32 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

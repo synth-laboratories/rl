@@ -1,0 +1,75 @@
+{
+  "articles": {
+    "exercise.md": "be489ac3a8e6c7fa78648db6ac6c0f63fef7683bb66088e7d619224afe2240b0",
+    "manuscript.md": "d2efeb5621a8c86c6165f6d8959d71ca6329b12ed10ec2099ff6c1e3f69edc26",
+    "review/literature.md": "8c86137ffcba58ea63d91e4b6b7744d80cc17b526c3bb67a7ce41ec0ae0445cf",
+    "review/scope.md": "40fc7cc7173d82658a131aa0b881c00181dd447be75032eee391f41368240d6d",
+    "summary.md": "d5246b70c9bf94565825caff2c7f5e6f16db92eabb66bd83bc49cd0a2e25ce7e"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "conitzersocial",
+      "sha256": "2fffb4b4e94e13b1074f226c9427c3ac0e378fc85bae8c137b74f3fdf66802cb"
+    },
+    {
+      "paper": "geaxioms",
+      "sha256": "325f53e4a98cefd726d7687a16fdd2fc3395d725d4dabafdc9ef34f8f4b9e3d0"
+    },
+    {
+      "paper": "siththaranjandpl",
+      "sha256": "4b7df21ac6993a6fcffdf3611e5d43f3296d18991a62afcf63dba6b3de3f3a72"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the finite collision and contradiction for rules on lists of linear weights, plus the main properties of the first-place rule. The paper lifts ranking rules to this model and explains the running time. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "7977d1e98da2225164b00c306611e469518e2d7f37d9ebbf276816f6868a2764",
+      "source_sha256": "61f1ea19c0b9912e3dc533c3eeba52a5e0264f90ae83723ada9e3dff5c086376"
+    },
+    "inputs": [
+      "61f1ea19c0b9912e3dc533c3eeba52a5e0264f90ae83723ada9e3dff5c086376"
+    ],
+    "released_source_sha256": "61f1ea19c0b9912e3dc533c3eeba52a5e0264f90ae83723ada9e3dff5c086376"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-755",
+  "question_source_pdf_sha256": "325f53e4a98cefd726d7687a16fdd2fc3395d725d4dabafdc9ef34f8f4b9e3d0",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The comparison uses strict rankings, a feasible majority on every pair, and equal complete outputs for pooling. Review separated the first-place condition, checked the bound of 273 votes and made the representation by regular linear weights explicit."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 59 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

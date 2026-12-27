@@ -1,0 +1,9 @@
+# Earlier results on proxy alignment
+
+[Skalse et al., §§5–6](https://arxiv.org/pdf/2209.13085v2#page=8) address open and finite families of policies and give examples for infinite restricted classes. Their approximate reversal proposal is a distinct direction. The [paper](../manuscript.md) adopts the catalogue's joint test for the restricted set and the tolerance. [Proposition 2](https://arxiv.org/pdf/2605.15960v3#page=5) and [Theorem S2](https://arxiv.org/pdf/2605.15960v3#page=3) of Bhamidipaty et al. explain why collinear visit counts require care even for a finite set.
+
+[Karwowski et al.](https://arxiv.org/pdf/2310.09144v1) derive a pairwise angular test and a worst-return approach under projected reward uncertainty. The projection in Appendix H.1 helps specify which space is used when unreachable states are present. [Regan and Boutilier](https://ijcai.org/proceedings/2011/361) study minimax regret under uncertain rewards. Here a hard baseline constraint and regret against the optimizer of the same hidden angular reward appear simultaneously.
+
+[Laidlaw et al.](https://arxiv.org/pdf/2403.03185v4#page=7) relate reward correlation and policy change to guarantees on true reward. [Liu, Sun and Zheng](https://arxiv.org/pdf/2604.12086v1#page=35) obtain an exact worst baseline-relative return for fixed correlation and reference moments. Their [Appendix I](https://arxiv.org/pdf/2604.12086v1#page=59) considers a different regret with separate worst rewards at a given correlation. These distinctions affect both the adversary and the comparison policy.
+
+The authors' questions motivate the two formulations. The baseline-constrained angular regret, exact comparison convention, and combined specification are the catalogue's choices. The proof uses standard duality, analytic continuation and convex optimization. Priority is unestablished.

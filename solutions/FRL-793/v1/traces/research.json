@@ -1,0 +1,80 @@
+{
+  "articles": {
+    "exercise.md": "042e1022677f075e9be14a71898503c4e6b016ab43d7adbe8c69c44a24a95d09",
+    "manuscript.md": "21028b87e2f009a43f2566bb9e09ed31c349ec8fe42b08bd01b6cf3065c1de14",
+    "review/literature.md": "d29ecd9eb37d56e309640ae01570a097dbad2b5b76b68286a4c461fd5585bf0f",
+    "review/scope.md": "bfa86d86d24abe3ff4aad2362474c215a242567c14cc5081625ca10ce909d632",
+    "summary.md": "5828c2ef6c7701d382a7b0581b6aa5f7721f35eb3cbb2b40b099d086e01f6535"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "kumarunderparam",
+      "sha256": "91cd3a192e50b97da8102726cd6744513764a42a9a9d38e205680528de1044ac"
+    },
+    {
+      "paper": "lyleplasticity",
+      "sha256": "bae256930c249f7cc7e102de255f721b6126f8dd630a40a36a5f8540a5e66d78"
+    },
+    {
+      "paper": "sokardormant",
+      "sha256": "b4c284de0c66f20210985bdd1e532a8a4131cf16f18b8125bd64eee6ac834f4a"
+    },
+    {
+      "paper": "willecycles",
+      "sha256": "13e998cd1c55839ba334416a608ab48c50cc6ffd6397850063561fe43be890a6"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the two-action updates, the exact basin split, the lasting-correction criterion, a finite-horizon recovery bound, pathwise delay and rebalancing estimates, and a sufficient convergence theorem for shared features. The paper develops the stochastic limits, local stability beyond balanced rows and further control examples. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "63ae4883b54fd77ecfbb301944275fc2aec8c8d2bb37a2f71c54d2ce27c97ffe",
+      "source_sha256": "79c8e53183af519b91c3a4a17f26b0356c388c92f4ebbfc108db612288c235b3"
+    },
+    "inputs": [
+      "79c8e53183af519b91c3a4a17f26b0356c388c92f4ebbfc108db612288c235b3"
+    ],
+    "released_source_sha256": "79c8e53183af519b91c3a4a17f26b0356c388c92f4ebbfc108db612288c235b3"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-793",
+  "question_source_pdf_sha256": "91cd3a192e50b97da8102726cd6744513764a42a9a9d38e205680528de1044ac",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Two independent reviews checked the revised examples, including the distinction between a fixed regression target and repeated control backups. The replay criterion must be strict. The positive convergence results specify the initialization, coverage and step conditions. No universal minimum regularizer is claimed."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 139 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

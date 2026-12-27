@@ -1,0 +1,83 @@
+{
+  "articles": {
+    "exercise.md": "b4fb5f023ad8a6fae5a1b6b1983c705da8818a59011ebe2cd36502b9a114d750",
+    "manuscript.md": "245bff5d2ccf76c98c32aa92a850538bf6e9a97847b3f37c64912f94384f4764",
+    "review/literature.md": "1d708c9ad00796b469d50b48d98883c5126ae2656f6c7d04dbd37f6073aea532",
+    "review/scope.md": "bc3e80ba93deae1955d904b1f5a77146071b71dbc72014c94d852cd593506779",
+    "summary.md": "3fff8e7828c979333f3c24b36f80da27acb33ec4fbe63933c24e26573eedf14e"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "bowlingsettling",
+      "sha256": "651965a14437795012a52a1f88f0654ee20ea280aa6128c0f7f98f8bf8776505"
+    },
+    {
+      "paper": "markovianlimits",
+      "sha256": "a16bfff27f981ba401aca982f87b630624419131ad58808f2cd092f6fb670aa4"
+    },
+    {
+      "paper": "markovrewardexpress",
+      "sha256": "324c17994859d5e64742ae3b2b1522f501f372f3fb9ab496e7a8491821878b43"
+    },
+    {
+      "paper": "miuramulti",
+      "sha256": "7956abf9fdb349af72d913974cab00bfa45b4758030d435db6cb2aa48bf8680d"
+    },
+    {
+      "paper": "subramaniexpress",
+      "sha256": "a096fd7fd72265bc1b627350022d2b3f035f7a30b140e36a8de64f8a25bc0377"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the three coloring equivalences, the vertex guarantee under exposed-face hypotheses, the max-min bound and risk inequalities. The paper supplies the MDP embedding, computational classification, continuum geometry and stochastic constructions. The geometric threshold hardness has classical precedents. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "a94f3f77153acf59b7342d0fcb37222bcfe164d148765769b4c685b73cf8b3c4",
+      "source_sha256": "137e6d8e1e9f7ce941bd770a7f32a801763e3a6a4d9d27f4909ee0b356e5bd9a"
+    },
+    "inputs": [
+      "137e6d8e1e9f7ce941bd770a7f32a801763e3a6a4d9d27f4909ee0b356e5bd9a"
+    ],
+    "released_source_sha256": "137e6d8e1e9f7ce941bd770a7f32a801763e3a6a4d9d27f4909ee0b356e5bd9a"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-761",
+  "question_source_pdf_sha256": "a16bfff27f981ba401aca982f87b630624419131ad58808f2cd092f6fb670aa4",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Two reviews checked the complexity reductions, full-policy comparisons and utility examples. The results distinguish listed policies from the whole stationary class and state when utility depends only on occupancy. Sharp normalized risk constants are claimed for finite menus."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 27 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

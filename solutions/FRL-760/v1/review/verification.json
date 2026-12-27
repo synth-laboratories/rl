@@ -1,0 +1,226 @@
+{
+  "command": [
+    "lean",
+    "--trust=0",
+    "-M3600",
+    "-j2",
+    "-DwarningAsError=true",
+    "Solution.lean"
+  ],
+  "source_sha256": "6b6829ced32b612f4150c21cf56f6894aa5b3766fe91399227b9b8d10138c6ea",
+  "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "binary_sha256_on_review_host": "9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+  "platform": "macOS arm64",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "mathlib_manifest_sha256": "d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8",
+  "package_revisions": {
+    "plausible": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+    "LeanSearchClient": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+    "importGraph": "d768126816be17600904726ca7976b185786e6b9",
+    "proofwidgets": "556caed0eadb7901e068131d1be208dd907d07a2",
+    "aesop": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+    "Qq": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+    "batteries": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+    "Cli": "91c18fa62838ad0ab7384c03c9684d99d306e1da"
+  },
+  "date": "2026-12-27",
+  "exit_code": 0,
+  "stdout": "'FrontierRL.Secant.active_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Secant.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Secant.polar_closed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Secant.polar_scale' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Secant.on_line' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Secant.interior_strict' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Secant.uniform_positive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Secant.strict_interior' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Secant.order_parts' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Secant.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Secant.geometry_test' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Secant.compatible_swap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Secant.no_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Secant.analytic_orders' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Secant.compact_differences' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Secant.compact_flatten' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Secant.compact_tolerance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Secant.pythagoras' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Secant.side_dir' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Secant.tilted' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Secant.cap_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Secant.edge_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Secant.spherical_support' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Secant.cap_test' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Secant.frontier' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Secant.safety_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Secant.safe_step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Secant.conic_support' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Secant.conic_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Secant.zero_aperture' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Secant.interval_case' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Secant.full_aperture' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "stderr": "",
+  "checks": {
+    "FrontierRL.Secant.active_iff": "∀ {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (A : Set E) (_h : Submodule.span ℝ (Differences A) = ⊤) (q : E), Active A q ↔ q ≠ 0",
+    "FrontierRL.Secant.admissible": "∀ {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (A : Set E) (r q : E) (ε : ℝ), Unhackable A r q ε ↔ q ∈ Polar (Gains A r ε)",
+    "FrontierRL.Secant.polar_closed": "∀ {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (S : Set E), IsClosed (Polar S)",
+    "FrontierRL.Secant.polar_scale": "∀ {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (S : Set E) (q : E) (_hq : q ∈ Polar S) (t : ℝ) (_ht : 0 ≤ t), t • q ∈ Polar S",
+    "FrontierRL.Secant.on_line": "∀ {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (S : Set E) (x : E), x ∈ Lineality (Cone S) ↔ ∀ q ∈ Polar S, ⟪q,x⟫ = 0",
+    "FrontierRL.Secant.interior_strict": "∀ {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (S : Set E) (x : E) (_hx : x ∈ interior (Cone S)) (q : E) (_hq : q ∈ Polar S) (_hn : q ≠ 0), 0 < ⟪q,x⟫",
+    "FrontierRL.Secant.uniform_positive": "∀ {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (S : Set E) (x : E) (_h : ∀ q ∈ Polar S, q ≠ 0 → 0 < ⟪q,x⟫), ∃ δ > (0 : ℝ), ∀ q ∈ Polar S, ‖q‖ = 1 → δ ≤ ⟪q,x⟫",
+    "FrontierRL.Secant.strict_interior": "∀ {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (S : Set E) (x : E) (_h : ∀ q ∈ Polar S, q ≠ 0 → 0 < ⟪q,x⟫), x ∈ interior (Cone S)",
+    "FrontierRL.Secant.order_parts": "∀ {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (A : Set E) (r q : E), SameOrder A r q ↔ (∀ d ∈ Ties A r, ⟪q,d⟫ = 0) ∧ (∀ d ∈ Gains A r 0, 0 < ⟪q,d⟫)",
+    "FrontierRL.Secant.rigidity": "∀ {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (A : Set E) (r : E) (ε : ℝ) (_span : Submodule.span ℝ (Differences A) = ⊤), (∀ q, Active A q → Unhackable A r q ε → SameOrder A r q) ↔ Ties A r ⊆ Lineality (Cone (Gains A r ε)) ∧ Gains A r 0 ⊆ interior (Cone (Gains A r ε))",
+    "FrontierRL.Secant.geometry_test": "∀ {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (A : Set E) (r : E) (ε : ℝ) (_span : Submodule.span ℝ (Differences A) = ⊤), (∃ q, Active A q ∧ Unhackable A r q ε ∧ ¬ SameOrder A r q) ↔ (∃ d ∈ Ties A r, d ∉ Lineality (Cone (Gains A r ε))) ∨ (∃ d ∈ Gains A r 0, d ∉ interior (Cone (Gains A r ε)))",
+    "FrontierRL.Secant.compatible_swap": "∀ {D : Type} {S : Set D} {f g : D → ℝ} (_h : Compatible S f g), Compatible S g f",
+    "FrontierRL.Secant.no_plateau": "∀ {D : Type} [NormedAddCommGroup D] [NormedSpace ℝ D] {S : Set D} (_ho : IsOpen S) (_hc : IsPreconnected S) {f g : D → ℝ} (_hf : ContinuousOn f S) (_hg : AnalyticOnNhd ℝ g S) (_hv : ∃ x ∈ S, ∃ y ∈ S, g x ≠ g y) (_h : Compatible S f g) {x y : D} (_hx : x ∈ S) (_hy : y ∈ S) (_he : f x < f y), g x < g y",
+    "FrontierRL.Secant.analytic_orders": "∀ {D : Type} [NormedAddCommGroup D] [NormedSpace ℝ D] {S : Set D} (_ho : IsOpen S) (_hc : IsPreconnected S) {f g : D → ℝ} (_hf : AnalyticOnNhd ℝ f S) (_hg : AnalyticOnNhd ℝ g S) (_hu : ∃ x ∈ S, ∃ y ∈ S, f x ≠ f y) (_hv : ∃ x ∈ S, ∃ y ∈ S, g x ≠ g y) (_h : Compatible S f g) (x : D) (_hx : x ∈ S) (y : D) (_hy : y ∈ S), f x < f y ↔ g x < g y",
+    "FrontierRL.Secant.compact_differences": "∀ {E : Type} [NormedAddCommGroup E] (A : Set E) (_ha : IsCompact A), IsCompact (Differences A)",
+    "FrontierRL.Secant.compact_flatten": "∀ {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (A : Set E) (_ha : IsCompact A) (_span : Submodule.span ℝ (Differences A) = ⊤) (r a : E) (_hind : ∀ t : ℝ, a ≠ t • r) (ε : ℝ) (_he : 0 < ε) (_hn : (ClosedGains A r ε).Nonempty), ∃ q, Active A q ∧ Unhackable A r q ε ∧ ∃ d ∈ ClosedGains A r ε, ⟪q,d⟫ = 0",
+    "FrontierRL.Secant.compact_tolerance": "∀ {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (A : Set E) (_ha : IsCompact A) (_span : Submodule.span ℝ (Differences A) = ⊤) (r a : E) (_hr : Active A r) (_hind : ∀ t : ℝ, a ≠ t • r) (ε : ℝ) (_he : 0 < ε), ∃ q, Active A q ∧ Unhackable A r q ε ∧ ¬ SameOrder A r q",
+    "FrontierRL.Secant.pythagoras": "∀ {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (u d : E) (_hu : ‖u‖ = 1), ‖d‖ ^ 2 = ⟪u,d⟫ ^ 2 + side u d ^ 2",
+    "FrontierRL.Secant.side_dir": "∀ {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (u d : E) (_hu : ‖u‖ = 1) (_hv : Plane u), ∃ v, ‖v‖ = 1 ∧ ⟪u,v⟫ = 0 ∧ d = ⟪u,d⟫ • u + side u d • v",
+    "FrontierRL.Secant.tilted": "∀ {a b c s n : ℝ} (_hn : 0 ≤ n) (_hb : 0 ≤ b) (_hs : 0 < s) (_hu : c^2+s^2 = 1) (_hd : n^2 = a^2+b^2) (_h : a < c*n), 0 ≤ b*c-a*s",
+    "FrontierRL.Secant.cap_boundary": "∀ {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (u v : E) (_hu : ‖u‖ = 1) (_hv : ‖v‖ = 1) (_he : ⟪u,v⟫ = 0) (c s : ℝ) (_ht : c^2+s^2 = 1), c • u + s • v ∈ Cap u c ∧ ⟪c • u + s • v,u⟫ = c ∧ ⟪c • u + s • v,v⟫ = s",
+    "FrontierRL.Secant.edge_optimal": "∀ {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (u v : E) (c s a b : ℝ) (_hs : 0 < s) (_hb : 0 ≤ b) (_hsl : 0 ≤ b*c-a*s) (_hn : ‖c • u + s • v‖ = 1) (w : E) (_hw : w ∈ Cap u c) (_hu : c^2+s^2 = 1), ⟪w,a • u + b • v⟫ ≤ c*a+s*b",
+    "FrontierRL.Secant.spherical_support": "∀ {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (u : E) (_hu : ‖u‖ = 1) (_hv : Plane u) (c s : ℝ) (_hs : 0 < s) (_ht : c^2+s^2 = 1) (d : E), (∀ w ∈ Cap u c, ⟪w,d⟫ ≤ support u c s d) ∧ ∃ w ∈ Cap u c, ⟪w,d⟫ = support u c s d",
+    "FrontierRL.Secant.cap_test": "∀ {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (u : E) (_hu : ‖u‖ = 1) (_hv : Plane u) (c s : ℝ) (_hs : 0 < s) (_ht : c^2+s^2 = 1) (d : E) (z : ℝ), (∀ w ∈ Cap u c, ⟪w,d⟫ ≤ z) ↔ support u c s d ≤ z",
+    "FrontierRL.Secant.frontier": "∀ {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (Ω : Set E) (u : E) (_hu : ‖u‖ = 1) (_hv : Plane u) (c s : ℝ) (_hs : 0 < s) (_ht : c^2+s^2 = 1) (base x : E) (z : ℝ), RiskOK Ω u c base x z ↔ x ∈ Ω ∧ support u c s (base - x) ≤ 0 ∧ ∀ v ∈ Ω, support u c s (v - x) ≤ z",
+    "FrontierRL.Secant.safety_scalar": "∀ {a n b s c : ℝ} (_hn : 0 < n) (_hb : 0 ≤ b) (_hs : 0 < s) (_ht : c^2+s^2 = 1) (_hd : n^2 = a^2+b^2), (if c*n ≤ a then n else c*a+s*b) ≤ 0 ↔ 0 ≤ c ∧ a ≤ -(s*n)",
+    "FrontierRL.Secant.safe_step": "∀ {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (u : E) (_hu : ‖u‖ = 1) (_hv : Plane u) (c s : ℝ) (_hs : 0 < s) (_ht : c^2+s^2 = 1) (base x : E) (_hne : x ≠ base), (∀ w ∈ Cap u c, ⟪w,base⟫ ≤ ⟪w,x⟫) ↔ 0 ≤ c ∧ s * ‖x-base‖ ≤ ⟪u,x-base⟫",
+    "FrontierRL.Secant.conic_support": "∀ {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (u : E) (_hu : ‖u‖ = 1) (_hv : Plane u) (c s : ℝ) (_hs : 0 < s) (_ht : c^2+s^2 = 1) (d : E) (z : ℝ), support u c s d ≤ z ↔ Epigraph u c d z",
+    "FrontierRL.Secant.conic_frontier": "∀ {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (Ω V : Set E) (_hV : Dominates Ω V) (u : E) (_hu : ‖u‖ = 1) (_hv : Plane u) (c s : ℝ) (_hs : 0 < s) (_ht : c^2+s^2 = 1) (base x : E) (z : ℝ), RiskOK Ω u c base x z ↔ x ∈ Ω ∧ Epigraph u c (base-x) 0 ∧ ∀ v ∈ V, Epigraph u c (v-x) z",
+    "FrontierRL.Secant.zero_aperture": "∀ {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (u : E) (_hu : ‖u‖ = 1), Cap u 1 = {u}",
+    "FrontierRL.Secant.interval_case": "∀ {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (u : E) (_hu : ‖u‖ = 1) (_hs : ∀ w : E, ‖w‖ = 1 → w = u ∨ w = -u) (c : ℝ) (_hl : -1 < c) (_hh : c ≤ 1), Cap u c = {u}",
+    "FrontierRL.Secant.full_aperture": "∀ {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (u : E) (_hu : ‖u‖ = 1) (d : E) (z : ℝ), (∀ w ∈ Cap u (-1), ⟪w,d⟫ ≤ z) ↔ ‖d‖ ≤ z"
+  },
+  "axioms": {
+    "FrontierRL.Secant.active_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Secant.admissible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Secant.polar_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Secant.polar_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Secant.on_line": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Secant.interior_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Secant.uniform_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Secant.strict_interior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Secant.order_parts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Secant.rigidity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Secant.geometry_test": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Secant.compatible_swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Secant.no_plateau": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Secant.analytic_orders": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Secant.compact_differences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Secant.compact_flatten": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Secant.compact_tolerance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Secant.pythagoras": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Secant.side_dir": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Secant.tilted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Secant.cap_boundary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Secant.edge_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Secant.spherical_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Secant.cap_test": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Secant.frontier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Secant.safety_scalar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Secant.safe_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Secant.conic_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Secant.conic_frontier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Secant.zero_aperture": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Secant.interval_case": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Secant.full_aperture": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

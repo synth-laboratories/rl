@@ -1,0 +1,79 @@
+{
+  "articles": {
+    "exercise.md": "3091a36422e13e00a74aefc5e8cc7662919dab7600a5ad25f064df570460525a",
+    "manuscript.md": "67964ae9e3113a36752bdaa9a842772e1154926fdc49fbc0bf3d789b2789e179",
+    "review/literature.md": "4d6d3ed3d4e9bc5cc22a70ef9f580fd6af81307e06f920cae52ccd0a777a8450",
+    "review/scope.md": "d9501224b799179acf0c43e35e79641b87b7cd5ba9268f15ffd8c4bf9f31bda4",
+    "summary.md": "4ac0bf4e0c4fcd854e44b26ae38d744fd549b92b632c1b961b144d2f09130399"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "alegresfols",
+      "sha256": "98e49691770e8b21084300892b4e33a8691f3ae126088e6d0765988a7ef69497"
+    },
+    {
+      "paper": "alverbasis",
+      "sha256": "32f2ef7720dd24aba600508a4a372372ac47f318270a488cd3aa175e08c70745"
+    },
+    {
+      "paper": "reinkesfr",
+      "sha256": "f4798971f286c4da8eebc24ceb396eaee53cf112c8bd963f45e78a2119467393"
+    },
+    {
+      "paper": "successorfeatures",
+      "sha256": "2a8cad8ff17d33f8726c3bfa84221a8290a09b29db5265ecaeb099f3ea2a9f32"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks transfer and approximation inequalities, the coloring obstruction, key quantified-selection bounds and failures of attainment. The paper derives the size laws, builds the MDPs and proves the computational classifications. The original task weights and one improvement step are essential. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "32110d68b73e2d534850748b378db3c3aa1d1b8dee6eb34df497e947ce2e186d",
+      "source_sha256": "289007cc681048eab4608d9d6eb07312ef3508b0a8b8f5774be063d68843d090"
+    },
+    "inputs": [
+      "289007cc681048eab4608d9d6eb07312ef3508b0a8b8f5774be063d68843d090"
+    ],
+    "released_source_sha256": "289007cc681048eab4608d9d6eb07312ef3508b0a8b8f5774be063d68843d090"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-737",
+  "question_source_pdf_sha256": "98e49691770e8b21084300892b4e33a8691f3ae126088e6d0765988a7ef69497",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Separate model reviews tested the scaling argument, library verification and the two-quantifier reduction. The statement distinguishes fixed from growing dimension, actual feasibility from infimal loss and deterministic from randomized selection. The reviewed examples of nonattainment are included."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 39 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

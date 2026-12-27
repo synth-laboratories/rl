@@ -1,0 +1,262 @@
+{
+  "command": [
+    "lean",
+    "--trust=0",
+    "-M3600",
+    "-j2",
+    "-DwarningAsError=true",
+    "Solution.lean"
+  ],
+  "source_sha256": "86896c0a2a3565befab45684536aa24c80860344238e692a9833d35f16979bbd",
+  "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "binary_sha256_on_review_host": "9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+  "platform": "macOS arm64",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "mathlib_manifest_sha256": "d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8",
+  "package_revisions": {
+    "plausible": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+    "LeanSearchClient": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+    "importGraph": "d768126816be17600904726ca7976b185786e6b9",
+    "proofwidgets": "556caed0eadb7901e068131d1be208dd907d07a2",
+    "aesop": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+    "Qq": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+    "batteries": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+    "Cli": "91c18fa62838ad0ab7384c03c9684d99d306e1da"
+  },
+  "date": "2026-12-27",
+  "exit_code": 0,
+  "stdout": "'FrontierRL.Blocks.pendingStock' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Blocks.paymentConservation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Blocks.blockInterval' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Blocks.energyNonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Blocks.inverseEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Blocks.updatedPositive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Blocks.determinantUpdate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Blocks.traceUpdate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Blocks.detBound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Blocks.energyExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Blocks.designCauchy' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Blocks.updateEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Blocks.gramPositive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Blocks.gramTrace' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Blocks.gramEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Blocks.geometricGrowth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Blocks.matrixStopBound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Blocks.featureTrace' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Blocks.designLengthBound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Blocks.intervalDisagreement' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Blocks.normalizedDisagreement' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Blocks.boxEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Blocks.scoreOvershoot' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Blocks.jointBlockError' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Blocks.sumRoot' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Blocks.sumWidth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Blocks.aggregateRewardBound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Blocks.distanceExpectation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Blocks.bellmanVisit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Blocks.telescopingCount' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Blocks.countSum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Blocks.totalCount' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Blocks.eventRegret' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Blocks.eventExpectation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Blocks.coinInformation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Blocks.coinRegret' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Blocks.unidentifiedPayment' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Blocks.maximumOfCosts' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "stderr": "",
+  "checks": {
+    "FrontierRL.Blocks.pendingStock": "∀ (a b h : ℝ) (_ha : 0 ≤ a) (_ha' : a ≤ h) (_hb : 0 ≤ b) (_hb' : b ≤ h), |a-b| ≤ h",
+    "FrontierRL.Blocks.paymentConservation": "∀ (Y R O : ℕ → ℝ) (_h : ∀ i, Y i + O (i+1) = R i + O i) (m : ℕ), (∑ i ∈ Finset.range m, Y i) - (∑ i ∈ Finset.range m, R i) = O 0 - O m",
+    "FrontierRL.Blocks.blockInterval": "∀ (y R a b h e r : ℝ) (_ha : 0 ≤ a) (_ha' : a ≤ h) (_hb : 0 ≤ b) (_hb' : b ≤ h) (_hc : y-R = a-b) (_hr : |R-r| ≤ e), |r-y| ≤ h+e",
+    "FrontierRL.Blocks.energyNonneg": "∀ {J : Type} [Fintype J] (V : Matrix J J ℝ) (x : J → ℝ) (_h : V.PosSemidef), 0 ≤ energy V x",
+    "FrontierRL.Blocks.inverseEnergy": "∀ {J : Type} [Fintype J] [DecidableEq J] (V : Matrix J J ℝ) (x : J → ℝ) (_h : V.PosDef), 0 ≤ leverage V x",
+    "FrontierRL.Blocks.updatedPositive": "∀ {J : Type} [Fintype J] (V : Matrix J J ℝ) (x : J → ℝ) (_h : V.PosDef), (V+vecMulVec x x).PosDef",
+    "FrontierRL.Blocks.determinantUpdate": "∀ {J : Type} [Fintype J] [DecidableEq J] (V : Matrix J J ℝ) (x : J → ℝ) (_h : V.PosDef), (V+vecMulVec x x).det = V.det * (1+leverage V x)",
+    "FrontierRL.Blocks.traceUpdate": "∀ {J : Type} [Fintype J] (V : Matrix J J ℝ) (x : J → ℝ), (V+vecMulVec x x).trace = V.trace + ∑ j, x j ^ 2",
+    "FrontierRL.Blocks.detBound": "∀ {J : Type} [Fintype J] [DecidableEq J] (V : Matrix J J ℝ) (_h : V.PosDef) (a : ℝ) (_ha : 0 < a) (_ht : V.trace ≤ a * (Fintype.card J : ℝ)), V.det ≤ a ^ Fintype.card J",
+    "FrontierRL.Blocks.energyExpansion": "∀ {J : Type} [Fintype J] (V : Matrix J J ℝ) (w y : J → ℝ) (c : ℝ) (_h : V.IsHermitian), energy V (w-c • y) = energy V w - 2*c*(w ⬝ᵥ (V *ᵥ y)) + c^2*energy V y",
+    "FrontierRL.Blocks.designCauchy": "∀ {J : Type} [Fintype J] [DecidableEq J] (V : Matrix J J ℝ) (x w : J → ℝ) (_h : V.PosDef), (x ⬝ᵥ w)^2 ≤ leverage V x * energy V w",
+    "FrontierRL.Blocks.updateEnergy": "∀ {J : Type} [Fintype J] (V : Matrix J J ℝ) (x w : J → ℝ), energy (V + vecMulVec x x) w = energy V w + (x ⬝ᵥ w)^2",
+    "FrontierRL.Blocks.gramPositive": "∀ {J : Type} [Fintype J] [DecidableEq J] (x : ℕ → J → ℝ) (n : ℕ), (gram x n).PosDef",
+    "FrontierRL.Blocks.gramTrace": "∀ {J : Type} [Fintype J] [DecidableEq J] (x : ℕ → J → ℝ) (n : ℕ), (gram x n).trace = (Fintype.card J : ℝ) + ∑ i ∈ Finset.range n, ∑ j, x i j ^ 2",
+    "FrontierRL.Blocks.gramEnergy": "∀ {J : Type} [Fintype J] [DecidableEq J] (x : ℕ → J → ℝ) (n : ℕ) (w : J → ℝ), energy (gram x n) w = (∑ i, w i ^ 2) + ∑ i ∈ Finset.range n, (x i ⬝ᵥ w)^2",
+    "FrontierRL.Blocks.geometricGrowth": "∀ {J : Type} [Fintype J] [DecidableEq J] (x : ℕ → J → ℝ) (n : ℕ), (2:ℝ)^stops x n ≤ (gram x n).det",
+    "FrontierRL.Blocks.matrixStopBound": "∀ {J : Type} [Fintype J] [DecidableEq J] [Nonempty J] (x : ℕ → J → ℝ) (n : ℕ) (T : ℝ) (_ht : 0 ≤ T) (_hx : (∑ i ∈ Finset.range n, ∑ j, x i j ^ 2) ≤ T), (2:ℝ)^stops x n ≤ (1+T/Fintype.card J)^Fintype.card J",
+    "FrontierRL.Blocks.featureTrace": "∀ {J : Type} [Fintype J] (v : J → ℝ) (m H : ℝ) (_hm : 0 < m) (_hn : ∀ i, 0 ≤ v i) (_hs : ∑ i, v i = m), (∑ i, feature v m H i ^ 2) ≤ m",
+    "FrontierRL.Blocks.designLengthBound": "∀ {J : Type} [Fintype J] [DecidableEq J] [Nonempty J] (v : ℕ → J → ℝ) (m : ℕ → ℝ) (H : ℝ) (n : ℕ) (_hm : ∀ i, 0 < m i) (_hn : ∀ i j, 0 ≤ v i j) (_hs : ∀ i, ∑ j, v i j = m i), (2:ℝ)^stops (fun i => feature (v i) (m i) H) n ≤ (1+(∑ i ∈ Finset.range n, m i)/Fintype.card J)^Fintype.card J",
+    "FrontierRL.Blocks.intervalDisagreement": "∀ (a b y H e : ℝ) (_ha : |a-y| ≤ H+e) (_hb : |b-y| ≤ H+e), |a-b| ≤ 2*(H+e)",
+    "FrontierRL.Blocks.normalizedDisagreement": "∀ {J : Type} [Fintype J] (v r u : J → ℝ) (H m z y e : ℝ) (_hh : 0 ≤ H) (_hm : 1 ≤ m) (_hz : 0 ≤ z) (_he : e ≤ Real.sqrt (z*m)+1) (_hr : |v ⬝ᵥ r - y| ≤ H+e) (_hu : |v ⬝ᵥ u - y| ≤ H+e), |feature v m H ⬝ᵥ (u-r)| ≤ 2*(Real.sqrt z+2)",
+    "FrontierRL.Blocks.boxEnergy": "∀ {J : Type} [Fintype J] [DecidableEq J] (x : ℕ → J → ℝ) (n : ℕ) (w : J → ℝ) (z M : ℝ) (_hm : n ≤ M) (_hw : ∀ i, |w i| ≤ 1) (_h : ∀ i ∈ Finset.range n, |x i ⬝ᵥ w| ≤ 2*(Real.sqrt z+2)), energy (gram x n) w ≤ (Fintype.card J : ℝ) + 4*(Real.sqrt z+2)^2*M",
+    "FrontierRL.Blocks.scoreOvershoot": "∀ {J : Type} [Fintype J] [DecidableEq J] (V : Matrix J J ℝ) (w v : J → ℝ) (i : J) (Q m H : ℝ) (_h : V.PosDef) (_hm : 1 ≤ m) (_hw : energy V w ≤ Q^2) (_hi : |w i| ≤ 1) (_hp : leverage V v ≤ m-1+H^2) (_hq : 1 ≤ Q), |(v + Pi.single i 1) ⬝ᵥ w| ≤ 2*Q*Real.sqrt (m+H^2)",
+    "FrontierRL.Blocks.jointBlockError": "∀ {J : Type} [Fintype J] [DecidableEq J] [Nonempty J] (v : ℕ → J → ℝ) (m y e : ℕ → ℝ) (n : ℕ) (r u last : J → ℝ) (i : J) (H z M : ℝ) (_hh : 0 ≤ H) (_hz : 0 ≤ z) (_hm : ∀ j, 1 ≤ m j) (_hn : n ≤ M) (_he : ∀ j < n, e j ≤ Real.sqrt (z*m j)+1) (_hr : ∀ j < n, |v j ⬝ᵥ r - y j| ≤ H+e j) (_hu : ∀ j < n, |v j ⬝ᵥ u - y j| ≤ H+e j) (_hrb : ∀ k, r k ∈ Set.Icc (0:ℝ) 1) (_hub : ∀ k, u k ∈ Set.Icc (0:ℝ) 1) (_hlast : v n = last+Pi.single i 1) (_hp : leverage (gram (fun j => feature (v j) (m j) H) n) last ≤ m n-1+H^2), |v n ⬝ᵥ (u-r)| ≤ 2 * Real.sqrt ((Fintype.card J : ℝ) + 4*(Real.sqrt z+2)^2*M) * Real.sqrt (m n+H^2)",
+    "FrontierRL.Blocks.sumRoot": "∀ {I : Type} (s : Finset I) (v : I → ℝ) (_h : ∀ i ∈ s, 0 ≤ v i), ∑ i ∈ s, Real.sqrt (v i) ≤ Real.sqrt (s.card * ∑ i ∈ s, v i)",
+    "FrontierRL.Blocks.sumWidth": "∀ (n : ℕ) (m : ℕ → ℝ) (H Q T M : ℝ) (v : ℕ → ℝ) (_hm : ∀ j, 0 ≤ m j) (_ht : ∑ j ∈ Finset.range n, m j = T) (_hn : n ≤ M) (_hq : 0 ≤ Q) (_hd : ∀ j < n, v j ≤ Q*Real.sqrt (m j+H^2)), ∑ j ∈ Finset.range n, v j ≤ Q*Real.sqrt (M*(T+M*H^2))",
+    "FrontierRL.Blocks.aggregateRewardBound": "∀ {J : Type} [Fintype J] [DecidableEq J] [Nonempty J] (v : ℕ → J → ℝ) (m y e : ℕ → ℝ) (n : ℕ) (r : J → ℝ) (u last : ℕ → J → ℝ) (i : ℕ → J) (H z M T : ℝ) (_hh : 0 ≤ H) (_hz : 0 ≤ z) (_hm : ∀ j, 1 ≤ m j) (_hn : n ≤ M) (_ht : ∑ j ∈ Finset.range n, m j = T) (_he : ∀ j < n, e j ≤ Real.sqrt (z*m j)+1) (_hr : ∀ j < n, |v j ⬝ᵥ r - y j| ≤ H+e j) (_hu : ∀ k < n, ∀ j < k, |v j ⬝ᵥ u k - y j| ≤ H+e j) (_hrb : ∀ j, r j ∈ Set.Icc (0:ℝ) 1) (_hub : ∀ k < n, ∀ j, u k j ∈ Set.Icc (0:ℝ) 1) (_hlast : ∀ j < n, v j = last j+Pi.single (i j) 1) (_hp : ∀ j < n, leverage (gram (fun b => feature (v b) (m b) H) j) (last j) ≤ m j-1+H^2), ∑ j ∈ Finset.range n, |v j ⬝ᵥ (u j-r)| ≤ 2 * Real.sqrt ((Fintype.card J : ℝ) + 4*(Real.sqrt z+2)^2*M) * Real.sqrt (M*(T+M*H^2))",
+    "FrontierRL.Blocks.distanceExpectation": "∀ {J : Type} [Fintype J] (p q h : J → ℝ) (D c : ℝ) (_hp : ∑ j, p j = 1) (_hq : ∑ j, q j = 1) (_hd : 0 ≤ D) (_hh : ∀ j, 0 ≤ h j ∧ h j ≤ D) (_hc : ∑ j, |p j-q j| ≤ 2*c), p ⬝ᵥ h - q ⬝ᵥ h ≤ D*c",
+    "FrontierRL.Blocks.bellmanVisit": "∀ {J : Type} [Fintype J] (p q h : J → ℝ) (D c rho g u r s : ℝ) (_hp : ∑ j, p j = 1) (_hq : ∑ j, q j = 1) (_hd : 0 ≤ D) (_hh : ∀ j, 0 ≤ h j ∧ h j ≤ D) (_hc : ∑ j, |p j-q j| ≤ 2*c) (_hg : rho ≤ g) (_he : g+s = u + p ⬝ᵥ h), rho - r ≤ (u-r) + D*c + (q ⬝ᵥ h - s)",
+    "FrontierRL.Blocks.telescopingCount": "∀ (n v : ℝ) (_hn : 0 < n) (_hv : 0 ≤ v) (_hl : v ≤ n), v/Real.sqrt n ≤ (1+Real.sqrt 2)*(Real.sqrt (n+v)-Real.sqrt n)",
+    "FrontierRL.Blocks.countSum": "∀ (N v : ℕ → ℝ) (n : ℕ) (_hz : N 0 = 0) (_ha : ∀ i, N (i+1) = N i + v i) (_hp : ∀ i, N i = 0 ∨ 1 ≤ N i) (_hv : ∀ i, 0 ≤ v i) (_hc : ∀ i, v i ≤ max 1 (N i)), (∑ i ∈ Finset.range n, v i / Real.sqrt (max 1 (N i))) ≤ (1+Real.sqrt 2)*Real.sqrt (N n)",
+    "FrontierRL.Blocks.totalCount": "∀ {J : Type} [Fintype J] (N v : J → ℕ → ℝ) (n : ℕ) (_hz : ∀ j, N j 0 = 0) (_ha : ∀ j i, N j (i+1) = N j i + v j i) (_hp : ∀ j i, N j i = 0 ∨ 1 ≤ N j i) (_hv : ∀ j i, 0 ≤ v j i) (_hc : ∀ j i, v j i ≤ max 1 (N j i)), (∑ i ∈ Finset.range n, ∑ j, v j i / Real.sqrt (max 1 (N j i))) ≤ (1+Real.sqrt 2)*Real.sqrt (Fintype.card J * ∑ j, N j n)",
+    "FrontierRL.Blocks.eventRegret": "∀ (N : ℕ) (r w p a b : ℕ → ℝ) (T D z M Q C K H : ℝ) (_hd : 0 ≤ D) (_hn : N ≤ M) (_he : ∀ j < N, r j ≤ w j + p j + a j + b j + D) (_hw : ∑ j ∈ Finset.range N, w j ≤ 2*Q*Real.sqrt (M*(T+M*H^2))) (_hp : ∑ j ∈ Finset.range N, p j ≤ D*C*(1+Real.sqrt 2)*Real.sqrt (K*T)) (_ha : ∑ j ∈ Finset.range N, a j ≤ Real.sqrt (z*M*T)) (_hb : ∑ j ∈ Finset.range N, b j ≤ D*Real.sqrt (2*z*T)), ∑ j ∈ Finset.range N, r j ≤ 2*Q*Real.sqrt (M*(T+M*H^2)) + Real.sqrt (z*M*T) + D*C*(1+Real.sqrt 2)*Real.sqrt (K*T) + D*M + D*Real.sqrt (2*z*T)",
+    "FrontierRL.Blocks.eventExpectation": "∀ {Ω : Type} [Fintype Ω] (p r bad : Ω → ℝ) (b T : ℝ) (_hp : ∀ i, 0 ≤ p i) (_hu : ∑ i, p i = 1) (_ht : 0 ≤ T) (_hr : ∀ i, r i ≤ b+T*bad i) (_hb : ∑ i, p i*bad i ≤ 1/(T+1)), ∑ i, p i*r i ≤ b+1",
+    "FrontierRL.Blocks.coinInformation": "∀ (T : ℝ) (_h : 1 ≤ T), T/4 * ((1/(4*T))/(1-1/(4*T))) ≤ 1/12",
+    "FrontierRL.Blocks.coinRegret": "∀ (T p q c : ℝ) (_ht : 0 < T) (_hp : p ≤ 1/2) (_hq : (q-p)^2 ≤ c/2) (_hc : c ≤ 1/12), Real.sqrt T/16 ≤ T * (1-q) * (1/(4*Real.sqrt T))",
+    "FrontierRL.Blocks.unidentifiedPayment": "∀ (x y m : ℝ) (_h : x+y=m), m/2 ≤ m-x ∨ m/2 ≤ m-y",
+    "FrontierRL.Blocks.maximumOfCosts": "∀ (x y r : ℝ) (_h : x/16 ≤ r) (_g : y/2 ≤ r), (x+y)/18 ≤ r"
+  },
+  "axioms": {
+    "FrontierRL.Blocks.pendingStock": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Blocks.paymentConservation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Blocks.blockInterval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Blocks.energyNonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Blocks.inverseEnergy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Blocks.updatedPositive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Blocks.determinantUpdate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Blocks.traceUpdate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Blocks.detBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Blocks.energyExpansion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Blocks.designCauchy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Blocks.updateEnergy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Blocks.gramPositive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Blocks.gramTrace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Blocks.gramEnergy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Blocks.geometricGrowth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Blocks.matrixStopBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Blocks.featureTrace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Blocks.designLengthBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Blocks.intervalDisagreement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Blocks.normalizedDisagreement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Blocks.boxEnergy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Blocks.scoreOvershoot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Blocks.jointBlockError": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Blocks.sumRoot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Blocks.sumWidth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Blocks.aggregateRewardBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Blocks.distanceExpectation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Blocks.bellmanVisit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Blocks.telescopingCount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Blocks.countSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Blocks.totalCount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Blocks.eventRegret": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Blocks.eventExpectation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Blocks.coinInformation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Blocks.coinRegret": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Blocks.unidentifiedPayment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Blocks.maximumOfCosts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

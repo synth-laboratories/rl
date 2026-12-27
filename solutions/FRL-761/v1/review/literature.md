@@ -1,0 +1,11 @@
+# Reward expressivity and scalar loss
+
+[Miura, §§2–4](https://arxiv.org/pdf/2307.12184v1#page=2) defines multidimensional thresholds for listed policies, proves the good-hull criterion and raises complexity, Pareto sets and more general preferences. The hull promise in the question is stronger than disjoint occupancy labels. The paper here specifies both the comparison set for Pareto selection and the product order for the ordering problem.
+
+**Earlier threshold result.** [Megiddo, Proposition 2](https://theory.stanford.edu/~megiddo/pdf/polysep.pdf#page=3) and [Blum and Rivest](https://papers.neurips.cc/paper_files/paper/1988/file/3def184ad8f4755ff269862ea77393dd-Paper.pdf#page=5) already supply the geometric hardness behind the threshold case, including Boolean inputs. The deterministic chain transfers that argument to policy lists. [Abel et al., §4](https://proceedings.neurips.cc/paper_files/paper/2021/file/4079016d940210b4ae9ae7d41c4a2065-Paper.pdf#page=6) treat scalar reward expressivity, including the effect of finite reward alphabets. The number of unrestricted real coordinates is the resource varied here.
+
+[Abstract order dimension](https://epubs.siam.org/doi/10.1137/0603036) allows unrestricted assignments. The two-element levels in the submission have two abstract extensions. The NP-hardness at budget two uses their common linear realization. [Subramani et al.](https://arxiv.org/pdf/2310.11840v2#page=9) compare objective formalisms. A hierarchy with unbounded dimensions leaves the minimum dimension of a specified list as a separate problem.
+
+[Skalse and Abate, §7](https://proceedings.mlr.press/v216/skalse23a/skalse23a.pdf#page=8) raise the loss of scalar approximation. The order of optimization and the adverse treatment of ties are the catalogue's specification. The fixed-kernel modal observation follows from their Theorem 3. The two-kernel example changes the order of quantifiers. [Bowling et al.](https://arxiv.org/pdf/2212.10420v3#page=6) study exact representation of preferences under axioms. Selecting one maximizer with a loss guarantee allows more latitude.
+
+The submission combines reductions for prescribed Pareto sets and shared linear orders with quantitative worst-tie analysis. The cited results and elementary convex arguments have prior origins. No priority claim is made.

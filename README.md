@@ -4,7 +4,7 @@
 
 Edition 2026.36 · Reviewed 27 Dec 2026
 
-The 841 questions come from the reinforcement learning literature. **670** have no listed answer, **160** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 841 questions come from the reinforcement learning literature. **664** have no listed answer, **166** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -978,6 +978,42 @@ For changing policies and targets, a product of residual maps and a transported 
 
 [One-pager](solutions/FRL-792/v1/summary.md) · [Paper](solutions/FRL-792/v1/manuscript.md) · [Lean](solutions/FRL-792/v1/lean/Solution.lean) · [Prior work](solutions/FRL-792/v1/review/literature.md)
 
+[**FRL-407 · Can a continuing learner keep square-root regret when delayed rewards are fully anonymous?**](solutions/FRL-407/v1/) · Yes. A continuing learner can use a logarithmic number of anonymous block totals at fixed dimension.
+
+Yes. The learner counts visits during each block and uses the total payment as one noisy measurement. For fixed state and action counts and diameter, regret grows as the square root of time plus the lag cap, up to logarithms and truncation at the horizon.
+
+[One-pager](solutions/FRL-407/v1/summary.md) · [Paper](solutions/FRL-407/v1/manuscript.md) · [Lean](solutions/FRL-407/v1/lean/Solution.lean) · [Prior work](solutions/FRL-407/v1/review/literature.md)
+
+[**FRL-737 · How tightly can Generalized Policy Improvement compress the minimal ε-optimal policy basis relative to the ε-Convex Coverage Set, and what is the computational approximability of optimal k-policy GPI library selection?**](solutions/FRL-737/v1/) · The largest compression equals the worst whole-policy budget. Small libraries can still be hard to choose.
+
+One policy can suffice for every task, yet some environments need exponentially many policies at dimension-dependent accuracy. Even with a budget of three, no polynomial approximation factor for worst-case loss is possible in general unless P equals NP.
+
+[One-pager](solutions/FRL-737/v1/summary.md) · [Paper](solutions/FRL-737/v1/manuscript.md) · [Lean](solutions/FRL-737/v1/lean/Solution.lean) · [Prior work](solutions/FRL-737/v1/review/literature.md)
+
+[**FRL-755 · Are Pareto optimality, pairwise majority consistency, and ranking separability simultaneously achievable by a linear social choice rule for RLHF?**](solutions/FRL-755/v1/) · No. The three axioms conflict. A first-place majority guarantee is possible.
+
+No. On 146 alternatives, two ways to group one list of votes force different collective rankings. Requiring only that a strict majority’s first choice wins allows a polynomial-time rule that preserves unanimity and pooling.
+
+[One-pager](solutions/FRL-755/v1/summary.md) · [Paper](solutions/FRL-755/v1/manuscript.md) · [Lean](solutions/FRL-755/v1/lean/Solution.lean) · [Prior work](solutions/FRL-755/v1/review/literature.md)
+
+[**FRL-760 · What geometric criterion characterizes unhackable proxy rewards on infinite zero-measure policy manifolds, and what is the tight non-pessimistic Goodhart regret frontier?**](solutions/FRL-760/v1/) · Occupancy differences characterize safe proxies. A conic program computes worst-case regret under angular uncertainty.
+
+An exact proxy on a connected analytic policy family must preserve the full ordering when both returns are nonconstant. At positive tolerance, a compact family spanning two directions can hide a real gain. Baseline safety can cause optimal regret to jump as uncertainty grows.
+
+[One-pager](solutions/FRL-760/v1/summary.md) · [Paper](solutions/FRL-760/v1/manuscript.md) · [Lean](solutions/FRL-760/v1/lean/Solution.lean) · [Prior work](solutions/FRL-760/v1/review/literature.md)
+
+[**FRL-761 · What is the complexity of minimal multidimensional Markov reward dimension and the tight scalar-Markov approximation regret for MORL and risk-sensitive tasks?**](solutions/FRL-761/v1/) · Testing two reward coordinates is NP-complete on explicit menus. Vertex utilities determine the exact loss of using one scalar.
+
+Two rewards already make exact policy selection NP-complete to test. A single scalar can guarantee the best utility floor at any occupancy vertex. With k objectives in the unit interval, the largest loss for max-min welfare is 1 − 1/k.
+
+[One-pager](solutions/FRL-761/v1/summary.md) · [Paper](solutions/FRL-761/v1/manuscript.md) · [Lean](solutions/FRL-761/v1/lean/Solution.lean) · [Prior work](solutions/FRL-761/v1/review/literature.md)
+
+[**FRL-793 · What are the exact finite-width nonlinear effective-rank collapse dynamics in bootstrapped Q-learning, and what minimal regularizer guarantees both non-collapse and convergence to Q*?**](solutions/FRL-793/v1/) · Full effective rank can persist while every copied policy takes the wrong action. A single extra replay visit can correct it.
+
+Replay count alone cannot predict rank or optimality. In a two-action problem, the parity of replay counts selects between different limiting policies. For a shared ReLU network, sufficiently scaled and well-conditioned initial features permit convergence with both layers trained.
+
+[One-pager](solutions/FRL-793/v1/summary.md) · [Paper](solutions/FRL-793/v1/manuscript.md) · [Lean](solutions/FRL-793/v1/lean/Solution.lean) · [Prior work](solutions/FRL-793/v1/review/literature.md)
+
 ## Published elsewhere
 
 The authors below published these results independently. Their entries record the literature.
@@ -1404,7 +1440,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | FRL-404 | [Must one-input LQR incur quadratic early regret in the state dimension?](questions/FRL-404/v1/) | Exploration | Open question |
 | FRL-405 | [Does logarithmic control regret need a quadratic dimension factor when the state matrix is known?](questions/FRL-405/v1/) | Learning theory | Conjecture |
 | FRL-406 | [Does a diagonally dominant network have a unique equilibrium of local feedback gains?](questions/FRL-406/v1/) | Optimization | Conjecture |
-| FRL-407 | [Can a continuing learner keep square-root regret when delayed rewards are fully anonymous?](questions/FRL-407/v1/) | Learning theory | Open question |
+| FRL-407 | [Can a continuing learner keep square-root regret when delayed rewards are fully anonymous?](questions/FRL-407/v1/) | Learning theory | [Lean submission](solutions/FRL-407/v1/) |
 | FRL-408 | [Can a learner handle slow hidden reward dynamics with only square-root stability cost?](questions/FRL-408/v1/) | Partial observability | Open question |
 | FRL-409 | [How much can seeing inputs one at a time increase failed rounds?](questions/FRL-409/v1/) | Learning theory | Open question |
 | FRL-410 | [How many mistakes are unavoidable with fallible experts and correctness-only feedback?](questions/FRL-410/v1/) | Learning theory | [Lean submission](solutions/FRL-410/v1/) |
@@ -1734,7 +1770,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | FRL-734 | [Do Gittins index policies satisfy provable regret bounds in Bayesian optimization and Pandora's box, and can the Gittins index be efficiently computed for continuous-state Markov chains?](questions/FRL-734/v1/) | Exploration | Open question |
 | FRL-735 | [What is the sharp minimax zero-shot suboptimality and exact finite-rank reachable stochastic policy polytope for rank-d Forward–Backward and Soft Forward–Backward representations?](questions/FRL-735/v1/) | Successor representations | Open question |
 | FRL-736 | [Can a sub-quadratic, sample-based factorized stochastic approximation algorithm achieve Bellman–Newton's environment-independent convergence rate while actively learning the top-d successor subspace?](questions/FRL-736/v1/) | Successor representations | Open question |
-| FRL-737 | [How tightly can Generalized Policy Improvement compress the minimal ε-optimal policy basis relative to the ε-Convex Coverage Set, and what is the computational approximability of optimal k-policy GPI library selection?](questions/FRL-737/v1/) | Successor representations | Open question |
+| FRL-737 | [How tightly can Generalized Policy Improvement compress the minimal ε-optimal policy basis relative to the ε-Convex Coverage Set, and what is the computational approximability of optimal k-policy GPI library selection?](questions/FRL-737/v1/) | Successor representations | [Lean submission](solutions/FRL-737/v1/) |
 | FRL-738 | [What is the exact stability–approximation–sample-complexity Pareto frontier for learning reward-agnostic off-policy TD(0)-stable representations without paying the non-normal eigenbasis condition number?](questions/FRL-738/v1/) | Representation learning | Open question |
 | FRL-739 | [What is the minimax model-free trajectory sample complexity of learning the top-k Laplacian eigenbasis via Graph Drawing Objectives in non-reversible MDPs?](questions/FRL-739/v1/) | Representation learning | Open question |
 | FRL-740 | [What is the tight polynomial-time approximability and sample complexity of the minimax Value-Polytope Representation Learning Problem (Adversarial Value Functions)?](questions/FRL-740/v1/) | Representation learning | Open question |
@@ -1752,13 +1788,13 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | FRL-752 | [Is horizon-free regret achievable in adversarial unknown-transition MDPs under total-return normalization Σ_h r_k(s_h, a_h) ≤ 1 and under bandit feedback?](questions/FRL-752/v1/) | Exploration | Open question |
 | FRL-753 | [What is the minimax adaptive curriculum complexity and finite-sample REINFORCE/GRPO complexity for compositional RLVR under general verifiers and shared representations?](questions/FRL-753/v1/) | Optimization | Open question |
 | FRL-754 | [What is the minimax test-time meta-RL regret under λ-separation, and what minimal identifiability conditions yield sublinear-in-tasks logarithmic regret?](questions/FRL-754/v1/) | Exploration | Open question |
-| FRL-755 | [Are Pareto optimality, pairwise majority consistency, and ranking separability simultaneously achievable by a linear social choice rule for RLHF?](questions/FRL-755/v1/) | Learning theory | Open question |
+| FRL-755 | [Are Pareto optimality, pairwise majority consistency, and ranking separability simultaneously achievable by a linear social choice rule for RLHF?](questions/FRL-755/v1/) | Learning theory | [Lean submission](solutions/FRL-755/v1/) |
 | FRL-756 | [Can finding the von Neumann winner under general non-transitive trajectory preferences in multi-step MDPs be reduced to single-player stochastic RL?](questions/FRL-756/v1/) | Learning theory | Open question |
 | FRL-757 | [What is the exact minimal coverage condition and minimax sample complexity for offline alignment under general non-transitive preferences?](questions/FRL-757/v1/) | Learning theory | Open question |
 | FRL-758 | [When are latent utility distributions identifiable from pairwise comparisons under hidden context, and what is the minimax sample complexity of unobserved-group pluralistic RLHF?](questions/FRL-758/v1/) | Learning theory | Open question |
 | FRL-759 | [What is the sharp statistical separation between explicit global reward modeling plus RL and Direct Preference Optimization under the generation–verification gap?](questions/FRL-759/v1/) | Learning theory | Open question |
-| FRL-760 | [What geometric criterion characterizes unhackable proxy rewards on infinite zero-measure policy manifolds, and what is the tight non-pessimistic Goodhart regret frontier?](questions/FRL-760/v1/) | Optimization | Open question |
-| FRL-761 | [What is the complexity of minimal multidimensional Markov reward dimension and the tight scalar-Markov approximation regret for MORL and risk-sensitive tasks?](questions/FRL-761/v1/) | Planning | Open question |
+| FRL-760 | [What geometric criterion characterizes unhackable proxy rewards on infinite zero-measure policy manifolds, and what is the tight non-pessimistic Goodhart regret frontier?](questions/FRL-760/v1/) | Optimization | [Lean submission](solutions/FRL-760/v1/) |
+| FRL-761 | [What is the complexity of minimal multidimensional Markov reward dimension and the tight scalar-Markov approximation regret for MORL and risk-sensitive tasks?](questions/FRL-761/v1/) | Planning | [Lean submission](solutions/FRL-761/v1/) |
 | FRL-762 | [Does local-access planning under linear v*-realizability with a constant number of actions A = O(1) admit a polynomial-time algorithm?](questions/FRL-762/v1/) | Planning | Open question |
 | FRL-763 | [Is offline trajectory-based RL statistically tractable under Q*-realizability alone and all-policy concentrability?](questions/FRL-763/v1/) | Learning theory | Open question |
 | FRL-764 | [What structural proximity condition between Weak and Strong Proximity is necessary and sufficient for polynomial-query zero-shot RL generalization?](questions/FRL-764/v1/) | Learning theory | Open question |
@@ -1790,7 +1826,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | FRL-790 | [What model-free Bellman-error structural complexity measure and computationally efficient algorithm solve Hindsight-Observable POMDPs without revealing assumptions?](questions/FRL-790/v1/) | Partial observability | Open question |
 | FRL-791 | [Do nonlinear loss-of-plasticity manifolds trap finite-step SGD, what normal-curvature law governs escape time, and does recovery restore fresh-initialization generalization?](questions/FRL-791/v1/) | Optimization | [Lean submission](solutions/FRL-791/v1/) |
 | FRL-792 | [What stochastic gradient dynamics drive Hessian spectral collapse across continual tasks, and how do they generalize to non-symmetric bootstrapped RL semi-gradients?](questions/FRL-792/v1/) | Optimization | [Lean submission](solutions/FRL-792/v1/) |
-| FRL-793 | [What are the exact finite-width nonlinear effective-rank collapse dynamics in bootstrapped Q-learning, and what minimal regularizer guarantees both non-collapse and convergence to Q*?](questions/FRL-793/v1/) | Representation learning | Open question |
+| FRL-793 | [What are the exact finite-width nonlinear effective-rank collapse dynamics in bootstrapped Q-learning, and what minimal regularizer guarantees both non-collapse and convergence to Q*?](questions/FRL-793/v1/) | Representation learning | [Lean submission](solutions/FRL-793/v1/) |
 | FRL-794 | [Can value-based deep RL compute–data–UTD power laws and optimal weight-reset and decay schedules be derived from first principles?](questions/FRL-794/v1/) | Optimization | Open question |
 | FRL-795 | [Why does unmodified gradient descent on self-attention over an experience-replay context prevent continual loss of plasticity while RNNs and MLPs collapse?](questions/FRL-795/v1/) | Optimization | Conjecture |
 | FRL-796 | [Can a single hybrid RL algorithm simultaneously beat offline-only and online-only minimax rates without single-policy concentrability, and are optimism and pessimism strictly beneficial?](questions/FRL-796/v1/) | Learning theory | Conjecture |

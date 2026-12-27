@@ -1,0 +1,31 @@
+{
+  "authorship": "model-generated",
+  "checked_declarations": 38,
+  "claim": "Yes. The learner counts visits during each block and uses the total payment as one noisy measurement. For fixed state and action counts and diameter, regret grows as the square root of time plus the lag cap, up to logarithms and truncation at the horizon.",
+  "comparison": "Lean checks the payment and matrix identities, aggregate prediction bounds and lower-bound arithmetic. The paper proves the conditional concentration, optimistic planning and regret guarantees. The planner can be expensive.",
+  "credits": {
+    "compute": [
+      "OpenAI (inference)",
+      "Synth Laboratories (local verification)"
+    ],
+    "model_design": [
+      "OpenAI (Codex and GPT-6.2 Sol)"
+    ]
+  },
+  "date": "2026-12-27",
+  "directory": "solutions/FRL-407/v1",
+  "human_technical_review": "pending",
+  "id": "FRL-407",
+  "lean_checked": true,
+  "priority": "unestablished",
+  "question_file": "questions/FRL-407/v1/question.json",
+  "question_revision": 1,
+  "question_sha256": "ffea9cd64fc05539b7fcca198476c3a9a7843a5eb4d86d1e954defd2758b42c6",
+  "reader_confirmation": "unrecorded",
+  "source_sha256": "86896c0a2a3565befab45684536aa24c80860344238e692a9833d35f16979bbd",
+  "theorem": "FrontierRL.Blocks.aggregateRewardBound",
+  "title": "Can a continuing learner keep square-root regret when delayed rewards are fully anonymous?",
+  "trace_coverage": "Stage records with redactions",
+  "verdict": "Yes. A continuing learner can use a logarithmic number of anonymous block totals at fixed dimension.",
+  "version": 1
+}

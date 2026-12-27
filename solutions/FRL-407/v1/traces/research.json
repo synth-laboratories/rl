@@ -1,0 +1,79 @@
+{
+  "articles": {
+    "exercise.md": "1652a190baaa7daac40d1aeb7ef9477493d0db3253e6c0b1dbff7c909d65e49b",
+    "manuscript.md": "c83826c83114d89a9f070fff329aeecbd494520a10c31302db00cd79e51378c7",
+    "review/literature.md": "40c5283fe9f6b07f7973c9e64a078ab8179791dee32df4a02f1be5940bee13ca",
+    "review/scope.md": "868e799d1d6257b7d0e062a1416ff9b3dc6580e045c4a2465884f2d629ce9737",
+    "summary.md": "83cfbe87291aef5aa0adfb35812872319143e1ed026e12637a5c203775212163"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "cesacomposite",
+      "sha256": "44e4583ccefbfb00a9227d542babea46fb35a934b198b8d488a3cfe76f8f30c0"
+    },
+    {
+      "paper": "mondalcompositereward",
+      "sha256": "7125e8fe04a953e21195afe22340c6bb5d7214dbc852b1492bfbf021c102d186"
+    },
+    {
+      "paper": "pikeanonymous",
+      "sha256": "656d9c968f23a1ef5114dcde55ef1c3d1f456c29b570fe069d53fd28028210d5"
+    },
+    {
+      "paper": "wangcompositebandit",
+      "sha256": "1a1e4797b4cd39cda437b7af510f5372f8c3eb3001127149e811bb2ee082de13"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the payment and matrix identities, aggregate prediction bounds and lower-bound arithmetic. The paper proves the conditional concentration, optimistic planning and regret guarantees. The planner can be expensive. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "e28aece7fccc82d22300c2879969b41bc045d28a1fa037472bc52afb9cabfb92",
+      "source_sha256": "86896c0a2a3565befab45684536aa24c80860344238e692a9833d35f16979bbd"
+    },
+    "inputs": [
+      "86896c0a2a3565befab45684536aa24c80860344238e692a9833d35f16979bbd"
+    ],
+    "released_source_sha256": "86896c0a2a3565befab45684536aa24c80860344238e692a9833d35f16979bbd"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-407",
+  "question_source_pdf_sha256": "7125e8fe04a953e21195afe22340c6bb5d7214dbc852b1492bfbf021c102d186",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Two reviews checked the dependence on transitions and delayed rewards. The closing visit depends only on the transition path and earlier information. Conditioning stops at its successor, before the next policy choice. The block model retains the independence assumptions in the question."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 38 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}
