@@ -4,7 +4,7 @@
 
 Edition 2026.36 · Reviewed 27 Dec 2026
 
-The 841 questions come from the reinforcement learning literature. **690** have no listed answer, **140** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 841 questions come from the reinforcement learning literature. **689** have no listed answer, **141** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -858,6 +858,12 @@ A horizon-dependent optimization gives matching bounds on every forest, on stars
 
 [One-pager](solutions/FRL-608/v1/summary.md) · [Paper](solutions/FRL-608/v1/manuscript.md) · [Lean](solutions/FRL-608/v1/lean/Solution.lean) · [Prior work](solutions/FRL-608/v1/review/literature.md)
 
+[**FRL-607 · What is the sharp action-count dependence in locally observable finite partial monitoring?**](solutions/FRL-607/v1/) · With a linear outcome factor the sharp action exponent is one half, up to logarithms.
+
+Every nondegenerate locally observable game admits regret at most 64 m √(kn log k). A family with shared outcomes forces the product of m and √(kn), up to the horizon cap. With a fixed number of outcomes a different learner removes all dependence on the number of actions.
+
+[One-pager](solutions/FRL-607/v1/summary.md) · [Paper](solutions/FRL-607/v1/manuscript.md) · [Lean](solutions/FRL-607/v1/lean/Solution.lean) · [Prior work](solutions/FRL-607/v1/review/literature.md)
+
 ## Published elsewhere
 
 The authors below published these results independently. Their entries record the literature.
@@ -1484,7 +1490,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-604](questions/FRL-604/v1/) | [What is the exact minimax dimension exponent of bandit convex optimization on the Euclidean ball?](questions/FRL-604/v1/) | Exploration | Open question |
 | [FRL-605](questions/FRL-605/v1/) | [Can online portfolio selection achieve O(d log T) regret in poly(d, log T) time per round?](questions/FRL-605/v1/) | Optimization | Open question |
 | [FRL-606](questions/FRL-606/v1/) | [Can polynomial-time improper online logistic regression achieve O(d log(BT)) regret without exponential or linear B overhead?](questions/FRL-606/v1/) | Learning theory | Open question |
-| [FRL-607](questions/FRL-607/v1/) | [What is the sharp action-count dependence in locally observable finite partial monitoring?](questions/FRL-607/v1/) | Exploration | Open question |
+| [FRL-607](questions/FRL-607/v1/) | [What is the sharp action-count dependence in locally observable finite partial monitoring?](questions/FRL-607/v1/) | Exploration | [Lean submission](solutions/FRL-607/v1/) |
 | [FRL-608](questions/FRL-608/v1/) | [What is the exact logarithmic factor in minimax regret for strongly observable undirected feedback graphs?](questions/FRL-608/v1/) | Exploration | [Lean submission](solutions/FRL-608/v1/) |
 | [FRL-609](questions/FRL-609/v1/) | [Does minimax regret for weakly observable feedback graphs depend on the fractional or integer weak domination number?](questions/FRL-609/v1/) | Exploration | Open question |
 | [FRL-610](questions/FRL-610/v1/) | [Can the log|M| radius gap between upper and lower bounds in the Constrained Decision-Estimation Coefficient be eliminated?](questions/FRL-610/v1/) | Learning theory | Open question |

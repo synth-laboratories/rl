@@ -1,0 +1,68 @@
+{
+  "articles": {
+    "exercise.md": "c599ee77ecc007af9eea287587b3bdb4b2304dc5a51636d64e6818088a7c289f",
+    "manuscript.md": "6767c83fc0a6b47ce0795f105b377827561be88d0c2e079d9aaf88e5caba711c",
+    "review/literature.md": "b9cd4eaaccf4bfa16ea3c43117b383afddc627160377c902dcfe230b8a62ad90",
+    "review/scope.md": "59d6aad4be56727088a59c39fa12cdde07395334afe0613444c01c6b0f54d96b",
+    "summary.md": "b83ffaf404f370ba10fa016776daf61e7905aa0c46544949b004aeaf10e78bd1"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "lattimorepm",
+      "sha256": "3d52a5d4e07df26cf5920f494c45a4b30004e33bf8a849e6310e05dadcbcb212"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the upper bound and a finite lower family with exponentially many outcomes. The manuscript extends the lower bound up to logarithms to polynomially many outcomes and proves the fixed-outcome result. The exact joint rate at intermediate sizes and the remaining logarithms stay open. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "2965b4ec289abec792c7b73594a78bbb394035dd0ce97599383b375d03217d3f",
+      "source_sha256": "f4e04857df63ede9ef61f20b0cc09900888e5c90a982bcb47114ce69e0c1e530"
+    },
+    "inputs": [
+      "f4e04857df63ede9ef61f20b0cc09900888e5c90a982bcb47114ce69e0c1e530"
+    ],
+    "released_source_sha256": "f4e04857df63ede9ef61f20b0cc09900888e5c90a982bcb47114ce69e0c1e530"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-607",
+  "question_source_pdf_sha256": "3d52a5d4e07df26cf5920f494c45a4b30004e33bf8a849e6310e05dadcbcb212",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Both mathematical reviews checked boundary ties, the endpoint probabilities of the feedback chains and the visibility of neighboring comparisons. The comparison with earlier work distinguishes linear observers with a free conditioning parameter from games with a finite outcome count."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 110 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}
