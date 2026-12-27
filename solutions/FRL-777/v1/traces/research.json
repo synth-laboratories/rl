@@ -1,0 +1,80 @@
+{
+  "articles": {
+    "exercise.md": "f3dd8c36aa105e281a12727c1989874f536196706a970b1db1a4502ff0a02acd",
+    "manuscript.md": "13d3c050fae81495816a88c8a55252dbf08068b06af7480001e269bf3b9289ed",
+    "review/literature.md": "625ec174b704b15725609b16b2fccf5a9064c6eec6e008262eb1a3f07379ad01",
+    "review/scope.md": "b3efdcb45442728259b7e104cd2a4100db17c149ed332610b61eef8c09e77ac4",
+    "summary.md": "190510a62d55c8efdc560510d77b2a81a7233372e9c1fcd402f41b8064a216ad"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "amanisafe",
+      "sha256": "b5b8d5c125d0bd3ac8c25cf72d34d8fb27a8cb82d2f15283d91689dc4979b6a3"
+    },
+    {
+      "paper": "roderickanalogies",
+      "sha256": "ed24010543ce2cd77f811021129bc23697e2d8c244e320709d0c83a82918c5a9"
+    },
+    {
+      "paper": "shihardsafe",
+      "sha256": "8f16699dbf30c772a1207cc8628be9aed375b69d443be77216972e3a45b9afe6"
+    },
+    {
+      "paper": "turchettasafe",
+      "sha256": "ebfa705da913d172d7ce5a4c7591c1580879fcec775528c5c33401069ef2c852"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the geometry, indistinguishability and testing estimates, safety repair, likelihood and matrix bounds, finite-tree comparisons, grouped regret calculations and finite-list recursion. Continuous observations, coverage arguments for the confidence sets and the full adaptive learning experiments are treated in the manuscript. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "df2da050a3303235b5f1419de37795045871b45710e65709336936b39e088233",
+      "source_sha256": "bc838c83f9fa23d498c232a5663c047e09a5be48f2dc53d7cafbdc9e54d18a20"
+    },
+    "inputs": [
+      "bc838c83f9fa23d498c232a5663c047e09a5be48f2dc53d7cafbdc9e54d18a20"
+    ],
+    "released_source_sha256": "bc838c83f9fa23d498c232a5663c047e09a5be48f2dc53d7cafbdc9e54d18a20"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-777",
+  "question_source_pdf_sha256": "8f16699dbf30c772a1207cc8628be9aed375b69d443be77216972e3a45b9afe6",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The contraction factor and array convention matter. The result distinguishes the preprint from the proceedings. The matching sublinear regime uses extra structure on entire plans. The upper bound assumes access to the planning and repair operations."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 154 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}
