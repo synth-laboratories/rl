@@ -1148,6 +1148,37 @@
   },
   {
     "authorship": "model-generated",
+    "checked_declarations": 105,
+    "claim": "One Gaussian rule gives a uniform error bound at three arms, even when the probability of success is small. With a fixed number of batches, the two orders of limits give different powers of the number of arms starting at three batches.",
+    "comparison": "Lean checks the sampling rule on arbitrary score paths, a two-batch obstruction, and parts of the rank, survival and hidden-label arguments. The Gaussian probability bounds and the passage to the asymptotic rates use the manuscript. Exact unrestricted equality for each fixed number of arms above three remains open.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local verification)"
+      ],
+      "model_design": [
+        "OpenAI (Codex and GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-27",
+    "directory": "solutions/FRL-315/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-315",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-315/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "1cf98e1b845f245f6c56f72ec5a9b3ba4bdf64b7eb87d2d8d340eaf4a99b9e45",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "18270ec9ea6932e2a6d2f563250467f891e6b21e49ef132314b38c5b555d7174",
+    "theorem": "UniformRate.capped_pairs",
+    "title": "Can a fixed-budget best-arm learner match its optimal rate uniformly across instances?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "The two rates equal 7/64 at three arms and have the same leading constant as the number of arms grows.",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
     "checked_declarations": 7,
     "claim": "No. With one 75% coin and two fair coins, the stopping time has a polynomial tail. Lower one fair coin’s chance of heads to 49% and the tail eventually falls exponentially.",
     "comparison": "Lean checks the three-arm counterexample. The written proof classifies unique-best Bernoulli instances with zero slack and gives the polynomial exponent. Earlier work identified related traps and UCB tail exponents.",
