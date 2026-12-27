@@ -1,0 +1,72 @@
+{
+  "articles": {
+    "exercise.md": "ab9b3a6aa82cd2b8858913b94e72450971cbc329ff43cf7712db1366f607fea0",
+    "manuscript.md": "ebb9256f6d8b2b982ac22a43efdf2d0adc39e67c24edae210e540c82aadb4696",
+    "review/literature.md": "b345e280b93f0661e40646c19e2484edb80023638798b512e3b74acf6df23265",
+    "review/scope.md": "e1fe6b43b5d2c1b9acb2868da650f431f47efecde42674dd09aab4d882e0a1db",
+    "summary.md": "6c20e50ffdb8196910f9229a9e3f79db9b89df6905beda632d593f3a355c6002"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "noarovcal",
+      "sha256": "7271b3f8d72389b6dc59e474d089224548c1a5ec405f91347b83fe863e924ac3"
+    },
+    {
+      "paper": "qiaovaliantcal",
+      "sha256": "6b244f230ba7def095a0b791a7870dca87a0e319c369c01b8bd66162d503b828"
+    }
+  ],
+  "coverage": "Model-generated research. Lean constructs the density and endpoint motion, checks all 5,760 Bernstein inequalities and proves the finite rank bound. It checks the exponent conversion from explicit entropy hypotheses and the limit on the specified transport method. The paper supplies the variational identities and reduction to calibration. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "df79d25d5523dee1656eb08eab3792473f75ead38b0fac23fc89a63619205e4d",
+      "source_sha256": "27ce48bd259b26c0af888b68a6ede8a54f9f4e1e355ba66a5a3a2c748853cb29"
+    },
+    "inputs": [
+      "27ce48bd259b26c0af888b68a6ede8a54f9f4e1e355ba66a5a3a2c748853cb29"
+    ],
+    "released_source_sha256": "27ce48bd259b26c0af888b68a6ede8a54f9f4e1e355ba66a5a3a2c748853cb29"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-597",
+  "question_source_pdf_sha256": "7271b3f8d72389b6dc59e474d089224548c1a5ec405f91347b83fe863e924ac3",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The reviews independently reconstructed the polynomial coefficients and checked the survivor order and the large-distance condition. The lower limit 5000/8259 applies to a family of proof methods and gives no lower bound for calibration."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 104 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}
