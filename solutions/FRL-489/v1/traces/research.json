@@ -1,0 +1,80 @@
+{
+  "articles": {
+    "exercise.md": "2b502bf1c9b54ef50e75eae0617ecedcf6305b288a659d894edd61387e1a7a76",
+    "manuscript.md": "3cd25310bab59177e213c199a37238cf87a9b2a7b7bcf3e3cb4a40accee8ab02",
+    "review/literature.md": "3d053ad40cff2303f1ff770870d529268a3eeee1598510b98a1deb5c5478cd90",
+    "review/scope.md": "986ded0d32b93c31dfa090ee1c8ecfd75381725bc5fbf6a1d05bf263f681e1e3",
+    "summary.md": "7031e524a11f2ba9a680d7ddc9f7d9c0928757edd9af71870f665d7ac20d9e80"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "appledeterministic",
+      "sha256": "57fb47ff076acb4106f50e1e0180bba961768761840bcf03775f40fb82a6c58b"
+    },
+    {
+      "paper": "applewidth",
+      "sha256": "07b2c0688e3fbaa5876ed608ed2a908e85893b7f5645ecb83f691c0fb8c02576"
+    },
+    {
+      "paper": "leaftesting",
+      "sha256": "71a28068840c39ae7ae8ba8748ebdeab1491e8a716dd2fa1f29ad0f2ea5944d0"
+    },
+    {
+      "paper": "selfdirectedapple",
+      "sha256": "baa1d72c4364dc4acb9a2fd1d97b09dd1cff9203f8f8fe58af7b24e12959dbe5"
+    }
+  ],
+  "coverage": "Model-generated research. Lean verifies the trace count, the adaptive expected bound, an explicit confidence bound, and the transcript and truncated-cost arguments for unseen positive sets. The manuscript proves the full matching table, including the VC dimension one case. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "50b8b9563121a7f78e953a34028495be8a5c5642f247f31404a76183b7de22f3",
+      "source_sha256": "6ddaaab3e25c74425af916e2c31a3896c76aeb252d9479d2c69c11a9f24179a3"
+    },
+    "inputs": [
+      "6ddaaab3e25c74425af916e2c31a3896c76aeb252d9479d2c69c11a9f24179a3"
+    ],
+    "released_source_sha256": "6ddaaab3e25c74425af916e2c31a3896c76aeb252d9479d2c69c11a9f24179a3"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-489",
+  "question_source_pdf_sha256": "baa1d72c4364dc4acb9a2fd1d97b09dd1cff9203f8f8fe58af7b24e12959dbe5",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The reviews tested interleaved groups, the weighted tree, the range construction and the confidence quantifiers. The classical finite-class result already supplies the order of the expected upper bound with a fixed example order."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 45 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

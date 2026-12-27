@@ -1,0 +1,7 @@
+# FRL-489 · Randomized tasting removes the logarithmic penalty in expectation
+
+Yes. For a known multiset of at most $n$ occurrences and any nonempty class of VC dimension at most $d$ with $1\le d\le n$, a randomized learner makes at most $5\sqrt{dn}$ mistakes in expectation against a consistent adaptive labeler. The learner can fix the order before play. It tastes every occurrence whose positive fraction among the surviving traces meets or exceeds the chosen threshold, and tastes the other occurrences with a small fresh probability. [Manuscript](manuscript.md)
+
+For each VC dimension the manuscript constructs one countable class with infinite empty-set-centered star number that witnesses the worst-case lower rates. At dimension one the expectation, confidence and deterministic rates are all of order $\sqrt n$. For $d\ge2$, write $D=d\log(en/d)$ and $L=\log(1/\delta)$, where $0<\delta\le1/4$. The rates are $\sqrt{nd}$ in expectation, $\sqrt{n\min\{d+L,D\}}$ at confidence $1-\delta$, and $\sqrt{nD}$ for deterministic worst-case play. The lower bounds use fixed targets and allow the learner to choose the order. [Manuscript](manuscript.md)
+
+The [verification scope](review/scope.md) distinguishes the kernel-checked expectation and confidence bounds from the sharp confidence table proved in the manuscript. The [exercise](exercise.md) explains the unchanged-transcript argument, and the [literature review](review/literature.md) credits the classical finite-expert and epsilon-net precedents. Human technical review is pending. Priority remains unestablished.

@@ -4,7 +4,7 @@
 
 Edition 2026.36 · Reviewed 27 Dec 2026
 
-The 841 questions come from the reinforcement learning literature. **683** have no listed answer, **147** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 841 questions come from the reinforcement learning literature. **681** have no listed answer, **149** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -900,6 +900,18 @@ For bounded average verifier error, arbitrary myopic filters need and attain ord
 
 [One-pager](solutions/FRL-800/v1/summary.md) · [Paper](solutions/FRL-800/v1/manuscript.md) · [Lean](solutions/FRL-800/v1/lean/Solution.lean) · [Prior work](solutions/FRL-800/v1/review/literature.md)
 
+[**FRL-489 · Can self-directed apple tasting remove the logarithmic mistake penalty?**](solutions/FRL-489/v1/) · Randomized tasting removes the logarithmic penalty against adaptive labels.
+
+For a known pool of at most n occurrences, a randomized learner makes at most 5√(dn) expected mistakes at VC dimension d. For d at least two, fixed targets can force deterministic learners to pay an extra factor of order √log(en/d). The paper also determines the worst-case confidence dependence.
+
+[One-pager](solutions/FRL-489/v1/summary.md) · [Paper](solutions/FRL-489/v1/manuscript.md) · [Lean](solutions/FRL-489/v1/lean/Solution.lean) · [Prior work](solutions/FRL-489/v1/review/literature.md)
+
+[**FRL-788 · Which parallel-trainable sequence architectures simultaneously achieve exact state tracking and polynomial online exploration in NC^1-complete non-mixing POMDPs?**](solutions/FRL-788/v1/) · A parallel scan supports exact representation and online learning with bounded regret.
+
+An input-dependent transition table tracks each regular language exactly at every length when configured for that language. With an unknown target, a learner sampling consistent tables has bounded expected cumulative regret. Recovering the language exactly can take exponentially many episodes.
+
+[One-pager](solutions/FRL-788/v1/summary.md) · [Paper](solutions/FRL-788/v1/manuscript.md) · [Lean](solutions/FRL-788/v1/lean/Solution.lean) · [Prior work](solutions/FRL-788/v1/review/literature.md)
+
 ## Published elsewhere
 
 The authors below published these results independently. Their entries record the literature.
@@ -1408,7 +1420,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | FRL-486 | [Can learning across visible mixtures of environments match the regret lower bound?](questions/FRL-486/v1/) | Learning theory | Open question |
 | FRL-487 | [Can adaptive example ordering save arbitrarily many binary mistakes?](questions/FRL-487/v1/) | Learning theory | Open question |
 | FRL-488 | [Can clique size bound mistakes when the learner picks the next vertex?](questions/FRL-488/v1/) | Learning theory | Conjecture |
-| FRL-489 | [Can self-directed apple tasting remove the logarithmic mistake penalty?](questions/FRL-489/v1/) | Learning theory | Open question |
+| FRL-489 | [Can self-directed apple tasting remove the logarithmic mistake penalty?](questions/FRL-489/v1/) | Learning theory | [Lean submission](solutions/FRL-489/v1/) |
 | FRL-490 | [Can optimal multi-source learning use only polylogarithmically many sampling rounds?](questions/FRL-490/v1/) | Learning theory | Open question |
 | FRL-491 | [Must multi-distribution learning pay a logarithmic VC-dimension penalty?](questions/FRL-491/v1/) | Learning theory | Open question |
 | FRL-492 | [Can a continuous curriculum make Hamming mixtures easy to learn?](questions/FRL-492/v1/) | Learning theory | Open question |
@@ -1707,7 +1719,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | FRL-785 | [Under what spectral and initiation-set conditions do global-initiation eigenoptions reduce the ε-greedy random-walk covering length to polynomial while point-initiation covering options fail?](questions/FRL-785/v1/) | Successor representations | [Lean submission](solutions/FRL-785/v1/) |
 | FRL-786 | [Can repeating-subMDP hierarchies achieve sub-exponential stochastic exit-profile complexity and online equivalence-class discovery while preserving M√K regret?](questions/FRL-786/v1/) | Planning | Open question |
 | FRL-787 | [What is the exact rate-distortion curve D_e(B) for B-bit finite-memory control in general discounted POMDPs beyond contractive filters?](questions/FRL-787/v1/) | Partial observability | [Lean submission](solutions/FRL-787/v1/) |
-| FRL-788 | [Which parallel-trainable sequence architectures simultaneously achieve exact state tracking and polynomial online exploration in NC^1-complete non-mixing POMDPs?](questions/FRL-788/v1/) | Partial observability | Open question |
+| FRL-788 | [Which parallel-trainable sequence architectures simultaneously achieve exact state tracking and polynomial online exploration in NC^1-complete non-mixing POMDPs?](questions/FRL-788/v1/) | Partial observability | [Lean submission](solutions/FRL-788/v1/) |
 | FRL-789 | [What structural invariant is necessary and sufficient for polynomial-sample and tractable POMDP off-policy evaluation under history-dependent logging?](questions/FRL-789/v1/) | Partial observability | Open question |
 | FRL-790 | [What model-free Bellman-error structural complexity measure and computationally efficient algorithm solve Hindsight-Observable POMDPs without revealing assumptions?](questions/FRL-790/v1/) | Partial observability | Open question |
 | FRL-791 | [Do nonlinear loss-of-plasticity manifolds trap finite-step SGD, what normal-curvature law governs escape time, and does recovery restore fresh-initialization generalization?](questions/FRL-791/v1/) | Optimization | Open question |
