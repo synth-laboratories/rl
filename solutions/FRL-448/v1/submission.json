@@ -1,0 +1,31 @@
+{
+  "authorship": "model-generated",
+  "checked_declarations": 161,
+  "claim": "With N states, two actions at each decision and fair coins at each random state, the round count grows exponentially in √N. The same sequence holds under every support-preserving perturbation of radius 1/(64√N).",
+  "comparison": "Lean counts the states, restores every coin, derives reachability from finite-horizon probabilities and proves the exact simultaneous updates through termination. The manuscript explains why the shared paths protect the comparisons and how the model matches the perturbation convention.",
+  "credits": {
+    "compute": [
+      "OpenAI (inference)",
+      "Synth Laboratories (local verification)"
+    ],
+    "model_design": [
+      "OpenAI (Codex and GPT-6.2 Sol)"
+    ]
+  },
+  "date": "2026-12-27",
+  "directory": "solutions/FRL-448/v1",
+  "human_technical_review": "pending",
+  "id": "FRL-448",
+  "lean_checked": true,
+  "priority": "unestablished",
+  "question_file": "questions/FRL-448/v1/question.json",
+  "question_revision": 1,
+  "question_sha256": "7ac922e8b412245f0a59812ea127faa8eb2da226f33ceec369b9fa3f738762ac",
+  "reader_confirmation": "unrecorded",
+  "source_sha256": "0d6531458f22930691e86a33f49069451e265af7ab04a0c0464fe56caead809d",
+  "theorem": "CoinPI.robust_reachability",
+  "title": "Can slight changes in transition probabilities leave goal-reaching policy iteration superpolynomially slow?",
+  "trace_coverage": "Stage records with redactions",
+  "verdict": "Yes. Small changes to every positive transition probability can leave the entire sequence of Howard updates unchanged.",
+  "version": 1
+}

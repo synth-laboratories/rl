@@ -4,7 +4,7 @@
 
 Edition 2026.36 · Reviewed 27 Dec 2026
 
-The 841 questions come from the reinforcement learning literature. **687** have no listed answer, **143** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 841 questions come from the reinforcement learning literature. **686** have no listed answer, **144** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -876,6 +876,12 @@ Two registers take turns writing a binary counter. With a variable discount, the
 
 [One-pager](solutions/FRL-600/v1/summary.md) · [Paper](solutions/FRL-600/v1/manuscript.md) · [Lean](solutions/FRL-600/v1/lean/Solution.lean) · [Prior work](solutions/FRL-600/v1/review/literature.md)
 
+[**FRL-448 · Can slight changes in transition probabilities leave goal-reaching policy iteration superpolynomially slow?**](solutions/FRL-448/v1/) · Yes. Small changes to every positive transition probability can leave the entire sequence of Howard updates unchanged.
+
+With N states, two actions at each decision and fair coins at each random state, the round count grows exponentially in √N. The same sequence holds under every support-preserving perturbation of radius 1/(64√N).
+
+[One-pager](solutions/FRL-448/v1/summary.md) · [Paper](solutions/FRL-448/v1/manuscript.md) · [Lean](solutions/FRL-448/v1/lean/Solution.lean) · [Prior work](solutions/FRL-448/v1/review/literature.md)
+
 ## Published elsewhere
 
 The authors below published these results independently. Their entries record the literature.
@@ -1343,7 +1349,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | FRL-445 | [Can a single-trajectory actor-critic learn at the inverse-linear policy update rate?](questions/FRL-445/v1/) | Optimization | Open question |
 | FRL-446 | [Can log-barrier policy gradient retain its regret bound without a known horizon?](questions/FRL-446/v1/) | Exploration | Open question |
 | FRL-447 | [Does Monte Carlo policy iteration with a fixed learning rate settle into a stationary law?](questions/FRL-447/v1/) | Optimization | Open question |
-| FRL-448 | [Can slight changes in transition probabilities leave goal-reaching policy iteration superpolynomially slow?](questions/FRL-448/v1/) | Planning | Open question |
+| FRL-448 | [Can slight changes in transition probabilities leave goal-reaching policy iteration superpolynomially slow?](questions/FRL-448/v1/) | Planning | [Lean submission](solutions/FRL-448/v1/) |
 | FRL-449 | [Is the state cost of planning through binary decisions optimal?](questions/FRL-449/v1/) | Planning | Open question |
 | FRL-450 | [Does exact Bayesian best-arm search learn exponentially fast at almost every Gaussian instance?](questions/FRL-450/v1/) | Exploration | [Lean submission](solutions/FRL-450/v1/) |
 | FRL-451 | [Which hidden transition probabilities can optimal observation-goal policies reveal?](questions/FRL-451/v1/) | Partial observability | Open question |

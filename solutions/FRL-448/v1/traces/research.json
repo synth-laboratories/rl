@@ -1,0 +1,76 @@
+{
+  "articles": {
+    "exercise.md": "4a770c12fc36718f3581aba37448efc556dc61376d7e098122d0f33874af29e5",
+    "manuscript.md": "c4bd861983cda91e25d9a6be754de55cd6094ba3ab51247d1bf9645df5a3dca1",
+    "review/literature.md": "4ad7c33659406fb7e740c5b077226ccb0de779b4e9ada632fcc7d0189db147db",
+    "review/scope.md": "2a759558c7c0984b8058b53978821439ba57efb24b4961cd864c757006d83f83",
+    "summary.md": "73b52ab002917b3d8a25f5bb94d1d9cb11ba65faaef1ea5b98b37927497013c1"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "christsmoothed",
+      "sha256": "ab6b525118aadbb3d4f00e2e5f6d643a2b433cf717a5f6e450a5fb1e53b6f7ae"
+    },
+    {
+      "paper": "fearnleygreedy",
+      "sha256": "0964f029581ae02e46e6514c903c29826be5d78e65edd1a40e27fba4a9b58fd3"
+    },
+    {
+      "paper": "loffsmoothedgames",
+      "sha256": "18d7ea9dab8dff7e56112bdc85d74f319f62032448d44c1891fdb1c2b9a8597a"
+    }
+  ],
+  "coverage": "Model-generated research. Lean counts the states, restores every coin, derives reachability from finite-horizon probabilities and proves the exact simultaneous updates through termination. The manuscript explains why the shared paths protect the comparisons and how the model matches the perturbation convention. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "5baf0c8b12c9c3ba2c6dd755e4e21ab44df7c448c6546b97b682a948a6350073",
+      "source_sha256": "0d6531458f22930691e86a33f49069451e265af7ab04a0c0464fe56caead809d"
+    },
+    "inputs": [
+      "0d6531458f22930691e86a33f49069451e265af7ab04a0c0464fe56caead809d"
+    ],
+    "released_source_sha256": "0d6531458f22930691e86a33f49069451e265af7ab04a0c0464fe56caead809d"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-448",
+  "question_source_pdf_sha256": "ab6b525118aadbb3d4f00e2e5f6d643a2b433cf717a5f6e450a5fb1e53b6f7ae",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Both mathematical reviews checked the reset timing and the exact ties against the expanded graph. Earlier results include robust total reward and unperturbed reachability bounds. The theorem uses exact evaluation and a radius that decreases with the state count."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 161 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}
