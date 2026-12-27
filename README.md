@@ -4,7 +4,7 @@
 
 Edition 2026.36 · Reviewed 27 Dec 2026
 
-The 841 questions come from the reinforcement learning literature. **688** have no listed answer, **142** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 841 questions come from the reinforcement learning literature. **687** have no listed answer, **143** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -870,6 +870,12 @@ One Gaussian rule gives a uniform error bound at three arms, even when the proba
 
 [One-pager](solutions/FRL-315/v1/summary.md) · [Paper](solutions/FRL-315/v1/manuscript.md) · [Lean](solutions/FRL-315/v1/lean/Solution.lean) · [Prior work](solutions/FRL-315/v1/review/literature.md)
 
+[**FRL-600 · Is the worst-case expected iteration count of Mansour–Singh randomized policy iteration polynomial on binary-action MDPs?**](solutions/FRL-600/v1/) · No. Uniform random nonempty subsets of strict improvements can take superpolynomially many iterations.
+
+Two registers take turns writing a binary counter. With a variable discount, the number of policy changes exceeds an exponential in the square root of the state count with high probability. The same instances resist simultaneous updates and single pivots under a bound on ratios of selection probabilities.
+
+[One-pager](solutions/FRL-600/v1/summary.md) · [Paper](solutions/FRL-600/v1/manuscript.md) · [Lean](solutions/FRL-600/v1/lean/Solution.lean) · [Prior work](solutions/FRL-600/v1/review/literature.md)
+
 ## Published elsewhere
 
 The authors below published these results independently. Their entries record the literature.
@@ -1489,7 +1495,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | FRL-597 | [What is the exact minimax exponent of sequential binary calibration?](questions/FRL-597/v1/) | Learning theory | Open question |
 | FRL-598 | [Is there a strongly polynomial-time algorithm for discounted MDPs with a variable discount factor?](questions/FRL-598/v1/) | Optimization | Open question |
 | FRL-599 | [Can two-player zero-sum mean-payoff games and tropical linear feasibility be solved in polynomial time?](questions/FRL-599/v1/) | Planning | Open question |
-| FRL-600 | [Is the worst-case expected iteration count of Mansour–Singh randomized policy iteration polynomial on binary-action MDPs?](questions/FRL-600/v1/) | Optimization | Open question |
+| FRL-600 | [Is the worst-case expected iteration count of Mansour–Singh randomized policy iteration polynomial on binary-action MDPs?](questions/FRL-600/v1/) | Optimization | [Lean submission](solutions/FRL-600/v1/) |
 | FRL-601 | [Can simple stochastic games with k random vertices be solved deterministically in single-exponential 2^O(k) poly(n) time?](questions/FRL-601/v1/) | Planning | Open question |
 | FRL-602 | [What is the sharpest worst-case Puiseux ramification index in finite zero-sum stochastic games?](questions/FRL-602/v1/) | Planning | Open question |
 | FRL-603 | [Can optimal memoryless stochastic policies in discounted POMDPs be approximated to a constant factor in polynomial time?](questions/FRL-603/v1/) | Partial observability | Open question |

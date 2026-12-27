@@ -1,0 +1,68 @@
+{
+  "articles": {
+    "exercise.md": "a1292d59ea225eb83d5338abb45d499759d5e42652660a34b5afb9d043b7d92a",
+    "manuscript.md": "339bb85b8528df0a0039ab46a0aa031b88b17e7c96b62795246766984df5dc24",
+    "review/literature.md": "b75e2ca3fdc15144f01f47cae656b0a28667c718454236354b0d4a9c9bd9ed27",
+    "review/scope.md": "2ae8cc214c96107d6c878da1faf4ff8825e305670f3c9f6fb149c13ba848ef23",
+    "summary.md": "86ecc391bd7d090eee6d8fa0fb498a005eee596c29870804e20d90a22a4aacf3"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "mansoursinghpi",
+      "sha256": "47e2bb55482e4b33092025013a4d0af1faf66e5460318c9d5481781295559449"
+    }
+  ],
+  "coverage": "Model-generated research. Lean constructs ordinary finite discounted models, counts the uniform nonempty updates, proves an explicit tail bound and rules out every polynomial bound on the mean. The manuscript treats sparse transitions, tie removal, positive transition probabilities and the wider class of selection rules. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "772a896fac7da2da1beab6a68de3641bbb2fc8800c1a9cd69aa7aa47420910ea",
+      "source_sha256": "27503a96ca3066a874049f00247223566fa2c1b26dc4667681d45305575a91cf"
+    },
+    "inputs": [
+      "27503a96ca3066a874049f00247223566fa2c1b26dc4667681d45305575a91cf"
+    ],
+    "released_source_sha256": "27503a96ca3066a874049f00247223566fa2c1b26dc4667681d45305575a91cf"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-600",
+  "question_source_pdf_sha256": "47e2bb55482e4b33092025013a4d0af1faf66e5460318c9d5481781295559449",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Earlier work gives substantial precedent for the negative answer, including Friedmann’s Switch-Half theorem. The independent reviews checked arbitrary partial switches, stochastic rows and the deletion of idle ticks. The original upper bound is exponential with a reduced exponent."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 195 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}
