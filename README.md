@@ -2,9 +2,9 @@
 
 [Research library](https://frontierrltheory.com/) · [Open questions](https://frontierrltheory.com/?scope=open#questions) · [Bandits](https://frontierrltheory.com/?topic=Bandits#questions) · [Reward learning](https://frontierrltheory.com/?topic=Reward+learning#questions) · [Results](https://frontierrltheory.com/results) · [Data](https://frontierrltheory.com/data)
 
-Edition 2026.36 · Reviewed 26 Dec 2026
+Edition 2026.36 · Reviewed 27 Dec 2026
 
-The 841 questions come from the reinforcement learning literature. **691** have no listed answer, **139** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 841 questions come from the reinforcement learning literature. **690** have no listed answer, **140** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -852,6 +852,12 @@ Three Bernoulli means suffice. The learner must spread its error exponent over p
 
 [One-pager](solutions/FRL-050/v1/summary.md) · [Paper](solutions/FRL-050/v1/manuscript.md) · [Lean](solutions/FRL-050/v1/lean/Solution.lean) · [Prior work](solutions/FRL-050/v1/review/literature.md)
 
+[**FRL-608 · What is the exact logarithmic factor in minimax regret for strongly observable undirected feedback graphs?**](solutions/FRL-608/v1/) · The upper logarithm is sharp for the worst graph. A revealing hub changes the rate.
+
+A horizon-dependent optimization gives matching bounds on every forest, on stars of cliques and on bipartite graphs once the observation scale reaches log K. For a single star it identifies the exact logarithmic correction to the cost of using the hub. Different graphs with identical action counts and independence numbers can have different rates.
+
+[One-pager](solutions/FRL-608/v1/summary.md) · [Paper](solutions/FRL-608/v1/manuscript.md) · [Lean](solutions/FRL-608/v1/lean/Solution.lean) · [Prior work](solutions/FRL-608/v1/review/literature.md)
+
 ## Published elsewhere
 
 The authors below published these results independently. Their entries record the literature.
@@ -1479,7 +1485,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | [FRL-605](questions/FRL-605/v1/) | [Can online portfolio selection achieve O(d log T) regret in poly(d, log T) time per round?](questions/FRL-605/v1/) | Optimization | Open question |
 | [FRL-606](questions/FRL-606/v1/) | [Can polynomial-time improper online logistic regression achieve O(d log(BT)) regret without exponential or linear B overhead?](questions/FRL-606/v1/) | Learning theory | Open question |
 | [FRL-607](questions/FRL-607/v1/) | [What is the sharp action-count dependence in locally observable finite partial monitoring?](questions/FRL-607/v1/) | Exploration | Open question |
-| [FRL-608](questions/FRL-608/v1/) | [What is the exact logarithmic factor in minimax regret for strongly observable undirected feedback graphs?](questions/FRL-608/v1/) | Exploration | Open question |
+| [FRL-608](questions/FRL-608/v1/) | [What is the exact logarithmic factor in minimax regret for strongly observable undirected feedback graphs?](questions/FRL-608/v1/) | Exploration | [Lean submission](solutions/FRL-608/v1/) |
 | [FRL-609](questions/FRL-609/v1/) | [Does minimax regret for weakly observable feedback graphs depend on the fractional or integer weak domination number?](questions/FRL-609/v1/) | Exploration | Open question |
 | [FRL-610](questions/FRL-610/v1/) | [Can the log|M| radius gap between upper and lower bounds in the Constrained Decision-Estimation Coefficient be eliminated?](questions/FRL-610/v1/) | Learning theory | Open question |
 | [FRL-611](questions/FRL-611/v1/) | [Does two-step feature-primed least squares achieve O(k log d) online regret for k-sparse linear regression?](questions/FRL-611/v1/) | Learning theory | Conjecture |

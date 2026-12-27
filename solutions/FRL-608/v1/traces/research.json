@@ -1,0 +1,72 @@
+{
+  "articles": {
+    "exercise.md": "5cd5a66364c6e1c629aafc5300429e36740ddfe5eba883142288f9d9f3141ca6",
+    "manuscript.md": "816889056d3cf9dc2dae16a178c9017babe094195e439e579f4c3567aafc7649",
+    "review/literature.md": "897f89cf63175465c02d9f3f568eb4ef7c9df20ddfc23a1c8a948f8a0bfe975f",
+    "review/scope.md": "9c8dbc5572894c172231864a8835541051e92c4388ec9d8f74229a3193249604",
+    "summary.md": "18ba07a3c01f59e8d3b848d6a72100024c344ddb6176fd5b1847e53e58c49ac0"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "alonfeedback",
+      "sha256": "4f90145da5a3cde2ed0c26da2744e140e7270d6dbdb28eb1bfc082647428721a"
+    },
+    {
+      "paper": "eldowafeedback",
+      "sha256": "d603b2718561b9d6891da0efbcbf71b4d95d96ea972f5f85ec1cf72d2d1affbd"
+    }
+  ],
+  "coverage": "Model-generated research. Eldowa and coauthors already credit Chen, He and Zhang for the worst-graph conclusion. Lean checks the star rate through a recursive learner and finite comparisons against fixed actions, plus general bounds given observation prices and sampling conditions. The manuscript connects the coin experiments to oblivious losses and derives the graph classes. Some individual graphs remain outside the matching regimes. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "2abe2552cf93ac4e26868e55ff0cfe2208a2244599699ecae6c68177dba371aa",
+      "source_sha256": "e9f5354c64df165cee9f1c652fbe4a82d0d889414ade39632d9c4e521e5f4093"
+    },
+    "inputs": [
+      "e9f5354c64df165cee9f1c652fbe4a82d0d889414ade39632d9c4e521e5f4093"
+    ],
+    "released_source_sha256": "e9f5354c64df165cee9f1c652fbe4a82d0d889414ade39632d9c4e521e5f4093"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-608",
+  "question_source_pdf_sha256": "d603b2718561b9d6891da0efbcbf71b4d95d96ea972f5f85ec1cf72d2d1affbd",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Independent checks compared chronological losses with streams read only on observation, including repeated and overlapping sensor rows. They also tested the horizon cap, integer cutoffs and the effect of selecting sensors adaptively. The result retains self-loops and a fixed known graph."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 146 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}
