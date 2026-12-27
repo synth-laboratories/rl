@@ -1,0 +1,68 @@
+{
+  "articles": {
+    "exercise.md": "cdfffdd5901856514a0c6eed1dac1adcf9aefd0c13bdd8ca144055dce43910c5",
+    "manuscript.md": "995a776b098d3b599d997ef29fe13cd96a87e21009acc7a4b08c5f7b74751a15",
+    "review/literature.md": "0e94c86323da2d2d1c5c286e90153c67b3d0391ea510a04a1aea34c737e7a6a7",
+    "review/scope.md": "9d760726be92229f4bacf7679f3d8c9560bf3ec6464221caf43f61ce2c61229b",
+    "summary.md": "966f2861ee427804d8b8e59646a2be2ca58da3874dd364375e200e4cd8f2b61c"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "cardozoabsorbing",
+      "sha256": "43555736c1b5e0f1851344bde60c0df456e7bb61856bcfd1be2cc9d9cb2ac024"
+    }
+  ],
+  "coverage": "Model-generated research. Lean proves the adaptive return bound, occupation and deviation estimates, and topological transfer from explicit local degree data. The manuscript supplies the strategy construction, the passage to limits, and the local degree calculation. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "c9e577ea710529fef9d8eedc665be99a2e550c0cf9a4121523f9c3efcce49015",
+      "source_sha256": "7096f123b94e80ae579cfb78484167d293fc2d18765b6836d59a4a7fd78c58c0"
+    },
+    "inputs": [
+      "7096f123b94e80ae579cfb78484167d293fc2d18765b6836d59a4a7fd78c58c0"
+    ],
+    "released_source_sha256": "7096f123b94e80ae579cfb78484167d293fc2d18765b6836d59a4a7fd78c58c0"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-596",
+  "question_source_pdf_sha256": "43555736c1b5e0f1851344bde60c0df456e7bb61856bcfd1be2cc9d9cb2ac024",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Both referees tested the clock under adaptive play and the effects of changing occupation weights. The no-trap condition is essential to the method. The proof allows random transitions and deterministic cycles."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 91 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

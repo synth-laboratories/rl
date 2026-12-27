@@ -4,7 +4,7 @@
 
 Edition 2026.36 · Reviewed 27 Dec 2026
 
-The 841 questions come from the reinforcement learning literature. **680** have no listed answer, **150** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 841 questions come from the reinforcement learning literature. **679** have no listed answer, **151** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -918,6 +918,12 @@ For a finite law on nonempty rank strings, the two scan arrival probabilities sa
 
 [One-pager](solutions/FRL-597/v1/summary.md) · [Paper](solutions/FRL-597/v1/manuscript.md) · [Lean](solutions/FRL-597/v1/lean/Solution.lean) · [Prior work](solutions/FRL-597/v1/review/literature.md)
 
+[**FRL-596 · Does every finite three-player stochastic game with two non-absorbing states admit a uniform equilibrium?**](solutions/FRL-596/v1/) · Uniform equilibrium exists in ordered live blocks without proper traps.
+
+No live block may contain a nonempty proper set that some joint action at each of its states can keep closed. Under this condition the manuscript proves uniform equilibrium for any finite number of players, including two-state live components with no sure self-loop. The unrestricted question remains open.
+
+[One-pager](solutions/FRL-596/v1/summary.md) · [Paper](solutions/FRL-596/v1/manuscript.md) · [Lean](solutions/FRL-596/v1/lean/Solution.lean) · [Prior work](solutions/FRL-596/v1/review/literature.md)
+
 ## Published elsewhere
 
 The authors below published these results independently. Their entries record the literature.
@@ -1533,7 +1539,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | FRL-593 | [Can the log K screening factor be removed against an adaptive opponent?](questions/FRL-593/v1/) | Exploration | [Lean submission](solutions/FRL-593/v1/) |
 | FRL-594 | [Can REINFORCE with an exploration bonus learn from episode totals in polynomially many episodes?](questions/FRL-594/v1/) | Learning theory | [Lean submission](solutions/FRL-594/v1/) |
 | FRL-595 | [Can an online linear off-policy TD method achieve bounded approximation error with finite variance?](questions/FRL-595/v1/) | Optimization | [Lean submission](solutions/FRL-595/v1/) |
-| FRL-596 | [Does every finite three-player stochastic game with two non-absorbing states admit a uniform equilibrium?](questions/FRL-596/v1/) | Planning | Open question |
+| FRL-596 | [Does every finite three-player stochastic game with two non-absorbing states admit a uniform equilibrium?](questions/FRL-596/v1/) | Planning | [Lean submission](solutions/FRL-596/v1/) |
 | FRL-597 | [What is the exact minimax exponent of sequential binary calibration?](questions/FRL-597/v1/) | Learning theory | [Lean submission](solutions/FRL-597/v1/) |
 | FRL-598 | [Is there a strongly polynomial-time algorithm for discounted MDPs with a variable discount factor?](questions/FRL-598/v1/) | Optimization | Open question |
 | FRL-599 | [Can two-player zero-sum mean-payoff games and tropical linear feasibility be solved in polynomial time?](questions/FRL-599/v1/) | Planning | Open question |

@@ -1,0 +1,7 @@
+# FRL-596 · Uniform equilibrium in live blocks without proper traps
+
+Finite public-monitoring stochastic games admit a uniform equilibrium payoff under a restriction on their live states. Order the live blocks so transitions stay in the current block, enter an earlier block or give a permanent payoff. In each block require that no nonempty proper subset is a trap. A trap would allow play to stay inside with probability one at each member under some joint action, possibly a different action at each state. In a two-state live component this condition excludes any sure self-loop at either state. [Manuscript](manuscript.md)
+
+For every tolerance there is one behavioral profile and one horizon threshold covering all starts and all unilateral behavioral deviations in expected Cesàro averages. The proof uses excursions to a chosen anchor. The trap condition gives a uniform tail for an excursion even under history-dependent play. An occupation comparison and separate menu choices at different states extend the return-price and degree arguments from the one-live-state absorbing model. [Manuscript](manuscript.md) · [Cardozo](https://arxiv.org/abs/2612.27766)
+
+The full equilibrium existence proof is in the manuscript. The [formal scope](review/scope.md) identifies its checked structural and quantitative components, and the [exercise](exercise.md) explains why the return condition matters. The unrestricted three-player problem remains open. Human technical review is pending. Priority remains unestablished.
