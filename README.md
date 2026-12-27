@@ -4,7 +4,7 @@
 
 Edition 2026.36 · Reviewed 27 Dec 2026
 
-The 841 questions come from the reinforcement learning literature. **671** have no listed answer, **159** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 841 questions come from the reinforcement learning literature. **670** have no listed answer, **160** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -972,6 +972,12 @@ In a two-key attention head, equal population losses can produce opposite stabil
 
 [One-pager](solutions/FRL-791/v1/summary.md) · [Paper](solutions/FRL-791/v1/manuscript.md) · [Lean](solutions/FRL-791/v1/lean/Solution.lean) · [Prior work](solutions/FRL-791/v1/review/literature.md)
 
+[**FRL-792 · What stochastic gradient dynamics drive Hessian spectral collapse across continual tasks, and how do they generalize to non-symmetric bootstrapped RL semi-gradients?**](solutions/FRL-792/v1/) · A fast Hessian direction can return on every SGD path. For Boltzmann expected backups, a sharp discount threshold separates global stability from possible nonuniqueness. At the threshold, residuals can decay as slowly as one over the square root of the update count.
+
+For changing policies and targets, a product of residual maps and a transported drift term give the finite-window learnability test. The submission gives a minimum interpolation repair and computes how much uniform exploration guarantees nonexpansion for every finite transition law.
+
+[One-pager](solutions/FRL-792/v1/summary.md) · [Paper](solutions/FRL-792/v1/manuscript.md) · [Lean](solutions/FRL-792/v1/lean/Solution.lean) · [Prior work](solutions/FRL-792/v1/review/literature.md)
+
 ## Published elsewhere
 
 The authors below published these results independently. Their entries record the literature.
@@ -1783,7 +1789,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | FRL-789 | [What structural invariant is necessary and sufficient for polynomial-sample and tractable POMDP off-policy evaluation under history-dependent logging?](questions/FRL-789/v1/) | Partial observability | Open question |
 | FRL-790 | [What model-free Bellman-error structural complexity measure and computationally efficient algorithm solve Hindsight-Observable POMDPs without revealing assumptions?](questions/FRL-790/v1/) | Partial observability | Open question |
 | FRL-791 | [Do nonlinear loss-of-plasticity manifolds trap finite-step SGD, what normal-curvature law governs escape time, and does recovery restore fresh-initialization generalization?](questions/FRL-791/v1/) | Optimization | [Lean submission](solutions/FRL-791/v1/) |
-| FRL-792 | [What stochastic gradient dynamics drive Hessian spectral collapse across continual tasks, and how do they generalize to non-symmetric bootstrapped RL semi-gradients?](questions/FRL-792/v1/) | Optimization | Open question |
+| FRL-792 | [What stochastic gradient dynamics drive Hessian spectral collapse across continual tasks, and how do they generalize to non-symmetric bootstrapped RL semi-gradients?](questions/FRL-792/v1/) | Optimization | [Lean submission](solutions/FRL-792/v1/) |
 | FRL-793 | [What are the exact finite-width nonlinear effective-rank collapse dynamics in bootstrapped Q-learning, and what minimal regularizer guarantees both non-collapse and convergence to Q*?](questions/FRL-793/v1/) | Representation learning | Open question |
 | FRL-794 | [Can value-based deep RL compute–data–UTD power laws and optimal weight-reset and decay schedules be derived from first principles?](questions/FRL-794/v1/) | Optimization | Open question |
 | FRL-795 | [Why does unmodified gradient descent on self-attention over an experience-replay context prevent continual loss of plasticity while RNNs and MLPs collapse?](questions/FRL-795/v1/) | Optimization | Conjecture |

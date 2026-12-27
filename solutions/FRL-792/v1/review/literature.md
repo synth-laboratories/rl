@@ -1,0 +1,7 @@
+# Literature review · FRL-792
+
+Prakash et al. formulate the spectral-collapse diagnostics. Their Assumption C.2 supplies the step-size premise used when interpreting the lower cutoff. The manuscript separates that linearized diagnostic from nonlinear SGD and exhibits pathwise reversal. Its positive trajectory calculation uses compatible signed examples and multiple visitation exponents. Implicit-bias results for separable classification provide related margin-based precedents. [Prakash et al., Appendix C](https://arxiv.org/pdf/2509.22335v3#page=17) · [Soudry et al.](https://arxiv.org/abs/1710.10345)
+
+Asadi and Littman show that Boltzmann expected backups can fail to be nonexpansive and propose a different operator. Dynamic Boltzmann methods change the temperature across updates. The manuscript computes a sharp universal threshold and exploration correction for the specified expected backup and addresses its critical orbit. [Asadi and Littman](https://proceedings.mlr.press/v70/asadi17a.html) · [Pan et al.](https://ijcai.org/proceedings/2020/276)
+
+Fresh searches covered continual curvature reversal, changing and nonnormal update products, Boltzmann sensitivity, exploration mixtures and critical convergence. The manuscript relates these topics through specified prediction maps and makes separate claims for exact, drifting and statistically estimated updates. Human technical review is pending. Priority remains unestablished.
