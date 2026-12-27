@@ -1,0 +1,72 @@
+{
+  "articles": {
+    "exercise.md": "a58de417fbf7e4fe5a0005711e0c7c7a2721798ba63804248f05865afee3b679",
+    "manuscript.md": "b1a634d804d5bcf30d54d9703c12f3d8af57814ce5484cedd3886ddcbfe67c89",
+    "review/literature.md": "15ff77a0e4234367f46b19dcb358c298fb940c7eb5ba78ff59de2b5bdec77c87",
+    "review/scope.md": "41b926a18494558eb939f124279bcb1ef291d7f5f52d1d889290b5f3395e237f",
+    "summary.md": "1f53331357d55386f2418cf723fe3542b8bac296d6d8e17330ab0bef9dc58614"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "akiantropical",
+      "sha256": "72159bf0594d0ad300eb28613b29c8e480740a6e117c12160ac25272e1adf11f"
+    },
+    {
+      "paper": "allamigeontropical",
+      "sha256": "6e7f8188f3e51249dcaecda461be29d832670e5c60ae645725aba009d3bd95c9"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks finite potentials, the margin certificate from discounted data, the sharp cycle family and the interval representation of chance. The manuscript supplies the algorithm for implicit replies and its operation bounds. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "2a9df49ce202a02d385f60d370b2879086d5e396c817054d2e6306c96a910e86",
+      "source_sha256": "b9d96eb13e182b00cdc6cd3b645a6bbce3b053f76ac01013994f393285a9e003"
+    },
+    "inputs": [
+      "b9d96eb13e182b00cdc6cd3b645a6bbce3b053f76ac01013994f393285a9e003"
+    ],
+    "released_source_sha256": "b9d96eb13e182b00cdc6cd3b645a6bbce3b053f76ac01013994f393285a9e003"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-599",
+  "question_source_pdf_sha256": "6e7f8188f3e51249dcaecda461be29d832670e5c60ae645725aba009d3bd95c9",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The finite obstruction has a precedent in spectral theory. The additional algorithm counts the bits of the slope and constraint matrices. The unrestricted one-parameter problem already expresses stochastic games."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 43 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

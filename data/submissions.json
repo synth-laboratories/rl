@@ -3752,6 +3752,68 @@
   },
   {
     "authorship": "model-generated",
+    "checked_declarations": 51,
+    "claim": "OpenAI’s Theorem 11 already answers the question. For polynomial families on a box, the shortest list of policies covering every model from all states has exactly as many entries as the largest collection of pairwise incompatible models.",
+    "comparison": "Lean proves the LP certificate test, the minimum list equality, the shared reward radius criterion and the exponential family of strict branch choices. The manuscript supplies the algorithm and its cost analysis.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local verification)"
+      ],
+      "model_design": [
+        "OpenAI (Codex and GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-27",
+    "directory": "solutions/FRL-598/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-598",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-598/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "ade6da6feac80d014eae1e361567ded3ed38f30fd908c37f4161dfb7a5e3a8c0",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "be1893020e7cf3bae3325f0f7747cc60623e97be5377aabd4fab04139ffabfe0",
+    "theorem": "CommonPolicies.box_minimax",
+    "title": "Is there a strongly polynomial-time algorithm for discounted MDPs with a variable discount factor?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Variable-discount MDPs have a strongly polynomial algorithm.",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
+    "checked_declarations": 43,
+    "claim": "OpenAI’s Theorem 11 and Corollary 12 settle the frozen questions. Under shared affine uncertainty the manuscript computes an optimal common margin and an obstruction with at most one scenario per coordinate. This count is sharp.",
+    "comparison": "Lean checks finite potentials, the margin certificate from discounted data, the sharp cycle family and the interval representation of chance. The manuscript supplies the algorithm for implicit replies and its operation bounds.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local verification)"
+      ],
+      "model_design": [
+        "OpenAI (Codex and GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-27",
+    "directory": "solutions/FRL-599/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-599",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-599/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "6df4f99d98a000d1ddccc6d8051682462412e4da7297f1f7c6ef43a752145cbc",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "b9d96eb13e182b00cdc6cd3b645a6bbce3b053f76ac01013994f393285a9e003",
+    "theorem": "RobustTropical.optimal_margin",
+    "title": "Can two-player zero-sum mean-payoff games and tropical linear feasibility be solved in polynomial time?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Deterministic mean payoff and tropical feasibility are strongly polynomial.",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
     "checked_declarations": 195,
     "claim": "Two registers take turns writing a binary counter. With a variable discount, the number of policy changes exceeds an exponential in the square root of the state count with high probability. The same instances resist simultaneous updates and single pivots under a bound on ratios of selection probabilities.",
     "comparison": "Lean constructs ordinary finite discounted models, counts the uniform nonempty updates, proves an explicit tail bound and rules out every polynomial bound on the mean. The manuscript treats sparse transitions, tie removal, positive transition probabilities and the wider class of selection rules.",

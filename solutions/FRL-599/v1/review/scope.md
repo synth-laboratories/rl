@@ -1,0 +1,12 @@
+# Formal correspondence and scope · FRL-599
+
+The frozen deterministic decision question and ordinary tropical feasibility are answered by the cited OpenAI results. Lean checks 43 declarations covering mathematical components and the additional robust margin certificate. [Frozen question](../../../../questions/FRL-599/v1/question.json) · [Manuscript](../manuscript.md) · [Lean source](../lean/Solution.lean)
+
+| Clause | Lean correspondence and scope |
+| --- | --- |
+| Ordinary tropical potential | The walk and difference-constraints declarations construct the potential under the finite cycle conditions. `tropical_equivalence` relates finite potential feasibility to the existence of suitable positional replies with nonnegative cycles. The manuscript connects this to the designated-state and all-finite conventions. The external algorithms and their strongly polynomial time bounds are not implemented here. |
+| Robust gain and bias | `DiscountData` supplies gains, biases, positive times tending to zero, bias convergence, fixed replies, chosen rows and convergent weights for selected scenarios. It also supplies the discounted lower and upper comparisons and the available state lifts. The limit declarations extract the gain and bias inequalities. The manuscript proves existence of the data for affine uncertainty through the discounted optimizer and compactness, using external LP duality and eventual rational signs. |
+| Attainment and sparse scenario witness | `lower_vector` constructs a common feasible vector by a gain shift. `upper_region` obtains closed successors at the minimum gain. `obstruction`, `sparse_certificate` and `optimal_margin` construct an attained margin and at most one scenario per state from the stated data. The upper certificate requires a nonempty set and controls each legal successor, so it tests the actual competing vector. The simplex example checks that fewer than $n$ scenarios can fail to certify the full margin. |
+| Computational extension and single interval | `binary_chance` checks the exact finite-interval representation on bounded terms. Other declarations check its layered and tree components and some sign estimates. Full implicit-reply search, bit budgets and the reductions between the interval decision and rational discounted stochastic games are manuscript results. The equivalence is conditional and yields no unconditional strongly polynomial bound independent of arbitrary slope or probability bit lengths. |
+
+Human technical review is pending. Priority remains unestablished.

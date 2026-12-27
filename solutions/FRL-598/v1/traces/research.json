@@ -1,0 +1,68 @@
+{
+  "articles": {
+    "exercise.md": "e0e98b27180c29083d9ad429b5d43c7ae3413d63cae6f3370da616b97eb95ee7",
+    "manuscript.md": "3b210ffe553153cca152d3f06851176d01a11a5072b6d7accc04cdb525d22634",
+    "review/literature.md": "5c0e4e6ab1ba7b762fbd40296130b1940d40301895f4d42df26f86f00cade6a2",
+    "review/scope.md": "2c41fcd7a5c7461a0a4226169c0af5f8a7f7f69528183c32757d547db4ca3ae0",
+    "summary.md": "ba808a1f89b93d56a608f6d6ceb3e6cc4744d5081240c81251742fed0b877cb4"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "postyedetmdp",
+      "sha256": "c51876ebf5c3cdb0877ef4197a91420015b959339a200c71408465742762d97a"
+    }
+  ],
+  "coverage": "Model-generated research. Lean proves the LP certificate test, the minimum list equality, the shared reward radius criterion and the exponential family of strict branch choices. The manuscript supplies the algorithm and its cost analysis. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "1e9e0d62162bef42b4a607d4b9196f24d2386aae90f68f74c402a46d41a280cf",
+      "source_sha256": "be1893020e7cf3bae3325f0f7747cc60623e97be5377aabd4fab04139ffabfe0"
+    },
+    "inputs": [
+      "be1893020e7cf3bae3325f0f7747cc60623e97be5377aabd4fab04139ffabfe0"
+    ],
+    "released_source_sha256": "be1893020e7cf3bae3325f0f7747cc60623e97be5377aabd4fab04139ffabfe0"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-598",
+  "question_source_pdf_sha256": "c51876ebf5c3cdb0877ef4197a91420015b959339a200c71408465742762d97a",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The reviewers checked how the algorithm handles ties and algebraic samples. The original planning result does not imply a pivot bound for Howard’s policy iteration."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 51 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

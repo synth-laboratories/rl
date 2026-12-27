@@ -4,7 +4,7 @@
 
 Edition 2026.36 · Reviewed 27 Dec 2026
 
-The 841 questions come from the reinforcement learning literature. **679** have no listed answer, **151** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 841 questions come from the reinforcement learning literature. **677** have no listed answer, **153** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -924,6 +924,18 @@ No live block may contain a nonempty proper set that some joint action at each o
 
 [One-pager](solutions/FRL-596/v1/summary.md) · [Paper](solutions/FRL-596/v1/manuscript.md) · [Lean](solutions/FRL-596/v1/lean/Solution.lean) · [Prior work](solutions/FRL-596/v1/review/literature.md)
 
+[**FRL-598 · Is there a strongly polynomial-time algorithm for discounted MDPs with a variable discount factor?**](solutions/FRL-598/v1/) · Variable-discount MDPs have a strongly polynomial algorithm.
+
+OpenAI’s Theorem 11 already answers the question. For polynomial families on a box, the shortest list of policies covering every model from all states has exactly as many entries as the largest collection of pairwise incompatible models.
+
+[One-pager](solutions/FRL-598/v1/summary.md) · [Paper](solutions/FRL-598/v1/manuscript.md) · [Lean](solutions/FRL-598/v1/lean/Solution.lean) · [Prior work](solutions/FRL-598/v1/review/literature.md)
+
+[**FRL-599 · Can two-player zero-sum mean-payoff games and tropical linear feasibility be solved in polynomial time?**](solutions/FRL-599/v1/) · Deterministic mean payoff and tropical feasibility are strongly polynomial.
+
+OpenAI’s Theorem 11 and Corollary 12 settle the frozen questions. Under shared affine uncertainty the manuscript computes an optimal common margin and an obstruction with at most one scenario per coordinate. This count is sharp.
+
+[One-pager](solutions/FRL-599/v1/summary.md) · [Paper](solutions/FRL-599/v1/manuscript.md) · [Lean](solutions/FRL-599/v1/lean/Solution.lean) · [Prior work](solutions/FRL-599/v1/review/literature.md)
+
 ## Published elsewhere
 
 The authors below published these results independently. Their entries record the literature.
@@ -1541,8 +1553,8 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | FRL-595 | [Can an online linear off-policy TD method achieve bounded approximation error with finite variance?](questions/FRL-595/v1/) | Optimization | [Lean submission](solutions/FRL-595/v1/) |
 | FRL-596 | [Does every finite three-player stochastic game with two non-absorbing states admit a uniform equilibrium?](questions/FRL-596/v1/) | Planning | [Lean submission](solutions/FRL-596/v1/) |
 | FRL-597 | [What is the exact minimax exponent of sequential binary calibration?](questions/FRL-597/v1/) | Learning theory | [Lean submission](solutions/FRL-597/v1/) |
-| FRL-598 | [Is there a strongly polynomial-time algorithm for discounted MDPs with a variable discount factor?](questions/FRL-598/v1/) | Optimization | Open question |
-| FRL-599 | [Can two-player zero-sum mean-payoff games and tropical linear feasibility be solved in polynomial time?](questions/FRL-599/v1/) | Planning | Open question |
+| FRL-598 | [Is there a strongly polynomial-time algorithm for discounted MDPs with a variable discount factor?](questions/FRL-598/v1/) | Optimization | [Lean submission](solutions/FRL-598/v1/) |
+| FRL-599 | [Can two-player zero-sum mean-payoff games and tropical linear feasibility be solved in polynomial time?](questions/FRL-599/v1/) | Planning | [Lean submission](solutions/FRL-599/v1/) |
 | FRL-600 | [Is the worst-case expected iteration count of Mansour–Singh randomized policy iteration polynomial on binary-action MDPs?](questions/FRL-600/v1/) | Optimization | [Lean submission](solutions/FRL-600/v1/) |
 | FRL-601 | [Can simple stochastic games with k random vertices be solved deterministically in single-exponential 2^O(k) poly(n) time?](questions/FRL-601/v1/) | Planning | Open question |
 | FRL-602 | [What is the sharpest worst-case Puiseux ramification index in finite zero-sum stochastic games?](questions/FRL-602/v1/) | Planning | Open question |
