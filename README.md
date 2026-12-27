@@ -4,7 +4,7 @@
 
 Edition 2026.36 · Reviewed 27 Dec 2026
 
-The 841 questions come from the reinforcement learning literature. **686** have no listed answer, **144** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 841 questions come from the reinforcement learning literature. **685** have no listed answer, **145** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -882,6 +882,12 @@ With N states, two actions at each decision and fair coins at each random state,
 
 [One-pager](solutions/FRL-448/v1/summary.md) · [Paper](solutions/FRL-448/v1/manuscript.md) · [Lean](solutions/FRL-448/v1/lean/Solution.lean) · [Prior work](solutions/FRL-448/v1/review/literature.md)
 
+[**FRL-832 · What is the optimal instance-dependent sample complexity for finding an ε-approximate Nash equilibrium in general noisy two-player zero-sum matrix games?**](solutions/FRL-832/v1/) · The proposed affine dependence on log confidence fails for unrestricted real payoffs.
+
+The optimal pointwise cost minimizes a support count plus a confidence-weighted verification cost over candidate equilibria. The cheapest candidate can change with confidence.
+
+[One-pager](solutions/FRL-832/v1/summary.md) · [Paper](solutions/FRL-832/v1/manuscript.md) · [Lean](solutions/FRL-832/v1/lean/Solution.lean) · [Prior work](solutions/FRL-832/v1/review/literature.md)
+
 ## Published elsewhere
 
 The authors below published these results independently. Their entries record the literature.
@@ -1733,7 +1739,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | FRL-829 | [Under Asadi et al.'s changing-objective optimization paradigm for TD, does semi-gradient TD enjoy free monotonic residual descent, and how does it extend to stochastic K-step and non-convex neural TD?](questions/FRL-829/v1/) | Optimization | [Lean submission](solutions/FRL-829/v1/) |
 | FRL-830 | [Can standard Q-learning with overestimation bias admit multiple non-optimal approximate fixed points, and what is the finite-time sample complexity of correlated Clipped Double Q-learning?](questions/FRL-830/v1/) | Optimization | Open question |
 | FRL-831 | [Can finite-width, discrete-time stochastic neural TD and soft Q-learning converge with vanishing noise bias in the mean-field regime and provably beat NTK on general MDPs?](questions/FRL-831/v1/) | Representation learning | Open question |
-| FRL-832 | [What is the optimal instance-dependent sample complexity for finding an ε-approximate Nash equilibrium in general noisy two-player zero-sum matrix games?](questions/FRL-832/v1/) | Learning theory | Open question |
+| FRL-832 | [What is the optimal instance-dependent sample complexity for finding an ε-approximate Nash equilibrium in general noisy two-player zero-sum matrix games?](questions/FRL-832/v1/) | Learning theory | [Lean submission](solutions/FRL-832/v1/) |
 | FRL-833 | [Does Online Sabotaged Shortest Path admit a polynomial-time collapsed algorithm with low specialist regret?](questions/FRL-833/v1/) | Optimization | [Lean submission](solutions/FRL-833/v1/) |
 | FRL-834 | [Must every non-adaptive stochastic approximation algorithm query suboptimal iterates infinitely often?](questions/FRL-834/v1/) | Optimization | [Lean submission](solutions/FRL-834/v1/) |
 | FRL-835 | [What is the optimal gap-dependent pseudo-regret for stochastic decision-theoretic online learning under pure ε-differential privacy?](questions/FRL-835/v1/) | Learning theory | [Lean submission](solutions/FRL-835/v1/) |

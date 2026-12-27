@@ -1,0 +1,80 @@
+{
+  "articles": {
+    "exercise.md": "12d337473ce32158a23d1d15c10fc9ae4b85c1de0f00e96fbb310916fcd5020c",
+    "manuscript.md": "f9210a3bf521eab89e8a86cc7ecc9d1a19ead9f38e587824a3c803ad986ff2ea",
+    "review/literature.md": "c3b73477e4573052b2587eae8a2abff59d4f53778ca4e3972fd6e675da7c7217",
+    "review/scope.md": "32acdc481d401b5df84748bad1b08efd6d1b733b5418248cc25eb4e6d30044b3",
+    "summary.md": "6c797e303cbe9c557ca92ddf61faaa03c726fc4574384e001c345d660dd1327a"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "noisymatrix",
+      "sha256": "c139cf2e5da13df4e84e48ca1ea1a493e7b4cf7e972949d844bd0355ab7de2bf"
+    },
+    {
+      "paper": "rectangularmix",
+      "sha256": "5733754255d094d16d898d56960b7303ef9c88b7e1b67e30fc8d8e7adf06db8f"
+    },
+    {
+      "paper": "strictmidsearch",
+      "sha256": "a2433101dad36e9054b6beb8ba33da77934779b1fc915bf0878ffe9e25adb124"
+    },
+    {
+      "paper": "uncoupledregret",
+      "sha256": "35ff76946ce348b38e2ce6546033ade136b06e988320d74cebbca482d9411bb8"
+    }
+  ],
+  "coverage": "Model-generated research. Lean proves the obstruction to a fixed affine fit, checks the sampling designs and distances to invalidating alternatives, and gives a finite expected-query lower bound for adaptive query trees. The manuscript proves the statistical characterization and the uncoupled strict-saddle algorithm. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "bda7f2a103cc7dbd3ec6dbc568564296e41003fefbe37c9eed431321b5ce886f",
+      "source_sha256": "926d9fe27d360c154dd7b945ca699dd89d24aca630e5d286ed4fcf376958e2d7"
+    },
+    "inputs": [
+      "926d9fe27d360c154dd7b945ca699dd89d24aca630e5d286ed4fcf376958e2d7"
+    ],
+    "released_source_sha256": "926d9fe27d360c154dd7b945ca699dd89d24aca630e5d286ed4fcf376958e2d7"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-832",
+  "question_source_pdf_sha256": "c139cf2e5da13df4e84e48ca1ea1a493e7b4cf7e972949d844bd0355ab7de2bf",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Two independent mathematical reviews passed the expanded manuscript. The strict-saddle result uses a separate recommendation and sublinear external pseudo-regret. The general-matrix characterization permits unrestricted real payoffs."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 96 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

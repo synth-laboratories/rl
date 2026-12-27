@@ -4310,6 +4310,37 @@
   },
   {
     "authorship": "model-generated",
+    "checked_declarations": 96,
+    "claim": "The optimal pointwise cost minimizes a support count plus a confidence-weighted verification cost over candidate equilibria. The cheapest candidate can change with confidence.",
+    "comparison": "Lean proves the obstruction to a fixed affine fit, checks the sampling designs and distances to invalidating alternatives, and gives a finite expected-query lower bound for adaptive query trees. The manuscript proves the statistical characterization and the uncoupled strict-saddle algorithm.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local verification)"
+      ],
+      "model_design": [
+        "OpenAI (Codex and GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-27",
+    "directory": "solutions/FRL-832/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-832",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-832/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "aa741ddf6d3889b4eef36633db81621abaec74f3232e6ef35dd76d4ca1fbf090",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "926d9fe27d360c154dd7b945ca699dd89d24aca630e5d286ed4fcf376958e2d7",
+    "theorem": "MatrixGames.no_affine",
+    "title": "What is the optimal instance-dependent sample complexity for finding an ε-approximate Nash equilibrium in general noisy two-player zero-sum matrix games?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "The proposed affine dependence on log confidence fails for unrestricted real payoffs.",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
     "checked_declarations": 18,
     "claim": "No. On simple planar treewidth-2 series-parallel DAGs, any learner (even computationally unbounded) suffers unconditional minimax specialist regret >= 0.0660 K sqrt(T ln D), proving adversarial sabotage destroys the sqrt(K) range-factor improvement of unsabotaged Component Hedge (resolving Part B, open for 11 years); computationally, Part A's DNF-hardness reduction for sleeping shortest paths was previously established by Kale, Lee, and Pal (NIPS 2016, arXiv:1509.03600), and we formally certify DNF, noisy Theta(log n)-parity, and noisy decision-tree reductions on treewidth-2 DAGs alongside exact rank-1 and decoupled barriers and the Neu-Valko positive dichotomy.",
     "comparison": "Lean checks all 18 declarations covering Specialist Hedge, the unconditional Part B deterministic, randomized, and simple-subdivision Omega(K sqrt(T ln D)) lower bound with C_0 > 0.0660, the Part A treewidth-2 gadget bijection and noisy-parity, decision-tree, and DNF reduction cores (crediting Kale-Lee-Pal 2016 for Part A's DNF barrier), the 1-round rank-1 barrier, decoupled linear regret, and the Neu-Valko dichotomy; online-to-batch complexity wrappers and Goldreich-Levin are proved in the manuscript.",
