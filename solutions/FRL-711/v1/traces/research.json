@@ -1,0 +1,84 @@
+{
+  "articles": {
+    "exercise.md": "ff2ec1d1aa02c3ae8cc6c0cfb8ffe98b23886dd183c7ed1646cd57065997e09b",
+    "manuscript.md": "20164a46bc2c7a1b6c33acdbbbefb5a1ad6f4a09629f5248110f137c5f6ba078",
+    "review/literature.md": "4d3f367c7148c11302ceed9f100e6d520cf5ff5dae11c6d1642350b46feb41ff",
+    "review/scope.md": "19e8fe4cdba89e7729c958f44751e9b423639f4d5cbfef7fe2be9ddaabd342a3",
+    "summary.md": "02b7588032518cec27dfe2a166835cfd8d9daf1966680821a43303547e7a5b75"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "asadirmppi",
+      "sha256": "9c32c84ab64424227f2039734dcb1c199449cbb734e8138749e9ea59582fa131"
+    },
+    {
+      "paper": "goyalbeyondrect",
+      "sha256": "7e19b8ab30094885fedacc108626de53cdb3798acdf308467a260c082180ca18"
+    },
+    {
+      "paper": "grandclementavg",
+      "sha256": "cb95340f17ecfb6b89b6cbf2694fc18959e5b40058ad45ef2bf5a54f99470c1c"
+    },
+    {
+      "paper": "hopartialpi",
+      "sha256": "78a3a85440761f6e07d0369e6b39896dee9f6c097900c8d2046aa1e7c2607e41"
+    },
+    {
+      "paper": "hosrectrmdp",
+      "sha256": "81e53a791c61091004d8f8b05395072b3b861562d0d7faa7f0c90c170739706d"
+    }
+  ],
+  "coverage": "Model-generated research. Lean proves the row reductions, finite comparison bound, optimality and payment tests, plus matrix and logarithmic search lemmas. The manuscript combines them with published LP pricing and compression results and supplies the resource analysis. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "08149ad203ddf9efe62d58fbb522c013cfc034e05d534641fca6bd5c4fc264fc",
+      "source_sha256": "4c16171698ae579945e9b1fa1d0b38dc63f606bf17efeaf09a6c0661e4fc805d"
+    },
+    "inputs": [
+      "4c16171698ae579945e9b1fa1d0b38dc63f606bf17efeaf09a6c0661e4fc805d"
+    ],
+    "released_source_sha256": "4c16171698ae579945e9b1fa1d0b38dc63f606bf17efeaf09a6c0661e4fc805d"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-711",
+  "question_source_pdf_sha256": "9c32c84ab64424227f2039734dcb1c199449cbb734e8138749e9ea59582fa131",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The proof uses a destination available to every row. Both referees checked the full-simplex condition, the treatment of unseen minors and the separation between bit complexity and arithmetic cost. Arbitrary restrictions on successor sets are outside the result."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 88 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

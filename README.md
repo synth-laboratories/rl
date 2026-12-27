@@ -4,7 +4,7 @@
 
 Edition 2026.36 · Reviewed 27 Dec 2026
 
-The 841 questions come from the reinforcement learning literature. **677** have no listed answer, **153** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 841 questions come from the reinforcement learning literature. **676** have no listed answer, **154** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -936,6 +936,12 @@ OpenAI’s Theorem 11 and Corollary 12 settle the frozen questions. Under shared
 
 [One-pager](solutions/FRL-599/v1/summary.md) · [Paper](solutions/FRL-599/v1/manuscript.md) · [Lean](solutions/FRL-599/v1/lean/Solution.lean) · [Prior work](solutions/FRL-599/v1/review/literature.md)
 
+[**FRL-711 · Do discounted (s, a)-rectangular L1/TV robust MDPs (at fixed γ) or variable-γ L∞/L1 robust MDPs admit a strongly polynomial-time algorithm?**](solutions/FRL-711/v1/) · Both full-simplex balls admit a strongly polynomial algorithm with an input discount.
+
+The manuscript gives a dimension-only arithmetic bound for exact planning with total-variation and box uncertainty, even with different norms and radii by row. It fixes one unknown payment, certifies state comparisons and recovers the payment by scalar search.
+
+[One-pager](solutions/FRL-711/v1/summary.md) · [Paper](solutions/FRL-711/v1/manuscript.md) · [Lean](solutions/FRL-711/v1/lean/Solution.lean) · [Prior work](solutions/FRL-711/v1/review/literature.md)
+
 ## Published elsewhere
 
 The authors below published these results independently. Their entries record the literature.
@@ -1666,7 +1672,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | FRL-708 | [Under what conditions beyond strong monotonicity can uncoupled learning compute Performative Nash Equilibria, and what is the sharp multi-agent stability-versus-chaos boundary?](questions/FRL-708/v1/) | Planning | Open question |
 | FRL-709 | [Does the weighted k-server problem admit an f(k)-competitive algorithm on general metric spaces for k ≥ 3, and what is the exact randomized exponential rate on uniform metrics?](questions/FRL-709/v1/) | Planning | Open question |
 | FRL-710 | [What is the exact randomized competitive ratio of online minimum-cost metric matching on general metrics between Ω(log n) and O(log^2 n), and on the line between Ω(√log n) and O(log n)?](questions/FRL-710/v1/) | Planning | Open question |
-| FRL-711 | [Do discounted (s, a)-rectangular L1/TV robust MDPs (at fixed γ) or variable-γ L∞/L1 robust MDPs admit a strongly polynomial-time algorithm?](questions/FRL-711/v1/) | Optimization | Open question |
+| FRL-711 | [Do discounted (s, a)-rectangular L1/TV robust MDPs (at fixed γ) or variable-γ L∞/L1 robust MDPs admit a strongly polynomial-time algorithm?](questions/FRL-711/v1/) | Optimization | [Lean submission](solutions/FRL-711/v1/) |
 | FRL-712 | [Under adaptive adversarial injections with unknown clean distribution, is every finite-VC class sublinearly learnable with abstention, what dimension characterizes it, and can learners be ERM-oracle-efficient?](questions/FRL-712/v1/) | Learning theory | Open question |
 | FRL-713 | [Does general-norm convex body chasing admit a poly(d, T)-time O(d)-competitive algorithm, can nested Euclidean chasing drop √log d, and what is the sharp rate for non-quadratic-growth SOCO?](questions/FRL-713/v1/) | Optimization | Open question |
 | FRL-714 | [What is the exact minimax log-loss regret of sequential probability assignment in the non-Donsker regime, and what is the non-asymptotic minimax redundancy for large-alphabet Markov sources?](questions/FRL-714/v1/) | Learning theory | Open question |

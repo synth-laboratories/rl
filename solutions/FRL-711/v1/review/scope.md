@@ -1,0 +1,13 @@
+# Formal correspondence and scope · FRL-711
+
+The frozen question asks about exact robust planning at fixed and input discount. The manuscript gives the variable-discount result for the two full-simplex families and returns both players' optimal choices. Lean checks 88 declarations. The featured theorem `RobustPayment.robust_planning` is a structural equilibrium and scalar characterization. [Frozen question](../../../../questions/FRL-711/v1/question.json) · [Manuscript](../manuscript.md) · [Lean source](../lean/Solution.lean)
+
+| Clause | Lean correspondence and scope |
+| --- | --- |
+| Full-simplex total variation and box rows | The two row blocks and feasibility and support lemmas check feasibility and equality of minimized cost when the reserved destination is a least coordinate. Sorted fill handles residual capacities. `realize_all` supplies actual smaller models for the encoded rich rows. The common destination must be available even at zero nominal mass. |
+| Optimality and unknown payment | `robust_planning` constructs all destination models and their self-consistent values, identifies a valid destination, proves a unique original value through the upper and lower tests, and gives a policy with minimizing rows. The hypotheses include finite nonempty state and action types, a nonnegative discount below one and rich rows. The theorem proves both strict signs and equality in the scalar payment test. |
+| Exact solution at a specified payment | The contraction, sweep and phase estimates show why the comparison count can be bounded independently of the discount. `comparison_budget`, `iteration_invariant` and `exact_after_comparisons` check the finite comparison arguments. The calls to exact ordinary LP and the organization of the complete algorithm are supplied by the manuscript. |
+| Symbolic search and pricing | The rank and minor decompositions, sign lifts, directed threshold comparisons, proxy estimates and recovery lemmas verify the stated algebraic and analytic steps. The external LP price search and online compression, their integration with descriptions of unqueried minors, and the dimension-only step and rational bit-length bounds are manuscript arguments using the cited results. |
+| Limits | The constructions cover full-simplex amounts, including zero-radius rows. They do not establish iteration complexity for unmodified robust policy iteration or a result for arbitrary permitted successor sets. The strongly polynomial theorem as an algorithmic statement uses the external LP machinery. |
+
+Human technical review is pending. Priority remains unestablished.

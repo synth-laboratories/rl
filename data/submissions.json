@@ -3938,6 +3938,37 @@
   },
   {
     "authorship": "model-generated",
+    "checked_declarations": 88,
+    "claim": "The manuscript gives a dimension-only arithmetic bound for exact planning with total-variation and box uncertainty, even with different norms and radii by row. It fixes one unknown payment, certifies state comparisons and recovers the payment by scalar search.",
+    "comparison": "Lean proves the row reductions, finite comparison bound, optimality and payment tests, plus matrix and logarithmic search lemmas. The manuscript combines them with published LP pricing and compression results and supplies the resource analysis.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local verification)"
+      ],
+      "model_design": [
+        "OpenAI (Codex and GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-27",
+    "directory": "solutions/FRL-711/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-711",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-711/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "e6ebdd28cbd816f7907f25fe3a9ab18308d693f98f57bef6b034940a2f3aba1a",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "4c16171698ae579945e9b1fa1d0b38dc63f606bf17efeaf09a6c0661e4fc805d",
+    "theorem": "RobustPayment.robust_planning",
+    "title": "Do discounted (s, a)-rectangular L1/TV robust MDPs (at fixed γ) or variable-γ L∞/L1 robust MDPs admit a strongly polynomial-time algorithm?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "Both full-simplex balls admit a strongly polynomial algorithm with an input discount.",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
     "checked_declarations": 34,
     "claim": "Two minimax-debiased one-step latent objectives (MLE-DF and DVL-Bellman) break both self-predictive collapse and open-loop compounding simultaneously to achieve polynomial offline sample complexity under state-action coverage C_sa(pi) with zero observation decoder, paired with verifiable model-side coverage C_M(pi) and Lipschitz value smoothness L_M (while a sharp counterexample refutes rescuing open-loop reward prediction via C_M and 1-Lipschitz V_M alone).",
     "comparison": "Lean checks the 34 structural, information-theoretic, population-debiasing, latent-simulation, Hellinger-variance, coverage change-of-measure, dual-coverage, Kantorovich-Rubinstein, and parametric counterexample theorems; i.i.d. finite-sample concentration and variance-telescoping sharpening are proved in the manuscript.",
