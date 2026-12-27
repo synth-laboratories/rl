@@ -4,7 +4,7 @@
 
 Edition 2026.36 · Reviewed 27 Dec 2026
 
-The 841 questions come from the reinforcement learning literature. **673** have no listed answer, **157** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 841 questions come from the reinforcement learning literature. **672** have no listed answer, **158** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -960,6 +960,12 @@ The manuscript proves a linear worst case under the cited preprint’s displayed
 
 [One-pager](solutions/FRL-777/v1/summary.md) · [Paper](solutions/FRL-777/v1/manuscript.md) · [Lean](solutions/FRL-777/v1/lean/Solution.lean) · [Prior work](solutions/FRL-777/v1/review/literature.md)
 
+[**FRL-781 · Is there a formal algorithmic separation between incremental policy-cover exploration (PC-PG) and Bellman-backup methods under local transfer-error misspecification?**](solutions/FRL-781/v1/) · Some greedy value methods fail at zero transfer error. A policy-cover learner using empirical Bellman backups achieves inverse-square accuracy dependence up to logarithms.
+
+For fixed population projections the manuscript characterizes when every greedy backup respects a known outside option. It also gives algorithm-specific lower bounds and a discounted learner that attains the comparator transfer bound with inverse-square dependence on accuracy up to logarithms at fixed dimension, horizon and radius.
+
+[One-pager](solutions/FRL-781/v1/summary.md) · [Paper](solutions/FRL-781/v1/manuscript.md) · [Lean](solutions/FRL-781/v1/lean/Solution.lean) · [Prior work](solutions/FRL-781/v1/review/literature.md)
+
 ## Published elsewhere
 
 The authors below published these results independently. Their entries record the literature.
@@ -1760,7 +1766,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | FRL-778 | [Can a computationally efficient algorithm achieve horizon-free minimax regret Õ(d B_* √K) in linear and linear-mixture Stochastic Shortest Path under general costs (c_min = 0) and unknown B_*?](questions/FRL-778/v1/) | Exploration | Open question |
 | FRL-779 | [What is the minimax regret for adversarial Stochastic Shortest Path with unknown transitions and bandit feedback, and can parameter-free high-probability bounds be achieved?](questions/FRL-779/v1/) | Exploration | Open question |
 | FRL-780 | [How do finite-width feature learning and non-stationary online RL data streams break the distributional equivalence among Random Network Distillation, deep ensembles, and Bayesian posteriors?](questions/FRL-780/v1/) | Exploration | Open question |
-| FRL-781 | [Is there a formal algorithmic separation between incremental policy-cover exploration (PC-PG) and Bellman-backup methods under local transfer-error misspecification?](questions/FRL-781/v1/) | Exploration | Conjecture |
+| FRL-781 | [Is there a formal algorithmic separation between incremental policy-cover exploration (PC-PG) and Bellman-backup methods under local transfer-error misspecification?](questions/FRL-781/v1/) | Exploration | [Lean submission](solutions/FRL-781/v1/) |
 | FRL-782 | [Can computationally efficient oracle-free nonlinear reward-free exploration match the Ω(H^3 d^2 / ε^2) rate, and what is the optimal sample complexity of active per-direction feature coverage?](questions/FRL-782/v1/) | Exploration | Open question |
 | FRL-783 | [What is the minimax regret of learning with options in Semi-Markov Decision Processes, and do unbounded sub-exponential option durations intrinsically degrade asymptotic option regret?](questions/FRL-783/v1/) | Exploration | Open question |
 | FRL-784 | [What is the complexity of the State-Marginal Vertex Discovery Problem, and what unsupervised skill-pretraining objective is minimax-optimal for policy-parameter-space adaptation?](questions/FRL-784/v1/) | Representation learning | Open question |

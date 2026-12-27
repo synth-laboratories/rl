@@ -1,0 +1,13 @@
+# Formal correspondence and scope · FRL-781
+
+The package checks 143 declarations. The frozen question concerns transfer-error robustness for specific value methods and the scope of possible alternatives. The package proves an exact characterization for the specified population recursion and provides components of the statistical results. [Frozen question](../../../../questions/FRL-781/v1/question.json) · [Lean source](../lean/Solution.lean) · [Manuscript](../manuscript.md)
+
+| Clause | Checked correspondence and scope |
+| --- | --- |
+| Lower examples with zero transfer error | Finite explicit regression, gap and error calculations support the specific algorithm examples. The manuscript verifies admissible transfers and the trajectories and readouts under the stated algorithms. The exponential example is for a specified global optimism and recommendation regime. |
+| Exact projected-max test | `projected_equivalence` proves equivalence between outside-option safety, calibration of the obtainable greedy outputs and calibration over the stated projected model. The checked existence and execution lemmas construct the requisite backward solutions. The manuscript identifies calibration with the invariant greedy occupancies, states the reachability premise for the performance comparison, and gives the separate actionwise interpretation. The test fixes the transitions and projections while rewards vary. |
+| Bellman pooling | `pooling_identity` and `pooling_norm_iff` check finite algebraic components for fixed pooling. Exact fit preservation on a realized original batch is a separate premise and construction from the new learner. Predictability and the uniform transfer promise at the actual included solver steps matter for statistical analysis. A promise for the original actor updates alone does not cover another run. |
+| Inverse-square sample cost | The multilevel, width, solver-gap and validation lemmas check supporting estimates. In particular `hybrid_rate` assumes explicit error, budget, readout and validation inequalities. The manuscript supplies the empirical access and probability events, and bounds how many real steps they cost. The readout comparison requires the stated independent comparator and included solver-step transfer tests. |
+| Limits | The result refutes a ban on all use of Bellman backups. It does not characterize arbitrary algorithms that change projection or policy readout. The accuracy statement fixes the indicated statistical parameters and does not match all dimension and discount dependences. |
+
+Human technical review is pending. Priority remains unestablished.

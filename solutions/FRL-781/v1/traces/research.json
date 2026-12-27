@@ -1,0 +1,76 @@
+{
+  "articles": {
+    "exercise.md": "4a0725989d4bcdd946dfed91981f90cd2ebe9e0c0a3a1b0fa241b9d2cda94b74",
+    "manuscript.md": "fabb9d2b394692eaef36c1fad816ce8b5ad684d945a9bcf007244b3a67755ab2",
+    "review/literature.md": "d6654734bd4a1940490d54ad51dfa01bc677a2665427259922b20267fa77c8e6",
+    "review/scope.md": "96b8c7a28ace44d2d9fc48a86f5a4b21013d7c041f9421b5ecc431fbf2afc5d6",
+    "summary.md": "76f3eb4e1da5fbd3e321b6747ae0d62644ca67d3acf6d6b1b150475792cdb854"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "agarwalpcpg",
+      "sha256": "4a6efe6e4fe3d39098ff913bae3cb3edfdb7a1b1561d379953b30e6052316d60"
+    },
+    {
+      "paper": "featureapproxbandit",
+      "sha256": "e7311ae0769bcd4a0e55adf550a9fe2660cb356774e43bf44afb6b95adbaf42c"
+    },
+    {
+      "paper": "multistepinverse",
+      "sha256": "73e85951c6e80eb793ec2169f1ac8deb5a087579af4e0e2156b4783b22428f62"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the projected control equivalence, a randomized comparator bound, lower-bound calculations, pooled Bellman identities, adaptive matrix estimates, randomized critic moments, weighted policy updates, stopping and selection inequalities. The manuscript supplies the full interaction, probability and sample-cost arguments. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "6c3bc134c0a039e2adf047d76321ec8efc7ee4fadbde67b3adc876b82b8a1d33",
+      "source_sha256": "673beb21f9b9c85758c883f0532bf2c242194bcf3aa09b4269ed0a2202370509"
+    },
+    "inputs": [
+      "673beb21f9b9c85758c883f0532bf2c242194bcf3aa09b4269ed0a2202370509"
+    ],
+    "released_source_sha256": "673beb21f9b9c85758c883f0532bf2c242194bcf3aa09b4269ed0a2202370509"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-781",
+  "question_source_pdf_sha256": "4a6efe6e4fe3d39098ff913bae3cb3edfdb7a1b1561d379953b30e6052316d60",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The characterization fixes the projections and varies rewards. The hybrid requires transfer control for its own solver policies. A separate construction preserves the original batch fits. Review corrected the shaped validation cost and the randomized-entry inequality and specified the base instances for the actor comparison."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 143 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}
