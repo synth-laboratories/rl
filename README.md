@@ -4,7 +4,7 @@
 
 Edition 2026.36 · Reviewed 27 Dec 2026
 
-The 841 questions come from the reinforcement learning literature. **684** have no listed answer, **146** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 841 questions come from the reinforcement learning literature. **683** have no listed answer, **147** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -894,6 +894,12 @@ With Hankel scale s, estimating the pole within ε costs order log(1/δ)/(s² ε
 
 [One-pager](solutions/FRL-838/v1/summary.md) · [Paper](solutions/FRL-838/v1/manuscript.md) · [Lean](solutions/FRL-838/v1/lean/Solution.lean) · [Prior work](solutions/FRL-838/v1/review/literature.md)
 
+[**FRL-800 · What is the sharp horizon–particle frontier, N-rate, and weaker-than-χ^2 accuracy law for parallel particle filtering with imperfect process verifiers?**](solutions/FRL-800/v1/) · Ordinary multinomial resampling needs a population linear in the horizon even with exact process values.
+
+For bounded average verifier error, arbitrary myopic filters need and attain order H²/log²(eH) particles for constant accuracy. Under exact scores the worst-case error for ordinary multinomial resampling is of order min(1, H/N).
+
+[One-pager](solutions/FRL-800/v1/summary.md) · [Paper](solutions/FRL-800/v1/manuscript.md) · [Lean](solutions/FRL-800/v1/lean/Solution.lean) · [Prior work](solutions/FRL-800/v1/review/literature.md)
+
 ## Published elsewhere
 
 The authors below published these results independently. Their entries record the literature.
@@ -1713,7 +1719,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | FRL-797 | [What structural conditions are necessary for pretrained value adaptation, and can online adaptation avoid linear misspecification regret and close the dH scaling gap?](questions/FRL-797/v1/) | Learning theory | Open question |
 | FRL-798 | [What is the tight consistency–robustness Pareto frontier for learning-augmented RL with untrusted value or structural advice under function approximation?](questions/FRL-798/v1/) | Exploration | Open question |
 | FRL-799 | [What is the exact query complexity and structural capacity dimension of Test-Time Training for approximate sampling from tilted sequence distributions?](questions/FRL-799/v1/) | Learning theory | [Lean submission](solutions/FRL-799/v1/) |
-| FRL-800 | [What is the sharp horizon–particle frontier, N-rate, and weaker-than-χ^2 accuracy law for parallel particle filtering with imperfect process verifiers?](questions/FRL-800/v1/) | Exploration | Open question |
+| FRL-800 | [What is the sharp horizon–particle frontier, N-rate, and weaker-than-χ^2 accuracy law for parallel particle filtering with imperfect process verifiers?](questions/FRL-800/v1/) | Exploration | [Lean submission](solutions/FRL-800/v1/) |
 | FRL-801 | [What distribution-level threshold separates multi-class finite-sample convergence from class collapse in unsupervised Test-Time Adaptation, and does momentum accelerate recovery?](questions/FRL-801/v1/) | Optimization | Open question |
 | FRL-802 | [What governs the stability–expressivity–capacity frontier and silent rank collapse of deep Test-Time-Training memory layers with momentum and nonconvex inner losses?](questions/FRL-802/v1/) | Representation learning | Open question |
 | FRL-803 | [What is the exact parallel-versus-sequential test-time compute frontier for bounded-depth Transformers and sequential reward-filtered inference?](questions/FRL-803/v1/) | Learning theory | Open question |

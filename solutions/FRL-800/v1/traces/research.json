@@ -1,0 +1,80 @@
+{
+  "articles": {
+    "exercise.md": "4085a556d2a1b41f6ae61a74286c0c906e88b1d1c29fdcc6f5c7d305c332f440",
+    "manuscript.md": "bd4c5ce8d935667ec7b1ec3173a9b35503f69d5b76832515c5f6da21eb298c83",
+    "review/literature.md": "280fad6a5f5eaa53da438232b0230e2376e9bd339f504261225b971021944dda",
+    "review/scope.md": "786a30a5653970d11672a98062cc6e1b4e0ca88fabd86bcf109a4de618c0e081",
+    "summary.md": "910249e20b647790a3a101ee104f857196ccf7fb7ce7d7bd5849a2102b968019"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "golowichsmc",
+      "sha256": "7cf64f78f70efc131107c8e2ad98b5af11b0ddf811d89440aa1beea7eb8f85c9"
+    },
+    {
+      "paper": "golowichtttsampling",
+      "sha256": "008be1e4f76218d8984592c481e8ed4f791c625fbfafde5a21085c4afea40ed6"
+    },
+    {
+      "paper": "iyengarcomputeverify",
+      "sha256": "c14cd3166bdbe5cbdcc485af999db38bc63b9230c76a96f53872d5ef25882f4b"
+    },
+    {
+      "paper": "rohatgibacktracking",
+      "sha256": "fecd829b9bd59e51607805b750ef11bb1816f15d6faa375c393591e3a8bc31d3"
+    }
+  ],
+  "coverage": "Model-generated research. Lean proves an explicit two-sided bound for a finite exact-score filter, a general upper bound under a one-step balance identity, the adaptive hidden-word counting inequality and the staggered coverage budget. The manuscript proves the statistical reductions and joint rates. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "1d864807a705972270b26a896a34eb916915e6093d489247bf55ddd749e740c9",
+      "source_sha256": "044d1fa769e47875f450b0fb948fe84027916d2f444f6d9dd0bd154dc7c1c4bd"
+    },
+    "inputs": [
+      "044d1fa769e47875f450b0fb948fe84027916d2f444f6d9dd0bd154dc7c1c4bd"
+    ],
+    "released_source_sha256": "044d1fa769e47875f450b0fb948fe84027916d2f444f6d9dd0bd154dc7c1c4bd"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-800",
+  "question_source_pdf_sha256": "7cf64f78f70efc131107c8e2ad98b5af11b0ddf811d89440aa1beea7eb8f85c9",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Both reviews cover the two named filters and the bounded chi-square minimax result. The general myopic frontier for two-sided multiplicative scores and sharp intermediate-horizon rates under average coverage remain open."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 60 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}
