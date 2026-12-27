@@ -4,7 +4,7 @@
 
 Edition 2026.36 · Reviewed 27 Dec 2026
 
-The 841 questions come from the reinforcement learning literature. **675** have no listed answer, **155** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 841 questions come from the reinforcement learning literature. **674** have no listed answer, **156** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -948,6 +948,12 @@ The manuscript separates logarithms of the full state count from logarithms of t
 
 [One-pager](solutions/FRL-767/v1/summary.md) · [Paper](solutions/FRL-767/v1/manuscript.md) · [Lean](solutions/FRL-767/v1/lean/Solution.lean) · [Prior work](solutions/FRL-767/v1/review/literature.md)
 
+[**FRL-776 · What is the optimal dimension-dependent regret–query frontier for safe learning under irreversible multichain dynamics, and does sublinear counterfactual regret survive without an exact OOD oracle?**](solutions/FRL-776/v1/) · A bounded domain gives a sharp dimension exponent. Unbounded diameter can force linear loss.
+
+The manuscript matches regret and query rates at fixed fractions below full querying, gives the balanced power 2n/(2n+1) at fixed positive parameters, and characterizes every budget by finite optimization and a limit. It treats additive distance errors, offline examples and specific advice and warning models.
+
+[One-pager](solutions/FRL-776/v1/summary.md) · [Paper](solutions/FRL-776/v1/manuscript.md) · [Lean](solutions/FRL-776/v1/lean/Solution.lean) · [Prior work](solutions/FRL-776/v1/review/literature.md)
+
 ## Published elsewhere
 
 The authors below published these results independently. Their entries record the literature.
@@ -1743,7 +1749,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | FRL-773 | [Can observation-predictive transition world models ever achieve strictly lower worst-case regret than Value-Targeted Regression over general realizable transition classes?](questions/FRL-773/v1/) | Learning theory | [Lean submission](solutions/FRL-773/v1/) |
 | FRL-774 | [When do jointly trained nonlinear self-predictive latent world models converge without collapse, and what separates EMA from detached stop-gradient target encoders?](questions/FRL-774/v1/) | Representation learning | Open question |
 | FRL-775 | [When do multi-step deterministic latent world models exist and remain learnable for value-equivalent planning in stochastic MDPs, and can a single calibrated loss jointly learn models and values?](questions/FRL-775/v1/) | Learning theory | Open question |
-| FRL-776 | [What is the optimal dimension-dependent regret–query frontier for safe learning under irreversible multichain dynamics, and does sublinear counterfactual regret survive without an exact OOD oracle?](questions/FRL-776/v1/) | Exploration | Open question |
+| FRL-776 | [What is the optimal dimension-dependent regret–query frontier for safe learning under irreversible multichain dynamics, and does sublinear counterfactual regret survive without an exact OOD oracle?](questions/FRL-776/v1/) | Exploration | [Lean submission](solutions/FRL-776/v1/) |
 | FRL-777 | [What is the sharp minimax regret and safety-margin scaling under instantaneous hard state-and-action constraints with zero fatal violations?](questions/FRL-777/v1/) | Exploration | Conjecture |
 | FRL-778 | [Can a computationally efficient algorithm achieve horizon-free minimax regret Õ(d B_* √K) in linear and linear-mixture Stochastic Shortest Path under general costs (c_min = 0) and unknown B_*?](questions/FRL-778/v1/) | Exploration | Open question |
 | FRL-779 | [What is the minimax regret for adversarial Stochastic Shortest Path with unknown transitions and bandit feedback, and can parameter-free high-probability bounds be achieved?](questions/FRL-779/v1/) | Exploration | Open question |

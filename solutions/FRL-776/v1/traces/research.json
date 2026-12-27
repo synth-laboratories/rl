@@ -1,0 +1,80 @@
+{
+  "articles": {
+    "exercise.md": "97c7dbb13b917af508ac552ad1eb3dccfb727ffeb5132a10189017f46e3f15f2",
+    "manuscript.md": "477cd69be590f1a5d421eb358f248be7dd6fc3444d756faf9f8814c088f15c53",
+    "review/literature.md": "7a2b26dc9f2fb9d7f75a323a6ecd87f8310521e22632637d562cba7ac1ce4d20",
+    "review/scope.md": "60d9455f2045dba54d52b97f3d1220cdf11fc9f9e2159f63fcc4c559390ade02",
+    "summary.md": "8391216731a9137100c66dac9d0d14c8ca82c24546630aabee65fc226f2f76c4"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "cohenpessimism",
+      "sha256": "89e25c6f2e96921c60a5d890274254958b17137ed15c799ebde29f857b038315"
+    },
+    {
+      "paper": "fatemideadends",
+      "sha256": "de3927adea3accff6355f7fccee4665f4ade21719815699960eea7ce9813cb36"
+    },
+    {
+      "paper": "nguyenresetfree",
+      "sha256": "ff2545f31b8aa06ed8dfd1c2ba38405a78d2f57733f4e43b0ca79b5d0002b925"
+    },
+    {
+      "paper": "plautirreversible",
+      "sha256": "db24f6a4fa089697e1d97a6b84d93b1f4ce7e8d1dea2cc841d98d61dac25f6b1"
+    }
+  ],
+  "coverage": "Model-generated research. Lean proves finite regret and query duality, the posterior information bound, witness and conditional-cost estimates, clock coupling and rate inequalities, and the balanced root calculation. The full learning experiments, VC cover, compactness of the strategy distributions and infinite-state reduction use manuscript arguments. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "958b98b4709d5050b9fdd30c607e4f3efe2cc94f1f020feb141f4553f07cd345",
+      "source_sha256": "fd1995b26e801a61f1ed559155a4e1125225132a46dcd99a4584380a63c7e382"
+    },
+    "inputs": [
+      "fd1995b26e801a61f1ed559155a4e1125225132a46dcd99a4584380a63c7e382"
+    ],
+    "released_source_sha256": "fd1995b26e801a61f1ed559155a4e1125225132a46dcd99a4584380a63c7e382"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-776",
+  "question_source_pdf_sha256": "db24f6a4fa089697e1d97a6b84d93b1f4ce7e8d1dea2cc841d98d61dac25f6b1",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The second referee caught a false shortcut at zero transition smoothness. The corrected rule requires a witness from the actual mentor. The rate assumes a known dominating law, unobserved rewards and a stated geometric scale. Near full querying the exact variational formula need not be fast."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 136 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}
