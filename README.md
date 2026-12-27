@@ -4,7 +4,7 @@
 
 Edition 2026.36 · Reviewed 27 Dec 2026
 
-The 841 questions come from the reinforcement learning literature. **685** have no listed answer, **145** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 841 questions come from the reinforcement learning literature. **684** have no listed answer, **146** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -888,6 +888,12 @@ The optimal pointwise cost minimizes a support count plus a confidence-weighted 
 
 [One-pager](solutions/FRL-832/v1/summary.md) · [Paper](solutions/FRL-832/v1/manuscript.md) · [Lean](solutions/FRL-832/v1/lean/Solution.lean) · [Prior work](solutions/FRL-832/v1/review/literature.md)
 
+[**FRL-838 · What is the optimal non-asymptotic sample complexity of partially observed linear system identification under process noise, and how do weighted subspace realizations compare?**](solutions/FRL-838/v1/) · An inverse-square Hankel dependence is unavoidable on a scalar Gaussian family with fixed process and observation noise.
+
+With Hankel scale s, estimating the pole within ε costs order log(1/δ)/(s² ε²) observations on the scalar family. A two-lag estimator attains this rate with independent Gaussian inputs.
+
+[One-pager](solutions/FRL-838/v1/summary.md) · [Paper](solutions/FRL-838/v1/manuscript.md) · [Lean](solutions/FRL-838/v1/lean/Solution.lean) · [Prior work](solutions/FRL-838/v1/review/literature.md)
+
 ## Published elsewhere
 
 The authors below published these results independently. Their entries record the literature.
@@ -1745,7 +1751,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | FRL-835 | [What is the optimal gap-dependent pseudo-regret for stochastic decision-theoretic online learning under pure ε-differential privacy?](questions/FRL-835/v1/) | Learning theory | [Lean submission](solutions/FRL-835/v1/) |
 | FRL-836 | [Can fixed-confidence pure exploration match Theorem 33.5 in finite time without ad-hoc forced exploration, and what characterizes instance-dependent simple regret?](questions/FRL-836/v1/) | Exploration | [Lean submission](solutions/FRL-836/v1/) |
 | FRL-837 | [Can local policy optimization under unknown transitions achieve first-order best-of-both-worlds regret and eliminate the comparator corruption penalty C(π)?](questions/FRL-837/v1/) | Exploration | Open question |
-| FRL-838 | [What is the optimal non-asymptotic sample complexity of partially observed linear system identification under process noise, and how do weighted subspace realizations compare?](questions/FRL-838/v1/) | Partial observability | Open question |
+| FRL-838 | [What is the optimal non-asymptotic sample complexity of partially observed linear system identification under process noise, and how do weighted subspace realizations compare?](questions/FRL-838/v1/) | Partial observability | [Lean submission](solutions/FRL-838/v1/) |
 | FRL-839 | [What is the exact system-theoretic parameter dependence in finite-sample adaptive LQR regret?](questions/FRL-839/v1/) | Optimization | [Lean submission](solutions/FRL-839/v1/) |
 | FRL-840 | [What are the sharp horizon, localized-cost, and minimax lower bounds for the Kernelized Nonlinear Regulator, and can PE-free adaptive nonlinear control produce admissible disturbances?](questions/FRL-840/v1/) | Optimization | Conjecture |
 | FRL-841 | [Can constrained nonlinear Model Predictive Control with learned dynamics simultaneously guarantee recursive feasibility, reference-free terminal design, and tight dynamic regret?](questions/FRL-841/v1/) | Planning | Open question |

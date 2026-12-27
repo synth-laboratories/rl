@@ -1,0 +1,80 @@
+{
+  "articles": {
+    "exercise.md": "d279646590036a830fd3b1fa3d4ff4bdb51111111f704ee232984dca5f90d07d",
+    "manuscript.md": "cf4bcb8583147c19239bc2501f1befa3ddb659768f9e100609592b6fcb8872fc",
+    "review/literature.md": "94173da3555771d0b0d386cbb7acd764f728d13dce3474ed50e1665ffb59d529",
+    "review/scope.md": "fea000639fa404e650683213e63a1f868c61a4d3b7c686f767d7e46fb638884c",
+    "summary.md": "48025cf9019cbc4504b14a5099e26e741b68b5f5b0451b1267570b75c5811baf"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "finitehiddenid",
+      "sha256": "ad3b82e9454c35ab64efacbac3f59a3ec0037c134f2a03e6cc3ed8f2f1ce6741"
+    },
+    {
+      "paper": "noisyimpulsesubspace",
+      "sha256": "3a6c7fb74b66f8c70d92c8d8e9260e7a45e58d08d240a14b4931f47363a12839"
+    },
+    {
+      "paper": "systemidtutorial",
+      "sha256": "6c56297ca57d6bdb8e3cf076c4d3ea8a46849939863e69adf17e6f2acea478ef"
+    },
+    {
+      "paper": "tsiamiscontrol",
+      "sha256": "d31b20ab6f06828ce7c8d3e2969b24554e54f9fc970c014b46a877634e6f6c3c"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the uniform filter inequalities, scalar predictor coefficients, Hankel minor and the testing bound given a Gaussian information inequality. The manuscript proves the Gaussian information inequality and the cross-moment estimator bound. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "85a40fc92d0c08d835f178c7048a8c91b6ed477f5294f7ca7d8a4da1a8717ec3",
+      "source_sha256": "bb4d4f41d8de1d2294692f2687bcf1711d379d6e5c812c6ab9b1737c862d2091"
+    },
+    "inputs": [
+      "bb4d4f41d8de1d2294692f2687bcf1711d379d6e5c812c6ab9b1737c862d2091"
+    ],
+    "released_source_sha256": "bb4d4f41d8de1d2294692f2687bcf1711d379d6e5c812c6ab9b1737c862d2091"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-838",
+  "question_source_pdf_sha256": "d31b20ab6f06828ce7c8d3e2969b24554e54f9fc970c014b46a877634e6f6c3c",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "This is a scoped result for fixed-horizon independent Gaussian inputs and additive pole error. The positive-order comparison credits the earlier order-testing lower bound. Intrinsic-dimension guarantees and weighted subspace comparisons remain open."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 15 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}
