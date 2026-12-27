@@ -4,7 +4,7 @@
 
 Edition 2026.36 · Reviewed 27 Dec 2026
 
-The 841 questions come from the reinforcement learning literature. **672** have no listed answer, **158** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 841 questions come from the reinforcement learning literature. **671** have no listed answer, **159** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -966,6 +966,12 @@ For fixed population projections the manuscript characterizes when every greedy 
 
 [One-pager](solutions/FRL-781/v1/summary.md) · [Paper](solutions/FRL-781/v1/manuscript.md) · [Lean](solutions/FRL-781/v1/lean/Solution.lean) · [Prior work](solutions/FRL-781/v1/review/literature.md)
 
+[**FRL-791 · Do nonlinear loss-of-plasticity manifolds trap finite-step SGD, what normal-curvature law governs escape time, and does recovery restore fresh-initialization generalization?**](solutions/FRL-791/v1/) · A curved attention trap can attract under stochastic training. At the critical label law, a kick escapes almost surely with infinite mean delay. Full-rank recovery can retain a test error gap.
+
+In a two-key attention head, equal population losses can produce opposite stability. For pure plus kicks the manuscript gives three passage regimes and an order-m advantage for reassigning visits across m independent critical columns. It characterizes which column resets suffice for a uniform comparison on unseen contexts.
+
+[One-pager](solutions/FRL-791/v1/summary.md) · [Paper](solutions/FRL-791/v1/manuscript.md) · [Lean](solutions/FRL-791/v1/lean/Solution.lean) · [Prior work](solutions/FRL-791/v1/review/literature.md)
+
 ## Published elsewhere
 
 The authors below published these results independently. Their entries record the literature.
@@ -1776,7 +1782,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | FRL-788 | [Which parallel-trainable sequence architectures simultaneously achieve exact state tracking and polynomial online exploration in NC^1-complete non-mixing POMDPs?](questions/FRL-788/v1/) | Partial observability | [Lean submission](solutions/FRL-788/v1/) |
 | FRL-789 | [What structural invariant is necessary and sufficient for polynomial-sample and tractable POMDP off-policy evaluation under history-dependent logging?](questions/FRL-789/v1/) | Partial observability | Open question |
 | FRL-790 | [What model-free Bellman-error structural complexity measure and computationally efficient algorithm solve Hindsight-Observable POMDPs without revealing assumptions?](questions/FRL-790/v1/) | Partial observability | Open question |
-| FRL-791 | [Do nonlinear loss-of-plasticity manifolds trap finite-step SGD, what normal-curvature law governs escape time, and does recovery restore fresh-initialization generalization?](questions/FRL-791/v1/) | Optimization | Open question |
+| FRL-791 | [Do nonlinear loss-of-plasticity manifolds trap finite-step SGD, what normal-curvature law governs escape time, and does recovery restore fresh-initialization generalization?](questions/FRL-791/v1/) | Optimization | [Lean submission](solutions/FRL-791/v1/) |
 | FRL-792 | [What stochastic gradient dynamics drive Hessian spectral collapse across continual tasks, and how do they generalize to non-symmetric bootstrapped RL semi-gradients?](questions/FRL-792/v1/) | Optimization | Open question |
 | FRL-793 | [What are the exact finite-width nonlinear effective-rank collapse dynamics in bootstrapped Q-learning, and what minimal regularizer guarantees both non-collapse and convergence to Q*?](questions/FRL-793/v1/) | Representation learning | Open question |
 | FRL-794 | [Can value-based deep RL compute–data–UTD power laws and optimal weight-reset and decay schedules be derived from first principles?](questions/FRL-794/v1/) | Optimization | Open question |

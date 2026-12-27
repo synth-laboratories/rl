@@ -1,0 +1,7 @@
+# FRL-791 · Curved plasticity loss, escape and recovery
+
+Explicit finite-step SGD and Adam examples attract an open set toward curved functional constraints. In a two-key attention head, a missing direction can contract under sampled updates even when the population loss repels. The constructions use specified synthetic training laws. [Manuscript §§1–5](manuscript.md)
+
+For one missing pair, the log of its sampled growth factor determines the escape regime. A pure expanding kick has logarithmic typical escape time in the positive-drift regime. At criticality, escape is almost sure at small thresholds, a typical time is of order the squared log inverse kick length, and the mean time is infinite. The truncated mean grows on a square-root scale at fixed initial length. For fixed nonnegative drift the distributional limits extend to mixed kicks with a nonzero expanding component, including independent Gaussian kicks. The manuscript proves a separate scheduling gap when independently trained critical pairs must all hit a threshold. [Manuscript §6](manuscript.md)
+
+Recovery of rank and training predictions leaves room for different shifted test risk. The manuscript gives both a matching reset condition and a surviving-risk example. See the [formal scope](review/scope.md), [exercise](exercise.md) and [literature review](review/literature.md). Human technical review is pending. Priority remains unestablished.

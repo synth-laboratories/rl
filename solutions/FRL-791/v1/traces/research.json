@@ -1,0 +1,80 @@
+{
+  "articles": {
+    "exercise.md": "5976f4bd379a6a437512907df73a811a3e8f4aded5ea3fc4c40396e752cf2375",
+    "manuscript.md": "957e8d4ecd8c80d8eda71767ac58b8a6bb62a9d8edd16f8d6580009b4cf69588",
+    "review/literature.md": "28c1ffda8a377739e3eeff4f2df31a1183577a8cb40859d547bbcf7428a4d6ee",
+    "review/scope.md": "b00a7406973604aeecf9535a7cd0a10cba4ca1502485b4c70a92a07ecc3d7e11",
+    "summary.md": "71a29362a880e4d5696ac8d1dbe2c4403daee2d1bf44d757e601f4a1004eb67e"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "abelcontinualrl",
+      "sha256": "b24e617906b2c9c1bbf6f09bc9595239071af6501b1514d69520cb94301f9c7a"
+    },
+    {
+      "paper": "dohareplasticity",
+      "sha256": "c2f26141e758865926a7063c36344a01de615b8ba87e3e376e298fbe5882fa5f"
+    },
+    {
+      "paper": "joudakiplasticity",
+      "sha256": "371c9d81d683200771f01fdb6d39923f1ba7725bd2f1f3ce42dd07ade45d2ff9"
+    },
+    {
+      "paper": "lyledisentangle",
+      "sha256": "815b00d9d87eb371ef001d8798ea6fe7ee173b46a2b486b99902e5750b82b7b8"
+    }
+  ],
+  "coverage": "Model-generated research. Lean proves finite-law contraction and passage bounds, including probability tending to one with divergent truncated mean at criticality. It also checks allocation inequalities, training convergence, the reset criterion and explicit rank witnesses. The manuscript proves the stochastic limit laws and the sharp scheduling asymptotics. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "29da1cf0ab8816248f9c3e1a98bc07b0cfad6f531dfe2a46501702259d63b080",
+      "source_sha256": "6be972117d7196716b06558ad0ab8839b155dbd06e981e2017e62748c4379113"
+    },
+    "inputs": [
+      "6be972117d7196716b06558ad0ab8839b155dbd06e981e2017e62748c4379113"
+    ],
+    "released_source_sha256": "6be972117d7196716b06558ad0ab8839b155dbd06e981e2017e62748c4379113"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-791",
+  "question_source_pdf_sha256": "371c9d81d683200771f01fdb6d39923f1ba7725bd2f1f3ce42dd07ade45d2ff9",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Both mathematical reviews checked the extended critical-tail and allocation proofs. The scheduling comparison uses independent streams and first hits. Gaussian kicks in the mixed-direction result act on one missing pair. The examples give existence results under specified training laws."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 144 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}
