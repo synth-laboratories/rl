@@ -4,7 +4,7 @@
 
 Edition 2026.36 · Reviewed 27 Dec 2026
 
-The 841 questions come from the reinforcement learning literature. **676** have no listed answer, **154** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 841 questions come from the reinforcement learning literature. **675** have no listed answer, **155** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -942,6 +942,12 @@ The manuscript gives a dimension-only arithmetic bound for exact planning with t
 
 [One-pager](solutions/FRL-711/v1/summary.md) · [Paper](solutions/FRL-711/v1/manuscript.md) · [Lean](solutions/FRL-711/v1/lean/Solution.lean) · [Prior work](solutions/FRL-711/v1/review/literature.md)
 
+[**FRL-767 · Can an oracle-efficient algorithm achieve minimax-optimal regret in known-structure Factored MDPs, and what are the exact arbitrary-graph and unknown-structure lower bounds?**](solutions/FRL-767/v1/) · An exact planner reaches the flat-log rate. Acyclic graphs can force an extra dimension cost.
+
+The manuscript separates logarithms of the full state count from logarithms of the compact model size. It gives an exact planning reduction, a one-log bound for candidate scopes, matching candidate-count dependence on a hidden-scope family and an arbitrary-graph minimax calculation with explicit approximation error.
+
+[One-pager](solutions/FRL-767/v1/summary.md) · [Paper](solutions/FRL-767/v1/manuscript.md) · [Lean](solutions/FRL-767/v1/lean/Solution.lean) · [Prior work](solutions/FRL-767/v1/review/literature.md)
+
 ## Published elsewhere
 
 The authors below published these results independently. Their entries record the literature.
@@ -1728,7 +1734,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 | FRL-764 | [What structural proximity condition between Weak and Strong Proximity is necessary and sufficient for polynomial-query zero-shot RL generalization?](questions/FRL-764/v1/) | Learning theory | Open question |
 | FRL-765 | [Can reachability-free stochastic Contextual MDPs be reduced to offline least-squares regression with √T regret, and can oracle-efficient CMDP learning extend to low-rank CMDPs?](questions/FRL-765/v1/) | Learning theory | Open question |
 | FRL-766 | [Can a single deployable policy achieve policy-class-independent √(log|A|/n) zero-shot generalization error in multi-environment offline RL, and what rates hold under non-i.i.d. curricula?](questions/FRL-766/v1/) | Learning theory | Open question |
-| FRL-767 | [Can an oracle-efficient algorithm achieve minimax-optimal regret in known-structure Factored MDPs, and what are the exact arbitrary-graph and unknown-structure lower bounds?](questions/FRL-767/v1/) | Exploration | Open question |
+| FRL-767 | [Can an oracle-efficient algorithm achieve minimax-optimal regret in known-structure Factored MDPs, and what are the exact arbitrary-graph and unknown-structure lower bounds?](questions/FRL-767/v1/) | Exploration | [Lean submission](solutions/FRL-767/v1/) |
 | FRL-768 | [Can an Exogenous MDP learner identify k endogenous factors among d variables in O(d^c) time independent of k, and is polynomial dependence on minimum reachability η^(−1) unavoidable?](questions/FRL-768/v1/) | Exploration | Open question |
 | FRL-769 | [Can an oracle-efficient planner implement factored-span-constrained learning in continuing Factored MDPs, and can the √(W Q) minimax regret gap be closed?](questions/FRL-769/v1/) | Exploration | Open question |
 | FRL-770 | [How does approximate (G, ε_R, ε_P)-symmetry breaking bound optimal-policy equivariance error and the minimax sample-complexity trade-off in structured MDPs?](questions/FRL-770/v1/) | Representation learning | Open question |

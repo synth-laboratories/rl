@@ -3969,6 +3969,37 @@
   },
   {
     "authorship": "model-generated",
+    "checked_declarations": 136,
+    "claim": "The manuscript separates logarithms of the full state count from logarithms of the compact model size. It gives an exact planning reduction, a one-log bound for candidate scopes, matching candidate-count dependence on a hidden-scope family and an arbitrary-graph minimax calculation with explicit approximation error.",
+    "comparison": "Lean proves the reachability game gap, product estimates, selected-bin accounting, capped Hellinger inequality, prediction obstruction and finite minimax bounds. The manuscript supplies concentration, the circuit implementations and the computational resource analysis.",
+    "credits": {
+      "compute": [
+        "OpenAI (inference)",
+        "Synth Laboratories (local verification)"
+      ],
+      "model_design": [
+        "OpenAI (Codex and GPT-6.2 Sol)"
+      ]
+    },
+    "date": "2026-12-27",
+    "directory": "solutions/FRL-767/v1",
+    "human_technical_review": "pending",
+    "id": "FRL-767",
+    "lean_checked": true,
+    "priority": "unestablished",
+    "question_file": "questions/FRL-767/v1/question.json",
+    "question_revision": 1,
+    "question_sha256": "d24110613117748a74d0f674601bbf98fc33cdff1f0642630f71a9fa661ce8f1",
+    "reader_confirmation": "unrecorded",
+    "source_sha256": "56f1297e88a879b484edfc68da99617ba7679dee982641b3ab5b826d61b8bdac",
+    "theorem": "FactoredExperiment.adaptive_hellinger",
+    "title": "Can an oracle-efficient algorithm achieve minimax-optimal regret in known-structure Factored MDPs, and what are the exact arbitrary-graph and unknown-structure lower bounds?",
+    "trace_coverage": "Stage records with redactions",
+    "verdict": "An exact planner reaches the flat-log rate. Acyclic graphs can force an extra dimension cost.",
+    "version": 1
+  },
+  {
+    "authorship": "model-generated",
     "checked_declarations": 34,
     "claim": "Two minimax-debiased one-step latent objectives (MLE-DF and DVL-Bellman) break both self-predictive collapse and open-loop compounding simultaneously to achieve polynomial offline sample complexity under state-action coverage C_sa(pi) with zero observation decoder, paired with verifiable model-side coverage C_M(pi) and Lipschitz value smoothness L_M (while a sharp counterexample refutes rescuing open-loop reward prediction via C_M and 1-Lipschitz V_M alone).",
     "comparison": "Lean checks the 34 structural, information-theoretic, population-debiasing, latent-simulation, Hellinger-variance, coverage change-of-measure, dual-coverage, Kantorovich-Rubinstein, and parametric counterexample theorems; i.i.d. finite-sample concentration and variance-telescoping sharpening are proved in the manuscript.",

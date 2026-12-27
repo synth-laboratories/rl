@@ -1,0 +1,80 @@
+{
+  "articles": {
+    "exercise.md": "7b6fcd56a0677d8db75cdddfe116c89452fa9c5f8f9df7747d1b11fdcedbb178",
+    "manuscript.md": "199e40c8c759bf7b33b8e31bba15825e4e6677938112166c6bfe8f41d07ea28d",
+    "review/literature.md": "c9121eb6c9de7133c316738fcfbc679d311f2f989f3d48b7d571ea12ac2de49b",
+    "review/scope.md": "77d4d09a71a1adefdcd844789560e52f8b695c9b07bee3986ec21e8fe6d8cd21",
+    "summary.md": "a52557fc9734b8a3a769d31b9f10c121dbb90434d7f5a9461d4f2e60ac110a22"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "chenfactored",
+      "sha256": "d6de27992703fe6fbe0de9ee9525d4bc86a8dbe039d690fdc7128582f62a3fad"
+    },
+    {
+      "paper": "suncdp",
+      "sha256": "2fd9efbfea1e33152e07b4e9c55143253b941e3d00ae85616c2b0c0f08ff16c3"
+    },
+    {
+      "paper": "tianfactored",
+      "sha256": "619855bdcdd29ed816f7265260671bd55c0d7851aef59c32b7d7c95d00cf62e4"
+    },
+    {
+      "paper": "unknownfactors",
+      "sha256": "28e321bea296ddad5eded7dc55b1545f6b8654ba5da6b9b5a91a0fabff05e6ed"
+    }
+  ],
+  "coverage": "Model-generated research. Lean proves the reachability game gap, product estimates, selected-bin accounting, capped Hellinger inequality, prediction obstruction and finite minimax bounds. The manuscript supplies concentration, the circuit implementations and the computational resource analysis. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "11e97aaca0dc181ee1e1db6af6b75d80f1344391aedbff7ed523d73284f16629",
+      "source_sha256": "56f1297e88a879b484edfc68da99617ba7679dee982641b3ab5b826d61b8bdac"
+    },
+    "inputs": [
+      "56f1297e88a879b484edfc68da99617ba7679dee982641b3ab5b826d61b8bdac"
+    ],
+    "released_source_sha256": "56f1297e88a879b484edfc68da99617ba7679dee982641b3ab5b826d61b8bdac"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-767",
+  "question_source_pdf_sha256": "28e321bea296ddad5eded7dc55b1545f6b8654ba5da6b9b5a91a0fabff05e6ed",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Both referees checked the oracle conventions, acyclic lower bound and unknown-scope proof. The revised proof rounds succinct reset probabilities to a common scale. The general characterization can be expensive, and the oracle may have to distinguish exponentially close values."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 136 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}
