@@ -4,7 +4,7 @@
 
 Edition 2026.36 · Reviewed 28 Dec 2026
 
-The 841 questions come from the reinforcement learning literature. **661** have no listed answer, **169** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 841 questions come from the reinforcement learning literature. **660** have no listed answer, **170** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -1032,6 +1032,12 @@ No. On a stream of one-state tasks a flattened network learns to use the latest 
 
 [One-pager](solutions/FRL-795/v1/summary.md) · [Paper](solutions/FRL-795/v1/manuscript.md) · [Lean](solutions/FRL-795/v1/lean/Solution.lean) · [Prior work](solutions/FRL-795/v1/review/literature.md)
 
+[**FRL-803 · What is the exact parallel-versus-sequential test-time compute frontier for bounded-depth Transformers and sequential reward-filtered inference?**](solutions/FRL-803/v1/) · No. A growing trace can beat proportionally many vertex queries. The best way to spend a sampling budget depends on feedback.
+
+No. A bounded-depth decoder can recover graph connectivity on a family where neighborhood queries stay at chance. For reward-guided sampling, the exact finite game compares which answer sets a policy can reach. In one mixture, the number of rounds needed to match sequential feedback changes from logarithmic to linear.
+
+[One-pager](solutions/FRL-803/v1/summary.md) · [Paper](solutions/FRL-803/v1/manuscript.md) · [Lean](solutions/FRL-803/v1/lean/Solution.lean) · [Prior work](solutions/FRL-803/v1/review/literature.md)
+
 ## Published elsewhere
 
 The authors below published these results independently. Their entries record the literature.
@@ -1854,7 +1860,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 |FRL-800|[What is the sharp horizon–particle frontier, N-rate, and weaker-than-χ^2 accuracy law for parallel particle filtering with imperfect process verifiers?](questions/FRL-800/v1/)|Exploration|[Lean submission](solutions/FRL-800/v1/)|
 |FRL-801|[What distribution-level threshold separates multi-class finite-sample convergence from class collapse in unsupervised Test-Time Adaptation, and does momentum accelerate recovery?](questions/FRL-801/v1/)|Optimization|Open question|
 |FRL-802|[What governs the stability–expressivity–capacity frontier and silent rank collapse of deep Test-Time-Training memory layers with momentum and nonconvex inner losses?](questions/FRL-802/v1/)|Representation learning|Open question|
-|FRL-803|[What is the exact parallel-versus-sequential test-time compute frontier for bounded-depth Transformers and sequential reward-filtered inference?](questions/FRL-803/v1/)|Learning theory|Open question|
+|FRL-803|[What is the exact parallel-versus-sequential test-time compute frontier for bounded-depth Transformers and sequential reward-filtered inference?](questions/FRL-803/v1/)|Learning theory|[Lean submission](solutions/FRL-803/v1/)|
 |FRL-804|[What coupled phase-transition threshold separates stable learning from collapse in label-free majority-voting Test-Time RL, and how can adaptive TTRL be certified anytime?](questions/FRL-804/v1/)|Optimization|Open question|
 |FRL-805|[When do non-convex neural optimization dynamics achieve coherence-based Bregman self-improvement, and how does generator-invariant rigidity extend to general convex sets?](questions/FRL-805/v1/)|Learning theory|[Lean submission](solutions/FRL-805/v1/)|
 |FRL-806|[What are the arbitrary-query lower bounds, neural representation dynamics, and generator–verifier compute laws for amortized self-improvement?](questions/FRL-806/v1/)|Learning theory|Open question|

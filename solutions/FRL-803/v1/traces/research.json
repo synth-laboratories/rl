@@ -1,0 +1,80 @@
+{
+  "articles": {
+    "exercise.md": "26304169031f59e7b2f893438b574b3c281769b147d906dbee793e6193d2e4a3",
+    "manuscript.md": "3666dc73d5b8339b8783d7068c4d90dded415bb5b1f38c9d1dffaf33b4956f8a",
+    "review/literature.md": "47fc2552117549e226c9348a5ac74e33f5873a20fd89b2b2d5d95fa416ee9b00",
+    "review/scope.md": "cac175ff333baf83be652a7046a6737c4b97d20209bca5fb9838af6ee0686868",
+    "summary.md": "cfac81fa698686df6fc9fb9fd96e18f9010874ffd3c1ab468c7aee173fd3f774"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "gaiscaffolds",
+      "sha256": "8c545688b67030de4c3d545697aed21324343ad4baa7d66024ac7e0f7b2a25ea"
+    },
+    {
+      "paper": "mirtahericot",
+      "sha256": "61bb8247bdf188b483df7b103a4ffb7e4f9c4eb591a7cb50ec22a1fa84dd37d4"
+    },
+    {
+      "paper": "setlurverify",
+      "sha256": "8b34352448f43e17c171621f29253dc501d11b0faf2fa1f5c7b9d1a897c418c2"
+    },
+    {
+      "paper": "yuseqttc",
+      "sha256": "d2799aac6fc1410dbb3a50cb20c26e54b24839bfec86fe5ee55e98be12e18241"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the matching-bit barrier and parity readout, finite minimax reductions, feedback budgets, the one-decoy tail and parts of the general filter analysis. It proves two-sided bounds on the left of a likelihood threshold given explicit moment and comparison conditions. The manuscript builds the Transformer, proves the probabilistic classification and completes the uniform estimates. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "0e0b15ba8ea4dcb34b0db03a081abb190f973138a864766d4dc439355cce7142",
+      "source_sha256": "ed885a4eab382b0a207d30210732339d4f6f4d4ccdd88c2fff0fb6c6614f64c4"
+    },
+    "inputs": [
+      "ed885a4eab382b0a207d30210732339d4f6f4d4ccdd88c2fff0fb6c6614f64c4"
+    ],
+    "released_source_sha256": "ed885a4eab382b0a207d30210732339d4f6f4d4ccdd88c2fff0fb6c6614f64c4"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-803",
+  "question_source_pdf_sha256": "61bb8247bdf188b483df7b103a4ffb7e4f9c4eb591a7cb50ec22a1fa84dd37d4",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The connectivity result refutes the proposed simulation on specific families. General graph circuit complexity remains open. The sampling bounds specify the allowed history, model information and error law. The filter can fail permanently even with exact rewards. The uniform round comparison fixes the mixture family and bounds the two log ratios away from zero and infinity."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 165 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

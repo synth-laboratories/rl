@@ -1,0 +1,11 @@
+# Literature review · FRL-803
+
+Mirtaheri et al. supply the source connectivity distribution and vertex-query formulation. The construction relies on full edge-list access, preserves their combinatorial query obstruction and addresses the proposed simulation. Merrill and Sabharwal analyze the expressivity of growing traces and log-depth Transformers, including transcript enumeration. Gai, Block and Risteski also use transcript enumeration when comparing inference scaffolds and fixed-depth computation. These precedents concern explicit architectural and cost assumptions. [Mirtaheri et al.](https://arxiv.org/abs/2505.21825) · [Merrill and Sabharwal, chain of thought](https://arxiv.org/abs/2310.07923) · [Merrill and Sabharwal, log depth](https://arxiv.org/abs/2503.03961) · [Gai et al.](https://arxiv.org/abs/2610.27157)
+
+Yu et al. introduce sequential reward filtering and discuss its misspecification. Prior verifier and score work shows that coverage and reward quality affect inference guarantees. The finite game here focuses on the distribution of reachable sampled sets and allows the feedback protocol to affect that distribution. [Yu et al., preprint](https://arxiv.org/abs/2512.04558) · [Yu et al., ICML](https://proceedings.mlr.press/v306/yu26h.html) · [Setlur et al.](https://proceedings.mlr.press/v267/setlur25a.html) · [Huang et al.](https://arxiv.org/abs/2503.21878)
+
+Buck's centered-walk persistence and Korshunov's exponential tilting for asymptotically homogeneous chains provide precedents for the square-root time scale and tilted entry estimates. The excess law treats a killed walk whose transitions depend on posterior odds and can eliminate a reference. Related endogenous Bayesian learning uses long-run likelihood comparisons under misspecification. [Buck](https://arxiv.org/abs/1811.11681) · [Korshunov](https://www.lancaster.ac.uk/staff/korshuno/publications/sibam_2004.pdf) · [Fudenberg, Lanzani and Strack](https://economics.mit.edu/sites/default/files/inline-files/General_Misspecification.pdf)
+
+Fresh searches covered decoder connectivity, proportional vertex-query simulation, verifier coverage, sequential filtering and random-walk persistence. Human technical review is pending. Research priority remains unestablished.
+
+[Original question](../../../../questions/FRL-803/v1/question.json)
