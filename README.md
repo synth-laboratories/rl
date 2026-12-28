@@ -16,12 +16,6 @@ These submissions include partial results and answers under explicit assumptions
 
 ### Recent submissions
 
-[**FRL-844 · Which policy limits regret when the proxy’s correlation with true reward is unknown?**](solutions/FRL-844/v1/) · Two correlations suffice to certify the value.
-
-When correlation stays nonnegative, optimizing against the two endpoints with an efficient tie rule suffices. When the interval crosses zero, one active correlation can lie inside it. The manuscript constructs the minimax policy in both cases.
-
-[One-pager](solutions/FRL-844/v1/summary.md) · [Paper](solutions/FRL-844/v1/manuscript.md) · [Lean](solutions/FRL-844/v1/lean/Solution.lean) · [Prior work](solutions/FRL-844/v1/review/literature.md)
-
 [**FRL-847 · When must policy-preserving reward shaping come from a potential?**](solutions/FRL-847/v1/) · Every branching-row deletion must leave a full-rank choice.
 
 Delete each state-action row with several possible successors, one at a time. For n states the remaining rows must supply n independent discounted edge vectors, using each row at most once. This test is necessary and sufficient at every discount strictly between zero and one.
@@ -51,6 +45,12 @@ The fractional and integer cover costs can agree and grow while the cubed regret
 Two filters of the visible walk yield a lower bound of 0.580275433 for exact binary calibration. The previous submission gives the upper bound 125/206. Compressed records give an algorithm for approximating the exponent. Its exact value and relation to 3/5 remain open.
 
 [One-pager](solutions/FRL-597/v2/summary.md) · [Paper](solutions/FRL-597/v2/manuscript.md) · [Lean](solutions/FRL-597/v2/lean/Solution.lean) · [Prior work](solutions/FRL-597/v2/review/literature.md)
+
+[**FRL-809 · Can random-order continual linear classification, convex POCS, and smooth interpolating last-iterate SGD achieve a logarithm-free O(1/k) rate?**](solutions/FRL-809/v2/) · Worst-case mean squared projection error scales as log²(k)/k. For smooth convex interpolation, the stability power is 3/2 for i.i.d. quadratics and 2 in general.
+
+Exact projections onto polyhedral cones can have mean squared error of order log²(k)/k at unit initial norm. Unit-margin classification from zero also incurs the logarithmic penalty. Near instability, the paper gives matching orders for quadratic SGD and a joint time and stepsize law for smooth interpolating SGD.
+
+[One-pager](solutions/FRL-809/v2/summary.md) · [Paper](solutions/FRL-809/v2/manuscript.md) · [Lean](solutions/FRL-809/v2/lean/Solution.lean) · [Prior work](solutions/FRL-809/v2/review/literature.md)
 
 ## Published elsewhere
 
@@ -880,7 +880,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 |FRL-806|[What are the arbitrary-query lower bounds, neural representation dynamics, and generator–verifier compute laws for amortized self-improvement?](questions/FRL-806/v1/)|Learning theory|Open question|
 |FRL-807|[Does gradient flow on multi-layer non-looped, small-context looped, or softmax Transformers globally converge to multi-step in-context gradient descent with test-time loop extrapolation?](questions/FRL-807/v1/)|Optimization|Open question|
 |FRL-808|[What governs the end-to-end nonlinear ICL-versus-TTT separation and trajectory-level Bayes-optimal test-time adaptation beyond frozen kernels?](questions/FRL-808/v1/)|Learning theory|Open question|
-|FRL-809|[Can random-order continual linear classification, convex POCS, and smooth interpolating last-iterate SGD achieve a logarithm-free O(1/k) rate?](questions/FRL-809/v1/)|Optimization|[Lean submission](solutions/FRL-809/v1/)|
+|FRL-809|[Can random-order continual linear classification, convex POCS, and smooth interpolating last-iterate SGD achieve a logarithm-free O(1/k) rate?](questions/FRL-809/v1/)|Optimization|[Lean submission](solutions/FRL-809/v2/)|
 |FRL-810|[How do deep network architectures determine the regularity moduli and non-exponential-in-depth convergence basins of continual learning in homogeneous DNNs?](questions/FRL-810/v1/)|Optimization|Open question|
 |FRL-811|[Does any O(D^2)-memory quadratic weighting scheme prevent forgetting in continual linear classification, and what is the exact implicit bias of early-stopped continual gradient flow?](questions/FRL-811/v1/)|Learning theory|[Lean submission](solutions/FRL-811/v1/)|
 |FRL-812|[What are the necessary and sufficient task-subspace geometric conditions for sample replay to reduce rather than increase forgetting in continual linear regression?](questions/FRL-812/v1/)|Learning theory|[Lean submission](solutions/FRL-812/v1/)|

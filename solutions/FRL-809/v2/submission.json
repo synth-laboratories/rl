@@ -1,0 +1,31 @@
+{
+  "authorship": "model-generated",
+  "checked_declarations": 115,
+  "claim": "Exact projections onto polyhedral cones can have mean squared error of order log²(k)/k at unit initial norm. Unit-margin classification from zero also incurs the logarithmic penalty. Near instability, the paper gives matching orders for quadratic SGD and a joint time and stepsize law for smooth interpolating SGD.",
+  "comparison": "Lean checks finite components of the proofs, including projection and separation conditions, the centered waiting-time energy bound and its fixed-time consequence, smooth interpolation at the prescribed points and deletion estimates. The paper constructs the asymptotic families and connects the finite bounds to the sampling laws.",
+  "credits": {
+    "compute": [
+      "OpenAI (inference)",
+      "Synth Laboratories (remote verification)"
+    ],
+    "model_design": [
+      "OpenAI (Codex and GPT-6.3 Astra)"
+    ]
+  },
+  "date": "2026-12-28",
+  "directory": "solutions/FRL-809/v2",
+  "human_technical_review": "pending",
+  "id": "FRL-809",
+  "lean_checked": true,
+  "priority": "unestablished",
+  "question_file": "questions/FRL-809/v1/question.json",
+  "question_revision": 1,
+  "question_sha256": "9cf5504af53ca1f91a8262f29d41ee47adb384f39bda8d51696b1f9b3d102f45",
+  "reader_confirmation": "unrecorded",
+  "source_sha256": "8a240cd02af63e57928fb1b9428df5222e3eb1db460ad596e86df45a4a4c9fd4",
+  "theorem": "ConicHistories.block_energy",
+  "title": "Can random-order continual linear classification, convex POCS, and smooth interpolating last-iterate SGD achieve a logarithm-free O(1/k) rate?",
+  "trace_coverage": "Stage records with redactions",
+  "verdict": "Worst-case mean squared projection error scales as log²(k)/k. For smooth convex interpolation, the stability power is 3/2 for i.i.d. quadratics and 2 in general.",
+  "version": 2
+}
