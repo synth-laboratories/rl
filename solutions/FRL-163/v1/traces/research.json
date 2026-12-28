@@ -1,0 +1,71 @@
+{
+  "articles": {
+    "exercise.md": "fd3c587bda27f338699dcc5de4286f13161dadcf3343fa4c9232a3553bf6caa6",
+    "manuscript.md": "0dc7097b36e3b876ee959368dfca7ba316be88962b5b95d5bd311d5aa8164810",
+    "review/literature.md": "500d25f09a43da5108bfbf017e8192852b8bca43b5812406c7853a5f84f6a469",
+    "review/scope.md": "d337eef8c3394212e2eadb71ea9a6d935708ad1a0abef069000c919774a93906",
+    "summary.md": "5ae6f74edb9f54a9ce761157892049e084e6620cdd96a4b6ecd01ec4d3a23da4"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "noisyteacher",
+      "sha256": "454c7f4c00cafe5066fae6445b64b3e5ca3a66178868e1f86c56f638a6f9a305"
+    },
+    {
+      "paper": "recover",
+      "sha256": "ec9523a26118468fbd31b74ae0f8c6ca5670c454d7e97d8595b65ca1aee20089"
+    }
+  ],
+  "coverage": "Model-generated research. The paper credits the earlier rate and training rule. Lean checks the finite likelihood, confidence, transfer and selection inequalities. Prior trajectory comparisons and the stochastic interpretation are explicit in the manuscript. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "a04fc1c7e46a772ce944f91d9581f67807142b649e84b17418152a58c2890362",
+      "source_sha256": "c853223d1dd1c86936a8950f02145bf6fd8ee99e7300b5e3c50893a8b03973ea"
+    },
+    "inputs": [
+      "c853223d1dd1c86936a8950f02145bf6fd8ee99e7300b5e3c50893a8b03973ea"
+    ],
+    "released_source_sha256": "c853223d1dd1c86936a8950f02145bf6fd8ee99e7300b5e3c50893a8b03973ea"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-163",
+  "question_source_pdf_sha256": "454c7f4c00cafe5066fae6445b64b3e5ca3a66178868e1f86c56f638a6f9a305",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The reviewed preprint samples a candidate anew per deployment episode, which can correlate actions across time. The catalogue's Markov output requirement on the original states motivates the extra selection step. The earlier solution is credited in the literature review."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 25 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "command": [
+    "lean",
+    "--trust=0",
+    "-M3600",
+    "-j2",
+    "-DwarningAsError=true",
+    "Solution.lean"
+  ],
+  "source_sha256": "c853223d1dd1c86936a8950f02145bf6fd8ee99e7300b5e3c50893a8b03973ea",
+  "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "binary_sha256_on_review_host": "9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+  "platform": "macOS arm64",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "mathlib_manifest_sha256": "d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8",
+  "package_revisions": {
+    "plausible": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+    "LeanSearchClient": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+    "importGraph": "d768126816be17600904726ca7976b185786e6b9",
+    "proofwidgets": "556caed0eadb7901e068131d1be208dd907d07a2",
+    "aesop": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+    "Qq": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+    "batteries": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+    "Cli": "91c18fa62838ad0ab7384c03c9684d99d306e1da"
+  },
+  "date": "2026-12-27",
+  "exit_code": 0,
+  "stdout": "'FrontierRL.Proper.rootRatio' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Proper.rootAffinity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Proper.rootRound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Proper.penalizedStep' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Proper.capitalUpdate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Proper.posteriorStep' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Proper.stepOnPath' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Proper.stepInMean' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Proper.stoppedBound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Proper.crossingProbability' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Proper.changeDensity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Proper.changePaths' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Proper.likelihoodConversion' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Proper.splitEstimate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Proper.mixtureRisk' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Proper.unitMass' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Proper.accumulated' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Proper.individualBound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Proper.recoverLog' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Proper.jointBudget' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Proper.lastMass' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Proper.nearMode' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Proper.deployMode' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Proper.liftNonlinear' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Proper.sumCross' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "stderr": "",
+  "checks": {
+    "FrontierRL.Proper.rootRatio": "∀ (p q : ℝ) (_hp : 0 ≤ p) (_hq : 0 ≤ q), p * Real.sqrt (q/p) = Real.sqrt p * Real.sqrt q",
+    "FrontierRL.Proper.rootAffinity": "∀ {Y : Type} [Fintype Y] (p q : Y → ℝ) (_hp : ∀ i, 0 ≤ p i) (_hq : ∀ i, 0 ≤ q i) (_hp' : ∑ i, p i = 1) (_hq' : ∑ i, q i = 1), ∑ i, p i * Real.sqrt (q i / p i) = 1 - defect p q",
+    "FrontierRL.Proper.rootRound": "∀ {X Y : Type} [Fintype X] [Fintype Y] (u : X → ℝ) (p q : X → Y → ℝ) (_hu : ∑ x, u x = 1) (_hp : ∀ x i, 0 ≤ p x i) (_hq : ∀ x i, 0 ≤ q x i) (_hp' : ∀ x, ∑ i, p x i = 1) (_hq' : ∀ x, ∑ i, q x i = 1), ∑ x, u x * (∑ i, p x i * Real.sqrt (q x i / p x i)) = 1 - loss u (fun x => defect (p x) (q x))",
+    "FrontierRL.Proper.penalizedStep": "∀ (g : ℝ), Real.exp g * (1-g) ≤ 1",
+    "FrontierRL.Proper.capitalUpdate": "∀ {Y : Type} [Fintype Y] (p r : Y → ℝ) (g M : ℝ) (_hM : 0 ≤ M) (_hg : ∑ i, p i * r i = 1-g), ∑ i, p i * (M * r i * Real.exp g) ≤ M",
+    "FrontierRL.Proper.posteriorStep": "∀ {I Y : Type} [Fintype I] [Fintype Y] (p : Y → ℝ) (r : I → Y → ℝ) (w g : I → ℝ) (_hw : ∑ i, w i = 1) (_hg : ∀ i, ∑ y, p y * r i y = 1-g i), ∑ y, p y * (∑ i, w i * r i y) = 1 - loss w g",
+    "FrontierRL.Proper.stepOnPath": "∀ (limit : ℝ) (z : ℕ → ℝ) (t : ℕ), stopped limit z (t+1) - stopped limit z t ≤ live limit z t (z (t+1)) - live limit z t (z t)",
+    "FrontierRL.Proper.stepInMean": "∀ {Ω : Type} [Fintype Ω] (p : Ω → ℝ) (_hp : ∀ a, 0 ≤ p a) (limit : ℝ) (z : Ω → ℕ → ℝ) (t : ℕ) (_h : (∑ a, p a * live limit (z a) t (z a (t+1))) ≤ ∑ a, p a * live limit (z a) t (z a t)), (∑ a, p a * stopped limit (z a) (t+1)) ≤ ∑ a, p a * stopped limit (z a) t",
+    "FrontierRL.Proper.stoppedBound": "∀ {Ω : Type} [Fintype Ω] (p : Ω → ℝ) (_hp : ∀ a, 0 ≤ p a) (_hn : ∑ a, p a = 1) (limit : ℝ) (z : Ω → ℕ → ℝ) (_hinit : ∀ a, z a 0 = 1) (_h : ∀ t, (∑ a, p a * live limit (z a) t (z a (t+1))) ≤ ∑ a, p a * live limit (z a) t (z a t)) (n : ℕ), ∑ a, p a * stopped limit (z a) n ≤ 1",
+    "FrontierRL.Proper.crossingProbability": "∀ {Ω : Type} [Fintype Ω] (p : Ω → ℝ) (_hp : ∀ a, 0 ≤ p a) (_hn : ∑ a, p a = 1) (limit : ℝ) (_hl : 0 < limit) (z : Ω → ℕ → ℝ) (_hz : ∀ a t, 0 ≤ z a t) (_hinit : ∀ a, z a 0 = 1) (_h : ∀ t, (∑ a, p a * live limit (z a) t (z a (t+1))) ≤ ∑ a, p a * live limit (z a) t (z a t)) (n : ℕ), ∑ a, p a * crossed limit (z a) n ≤ 1 / limit",
+    "FrontierRL.Proper.changeDensity": "∀ (p q f : ℝ) (_hp : 0 ≤ p) (_hq : 0 ≤ q) (_hf : 0 ≤ f) (_hf' : f ≤ 1), p*f ≤ 23*(q*f)+(23/22)*(Real.sqrt p - Real.sqrt q)^2",
+    "FrontierRL.Proper.changePaths": "∀ {X : Type} [Fintype X] (p q f : X → ℝ) (_hp : ∀ x, 0 ≤ p x) (_hq : ∀ x, 0 ≤ q x) (_hf : ∀ x, 0 ≤ f x) (_hf' : ∀ x, f x ≤ 1), loss p f ≤ 23*loss q f + (23/11)*defect p q",
+    "FrontierRL.Proper.likelihoodConversion": "∀ {X : Type} [Fintype X] (p q f : X → ℝ) (_hp : ∀ x, 0 ≤ p x) (_hq : ∀ x, 0 ≤ q x) (_hf : ∀ x, 0 ≤ f x) (_hf' : ∀ x, f x ≤ 1) (risk R cost : ℝ) (_hR : 0 ≤ R) (_hExpert : risk ≤ (9/2)*loss p f) (_hFreq : defect p q ≤ 240*R) (_hLabels : loss q f ≤ R + cost), risk ≤ 2362*R + (207/2)*cost",
+    "FrontierRL.Proper.splitEstimate": "∀ {X I : Type} [Fintype X] [Fintype I] (p : X → ℝ) (q : I → X → ℝ) (w : I → ℝ) (_hw : ∀ i, 0 ≤ w i) (_hn : ∑ i, w i = 1) (_hq : ∀ i x, 0 ≤ q i x) (x : X), (Real.sqrt (p x) - Real.sqrt (∑ i, w i * q i x))^2 ≤ ∑ i, w i * (Real.sqrt (p x) - Real.sqrt (q i x))^2",
+    "FrontierRL.Proper.mixtureRisk": "∀ {X I : Type} [Fintype X] [Fintype I] (p : X → ℝ) (q : I → X → ℝ) (w : I → ℝ) (_hw : ∀ i, 0 ≤ w i) (_hn : ∑ i, w i = 1) (_hq : ∀ i x, 0 ≤ q i x), defect p (fun x => ∑ i, w i * q i x) ≤ ∑ i, w i * defect p (q i)",
+    "FrontierRL.Proper.unitMass": "∀ {I : Type} [Fintype I] (r : I → ℝ) (_h : 0 < normalizer r), ∑ i, tempered r i = 1",
+    "FrontierRL.Proper.accumulated": "∀ {I : Type} [Fintype I] (r d : I → ℝ) (_h : 0 < normalizer r), normalizer (fun i => r i * d i) = normalizer r * loss (tempered r) d",
+    "FrontierRL.Proper.individualBound": "∀ {I : Type} [Fintype I] (r g : I → ℝ) (_hr : ∀ i, 0 ≤ r i) (m : I), r m * Real.exp (g m) ≤ account r g",
+    "FrontierRL.Proper.recoverLog": "∀ (p H A x : ℝ) (_hp : 0 < p) (_h1 : p ≤ H) (_h2 : H*Real.exp x ≤ A), x ≤ Real.log (A/p)",
+    "FrontierRL.Proper.jointBudget": "∀ {I : Type} [Fintype I] (r g : I → ℝ) (star m : I) (p A F : ℝ) (_hp : 0 < p) (_hr : ∀ i, 0 ≤ r i) (_hs : r star = p) (_hm : ∀ i, r i ≤ r m) (_ha : account r g ≤ A) (_hb : normalizer r * Real.exp F ≤ A), g m ≤ Real.log (A/p) ∧ F ≤ Real.log (A/p)",
+    "FrontierRL.Proper.lastMass": "∀ {I : Type} [Fintype I] (r g : I → ℝ) (_hs : 0 < normalizer r) (_hr : ∀ i, 0 ≤ r i) (p A x : ℝ) (_hp : 0 < p) (_ht : p ≤ normalizer r) (_ha : account r g ≤ A) (bad : Finset I) (_hb : ∀ i ∈ bad, x ≤ g i), ∑ i ∈ bad, tempered r i ≤ A/(p*Real.exp x)",
+    "FrontierRL.Proper.nearMode": "∀ {I : Type} [Fintype I] (r g : I → ℝ) (_hr : ∀ i, 0 ≤ r i) (m : I) (p A b : ℝ) (_hp : 0 < p) (_h : p ≤ r m * Real.exp b) (_ha : account r g ≤ A), g m ≤ Real.log (A/p) + b",
+    "FrontierRL.Proper.deployMode": "∀ {I X : Type} [Fintype I] [Fintype X] (r g : I → ℝ) (star m : I) (mass A F n L : ℝ) (_hmass : 0 < mass) (_hn : 0 < n) (_hL : 0 ≤ L) (_hr : ∀ i, 0 ≤ r i) (_hs : r star = mass) (_hm : ∀ i, r i ≤ r m) (_ha : account r g ≤ A) (_hb : normalizer r * Real.exp F ≤ A) (p q f : X → ℝ) (_hp : ∀ x, 0 ≤ p x) (_hq : ∀ x, 0 ≤ q x) (_hf : ∀ x, 0 ≤ f x) (_hf' : ∀ x, f x ≤ 1) (risk : ℝ) (_hExpert : risk ≤ (9/2)*loss p f) (_hFreq : defect p q ≤ 240*(L*(F/n))) (_hLabels : loss q f ≤ L*(g m/n)), risk ≤ 2362*(L*(Real.log (A/mass)/n))",
+    "FrontierRL.Proper.liftNonlinear": "∀ (a b x y : ℝ) (_ha : 0 ≤ a) (_hb : 0 ≤ b) (_h : x ≤ y), a*x+b*Real.sqrt x ≤ a*y+b*Real.sqrt y",
+    "FrontierRL.Proper.sumCross": "∀ {I : Type} [Fintype I] (w l : I → ℝ) (e : I → I → ℝ) (_hw : ∀ i, 0 ≤ w i) (_hn : ∑ i, w i = 1) (_cross : ∀ i j, l i ≤ 120 * (e i j + e j i)), (∑ i, w i*l i) ≤ 240*∑ i, ∑ j, w i*w j*e i j"
+  },
+  "axioms": {
+    "FrontierRL.Proper.rootRatio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Proper.rootAffinity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Proper.rootRound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Proper.penalizedStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Proper.capitalUpdate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Proper.posteriorStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Proper.stepOnPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Proper.stepInMean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Proper.stoppedBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Proper.crossingProbability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Proper.changeDensity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Proper.changePaths": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Proper.likelihoodConversion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Proper.splitEstimate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Proper.mixtureRisk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Proper.unitMass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Proper.accumulated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Proper.individualBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Proper.recoverLog": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Proper.jointBudget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Proper.lastMass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Proper.nearMode": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Proper.deployMode": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Proper.liftNonlinear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Proper.sumCross": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

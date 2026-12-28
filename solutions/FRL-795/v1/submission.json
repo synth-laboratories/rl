@@ -1,0 +1,31 @@
+{
+  "authorship": "model-generated",
+  "checked_declarations": 165,
+  "claim": "No. On a stream of one-state tasks a flattened network learns to use the latest reward, while attention without positions loses its order. On a later four-state task a trained head needs growing exposure for a fixed gain. A fresh head at the same learning rates needs bounded exposure.",
+  "comparison": "Lean checks the arbitrary-depth symmetry, exact scalar variation costs, interpolation, the pathwise comparison with two-layer gradient descent and the passage constant under explicit estimates. The paper proves the stochastic bounds, proves those estimates and develops the recurrent, control and shift results.",
+  "credits": {
+    "compute": [
+      "OpenAI (inference)",
+      "Synth Laboratories (local verification)"
+    ],
+    "model_design": [
+      "OpenAI (Codex and GPT-6.2 Sol)"
+    ]
+  },
+  "date": "2026-12-28",
+  "directory": "solutions/FRL-795/v1",
+  "human_technical_review": "pending",
+  "id": "FRL-795",
+  "lean_checked": true,
+  "priority": "unestablished",
+  "question_file": "questions/FRL-795/v1/question.json",
+  "question_revision": 1,
+  "question_sha256": "5ed085fb76bf1678b51fcd0efa4d743d78eb994c35ba6c9cfb598143595d2cdc",
+  "reader_confirmation": "unrecorded",
+  "source_sha256": "6e3b8a10512ea7a273ff7fa61388fad13b1eb08b219fa5fe390af66c3b745ffe",
+  "theorem": "Contextual.sgd_vs_attention",
+  "title": "Why does unmodified gradient descent on self-attention over an experience-replay context prevent continual loss of plasticity while RNNs and MLPs collapse?",
+  "trace_coverage": "Stage records with redactions",
+  "verdict": "No. On the same replay buffer, a trained ReLU network can beat attention. Past training can also slow the head’s next adaptation.",
+  "version": 1
+}

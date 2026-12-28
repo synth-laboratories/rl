@@ -1,0 +1,80 @@
+{
+  "articles": {
+    "exercise.md": "2acf43bcfec9906e0571e46e72e69fcbce68ec73b9af00353238c97d4acf76ed",
+    "manuscript.md": "33ee0e14675ffbe7b3a1d9e9a6eb6b2de8ccdf0299f805b537b2864db6f69af4",
+    "review/literature.md": "1faca11455e592ca8694edc63b539314e5e2b6025cf9ee60b1d57b9781ae3b93",
+    "review/scope.md": "7000fca890ed0f9a7dc9d83c18747e49c886ae0505d84aa9cfd7e5b7759b0a18",
+    "summary.md": "593662e6257655b2b7ea6746b9d5bb0fc20a8ab175b7ff63633fb2e85a603f8d"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "ahnpreconditioned",
+      "sha256": "c4e289190be427951832691607e75622ca3f0ccab2523e6e8c5c25c34439ae2b"
+    },
+    {
+      "paper": "baistatisticians",
+      "sha256": "ccec22655e87374fbdc818ccaa636d2b0e5ee985e52e6f50c08e702ce6f845bc"
+    },
+    {
+      "paper": "cyclicforgetting",
+      "sha256": "5175a93e5319a4b4c098f00b9f58d646588aef1dda03e6af58932ea6971e2ecf"
+    },
+    {
+      "paper": "wangreplayplasticity",
+      "sha256": "36c048abbb9383b1501cd5dfd3cc04391a819aca90f20a8d09ce8cf33b8fd489"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the arbitrary-depth symmetry, exact scalar variation costs, interpolation, the pathwise comparison with two-layer gradient descent and the passage constant under explicit estimates. The paper proves the stochastic bounds, proves those estimates and develops the recurrent, control and shift results. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "121e205603a82c2f9b5379f974f149564a42dd4612fcb73d04882f1ff40ee00b",
+      "source_sha256": "6e3b8a10512ea7a273ff7fa61388fad13b1eb08b219fa5fe390af66c3b745ffe"
+    },
+    "inputs": [
+      "6e3b8a10512ea7a273ff7fa61388fad13b1eb08b219fa5fe390af66c3b745ffe"
+    ],
+    "released_source_sha256": "6e3b8a10512ea7a273ff7fa61388fad13b1eb08b219fa5fe390af66c3b745ffe"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-795",
+  "question_source_pdf_sha256": "36c048abbb9383b1501cd5dfd3cc04391a819aca90f20a8d09ce8cf33b8fd489",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The comparison scores the updated buffer at every step. The reversal holds under explicit conditions on task lengths and movement. It refutes a universal ranking. The attention training theorem uses the paper’s printed row normalization. It makes no universal claim for Adam, positional encodings or other task families."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 165 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

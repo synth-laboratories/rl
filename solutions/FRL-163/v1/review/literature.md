@@ -1,0 +1,9 @@
+# Prior result and contribution
+
+[Sriraman, Liu, Hsu and Block, Appendix F, pp. 67–69](https://arxiv.org/pdf/2606.30923v1#page=67) ask whether logarithmic dependence on the policy count is possible with a horizon-free rate under their domination assumption. Their Algorithm 4 returns a candidate after separate tests for every policy. The catalogue's displayed confidence target and Markov output specify how to evaluate a proposed solution.
+
+**Earlier solution of the rate question.** [Lee, Gil and Kang, Theorem 11](https://arxiv.org/pdf/2612.38141v1#page=14) give the desired statistical rate, a sharper interpolation with unrestricted noise, and lower bounds. The paper was posted on 23 December 2026. Its [Algorithm 1 and §3.3](https://arxiv.org/pdf/2612.38141v1#page=7) describe how the deployment policy conditions on the actions already taken. That is permitted by their protocol. A random choice at the start of an episode can fall outside the Markov class on the given state space.
+
+**Additional step.** This submission keeps the earlier training rule, uses its comparison theorem and applies Sriraman et al.'s Lemma 4 to transfer the guarantee to a maximum-weight member of the original class. The separate likelihood processes also control the last weights, arbitrary positive priors, approximate selection and data-dependent stopping. These use classical techniques for exponential weighting and nonnegative supermartingales. There is no claim to be first to prove the rate.
+
+[Liu, Wei and Zimmert, Algorithm 2 and Theorem 3.4](https://arxiv.org/pdf/2610.30844v2#page=9) obtain a proper policy even with misspecification when supplied with the full teacher action distribution. A sampled teacher action on a learner path provides less information. A separate search through 27 December 2026 found no statement matching the Markov selection guarantee for this sampled-label protocol. The search cannot establish priority.
