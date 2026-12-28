@@ -1,0 +1,31 @@
+{
+  "authorship": "model-generated",
+  "checked_declarations": 44,
+  "claim": "Delete each state-action row with several possible successors, one at a time. For n states the remaining rows must supply n independent discounted edge vectors, using each row at most once. This test is necessary and sufficient at every discount strictly between zero and one.",
+  "comparison": "Lean proves the graph criterion and the space of preserving additions using optimal discounted state-action marginals. The paper explains the policy interpretation and proves dimension, experiment design and stability results, including a sharp worst-case count of n² deterministic experiments.",
+  "credits": {
+    "compute": [
+      "OpenAI (inference)",
+      "Synth Laboratories (local verification)"
+    ],
+    "model_design": [
+      "OpenAI (Codex and GPT-6.2 Sol)"
+    ]
+  },
+  "date": "2026-12-28",
+  "directory": "solutions/FRL-847/v1",
+  "human_technical_review": "pending",
+  "id": "FRL-847",
+  "lean_checked": true,
+  "priority": "unestablished",
+  "question_file": "questions/FRL-847/v1/question.json",
+  "question_revision": 1,
+  "question_sha256": "588e512818a57c94628e7df2b70d4de52ec0431b522ad7f4fc7bc3dd4e313755",
+  "reader_confirmation": "unrecorded",
+  "source_sha256": "aa4cf6350146cbda81b2c98032a10accea414b3b500bf5936f8780e7f1ef81bc",
+  "theorem": "FrontierRL.Shaping.policyGraph",
+  "title": "When must policy-preserving reward shaping come from a potential?",
+  "trace_coverage": "Stage records with redactions",
+  "verdict": "Every branching-row deletion must leave a full-rank choice.",
+  "version": 1
+}

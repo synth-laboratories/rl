@@ -1,0 +1,72 @@
+{
+  "articles": {
+    "exercise.md": "a45cb3a0a8fca5fb2e95f3b8f1a0edce4356bde0ae6b1ab5230dc70af6dad4a4",
+    "manuscript.md": "e313c624d82982021ac276cfe7d4ad94622ef3ea0db7e37f2e4fcd6a69d1a761",
+    "review/literature.md": "b300ed10967f1e8edd2ce926acc737753928eb27dbe02af0ef0ec734a087064e",
+    "review/scope.md": "a94564ebbe437ccb2b5d6eb272fc86b7b1650599a8497cd7091fbdd37e0cfadf",
+    "summary.md": "290d7dc3190033d00f83444e6fcbe18dd6050ca2956e3d36661d76e056a7d628"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "jennergraphshaping",
+      "sha256": "c0e89b9ded6e200b199676a8067856bf4f41bdc7153ec3ce854232dbc7534fb9"
+    },
+    {
+      "paper": "ngrewardshaping",
+      "sha256": "e83f9d13b8c5415d78a187a0b9000c5ab6aa90f3029d5c957f5c46caaabed207"
+    }
+  ],
+  "coverage": "Model-generated research. Lean proves the graph criterion and the space of preserving additions using optimal discounted state-action marginals. The paper explains the policy interpretation and proves dimension, experiment design and stability results, including a sharp worst-case count of n² deterministic experiments. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "bd43d12a65ceac4c6dd36c7f10a224cd7ff0b288f9fdac0a89bd4756b12f8c16",
+      "source_sha256": "aa4cf6350146cbda81b2c98032a10accea414b3b500bf5936f8780e7f1ef81bc"
+    },
+    "inputs": [
+      "aa4cf6350146cbda81b2c98032a10accea414b3b500bf5936f8780e7f1ef81bc"
+    ],
+    "released_source_sha256": "aa4cf6350146cbda81b2c98032a10accea414b3b500bf5936f8780e7f1ef81bc"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex",
+      "OpenAI GPT-6.2 Sol"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-847",
+  "question_source_pdf_sha256": "c0e89b9ded6e200b199676a8067856bf4f41bdc7153ec3ce854232dbc7534fb9",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The reviews checked stochastic rows with zero entries, initial laws and ties, the classical independent-transversal argument, the ordering of repeated observations, and stability across repeated changes to cycles. Experiment counts use complete information in each experiment. Human review is pending."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 44 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

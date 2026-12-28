@@ -1,0 +1,18 @@
+# Prior results and the claim to check
+
+## Who supplies each trajectory?
+
+[Lee, Gil and Kang, §3](https://arxiv.org/pdf/2612.38141v1#page=6) formulate the sampled-label protocol and [ask for a best-in-class agnostic guarantee in §6](https://arxiv.org/pdf/2612.38141v1#page=17). Their [Theorem 11](https://arxiv.org/pdf/2612.38141v1#page=14) gives the realizable minimax rate. [Theorem 13, §5.5](https://arxiv.org/pdf/2612.38141v1#page=16) allows an approximately specified class and noise law. It assumes a candidate \(\bar\pi\) with \(\pi_\star(a\mid\xi)\le e^\gamma\bar\pi(a\mid\xi)\) at every action and history. For the episode mixture it bounds expected trajectory error by \(240\min\{L\widehat\Lambda,\alpha\widehat\Lambda+\beta\sqrt{\widehat\Lambda}\}\), with \(\widehat\Lambda=2\log|\bar\Pi|/n+H\gamma+2H\omega\). Here \(\omega\) measures noise-model error, and the linear branch assumes domination of the believed replacement distribution. The present guarantee uses best-in-class trajectory Hellinger error and returns one candidate. Their harmonic-overlap argument and treatment of contaminated labels inform the proof.
+
+[Liu, Wei and Zimmert, Theorem 3.4](https://arxiv.org/pdf/2610.30844v2#page=9) obtain a proper agnostic guarantee with access to the full teaching distribution along learner rollouts. [Rohatgi et al.](https://proceedings.mlr.press/v291/rohatgi25a.html) use trajectories collected by the expert. [Sriraman et al.](https://arxiv.org/pdf/2606.30923v1#page=9) study noisy feedback under realizability. [Li and Zhang](https://proceedings.mlr.press/v235/li24ck.html) address interactive imitation with an agnostic objective and a deterministic labeling oracle. The question here combines a stochastic teacher outside the class, learner-generated trajectories, and one auxiliary teacher action at each history.
+
+## The ingredients
+
+* Common-prefix probabilities are classical in maximal agreement couplings. See [Völlering](https://arxiv.org/pdf/1608.01511#page=4) and [Ernst, Kendall, Roberts and Rosenthal, Theorem 6](https://arxiv.org/pdf/1702.03917v4#page=7). The learner needs to draw just the common prefix conditional on one realized rollout. Unknown environment probabilities cancel.
+* The square-root contrast comes from [Baraud and Birgé, Proposition 3](https://arxiv.org/pdf/1605.05051v5#page=12). The clean proof applies it to the teacher label tuple on that prefix. It subtracts a simulated comparison so that swapping candidates cancels the expected score in the update.
+* Analytic inversion and amplification of error appear in [Moitra and Saks](https://arxiv.org/pdf/1302.1515#page=3) and [Polyanskiy, Suresh and Wu](https://proceedings.mlr.press/v65/polyanskiy17a.html). Here the test must preserve a signed clean gap and a localized second-moment bound from one noisy tuple.
+* The hard mixtures use the substantial-atom moment matching of [Carpentier et al., Lemmas A.3](https://arxiv.org/pdf/1809.08330#page=28) and [A.4](https://arxiv.org/pdf/1809.08330#page=29) and the binomial likelihood calculation of [Kania, Wasserman and Balakrishnan, Lemma 10](https://arxiv.org/pdf/2504.13977v3#page=26). The manuscript specifies the extremal atoms, embeds them in an imitation problem and relates mixture distance to the clean trajectory risk.
+
+## Review status
+
+The claim to check is the stated combination of access, approximation, estimation and policy output. A search through 27 December 2026 found no earlier public proof with that combination. The clean rate has close precedents under the other observation laws above. No priority claim is made. The extension to known replacement noise has additional hypotheses recorded in the [scope review](scope.md).

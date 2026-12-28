@@ -1,0 +1,178 @@
+{
+  "command": [
+    "lean",
+    "--trust=0",
+    "-M3600",
+    "-j2",
+    "-DwarningAsError=true",
+    "Solution.lean"
+  ],
+  "source_sha256": "a78b0d10c101421d2e9c4279c04e635b02cb465ce15305442d5b50b4a6b81f9a",
+  "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "binary_sha256_on_review_host": "9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+  "platform": "macOS arm64",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "mathlib_manifest_sha256": "d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8",
+  "package_revisions": {
+    "plausible": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+    "LeanSearchClient": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+    "importGraph": "d768126816be17600904726ca7976b185786e6b9",
+    "proofwidgets": "556caed0eadb7901e068131d1be208dd907d07a2",
+    "aesop": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+    "Qq": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+    "batteries": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+    "Cli": "91c18fa62838ad0ab7384c03c9684d99d306e1da"
+  },
+  "date": "2026-12-27",
+  "exit_code": 0,
+  "stdout": "'FrontierRL.Reliability.spread_decreases' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Reliability.endpoint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Reliability.dominate_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Reliability.efficient' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Reliability.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Reliability.negative_increases' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Reliability.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Reliability.two_scenarios' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Reliability.tent_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Reliability.circle_linear' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Reliability.signed_upper' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Reliability.signed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Reliability.signed_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Reliability.endpoint_only' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Reliability.collision_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Reliability.residual_center' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Reliability.residual_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Reliability.collision_mean' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Reliability.residual_line' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Reliability.collision_direction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Reliability.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Reliability.residual_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Reliability.no_linear_square' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FrontierRL.Reliability.cost_moment' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "stderr": "",
+  "checks": {
+    "FrontierRL.Reliability.spread_decreases": "∀ (r s : ℝ) (_hr : 0 ≤ r) (_hs : r ≤ s), spread s ≤ spread r",
+    "FrontierRL.Reliability.endpoint_bound": "∀ (l r h d e z : ℝ) (_hl : 0 ≤ l) (_hr : l ≤ r) (_hh : r ≤ h) (_hz : 0 ≤ z) (_he : 0 < d → 0 ≤ e) (_h1 : gap l d e ≤ z) (_h2 : gap h d e ≤ z), gap r d e ≤ z",
+    "FrontierRL.Reliability.dominate_gap": "∀ (r x y b c v t : ℝ) (_hr : 0 ≤ r) (_ha : x ≤ y) (_hb : c ≤ b), gap r (v-y) (t-c) ≤ gap r (v-x) (t-b)",
+    "FrontierRL.Reliability.efficient": "∀ {X : Type} [TopologicalSpace X] (K : Set X) (a b : X → ℝ) (_hk : IsCompact K) (_ha : Continuous a) (_hb : Continuous b) (x : X) (_hx : x ∈ K), ∃ u ∈ K, a x ≤ a u ∧ b u ≤ b x ∧ ∀ y ∈ K, a u < a y → b u ≤ b y",
+    "FrontierRL.Reliability.endpoints": "∀ {X : Type} [TopologicalSpace X] (K : Set X) (a b : X → ℝ) (_hk : IsCompact K) (_ha : Continuous a) (_hb : Continuous b) (l h z : ℝ) (_hl : 0 ≤ l) (_hh : l ≤ h), (∃ x ∈ K, cap K a b x l z ∧ cap K a b x h z) ↔ (∃ x ∈ K, ∀ r ∈ Icc l h, cap K a b x r z)",
+    "FrontierRL.Reliability.negative_increases": "∀ (H β : ℝ → ℝ) (r v x : ℝ) (_hr : r ≤ 0) (_hx : v ≤ x) (_hb : β v ≤ β x), shortfall H β r v ≤ shortfall H β r x",
+    "FrontierRL.Reliability.crossing": "∀ (R L : ℝ → ℝ) (t : ℝ) (_ht : 0 ≤ t) (_hr : ContinuousOn R (Icc 0 t)) (_hl : ContinuousOn L (Icc 0 t)) (_h0 : L 0 ≤ R 0) (_h1 : R t ≤ L t), ∃ u ∈ Icc 0 t, L u = R u",
+    "FrontierRL.Reliability.two_scenarios": "∀ (J : Set ℝ) (H β L : ℝ → ℝ) (l h t : ℝ) (_hl : l ≤ 0) (_hh : 0 ≤ h) (_ht : 0 ≤ t) (_hj : Icc 0 t ⊆ J) (_hmax : ∀ r ∈ Icc 0 h, benchmark J H β r) (_hb : ∀ v ∈ J, ∀ x ∈ J, 0 ≤ v → v ≤ x → β v ≤ β x) (_hfall : ∀ v ∈ J, ∀ x ∈ J, x ≤ v → v ≤ t → shortfall H β h v ≤ shortfall H β h x) (_hcont : ContinuousOn (shortfall H β h) (Icc 0 t)) (_hlc : ContinuousOn L (Icc 0 t)) (_h0 : L 0 ≤ shortfall H β h 0) (_htop : shortfall H β h t ≤ L t) (_hleft : ∀ v ∈ Icc 0 t, (∀ r ∈ Icc l 0, shortfall H β r v ≤ L v) ∧ ∃ s ∈ Icc l 0, L v = shortfall H β s v), ∃ u ∈ Icc 0 t, ∃ s ∈ Icc l 0, shortfall H β s u = shortfall H β h u ∧ (∀ r ∈ Icc l h, shortfall H β r u ≤ shortfall H β h u) ∧ ∀ x ∈ J, shortfall H β h u ≤ max (shortfall H β h x) (shortfall H β s x)",
+    "FrontierRL.Reliability.tent_vertices": "∀ (r s y : ℝ) (_hy : 0 ≤ y) (_hu : y ≤ 1), tent r s y ≤ max (tent r s 0) (max (tent r s (7 / 64)) (tent r s 1))",
+    "FrontierRL.Reliability.circle_linear": "∀ (a b c r s : ℝ) (_hc : 0 ≤ c) (_h : a^2 + b^2 ≤ c^2) (_he : r^2+s^2 = 1), a*r+b*s ≤ c",
+    "FrontierRL.Reliability.signed_upper": "∀ (r s y : ℝ) (_hs : 0 ≤ s) (_he : r^2+s^2 = 1) (_hy : 0 ≤ y) (_hu : y ≤ 1), tent r s y - tent r s (15/32) ≤ 17/32",
+    "FrontierRL.Reliability.signed_lower": "∀ (p : ℝ) (_hne : p ≠ 15/32), ∃ r s y : ℝ, 0 ≤ s ∧ r^2+s^2=1 ∧ 0 ≤ y ∧ y ≤ 1 ∧ 17/32 < tent r s y - tent r s p",
+    "FrontierRL.Reliability.signed_unique": "∀ (p : ℝ), (∀ r s y : ℝ, 0 ≤ s → r^2+s^2 = 1 → 0 ≤ y → y ≤ 1 → tent r s y - tent r s p ≤ 17/32) ↔ p = 15/32",
+    "FrontierRL.Reliability.endpoint_only": "∀ (p : ℝ), max (tent (-1) 0 0 - tent (-1) 0 p) (tent 1 0 1 - tent 1 0 p) ≤ 1/2 ↔ p = 1/2",
+    "FrontierRL.Reliability.collision_conditional": "∀ {I : Type} [DecidableEq I] [Fintype I] (b x g : I → ℝ) (i : I) (_hx : ∑ j, x j = 1), conditional b x g i = resid b x g i",
+    "FrontierRL.Reliability.residual_center": "∀ {I : Type} [Fintype I] (b x g : I → ℝ) (_hp : ∀ i, 0 < b i) (_hb : ∑ i, b i = 1) (_hx : ∑ i, x i = 1) (_hg : mean b g = 0), mean b (resid b x g) = 0",
+    "FrontierRL.Reliability.residual_orthogonal": "∀ {I : Type} [Fintype I] (b x g : I → ℝ) (_hp : ∀ i, 0 < b i) (_hg : mean b g = 0) (_hv : ∑ i, b i * g i ^ 2 = 1), (∑ i, b i * resid b x g i * g i) = 0",
+    "FrontierRL.Reliability.collision_mean": "∀ {I : Type} [DecidableEq I] [Fintype I] (b x g : I → ℝ) (_hp : ∀ i, 0 < b i) (_hb : ∑ i, b i = 1) (_hx : ∑ i, x i = 1) (_hg : mean b g = 0) (_hv : ∑ i, b i * g i ^ 2 = 1), mean x (conditional b x g) = square b x g",
+    "FrontierRL.Reliability.residual_line": "∀ {I : Type} [Fintype I] (b x v g : I → ℝ) (s : ℝ) (i : I), resid b (fun j => x j + s * v j) g i = resid b x g i + s * deltaResid b v g i",
+    "FrontierRL.Reliability.collision_direction": "∀ {I : Type} [DecidableEq I] [Fintype I] (b x v g : I → ℝ) (s : ℝ) (_hp : ∀ i, 0 < b i) (_hx : ∑ i, x i = 1) (_hg : mean b g = 0) (_hv : ∑ i, b i * g i ^ 2 = 1), square b (fun j => x j + s * v j) g = square b x g + 2*s * mean v (conditional b x g) + s^2 * (∑ i, b i * deltaResid b v g i ^ 2)",
+    "FrontierRL.Reliability.cancellation": "∀ (x y fmid fx fy c : ℝ), fmid - (fx + fy) / 2 = -((fx - fmid - c * (x - (x+y)/2)) + (fy - fmid - c * (y - (x+y)/2))) / 2",
+    "FrontierRL.Reliability.residual_barrier": "∀ (z p θ : ℝ), 2 * ((θ/2)^2/(1/8)) + 2 * (((z*(2*p-1) + θ)/2)^2/(1/4)) = 4 * θ^2 + 2 * (z*(2*p-1) + θ)^2",
+    "FrontierRL.Reliability.no_linear_square": "∀ (c d : ℝ), ¬ (∀ p : ℝ, 0 < p → p < 1 → (c * p + d)^2 = 2 * (1 + (2*p-1)^2))",
+    "FrontierRL.Reliability.cost_moment": "∀ (δ m n : ℝ) (_hh : 8 ≤ 2 * m * (16 * δ^2 * n)) (_hd : 0 < δ), 1 / (4 * δ^2) ≤ m * n"
+  },
+  "axioms": {
+    "FrontierRL.Reliability.spread_decreases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Reliability.endpoint_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Reliability.dominate_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Reliability.efficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Reliability.endpoints": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Reliability.negative_increases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Reliability.crossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Reliability.two_scenarios": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Reliability.tent_vertices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Reliability.circle_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Reliability.signed_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Reliability.signed_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Reliability.signed_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Reliability.endpoint_only": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Reliability.collision_conditional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Reliability.residual_center": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Reliability.residual_orthogonal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Reliability.collision_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Reliability.residual_line": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Reliability.collision_direction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Reliability.cancellation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Reliability.residual_barrier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Reliability.no_linear_square": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FrontierRL.Reliability.cost_moment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

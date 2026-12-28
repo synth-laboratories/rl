@@ -1,0 +1,31 @@
+{
+  "authorship": "model-generated",
+  "checked_declarations": 49,
+  "claim": "Yes. A planner satisfying only the average-gain condition can incur linear regret even with immediate feedback. Under statewise extended value iteration with confidence input 1/T, the worst-case expected regret has order √(T log T) for fixed parameters and at least two actions.",
+  "comparison": "Lean checks finite excursion and credit identities, score comparisons, normalized gain inequalities, geometric leakage and conditions for an empty bounded interval. The stochastic process, planner interpretation, rates and lower-bound trajectories require review of the manuscript.",
+  "credits": {
+    "compute": [
+      "OpenAI (inference)",
+      "Synth Laboratories (local verification)"
+    ],
+    "model_design": [
+      "OpenAI (Codex and GPT-6.2 Sol)"
+    ]
+  },
+  "date": "2026-12-28",
+  "directory": "solutions/FRL-860/v1",
+  "human_technical_review": "pending",
+  "id": "FRL-860",
+  "lean_checked": true,
+  "priority": "unestablished",
+  "question_file": "questions/FRL-860/v1/question.json",
+  "question_revision": 1,
+  "question_sha256": "feb8e343b2991028ef83007ca138675e43f560a02a61039a69215861cd500290",
+  "reader_confirmation": "unrecorded",
+  "source_sha256": "5b2c60a9cba7804291dcd27cb274269d9cfebb929b2ab0827116bf40c1c3c227",
+  "theorem": "FrontierRL.RefinedDelay.optimisticBackup",
+  "title": "Can underestimating delayed rewards cause linear regret in DUCRL2?",
+  "trace_coverage": "Stage records with redactions",
+  "verdict": "Yes. The average-gain condition alone permits linear regret. The stated value iteration rules it out at fixed parameters.",
+  "version": 1
+}

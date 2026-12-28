@@ -1,0 +1,79 @@
+{
+  "articles": {
+    "exercise.md": "554b190cc8516785a578d94098f6e2ce33c77908da76de41ac0f7178dc1663a6",
+    "manuscript.md": "6d25d070537eb634a5e40f97c06ecca7cd650149e0a3d209f479dc76b955a10c",
+    "review/literature.md": "d627fc811259775443741529f01d62c30fbfd184fdb1f883fe9b1b08016056a8",
+    "review/scope.md": "6cce14cd9a0ee4d6102f1587081ad714d1837d1c9e3535e2eef58d8365565977",
+    "summary.md": "7769a61ce32d272e15a85f734a371bcf4cfaa7cac44cd61c54404eda01f5dab9"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "laidlawproxies",
+      "sha256": "0269af77c966735713aa3f914311ca96fbec6c0c4584c1209e99eabf9470b1e5"
+    },
+    {
+      "paper": "liucorrelatedproxies",
+      "sha256": "2656e98d2e7111bfefb238b60d8f660fe03c1e959c87d6352abe0264f625bbeb"
+    },
+    {
+      "paper": "liurobustutility",
+      "sha256": "13677d44fcf588ac6a51a417862dbe8886d42d517e53497909e7b77cff457bd0"
+    },
+    {
+      "paper": "reganboutilierregret",
+      "sha256": "58d890021fb78d021a5b26cdf13261bc3033915ec04f369b4f0914e6477f982a"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the scalar endpoint and crossing arguments, a sharp signed example, finite collision identities and auxiliary bounds. The manuscript derives the occupancy reductions and the separate gradient estimator under simulator access. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "443c7c1d9c47f4c80b33acaaf8a1f8fe421412adbf754a089d5d724d57b8883a",
+      "source_sha256": "a78b0d10c101421d2e9c4279c04e635b02cb465ce15305442d5b50b4a6b81f9a"
+    },
+    "inputs": [
+      "a78b0d10c101421d2e9c4279c04e635b02cb465ce15305442d5b50b4a6b81f9a"
+    ],
+    "released_source_sha256": "a78b0d10c101421d2e9c4279c04e635b02cb465ce15305442d5b50b4a6b81f9a"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-844",
+  "question_source_pdf_sha256": "2656e98d2e7111bfefb238b60d8f660fe03c1e959c87d6352abe0264f625bbeb",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The comparison minimizes each policy's own hidden reward at the specified correlation. The review checked admissibility, sign reflection, the policy choice at the crossing, reference-policy restarts and the estimator's pointwise cost and variance. Earlier methods for uncertain utilities and approximate gradient estimation are credited."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 24 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

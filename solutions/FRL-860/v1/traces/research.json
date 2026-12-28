@@ -1,0 +1,79 @@
+{
+  "articles": {
+    "exercise.md": "457c2beaa6cea31565e5726d8442a22114e08818577c09964fbd835b6936d16b",
+    "manuscript.md": "2658e9ec2a8ddf0a7c4da1731bf9cc1e2723ad8a7b671d6ecabfc755a07df192",
+    "review/literature.md": "ceeb6be3bf3433ae7b4e0d5ae2d72b30ff646cf965825ac3440c5d2c111f9c31",
+    "review/scope.md": "fd861721ba2d281ba54a9b567357d94d1c5415f0a8f1145a950e5348c0fb5bff",
+    "summary.md": "de9228b3cb45a2c41f8d06328ef811104bf444a7bf0ab1141f38bc27a012b2be"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "mondalcompositereward",
+      "sha256": "7125e8fe04a953e21195afe22340c6bb5d7214dbc852b1492bfbf021c102d186"
+    },
+    {
+      "paper": "pikeanonymous",
+      "sha256": "656d9c968f23a1ef5114dcde55ef1c3d1f456c29b570fe069d53fd28028210d5"
+    },
+    {
+      "paper": "rewarddelayhan",
+      "sha256": "1d36113f6345f0d21c79cb7819f29467c234d6f4baefd3da50e7a49111676f90"
+    },
+    {
+      "paper": "wangcompositebandit",
+      "sha256": "1a1e4797b4cd39cda437b7af510f5372f8c3eb3001127149e811bb2ee082de13"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks finite excursion and credit identities, score comparisons, normalized gain inequalities, geometric leakage and conditions for an empty bounded interval. The stochastic process, planner interpretation, rates and lower-bound trajectories require review of the manuscript. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "ead3a07f2d9f3da4439c2739ff829d33f5077efbf3e3c651023c2bbb5c5294ea",
+      "source_sha256": "5b2c60a9cba7804291dcd27cb274269d9cfebb929b2ab0827116bf40c1c3c227"
+    },
+    "inputs": [
+      "5b2c60a9cba7804291dcd27cb274269d9cfebb929b2ab0827116bf40c1c3c227"
+    ],
+    "released_source_sha256": "5b2c60a9cba7804291dcd27cb274269d9cfebb929b2ab0827116bf40c1c3c227"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-860",
+  "question_source_pdf_sha256": "7125e8fe04a953e21195afe22340c6bb5d7214dbc852b1492bfbf021c102d186",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The review separates a permissible planner from the statewise value iteration, a fixed trap from varying gaps, and empty bounded confidence sets from well-defined regret. It also distinguishes stationary reward totals from stationary timing vectors. The proposed correct-input counterexample depends on this last distinction. The related-work note credits Kalvit and Zeevi for the moderate-gap UCB mechanism."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 49 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

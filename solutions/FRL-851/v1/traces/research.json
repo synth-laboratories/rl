@@ -1,0 +1,79 @@
+{
+  "articles": {
+    "exercise.md": "a77e0a2b8fd6cb7485561075368546f4ebd416cd6aea5afd0dce8dbcafa23621",
+    "manuscript.md": "1ce05302f1ceede6a1d776fef8b544d965d750852d8c8eed8f2506d09ec06fe3",
+    "review/literature.md": "f0647e5b14053c1cee74b7b59d7c98ede2a9d299dde7ef2447e05bfe96ba5f4e",
+    "review/scope.md": "4b80adf9d7c9ec66468455e4883253287068a8b57657479b94b04ae265c454c1",
+    "summary.md": "e4e94600f217a57038226203b52dad65ec8b2c6b5122de7cf254f33d6a2e83f6"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "leegilkangnoise",
+      "sha256": "70d15dd0f94c06c65a6309cd7fd968c7fcf6a88aa3a917e587d5cd98e28e18d9"
+    },
+    {
+      "paper": "liuweizimmertdistill",
+      "sha256": "a1b7b5d6c200d3afe9ed75429f5139e647c8e7f66d2a1a0bdb30b62066dfcfda"
+    },
+    {
+      "paper": "noisyteacher",
+      "sha256": "454c7f4c00cafe5066fae6445b64b3e5ca3a66178868e1f86c56f638a6f9a305"
+    },
+    {
+      "paper": "rohatgintp",
+      "sha256": "d7ba69bbf44f3385061708e338e33846cb15613fe76240158dc88f8dc8bf68dc"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks finite overlap and comparison inequalities, the weight analysis and the final clean error calculation under the stated certificates. The manuscript gives the sampling construction, probability argument, known-noise results and lower bounds. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "e4e84b47292a825f550887a5844a7441930829bc32c7cc9c2c0c6116448d8d70",
+      "source_sha256": "811ffebd69129e42749b5e460d5d06223f37771f678d62ddd814e9851c3b5067"
+    },
+    "inputs": [
+      "811ffebd69129e42749b5e460d5d06223f37771f678d62ddd814e9851c3b5067"
+    ],
+    "released_source_sha256": "811ffebd69129e42749b5e460d5d06223f37771f678d62ddd814e9851c3b5067"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.2 Sol"
+  },
+  "problem": "FRL-851",
+  "question_source_pdf_sha256": "70d15dd0f94c06c65a6309cd7fd968c7fcf6a88aa3a917e587d5cd98e28e18d9",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The source distinguishes a sampled expert action from observing all expert probabilities. The reviews checked agreement coupling, common-prefix implementation, singular support, the single-policy choice, the noise assumptions and which lower bounds vary the horizon. The prior-work note credits both statistical and imitation-learning precedents. Lee, Gil and Kang give both an earlier realizable rate and a misspecification guarantee under pointwise likelihood control."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 54 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}
