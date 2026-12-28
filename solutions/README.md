@@ -904,12 +904,6 @@ An input-dependent transition table tracks each regular language exactly at ever
 
 [One-pager](FRL-788/v1/summary.md) · [Paper](FRL-788/v1/manuscript.md) · [Lean](FRL-788/v1/lean/Solution.lean) · [Prior work](FRL-788/v1/review/literature.md)
 
-[**FRL-597 · What is the exact minimax exponent of sequential binary calibration?**](FRL-597/v1/) · Exact sequential calibration admits a sharper upper bound of 125/206.
-
-For a finite law on nonempty rank strings, the two scan arrival probabilities satisfy the leaf inequality at exponent 773/1000. Noarov’s reduction then gives a minimax calibration exponent at most 125/206. The exact value and its ordering relative to 3/5 remain open.
-
-[One-pager](FRL-597/v1/summary.md) · [Paper](FRL-597/v1/manuscript.md) · [Lean](FRL-597/v1/lean/Solution.lean) · [Prior work](FRL-597/v1/review/literature.md)
-
 [**FRL-596 · Does every finite three-player stochastic game with two non-absorbing states admit a uniform equilibrium?**](FRL-596/v1/) · Uniform equilibrium exists in ordered live blocks without proper traps.
 
 No live block may contain a nonempty proper set that some joint action at each of its states can keep closed. Under this condition the manuscript proves uniform equilibrium for any finite number of players, including two-state live components with no sure self-loop. The unrestricted question remains open.
@@ -1065,3 +1059,9 @@ Yes. A planner satisfying only the average-gain condition can incur linear regre
 The fractional and integer cover costs can agree and grow while the cubed regret coefficient divided by that cost tends to zero. The paper gives sharp worst-case rates at each integer cover value and bounds the possible long-run coefficients. The rate for each individual graph remains open.
 
 [One-pager](FRL-609/v1/summary.md) · [Paper](FRL-609/v1/manuscript.md) · [Lean](FRL-609/v1/lean/Solution.lean) · [Prior work](FRL-609/v1/review/literature.md)
+
+[**FRL-597 · What is the exact minimax exponent of sequential binary calibration?**](FRL-597/v2/) · The exact calibration exponent is strictly above 0.580275433.
+
+Two filters of the visible walk yield a lower bound of 0.580275433 for exact binary calibration. The previous submission gives the upper bound 125/206. Compressed records give an algorithm for approximating the exponent. Its exact value and relation to 3/5 remain open.
+
+[One-pager](FRL-597/v2/summary.md) · [Paper](FRL-597/v2/manuscript.md) · [Lean](FRL-597/v2/lean/Solution.lean) · [Prior work](FRL-597/v2/review/literature.md)

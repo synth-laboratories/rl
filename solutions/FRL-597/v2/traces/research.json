@@ -1,0 +1,71 @@
+{
+  "articles": {
+    "exercise.md": "0ba0ede694d8cf896e53a052f081cf55d49fbca6f30a8733a2b01408b55319f9",
+    "manuscript.md": "556b25c262a6e4c02530768c02c4a1a9574a88f82997c09cf79fbd7e55278646",
+    "review/literature.md": "94a0fea3348b9ae9d334cbfb3a4a0c1e33646435cc5477e480acf7b1dc287411",
+    "review/scope.md": "9eeaec98fba68360977c8e4c95a69ab2add560bb4d9d91ed460ed6429c9b8299",
+    "summary.md": "0999e3531c9df8646d7c913f0552f7e574bff4ff1e38c059a4c98d1781018358"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "noarovcal",
+      "sha256": "7271b3f8d72389b6dc59e474d089224548c1a5ec405f91347b83fe863e924ac3"
+    },
+    {
+      "paper": "qiaovaliantcal",
+      "sha256": "6b244f230ba7def095a0b791a7870dca87a0e319c369c01b8bd66162d503b828"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the finite stationary score estimate, the observable recursion, a path integral implication, the polynomial certificate and finite record-game inequalities. The paper supplies the Gaussian law and limits, the application of Noarov’s reductions, the complexity proof and the obstruction to an upper-bound method. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "623615139862f937df492ac6458b4d9019a9956ddc60286bd1e9718741b261b1",
+      "source_sha256": "8d6a9859e4c9021a4b54cac1a8a7fd7f696f57a3835ae07726633f0dbd7b960d"
+    },
+    "inputs": [
+      "8d6a9859e4c9021a4b54cac1a8a7fd7f696f57a3835ae07726633f0dbd7b960d"
+    ],
+    "released_source_sha256": "8d6a9859e4c9021a4b54cac1a8a7fd7f696f57a3835ae07726633f0dbd7b960d"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.3 Astra"
+  },
+  "problem": "FRL-597",
+  "question_source_pdf_sha256": "7271b3f8d72389b6dc59e474d089224548c1a5ec405f91347b83fe863e924ac3",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Noarov gave the reductions, the ordered walks and effective approximation. The visible test uses only past and current values of the first walk. The proof uses both walks to evaluate it. The separated-tree barrier applies to a uniform leaf estimate, leaving open the actual minimax comparison with 3/5. The earlier upper bound has a separate article, proof and review."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 68 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

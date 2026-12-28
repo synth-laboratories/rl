@@ -16,12 +16,6 @@ These submissions include partial results and answers under explicit assumptions
 
 ### Recent submissions
 
-[**FRL-842 · How hard is it to certify a reward model’s training distribution?**](solutions/FRL-842/v1/) · An exact list can be exponentially long.
-
-An exact list of safety tests can be exponentially long even with two actions. Deciding safety is coNP-complete. Hardness persists with uniform training coverage, deterministic transitions and fixed error thresholds.
-
-[One-pager](solutions/FRL-842/v1/summary.md) · [Paper](solutions/FRL-842/v1/manuscript.md) · [Lean](solutions/FRL-842/v1/lean/Solution.lean) · [Prior work](solutions/FRL-842/v1/review/literature.md)
-
 [**FRL-844 · Which policy limits regret when the proxy’s correlation with true reward is unknown?**](solutions/FRL-844/v1/) · Two correlations suffice to certify the value.
 
 When correlation stays nonnegative, optimizing against the two endpoints with an efficient tie rule suffices. When the interval crosses zero, one active correlation can lie inside it. The manuscript constructs the minimax policy in both cases.
@@ -51,6 +45,12 @@ Yes. A planner satisfying only the average-gain condition can incur linear regre
 The fractional and integer cover costs can agree and grow while the cubed regret coefficient divided by that cost tends to zero. The paper gives sharp worst-case rates at each integer cover value and bounds the possible long-run coefficients. The rate for each individual graph remains open.
 
 [One-pager](solutions/FRL-609/v1/summary.md) · [Paper](solutions/FRL-609/v1/manuscript.md) · [Lean](solutions/FRL-609/v1/lean/Solution.lean) · [Prior work](solutions/FRL-609/v1/review/literature.md)
+
+[**FRL-597 · What is the exact minimax exponent of sequential binary calibration?**](solutions/FRL-597/v2/) · The exact calibration exponent is strictly above 0.580275433.
+
+Two filters of the visible walk yield a lower bound of 0.580275433 for exact binary calibration. The previous submission gives the upper bound 125/206. Compressed records give an algorithm for approximating the exponent. Its exact value and relation to 3/5 remain open.
+
+[One-pager](solutions/FRL-597/v2/summary.md) · [Paper](solutions/FRL-597/v2/manuscript.md) · [Lean](solutions/FRL-597/v2/lean/Solution.lean) · [Prior work](solutions/FRL-597/v2/review/literature.md)
 
 ## Published elsewhere
 
@@ -668,7 +668,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 |FRL-594|[Can REINFORCE with an exploration bonus learn from episode totals in polynomially many episodes?](questions/FRL-594/v1/)|Learning theory|[Lean submission](solutions/FRL-594/v1/)|
 |FRL-595|[Can an online linear off-policy TD method achieve bounded approximation error with finite variance?](questions/FRL-595/v1/)|Optimization|[Lean submission](solutions/FRL-595/v1/)|
 |FRL-596|[Does every finite three-player stochastic game with two non-absorbing states admit a uniform equilibrium?](questions/FRL-596/v1/)|Planning|[Lean submission](solutions/FRL-596/v1/)|
-|FRL-597|[What is the exact minimax exponent of sequential binary calibration?](questions/FRL-597/v1/)|Learning theory|[Lean submission](solutions/FRL-597/v1/)|
+|FRL-597|[What is the exact minimax exponent of sequential binary calibration?](questions/FRL-597/v1/)|Learning theory|[Lean submission](solutions/FRL-597/v2/)|
 |FRL-598|[Is there a strongly polynomial-time algorithm for discounted MDPs with a variable discount factor?](questions/FRL-598/v1/)|Optimization|[Lean submission](solutions/FRL-598/v1/)|
 |FRL-599|[Can two-player zero-sum mean-payoff games and tropical linear feasibility be solved in polynomial time?](questions/FRL-599/v1/)|Planning|[Lean submission](solutions/FRL-599/v1/)|
 |FRL-600|[Is the worst-case expected iteration count of Mansour–Singh randomized policy iteration polynomial on binary-action MDPs?](questions/FRL-600/v1/)|Optimization|[Lean submission](solutions/FRL-600/v1/)|
