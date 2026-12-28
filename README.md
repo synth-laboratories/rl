@@ -4,7 +4,7 @@
 
 Edition 2026.37 · Reviewed 28 Dec 2026
 
-The 860 questions come from the reinforcement learning literature. **674** have no listed answer, **175** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 860 questions come from the reinforcement learning literature. **673** have no listed answer, **176** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -15,12 +15,6 @@ These submissions include partial results and answers under explicit assumptions
 [All submissions, summaries and proof links](solutions/)
 
 ### Recent submissions
-
-[**FRL-803 · What is the exact parallel-versus-sequential test-time compute frontier for bounded-depth Transformers and sequential reward-filtered inference?**](solutions/FRL-803/v1/) · No. A growing trace can beat proportionally many vertex queries. The best way to spend a sampling budget depends on feedback.
-
-No. A bounded-depth decoder can recover graph connectivity on a family where neighborhood queries stay at chance. For reward-guided sampling, the exact finite game compares which answer sets a policy can reach. In one mixture, the number of rounds needed to match sequential feedback changes from logarithmic to linear.
-
-[One-pager](solutions/FRL-803/v1/summary.md) · [Paper](solutions/FRL-803/v1/manuscript.md) · [Lean](solutions/FRL-803/v1/lean/Solution.lean) · [Prior work](solutions/FRL-803/v1/review/literature.md)
 
 [**FRL-842 · How hard is it to certify a reward model’s training distribution?**](solutions/FRL-842/v1/) · An exact list can be exponentially long.
 
@@ -51,6 +45,12 @@ Yes. The learner can return one candidate even when the expert lies outside the 
 Yes. A planner satisfying only the average-gain condition can incur linear regret even with immediate feedback. Under statewise extended value iteration with confidence input 1/T, the worst-case expected regret has order √(T log T) for fixed parameters and at least two actions.
 
 [One-pager](solutions/FRL-860/v1/summary.md) · [Paper](solutions/FRL-860/v1/manuscript.md) · [Lean](solutions/FRL-860/v1/lean/Solution.lean) · [Prior work](solutions/FRL-860/v1/review/literature.md)
+
+[**FRL-609 · Does minimax regret for weakly observable feedback graphs depend on the fractional or integer weak domination number?**](solutions/FRL-609/v1/) · The proposed cover-gap lower bound fails even at equal cover costs.
+
+The fractional and integer cover costs can agree and grow while the cubed regret coefficient divided by that cost tends to zero. The paper gives sharp worst-case rates at each integer cover value and bounds the possible long-run coefficients. The rate for each individual graph remains open.
+
+[One-pager](solutions/FRL-609/v1/summary.md) · [Paper](solutions/FRL-609/v1/manuscript.md) · [Lean](solutions/FRL-609/v1/lean/Solution.lean) · [Prior work](solutions/FRL-609/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -680,7 +680,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 |FRL-606|[Can polynomial-time improper online logistic regression achieve O(d log(BT)) regret without exponential or linear B overhead?](questions/FRL-606/v1/)|Learning theory|Open question|
 |FRL-607|[What is the sharp action-count dependence in locally observable finite partial monitoring?](questions/FRL-607/v1/)|Exploration|[Lean submission](solutions/FRL-607/v1/)|
 |FRL-608|[What is the exact logarithmic factor in minimax regret for strongly observable undirected feedback graphs?](questions/FRL-608/v1/)|Exploration|[Lean submission](solutions/FRL-608/v1/)|
-|FRL-609|[Does minimax regret for weakly observable feedback graphs depend on the fractional or integer weak domination number?](questions/FRL-609/v1/)|Exploration|Open question|
+|FRL-609|[Does minimax regret for weakly observable feedback graphs depend on the fractional or integer weak domination number?](questions/FRL-609/v1/)|Exploration|[Lean submission](solutions/FRL-609/v1/)|
 |FRL-610|[Can the log\|M\| radius gap between upper and lower bounds in the Constrained Decision-Estimation Coefficient be eliminated?](questions/FRL-610/v1/)|Learning theory|Open question|
 |FRL-611|[Does two-step feature-primed least squares achieve O(k log d) online regret for k-sparse linear regression?](questions/FRL-611/v1/)|Learning theory|Conjecture|
 |FRL-612|[What is the exact minimax regret of linear contextual bandits under joint differential privacy?](questions/FRL-612/v1/)|Exploration|Open question|

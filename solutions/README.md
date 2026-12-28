@@ -1059,3 +1059,9 @@ Yes. The learner can return one candidate even when the expert lies outside the 
 Yes. A planner satisfying only the average-gain condition can incur linear regret even with immediate feedback. Under statewise extended value iteration with confidence input 1/T, the worst-case expected regret has order √(T log T) for fixed parameters and at least two actions.
 
 [One-pager](FRL-860/v1/summary.md) · [Paper](FRL-860/v1/manuscript.md) · [Lean](FRL-860/v1/lean/Solution.lean) · [Prior work](FRL-860/v1/review/literature.md)
+
+[**FRL-609 · Does minimax regret for weakly observable feedback graphs depend on the fractional or integer weak domination number?**](FRL-609/v1/) · The proposed cover-gap lower bound fails even at equal cover costs.
+
+The fractional and integer cover costs can agree and grow while the cubed regret coefficient divided by that cost tends to zero. The paper gives sharp worst-case rates at each integer cover value and bounds the possible long-run coefficients. The rate for each individual graph remains open.
+
+[One-pager](FRL-609/v1/summary.md) · [Paper](FRL-609/v1/manuscript.md) · [Lean](FRL-609/v1/lean/Solution.lean) · [Prior work](FRL-609/v1/review/literature.md)

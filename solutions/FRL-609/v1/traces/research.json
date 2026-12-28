@@ -1,0 +1,71 @@
+{
+  "articles": {
+    "exercise.md": "4c26273c0af9e3fae4f8527b84ee5705e4a451f5bc1cfb695329c5b2b388e811",
+    "manuscript.md": "342e6487d0e84e086af810ce70a870bc614bdea4f5bcac53be1187c4d0a287c0",
+    "review/literature.md": "6b5a47bbda425c908dadd24727c0bb36abf61301204a4a340aaff6d160dcfe44",
+    "review/scope.md": "2d291d979cfb565e6914a2b98e0c5a7dbdece61c3682cbcf5417061ac2fbe7a6",
+    "summary.md": "743fb5ec96d7293608ada1193beb6f2465166695ec02be78289ea74f85b5aa61"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "alonfeedback",
+      "sha256": "4f90145da5a3cde2ed0c26da2744e140e7270d6dbdb28eb1bfc082647428721a"
+    },
+    {
+      "paper": "chenweakfeedback",
+      "sha256": "9b15e271ba3e607629e431bcdc499fcd5c0788491a2e6fa16f273e0a5316816f"
+    }
+  ],
+  "coverage": "Model-generated research. The finite proof constructs a policy and a family refuting the cover-gap formula. It also gives universal finite-horizon bounds, lower bounds for overlapping groups and distinct observation patterns, and the observation design identity. The extremal constructions and double-logarithmic comparison for individual graphs are derived in the paper. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "dc6a3bb602cf1b561fcdc020a0bd81febff3dfb3e993c6b8c33eb3f56c1b8436",
+      "source_sha256": "9cc421a396ac6b8195193f69bd83ee1bce26f81ea937b78d2bca2e46d95706c0"
+    },
+    "inputs": [
+      "9cc421a396ac6b8195193f69bd83ee1bce26f81ea937b78d2bca2e46d95706c0"
+    ],
+    "released_source_sha256": "9cc421a396ac6b8195193f69bd83ee1bce26f81ea937b78d2bca2e46d95706c0"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.3 Astra"
+  },
+  "problem": "FRL-609",
+  "question_source_pdf_sha256": "9b15e271ba3e607629e431bcdc499fcd5c0788491a2e6fa16f273e0a5316816f",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The gap in Chen, Huang, Li and Zhang's Theorem 3 concerns packing. The example refutes the formula in the question while preserving that earlier result. The reviews checked the loss model, both integer optima, adaptive requests and the simultaneous likelihood cutoff. The paper leaves the constant-factor comparison for each graph open."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 191 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}
