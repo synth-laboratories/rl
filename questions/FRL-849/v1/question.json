@@ -1,0 +1,96 @@
+{
+  "edition": "2026.37",
+  "posed": "2025-07-15",
+  "question": {
+    "boundary": "One-step Borda duels omit pair-controlled transitions. Standard simultaneous stochastic and adversarial MDP results observe scalar costs. The unknown-transition overhead and policy-update questions impose different targets.",
+    "id": "FRL-849",
+    "lead": "The adversarial guarantee has the optimal episode exponent with known transitions. The authors ask for stochastic results and a single algorithm that can adapt to both regimes.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>𝔼</mi><mo>[</mo><msubsup><mi>R</mi><mi>T</mi><mi>adv</mi></msubsup><mo>]</mo><mo>≤</mo><mover><mi>O</mi><mo>~</mo></mover><mo>(</mo><mi>min</mi><mo>{</mo><mi>H</mi><mi>T</mi><mo>,</mo><msup><mrow><mo>(</mo><msup><mi>H</mi><mn>3</mn></msup><mi>S</mi><mi>K</mi><mo>)</mo></mrow><mfrac><mn>1</mn><mn>3</mn></mfrac></msup><msup><mi>T</mi><mfrac><mn>2</mn><mn>3</mn></mfrac></msup><mo>}</mo><mo>)</mo><mo>,</mo><mi>𝔼</mi><mo>[</mo><msubsup><mi>R</mi><mi>T</mi><mi>stoch</mi></msubsup><mo>]</mo><mo>≤</mo><mi>O</mi><mo>(</mo><mi>poly</mi><mo>(</mo><mi>H</mi><mo>,</mo><mi>S</mi><mo>,</mo><mi>K</mi><mo>,</mo><msup><mi>Δ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>)</mo><msup><mi>log</mi><mi>c</mi></msup><mo>(</mo><mi>e</mi><mi>T</mi><mo>)</mo><mo>)</mo></mrow><annotation encoding=\"application/x-tex\">\\mathbb E[R_T^{\\rm adv}]\\le\\widetilde O(\\min\\{HT,(H^3SK)^{1/3}T^{2/3}\\}),\\qquad \\mathbb E[R_T^{\\rm stoch}]\\le O(\\operatorname{poly}(H,S,K,\\Delta^{-1})\\log^c(eT))</annotation></semantics></math>",
+    "meaning": "Does one algorithm achieve both displayed bounds, for adversarial and stochastic sequences respectively, without being told the regime or Δ? The choice of known transitions, a fixed preference kernel and the gap-dependent polylogarithmic target specifies a first test of the author direction. The exponent c is universal. The source does not specify a gap exponent.",
+    "page": 11,
+    "paper": "statewiseduels",
+    "progress": [
+      {
+        "id": "FRL-849-E1",
+        "note": "Occupancy optimization attains the main adversarial rate, with a matching lower bound up to logarithms in the stated parameter range.",
+        "page": 7,
+        "paper": "statewiseduels",
+        "where": "Section 4.2, Theorem 1, PDF p. 7, and Section 6, Theorem 3, PDF p. 10"
+      },
+      {
+        "id": "FRL-849-E2",
+        "note": "Gives simultaneous gap-dependent stochastic and sublinear adversarial bounds for a Borda objective in multi-dueling bandits with no transition process.",
+        "page": 9,
+        "paper": "multiduelbobw",
+        "where": "Section 5.3, Theorems 5.3–5.4, pp. 9–10"
+      },
+      {
+        "id": "FRL-849-E3",
+        "note": "Gives simultaneous stochastic and adversarial guarantees for finite-horizon tabular MDPs under scalar loss feedback.",
+        "page": 2,
+        "paper": "dannbobwpo",
+        "where": "Sections 2–4, feedback model and policy-optimization bounds"
+      }
+    ],
+    "related": [
+      "FRL-169",
+      "FRL-229",
+      "FRL-629",
+      "FRL-837"
+    ],
+    "revision": 1,
+    "setup": "Use the known-transition version of a layered tabular episodic MDP with S states, K arms and H steps. The learner selects an ordered pair at each visited state, including self-pairs. The pair controls the transition. It observes the next state and one binary comparison, with no numerical loss. Loss is minus the mean of the chosen arms’ shifted Borda scores. Regret over T episodes compares to the best fixed pair policy in hindsight. In the stochastic case the preference kernel is fixed across episodes. Let Δ be the least positive optimal cost-to-go gap Q*(s,a)−V*(s) over reachable states and pairs in the fixed model, on instances with a positive gap.",
+    "status": "Open question",
+    "tex": "\\mathbb E[R_T^{\\rm adv}]\\le\\widetilde O(\\min\\{HT,(H^3SK)^{1/3}T^{2/3}\\}),\\qquad \\mathbb E[R_T^{\\rm stoch}]\\le O(\\operatorname{poly}(H,S,K,\\Delta^{-1})\\log^c(eT))",
+    "title": "Can one learner adapt to both stable and adversarial action preferences?",
+    "topic": "Learning theory",
+    "where": "Section 7, third direction, PDF and printed p. 11. known-transition benchmark in Theorem 1",
+    "year": 2025
+  },
+  "source_versions": {
+    "dannbobwpo": "2023-02-18",
+    "multiduelbobw": "2026-03-20",
+    "statewiseduels": "2026-10-23"
+  },
+  "sources": {
+    "dannbobwpo": {
+      "authors": [
+        "Christoph Dann",
+        "Chen-Yu Wei",
+        "Julian Zimmert"
+      ],
+      "edition": "ICML 2023 · arXiv 2302.09408v1",
+      "pages": 47,
+      "sha256": "bbde2de42619ebf27fb203301a6e3b6ec5a31f60fc8d77c0326abe51c7fb2166",
+      "title": "Best of Both Worlds Policy Optimization",
+      "url": "https://arxiv.org/pdf/2302.09408v1",
+      "year": 2023
+    },
+    "multiduelbobw": {
+      "authors": [
+        "S Akash",
+        "Pratik Gajane",
+        "Jawar Singh"
+      ],
+      "edition": "RLC 2026 · arXiv 2603.18972v2",
+      "pages": 28,
+      "sha256": "f9cdad77d810d235c811988faeda7964e924f2df5b70ec9498779de809a43972",
+      "title": "Best-of-Both-Worlds Multi-Dueling Bandits: Unified Algorithms for Stochastic and Adversarial Preferences under Condorcet and Borda Objectives",
+      "url": "https://arxiv.org/pdf/2603.18972v2",
+      "year": 2026
+    },
+    "statewiseduels": {
+      "authors": [
+        "Taira Tsuchiya",
+        "Shinji Ito",
+        "Haipeng Luo"
+      ],
+      "edition": "arXiv 2507.11706v2",
+      "pages": 58,
+      "sha256": "563fda2ad8db131a73084923f712bc2276328f4b1da0809ca51da1c078b1845d",
+      "title": "From Dueling Bandits to Episodic MDPs: Learning with Adversarial Preference Feedback",
+      "url": "https://arxiv.org/pdf/2507.11706v2",
+      "year": 2026
+    }
+  }
+}

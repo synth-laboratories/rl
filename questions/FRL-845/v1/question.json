@@ -1,0 +1,118 @@
+{
+  "edition": "2026.37",
+  "posed": "2025-02-28",
+  "question": {
+    "boundary": "Section 4.3.1 proposes approximate belief covering and asks how training observation distributions affect policy regret. The fixed design, pairwise logistic labels, common Euclidean coefficient ball, two uniform approximation tolerances and matching minimax criterion are editorial specifications. Results for exact choice probabilities or evaluation of a given policy leave this question open.",
+    "id": "FRL-845",
+    "lead": "A human evaluator judges observations, while the learner must choose a policy based on full trajectories. Both representations may be approximate. How many comparisons suffice to choose a policy with small regret?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mo>sup</mo><mrow><mo>(</mo><mi>G</mi><mo>,</mo><mi>s</mi><mo>)</mo><mspace width=\"0.3em\"/><mtext>compatible</mtext></mrow></msub><mi>Pr</mi><mo>(</mo><msub><mo>sup</mo><mrow><mi>π</mi><mo>∈</mo><mi>Π</mi></mrow></msub><msub><mi>J</mi><mi>G</mi></msub><mo>(</mo><mi>π</mi><mo>)</mo><mo>−</mo><msub><mi>J</mi><mi>G</mi></msub><mo>(</mo><mover accent=\"true\"><mi>π</mi><mo>^</mo></mover><mo>)</mo><mo>&gt;</mo><mi>ε</mi><mo>)</mo><mo>≤</mo><mi>δ</mi></mrow><annotation encoding=\"application/x-tex\">\\sup_{(G,s)\\ \\mathrm{compatible}}\\Pr\\!\\left(\\sup_{\\pi\\in\\Pi}J_G(\\pi)-J_G(\\widehat{\\pi})&gt;\\varepsilon\\right)\\le\\delta</annotation></semantics></math>",
+    "meaning": "Characterize, up to constants or logarithms, the least number of labels required for the displayed guarantee, with infinity allowed. Establish how the accuracy floor and statistical cost depend on the actual design and the attainable trajectory laws, including designs whose feature differences do not span the coefficient space. Computation is unrestricted.",
+    "page": 31,
+    "paper": "langforrebelief",
+    "progress": [
+      {
+        "id": "FRL-845-E1",
+        "note": "Exact covering matches the two feature representations with the same reward object. For a complete balanced cover, exact choice probabilities recover trajectory returns up to an additive constant.",
+        "page": 46,
+        "paper": "langforrebelief",
+        "where": "Definition 3.1 and Theorem 3.2, pp. 18–19; Appendix B, Theorem B.8, p. 46"
+      },
+      {
+        "id": "FRL-845-E2",
+        "note": "With injectivity on the Markov-return subspace and exact scores, a small additive perturbation of a specified belief matrix gives controlled error in the inferred returns.",
+        "page": 12,
+        "paper": "langbeliefdeception",
+        "where": "Theorem 5.4, PDF and printed p. 12"
+      },
+      {
+        "id": "FRL-845-E3",
+        "note": "Bounds regularized covariance-norm estimation error from perturbed logistic belief features and gives a value perturbation bound stated for the data-generating policy.",
+        "page": 13,
+        "paper": "zolnouricaycibelief",
+        "where": "Theorem 6.9, pp. 13–14; Corollary G.5, p. 59"
+      },
+      {
+        "id": "FRL-845-E4",
+        "note": "Gives fixed-design confidence bounds and adaptive transductive pure exploration with distinct measurement and decision sets for the correctly specified logistic model.",
+        "page": 5,
+        "paper": "junlogisticdesign",
+        "where": "Sections 2–3; Section 3.1 and Theorem 2, pp. 4–5"
+      }
+    ],
+    "related": [
+      "FRL-511",
+      "FRL-591",
+      "FRL-758"
+    ],
+    "revision": 1,
+    "setup": "Fix a known finite-horizon MDP and initial law, the set Ξ of feasible full state-action trajectories, a finite observation set O, and the class Π of stationary randomized state policies. An unknown bounded true return G assigns a value to each trajectory, and J_G(π) is its expectation for policy π. The learner knows bounded maps x: Ξ → ℝᵈ and b: O → ℝᵈ, a radius R, a design D on ordered observation pairs, and nonnegative tolerances η_ret and η_obs. Its only reward data consist of n independent pairs (o,o′) drawn from D, with a conditionally independent Bernoulli label per pair of mean σ(s(o)−s(o′)), where σ is the known logistic link and s is an unknown evaluator score. A pair (G,s) is compatible if some single w of Euclidean norm at most R satisfies |G(ξ)−x(ξ)ᵀw| ≤ η_ret for every feasible trajectory and |s(o)−s(o′)−(b(o)−b(o′))ᵀw| ≤ η_obs for every pair in the support of D. Absolute score offsets carry no information. The output is a policy in Π and receives no numeric rewards in deployment.",
+    "status": "Open question",
+    "tex": "\\sup_{(G,s)\\ \\mathrm{compatible}}\\Pr\\!\\left(\\sup_{\\pi\\in\\Pi}J_G(\\pi)-J_G(\\widehat{\\pi})>\\varepsilon\\right)\\le\\delta",
+    "title": "When are an evaluator’s partial observations enough to learn a good policy?",
+    "topic": "Learning theory",
+    "where": "Section 4.3.1, Theory extensions, PDF and printed p. 31",
+    "year": 2025
+  },
+  "source_versions": {
+    "junlogisticdesign": "2021-07",
+    "langbeliefdeception": "2024-11-17",
+    "langforrebelief": "2025-10-20",
+    "zolnouricaycibelief": "2026-11-08"
+  },
+  "sources": {
+    "junlogisticdesign": {
+      "authors": [
+        "Kwang-Sung Jun",
+        "Lalit Jain",
+        "Blake Mason",
+        "Houssam Nassif"
+      ],
+      "edition": "ICML 2021 · PMLR 139",
+      "pages": 10,
+      "sha256": "7e59cd0fe8d0781d124cb285e1f21a23b1dadfc77c6c01ab96ac25bccc7bdea8",
+      "title": "Improved Confidence Bounds for the Linear Logistic Model and Applications to Bandits",
+      "url": "https://proceedings.mlr.press/v139/jun21a/jun21a.pdf",
+      "year": 2021
+    },
+    "langbeliefdeception": {
+      "authors": [
+        "Leon Lang",
+        "Davis Foote",
+        "Stuart Russell",
+        "Anca Dragan",
+        "Erik Jenner",
+        "Scott Emmons"
+      ],
+      "edition": "NeurIPS 2024 · arXiv 2402.17747v5",
+      "pages": 61,
+      "sha256": "f69d39fd013e6a741746f12d5733743479a2256c1ee72e9e68518d34e499ed12",
+      "title": "When Your AIs Deceive You: Challenges of Partial Observability in Reinforcement Learning from Human Feedback",
+      "url": "https://arxiv.org/pdf/2402.17747v5",
+      "year": 2024
+    },
+    "langforrebelief": {
+      "authors": [
+        "Leon Lang",
+        "Patrick Forré"
+      ],
+      "edition": "TMLR August 2025 · arXiv 2502.21262v2",
+      "pages": 56,
+      "sha256": "d3e72d299b062e570c6fc638b79a6b4b6dc7c5bd73144d5456129b2572bc54b8",
+      "title": "Modeling Human Beliefs about AI Behavior for Scalable Oversight",
+      "url": "https://arxiv.org/pdf/2502.21262v2",
+      "year": 2025
+    },
+    "zolnouricaycibelief": {
+      "authors": [
+        "Reza Zolnouri",
+        "Semih Cayci"
+      ],
+      "edition": "arXiv 2606.30271v2",
+      "pages": 64,
+      "sha256": "cf7502208216dbfdc303a006574e014645408642c2eeef152b22661c3d0b6f1d",
+      "title": "Preference-Based Reward Learning under Partial Observability with Inexact Dynamics",
+      "url": "https://arxiv.org/pdf/2606.30271v2",
+      "year": 2026
+    }
+  }
+}

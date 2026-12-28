@@ -1,0 +1,89 @@
+{
+  "edition": "2026.37",
+  "posed": "2026-05-09",
+  "question": {
+    "boundary": "The source proves this order for expert handoff and a variance-independent order for symmetric stopped regret. The single-step lower bound applies to labeled data and constant expert variance. A standalone lower bound for the unlabeled target sample is a separate question.",
+    "id": "FRL-852",
+    "lead": "When a learner may stop partway through an episode, an expert with low full-episode variance might still have variable costs before stopping. The authors ask whether that full-episode variance can nevertheless improve the stopped-regret bound.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>max</mi><mo>{</mo><msub><mi>α</mi><mi>M</mi></msub><mo>(</mo><mover><mi>π</mi><mo>^</mo></mover><mo>,</mo><mi>τ</mi><mo>)</mo><mo>,</mo><mfrac><mrow><msub><mi>Regret</mi><mi>N</mi></msub><mo>(</mo><mover><mi>π</mi><mo>^</mo></mover><mo>,</mo><mi>τ</mi><mo>;</mo><mi>c</mi><mo>)</mo></mrow><msub><mi>C</mi><mi>max</mi></msub></mfrac><mo>}</mo><mo>≤</mo><mi>K</mi><mo>[</mo><msup><mrow><mo>(</mo><mfrac><mrow><mover><mi>v</mi><mo>¯</mo></mover><msub><mi>L</mi><mi>δ</mi></msub></mrow><mi>m</mi></mfrac><mo>)</mo></mrow><mfrac><mn>1</mn><mn>4</mn></mfrac></msup><mo>+</mo><msup><mrow><mo>(</mo><mfrac><mrow><msub><mi>L</mi><mi>δ</mi></msub><mi>log</mi><mo>(</mo><mi>e</mi><mi>m</mi><mo>)</mo></mrow><mi>m</mi></mfrac><mo>)</mo></mrow><mfrac><mn>1</mn><mn>3</mn></mfrac></msup><mo>+</mo><msqrt><mfrac><msub><mi>L</mi><mi>δ</mi></msub><mi>n</mi></mfrac></msqrt><mo>]</mo></mrow><annotation encoding=\"application/x-tex\">\\max\\!\\left\\{\\alpha_M(\\widehat\\pi,\\tau),\\frac{\\operatorname{Regret}_N(\\widehat\\pi,\\tau;c)}{C_{\\max}}\\right\\}\\leq K\\left[\\left(\\frac{\\bar v L_\\delta}{m}\\right)^{1/4}+\\left(\\frac{L_\\delta\\log(em)}{m}\\right)^{1/3}+\\sqrt{\\frac{L_\\delta}{n}}\\right]</annotation></semantics></math>",
+    "meaning": "Is there a proper selective learner and a universal constant K such that the bound holds with probability at least 1−δ over the two samples and the learner’s randomness for every admissible instance? Let Lδ be ceil(log₂(4/δ)) times (log |Π| + log(8/δ)). Allow a supplied upper bound v̄ in [0,1] on the normalized full-horizon expert variance, meaning the sum over target expert steps of the expected squared difference between its value and action value for the original cost, divided by Cmax². The exact order of Corollary 3 and the supplied upper bound specify an editorial test of the authors’ question.",
+    "page": 8,
+    "paper": "goelstopped",
+    "progress": [
+      {
+        "id": "FRL-852-E1",
+        "note": "SeqRejectron bounds both training abstention and normalized symmetric stopped regret by a variance-independent labeled-sample term of order m⁻¹⁄⁴ and an unlabeled-sample term of order n⁻¹⁄², with class and confidence factors.",
+        "page": 7,
+        "paper": "goelstopped",
+        "where": "Section 4, Theorem 2 and Corollary 2, PDF p. 7"
+      },
+      {
+        "id": "FRL-852-E2",
+        "note": "The variance-sensitive comparison rate holds when the expert continues from the learner’s stopping point and regret is evaluated on the full episode.",
+        "page": 8,
+        "paper": "goelstopped",
+        "where": "Section 4.1, Definition 4, Lemma 2 and Corollary 3, PDF pp. 7–8"
+      },
+      {
+        "id": "FRL-852-E3",
+        "note": "In an H = 1 family with known state distributions and constant expert variance, proper learners need order log |Π| times inverse accuracy cubed labeled observations for the expected criterion. The construction applies to both regret metrics.",
+        "page": 29,
+        "paper": "goelstopped",
+        "where": "Appendix C.6, Theorem 4, PDF pp. 29–30"
+      },
+      {
+        "id": "FRL-852-E4",
+        "note": "Gives a variance-sensitive regret decomposition in terms of Hellinger distance between full-episode trajectory laws. The choice of cost-to-go includes the original continuation.",
+        "page": 10,
+        "paper": "recover",
+        "where": "Section 3, equation (10), Theorem 3.1 and Corollary 3.1, PDF p. 10"
+      }
+    ],
+    "related": [
+      "FRL-163",
+      "FRL-644",
+      "FRL-712",
+      "FRL-851"
+    ],
+    "revision": 1,
+    "setup": "Use two finite-horizon MDPs M and N that share countable states and actions, stage costs in [0,1], horizon H and a known bound Cmax ≥ 1 on cumulative cost. The initial laws and transition kernels can differ arbitrarily. The same possibly stochastic and time-dependent Markov expert belongs to a known finite class Π. The learner receives m independent expert state-action trajectories under M and n independent expert state-only trajectories under N. It has no dynamics model, cost labels, deployment samples beyond that batch or expert-action queries. It outputs a base policy from Π and a rule τ that decides whether to stop after observing the present state and past state-action history. Let αM be the probability the rule stops by H under the learned policy in M. The target stopped regret is the learned policy’s expected cost before τ in N minus the expert’s expected cost before τ in N. Evaluate the same rule on each policy’s own trajectory.",
+    "status": "Open question",
+    "tex": "\\max\\!\\left\\{\\alpha_M(\\widehat\\pi,\\tau),\\frac{\\operatorname{Regret}_N(\\widehat\\pi,\\tau;c)}{C_{\\max}}\\right\\}\\leq K\\left[\\left(\\frac{\\bar v L_\\delta}{m}\\right)^{1/4}+\\left(\\frac{L_\\delta\\log(em)}{m}\\right)^{1/3}+\\sqrt{\\frac{L_\\delta}{n}}\\right]",
+    "title": "Can expert variance control regret when imitation stops early?",
+    "topic": "Imitation learning",
+    "where": "Section 4.1, paragraph after Corollary 3, p. 8",
+    "year": 2026
+  },
+  "source_versions": {
+    "goelstopped": "2026-11-30",
+    "recover": "2024-11-30"
+  },
+  "sources": {
+    "goelstopped": {
+      "authors": [
+        "Surbhi Goel",
+        "Jonathan Pei",
+        "James Wang"
+      ],
+      "edition": "NeurIPS 2026 · arXiv 2605.09183v3",
+      "pages": 35,
+      "sha256": "bc186a365e83f4c07c167ae2e4d143b0e65cd123a83c44b0c0978a04beefb3e5",
+      "title": "Learning When to Stop: Selective Imitation Learning Under Arbitrary Dynamics Shift",
+      "url": "https://arxiv.org/pdf/2605.09183v3",
+      "year": 2026
+    },
+    "recover": {
+      "authors": [
+        "Dylan J. Foster",
+        "Adam Block",
+        "Dipendra Misra"
+      ],
+      "edition": "arXiv 2407.15007v2",
+      "pages": 64,
+      "sha256": "ec9523a26118468fbd31b74ae0f8c6ca5670c454d7e97d8595b65ca1aee20089",
+      "title": "Is Behavior Cloning All You Need? Understanding Horizon in Imitation Learning",
+      "url": "https://arxiv.org/pdf/2407.15007v2",
+      "year": 2024
+    }
+  }
+}

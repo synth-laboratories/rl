@@ -1,0 +1,94 @@
+{
+  "edition": "2026.37",
+  "posed": "2024-03-12",
+  "question": {
+    "boundary": "The contextual query lower bound addresses the T exponent. Linear special cases and one-step bandits with feedback on every duel leave the class-general simultaneous upper bound open.",
+    "id": "FRL-848",
+    "lead": "Preference-based Thompson sampling gives two bounds on the query budget. One gives a better dependence on the number of rounds, and the other uses a smaller notion of eluder dimension. The authors ask whether these gains can be combined.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>BayesRegret</mi><mi>T</mi></msub><mo>=</mo><mover><mi>O</mi><mo>~</mo></mover><mo>(</mo><msup><mi>T</mi><mrow><mn>1</mn><mo>−</mo><mi>β</mi></mrow></msup><mo>)</mo><mo>,</mo><msub><mi>BayesQueries</mi><mi>T</mi></msub><mo>=</mo><mover><mi>O</mi><mo>~</mo></mover><mo>(</mo><msup><mi>T</mi><mrow><mn>2</mn><mi>β</mi></mrow></msup><msub><mi>dim</mi><mn>1</mn></msub><mo>(</mo><mover><mi>ℛ</mi><mo>~</mo></mover><mo>,</mo><mfrac><mi>ε</mi><mn>2</mn></mfrac><mo>)</mo><mo>)</mo><mo>,</mo><mi>ε</mi><mo>=</mo><msup><mi>T</mi><mrow><mo>−</mo><mi>β</mi></mrow></msup><mo>,</mo><mn>0</mn><mo>&lt;</mo><mi>β</mi><mo>&lt;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">\\operatorname{BayesRegret}_T=\\widetilde O(T^{1-\\beta}),\\qquad \\operatorname{BayesQueries}_T=\\widetilde O\\!\\left(T^{2\\beta}\\dim_1(\\widetilde{\\mathcal R},\\varepsilon/2)\\right),\\qquad \\varepsilon=T^{-\\beta},\\quad 0&lt;\\beta&lt;1/2</annotation></semantics></math>",
+    "meaning": "For each interior trade-off β strictly between 0 and 1/2, can one algorithm attain both bounds under the same priors, oracle and comparator? BayesRegret sums both policies’ expected value shortfalls. BayesQueries counts purchased judgments in expectation. The display singles out T and the eluder factors as in the source discussion. Retain the other regret terms from Theorem 5.4 and allow the source link and bracketing factors. The interior range and allowing algorithms beyond PbTS are editorial choices.",
+    "page": 9,
+    "paper": "wusunprefrandom",
+    "progress": [
+      {
+        "id": "FRL-848-E1",
+        "note": "The episodic result gives the better of T^(β+1/2) with ℓ₁ dimension and T^(2β) with ℓ₂ dimension, after suppressing the other factors. The contextual lower bound identifies the T exponent alone.",
+        "page": 9,
+        "paper": "wusunprefrandom",
+        "where": "Theorem 5.4 and subsequent discussion; Theorem 4.3 supplies the contextual lower bound"
+      },
+      {
+        "id": "FRL-848-E2",
+        "note": "For linear trajectory rewards, a design method preserves a high-probability regret bound and selects comparisons in batches. Its theorem does not establish the general ℓ₁ query bound.",
+        "page": 8,
+        "paper": "randomizedpreference",
+        "where": "Section 4.2, Theorem 4.1 and ensuing query discussion"
+      },
+      {
+        "id": "FRL-848-E3",
+        "note": "GINOP obtains first-order regret with a logistic-specific complexity in a one-step bandit model. It receives a comparison in each round.",
+        "page": 6,
+        "paper": "localeluderprefbandits",
+        "where": "Section 5, Theorem 5.1"
+      }
+    ],
+    "related": [
+      "FRL-119",
+      "FRL-467",
+      "FRL-558"
+    ],
+    "revision": 1,
+    "setup": "Use the finite-horizon Bayesian MDP of Section 5. Unknown dynamics and a bounded additive reward are drawn from known priors supported on the source classes. In each round the learner rolls out two policies from the fixed start, observes both trajectories and may then buy one comparison from the known regular link applied to their latent reward difference. The transition data are available even without a query. Let ℛ̃ be the class of trajectory-pair reward differences, and use the ℓ₁ eluder dimension of Definitions 5.1–5.2.",
+    "status": "Open question",
+    "tex": "\\operatorname{BayesRegret}_T=\\widetilde O(T^{1-\\beta}),\\qquad \\operatorname{BayesQueries}_T=\\widetilde O\\!\\left(T^{2\\beta}\\dim_1(\\widetilde{\\mathcal R},\\varepsilon/2)\\right),\\qquad \\varepsilon=T^{-\\beta},\\quad 0<\\beta<1/2",
+    "title": "Can preference learning match both the best query exponent and the smaller dimension?",
+    "topic": "Learning theory",
+    "where": "Section 5.2, discussion following Theorem 5.4, PDF and printed p. 9",
+    "year": 2024
+  },
+  "source_versions": {
+    "localeluderprefbandits": "2026-09-30",
+    "randomizedpreference": "2025-12",
+    "wusunprefrandom": "2024-03-12"
+  },
+  "sources": {
+    "localeluderprefbandits": {
+      "authors": [
+        "Ahmed Ben Yahmed",
+        "Marc Abeille",
+        "Clément Calauzènes"
+      ],
+      "edition": "NeurIPS 2026 · arXiv 2609.39351v1",
+      "pages": 34,
+      "sha256": "4091e706508159c38d1980ae0859c0d68d58c2af7eec0ad432565ce8a3bf704c",
+      "title": "On the Complexity of Preference-Based Bandits",
+      "url": "https://arxiv.org/pdf/2609.39351v1",
+      "year": 2026
+    },
+    "randomizedpreference": {
+      "authors": [
+        "Andreas Schlaginhaufen",
+        "Reda Ouhamma",
+        "Maryam Kamgarpour"
+      ],
+      "edition": "NeurIPS 2025",
+      "pages": 38,
+      "sha256": "a3c934defb01ccc965a60377d2f659562de0755ccb6a4e18d66ad4ae3c8ce187",
+      "title": "Efficient Preference-Based Reinforcement Learning: Randomized Exploration Meets Experimental Design",
+      "url": "https://papers.neurips.cc/paper_files/paper/2025/file/11f3fe998aed32d771dd4a4a25d3dd57-Paper-Conference.pdf",
+      "year": 2025
+    },
+    "wusunprefrandom": {
+      "authors": [
+        "Runzhe Wu",
+        "Wen Sun"
+      ],
+      "edition": "arXiv 2310.14554v2 (ICLR 2024)",
+      "pages": 58,
+      "sha256": "06c94a6b8dae1731859f914bd6bbb875007da407d73123634e04b8d6f9167869",
+      "title": "Making RL with Preference-based Feedback Efficient via Randomization",
+      "url": "https://arxiv.org/pdf/2310.14554v2",
+      "year": 2024
+    }
+  }
+}

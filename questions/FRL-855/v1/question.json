@@ -1,0 +1,78 @@
+{
+  "edition": "2026.37",
+  "posed": "2026-09-06",
+  "question": {
+    "boundary": "Both inequalities concern the same μ_T. Separate output mixtures, exact global stability alone, and guarantees under further response regularity leave this test unresolved.",
+    "id": "FRL-855",
+    "lead": "Weighted and unweighted per-state Hedge give separate guarantees for local and global stability. The question is whether one empirical mixture can satisfy both rates.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mrow><msub><mi>Gap</mi><mi>loc</mi></msub><mo>(</mo><msub><mi>μ</mi><mi>T</mi></msub><mo>)</mo></mrow><mo>≲</mo><msup><mi>h</mi><mn>2</mn></msup><msqrt><mfrac><mrow><mi>S</mi><mo>ln</mo><mi>A</mi></mrow><mi>T</mi></mfrac></msqrt><mo>,</mo><mrow><msub><mi>Gap</mi><mi>glob</mi></msub><mo>(</mo><msub><mi>μ</mi><mi>T</mi></msub><mo>)</mo></mrow><mo>≲</mo><msup><mi>h</mi><mn>2</mn></msup><msqrt><mfrac><mrow><mo>ln</mo><mi>A</mi></mrow><mi>T</mi></mfrac></msqrt><mo>+</mo><mi>γ</mi><msub><mi>ε</mi><mi>P</mi></msub><msup><mi>h</mi><mn>3</mn></msup></mrow><annotation encoding=\"application/x-tex\">\\mathrm{Gap}_{\\mathrm{loc}}(\\mu_T)\\lesssim h^2\\sqrt{S\\ln A/T},\\qquad \\mathrm{Gap}_{\\mathrm{glob}}(\\mu_T)\\lesssim h^2\\sqrt{\\ln A/T}+\\gamma\\epsilon_P h^3</annotation></semantics></math>",
+    "meaning": "Prove that a single learner attains both displayed rates with universal constants for every admissible instance and deployment count, or give a lower bound that rules out such a guarantee. The test uses the pathwise rates of the two exact-feedback theorems. A lower bound in expectation also rules out the pathwise guarantee.",
+    "page": 13,
+    "paper": "mandalmixedperf",
+    "progress": [
+      {
+        "id": "FRL-855-E1",
+        "note": "Proves the two rates using different statewise Hedge updates.",
+        "page": 7,
+        "paper": "mandalmixedperf",
+        "where": "Theorem 1, p. 7, and Theorem 3, p. 9"
+      },
+      {
+        "id": "FRL-855-E2",
+        "note": "Exhibits local stability alongside a positive lower bound on every mixture's global gap on a survival chain.",
+        "page": 7,
+        "paper": "mandalmixedperf",
+        "where": "Lemmas 3–4, p. 7"
+      },
+      {
+        "id": "FRL-855-E3",
+        "note": "Derives mixture stability from online regret for performative prediction, where the frozen comparator is evaluated by a prediction loss.",
+        "page": 9,
+        "paper": "farinaperfstabupdate",
+        "where": "Theorem 3, Section 3.1, pp. 8–10"
+      }
+    ],
+    "related": [
+      "FRL-856",
+      "FRL-705",
+      "FRL-708"
+    ],
+    "revision": 1,
+    "setup": "Consider a finite discounted Markov decision process with S states, A actions, a fixed initial law, discount γ, and rewards in [0,1]. Each deployment draws a stationary randomized policy π. An arbitrary measurable response sets its reward and transition kernel. Every induced transition row lies within ℓ₁ distance ε_P of one common reference row. The comparator is a single stationary randomized policy evaluated in the response to π. The global gap uses its value improvement. The local gap uses its action advantage under the deployed policy's discounted state occupancy, scaled by h = 1/(1−γ). The learner gets the exact action values and discounted state occupancy of each deployed policy in its induced model. The response map and reference kernel are unknown. The learner may know the radius ε_P. Let μ_T be uniform over the T realized deployments, counted with multiplicity.",
+    "status": "Open question",
+    "tex": "\\mathrm{Gap}_{\\mathrm{loc}}(\\mu_T)\\lesssim h^2\\sqrt{S\\ln A/T},\\qquad \\mathrm{Gap}_{\\mathrm{glob}}(\\mu_T)\\lesssim h^2\\sqrt{\\ln A/T}+\\gamma\\epsilon_P h^3",
+    "title": "Can the same deployments achieve both stability guarantees?",
+    "topic": "Learning theory",
+    "where": "Section 7, item (i), p. 13",
+    "year": 2026
+  },
+  "source_versions": {
+    "farinaperfstabupdate": "2026-11-05",
+    "mandalmixedperf": "2026-09-06"
+  },
+  "sources": {
+    "farinaperfstabupdate": {
+      "authors": [
+        "Gabriele Farina",
+        "Juan Carlos Perdomo"
+      ],
+      "edition": "arXiv 2602.24207v3",
+      "pages": 21,
+      "sha256": "98f068deb41503bd07b262aa6ffa89b38d2b9aaf6f34b47ec8a453e4339c3a84",
+      "title": "The Stability of Online Algorithms in Performative Prediction",
+      "url": "https://arxiv.org/pdf/2602.24207v3",
+      "year": 2026
+    },
+    "mandalmixedperf": {
+      "authors": [
+        "Debmalya Mandal"
+      ],
+      "edition": "arXiv 2609.06467v1",
+      "pages": 33,
+      "sha256": "4297cd2ec61c75c0dc2d45ea2f0c33060bff7d58d2bba5951978f87d36bb61c6",
+      "title": "Local and Global Stability in Performative Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2609.06467v1",
+      "year": 2026
+    }
+  }
+}

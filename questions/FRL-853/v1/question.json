@@ -1,0 +1,83 @@
+{
+  "edition": "2026.37",
+  "posed": "2022-02-11",
+  "question": {
+    "boundary": "The source asks for time-subsampling conditions. A common deterministic mask, uniform completion at every missing stage and the full-data rate give a specific test. Changing the occupancy estimator, picking a favorable tied minimizer or exploiting the known dynamics to bypass the specified objective changes the test.",
+    "id": "FRL-853",
+    "lead": "Later observations can sometimes compensate for a missing early state and action. Which fixed observation schedules retain the full-data sample guarantee?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>𝔼</mi><mo>[</mo><msup><mi>V</mi><msup><mi>π</mi><mo>*</mo></msup></msup><mo>−</mo><msup><mi>V</mi><mover><mi>π</mi><mo>^</mo></mover></msup><mo>]</mo><mo>≤</mo><mi>ε</mi><mtext> if </mtext><mi>n</mi><mo>≥</mo><mfrac><mrow><msub><mi>C</mi><mi>B</mi></msub><mo>|</mo><mi>𝒮</mi><mo>|</mo></mrow><msup><mi>ε</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding=\"application/x-tex\">\\mathbb E[V^{\\pi^*}-V^{\\hat\\pi}]\\le\\varepsilon\\quad\\text{if}\\quad n\\ge C_B|\\mathcal S|/\\varepsilon^2</annotation></semantics></math>",
+    "meaning": "Characterize the mask families for which every exact minimizer has expected unnormalized value gap at most ε for all admissible models and horizons when n ≥ C_B |S|/ε². The constant C_B may depend on the family but must be uniform over the problem sizes, transition probabilities and ε.",
+    "page": 50,
+    "paper": "xuresetmask",
+    "progress": [
+      {
+        "id": "FRL-853-E1",
+        "note": "Proves the full-data occupancy result and the horizon-free sample bound.",
+        "page": 8,
+        "paper": "xuresetmask",
+        "where": "Section 3.2, Proposition 3 and Theorem 3, PDF p. 8"
+      },
+      {
+        "id": "FRL-853-E2",
+        "note": "Analyzes first-stage deletion in a worked three-step example and reports a two-step failure.",
+        "page": 50,
+        "paper": "xuresetmask",
+        "where": "Appendix F.2, Example 4 and Remark 2, PDF p. 50"
+      },
+      {
+        "id": "FRL-853-E3",
+        "note": "Evaluates periodic thinning with a different coupled-flow imitation objective.",
+        "page": 7,
+        "paper": "freundcfil",
+        "where": "Section 4, subsampled demonstrations, PDF p. 7"
+      }
+    ],
+    "related": [
+      "FRL-031",
+      "FRL-083",
+      "FRL-224",
+      "FRL-644"
+    ],
+    "revision": 1,
+    "setup": "Take the known-transition tabular Reset Cliff model from Assumption 2 and Appendix D.6. The initial law is supported on good states. The expert action at a good state earns one and remains in the good region, with positive transition probability to each good state. Other actions earn zero and enter the absorbing bad region, where rewards are zero. For each H choose a deterministic mask B_H of retained stage indices, shared by all n independent expert runs and given to the learner. Use the empirical state-action law at retained stages. At each missing stage insert the uniform law over all state-action pairs. Minimize the sum of stagewise L1 errors between the candidate occupancy and these target laws, over randomized nonstationary Markov policies.",
+    "status": "Open question",
+    "tex": "\\mathbb E[V^{\\pi^*}-V^{\\hat\\pi}]\\le\\varepsilon\\quad\\text{if}\\quad n\\ge C_B|\\mathcal S|/\\varepsilon^2",
+    "title": "Which missing time steps preserve the Reset Cliff imitation guarantee?",
+    "topic": "Imitation learning",
+    "where": "Appendix F.2, Example 4, Claim 4 and Remark 2, PDF p. 50",
+    "year": 2022
+  },
+  "source_versions": {
+    "freundcfil": "2023-07",
+    "xuresetmask": "2022-02-11"
+  },
+  "sources": {
+    "freundcfil": {
+      "authors": [
+        "Gideon Joseph Freund",
+        "Elad Sarafian",
+        "Sarit Kraus"
+      ],
+      "edition": "ICML 2023 · PMLR 202",
+      "pages": 16,
+      "sha256": "f331b1c7b0274f8a13df55e8775f47004e5837cf36f6d69f9693c0fd09a42742",
+      "title": "A Coupled Flow Approach to Imitation Learning",
+      "url": "https://proceedings.mlr.press/v202/freund23a/freund23a.pdf",
+      "year": 2023
+    },
+    "xuresetmask": {
+      "authors": [
+        "Tian Xu",
+        "Ziniu Li",
+        "Yang Yu",
+        "Zhi-Quan Luo"
+      ],
+      "edition": "arXiv 2106.10424v3",
+      "pages": 80,
+      "sha256": "a13875ace79cd35c3c7cc163ddbcd540aab7bd366c9d8014da36168be3fe464e",
+      "title": "On Generalization of Adversarial Imitation Learning and Beyond",
+      "url": "https://arxiv.org/pdf/2106.10424v3",
+      "year": 2022
+    }
+  }
+}

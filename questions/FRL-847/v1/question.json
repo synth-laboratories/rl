@@ -1,0 +1,80 @@
+{
+  "edition": "2026.37",
+  "posed": "2022-08-20",
+  "question": {
+    "boundary": "The same term F must work across the entire family of kernels and rewards. A compatible kernel may give probability zero to an allowed edge. All ties in the optimal-policy set matter. The finite-graph restriction and the requested exact graph criterion specify the authors’ extension question. A behavioral restatement that still quantifies over all kernels and policies does not give the requested graph criterion.",
+    "id": "FRL-847",
+    "lead": "A potential difference can be added to a discounted reward without changing its optimal policies. Jenner, van Hoof, and Gleave prove a converse for transition graphs with distinguishing actions. They ask how far the graph assumptions behind that converse can be weakened.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"script\">U</mi><mo>(</mo><mi>G</mi><mo>)</mo><mo>=</mo><mo>{</mo><msub><mo>∇</mo><mi>γ</mi></msub><mi>Φ</mi><mo>:</mo><mi>Φ</mi><mo>:</mo><mi>S</mi><mo>→</mo><mi mathvariant=\"double-struck\">R</mi><mo>}</mo></mrow><annotation encoding=\"application/x-tex\">\\mathcal U(G)=\\bigl\\{\\nabla_\\gamma\\Phi:\\Phi\\colon S\\to\\mathbb R\\bigr\\}</annotation></semantics></math>",
+    "meaning": "Give necessary and sufficient conditions on the allowed transition graph and fixed discount for U(G) to consist exactly of the discounted gradients. Potential gradients always belong to U(G). The desired condition should identify the graphs on which universal invariance forces a single state potential on all allowed edges.",
+    "page": 8,
+    "paper": "jennergraphshaping",
+    "progress": [
+      {
+        "id": "FRL-847-E1",
+        "note": "The classical result characterizes additive shaping that preserves optimality for arbitrary rewards and unrestricted transition kernels with at least two actions. It gives the corresponding complete-graph case.",
+        "page": 4,
+        "paper": "ngrewardshaping",
+        "where": "Theorem 1, PDF p. 4"
+      },
+      {
+        "id": "FRL-847-E2",
+        "note": "Theorem 3 states that distinguishing actions suffice for the converse. Proposition 2 identifies conservative transition rewards with discounted gradients of bounded state potentials.",
+        "page": 5,
+        "paper": "jennergraphshaping",
+        "where": "Theorem 3 and Definition 6, PDF p. 5, with Proposition 2 on p. 4"
+      },
+      {
+        "id": "FRL-847-E3",
+        "note": "For a supplied shaping term, universal invariance is equivalent to all policies being optimal under that term alone in every compatible MDP. Lemma 19 also gives action independence on allowed parallel edges.",
+        "page": 14,
+        "paper": "jennergraphshaping",
+        "where": "Appendix D.1, Proposition 16, PDF p. 14, and Appendix E.1, Lemma 19, p. 16"
+      }
+    ],
+    "related": [
+      "FRL-508",
+      "FRL-760"
+    ],
+    "revision": 1,
+    "setup": "Let G=(S,A,E,γ) have finite state and action sets, a fixed discount γ in (0,1), and a set E of allowed triples (s,a,s′). At each state allow the actions with nonempty successor sets, and assume every state has at least one such action. A stationary transition kernel P is compatible when each available state-action row is a probability distribution supported on its allowed successors. Write Opt_{P,μ}(R) for the set of policies maximizing the expected infinite discounted return under base reward R:E→ℝ from initial law μ. Let U(G) be the set of terms F:E→ℝ for which Opt_{P,μ}(R+F)=Opt_{P,μ}(R) for every compatible P, every initial law μ, and every base reward R. For a state potential Φ:S→ℝ write (∇_γΦ)(s,a,s′)=γΦ(s′)−Φ(s) on E.",
+    "status": "Open question",
+    "tex": "\\mathcal U(G)=\\bigl\\{\\nabla_\\gamma\\Phi:\\Phi\\colon S\\to\\mathbb R\\bigr\\}",
+    "title": "When must policy-preserving reward shaping come from a potential?",
+    "topic": "Planning",
+    "where": "Section 6, first future-work paragraph, PDF p. 8, following Proposition 2 and Theorem 3",
+    "year": 2022
+  },
+  "source_versions": {
+    "jennergraphshaping": "2022-12-02",
+    "ngrewardshaping": "1999"
+  },
+  "sources": {
+    "jennergraphshaping": {
+      "authors": [
+        "Erik Jenner",
+        "Herke van Hoof",
+        "Adam Gleave"
+      ],
+      "edition": "arXiv 2208.09570v2, 2 December 2022",
+      "pages": 18,
+      "sha256": "c0e89b9ded6e200b199676a8067856bf4f41bdc7153ec3ce854232dbc7534fb9",
+      "title": "Calculus on MDPs: Potential Shaping as a Gradient",
+      "url": "https://arxiv.org/pdf/2208.09570v2",
+      "year": 2022
+    },
+    "ngrewardshaping": {
+      "authors": [
+        "Andrew Y. Ng",
+        "Daishi Harada",
+        "Stuart Russell"
+      ],
+      "edition": "ICML 1999, Berkeley-hosted reading copy",
+      "pages": 10,
+      "sha256": "e83f9d13b8c5415d78a187a0b9000c5ab6aa90f3029d5c957f5c46caaabed207",
+      "title": "Policy Invariance Under Reward Transformations: Theory and Application to Reward Shaping",
+      "url": "https://people.eecs.berkeley.edu/~pabbeel/cs287-fa09/readings/NgHaradaRussell-shaping-ICML1999.pdf",
+      "year": 1999
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "edition": "2026.37",
+  "posed": "2024-12",
+  "question": {
+    "boundary": "The authors explicitly ask about the action, symbol and outcome dimensions. Conditioning on an estimator cap, choosing the stochastic hard subclass and including an explicit gap floor refine that direction. Instance-specific asymptotic KL coefficients and lower bounds using a dominated revealing action have different scope.",
+    "id": "FRL-859",
+    "lead": "A learner may have to play a costly action to distinguish two promising actions. How does its finite-time regret depend on the size of the game, its feedback, and the gap to the best action?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>T</mi></msub><mrow><mo>(</mo><mi>k</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>m</mi><mo>,</mo><mi>g</mi><mo>;</mo><mi>B</mi><mo>)</mo></mrow><mo>=</mo><msub><mi>inf</mi><mi>𝒜</mi></msub><msub><mi>sup</mi><mrow><mi>G</mi><mo>,</mo><mi>p</mi></mrow></msub><msub><mi>𝔼</mi><mrow><mi>G</mi><mo>,</mo><mi>p</mi><mo>,</mo><mi>𝒜</mi></mrow></msub><mo>[</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><msub><mi>Δ</mi><msub><mi>I</mi><mi>t</mi></msub></msub><mo>]</mo></mrow><annotation encoding=\"application/x-tex\">R_T(k,d,m,g;B)=\\inf_{\\mathcal A}\\sup_{G,p}\\mathbb E_{G,p,\\mathcal A}\\left[\\sum_{t=1}^T\\Delta_{I_t}\\right]</annotation></semantics></math>",
+    "meaning": "Determine matching finite-time bounds for the minimax expected excess loss to the best mean action in the logarithmic regime, with explicit dependence on k, d, m, g and B and any additive term. The supremum ranges over all games and outcome laws described above, and the learner receives the actual table.",
+    "page": 9,
+    "paper": "spbmatching",
+    "progress": [
+      {
+        "id": "FRL-859-E1",
+        "note": "Gives logarithmic stochastic regret with leading coefficient proportional to estimator norm squared, log of action count and inverse gap squared, plus an additive term.",
+        "page": 9,
+        "paper": "spbmatching",
+        "where": "Section 5.2, Corollary 9 and discussion, PDF p. 9"
+      },
+      {
+        "id": "FRL-859-E2",
+        "note": "Identifies a fixed-instance asymptotic KL coefficient for strongly consistent policies and proves achievability under regularity conditions.",
+        "page": 3,
+        "paper": "pmdmed",
+        "where": "Theorem 2, PDF p. 3, and Theorem 3"
+      },
+      {
+        "id": "FRL-859-E3",
+        "note": "Matches corruption and time dependence for a fixed gap in one revealing game whose revealing action is dominated.",
+        "page": 18,
+        "paper": "katopmregret",
+        "where": "Section 5.2, Corollary 5.2, PDF p. 18"
+      }
+    ],
+    "related": [
+      "FRL-343",
+      "FRL-519",
+      "FRL-607",
+      "FRL-609"
+    ],
+    "revision": 1,
+    "setup": "The learner knows the loss and symbol tables of a finite game. Losses lie in [0,1], and an outcome produces only the chosen action’s symbol as feedback. Restrict to globally observable and non-locally observable games with distinct loss rows and a full-dimensional optimality cell for every action. Bound actions by k, outcomes by d and distinct symbols per action by m. Outcomes are independent from one unknown law with a unique best action and minimum mean gap at least g. Also impose C(G) ≤ B, where C(G) is the smallest max(1, k_G times the sup norm of an estimator) over the valid rooted neighbor-tree estimators of Section 5.1, and k_G is the actual number of actions. The horizon and class bounds may be supplied.",
+    "status": "Open question",
+    "tex": "R_T(k,d,m,g;B)=\\inf_{\\mathcal A}\\sup_{G,p}\\mathbb E_{G,p,\\mathcal A}\\left[\\sum_{t=1}^T\\Delta_{I_t}\\right]",
+    "title": "What controls logarithmic regret in hard partial monitoring games?",
+    "topic": "Learning theory",
+    "where": "Section 5.2, after Corollary 9, PDF p. 9, and Appendix A, PDF p. 15",
+    "year": 2024
+  },
+  "source_versions": {
+    "katopmregret": "2026-12-23",
+    "pmdmed": "2015-12",
+    "spbmatching": "2025-02-16"
+  },
+  "sources": {
+    "katopmregret": {
+      "authors": [
+        "Masahiro Kato",
+        "Kei Nakagawa"
+      ],
+      "edition": "arXiv 2612.38682v1",
+      "pages": 44,
+      "sha256": "84019a30629d131ccd181249a80ff310a705c047e3c04c6559cb6b5ccabd5fca",
+      "title": "Regret Lower Bounds for Best-of-Both-Worlds Bandits under Self-Bounding Constraints",
+      "url": "https://arxiv.org/pdf/2612.38682v1",
+      "year": 2026
+    },
+    "pmdmed": {
+      "authors": [
+        "Junpei Komiyama",
+        "Junya Honda",
+        "Hiroshi Nakagawa"
+      ],
+      "edition": "NeurIPS 2015",
+      "pages": 9,
+      "sha256": "8205c092f9e9bb3d98664550c5ed28440fb7db9d14e707df7621b9d0a88e1ccc",
+      "title": "Regret Lower Bound and Optimal Algorithm in Finite Stochastic Partial Monitoring",
+      "url": "https://proceedings.neurips.cc/paper/2015/file/cd89fef7ffdd490db800357f47722b20-Paper.pdf",
+      "year": 2015
+    },
+    "spbmatching": {
+      "authors": [
+        "Taira Tsuchiya",
+        "Shinji Ito"
+      ],
+      "edition": "arXiv 2405.20028v2",
+      "pages": 38,
+      "sha256": "2f8a2dae5425e06c381af670b4e00d20f99d1a2e47f314c7ad882e48bf3545e2",
+      "title": "A Simple and Adaptive Learning Rate for FTRL in Online Learning with Minimax Regret of Θ(T^(2/3)) and its Application to Best-of-Both-Worlds",
+      "url": "https://arxiv.org/pdf/2405.20028v2",
+      "year": 2025
+    }
+  }
+}

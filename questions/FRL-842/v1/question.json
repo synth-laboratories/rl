@@ -1,0 +1,62 @@
+{
+  "edition": "2026.37",
+  "posed": "2025-03-04",
+  "question": {
+    "boundary": "The explicit matrix acts on the original state-action coordinates of D, uses no auxiliary variables, and must work for all D and positive ε for the given MDP and L. Redundant rows can be omitted and any exact representation of the displayed form is admissible. The binary rational input model formalizes the computational question. Ties in proxy optimality count, D may have zero coordinates, and violating a strict row inequality includes equality.",
+    "id": "FRL-842",
+    "lead": "For unregularized optimization, Fluri et al. characterize exactly which state-action data distributions make every sufficiently accurate reward proxy safe. Their construction can take exponential time. They ask whether a faster construction is possible, and whether one violated constraint can be found without constructing the full matrix.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>D</mi><mo>∈</mo><mi mathvariant=\"normal\">safe</mi><mo>(</mo><mi>R</mi><mo>,</mo><mi>ε</mi><mo>,</mo><mi>L</mi><mo>)</mo><mo>⟺</mo><mi>M</mi><mi>D</mi><mo>&gt;</mo><mi>ε</mi><mo>(</mo><mi mathvariant=\"normal\">max</mi><mi>R</mi><mo>−</mo><mi mathvariant=\"normal\">min</mi><mi>R</mi><mo>)</mo><mn mathvariant=\"bold\">1</mn></mrow><annotation encoding=\"application/x-tex\">D\\in\\operatorname{safe}(R,\\varepsilon,L)\\quad\\Longleftrightarrow\\quad MD&gt;\\varepsilon\\,(\\max R-\\min R)\\,\\mathbf 1</annotation></semantics></math>",
+    "meaning": "Determine the worst-case size and time complexity of constructing an explicit rational matrix M of this form. Can one always produce a polynomial-size matrix in polynomial time, or must some instances have superpolynomially many rows? Distinguish the number of rows from the time to list an output of that size. Separately, with rational D and ε supplied, characterize the bit complexity of deciding safety and returning a valid violated row of the characterization when D is unsafe, without requiring the entire matrix.",
+    "page": 39,
+    "paper": "flurisafedistributions",
+    "progress": [
+      {
+        "id": "FRL-842-E1",
+        "note": "An exact finite matrix of nonnegative rows exists and is shared by all error tolerances and data distributions for a given MDP and regret threshold.",
+        "page": 6,
+        "paper": "flurisafedistributions",
+        "where": "Theorem 3.5, p. 6, and Theorem C.16 in Appendix C.3.1"
+      },
+      {
+        "id": "FRL-842-E2",
+        "note": "The authors give an explicit exponential-time construction and identify possible redundancy. This establishes neither the minimum worst-case row count nor the complexity of finding a violation for one distribution.",
+        "page": 38,
+        "paper": "flurisafedistributions",
+        "where": "Appendix C.3.3, Algorithm 1, pp. 37–38, and Appendix C.3.5, p. 39"
+      }
+    ],
+    "related": [
+      "FRL-295",
+      "FRL-760"
+    ],
+    "revision": 1,
+    "setup": "Take a known finite discounted MDP with reachable states, rational transitions, initial law, discount in (0,1), and true state-action reward R. Write J_R(π) for the expected discounted return from the initial law under a stationary randomized policy, and assume its range over policies is positive. Fix a rational normalized regret threshold L in (0,1). For positive error tolerance ε, a state-action distribution D is safe if every real proxy r satisfying E_D|r−R| ≤ ε(max R−min R) has the following property. Every stationary maximizer π̂ of J_r has normalized true regret (max_π J_R(π)−J_R(π̂))/(max_π J_R(π)−min_π J_R(π)) strictly below L. Theorem 3.5 guarantees the displayed entrywise characterization with one nonnegative matrix M depending on the MDP and L.",
+    "status": "Open question",
+    "tex": "D\\in\\operatorname{safe}(R,\\varepsilon,L)\\quad\\Longleftrightarrow\\quad MD>\\varepsilon\\,(\\max R-\\min R)\\,\\mathbf 1",
+    "title": "How hard is it to certify a reward model’s training distribution?",
+    "topic": "Optimization",
+    "where": "Appendix C.3.5, second item, PDF and printed p. 39, after Algorithm 1 and Theorem 3.5",
+    "year": 2025
+  },
+  "source_versions": {
+    "flurisafedistributions": "2025-07-08"
+  },
+  "sources": {
+    "flurisafedistributions": {
+      "authors": [
+        "Lukas Fluri",
+        "Leon Lang",
+        "Alessandro Abate",
+        "Patrick Forré",
+        "David Krueger",
+        "Joar Skalse"
+      ],
+      "edition": "ICML 2025 · arXiv 2406.15753v3, 8 July 2025",
+      "pages": 72,
+      "sha256": "5f0bba8783479da34574b1fac3f5d9c1248e17f8a4b0bbe026a56f6e152fdcd1",
+      "title": "The Perils of Optimizing Learned Reward Functions: Low Training Error Does Not Guarantee Low Regret",
+      "url": "https://arxiv.org/pdf/2406.15753v3",
+      "year": 2025
+    }
+  }
+}

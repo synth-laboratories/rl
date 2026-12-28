@@ -1,0 +1,78 @@
+{
+  "edition": "2026.37",
+  "posed": "2022-03-14",
+  "question": {
+    "boundary": "Appendix E.3 proposes characterizing the ambiguity of comparisons based on sampled returns. The finite episodic model, known alphabet, fixed logistic link applied after sampling, conditional independence, all-pairs oracle and expected-return policy criterion are editorial choices. The question concerns exact agreement of the full optimizer sets, including ties.",
+    "id": "FRL-846",
+    "lead": "An evaluator compares two hidden sampled returns from known paths. Even with exact probabilities for every comparison, different reward laws could imply different expected returns.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mo>[</mo><msub><mi>p</mi><mi>K</mi></msub><mo>(</mo><mi>ξ</mi><mo>,</mo><mi>ζ</mi><mo>)</mo><mo>=</mo><msub><mi>p</mi><msup><mi>K</mi><mo>′</mo></msup></msub><mo>(</mo><mi>ξ</mi><mo>,</mo><mi>ζ</mi><mo>)</mo><mspace width=\"1em\"/><mo>∀</mo><mi>ξ</mi><mo>,</mo><mi>ζ</mi><mo>∈</mo><mi>Ξ</mi><mo>]</mo><mo>⟹</mo><mi>Opt</mi><mo>(</mo><mi>K</mi><mo>)</mo><mo>=</mo><mi>Opt</mi><mo>(</mo><msup><mi>K</mi><mo>′</mo></msup><mo>)</mo></mrow><annotation encoding=\"application/x-tex\">\\bigl[p_K(\\xi,\\zeta)=p_{K'}(\\xi,\\zeta)\\quad\\forall\\,\\xi,\\zeta\\in\\Xi\\bigr]\\ \\Longrightarrow\\ \\operatorname{Opt}(K)=\\operatorname{Opt}(K')</annotation></semantics></math>",
+    "meaning": "Give a necessary and sufficient structural criterion in the known model quantities for the implication to hold for all pairs of reward kernels K and K′. A restatement as membership in observational-equivalence classes leaves the structural question unanswered. A criterion may distinguish models without identifying every transition reward law.",
+    "page": 26,
+    "paper": "preferenceinvariance",
+    "progress": [
+      {
+        "id": "FRL-846-E1",
+        "note": "Characterizes ambiguity for Boltzmann comparisons of deterministic trajectory returns. Appendix E.2 separately discusses invariance to preserving means when comparisons are based on expected returns.",
+        "page": 7,
+        "paper": "preferenceinvariance",
+        "where": "Section 3.3, Theorem 3.9, p. 7; Appendix E.2, pp. 25–26"
+      },
+      {
+        "id": "FRL-846-E2",
+        "note": "Allows hidden reward states and dueling feedback on sampled rewards. Its learning reduction uses a tractable reward-state model and value-error control.",
+        "page": 5,
+        "paper": "kausikporrl",
+        "where": "Definitions 1–2, pp. 4–5; Assumption 1; Section 4.2, p. 12"
+      }
+    ],
+    "related": [
+      "FRL-120",
+      "FRL-511",
+      "FRL-758",
+      "FRL-761"
+    ],
+    "revision": 1,
+    "setup": "Fix a known finite episodic MDP, initial law, horizon H at least two, discount γ in (0,1], known finite bounded reward alphabet with at least three distinct values, and fixed known positive inverse temperature β. Write Ξ for all feasible initial paths of H transitions, including actions and the final state. A reward kernel assigns a probability distribution on the alphabet to each transition triple, shared across visits. Conditional on the queried paths, rewards are resampled independently within each path and across both paths, including self-pairs. If Z_ξ is the resulting hidden sampled discounted return, the binary label for paths ξ and ζ has mean p_K(ξ,ζ) = E_K[σ(β(Z_ξ−Z_ζ))], where σ is logistic. The learner knows the exact table of these probabilities and observes no numeric reward draws. Let Opt(K) be the set of policies that maximize expected discounted return from the fixed initial law. Policies may randomize and use state-action histories, with no access to reward draws.",
+    "status": "Open question",
+    "tex": "\\bigl[p_K(\\xi,\\zeta)=p_{K'}(\\xi,\\zeta)\\quad\\forall\\,\\xi,\\zeta\\in\\Xi\\bigr]\\ \\Longrightarrow\\ \\operatorname{Opt}(K)=\\operatorname{Opt}(K')",
+    "title": "Do comparisons of sampled returns identify the best policies?",
+    "topic": "Learning theory",
+    "where": "Appendix E.3, Further Spaces and Future Work, PDF and printed p. 26",
+    "year": 2022
+  },
+  "source_versions": {
+    "kausikporrl": "2024-11-09",
+    "preferenceinvariance": "2023-07"
+  },
+  "sources": {
+    "kausikporrl": {
+      "authors": [
+        "Chinmaya Kausik",
+        "Mirco Mutti",
+        "Aldo Pacchiano",
+        "Ambuj Tewari"
+      ],
+      "edition": "arXiv 2402.03282v3 · ICLR 2025",
+      "pages": 64,
+      "sha256": "7df74001a80f4c28da372adc198ac5f1b30866a7ae42c0740880507cfb33c4ff",
+      "title": "A Theoretical Framework for Partially-Observed Reward States in RLHF",
+      "url": "https://arxiv.org/pdf/2402.03282v3",
+      "year": 2024
+    },
+    "preferenceinvariance": {
+      "authors": [
+        "Joar Skalse",
+        "Matthew Farrugia-Roberts",
+        "Stuart Russell",
+        "Alessandro Abate",
+        "Adam Gleave"
+      ],
+      "edition": "ICML 2023 · PMLR 202",
+      "pages": 26,
+      "sha256": "31c03876c36ffd7f22e3e68e6d48beaeec96f228511e7d8edd80054dd7303a7b",
+      "title": "Invariance in Policy Optimisation and Partial Identifiability in Reward Learning",
+      "url": "https://proceedings.mlr.press/v202/skalse23a/skalse23a.pdf",
+      "year": 2023
+    }
+  }
+}

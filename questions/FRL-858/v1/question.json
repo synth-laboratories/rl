@@ -1,0 +1,95 @@
+{
+  "edition": "2026.37",
+  "posed": "2026-10-29",
+  "question": {
+    "boundary": "The conclusion asks generally to reduce logarithms. This version isolates those in T and permits powers of log(eK). Undirected minimax rates, full-information results, and algorithms that optimize a clique-partition dependence address other bounds.",
+    "id": "FRL-858",
+    "lead": "Side observations reduce exploration costs. Can strongly observable directed graphs retain the best known small-loss dependence without an extra logarithm of the number of rounds?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>R</mi><mi>T</mi></msub><mo>≤</mo><mi>O</mi><mrow><mo>(</mo><mrow><mo>(</mo><msqrt><mrow><mi>α</mi><msup><mi>L</mi><mo>*</mo></msup></mrow></msqrt><mo>+</mo><mi>α</mi><mo>)</mo></mrow><msup><mi>log</mi><mi>c</mi></msup><mrow><mo>(</mo><mi>e</mi><mi>K</mi><mo>)</mo></mrow><mo>)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">R_T\\le O((\\sqrt{\\alpha L^*}+\\alpha)\\log^c(eK))</annotation></semantics></math>",
+    "meaning": "Is there a universal exponent c ≥ 0 for which an algorithm meets the displayed expected regret bound on this class? A lower bound showing unavoidable time logarithms after controlling K and L* also resolves the test.",
+    "page": 14,
+    "paper": "firstordergraphs",
+    "progress": [
+      {
+        "id": "FRL-858-E1",
+        "note": "Obtains the independence-number first-order rate with logarithms in K and T and asks to reduce the logarithms.",
+        "page": 14,
+        "paper": "firstordergraphs",
+        "where": "Theorem 4.3 and Section 5, PDF p. 14"
+      },
+      {
+        "id": "FRL-858-E2",
+        "note": "Removes the time logarithms for ordinary adversarial bandits, corresponding to a graph of self-loops alone.",
+        "page": 6,
+        "paper": "zhangfirstorder",
+        "where": "Theorem 3.1, PDF p. 6"
+      },
+      {
+        "id": "FRL-858-E3",
+        "note": "Develops first-order bounds under realizability and regression-oracle access for contextual and combinatorial feedback. Its related work cites the directed-graph rate.",
+        "page": 3,
+        "paper": "yinlargefirst",
+        "where": "Section 2 and Theorems 6 and 14, PDF p. 3 and later"
+      }
+    ],
+    "related": [
+      "FRL-109",
+      "FRL-322",
+      "FRL-608",
+      "FRL-609"
+    ],
+    "revision": 1,
+    "setup": "Fix a known directed graph on K ≥ 2 actions with independence number α, defined by absence of edges in both directions between distinct vertices in the independent set. Each vertex has a self-loop or receives edges from all other vertices. A loss sequence in [0,1]^K is fixed before play. On playing I_t the learner incurs its loss and observes only the losses of outgoing neighbors. The horizon T ≥ 3 is given. Let L* be the cumulative loss of the best fixed action and R_T the expected excess cumulative loss. The learner receives neither L* nor α as a supplied bound.",
+    "status": "Open question",
+    "tex": "R_T\\le O((\\sqrt{\\alpha L^*}+\\alpha)\\log^c(eK))",
+    "title": "Can directed feedback graphs achieve small-loss regret without time logarithms?",
+    "topic": "Learning theory",
+    "where": "Theorem 4.3 and Section 5, PDF p. 14",
+    "year": 2026
+  },
+  "source_versions": {
+    "firstordergraphs": "2026-10-29",
+    "yinlargefirst": "2026-12-21",
+    "zhangfirstorder": "2026-10-29"
+  },
+  "sources": {
+    "firstordergraphs": {
+      "authors": [
+        "Mengxiao Zhang",
+        "Yuheng Zhang",
+        "Haipeng Luo",
+        "Paul Mineiro"
+      ],
+      "edition": "arXiv 2610.40861v1",
+      "pages": 42,
+      "sha256": "04dfb42b6e6ef8cd0e4faca1e621bb848e9e3236c8d6d84244a232e368aa7677",
+      "title": "Near-Optimal First-Order Regret for Bandits with Feedback Graphs",
+      "url": "https://arxiv.org/pdf/2610.40861v1",
+      "year": 2026
+    },
+    "yinlargefirst": {
+      "authors": [
+        "Mason Yin",
+        "Hao Qin",
+        "Chicheng Zhang"
+      ],
+      "edition": "arXiv 2612.34157v1",
+      "pages": 43,
+      "sha256": "2146b328f5b5f69d9cbd8095a9a122e2b71da0db842d0648fbdeb59a443540bb",
+      "title": "Efficient First-Order Contextual Bandits with Large Action Spaces",
+      "url": "https://arxiv.org/pdf/2612.34157v1",
+      "year": 2026
+    },
+    "zhangfirstorder": {
+      "authors": [
+        "Mengxiao Zhang"
+      ],
+      "edition": "arXiv 2610.39457v1",
+      "pages": 21,
+      "sha256": "d00e848ebe621ba8083d96f5d1e36890feebbaa7a8b9be4c2f68fc58afcb785a",
+      "title": "Achieving Minimax-Optimal First-Order and Best-of-Both-Worlds Regret Simultaneously in Multi-Armed Bandits",
+      "url": "https://arxiv.org/pdf/2610.39457v1",
+      "year": 2026
+    }
+  }
+}

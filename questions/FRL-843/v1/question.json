@@ -1,0 +1,59 @@
+{
+  "edition": "2026.37",
+  "posed": "2026-12-22",
+  "question": {
+    "boundary": "This finite-budget value formulation fixes passive candidate-wise scalar labels, one population and known quantiles. Audit labels are independent of future candidate draws. The rule may only tie adjacent scores and may use any interval collection meeting the value criterion. The criterion concerns uniform near-optimality under the population comparator and imposes no exact monotonicity constraint on the learned curve.",
+    "id": "FRL-843",
+    "lead": "Misra et al. give one population pooling rule that maximizes expected true reward at every best-of-N budget among pooling rules. They ask how many true-reward labels are needed to approximate the population guarantees.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mi mathvariant=\"normal\">max</mi><mrow><mn>1</mn><mo>≤</mo><mi>N</mi><mo>≤</mo><mi>B</mi></mrow></munder><mo>[</mo><msup><mi>V</mi><msup><mi mathvariant=\"script\">P</mi><mo>⋆</mo></msup></msup><mo>(</mo><mi>N</mi><mo>)</mo><mo>−</mo><msup><mi>V</mi><mover><mi mathvariant=\"script\">P</mi><mo>^</mo></mover></msup><mo>(</mo><mi>N</mi><mo>)</mo><mo>]</mo><mo>≤</mo><mi>ε</mi></mrow><annotation encoding=\"application/x-tex\">\\max_{1\\le N\\le B}\\bigl[V^{\\mathcal P^\\star}(N)-V^{\\widehat{\\mathcal P}}(N)\\bigr]\\le\\varepsilon</annotation></semantics></math>",
+    "meaning": "For an integer cap B≥2 and ε,δ in (0,1), determine the minimax number of audit pairs needed to return one pooling rule P̂ that satisfies the displayed value guarantee with probability at least 1−δ, uniformly over the stated joint laws.",
+    "page": 23,
+    "paper": "misraproxypooling",
+    "progress": [
+      {
+        "id": "FRL-843-E1",
+        "note": "The population optimizer pools the intervals where the least concave majorant of the tail-reward curve is strictly above the original curve. It is simultaneously optimal at all budgets.",
+        "page": 11,
+        "paper": "misraproxypooling",
+        "where": "Definition 4.1 and Theorem 4.2, p. 11, and Appendix C.1–C.2"
+      },
+      {
+        "id": "FRL-843-E2",
+        "note": "The same population rule is optimal against the larger class of score-monotone selection rules. This is a value benchmark when the joint law is known and gives no direct audit-label count.",
+        "page": 44,
+        "paper": "misraproxypooling",
+        "where": "Appendix C.3, Definition C.5 and Proposition C.6, p. 44"
+      }
+    ],
+    "related": [
+      "FRL-746",
+      "FRL-751"
+    ],
+    "revision": 1,
+    "setup": "Fix one candidate distribution with a continuous proxy score and known proxy quantile transform. Each audit observation is an independent pair (U,Z), where U is the candidate's uniform proxy quantile on [0,1] and Z is its directly observed true reward in [0,1]. The conditional law of Z given U is unrestricted. A pooling rule is a collection of pairwise disjoint proxy-quantile intervals. Within each interval it ties scores, preserving proxy order elsewhere. At budget N it selects a highest pooled score among N fresh independent candidates, breaking ties uniformly. Let V^P(N) be its expected true reward and let P★ attain Theorem 4.2's population optimum simultaneously at all budgets.",
+    "status": "Open question",
+    "tex": "\\max_{1\\le N\\le B}\\bigl[V^{\\mathcal P^\\star}(N)-V^{\\widehat{\\mathcal P}}(N)\\bigr]\\le\\varepsilon",
+    "title": "How many audits suffice to pool proxy scores across sampling budgets?",
+    "topic": "Learning theory",
+    "where": "Section 6, first future direction, PDF and printed p. 23, following Definition 4.1 and Theorem 4.2, p. 11",
+    "year": 2026
+  },
+  "source_versions": {
+    "misraproxypooling": "2026-12-22"
+  },
+  "sources": {
+    "misraproxypooling": {
+      "authors": [
+        "Ujval Misra",
+        "Nivasini Ananthakrishnan",
+        "Meena Jagadeesan"
+      ],
+      "edition": "arXiv 2612.37479v1, 22 December 2026",
+      "pages": 65,
+      "sha256": "ed004c2338118875199bfa6734ab233289f0e2c82662326f2103fea4d794c018",
+      "title": "Nonmonotone Scaling of Best-of-N under Reward Misalignment",
+      "url": "https://arxiv.org/pdf/2612.37479v1",
+      "year": 2026
+    }
+  }
+}

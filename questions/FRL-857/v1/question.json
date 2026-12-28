@@ -1,0 +1,71 @@
+{
+  "edition": "2026.37",
+  "posed": "2026-09-06",
+  "question": {
+    "boundary": "The question concerns deployment support, independently of the computation and samples needed for training. Classical moment matching can already compress finitely many comparator evaluations. The requested sharp order concerns the global gap against every stationary randomized comparator. The additive slack, subset constraint and matching lower bound are editorial specifications of the author’s direction.",
+    "id": "FRL-857",
+    "lead": "Every deployment can use a different policy. Mandal asks when a stable mixture can use fewer policies than the number of training rounds suggests. This version asks for the optimal worst-case support size.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mrow><msub><mi>Gap</mi><mi>glob</mi></msub><mo>(</mo><mi>ν</mi><mo>)</mo></mrow><mo>≤</mo><mrow><msub><mi>Gap</mi><mi>glob</mi></msub><mo>(</mo><mi>μ</mi><mo>)</mo></mrow><mo>+</mo><mi>δ</mi></mrow><annotation encoding=\"application/x-tex\">\\mathrm{Gap}_{\\mathrm{glob}}(\\nu)\\le\\mathrm{Gap}_{\\mathrm{glob}}(\\mu)+\\delta</annotation></semantics></math>",
+    "meaning": "As δ decreases to zero, determine the worst-case minimum support size for ν satisfying the inequality, up to constants depending only on S, A, γ and ε_P. Take the supremum over all admissible response maps, fixed initial laws and finite input mixtures μ. Does the support bound improve on inverse-square dependence?",
+    "page": 13,
+    "paper": "mandalmixedperf",
+    "progress": [
+      {
+        "id": "FRL-857-E1",
+        "note": "Asks when a support bound inferred from inverse-square convergence can be improved. The section suggests stronger response assumptions as one direction.",
+        "page": 13,
+        "paper": "mandalmixedperf",
+        "where": "Section 7, item (iii), p. 13"
+      },
+      {
+        "id": "FRL-857-E2",
+        "note": "Produces a small-support stable mixture with logarithmic accuracy dependence in deployment count for convex performative prediction, and gives separate per-deployment sample budgets.",
+        "page": 18,
+        "paper": "farinafewdeploy",
+        "where": "Theorem 3, Section 3.2, PDF pp. 18–19"
+      }
+    ],
+    "related": [
+      "FRL-855",
+      "FRL-856",
+      "FRL-703"
+    ],
+    "revision": 1,
+    "setup": "Consider a finite discounted Markov decision process with S states, A actions, a fixed initial law, discount γ, and rewards in [0,1]. Each deployment draws a stationary randomized policy π. An arbitrary measurable response sets its reward and transition kernel. Every induced transition row lies within ℓ₁ distance ε_P of one common reference row. The comparator is a single stationary randomized policy evaluated in the response to π. The global gap uses its value improvement. The local gap uses its action advantage under the deployed policy's discounted state occupancy, scaled by h = 1/(1−γ). Fix S and A at least two, a discount γ in (0,1) and a positive radius ε_P. An input is a finite mixture μ of deployed policies. Its global gap is the largest expected value improvement over μ from using one fixed comparator in every response. Use the signed gap without truncation. A smaller mixture ν may reweight a subset of the input policies. The initial law is fixed within an instance.",
+    "status": "Open question",
+    "tex": "\\mathrm{Gap}_{\\mathrm{glob}}(\\nu)\\le\\mathrm{Gap}_{\\mathrm{glob}}(\\mu)+\\delta",
+    "title": "How many policies are needed to preserve a mixture’s global stability?",
+    "topic": "Learning theory",
+    "where": "Section 7, item (iii), p. 13",
+    "year": 2026
+  },
+  "source_versions": {
+    "farinafewdeploy": "2026-09-12",
+    "mandalmixedperf": "2026-09-06"
+  },
+  "sources": {
+    "farinafewdeploy": {
+      "authors": [
+        "Gabriele Farina",
+        "Juan Carlos Perdomo"
+      ],
+      "edition": "arXiv 2609.14065v1",
+      "pages": 31,
+      "sha256": "5d02d7483b1b3aed9eb1794f32095622dd0730aee7045230564b46baa549cc7c",
+      "title": "Stabilizing Performative Feedback Loops with Minimal Model Deployments",
+      "url": "https://arxiv.org/pdf/2609.14065v1",
+      "year": 2026
+    },
+    "mandalmixedperf": {
+      "authors": [
+        "Debmalya Mandal"
+      ],
+      "edition": "arXiv 2609.06467v1",
+      "pages": 33,
+      "sha256": "4297cd2ec61c75c0dc2d45ea2f0c33060bff7d58d2bba5951978f87d36bb61c6",
+      "title": "Local and Global Stability in Performative Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2609.06467v1",
+      "year": 2026
+    }
+  }
+}

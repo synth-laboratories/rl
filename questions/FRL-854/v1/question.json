@@ -1,0 +1,80 @@
+{
+  "edition": "2026.37",
+  "posed": "2026-08-07",
+  "question": {
+    "boundary": "A parameterization for state–action rewards describes a generally smaller class. The target preserves optimal-action sets at every state in the original reward coordinates, including ties. It does not assume a relabeling, a change of discount, numerical values, or access to transitions as observations.",
+    "id": "FRL-854",
+    "lead": "Two discounted MDPs can agree on every optimal action for every state-only reward while predicting different next states. Can all transition kernels with that behavior be parameterized directly?",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi mathvariant=\"script\">E</mi><mi mathvariant=\"normal\">s</mi></msub><mo>(</mo><mi>P</mi><mo>)</mo><mo>=</mo><mo>{</mo><mi>Q</mi><mo>:</mo><msub><mi mathvariant=\"normal\">Opt</mi><mrow><mi>P</mi><mo>,</mo><mi>r</mi></mrow></msub><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><msub><mi mathvariant=\"normal\">Opt</mi><mrow><mi>Q</mi><mo>,</mo><mi>r</mi></mrow></msub><mo>(</mo><mi>s</mi><mo>)</mo><mtext> for all </mtext><mi>r</mi><mo>∈</mo><msup><mi mathvariant=\"double-struck\">R</mi><mi>S</mi></msup><mo>,</mo><mi>s</mi><mo>∈</mo><mi>S</mi><mo>}</mo><mo>.</mo></mrow><annotation encoding=\"application/x-tex\">\\mathcal E_{\\mathrm s}(P)=\\{Q:\\operatorname{Opt}_{P,r}(s)=\\operatorname{Opt}_{Q,r}(s)\\ \\text{for all } r\\in\\mathbb R^S,\\ s\\in S\\}.</annotation></semantics></math>",
+    "meaning": "Give a direct parameterization of the stochastic transition kernels in the displayed class for each P, comparable in purpose to the parameterization for state–action rewards in equation (19). Theorem 5.2 already gives an exact test by comparing each deterministic stationary policy’s optimal-reward region. The question asks for a description of the admissible kernels themselves.",
+    "page": 13,
+    "paper": "batraoptimalactions",
+    "progress": [
+      {
+        "id": "FRL-854-E1",
+        "note": "Gives an exact finite test by equality of labeled deterministic-policy reward cones, using a finite set of inequalities for each policy.",
+        "page": 10,
+        "paper": "batraoptimalactions",
+        "where": "Section 5, Lemma 5.1 and Theorem 5.2, pp. 10–11"
+      },
+      {
+        "id": "FRL-854-E2",
+        "note": "Provides the comparison parameterization for state–action rewards. The example shows that equality of optimal actions under all state-only rewards can hold outside that class.",
+        "page": 6,
+        "paper": "batraoptimalactions",
+        "where": "Corollary 3.5 and equation (19), p. 6; Example 5.4, pp. 11–12"
+      },
+      {
+        "id": "FRL-854-E3",
+        "note": "Recovers transition information from regret-bounded behavior on composite trajectory goals. Those probes reveal different information from optimal actions under stationary state rewards.",
+        "page": 4,
+        "paper": "richensworldlatest",
+        "where": "Theorem 1, p. 4; §4 and Appendix A.6"
+      }
+    ],
+    "related": [
+      "FRL-156",
+      "FRL-451",
+      "FRL-772"
+    ],
+    "revision": 1,
+    "setup": "Fix a finite labeled state space S, nonempty finite labeled action sets A(s), a shared discount γ in (0,1), and a stochastic transition kernel P. For each real state reward r:S→ℝ and each state s, Opt_{P,r}(s) is the entire set of optimal actions for the discounted problem at s. The compared kernel Q uses the same state and action labels, discount and reward r. Tied actions are part of the data.",
+    "status": "Open question",
+    "tex": "\\mathcal E_{\\mathrm s}(P)=\\{Q:\\operatorname{Opt}_{P,r}(s)=\\operatorname{Opt}_{Q,r}(s)\\ \\text{for all } r\\in\\mathbb R^S,\\ s\\in S\\}.",
+    "title": "Which transition kernels give the same optimal actions for every state reward?",
+    "topic": "Representation learning",
+    "where": "Section 6, A direct parameterization for state rewards, p. 13. Definition 2.1(ii), p. 3. Theorem 5.2, pp. 10–11",
+    "year": 2026
+  },
+  "source_versions": {
+    "batraoptimalactions": "2026-08-07",
+    "richensworldlatest": "2025-10-20"
+  },
+  "sources": {
+    "batraoptimalactions": {
+      "authors": [
+        "Neal Batra"
+      ],
+      "edition": "arXiv 2608.07301v1",
+      "pages": 15,
+      "sha256": "ec79c321fc794d92a75f3375d2d1c47ec8a8191f5400f55a3ca6589fda11e959",
+      "title": "From Optimal Actions to World Models: Identifiability of Transition Kernels in Discounted MDPs",
+      "url": "https://arxiv.org/pdf/2608.07301v1",
+      "year": 2026
+    },
+    "richensworldlatest": {
+      "authors": [
+        "Jonathan Richens",
+        "David Abel",
+        "Alexis Bellot",
+        "Tom Everitt"
+      ],
+      "edition": "arXiv 2506.01622v5",
+      "pages": 29,
+      "sha256": "198a94301cf34f2107e5bed50e1dc5e89971ea9998a43c9c3c31528e181593a5",
+      "title": "General agents contain world models",
+      "url": "https://arxiv.org/pdf/2506.01622v5",
+      "year": 2025
+    }
+  }
+}

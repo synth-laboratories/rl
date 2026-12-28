@@ -2,9 +2,9 @@
 
 [Research library](https://frontierrltheory.com/) · [Open questions](https://frontierrltheory.com/?scope=open#questions) · [Bandits](https://frontierrltheory.com/?topic=Bandits#questions) · [Reward learning](https://frontierrltheory.com/?topic=Reward+learning#questions) · [Results](https://frontierrltheory.com/results) · [Data](https://frontierrltheory.com/data)
 
-Edition 2026.36 · Reviewed 28 Dec 2026
+Edition 2026.37 · Reviewed 28 Dec 2026
 
-The 841 questions come from the reinforcement learning literature. **660** have no listed answer, **170** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 860 questions come from the reinforcement learning literature. **679** have no listed answer, **170** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -1899,12 +1899,31 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 |FRL-839|[What is the exact system-theoretic parameter dependence in finite-sample adaptive LQR regret?](questions/FRL-839/v1/)|Optimization|[Lean submission](solutions/FRL-839/v1/)|
 |FRL-840|[What are the sharp horizon, localized-cost, and minimax lower bounds for the Kernelized Nonlinear Regulator, and can PE-free adaptive nonlinear control produce admissible disturbances?](questions/FRL-840/v1/)|Optimization|Conjecture|
 |FRL-841|[Can constrained nonlinear Model Predictive Control with learned dynamics simultaneously guarantee recursive feasibility, reference-free terminal design, and tight dynamic regret?](questions/FRL-841/v1/)|Planning|Open question|
+|FRL-842|[How hard is it to certify a reward model’s training distribution?](questions/FRL-842/v1/)|Optimization|Open question|
+|FRL-843|[How many audits suffice to pool proxy scores across sampling budgets?](questions/FRL-843/v1/)|Learning theory|Open question|
+|FRL-844|[Which policy limits regret when the proxy’s correlation with true reward is unknown?](questions/FRL-844/v1/)|Optimization|Open question|
+|FRL-845|[When are an evaluator’s partial observations enough to learn a good policy?](questions/FRL-845/v1/)|Learning theory|Open question|
+|FRL-846|[Do comparisons of sampled returns identify the best policies?](questions/FRL-846/v1/)|Learning theory|Open question|
+|FRL-847|[When must policy-preserving reward shaping come from a potential?](questions/FRL-847/v1/)|Planning|Open question|
+|FRL-848|[Can preference learning match both the best query exponent and the smaller dimension?](questions/FRL-848/v1/)|Learning theory|Open question|
+|FRL-849|[Can one learner adapt to both stable and adversarial action preferences?](questions/FRL-849/v1/)|Learning theory|Open question|
+|FRL-850|[What is the best regret rate for kernel MDPs with trajectory comparisons?](questions/FRL-850/v1/)|Learning theory|Open question|
+|FRL-851|[Can one expert action per visit suffice for agnostic online imitation?](questions/FRL-851/v1/)|Imitation learning|Open question|
+|FRL-852|[Can expert variance control regret when imitation stops early?](questions/FRL-852/v1/)|Imitation learning|Open question|
+|FRL-853|[Which missing time steps preserve the Reset Cliff imitation guarantee?](questions/FRL-853/v1/)|Imitation learning|Open question|
+|FRL-854|[Which transition kernels give the same optimal actions for every state reward?](questions/FRL-854/v1/)|Representation learning|Open question|
+|FRL-855|[Can the same deployments achieve both stability guarantees?](questions/FRL-855/v1/)|Learning theory|Open question|
+|FRL-856|[How does the unavoidable cost of policy-dependent dynamics scale with the horizon?](questions/FRL-856/v1/)|Learning theory|Open question|
+|FRL-857|[How many policies are needed to preserve a mixture’s global stability?](questions/FRL-857/v1/)|Learning theory|Open question|
+|FRL-858|[Can directed feedback graphs achieve small-loss regret without time logarithms?](questions/FRL-858/v1/)|Learning theory|Open question|
+|FRL-859|[What controls logarithmic regret in hard partial monitoring games?](questions/FRL-859/v1/)|Learning theory|Open question|
+|FRL-860|[Can underestimating delayed rewards cause linear regret in DUCRL2?](questions/FRL-860/v1/)|Learning theory|Open question|
 
 Open questions and conjectures reflect a dated literature search. A conjecture includes a proposed answer by the original authors. A preprint claim means that a public manuscript reports an answer under the recorded assumptions and proof review is pending. Further evidence may change any label.
 
 The [reward learning guide](https://frontierrltheory.com/paths.html#reward-learning) groups questions on incomplete supervision, reward noise and reward hacking. [FRL-295](questions/FRL-295/v2/) records an external AI-generated claim about KL-regularized planning. The report addresses the narrower linear-inequality question, while the authors’ broader regularization problem extends beyond that case. Its source digest covers the raw Markdown file in the cited commit. Schema 1 treats that unpaginated report as one document, with a section in the evidence locator.
 
-[Full edition ZIP](https://frontierrltheory.com/downloads/frontierrl-2026.36.zip) · [Latest complete JSON](https://frontierrltheory.com/downloads/catalogue.json) · [Question index](data/catalogue.json) · [Complete BibTeX](https://frontierrltheory.com/downloads/sources.bib) · [Part 1](data/sources.bib) · [Part 2](data/sources-02.bib) · [Part 3](data/sources-03.bib) · [Verification](VERIFICATION.md) · [Contributing](CONTRIBUTING.md)
+[Full edition ZIP](https://frontierrltheory.com/downloads/frontierrl-2026.37.zip) · [Latest complete JSON](https://frontierrltheory.com/downloads/catalogue.json) · [Question index](data/catalogue.json) · [Complete BibTeX](https://frontierrltheory.com/downloads/sources.bib) · [Part 1](data/sources.bib) · [Part 2](data/sources-02.bib) · [Part 3](data/sources-03.bib) · [Verification](VERIFICATION.md) · [Contributing](CONTRIBUTING.md)
 
 Joining the BibTeX parts in order with one blank line between them reproduces the complete download. The ZIP includes the complete schema 1 catalogue. From edition 2026.7, the GitHub index uses schema 2. It lists each question’s path and SHA-256 digest alongside the digest of the complete catalogue. Every revision and its sources remain available in this repository.
 

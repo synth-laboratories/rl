@@ -1,0 +1,116 @@
+{
+  "edition": "2026.37",
+  "posed": "2026-05-22",
+  "question": {
+    "boundary": "The matching exponent for Sobolev MDPs uses numerical per-step rewards. Kernel dueling bandits omit the transition process. Neither supplies the exponent under the two-trajectory oracle.",
+    "id": "FRL-850",
+    "lead": "PROSTO attains sublinear regret for polynomial eigendecay. The authors ask whether order-optimal regret is achievable under trajectory-only comparisons.",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><munder><mi>inf</mi><mi>𝒜</mi></munder><munder><mi>sup</mi><mrow><mi>M</mi><mo>∈</mo><msub><mi>ℳ</mi><mi>k</mi></msub></mrow></munder><munder><mi>sup</mi><mi>Init</mi></munder><mi>𝔼</mi><mo>[</mo><msub><mi>ℜ</mi><mi>K</mi></msub><mo>(</mo><mi>𝒜</mi><mo>,</mo><mi>M</mi><mo>,</mo><mi>Init</mi><mo>)</mo><mo>]</mo><mo>=</mo><mover><mi>Θ</mi><mo>~</mo></mover><mo>(</mo><msup><mi>K</mi><msub><mi>ρ</mi><mi>pref</mi></msub></msup><mo>)</mo></mrow><annotation encoding=\"application/x-tex\">\\inf_{\\mathcal A}\\sup_{M\\in\\mathcal M_k}\\sup_{\\mathsf{Init}}\\mathbb E[\\mathfrak R_K(\\mathcal A,M,\\mathsf{Init})]=\\widetilde\\Theta(K^{\\rho_{\\mathrm{pref}}})</annotation></semantics></math>",
+    "meaning": "Identify the power ρ_pref of the number of comparison rounds up to logarithms by matching upper and lower bounds. An algorithm may differ from PROSTO. Keep horizon, domain dimensions, smoothness, RKHS and link parameters fixed while K grows. The expected minimax formulation and Matérn specialization are editorial choices. The source specifies no conjectured exponent.",
+    "page": 9,
+    "paper": "kernelprefprosto",
+    "progress": [
+      {
+        "id": "FRL-850-E1",
+        "note": "PROSTO gives a high-probability cumulative weak-regret upper bound depending on kernel eigendecay, horizon and link conditioning. The paper supplies no matching minimax lower bound.",
+        "page": 7,
+        "paper": "kernelprefprosto",
+        "where": "Section 4, Theorem 4.1 and Eq. (10)"
+      },
+      {
+        "id": "FRL-850-E2",
+        "note": "Identifies a matching episode exponent for a Sobolev MDP model with numerical per-step rewards. The upper bound uses those rewards directly.",
+        "page": 28,
+        "paper": "sobolevregret",
+        "where": "Section 7, Theorems 7.1–7.2, pp. 28–30"
+      },
+      {
+        "id": "FRL-850-E3",
+        "note": "Provides kernelized preference-learning guarantees at one step. The observation model omits a multi-step controlled transition process.",
+        "page": 8,
+        "paper": "stackduels",
+        "where": "Section 5, Theorem 6, PDF p. 8"
+      },
+      {
+        "id": "FRL-850-E4",
+        "note": "Gives general trajectory-comparison regret controlled by the dual episodic eluder dimension under realizability, completeness and link assumptions, with a linear MDP specialization. It compares against an earlier executed trajectory.",
+        "page": 8,
+        "paper": "episodicdualed",
+        "where": "Section 2, comparison protocol, PDF p. 3, and Section 4, Theorem 4.1 and Proposition 4.2, PDF p. 8"
+      }
+    ],
+    "related": [
+      "FRL-078",
+      "FRL-256",
+      "FRL-621"
+    ],
+    "revision": 1,
+    "setup": "Fix H ≥ 2, a compact product state–action domain and a Matérn kernel satisfying the source assumptions. The class ℳ_k has a stage-homogeneous reward and potentially stage-dependent transition densities. The reward and each transition density as a function of the current state and action lie in the unit RKHS ball, as in Eq. (4). In each of K rounds, the learner sees the common start state and executes two policies from it. It observes both trajectories and one Bradley–Terry comparison on the difference of their latent cumulative rewards. No numerical reward is observed. Init ranges over the source’s admissible choices of start states. Weak regret sums optimal value minus the average of the two executed policy values at each start.",
+    "status": "Open question",
+    "tex": "\\inf_{\\mathcal A}\\sup_{M\\in\\mathcal M_k}\\sup_{\\mathsf{Init}}\\mathbb E[\\mathfrak R_K(\\mathcal A,M,\\mathsf{Init})]=\\widetilde\\Theta(K^{\\rho_{\\mathrm{pref}}})",
+    "title": "What is the best regret rate for kernel MDPs with trajectory comparisons?",
+    "topic": "Learning theory",
+    "where": "Section 5, final paragraph, PDF and printed p. 9. Section 2 and Theorem 4.1",
+    "year": 2026
+  },
+  "source_versions": {
+    "episodicdualed": "2026-07",
+    "kernelprefprosto": "2026-05-25",
+    "sobolevregret": "2026-11-07",
+    "stackduels": "2024-12"
+  },
+  "sources": {
+    "episodicdualed": {
+      "authors": [
+        "Chenjie Mao",
+        "Yi Fan",
+        "Ning Zhang",
+        "Chongjie Zhang"
+      ],
+      "edition": "ICML 2026",
+      "pages": 33,
+      "sha256": "bd6aa7bd7bfd76e745f0c4defd85e8ffc31142b1e39c6559476d6cdde30afa18",
+      "title": "Rethinking the Hardness of PbRL: A Provable General Regret Bound",
+      "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/mao26a/mao26a.pdf",
+      "year": 2026
+    },
+    "kernelprefprosto": {
+      "authors": [
+        "Nikola Pavlovic",
+        "Sattar Vakili",
+        "Qing Zhao"
+      ],
+      "edition": "arXiv 2605.23650v2",
+      "pages": 40,
+      "sha256": "6fe6443ad1f2472c69e99b0db34de827a8dd722129c3264559a7faf51c3cbe18",
+      "title": "Learning Kernel-Based MDPs from Episodic Preferential Feedback",
+      "url": "https://arxiv.org/pdf/2605.23650v2",
+      "year": 2026
+    },
+    "sobolevregret": {
+      "authors": [
+        "Haichen Hu",
+        "David Simchi-Levi"
+      ],
+      "edition": "arXiv 2610.34045v2",
+      "pages": 113,
+      "sha256": "af7fec7a0c4524a2a8777f0debbdd02e5b5da67b82cbb38a5ee870e994a9bf81",
+      "title": "Minimax Regret for Sobolev Kernel-Based Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/2610.34045v2",
+      "year": 2026
+    },
+    "stackduels": {
+      "authors": [
+        "Barna Pásztor",
+        "Parnian Kassraie",
+        "Andreas Krause"
+      ],
+      "edition": "NeurIPS 2024",
+      "pages": 38,
+      "sha256": "626a722ee440c9683e968a90a0df30f9bd63b8f98d4a88016250949a0fd524f7",
+      "title": "Bandits with Preference Feedback: A Stackelberg Game Perspective",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/1646e34971facbcda3727d1dc28ab635-Paper-Conference.pdf",
+      "year": 2024
+    }
+  }
+}
