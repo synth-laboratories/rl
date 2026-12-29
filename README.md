@@ -4,7 +4,7 @@
 
 Edition 2026.37 · Reviewed 29 Dec 2026
 
-The 860 questions come from the reinforcement learning literature. **665** have no listed answer, **184** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 860 questions come from the reinforcement learning literature. **664** have no listed answer, **185** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -15,12 +15,6 @@ These submissions include partial results and answers under explicit assumptions
 [All submissions, summaries and proof links](solutions/)
 
 ### Recent submissions
-
-[**FRL-605 · Can online portfolio selection achieve O(d log T) regret in poly(d, log T) time per round?**](solutions/FRL-605/v1/) · Jouanne, Santoni and Scullin meet the target with exact logs and exponentials. This proposal uses arithmetic and comparisons alone.
-
-For arbitrary nonzero nonnegative returns, the rule attains O(d log(T+d)) regret with O(d) groups, O(d³) total real storage and O(d⁵ log²(2d)) field operations and comparisons per round.
-
-[One-pager](solutions/FRL-605/v1/summary.md) · [Paper](solutions/FRL-605/v1/manuscript.md) · [Lean](solutions/FRL-605/v1/lean/Solution.lean) · [Prior work](solutions/FRL-605/v1/review/literature.md)
 
 [**FRL-613 · What is the assumption-free minimax regret for heavy-tailed bandits with unknown moment parameters?**](solutions/FRL-613/v1/) · Genalti and Metelli give the polynomial tradeoff. This proposal removes the logarithms and treats every cap on the moment scale.
 
@@ -51,6 +45,12 @@ A proposed one-pass estimator uses O(SA) words. On rapidly mixing examples with 
 Two tasks share the observation experiments, reward rows up to permutation, the entire constrained DEC curve and online estimation costs. A proposed calculation that keeps the pairing of costs and observations gives arbitrarily accurate bounds for finite models and actions.
 
 [One-pager](solutions/FRL-610/v1/summary.md) · [Paper](solutions/FRL-610/v1/manuscript.md) · [Lean](solutions/FRL-610/v1/lean/Solution.lean) · [Prior work](solutions/FRL-610/v1/review/literature.md)
+
+[**FRL-620 · Does direct policy gradient converge globally on the noisy dynamic output-feedback LQG landscape?**](solutions/FRL-620/v1/) · Ordinary gradient descent can fail from a minimal, nonstationary controller. The proposed perturbed method gives geometric cost convergence for each fixed instance.
+
+The method tries small offsets in controller coordinates, runs ordinary gradient steps, and retains the best stable result. The bound needs exact cost and gradient queries, including rejection of unstable trials. The constants can be large.
+
+[One-pager](solutions/FRL-620/v1/summary.md) · [Paper](solutions/FRL-620/v1/manuscript.md) · [Lean](solutions/FRL-620/v1/lean/Solution.lean) · [Prior work](solutions/FRL-620/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -691,7 +691,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 |FRL-617|[Can an oracle-efficient offline RL algorithm achieve the O(N^(−1/2)) rate under Bellman-consistent pessimism?](questions/FRL-617/v1/)|Learning theory|Open question|
 |FRL-618|[Do unregularized exact, categorical, or quantile distributional Q-learning converge in tabular control?](questions/FRL-618/v1/)|Optimization|[Lean submission](solutions/FRL-618/v1/)|
 |FRL-619|[Can streaming asynchronous Markovian Q-learning match the instance-optimal local minimax l_∞ rate?](questions/FRL-619/v1/)|Optimization|[Lean submission](solutions/FRL-619/v1/)|
-|FRL-620|[Does direct policy gradient converge globally on the noisy dynamic output-feedback LQG landscape?](questions/FRL-620/v1/)|Optimization|Open question|
+|FRL-620|[Does direct policy gradient converge globally on the noisy dynamic output-feedback LQG landscape?](questions/FRL-620/v1/)|Optimization|[Lean submission](solutions/FRL-620/v1/)|
 |FRL-621|[Can online kernel-based reinforcement learning achieve order-optimal regret across all Matérn smoothness regimes?](questions/FRL-621/v1/)|Exploration|Open question|
 |FRL-622|[Can a black-box reduction from offline nonconvex stochastic optimization to online convex optimization inherit adaptive regret?](questions/FRL-622/v1/)|Optimization|Open question|
 |FRL-623|[Can Matrix Hedge achieve dimension-free second-order variance and quantum-quantile regret on the spectraplex?](questions/FRL-623/v1/)|Learning theory|Open question|

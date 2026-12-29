@@ -1,0 +1,31 @@
+{
+  "authorship": "model-generated",
+  "checked_declarations": 50,
+  "claim": "The method tries small offsets in controller coordinates, runs ordinary gradient steps, and retains the best stable result. The bound needs exact cost and gradient queries, including rejection of unstable trials. The constants can be large.",
+  "comparison": "Lean checks the scalar obstruction in both time conventions, the minimal realization tangent identity and the schedule bound given compactness and local hypotheses. The control theory needed to verify those hypotheses is in prose.",
+  "credits": {
+    "compute": [
+      "OpenAI (inference)",
+      "Synth Laboratories (remote verification)"
+    ],
+    "model_design": [
+      "OpenAI (Codex and GPT-6.3 Astra)"
+    ]
+  },
+  "date": "2026-12-29",
+  "directory": "solutions/FRL-620/v1",
+  "human_technical_review": "pending",
+  "id": "FRL-620",
+  "lean_checked": true,
+  "priority": "unestablished",
+  "question_file": "questions/FRL-620/v1/question.json",
+  "question_revision": 1,
+  "question_sha256": "a8f21af813fb3051aa601034e6227889785fa1decdef1965549da7f3e971f748",
+  "reader_confirmation": "unrecorded",
+  "source_sha256": "c7604c30e0c5493fdf293012ffc9ad6b259b96f797b9225cb0e26c21419e00fa",
+  "theorem": "DirectLoop.minimal_trap",
+  "title": "Does direct policy gradient converge globally on the noisy dynamic output-feedback LQG landscape?",
+  "trace_coverage": "Stage records with redactions",
+  "verdict": "Ordinary gradient descent can fail from a minimal, nonstationary controller. The proposed perturbed method gives geometric cost convergence for each fixed instance.",
+  "version": 1
+}

@@ -1113,3 +1113,9 @@ A proposed one-pass estimator uses O(SA) words. On rapidly mixing examples with 
 Two tasks share the observation experiments, reward rows up to permutation, the entire constrained DEC curve and online estimation costs. A proposed calculation that keeps the pairing of costs and observations gives arbitrarily accurate bounds for finite models and actions.
 
 [One-pager](FRL-610/v1/summary.md) · [Paper](FRL-610/v1/manuscript.md) · [Lean](FRL-610/v1/lean/Solution.lean) · [Prior work](FRL-610/v1/review/literature.md)
+
+[**FRL-620 · Does direct policy gradient converge globally on the noisy dynamic output-feedback LQG landscape?**](FRL-620/v1/) · Ordinary gradient descent can fail from a minimal, nonstationary controller. The proposed perturbed method gives geometric cost convergence for each fixed instance.
+
+The method tries small offsets in controller coordinates, runs ordinary gradient steps, and retains the best stable result. The bound needs exact cost and gradient queries, including rejection of unstable trials. The constants can be large.
+
+[One-pager](FRL-620/v1/summary.md) · [Paper](FRL-620/v1/manuscript.md) · [Lean](FRL-620/v1/lean/Solution.lean) · [Prior work](FRL-620/v1/review/literature.md)

@@ -1,0 +1,71 @@
+{
+  "articles": {
+    "exercise.md": "74d6377b7131da91437ef95339a543089d439650450d7d899716da70e407bcd3",
+    "manuscript.md": "9c0a67aed1ed5cfd275d85a7c35bf62efc7054e834079f632279af9d61ffb3e6",
+    "review/literature.md": "ad77aa921967c5eff8fd5ad0a72e26711019492d5f10bc784237f6754df81374",
+    "review/scope.md": "1ac59c1b789d28fecb379c5687b181af20bb42eedb6c9cee99d6e6d2af6c01ea",
+    "summary.md": "e3c6141c83c8e2e8743dd6eb34651aa754e80de250aa9a67762e24ed2618eecd"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "fazellqr",
+      "sha256": "564aa19906fdd1e6b24a6981d33aae4a73199156d0636d51bdb835c8cdbcf90b"
+    },
+    {
+      "paper": "tangzhengli",
+      "sha256": "c70de4eb4908b58e511a5e5039a5ab22d335ae1d9c11a1977aa2c74ffbb73d0e"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the scalar obstruction in both time conventions, the minimal realization tangent identity and the schedule bound given compactness and local hypotheses. The control theory needed to verify those hypotheses is in prose. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "c624332356c51bb0f36ee4573e66a097af817bef0731e3398a27cc3ae8f173d2",
+      "source_sha256": "c7604c30e0c5493fdf293012ffc9ad6b259b96f797b9225cb0e26c21419e00fa"
+    },
+    "inputs": [
+      "c7604c30e0c5493fdf293012ffc9ad6b259b96f797b9225cb0e26c21419e00fa"
+    ],
+    "released_source_sha256": "c7604c30e0c5493fdf293012ffc9ad6b259b96f797b9225cb0e26c21419e00fa"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.3 Astra"
+  },
+  "problem": "FRL-620",
+  "question_source_pdf_sha256": "c70de4eb4908b58e511a5e5039a5ab22d335ae1d9c11a1977aa2c74ffbb73d0e",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Zheng and Tang already proved the continuous-time landscape result. Human technical review and priority remain pending."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 50 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}
