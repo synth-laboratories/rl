@@ -1173,3 +1173,9 @@ A large pulse reveals the response of an unknown system. A bounded disturbance c
 The proposed update uses two vectors, rounds to an integer grid and never restarts. A separate packing argument bounds the bits needed to describe a usable policy.
 
 [One-pager](FRL-630/v1/summary.md) · [Paper](FRL-630/v1/manuscript.md) · [Lean](FRL-630/v1/lean/Solution.lean) · [Prior work](FRL-630/v1/review/literature.md)
+
+[**FRL-632 · Can a model-free online constrained MDP algorithm achieve hard zero constraint violation and square-root regret with unknown Slater margin?**](FRL-632/v1/) · The proposed model-free learner keeps every episode’s expected cost within budget and achieves square-root reward regret without knowing the safety margin.
+
+Two saved policies let the learner try a new policy safely. A second construction uses fresh action randomness at each step with a Markov baseline.
+
+[One-pager](FRL-632/v1/summary.md) · [Paper](FRL-632/v1/manuscript.md) · [Lean](FRL-632/v1/lean/Solution.lean) · [Prior work](FRL-632/v1/review/literature.md)

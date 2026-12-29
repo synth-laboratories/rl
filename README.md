@@ -4,7 +4,7 @@
 
 Edition 2026.37 · Reviewed 29 Dec 2026
 
-The 860 questions come from the reinforcement learning literature. **655** have no listed answer, **194** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 860 questions come from the reinforcement learning literature. **654** have no listed answer, **195** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -15,12 +15,6 @@ These submissions include partial results and answers under explicit assumptions
 [All submissions, summaries and proof links](solutions/)
 
 ### Recent submissions
-
-[**FRL-626 · Does uncoupled single-timescale policy gradient descent-ascent converge globally to the Nash equilibrium in zero-sum LQ dynamic games?**](solutions/FRL-626/v1/) · A single scalar game defeats every shared simultaneous step rule from the same feasible start. No fixed schedule works from every start under either alternating order.
-
-Recomputing the second gradient can rescue the scalar game. In a second family the best margin a controller-first recovery can preserve has exponent three to the power of a spectral approximation degree.
-
-[One-pager](solutions/FRL-626/v1/summary.md) · [Paper](solutions/FRL-626/v1/manuscript.md) · [Lean](solutions/FRL-626/v1/lean/Solution.lean) · [Prior work](solutions/FRL-626/v1/review/literature.md)
 
 [**FRL-637 · What is the exact dimension exponent in dynamic regret for non-stationary linear bandits with general time-varying action sets?**](solutions/FRL-637/v1/) · The proposed dimension exponent is two thirds. A single policy can adapt to the variation budget when menus are fixed in advance. For adaptive menus that guarantee is impossible.
 
@@ -51,6 +45,12 @@ A large pulse reveals the response of an unknown system. A bounded disturbance c
 The proposed update uses two vectors, rounds to an integer grid and never restarts. A separate packing argument bounds the bits needed to describe a usable policy.
 
 [One-pager](solutions/FRL-630/v1/summary.md) · [Paper](solutions/FRL-630/v1/manuscript.md) · [Lean](solutions/FRL-630/v1/lean/Solution.lean) · [Prior work](solutions/FRL-630/v1/review/literature.md)
+
+[**FRL-632 · Can a model-free online constrained MDP algorithm achieve hard zero constraint violation and square-root regret with unknown Slater margin?**](solutions/FRL-632/v1/) · The proposed model-free learner keeps every episode’s expected cost within budget and achieves square-root reward regret without knowing the safety margin.
+
+Two saved policies let the learner try a new policy safely. A second construction uses fresh action randomness at each step with a Markov baseline.
+
+[One-pager](solutions/FRL-632/v1/summary.md) · [Paper](solutions/FRL-632/v1/manuscript.md) · [Lean](solutions/FRL-632/v1/lean/Solution.lean) · [Prior work](solutions/FRL-632/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -703,7 +703,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 |FRL-629|[Can a single dueling bandit algorithm achieve best-of-both-worlds regret for von Neumann or Copeland winners without a Condorcet winner?](questions/FRL-629/v1/)|Exploration|Open question|
 |FRL-630|[Can single-loop unregularized Nash learning from human feedback achieve optimal last-iterate sample complexity with degenerate-support equilibria?](questions/FRL-630/v1/)|Optimization|[Lean submission](solutions/FRL-630/v1/)|
 |FRL-631|[Can oracle-free online learning solve general well-conditioned low-rank predictive state representations in quasipolynomial time?](questions/FRL-631/v1/)|Partial observability|Open question|
-|FRL-632|[Can a model-free online constrained MDP algorithm achieve hard zero constraint violation and square-root regret with unknown Slater margin?](questions/FRL-632/v1/)|Exploration|Open question|
+|FRL-632|[Can a model-free online constrained MDP algorithm achieve hard zero constraint violation and square-root regret with unknown Slater margin?](questions/FRL-632/v1/)|Exploration|[Lean submission](solutions/FRL-632/v1/)|
 |FRL-633|[Can an ERM-oracle-efficient local-simulator RL algorithm work under plain coverability and optimal action-value realizability?](questions/FRL-633/v1/)|Exploration|Open question|
 |FRL-634|[Can radically uncoupled learning converge in polynomial time to approximate CCE or CE in general-sum discounted Markov games?](questions/FRL-634/v1/)|Planning|Open question|
 |FRL-635|[Can an offline least-squares regression oracle achieve optimal contextual bandit regret under adversarial contexts?](questions/FRL-635/v1/)|Learning theory|Open question|

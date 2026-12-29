@@ -1,0 +1,75 @@
+{
+  "articles": {
+    "exercise.md": "62fe1fbbbadc0fafa5910909542e6125f750fd626ef36b4c81b5edd61b69f59a",
+    "manuscript.md": "e53c5568555fadf765f6a2eeb5206c82726f788e18d01c4934bbbb4cc921ce1b",
+    "review/literature.md": "87062cb4368cff7da532d4ed441772c176dcea1599a98ef8bba5c8c1e9979db6",
+    "review/scope.md": "f18b01a2745a3b0c5248c800833f1d8d1fc0d0cf96a490601928008653d1ea80",
+    "summary.md": "88d2182eda1dc697e9c9f289c4f308bdb7550cfce1c350a4c33ac16fc4181438"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "liuzeroviol",
+      "sha256": "f1e5c68395b53424030927a693f257f5fd8a2d5512fbffd4e590edfcb3ab1a27"
+    },
+    {
+      "paper": "mullertruly",
+      "sha256": "a8bb1d64c34edb243f88db7601afb724e790f4a5daeb90618154fcb9d4e9bcae"
+    },
+    {
+      "paper": "weitripleq",
+      "sha256": "0a1fd6b12160397590b6565794e36024e443e1543c5ef8c70af107138cc1b58e"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the single-episode rule and finite parts of the learning, occupancy and lower-bound arguments. The probability and regret theorems are in the manuscript. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "47b7175179c03c0fd97b98e2ae7f6c3baee1388f504972a1582d50fd2bf51d91",
+      "source_sha256": "a9d083ca4e834337248c545075a3855b9e1a36697457f17b4454458bfff0eb32"
+    },
+    "inputs": [
+      "a9d083ca4e834337248c545075a3855b9e1a36697457f17b4454458bfff0eb32"
+    ],
+    "released_source_sha256": "a9d083ca4e834337248c545075a3855b9e1a36697457f17b4454458bfff0eb32"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.3 Astra"
+  },
+  "problem": "FRL-632",
+  "question_source_pdf_sha256": "0a1fd6b12160397590b6565794e36024e443e1543c5ef8c70af107138cc1b58e",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Safety concerns each policy’s value. A trajectory can exceed budget. The optimal horizon dependence remains open. Human review and priority are pending."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 96 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}
