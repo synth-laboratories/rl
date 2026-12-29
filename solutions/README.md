@@ -1119,3 +1119,9 @@ Two tasks share the observation experiments, reward rows up to permutation, the 
 The method tries small offsets in controller coordinates, runs ordinary gradient steps, and retains the best stable result. The bound needs exact cost and gradient queries, including rejection of unstable trials. The constants can be large.
 
 [One-pager](FRL-620/v1/summary.md) · [Paper](FRL-620/v1/manuscript.md) · [Lean](FRL-620/v1/lean/Solution.lean) · [Prior work](FRL-620/v1/review/literature.md)
+
+[**FRL-617 · Can an oracle-efficient offline RL algorithm achieve the O(N^(−1/2)) rate under Bellman-consistent pessimism?**](FRL-617/v1/) · A polynomial number of ordinary supervised calls can leave a constant loss, even with exact Bellman closure and a covered optimal policy.
+
+Two states can reveal separate decisions while hiding how they fit together. The lower bound allows arbitrary output policies. With a greedy selector for mixtures of critics, the proposed reduction recovers the inverse square root rate.
+
+[One-pager](FRL-617/v1/summary.md) · [Paper](FRL-617/v1/manuscript.md) · [Lean](FRL-617/v1/lean/Solution.lean) · [Prior work](FRL-617/v1/review/literature.md)

@@ -4,7 +4,7 @@
 
 Edition 2026.37 · Reviewed 29 Dec 2026
 
-The 860 questions come from the reinforcement learning literature. **664** have no listed answer, **185** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 860 questions come from the reinforcement learning literature. **663** have no listed answer, **186** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -15,12 +15,6 @@ These submissions include partial results and answers under explicit assumptions
 [All submissions, summaries and proof links](solutions/)
 
 ### Recent submissions
-
-[**FRL-613 · What is the assumption-free minimax regret for heavy-tailed bandits with unknown moment parameters?**](solutions/FRL-613/v1/) · Genalti and Metelli give the polynomial tradeoff. This proposal removes the logarithms and treats every cap on the moment scale.
-
-Even at unit moment bound, the finite-variance target forces a worse exponent than the balanced target at each order 1+ε with 0<ε<1/4. The proposed policy matches the profile across orders at each cap up to universal factors.
-
-[One-pager](solutions/FRL-613/v1/summary.md) · [Paper](solutions/FRL-613/v1/manuscript.md) · [Lean](solutions/FRL-613/v1/lean/Solution.lean) · [Prior work](solutions/FRL-613/v1/review/literature.md)
 
 [**FRL-601 · Can simple stochastic games with k random vertices be solved deterministically in single-exponential 2^O(k) poly(n) time?**](solutions/FRL-601/v1/) · Ibsen-Jensen and Miltersen give the deterministic fair-coin bound. OpenAI covers rational probabilities. This proposal treats a whole family of chance laws.
 
@@ -51,6 +45,12 @@ Two tasks share the observation experiments, reward rows up to permutation, the 
 The method tries small offsets in controller coordinates, runs ordinary gradient steps, and retains the best stable result. The bound needs exact cost and gradient queries, including rejection of unstable trials. The constants can be large.
 
 [One-pager](solutions/FRL-620/v1/summary.md) · [Paper](solutions/FRL-620/v1/manuscript.md) · [Lean](solutions/FRL-620/v1/lean/Solution.lean) · [Prior work](solutions/FRL-620/v1/review/literature.md)
+
+[**FRL-617 · Can an oracle-efficient offline RL algorithm achieve the O(N^(−1/2)) rate under Bellman-consistent pessimism?**](solutions/FRL-617/v1/) · A polynomial number of ordinary supervised calls can leave a constant loss, even with exact Bellman closure and a covered optimal policy.
+
+Two states can reveal separate decisions while hiding how they fit together. The lower bound allows arbitrary output policies. With a greedy selector for mixtures of critics, the proposed reduction recovers the inverse square root rate.
+
+[One-pager](solutions/FRL-617/v1/summary.md) · [Paper](solutions/FRL-617/v1/manuscript.md) · [Lean](solutions/FRL-617/v1/lean/Solution.lean) · [Prior work](solutions/FRL-617/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -688,7 +688,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 |FRL-614|[Can online RL under linear Bellman completeness run in polynomial time when the action count A grows?](questions/FRL-614/v1/)|Learning theory|Open question|
 |FRL-615|[Can a polynomial-time algorithm achieve √K regret in adversarial linear MDPs with unknown transitions and bandit feedback?](questions/FRL-615/v1/)|Exploration|Open question|
 |FRL-616|[Can online self-play learn a Markovian Nash equilibrium in zero-sum Markov games with Õ(H³ S (A+B)/ε²) episodes?](questions/FRL-616/v1/)|Exploration|Open question|
-|FRL-617|[Can an oracle-efficient offline RL algorithm achieve the O(N^(−1/2)) rate under Bellman-consistent pessimism?](questions/FRL-617/v1/)|Learning theory|Open question|
+|FRL-617|[Can an oracle-efficient offline RL algorithm achieve the O(N^(−1/2)) rate under Bellman-consistent pessimism?](questions/FRL-617/v1/)|Learning theory|[Lean submission](solutions/FRL-617/v1/)|
 |FRL-618|[Do unregularized exact, categorical, or quantile distributional Q-learning converge in tabular control?](questions/FRL-618/v1/)|Optimization|[Lean submission](solutions/FRL-618/v1/)|
 |FRL-619|[Can streaming asynchronous Markovian Q-learning match the instance-optimal local minimax l_∞ rate?](questions/FRL-619/v1/)|Optimization|[Lean submission](solutions/FRL-619/v1/)|
 |FRL-620|[Does direct policy gradient converge globally on the noisy dynamic output-feedback LQG landscape?](questions/FRL-620/v1/)|Optimization|[Lean submission](solutions/FRL-620/v1/)|

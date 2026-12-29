@@ -1,0 +1,71 @@
+{
+  "articles": {
+    "exercise.md": "d271b6d4264a7186c18e80d5445a1b5ee3bc67cfd67ec9e392fae64999eb56af",
+    "manuscript.md": "cca499fe0f7d717c7699d043d3d4f141473b7d42040b1dcc21428b79a7dbb509",
+    "review/literature.md": "7ee4596989ff4f7c2aed6c94f1174cb3ce612eb428a5b83bccb7d2b2bbedde61",
+    "review/scope.md": "845528fad55b6b2f571ee164dbbe6f74577eb963355d01a1770dd5887ff6efa2",
+    "summary.md": "d06304e5f8c1b249de405c5756b11ea0a728aad50844651bb2330870bf2a5c34"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "bellmanpessimism",
+      "sha256": "67a55961b704ac995e9c422f6b9e6d1b9da499faa410d92a25ef075a028d0498"
+    },
+    {
+      "paper": "chengatac",
+      "sha256": "f75d1524f2e7207553f9d29de72637e92f1d807a95ee448b6abedf0d863770fd"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks finite parts of the construction, the adaptive comparison given score tails and a fresh test action, and parts of the positive bounds. The random construction, oracle laws and concentration arguments are in prose. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "e85f168978d76bf294cafb836c3e4b36b835fb552c26c4eb098d022c0b9acb5a",
+      "source_sha256": "102fdde50e38978a7f928d662cb61d3b64412b0d9027f44acc7bf1515f97d224"
+    },
+    "inputs": [
+      "102fdde50e38978a7f928d662cb61d3b64412b0d9027f44acc7bf1515f97d224"
+    ],
+    "released_source_sha256": "102fdde50e38978a7f928d662cb61d3b64412b0d9027f44acc7bf1515f97d224"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.3 Astra"
+  },
+  "problem": "FRL-617",
+  "question_source_pdf_sha256": "f75d1524f2e7207553f9d29de72637e92f1d807a95ee448b6abedf0d863770fd",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The result specifies two black-box interfaces. Access to an explicit representation can change the problem. Human review and priority remain pending."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 64 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}
