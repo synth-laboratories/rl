@@ -1,0 +1,67 @@
+{
+  "articles": {
+    "exercise.md": "0085c6168d984409b813df04da8dce68c9dbc8a36946859e8275ec519e0cb14c",
+    "manuscript.md": "fc37cefad08408bc16621a86f33f4f5527c81b34c0c878c0279ae5086ec2f5e5",
+    "review/literature.md": "51abba069f3998c7a866a2975fc97cc5d110522be1929b5d542a38f9796d7ce7",
+    "review/scope.md": "b52f1cdba50d2ac79c139cc5a2d27bd9555b614cb50da96909cc9d48e340d4a8",
+    "summary.md": "6a017bdf780165b992c2adcfc5b3d7a127b5e8b17b72c30577596265c29b2429"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "vakilikrlopen",
+      "sha256": "afc3480237f5a4b475b32c7aac99ddb3746ca827f61d49797dd1d0a0ba4e1578"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the finite trajectory budget and parts of the counting and spectral arguments. The regret bounds and kernel constructions use the manuscript. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "eb5f5903343e468df1c0992a89f9b9aee9bb1b08143fb838e5c9c010e156ff14",
+      "source_sha256": "cdbd6033401539152528cbb23ec14aee26ba271f0479bad627ef9f4670efbcac"
+    },
+    "inputs": [
+      "cdbd6033401539152528cbb23ec14aee26ba271f0479bad627ef9f4670efbcac"
+    ],
+    "released_source_sha256": "cdbd6033401539152528cbb23ec14aee26ba271f0479bad627ef9f4670efbcac"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.3 Astra"
+  },
+  "problem": "FRL-621",
+  "question_source_pdf_sha256": "afc3480237f5a4b475b32c7aac99ddb3746ca827f61d49797dd1d0a0ba4e1578",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The sharp horizon dependence and optimal rates for arbitrary kernels remain open. The lower bound permits a full-dimensional action set. Human review and priority are pending."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 127 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+# What earlier results establish
+
+## Which RL problem?
+
+[Vakili, p. 3](https://arxiv.org/pdf/2406.15250v1#page=3) asks about no-regret learning and the best dependence on time and horizon, under a pointwise transition assumption. The catalogue question asks for the Matérn rate and states a norm bound on Bellman backups for all bounded continuations. A pointwise density bound gives such control of the transition term under a finite reference measure. The converse can fail. The known-reward extension in §7 requires measurable action choices at the requested accuracies.
+
+[Vakili and Olkhovskaya](https://arxiv.org/abs/2306.07745) claimed the ambient exponent. [Maran et al., Appendix F](https://arxiv.org/pdf/2410.24071#page=37) and [Pavlovic, Vakili and Zhao, Appendix C](https://arxiv.org/pdf/2605.23650#page=29) analyze a difficulty with local covers of value functions evaluated at other states. Maran et al. already give a sublinear rate for a broad smooth class. The regressions in this paper use either targets fixed before data collection or a comparison with the fixed optimal value.
+
+[Hu and Simchi-Levi, Definition 3.2 and Theorems 7.1–7.2](https://arxiv.org/pdf/2610.34045v2#page=7) already give a sharp Sobolev result under their model assumptions, including a pointwise uniform bound on transition densities. Their [Lemma 3.3](https://arxiv.org/pdf/2610.34045v2#page=9) bounds state densities after the first step. Their rate depends on how the dimension is split between the state and action, and can beat the ambient exponent. We make no priority claim for solving the Sobolev density case. The proposed result uses monotone decreases at observed successors to bound replacements without requiring a density. Its worst-case lower example permits all continuous dimensions to be in the action.
+
+The self-normalization in §3 follows [Abbasi-Yadkori, Pál and Szepesvári](https://proceedings.neurips.cc/paper_files/paper/2011/file/e1d5be1c7f2f456670de3d53c7b54f4a-Paper.pdf#page=4). The localized alternatives have a precedent in [Scarlett, Bogunovic and Cevher](https://proceedings.mlr.press/v65/scarlett17a/scarlett17a.pdf#page=6). [Weisz, Amortila and Szepesvári](https://proceedings.mlr.press/v132/weisz21a/weisz21a.pdf#page=9) prove exponential planning lower bounds. Our extension with only optimal-value approximation has an exponential cost in local dimension.
+
+## Earlier algorithms with only optimal-value structure
+
+[Dong, Van Roy and Zhou, Theorem 1](https://arxiv.org/pdf/1912.06366#page=5) already treat the constant-per-aggregate case with approximate optimal values. The net bound of [Song and Sun, Theorem 4.1](https://arxiv.org/pdf/1905.00475#page=5) already yields the ambient exponent for $0<\nu<1$ on compatible domains at fixed horizon. Section 9 gives the metric calculation. [Zhang, Zhou and Ji, p. 4](https://arxiv.org/pdf/2004.10019#page=4) supply the exact schedule of stages and reuse of just the last completed stage in the local averages. The proposed method in §10 adds a correction for signed differences of features inside bins that change when a determinant doubles. It uses this correction for higher-order smoothness and transfers the result to the actual compact-domain information scale.
+
+## What can a spectrum predict?
+
+[Ma and Scarlett](https://arxiv.org/pdf/2610.11082#page=7) give a general information-gain lower bound in bandits. Their matching results use additional hypotheses. The hard power-weight example fails Hölder regularity. [Whitehouse, Wu and Ramdas, Theorem 2](https://arxiv.org/pdf/2307.07539#page=8) give the relevant regularized upper exponent for GP-UCB up to logs. [Chatterji, Pacchiano and Bartlett](https://proceedings.mlr.press/v97/chatterji19a.html) study adversarial kernel losses. The comparison by [Zhang et al., Appendix B](https://arxiv.org/pdf/2605.26585#page=30) explains the role of action set size in sign constructions for that problem.
+
+The proposed additional results use a fixed action circle and stochastic transitions. They compare two permutations of the same spectrum with equal leading maximum information gain and different minimax exponents. For general summable weights the upper and lower estimates for the worst permutation have a logarithmic gap. The claim does not give an optimal rate for each ordering. Human review and priority are pending.

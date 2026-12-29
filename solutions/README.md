@@ -1185,3 +1185,9 @@ Two saved policies let the learner try a new policy safely. A second constructio
 One trace inequality pays for all learning rates. Squaring the mean instead of averaging the square can make the guarantee impossible.
 
 [One-pager](FRL-623/v1/summary.md) · [Paper](FRL-623/v1/manuscript.md) · [Lean](FRL-623/v1/lean/Solution.lean) · [Prior work](FRL-623/v1/review/literature.md)
+
+[**FRL-621 · Can online kernel-based reinforcement learning achieve order-optimal regret across all Matérn smoothness regimes?**](FRL-621/v1/) · The proposed learner attains the information-gain rate for every positive Matérn smoothness under the catalogue’s bounded-backup assumption.
+
+The learner freezes two value estimates and replaces them when observations show that the gap between them has closed enough. It needs no transition density.
+
+[One-pager](FRL-621/v1/summary.md) · [Paper](FRL-621/v1/manuscript.md) · [Lean](FRL-621/v1/lean/Solution.lean) · [Prior work](FRL-621/v1/review/literature.md)

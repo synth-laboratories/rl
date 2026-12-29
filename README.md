@@ -4,7 +4,7 @@
 
 Edition 2026.37 · Reviewed 29 Dec 2026
 
-The 860 questions come from the reinforcement learning literature. **653** have no listed answer, **196** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 860 questions come from the reinforcement learning literature. **652** have no listed answer, **197** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -15,12 +15,6 @@ These submissions include partial results and answers under explicit assumptions
 [All submissions, summaries and proof links](solutions/)
 
 ### Recent submissions
-
-[**FRL-627 · Can a linear bandit algorithm with unknown misspecification simultaneously match linear and finite-arm minimax regret?**](solutions/FRL-627/v1/) · No. On one fixed list of arms, good performance with exact features can force linear regret when a single arm changes.
-
-The proposed bounds quantify the cost at every level of approximation error. A policy with a fixed regret budget for the linear case can attain the tradeoff without knowing that error.
-
-[One-pager](solutions/FRL-627/v1/summary.md) · [Paper](solutions/FRL-627/v1/manuscript.md) · [Lean](solutions/FRL-627/v1/lean/Solution.lean) · [Prior work](solutions/FRL-627/v1/review/literature.md)
 
 [**FRL-636 · What is the exact horizon exponent in dynamic regret for model-free non-stationary episodic MDPs with unknown variation budget?**](solutions/FRL-636/v1/) · The proposed drift exponent is two thirds in the large-sample regime. There is a separate stationary term, even at some positive budgets.
 
@@ -51,6 +45,12 @@ Two saved policies let the learner try a new policy safely. A second constructio
 One trace inequality pays for all learning rates. Squaring the mean instead of averaging the square can make the guarantee impossible.
 
 [One-pager](solutions/FRL-623/v1/summary.md) · [Paper](solutions/FRL-623/v1/manuscript.md) · [Lean](solutions/FRL-623/v1/lean/Solution.lean) · [Prior work](solutions/FRL-623/v1/review/literature.md)
+
+[**FRL-621 · Can online kernel-based reinforcement learning achieve order-optimal regret across all Matérn smoothness regimes?**](solutions/FRL-621/v1/) · The proposed learner attains the information-gain rate for every positive Matérn smoothness under the catalogue’s bounded-backup assumption.
+
+The learner freezes two value estimates and replaces them when observations show that the gap between them has closed enough. It needs no transition density.
+
+[One-pager](solutions/FRL-621/v1/summary.md) · [Paper](solutions/FRL-621/v1/manuscript.md) · [Lean](solutions/FRL-621/v1/lean/Solution.lean) · [Prior work](solutions/FRL-621/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -692,7 +692,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 |FRL-618|[Do unregularized exact, categorical, or quantile distributional Q-learning converge in tabular control?](questions/FRL-618/v1/)|Optimization|[Lean submission](solutions/FRL-618/v1/)|
 |FRL-619|[Can streaming asynchronous Markovian Q-learning match the instance-optimal local minimax l_∞ rate?](questions/FRL-619/v1/)|Optimization|[Lean submission](solutions/FRL-619/v1/)|
 |FRL-620|[Does direct policy gradient converge globally on the noisy dynamic output-feedback LQG landscape?](questions/FRL-620/v1/)|Optimization|[Lean submission](solutions/FRL-620/v1/)|
-|FRL-621|[Can online kernel-based reinforcement learning achieve order-optimal regret across all Matérn smoothness regimes?](questions/FRL-621/v1/)|Exploration|Open question|
+|FRL-621|[Can online kernel-based reinforcement learning achieve order-optimal regret across all Matérn smoothness regimes?](questions/FRL-621/v1/)|Exploration|[Lean submission](solutions/FRL-621/v1/)|
 |FRL-622|[Can a black-box reduction from offline nonconvex stochastic optimization to online convex optimization inherit adaptive regret?](questions/FRL-622/v1/)|Optimization|Open question|
 |FRL-623|[Can Matrix Hedge achieve dimension-free second-order variance and quantum-quantile regret on the spectraplex?](questions/FRL-623/v1/)|Learning theory|[Lean submission](solutions/FRL-623/v1/)|
 |FRL-624|[Can offline trajectory RL achieve polynomial runtime under linear all-policy action-value realizability and concentrability?](questions/FRL-624/v1/)|Learning theory|Open question|
