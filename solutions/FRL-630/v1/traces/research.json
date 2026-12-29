@@ -1,0 +1,79 @@
+{
+  "articles": {
+    "exercise.md": "a5221c40d5bb1d7ad39a80845b76fb06944063f13b80f938da8681d728d60fc0",
+    "manuscript.md": "da7c43d5c6972ed1756518158828ac0d12ac5c05b36fb943ad95dbb0cc3b2f33",
+    "review/literature.md": "8468e025c508fa9216f79fd0bac94ec3e539abc313792f1954adf840d33c559f",
+    "review/scope.md": "fe1ca49ce46563c32951964f104e7466c93b273cbbd3eceed4ade7102191efdb",
+    "summary.md": "8f523ccfa1608e0e57c19c6dc2734ecffb49c5b19428ebffdda9e7914e57e293"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "munosnlhf",
+      "sha256": "c854c30e29031781de081cb6db748778001baa81e56839a3eabfb1262dfaaf2e"
+    },
+    {
+      "paper": "swamyspo",
+      "sha256": "a8c9edd12526b5e429bd34203014a477e6e632d92f3709e00bf7792198cdabb3"
+    },
+    {
+      "paper": "yenlhf",
+      "sha256": "67474fddbb1711c51ff64fb8f31205bf5125ccf2a4992373c8cae3394d8892d1"
+    },
+    {
+      "paper": "zhouegpo",
+      "sha256": "c94bb5e7cdf958814b296b6b5bcb52f773a76ad92425a4276bf6753f56e97f20"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks finite sampling, normalization, progress and game comparisons. The probability bounds and asymptotic memory results use the manuscript. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "7ab2277fe68f6a55c4ab70102ff01c0f6c0fd025aca47719e48f269ab2e1772c",
+      "source_sha256": "a92f4c8361e60ab35ca5c49c02b9be808ccbbd714c811712194bfec5c26c957b"
+    },
+    "inputs": [
+      "a92f4c8361e60ab35ca5c49c02b9be808ccbbd714c811712194bfec5c26c957b"
+    ],
+    "released_source_sha256": "a92f4c8361e60ab35ca5c49c02b9be808ccbbd714c811712194bfec5c26c957b"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.3 Astra"
+  },
+  "problem": "FRL-630",
+  "question_source_pdf_sha256": "c854c30e29031781de081cb6db748778001baa81e56839a3eabfb1262dfaaf2e",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Zhang’s matrix-game result already implies the rate by a sampling reduction. Human review and priority remain pending."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 83 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

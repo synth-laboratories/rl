@@ -1167,3 +1167,9 @@ A model-free learner compares fresh policies with its main policy over the same 
 A large pulse reveals the response of an unknown system. A bounded disturbance construction limits how much a learner can learn from moving or taking large actions.
 
 [One-pager](FRL-625/v1/summary.md) · [Paper](FRL-625/v1/manuscript.md) · [Lean](FRL-625/v1/lean/Solution.lean) · [Prior work](FRL-625/v1/review/literature.md)
+
+[**FRL-630 · Can single-loop unregularized Nash learning from human feedback achieve optimal last-iterate sample complexity with degenerate-support equilibria?**](FRL-630/v1/) · Yes. Both responses can be sampled from the same current policy. Its last-iterate gap has the optimal order up to logarithms.
+
+The proposed update uses two vectors, rounds to an integer grid and never restarts. A separate packing argument bounds the bits needed to describe a usable policy.
+
+[One-pager](FRL-630/v1/summary.md) · [Paper](FRL-630/v1/manuscript.md) · [Lean](FRL-630/v1/lean/Solution.lean) · [Prior work](FRL-630/v1/review/literature.md)

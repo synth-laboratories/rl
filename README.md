@@ -4,7 +4,7 @@
 
 Edition 2026.37 · Reviewed 29 Dec 2026
 
-The 860 questions come from the reinforcement learning literature. **656** have no listed answer, **193** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 860 questions come from the reinforcement learning literature. **655** have no listed answer, **194** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -15,12 +15,6 @@ These submissions include partial results and answers under explicit assumptions
 [All submissions, summaries and proof links](solutions/)
 
 ### Recent submissions
-
-[**FRL-612 · What is the exact minimax regret of linear contextual bandits under joint differential privacy?**](solutions/FRL-612/v1/) · The privacy input matters. In one dimension with bounded rewards, exact scalar privacy allows square-root regret. Table privacy can force linear regret.
-
-A test for the effect of an action gives matching rates up to logarithms in a high-privacy regime with fixed scalar inputs. A separate algorithm protects whole reward tables. The general minimax curve remains open.
-
-[One-pager](solutions/FRL-612/v1/summary.md) · [Paper](solutions/FRL-612/v1/manuscript.md) · [Lean](solutions/FRL-612/v1/lean/Solution.lean) · [Prior work](solutions/FRL-612/v1/review/literature.md)
 
 [**FRL-626 · Does uncoupled single-timescale policy gradient descent-ascent converge globally to the Nash equilibrium in zero-sum LQ dynamic games?**](solutions/FRL-626/v1/) · A single scalar game defeats every shared simultaneous step rule from the same feasible start. No fixed schedule works from every start under either alternating order.
 
@@ -51,6 +45,12 @@ A model-free learner compares fresh policies with its main policy over the same 
 A large pulse reveals the response of an unknown system. A bounded disturbance construction limits how much a learner can learn from moving or taking large actions.
 
 [One-pager](solutions/FRL-625/v1/summary.md) · [Paper](solutions/FRL-625/v1/manuscript.md) · [Lean](solutions/FRL-625/v1/lean/Solution.lean) · [Prior work](solutions/FRL-625/v1/review/literature.md)
+
+[**FRL-630 · Can single-loop unregularized Nash learning from human feedback achieve optimal last-iterate sample complexity with degenerate-support equilibria?**](solutions/FRL-630/v1/) · Yes. Both responses can be sampled from the same current policy. Its last-iterate gap has the optimal order up to logarithms.
+
+The proposed update uses two vectors, rounds to an integer grid and never restarts. A separate packing argument bounds the bits needed to describe a usable policy.
+
+[One-pager](solutions/FRL-630/v1/summary.md) · [Paper](solutions/FRL-630/v1/manuscript.md) · [Lean](solutions/FRL-630/v1/lean/Solution.lean) · [Prior work](solutions/FRL-630/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -701,7 +701,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 |FRL-627|[Can a linear bandit algorithm with unknown misspecification simultaneously match linear and finite-arm minimax regret?](questions/FRL-627/v1/)|Exploration|[Lean submission](solutions/FRL-627/v1/)|
 |FRL-628|[Can a polynomial-time algorithm beat the 2-approximation barrier for heterogeneous monotone restless multi-armed bandits?](questions/FRL-628/v1/)|Planning|Open question|
 |FRL-629|[Can a single dueling bandit algorithm achieve best-of-both-worlds regret for von Neumann or Copeland winners without a Condorcet winner?](questions/FRL-629/v1/)|Exploration|Open question|
-|FRL-630|[Can single-loop unregularized Nash learning from human feedback achieve optimal last-iterate sample complexity with degenerate-support equilibria?](questions/FRL-630/v1/)|Optimization|Open question|
+|FRL-630|[Can single-loop unregularized Nash learning from human feedback achieve optimal last-iterate sample complexity with degenerate-support equilibria?](questions/FRL-630/v1/)|Optimization|[Lean submission](solutions/FRL-630/v1/)|
 |FRL-631|[Can oracle-free online learning solve general well-conditioned low-rank predictive state representations in quasipolynomial time?](questions/FRL-631/v1/)|Partial observability|Open question|
 |FRL-632|[Can a model-free online constrained MDP algorithm achieve hard zero constraint violation and square-root regret with unknown Slater margin?](questions/FRL-632/v1/)|Exploration|Open question|
 |FRL-633|[Can an ERM-oracle-efficient local-simulator RL algorithm work under plain coverability and optimal action-value realizability?](questions/FRL-633/v1/)|Exploration|Open question|
