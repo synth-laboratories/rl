@@ -4,7 +4,7 @@
 
 Edition 2026.37 · Reviewed 29 Dec 2026
 
-The 860 questions come from the reinforcement learning literature. **673** have no listed answer, **176** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 860 questions come from the reinforcement learning literature. **672** have no listed answer, **177** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -15,12 +15,6 @@ These submissions include partial results and answers under explicit assumptions
 [All submissions, summaries and proof links](solutions/)
 
 ### Recent submissions
-
-[**FRL-851 · Can one expert action per visit suffice for agnostic online imitation?**](solutions/FRL-851/v1/) · Yes. One clean label per visit suffices.
-
-Yes. The learner can return one candidate even when the expert lies outside the class. The trajectory error is at most a constant times the best available error plus an estimation term that decreases inversely with the number of episodes. The bound has no horizon factor.
-
-[One-pager](solutions/FRL-851/v1/summary.md) · [Paper](solutions/FRL-851/v1/manuscript.md) · [Lean](solutions/FRL-851/v1/lean/Solution.lean) · [Prior work](solutions/FRL-851/v1/review/literature.md)
 
 [**FRL-860 · Can underestimating delayed rewards cause linear regret in DUCRL2?**](solutions/FRL-860/v1/) · Yes. The average-gain condition alone permits linear regret. The stated value iteration rules it out at fixed parameters.
 
@@ -51,6 +45,12 @@ Exact projections onto polyhedral cones can have mean squared error of order log
 A single binary discounted process is proposed to require exp(N/polylog N) policy changes with high probability for every rule uniform at its chosen size. The paper extends the construction to most starting policies and to Random-Edge on linear programs over combinatorial cubes.
 
 [One-pager](solutions/FRL-600/v2/summary.md) · [Paper](solutions/FRL-600/v2/manuscript.md) · [Lean](solutions/FRL-600/v2/lean/Solution.lean) · [Prior work](solutions/FRL-600/v2/review/literature.md)
+
+[**FRL-602 · What is the sharpest worst-case Puiseux ramification index in finite zero-sum stochastic games?**](solutions/FRL-602/v1/) · The proposed sharp order is m^S − (m−1)^S for one starting state and for the whole vector.
+
+The maximum index lies between one tenth of this quantity and the quantity itself, uniformly in the state and action counts. With two states the proposed maximum is m, but the sharp worst convergence power stays at one half for every m ≥ 2.
+
+[One-pager](solutions/FRL-602/v1/summary.md) · [Paper](solutions/FRL-602/v1/manuscript.md) · [Lean](solutions/FRL-602/v1/lean/Solution.lean) · [Prior work](solutions/FRL-602/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -673,7 +673,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 |FRL-599|[Can two-player zero-sum mean-payoff games and tropical linear feasibility be solved in polynomial time?](questions/FRL-599/v1/)|Planning|[Lean submission](solutions/FRL-599/v1/)|
 |FRL-600|[Is the worst-case expected iteration count of Mansour–Singh randomized policy iteration polynomial on binary-action MDPs?](questions/FRL-600/v1/)|Optimization|[Lean submission](solutions/FRL-600/v2/)|
 |FRL-601|[Can simple stochastic games with k random vertices be solved deterministically in single-exponential 2^O(k) poly(n) time?](questions/FRL-601/v1/)|Planning|Open question|
-|FRL-602|[What is the sharpest worst-case Puiseux ramification index in finite zero-sum stochastic games?](questions/FRL-602/v1/)|Planning|Open question|
+|FRL-602|[What is the sharpest worst-case Puiseux ramification index in finite zero-sum stochastic games?](questions/FRL-602/v1/)|Planning|[Lean submission](solutions/FRL-602/v1/)|
 |FRL-603|[Can optimal memoryless stochastic policies in discounted POMDPs be approximated to a constant factor in polynomial time?](questions/FRL-603/v1/)|Partial observability|Open question|
 |FRL-604|[What is the exact minimax dimension exponent of bandit convex optimization on the Euclidean ball?](questions/FRL-604/v1/)|Exploration|Open question|
 |FRL-605|[Can online portfolio selection achieve O(d log T) regret in poly(d, log T) time per round?](questions/FRL-605/v1/)|Optimization|Open question|

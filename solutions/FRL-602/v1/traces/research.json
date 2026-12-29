@@ -1,0 +1,71 @@
+{
+  "articles": {
+    "exercise.md": "9902c1f459461b7be7b18dedb2f06d61c8d32e124dbb9d128738e90ab546bb21",
+    "manuscript.md": "9fd9077bb58d5016924c493674801b9eb5425457a86895252ae7d32530baf334",
+    "review/literature.md": "8e038a6076f7b3dd7ad6319082f2873fdd515c02c1cd2262bed17ce3cfb69e9c",
+    "review/scope.md": "e7a8eb4f1cef631fb0ccc4af8bf9e6237644100ecd9e150dd6952e42fe78f8d3",
+    "summary.md": "8244ce4838aad0da22df0ae049cc485d9431cdf73b102c738df39870f50628e3"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "oliubartonalg",
+      "sha256": "f91b02b5e99aa1f29e51fb3396d652f179c06d1185515aa4b6b23ac68499d0ea"
+    },
+    {
+      "paper": "oliubartonasymp",
+      "sha256": "4e0816e0a7acc9bb4aa5e6c70e0cc603401ede4d9d77746b6b4a97ede7e85363"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks equalizers for the stage matrices, formal solutions of the two chains and minimal denominators in one coordinate for even and odd state counts. The root count, analytic realization and two-state classification are paper arguments. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "0467bc9048e8693852cb9f05d596bb464eed7a55d8618350d26abb7b8b2d5718",
+      "source_sha256": "ca26455c7281502057b5d7cca773cb4c8c259fc3d1ffe46675992d3c08e7f75b"
+    },
+    "inputs": [
+      "ca26455c7281502057b5d7cca773cb4c8c259fc3d1ffe46675992d3c08e7f75b"
+    ],
+    "released_source_sha256": "ca26455c7281502057b5d7cca773cb4c8c259fc3d1ffe46675992d3c08e7f75b"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.3 Astra"
+  },
+  "problem": "FRL-602",
+  "question_source_pdf_sha256": "f91b02b5e99aa1f29e51fb3396d652f179c06d1185515aa4b6b23ac68499d0ea",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The catalogue asks for joint asymptotic growth. An index controls a convergence power, but the two optima can differ. The exact integer maximum and sharp convergence power for general state counts remain open here. Human review and priority remain pending."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 49 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

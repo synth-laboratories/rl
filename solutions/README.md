@@ -1065,3 +1065,9 @@ Exact projections onto polyhedral cones can have mean squared error of order log
 A single binary discounted process is proposed to require exp(N/polylog N) policy changes with high probability for every rule uniform at its chosen size. The paper extends the construction to most starting policies and to Random-Edge on linear programs over combinatorial cubes.
 
 [One-pager](FRL-600/v2/summary.md) · [Paper](FRL-600/v2/manuscript.md) · [Lean](FRL-600/v2/lean/Solution.lean) · [Prior work](FRL-600/v2/review/literature.md)
+
+[**FRL-602 · What is the sharpest worst-case Puiseux ramification index in finite zero-sum stochastic games?**](FRL-602/v1/) · The proposed sharp order is m^S − (m−1)^S for one starting state and for the whole vector.
+
+The maximum index lies between one tenth of this quantity and the quantity itself, uniformly in the state and action counts. With two states the proposed maximum is m, but the sharp worst convergence power stays at one half for every m ≥ 2.
+
+[One-pager](FRL-602/v1/summary.md) · [Paper](FRL-602/v1/manuscript.md) · [Lean](FRL-602/v1/lean/Solution.lean) · [Prior work](FRL-602/v1/review/literature.md)
