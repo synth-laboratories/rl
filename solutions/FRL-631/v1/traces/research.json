@@ -1,0 +1,75 @@
+{
+  "articles": {
+    "exercise.md": "4932129f944fe975b6852b909f4483d1d97b3abe52820b21560d250445ed2bd6",
+    "manuscript.md": "c28fd0699b53d2f350686671671d75664c164a0ab6ec38afe9ee978645359e53",
+    "review/literature.md": "042d25b0af136ce4ece8d845585f0430db248d241aeb9bd6e0ad7971009150de",
+    "review/scope.md": "d2425bd1bce15bad2ed0d2c48cc0c0d9d3e152b4b4dd9bf5cc69c9d4e87d074a",
+    "summary.md": "bf7812a3d6ad85fb7074f177a73de8afd0478174ee75780e1ef6a29e58964370"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "multistepomle",
+      "sha256": "4036a4775ba3af86a778c4496ee84b11dbbd3f7f2380101297f0e4a00de2f788"
+    },
+    {
+      "paper": "psrucb",
+      "sha256": "f0273feea54c928e27674bda39b4e8100191e5dd57d540249464762804edd4aa"
+    },
+    {
+      "paper": "shortrecallpsr",
+      "sha256": "a25c6d5d7635ac9747552b63ba1e0692df34554be52e4c3b40ff78e8656661df"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks a finite comparison of trajectory values and components of the argument. The learning theorem and complexity reductions use the manuscript. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "6983437486282ce0e383953757a24e369f479b8433dadb528ae6ad022ca634ca",
+      "source_sha256": "6268056c90e7a2cdb4afd23416f35fe4b35ee6973ebb04abfacfaa7ab3513b2e"
+    },
+    "inputs": [
+      "6268056c90e7a2cdb4afd23416f35fe4b35ee6973ebb04abfacfaa7ab3513b2e"
+    ],
+    "released_source_sha256": "6268056c90e7a2cdb4afd23416f35fe4b35ee6973ebb04abfacfaa7ab3513b2e"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.3 Astra"
+  },
+  "problem": "FRL-631",
+  "question_source_pdf_sha256": "a25c6d5d7635ac9747552b63ba1e0692df34554be52e4c3b40ff78e8656661df",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The runtime barrier is conditional. The lower bound on the number of latent states concerns exact representations. Human review and priority are pending."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 121 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

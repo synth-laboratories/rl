@@ -4,7 +4,7 @@
 
 Edition 2026.37 · Reviewed 29 Dec 2026
 
-The 860 questions come from the reinforcement learning literature. **651** have no listed answer, **198** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 860 questions come from the reinforcement learning literature. **650** have no listed answer, **199** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -15,12 +15,6 @@ These submissions include partial results and answers under explicit assumptions
 [All submissions, summaries and proof links](solutions/)
 
 ### Recent submissions
-
-[**FRL-625 · Can online nonstochastic control of an unknown linear system with purely adversarial disturbances achieve square-root policy regret?**](solutions/FRL-625/v1/) · The proposed uncapped rate is square root for globally Lipschitz costs. Allowing the slope to grow linearly with radius gives exponent two thirds.
-
-A large pulse reveals the response of an unknown system. A bounded disturbance construction limits how much a learner can learn from moving or taking large actions.
-
-[One-pager](solutions/FRL-625/v1/summary.md) · [Paper](solutions/FRL-625/v1/manuscript.md) · [Lean](solutions/FRL-625/v1/lean/Solution.lean) · [Prior work](solutions/FRL-625/v1/review/literature.md)
 
 [**FRL-630 · Can single-loop unregularized Nash learning from human feedback achieve optimal last-iterate sample complexity with degenerate-support equilibria?**](solutions/FRL-630/v1/) · Yes. Both responses can be sampled from the same current policy. Its last-iterate gap has the optimal order up to logarithms.
 
@@ -51,6 +45,12 @@ The learner freezes two value estimates and replaces them when observations show
 The players read earlier choices from differences between groups. When drift vanishes on time intervals, missing common noise inside each gap can rule out even a strong equilibrium.
 
 [One-pager](solutions/FRL-638/v1/summary.md) · [Paper](solutions/FRL-638/v1/manuscript.md) · [Lean](solutions/FRL-638/v1/lean/Solution.lean) · [Prior work](solutions/FRL-638/v1/review/literature.md)
+
+[**FRL-631 · Can oracle-free online learning solve general well-conditioned low-rank predictive state representations in quasipolynomial time?**](solutions/FRL-631/v1/) · A short observation can suffice for efficient prediction. With two observations the action between them can make planning PSPACE-hard.
+
+The proposed learner runs in quasipolynomial time when every policy sees predictive differences promptly. A four-action example passes every fixed test yet defeats this condition.
+
+[One-pager](solutions/FRL-631/v1/summary.md) · [Paper](solutions/FRL-631/v1/manuscript.md) · [Lean](solutions/FRL-631/v1/lean/Solution.lean) · [Prior work](solutions/FRL-631/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -702,7 +702,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 |FRL-628|[Can a polynomial-time algorithm beat the 2-approximation barrier for heterogeneous monotone restless multi-armed bandits?](questions/FRL-628/v1/)|Planning|Open question|
 |FRL-629|[Can a single dueling bandit algorithm achieve best-of-both-worlds regret for von Neumann or Copeland winners without a Condorcet winner?](questions/FRL-629/v1/)|Exploration|Open question|
 |FRL-630|[Can single-loop unregularized Nash learning from human feedback achieve optimal last-iterate sample complexity with degenerate-support equilibria?](questions/FRL-630/v1/)|Optimization|[Lean submission](solutions/FRL-630/v1/)|
-|FRL-631|[Can oracle-free online learning solve general well-conditioned low-rank predictive state representations in quasipolynomial time?](questions/FRL-631/v1/)|Partial observability|Open question|
+|FRL-631|[Can oracle-free online learning solve general well-conditioned low-rank predictive state representations in quasipolynomial time?](questions/FRL-631/v1/)|Partial observability|[Lean submission](solutions/FRL-631/v1/)|
 |FRL-632|[Can a model-free online constrained MDP algorithm achieve hard zero constraint violation and square-root regret with unknown Slater margin?](questions/FRL-632/v1/)|Exploration|[Lean submission](solutions/FRL-632/v1/)|
 |FRL-633|[Can an ERM-oracle-efficient local-simulator RL algorithm work under plain coverability and optimal action-value realizability?](questions/FRL-633/v1/)|Exploration|Open question|
 |FRL-634|[Can radically uncoupled learning converge in polynomial time to approximate CCE or CE in general-sum discounted Markov games?](questions/FRL-634/v1/)|Planning|Open question|

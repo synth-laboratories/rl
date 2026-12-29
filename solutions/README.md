@@ -1197,3 +1197,9 @@ The learner freezes two value estimates and replaces them when observations show
 The players read earlier choices from differences between groups. When drift vanishes on time intervals, missing common noise inside each gap can rule out even a strong equilibrium.
 
 [One-pager](FRL-638/v1/summary.md) · [Paper](FRL-638/v1/manuscript.md) · [Lean](FRL-638/v1/lean/Solution.lean) · [Prior work](FRL-638/v1/review/literature.md)
+
+[**FRL-631 · Can oracle-free online learning solve general well-conditioned low-rank predictive state representations in quasipolynomial time?**](FRL-631/v1/) · A short observation can suffice for efficient prediction. With two observations the action between them can make planning PSPACE-hard.
+
+The proposed learner runs in quasipolynomial time when every policy sees predictive differences promptly. A four-action example passes every fixed test yet defeats this condition.
+
+[One-pager](FRL-631/v1/summary.md) · [Paper](FRL-631/v1/manuscript.md) · [Lean](FRL-631/v1/lean/Solution.lean) · [Prior work](FRL-631/v1/review/literature.md)
