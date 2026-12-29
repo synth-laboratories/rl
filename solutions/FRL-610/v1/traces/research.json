@@ -1,0 +1,71 @@
+{
+  "articles": {
+    "exercise.md": "ba28cfec2f6245bc9b9e6eeacf28488c44b91f405703451795ac6cecc339fc1b",
+    "manuscript.md": "f543752fbe969c5fbf9ea0b06410d06654b2197a8d5a02b88d5914daac435800",
+    "review/literature.md": "b97f402ee3931c4249e58fad14c7ffa43a5160eaadbaa4907563b62f855fa7be",
+    "review/scope.md": "146b2aee16d5477f0b913611bff9a789dfd722cf6db55a70aeb93ff9cbd43281",
+    "summary.md": "c9cd9efd811040eb6b8ebfe8c2d70743cfe337eb55f6aeea0cf3e6125a26d8d2"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "fosterconstraineddec",
+      "sha256": "bdf81705c217b40b4ea2a30a4e7e5ba0ae59607b759ca8a17239a1c37b8555a2"
+    },
+    {
+      "paper": "fosterdec",
+      "sha256": "897b6dfe79533c570900d0a1a30497c6ceae525fabd2f12191e8be7c5083718f"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the complete two-action example for rules on raw observation prefixes. The bounded-likelihood construction, sharp ratio bound, random horizons and one-step calculation are in prose. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "ae6f505094bd76cce8dad4f94e972683376eb84235234d26bcaf0c69b9067668",
+      "source_sha256": "92675153b07c214a8933af8aef7bcece98c1fc0d0bf8c43194200a67db9d98f8"
+    },
+    "inputs": [
+      "92675153b07c214a8933af8aef7bcece98c1fc0d0bf8c43194200a67db9d98f8"
+    ],
+    "released_source_sha256": "92675153b07c214a8933af8aef7bcece98c1fc0d0bf8c43194200a67db9d98f8"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.3 Astra"
+  },
+  "problem": "FRL-610",
+  "question_source_pdf_sha256": "bdf81705c217b40b4ea2a30a4e7e5ba0ae59607b759ca8a17239a1c37b8555a2",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Peng already gave a sharp constant-factor characterization using one-step experiments. The finite-state timing bound optimizes a specified class of clocks. Human review and priority remain pending."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 105 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

@@ -1107,3 +1107,9 @@ On one active coordinate, expected clipped loss is at least T/4 for 4T² ≤ d. 
 A proposed one-pass estimator uses O(SA) words. On rapidly mixing examples with shrinking gaps, every estimator can pay an extra factor of order √S. A separate matrix test predicts when ties slow down ordinary averaging.
 
 [One-pager](FRL-619/v1/summary.md) · [Paper](FRL-619/v1/manuscript.md) · [Lean](FRL-619/v1/lean/Solution.lean) · [Prior work](FRL-619/v1/review/literature.md)
+
+[**FRL-610 · Can the log|M| radius gap between upper and lower bounds in the Constrained Decision-Estimation Coefficient be eliminated?**](FRL-610/v1/) · No choice of radius based only on the two global curves works in general. Equal curves can hide a factor of order T in regret.
+
+Two tasks share the observation experiments, reward rows up to permutation, the entire constrained DEC curve and online estimation costs. A proposed calculation that keeps the pairing of costs and observations gives arbitrarily accurate bounds for finite models and actions.
+
+[One-pager](FRL-610/v1/summary.md) · [Paper](FRL-610/v1/manuscript.md) · [Lean](FRL-610/v1/lean/Solution.lean) · [Prior work](FRL-610/v1/review/literature.md)

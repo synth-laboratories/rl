@@ -4,7 +4,7 @@
 
 Edition 2026.37 · Reviewed 29 Dec 2026
 
-The 860 questions come from the reinforcement learning literature. **666** have no listed answer, **183** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 860 questions come from the reinforcement learning literature. **665** have no listed answer, **184** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -15,12 +15,6 @@ These submissions include partial results and answers under explicit assumptions
 [All submissions, summaries and proof links](solutions/)
 
 ### Recent submissions
-
-[**FRL-603 · Can optimal memoryless stochastic policies in discounted POMDPs be approximated to a constant factor in polynomial time?**](solutions/FRL-603/v1/) · The proposed reduction makes any fixed positive approximation ratio NP-hard with just two states per observation.
-
-Discount 1/2, binary actions and deterministic transitions suffice. A separate average-reward family forces exponentially many bits in one probability even for a fixed ratio when policies use ordinary fractions.
-
-[One-pager](solutions/FRL-603/v1/summary.md) · [Paper](solutions/FRL-603/v1/manuscript.md) · [Lean](solutions/FRL-603/v1/lean/Solution.lean) · [Prior work](solutions/FRL-603/v1/review/literature.md)
 
 [**FRL-605 · Can online portfolio selection achieve O(d log T) regret in poly(d, log T) time per round?**](solutions/FRL-605/v1/) · Jouanne, Santoni and Scullin meet the target with exact logs and exponentials. This proposal uses arithmetic and comparisons alone.
 
@@ -51,6 +45,12 @@ On one active coordinate, expected clipped loss is at least T/4 for 4T² ≤ d. 
 A proposed one-pass estimator uses O(SA) words. On rapidly mixing examples with shrinking gaps, every estimator can pay an extra factor of order √S. A separate matrix test predicts when ties slow down ordinary averaging.
 
 [One-pager](solutions/FRL-619/v1/summary.md) · [Paper](solutions/FRL-619/v1/manuscript.md) · [Lean](solutions/FRL-619/v1/lean/Solution.lean) · [Prior work](solutions/FRL-619/v1/review/literature.md)
+
+[**FRL-610 · Can the log|M| radius gap between upper and lower bounds in the Constrained Decision-Estimation Coefficient be eliminated?**](solutions/FRL-610/v1/) · No choice of radius based only on the two global curves works in general. Equal curves can hide a factor of order T in regret.
+
+Two tasks share the observation experiments, reward rows up to permutation, the entire constrained DEC curve and online estimation costs. A proposed calculation that keeps the pairing of costs and observations gives arbitrarily accurate bounds for finite models and actions.
+
+[One-pager](solutions/FRL-610/v1/summary.md) · [Paper](solutions/FRL-610/v1/manuscript.md) · [Lean](solutions/FRL-610/v1/lean/Solution.lean) · [Prior work](solutions/FRL-610/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -681,7 +681,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 |FRL-607|[What is the sharp action-count dependence in locally observable finite partial monitoring?](questions/FRL-607/v1/)|Exploration|[Lean submission](solutions/FRL-607/v1/)|
 |FRL-608|[What is the exact logarithmic factor in minimax regret for strongly observable undirected feedback graphs?](questions/FRL-608/v1/)|Exploration|[Lean submission](solutions/FRL-608/v1/)|
 |FRL-609|[Does minimax regret for weakly observable feedback graphs depend on the fractional or integer weak domination number?](questions/FRL-609/v1/)|Exploration|[Lean submission](solutions/FRL-609/v1/)|
-|FRL-610|[Can the log\|M\| radius gap between upper and lower bounds in the Constrained Decision-Estimation Coefficient be eliminated?](questions/FRL-610/v1/)|Learning theory|Open question|
+|FRL-610|[Can the log\|M\| radius gap between upper and lower bounds in the Constrained Decision-Estimation Coefficient be eliminated?](questions/FRL-610/v1/)|Learning theory|[Lean submission](solutions/FRL-610/v1/)|
 |FRL-611|[Does two-step feature-primed least squares achieve O(k log d) online regret for k-sparse linear regression?](questions/FRL-611/v1/)|Learning theory|[Lean submission](solutions/FRL-611/v1/)|
 |FRL-612|[What is the exact minimax regret of linear contextual bandits under joint differential privacy?](questions/FRL-612/v1/)|Exploration|Open question|
 |FRL-613|[What is the assumption-free minimax regret for heavy-tailed bandits with unknown moment parameters?](questions/FRL-613/v1/)|Exploration|[Lean submission](solutions/FRL-613/v1/)|
