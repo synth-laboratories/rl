@@ -2,7 +2,7 @@
 
 [Research library](https://frontierrltheory.com/) · [Open questions](https://frontierrltheory.com/?scope=open#questions) · [Bandits](https://frontierrltheory.com/?topic=Bandits#questions) · [Reward learning](https://frontierrltheory.com/?topic=Reward+learning#questions) · [Results](https://frontierrltheory.com/results) · [Data](https://frontierrltheory.com/data)
 
-Edition 2026.37 · Reviewed 28 Dec 2026
+Edition 2026.37 · Reviewed 29 Dec 2026
 
 The 860 questions come from the reinforcement learning literature. **673** have no listed answer, **176** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
@@ -15,12 +15,6 @@ These submissions include partial results and answers under explicit assumptions
 [All submissions, summaries and proof links](solutions/)
 
 ### Recent submissions
-
-[**FRL-847 · When must policy-preserving reward shaping come from a potential?**](solutions/FRL-847/v1/) · Every branching-row deletion must leave a full-rank choice.
-
-Delete each state-action row with several possible successors, one at a time. For n states the remaining rows must supply n independent discounted edge vectors, using each row at most once. This test is necessary and sufficient at every discount strictly between zero and one.
-
-[One-pager](solutions/FRL-847/v1/summary.md) · [Paper](solutions/FRL-847/v1/manuscript.md) · [Lean](solutions/FRL-847/v1/lean/Solution.lean) · [Prior work](solutions/FRL-847/v1/review/literature.md)
 
 [**FRL-851 · Can one expert action per visit suffice for agnostic online imitation?**](solutions/FRL-851/v1/) · Yes. One clean label per visit suffices.
 
@@ -51,6 +45,12 @@ Two filters of the visible walk yield a lower bound of 0.580275433 for exact bin
 Exact projections onto polyhedral cones can have mean squared error of order log²(k)/k at unit initial norm. Unit-margin classification from zero also incurs the logarithmic penalty. Near instability, the paper gives matching orders for quadratic SGD and a joint time and stepsize law for smooth interpolating SGD.
 
 [One-pager](solutions/FRL-809/v2/summary.md) · [Paper](solutions/FRL-809/v2/manuscript.md) · [Lean](solutions/FRL-809/v2/lean/Solution.lean) · [Prior work](solutions/FRL-809/v2/review/literature.md)
+
+[**FRL-600 · Is the worst-case expected iteration count of Mansour–Singh randomized policy iteration polynomial on binary-action MDPs?**](solutions/FRL-600/v2/) · No. The earlier proof rules out polynomial time. This revision proposes nearly exponential time even when the subset size adapts to the history.
+
+A single binary discounted process is proposed to require exp(N/polylog N) policy changes with high probability for every rule uniform at its chosen size. The paper extends the construction to most starting policies and to Random-Edge on linear programs over combinatorial cubes.
+
+[One-pager](solutions/FRL-600/v2/summary.md) · [Paper](solutions/FRL-600/v2/manuscript.md) · [Lean](solutions/FRL-600/v2/lean/Solution.lean) · [Prior work](solutions/FRL-600/v2/review/literature.md)
 
 ## Published elsewhere
 
@@ -671,7 +671,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 |FRL-597|[What is the exact minimax exponent of sequential binary calibration?](questions/FRL-597/v1/)|Learning theory|[Lean submission](solutions/FRL-597/v2/)|
 |FRL-598|[Is there a strongly polynomial-time algorithm for discounted MDPs with a variable discount factor?](questions/FRL-598/v1/)|Optimization|[Lean submission](solutions/FRL-598/v1/)|
 |FRL-599|[Can two-player zero-sum mean-payoff games and tropical linear feasibility be solved in polynomial time?](questions/FRL-599/v1/)|Planning|[Lean submission](solutions/FRL-599/v1/)|
-|FRL-600|[Is the worst-case expected iteration count of Mansour–Singh randomized policy iteration polynomial on binary-action MDPs?](questions/FRL-600/v1/)|Optimization|[Lean submission](solutions/FRL-600/v1/)|
+|FRL-600|[Is the worst-case expected iteration count of Mansour–Singh randomized policy iteration polynomial on binary-action MDPs?](questions/FRL-600/v1/)|Optimization|[Lean submission](solutions/FRL-600/v2/)|
 |FRL-601|[Can simple stochastic games with k random vertices be solved deterministically in single-exponential 2^O(k) poly(n) time?](questions/FRL-601/v1/)|Planning|Open question|
 |FRL-602|[What is the sharpest worst-case Puiseux ramification index in finite zero-sum stochastic games?](questions/FRL-602/v1/)|Planning|Open question|
 |FRL-603|[Can optimal memoryless stochastic policies in discounted POMDPs be approximated to a constant factor in polynomial time?](questions/FRL-603/v1/)|Partial observability|Open question|

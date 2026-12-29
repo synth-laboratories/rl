@@ -1,0 +1,67 @@
+{
+  "articles": {
+    "exercise.md": "5d3e24ecc2f262d5ef678c9a87d85e87381d5472f8f366d5823a593165034ca3",
+    "manuscript.md": "f4a701a3aa042b08e0eabe86fd2a3e610ee5d33b57928d9c4c98abaddc7b794a",
+    "review/literature.md": "102150fa233274b57b11c274649dba732ef1c54024df78d590be652e929d2608",
+    "review/scope.md": "05baefd1013e9b14dcef042beba54f9d73f9aa89b4f279dca6ce25049252a2bc",
+    "summary.md": "17ad233e48c4702f6e92986497b7f42965c360f63afb6ae11ad5b093f775f2e4"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "mansoursinghpi",
+      "sha256": "47e2bb55482e4b33092025013a4d0af1faf66e5460318c9d5481781295559449"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks components including the projection of genuine improvements, adaptive mark bounds, error repair, a maximal inequality for address lookup and the pivot sign. The construction and proof of the stronger lower bound are in the paper. The first submission has a separate formal proof of superpolynomial time. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "e98d64f8d3a3ea7cd829e9608e3b7883e2e94756f6fb47ecb6040f264a6c2673",
+      "source_sha256": "9c43c6043dafdff68eaa7fd6ab0746f6247ca0b1f9bd02234440a0164e8bb7d2"
+    },
+    "inputs": [
+      "9c43c6043dafdff68eaa7fd6ab0746f6247ca0b1f9bd02234440a0164e8bb7d2"
+    ],
+    "released_source_sha256": "9c43c6043dafdff68eaa7fd6ab0746f6247ca0b1f9bd02234440a0164e8bb7d2"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.3 Astra"
+  },
+  "problem": "FRL-600",
+  "question_source_pdf_sha256": "47e2bb55482e4b33092025013a4d0af1faf66e5460318c9d5481781295559449",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The original rule allows empty trials. The count here deletes them. Theorem 11 in the original source gives an exponential upper bound. The claim allows growing transition support and discounts tending to one. Human review and priority remain pending."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 161 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

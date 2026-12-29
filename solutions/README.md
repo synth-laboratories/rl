@@ -856,12 +856,6 @@ One Gaussian rule gives a uniform error bound at three arms, even when the proba
 
 [One-pager](FRL-315/v1/summary.md) · [Paper](FRL-315/v1/manuscript.md) · [Lean](FRL-315/v1/lean/Solution.lean) · [Prior work](FRL-315/v1/review/literature.md)
 
-[**FRL-600 · Is the worst-case expected iteration count of Mansour–Singh randomized policy iteration polynomial on binary-action MDPs?**](FRL-600/v1/) · No. Uniform random nonempty subsets of strict improvements can take superpolynomially many iterations.
-
-Two registers take turns writing a binary counter. With a variable discount, the number of policy changes exceeds an exponential in the square root of the state count with high probability. The same instances resist simultaneous updates and single pivots under a bound on ratios of selection probabilities.
-
-[One-pager](FRL-600/v1/summary.md) · [Paper](FRL-600/v1/manuscript.md) · [Lean](FRL-600/v1/lean/Solution.lean) · [Prior work](FRL-600/v1/review/literature.md)
-
 [**FRL-448 · Can slight changes in transition probabilities leave goal-reaching policy iteration superpolynomially slow?**](FRL-448/v1/) · Yes. Small changes to every positive transition probability can leave the entire sequence of Howard updates unchanged.
 
 With N states, two actions at each decision and fair coins at each random state, the round count grows exponentially in √N. The same sequence holds under every support-preserving perturbation of radius 1/(64√N).
@@ -1065,3 +1059,9 @@ Two filters of the visible walk yield a lower bound of 0.580275433 for exact bin
 Exact projections onto polyhedral cones can have mean squared error of order log²(k)/k at unit initial norm. Unit-margin classification from zero also incurs the logarithmic penalty. Near instability, the paper gives matching orders for quadratic SGD and a joint time and stepsize law for smooth interpolating SGD.
 
 [One-pager](FRL-809/v2/summary.md) · [Paper](FRL-809/v2/manuscript.md) · [Lean](FRL-809/v2/lean/Solution.lean) · [Prior work](FRL-809/v2/review/literature.md)
+
+[**FRL-600 · Is the worst-case expected iteration count of Mansour–Singh randomized policy iteration polynomial on binary-action MDPs?**](FRL-600/v2/) · No. The earlier proof rules out polynomial time. This revision proposes nearly exponential time even when the subset size adapts to the history.
+
+A single binary discounted process is proposed to require exp(N/polylog N) policy changes with high probability for every rule uniform at its chosen size. The paper extends the construction to most starting policies and to Random-Edge on linear programs over combinatorial cubes.
+
+[One-pager](FRL-600/v2/summary.md) · [Paper](FRL-600/v2/manuscript.md) · [Lean](FRL-600/v2/lean/Solution.lean) · [Prior work](FRL-600/v2/review/literature.md)
