@@ -1125,3 +1125,9 @@ The method tries small offsets in controller coordinates, runs ordinary gradient
 Two states can reveal separate decisions while hiding how they fit together. The lower bound allows arbitrary output policies. With a greedy selector for mixtures of critics, the proposed reduction recovers the inverse square root rate.
 
 [One-pager](FRL-617/v1/summary.md) · [Paper](FRL-617/v1/manuscript.md) · [Lean](FRL-617/v1/lean/Solution.lean) · [Prior work](FRL-617/v1/review/literature.md)
+
+[**FRL-616 · Can online self-play learn a Markovian Nash equilibrium in zero-sum Markov games with Õ(H³ S (A+B)/ε²) episodes?**](FRL-616/v1/) · Two batches suffice on each fixed game above an instance-dependent threshold. Every fixed batch count can still pay the full action product in the worst case.
+
+An alternating sequence of hidden rows and columns forces many changes of experimental plan. On a fixed game, a preliminary estimate and two simultaneous response experiments give the desired leading rate. The uniform question with unrestricted adaptation remains open.
+
+[One-pager](FRL-616/v1/summary.md) · [Paper](FRL-616/v1/manuscript.md) · [Lean](FRL-616/v1/lean/Solution.lean) · [Prior work](FRL-616/v1/review/literature.md)

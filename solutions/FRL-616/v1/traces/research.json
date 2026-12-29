@@ -1,0 +1,79 @@
+{
+  "articles": {
+    "exercise.md": "594cc8bcd065a8274cf2dc895f261199bd4ca3a2ca06acb14646cd66ebaf0a1b",
+    "manuscript.md": "92d1372892374b4a896087b2f348ce0d26e92f88630568f566297b6b2d9dbc22",
+    "review/literature.md": "3abb08b43df521c46e1a7b3fd1ff34cfd8c26167764fd247e0c3b7c4895635b9",
+    "review/scope.md": "ef6771a95c65a1e97550adbd44e39a662b6adbcc7536a0ea0c9b15c49ec03f24",
+    "summary.md": "2032f9203d6c31fbf288ab72fdc0beece86c986d4c27d665484b8d9237546cfc"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "baijinyu",
+      "sha256": "c81ca83aab7cde6df0edba26bfc85d167a4874539887bebaed5027a0ddca9441"
+    },
+    {
+      "paper": "fengmarkovgame",
+      "sha256": "9ca386d2388e265bd04299a8750e099f8f43f295012497732d81d312aba7e7b0"
+    },
+    {
+      "paper": "jinliuwangyu",
+      "sha256": "6b36170bde88ef28490b3e8f1e49d983d552b3de1e80732891806ba67f5bba70"
+    },
+    {
+      "paper": "liuyubaijin",
+      "sha256": "cfa6a77f0438e2a3a2622cb4f7e9a68dcd867f68f49dc0de43b12f6fc5114e31"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the path values, a binary experiment bound at a given squared discrepancy, a symmetry calculation for hidden entries and a correction inequality. The game reduction and the full upper bound are in prose. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "e2062a5b094030f06264b97af4aba20bcc1f7f74dcb2257a85e718d08244355b",
+      "source_sha256": "24ed81bd6f63784a49dc720e18712ef1d8642670fb155bbad9353d896a4e4212"
+    },
+    "inputs": [
+      "24ed81bd6f63784a49dc720e18712ef1d8642670fb155bbad9353d896a4e4212"
+    ],
+    "released_source_sha256": "24ed81bd6f63784a49dc720e18712ef1d8642670fb155bbad9353d896a4e4212"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.3 Astra"
+  },
+  "problem": "FRL-616",
+  "question_source_pdf_sha256": "9ca386d2388e265bd04299a8750e099f8f43f295012497732d81d312aba7e7b0",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Monotonic V-learning already gives Markov policies at a slower horizon rate. Human technical review and priority remain pending."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 62 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}
