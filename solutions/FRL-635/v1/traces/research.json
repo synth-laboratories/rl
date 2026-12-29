@@ -1,0 +1,75 @@
+{
+  "articles": {
+    "exercise.md": "89d1591540c35ab573b6be9829f004f20fd8f18744579181232cad0fa7da8ffc",
+    "manuscript.md": "e2b9efb5110f75ce9b23dc174f7d08b43696c9bc198f24ab24bfb79fbfd1708f",
+    "review/literature.md": "054d2879a37a5683cc8b64526a6a1de6203b9ec3d7f59d678467fc88e1fb0577",
+    "review/scope.md": "64da387c0c38ab3d30255400149cbd2a86dea9a006983b11b36b4258fb6d6af1",
+    "summary.md": "bde4f7cbfa6d4340f3d40917438971fbd894e90e26175eb8310ae7956402c965"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "fosterdisagree",
+      "sha256": "c619da45705f8a7213475e122f818c94fe638ef772213cb97206594736676178"
+    },
+    {
+      "paper": "fostersquarecb",
+      "sha256": "6778fe8d2d2df35749be34453c442544938d888a8e7e45882a79d578219a9af9"
+    },
+    {
+      "paper": "simchilevifalcon",
+      "sha256": "0adaf4a796769ee2b9a0194ccdc39097152cbb71072e9d8d07f2daafec437031"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks how adaptive query replies change when a row is removed, including the cost of stopping at a strict win. The full regret comparison uses the manuscript. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "6755a5026c91dffd0c54ea712553ce3c4ff4e44e23508d9de28dc4b494600fb9",
+      "source_sha256": "55220978be4293d4b672e1e06bc32a3d4b8c13b7b0d06c0f43d7d495fa1dd43f"
+    },
+    "inputs": [
+      "55220978be4293d4b672e1e06bc32a3d4b8c13b7b0d06c0f43d7d495fa1dd43f"
+    ],
+    "released_source_sha256": "55220978be4293d4b672e1e06bc32a3d4b8c13b7b0d06c0f43d7d495fa1dd43f"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.3 Astra"
+  },
+  "problem": "FRL-635",
+  "question_source_pdf_sha256": "6778fe8d2d2df35749be34453c442544938d888a8e7e45882a79d578219a9af9",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Earlier work gives the unrestricted obstruction. The finite-pool rates depend on the class size and query budget. Human review and priority are pending."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 132 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

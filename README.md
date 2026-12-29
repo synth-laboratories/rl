@@ -4,7 +4,7 @@
 
 Edition 2026.37 · Reviewed 29 Dec 2026
 
-The 860 questions come from the reinforcement learning literature. **650** have no listed answer, **199** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 860 questions come from the reinforcement learning literature. **649** have no listed answer, **200** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -15,12 +15,6 @@ These submissions include partial results and answers under explicit assumptions
 [All submissions, summaries and proof links](solutions/)
 
 ### Recent submissions
-
-[**FRL-630 · Can single-loop unregularized Nash learning from human feedback achieve optimal last-iterate sample complexity with degenerate-support equilibria?**](solutions/FRL-630/v1/) · Yes. Both responses can be sampled from the same current policy. Its last-iterate gap has the optimal order up to logarithms.
-
-The proposed update uses two vectors, rounds to an integer grid and never restarts. A separate packing argument bounds the bits needed to describe a usable policy.
-
-[One-pager](solutions/FRL-630/v1/summary.md) · [Paper](solutions/FRL-630/v1/manuscript.md) · [Lean](solutions/FRL-630/v1/lean/Solution.lean) · [Prior work](solutions/FRL-630/v1/review/literature.md)
 
 [**FRL-632 · Can a model-free online constrained MDP algorithm achieve hard zero constraint violation and square-root regret with unknown Slater margin?**](solutions/FRL-632/v1/) · The proposed model-free learner keeps every episode’s expected cost within budget and achieves square-root reward regret without knowing the safety margin.
 
@@ -51,6 +45,12 @@ The players read earlier choices from differences between groups. When drift van
 The proposed learner runs in quasipolynomial time when every policy sees predictive differences promptly. A four-action example passes every fixed test yet defeats this condition.
 
 [One-pager](solutions/FRL-631/v1/summary.md) · [Paper](solutions/FRL-631/v1/manuscript.md) · [Lean](solutions/FRL-631/v1/lean/Solution.lean) · [Prior work](solutions/FRL-631/v1/review/literature.md)
+
+[**FRL-635 · Can an offline least-squares regression oracle achieve optimal contextual bandit regret under adversarial contexts?**](solutions/FRL-635/v1/) · No. Even when the learner knows every possible context, a polynomial number of offline fits can cost a power of the horizon in regret.
+
+The submission proposes matching regret bounds when each context has a fixed unordered pair of mean rewards. A separate lower bound on large public pools requires linearly many fits in the class size for sublinear regret.
+
+[One-pager](solutions/FRL-635/v1/summary.md) · [Paper](solutions/FRL-635/v1/manuscript.md) · [Lean](solutions/FRL-635/v1/lean/Solution.lean) · [Prior work](solutions/FRL-635/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -706,7 +706,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 |FRL-632|[Can a model-free online constrained MDP algorithm achieve hard zero constraint violation and square-root regret with unknown Slater margin?](questions/FRL-632/v1/)|Exploration|[Lean submission](solutions/FRL-632/v1/)|
 |FRL-633|[Can an ERM-oracle-efficient local-simulator RL algorithm work under plain coverability and optimal action-value realizability?](questions/FRL-633/v1/)|Exploration|Open question|
 |FRL-634|[Can radically uncoupled learning converge in polynomial time to approximate CCE or CE in general-sum discounted Markov games?](questions/FRL-634/v1/)|Planning|Open question|
-|FRL-635|[Can an offline least-squares regression oracle achieve optimal contextual bandit regret under adversarial contexts?](questions/FRL-635/v1/)|Learning theory|Open question|
+|FRL-635|[Can an offline least-squares regression oracle achieve optimal contextual bandit regret under adversarial contexts?](questions/FRL-635/v1/)|Learning theory|[Lean submission](solutions/FRL-635/v1/)|
 |FRL-636|[What is the exact horizon exponent in dynamic regret for model-free non-stationary episodic MDPs with unknown variation budget?](questions/FRL-636/v1/)|Exploration|[Lean submission](solutions/FRL-636/v1/)|
 |FRL-637|[What is the exact dimension exponent in dynamic regret for non-stationary linear bandits with general time-varying action sets?](questions/FRL-637/v1/)|Exploration|[Lean submission](solutions/FRL-637/v1/)|
 |FRL-638|[Do N-player closed-loop Nash equilibria of non-monotone mean-field games converge at a quantitative rate and select a canonical equilibrium?](questions/FRL-638/v1/)|Markov chains|[Lean submission](solutions/FRL-638/v1/)|

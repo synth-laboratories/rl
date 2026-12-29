@@ -1203,3 +1203,9 @@ The players read earlier choices from differences between groups. When drift van
 The proposed learner runs in quasipolynomial time when every policy sees predictive differences promptly. A four-action example passes every fixed test yet defeats this condition.
 
 [One-pager](FRL-631/v1/summary.md) · [Paper](FRL-631/v1/manuscript.md) · [Lean](FRL-631/v1/lean/Solution.lean) · [Prior work](FRL-631/v1/review/literature.md)
+
+[**FRL-635 · Can an offline least-squares regression oracle achieve optimal contextual bandit regret under adversarial contexts?**](FRL-635/v1/) · No. Even when the learner knows every possible context, a polynomial number of offline fits can cost a power of the horizon in regret.
+
+The submission proposes matching regret bounds when each context has a fixed unordered pair of mean rewards. A separate lower bound on large public pools requires linearly many fits in the class size for sublinear regret.
+
+[One-pager](FRL-635/v1/summary.md) · [Paper](FRL-635/v1/manuscript.md) · [Lean](FRL-635/v1/lean/Solution.lean) · [Prior work](FRL-635/v1/review/literature.md)
