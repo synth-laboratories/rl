@@ -1,0 +1,75 @@
+{
+  "articles": {
+    "exercise.md": "153e637baeb2449f714dc391107d27f529291b6bdc5553481bc7184f954a243a",
+    "manuscript.md": "6401e272828e17d0f21bc2ed1815e699d5720abdd8b3afcd04a8658109a43119",
+    "review/literature.md": "ba62f8dbba81cf3493825c391b14eb9203804d9569274ada2133547e56f866ef",
+    "review/scope.md": "a43ea1bc1f043df68bff214ff4e1dbea3e9e3f8960852ba898c80a18c3e11fe5",
+    "summary.md": "d168b0b6d3207459d7860d96c40e32990c902f596e8d81e2710ae59f7a29df56"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "jezequelport",
+      "sha256": "8ff7e0ebb1a3ed3fc063d9ff4c75eecc34538fd6b40c8265a75ff9770dcc6b98"
+    },
+    {
+      "paper": "vanervenport",
+      "sha256": "dfeba1e0852cdda1a1e0aa4e307737d63bca4759e308f6d1112246370de0e390"
+    },
+    {
+      "paper": "zimmertport",
+      "sha256": "954c70f57e2b9facbda57d06692e2cfd85eda078aa3fb6e13805ead160e34d17"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks a conditional regret bound from the update and comparator inequalities, row histories, the merge count and parts of the conditioning and acceleration arguments. The matrix analysis and complete algorithm are proved in prose. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "67e68b456baaa4dbb2a833d478d20f31da2ec32dc1e32aa1c159eb36e963ff17",
+      "source_sha256": "54e98618bc2ad5c306a6ed53179536eed31ddd1e1017dd85468f35148bd7f86a"
+    },
+    "inputs": [
+      "54e98618bc2ad5c306a6ed53179536eed31ddd1e1017dd85468f35148bd7f86a"
+    ],
+    "released_source_sha256": "54e98618bc2ad5c306a6ed53179536eed31ddd1e1017dd85468f35148bd7f86a"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.3 Astra"
+  },
+  "problem": "FRL-605",
+  "question_source_pdf_sha256": "dfeba1e0852cdda1a1e0aa4e307737d63bca4759e308f6d1112246370de0e390",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The linear count measures separately handled groups, including singletons. Total memory remains cubic. The arithmetic model uses exact reals with large constants. Human review and priority remain pending."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 44 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

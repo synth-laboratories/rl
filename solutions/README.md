@@ -1077,3 +1077,9 @@ The maximum index lies between one tenth of this quantity and the quantity itsel
 Discount 1/2, binary actions and deterministic transitions suffice. A separate average-reward family forces exponentially many bits in one probability even for a fixed ratio when policies use ordinary fractions.
 
 [One-pager](FRL-603/v1/summary.md) · [Paper](FRL-603/v1/manuscript.md) · [Lean](FRL-603/v1/lean/Solution.lean) · [Prior work](FRL-603/v1/review/literature.md)
+
+[**FRL-605 · Can online portfolio selection achieve O(d log T) regret in poly(d, log T) time per round?**](FRL-605/v1/) · Jouanne, Santoni and Scullin meet the target with exact logs and exponentials. This proposal uses arithmetic and comparisons alone.
+
+For arbitrary nonzero nonnegative returns, the rule attains O(d log(T+d)) regret with O(d) groups, O(d³) total real storage and O(d⁵ log²(2d)) field operations and comparisons per round.
+
+[One-pager](FRL-605/v1/summary.md) · [Paper](FRL-605/v1/manuscript.md) · [Lean](FRL-605/v1/lean/Solution.lean) · [Prior work](FRL-605/v1/review/literature.md)

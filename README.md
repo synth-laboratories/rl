@@ -4,7 +4,7 @@
 
 Edition 2026.37 · Reviewed 29 Dec 2026
 
-The 860 questions come from the reinforcement learning literature. **671** have no listed answer, **178** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 860 questions come from the reinforcement learning literature. **670** have no listed answer, **179** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -15,12 +15,6 @@ These submissions include partial results and answers under explicit assumptions
 [All submissions, summaries and proof links](solutions/)
 
 ### Recent submissions
-
-[**FRL-609 · Does minimax regret for weakly observable feedback graphs depend on the fractional or integer weak domination number?**](solutions/FRL-609/v1/) · The proposed cover-gap lower bound fails even at equal cover costs.
-
-The fractional and integer cover costs can agree and grow while the cubed regret coefficient divided by that cost tends to zero. The paper gives sharp worst-case rates at each integer cover value and bounds the possible long-run coefficients. The rate for each individual graph remains open.
-
-[One-pager](solutions/FRL-609/v1/summary.md) · [Paper](solutions/FRL-609/v1/manuscript.md) · [Lean](solutions/FRL-609/v1/lean/Solution.lean) · [Prior work](solutions/FRL-609/v1/review/literature.md)
 
 [**FRL-597 · What is the exact minimax exponent of sequential binary calibration?**](solutions/FRL-597/v2/) · The exact calibration exponent is strictly above 0.580275433.
 
@@ -51,6 +45,12 @@ The maximum index lies between one tenth of this quantity and the quantity itsel
 Discount 1/2, binary actions and deterministic transitions suffice. A separate average-reward family forces exponentially many bits in one probability even for a fixed ratio when policies use ordinary fractions.
 
 [One-pager](solutions/FRL-603/v1/summary.md) · [Paper](solutions/FRL-603/v1/manuscript.md) · [Lean](solutions/FRL-603/v1/lean/Solution.lean) · [Prior work](solutions/FRL-603/v1/review/literature.md)
+
+[**FRL-605 · Can online portfolio selection achieve O(d log T) regret in poly(d, log T) time per round?**](solutions/FRL-605/v1/) · Jouanne, Santoni and Scullin meet the target with exact logs and exponentials. This proposal uses arithmetic and comparisons alone.
+
+For arbitrary nonzero nonnegative returns, the rule attains O(d log(T+d)) regret with O(d) groups, O(d³) total real storage and O(d⁵ log²(2d)) field operations and comparisons per round.
+
+[One-pager](solutions/FRL-605/v1/summary.md) · [Paper](solutions/FRL-605/v1/manuscript.md) · [Lean](solutions/FRL-605/v1/lean/Solution.lean) · [Prior work](solutions/FRL-605/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -676,7 +676,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 |FRL-602|[What is the sharpest worst-case Puiseux ramification index in finite zero-sum stochastic games?](questions/FRL-602/v1/)|Planning|[Lean submission](solutions/FRL-602/v1/)|
 |FRL-603|[Can optimal memoryless stochastic policies in discounted POMDPs be approximated to a constant factor in polynomial time?](questions/FRL-603/v1/)|Partial observability|[Lean submission](solutions/FRL-603/v1/)|
 |FRL-604|[What is the exact minimax dimension exponent of bandit convex optimization on the Euclidean ball?](questions/FRL-604/v1/)|Exploration|Open question|
-|FRL-605|[Can online portfolio selection achieve O(d log T) regret in poly(d, log T) time per round?](questions/FRL-605/v1/)|Optimization|Open question|
+|FRL-605|[Can online portfolio selection achieve O(d log T) regret in poly(d, log T) time per round?](questions/FRL-605/v1/)|Optimization|[Lean submission](solutions/FRL-605/v1/)|
 |FRL-606|[Can polynomial-time improper online logistic regression achieve O(d log(BT)) regret without exponential or linear B overhead?](questions/FRL-606/v1/)|Learning theory|Open question|
 |FRL-607|[What is the sharp action-count dependence in locally observable finite partial monitoring?](questions/FRL-607/v1/)|Exploration|[Lean submission](solutions/FRL-607/v1/)|
 |FRL-608|[What is the exact logarithmic factor in minimax regret for strongly observable undirected feedback graphs?](questions/FRL-608/v1/)|Exploration|[Lean submission](solutions/FRL-608/v1/)|
