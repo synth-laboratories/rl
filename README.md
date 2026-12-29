@@ -4,7 +4,7 @@
 
 Edition 2026.37 · Reviewed 29 Dec 2026
 
-The 860 questions come from the reinforcement learning literature. **657** have no listed answer, **192** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 860 questions come from the reinforcement learning literature. **656** have no listed answer, **193** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -15,12 +15,6 @@ These submissions include partial results and answers under explicit assumptions
 [All submissions, summaries and proof links](solutions/)
 
 ### Recent submissions
-
-[**FRL-616 · Can online self-play learn a Markovian Nash equilibrium in zero-sum Markov games with Õ(H³ S (A+B)/ε²) episodes?**](solutions/FRL-616/v1/) · Two batches suffice on each fixed game above an instance-dependent threshold. Every fixed batch count can still pay the full action product in the worst case.
-
-An alternating sequence of hidden rows and columns forces many changes of experimental plan. On a fixed game, a preliminary estimate and two simultaneous response experiments give the desired leading rate. The uniform question with unrestricted adaptation remains open.
-
-[One-pager](solutions/FRL-616/v1/summary.md) · [Paper](solutions/FRL-616/v1/manuscript.md) · [Lean](solutions/FRL-616/v1/lean/Solution.lean) · [Prior work](solutions/FRL-616/v1/review/literature.md)
 
 [**FRL-612 · What is the exact minimax regret of linear contextual bandits under joint differential privacy?**](solutions/FRL-612/v1/) · The privacy input matters. In one dimension with bounded rewards, exact scalar privacy allows square-root regret. Table privacy can force linear regret.
 
@@ -51,6 +45,12 @@ The proposed bounds quantify the cost at every level of approximation error. A p
 A model-free learner compares fresh policies with its main policy over the same intervals. The sum of squared confidence widths limits the cost of changes missed by short tests.
 
 [One-pager](solutions/FRL-636/v1/summary.md) · [Paper](solutions/FRL-636/v1/manuscript.md) · [Lean](solutions/FRL-636/v1/lean/Solution.lean) · [Prior work](solutions/FRL-636/v1/review/literature.md)
+
+[**FRL-625 · Can online nonstochastic control of an unknown linear system with purely adversarial disturbances achieve square-root policy regret?**](solutions/FRL-625/v1/) · The proposed uncapped rate is square root for globally Lipschitz costs. Allowing the slope to grow linearly with radius gives exponent two thirds.
+
+A large pulse reveals the response of an unknown system. A bounded disturbance construction limits how much a learner can learn from moving or taking large actions.
+
+[One-pager](solutions/FRL-625/v1/summary.md) · [Paper](solutions/FRL-625/v1/manuscript.md) · [Lean](solutions/FRL-625/v1/lean/Solution.lean) · [Prior work](solutions/FRL-625/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -696,7 +696,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 |FRL-622|[Can a black-box reduction from offline nonconvex stochastic optimization to online convex optimization inherit adaptive regret?](questions/FRL-622/v1/)|Optimization|Open question|
 |FRL-623|[Can Matrix Hedge achieve dimension-free second-order variance and quantum-quantile regret on the spectraplex?](questions/FRL-623/v1/)|Learning theory|Open question|
 |FRL-624|[Can offline trajectory RL achieve polynomial runtime under linear all-policy action-value realizability and concentrability?](questions/FRL-624/v1/)|Learning theory|Open question|
-|FRL-625|[Can online nonstochastic control of an unknown linear system with purely adversarial disturbances achieve square-root policy regret?](questions/FRL-625/v1/)|Optimization|Open question|
+|FRL-625|[Can online nonstochastic control of an unknown linear system with purely adversarial disturbances achieve square-root policy regret?](questions/FRL-625/v1/)|Optimization|[Lean submission](solutions/FRL-625/v1/)|
 |FRL-626|[Does uncoupled single-timescale policy gradient descent-ascent converge globally to the Nash equilibrium in zero-sum LQ dynamic games?](questions/FRL-626/v1/)|Optimization|[Lean submission](solutions/FRL-626/v1/)|
 |FRL-627|[Can a linear bandit algorithm with unknown misspecification simultaneously match linear and finite-arm minimax regret?](questions/FRL-627/v1/)|Exploration|[Lean submission](solutions/FRL-627/v1/)|
 |FRL-628|[Can a polynomial-time algorithm beat the 2-approximation barrier for heterogeneous monotone restless multi-armed bandits?](questions/FRL-628/v1/)|Planning|Open question|

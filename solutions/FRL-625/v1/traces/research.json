@@ -1,0 +1,71 @@
+{
+  "articles": {
+    "exercise.md": "983c24c5a50c8938712430ced2740e82c1189f95f591ea1c48114f85657efade",
+    "manuscript.md": "69861e8a8977d99fca446a7655d4a6fd78069e46b816121dcdcfc41b705050c6",
+    "review/literature.md": "3171d925ba72f1797e656a4d4b0ce1f3e004ece43ffea56f708ced44234f507d",
+    "review/scope.md": "cf4dd7be2f722822119fa3a8db8a8ccf9a3556541510920c147e3d3a7bb8b1e0",
+    "summary.md": "4e12412f412d5e52b44040f7161f41165f1ded690d8b4f56f5446a1fcdf3dbec"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "hazansinghbook",
+      "sha256": "4168201b5ac39aa5bcd32ccb7b770952918f8f3b4eca56ad48ad4c30e61bb790"
+    },
+    {
+      "paper": "simchowitzdrc",
+      "sha256": "aed98101e792bd2a9c44798b1036ab14f839545d43b877e161e0ee789970effa"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks finite testing, input costs and scalar reconstruction. The continuous experiment, system reduction and regret theorem are in the manuscript. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "cc08320f9617083015e456c1022d9f8c4d9ceb3db108fb24c16d591fb0bcae74",
+      "source_sha256": "8c9d79a468e8caf350e77a3277bbf796eac580c72f9f7313a5c71e5c678c738b"
+    },
+    "inputs": [
+      "8c9d79a468e8caf350e77a3277bbf796eac580c72f9f7313a5c71e5c678c738b"
+    ],
+    "released_source_sha256": "8c9d79a468e8caf350e77a3277bbf796eac580c72f9f7313a5c71e5c678c738b"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.3 Astra"
+  },
+  "problem": "FRL-625",
+  "question_source_pdf_sha256": "aed98101e792bd2a9c44798b1036ab14f839545d43b877e161e0ee789970effa",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The results use full cost feedback and quantitative stability bounds. There is a logarithmic gap at the quadratic endpoint. Human review and priority are pending."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 93 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

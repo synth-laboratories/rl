@@ -1161,3 +1161,9 @@ The proposed bounds quantify the cost at every level of approximation error. A p
 A model-free learner compares fresh policies with its main policy over the same intervals. The sum of squared confidence widths limits the cost of changes missed by short tests.
 
 [One-pager](FRL-636/v1/summary.md) · [Paper](FRL-636/v1/manuscript.md) · [Lean](FRL-636/v1/lean/Solution.lean) · [Prior work](FRL-636/v1/review/literature.md)
+
+[**FRL-625 · Can online nonstochastic control of an unknown linear system with purely adversarial disturbances achieve square-root policy regret?**](FRL-625/v1/) · The proposed uncapped rate is square root for globally Lipschitz costs. Allowing the slope to grow linearly with radius gives exponent two thirds.
+
+A large pulse reveals the response of an unknown system. A bounded disturbance construction limits how much a learner can learn from moving or taking large actions.
+
+[One-pager](FRL-625/v1/summary.md) · [Paper](FRL-625/v1/manuscript.md) · [Lean](FRL-625/v1/lean/Solution.lean) · [Prior work](FRL-625/v1/review/literature.md)
