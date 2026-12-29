@@ -4,7 +4,7 @@
 
 Edition 2026.37 · Reviewed 29 Dec 2026
 
-The 860 questions come from the reinforcement learning literature. **672** have no listed answer, **177** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 860 questions come from the reinforcement learning literature. **671** have no listed answer, **178** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -15,12 +15,6 @@ These submissions include partial results and answers under explicit assumptions
 [All submissions, summaries and proof links](solutions/)
 
 ### Recent submissions
-
-[**FRL-860 · Can underestimating delayed rewards cause linear regret in DUCRL2?**](solutions/FRL-860/v1/) · Yes. The average-gain condition alone permits linear regret. The stated value iteration rules it out at fixed parameters.
-
-Yes. A planner satisfying only the average-gain condition can incur linear regret even with immediate feedback. Under statewise extended value iteration with confidence input 1/T, the worst-case expected regret has order √(T log T) for fixed parameters and at least two actions.
-
-[One-pager](solutions/FRL-860/v1/summary.md) · [Paper](solutions/FRL-860/v1/manuscript.md) · [Lean](solutions/FRL-860/v1/lean/Solution.lean) · [Prior work](solutions/FRL-860/v1/review/literature.md)
 
 [**FRL-609 · Does minimax regret for weakly observable feedback graphs depend on the fractional or integer weak domination number?**](solutions/FRL-609/v1/) · The proposed cover-gap lower bound fails even at equal cover costs.
 
@@ -51,6 +45,12 @@ A single binary discounted process is proposed to require exp(N/polylog N) polic
 The maximum index lies between one tenth of this quantity and the quantity itself, uniformly in the state and action counts. With two states the proposed maximum is m, but the sharp worst convergence power stays at one half for every m ≥ 2.
 
 [One-pager](solutions/FRL-602/v1/summary.md) · [Paper](solutions/FRL-602/v1/manuscript.md) · [Lean](solutions/FRL-602/v1/lean/Solution.lean) · [Prior work](solutions/FRL-602/v1/review/literature.md)
+
+[**FRL-603 · Can optimal memoryless stochastic policies in discounted POMDPs be approximated to a constant factor in polynomial time?**](solutions/FRL-603/v1/) · The proposed reduction makes any fixed positive approximation ratio NP-hard with just two states per observation.
+
+Discount 1/2, binary actions and deterministic transitions suffice. A separate average-reward family forces exponentially many bits in one probability even for a fixed ratio when policies use ordinary fractions.
+
+[One-pager](solutions/FRL-603/v1/summary.md) · [Paper](solutions/FRL-603/v1/manuscript.md) · [Lean](solutions/FRL-603/v1/lean/Solution.lean) · [Prior work](solutions/FRL-603/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -674,7 +674,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 |FRL-600|[Is the worst-case expected iteration count of Mansour–Singh randomized policy iteration polynomial on binary-action MDPs?](questions/FRL-600/v1/)|Optimization|[Lean submission](solutions/FRL-600/v2/)|
 |FRL-601|[Can simple stochastic games with k random vertices be solved deterministically in single-exponential 2^O(k) poly(n) time?](questions/FRL-601/v1/)|Planning|Open question|
 |FRL-602|[What is the sharpest worst-case Puiseux ramification index in finite zero-sum stochastic games?](questions/FRL-602/v1/)|Planning|[Lean submission](solutions/FRL-602/v1/)|
-|FRL-603|[Can optimal memoryless stochastic policies in discounted POMDPs be approximated to a constant factor in polynomial time?](questions/FRL-603/v1/)|Partial observability|Open question|
+|FRL-603|[Can optimal memoryless stochastic policies in discounted POMDPs be approximated to a constant factor in polynomial time?](questions/FRL-603/v1/)|Partial observability|[Lean submission](solutions/FRL-603/v1/)|
 |FRL-604|[What is the exact minimax dimension exponent of bandit convex optimization on the Euclidean ball?](questions/FRL-604/v1/)|Exploration|Open question|
 |FRL-605|[Can online portfolio selection achieve O(d log T) regret in poly(d, log T) time per round?](questions/FRL-605/v1/)|Optimization|Open question|
 |FRL-606|[Can polynomial-time improper online logistic regression achieve O(d log(BT)) regret without exponential or linear B overhead?](questions/FRL-606/v1/)|Learning theory|Open question|

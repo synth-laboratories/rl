@@ -1071,3 +1071,9 @@ A single binary discounted process is proposed to require exp(N/polylog N) polic
 The maximum index lies between one tenth of this quantity and the quantity itself, uniformly in the state and action counts. With two states the proposed maximum is m, but the sharp worst convergence power stays at one half for every m ≥ 2.
 
 [One-pager](FRL-602/v1/summary.md) · [Paper](FRL-602/v1/manuscript.md) · [Lean](FRL-602/v1/lean/Solution.lean) · [Prior work](FRL-602/v1/review/literature.md)
+
+[**FRL-603 · Can optimal memoryless stochastic policies in discounted POMDPs be approximated to a constant factor in polynomial time?**](FRL-603/v1/) · The proposed reduction makes any fixed positive approximation ratio NP-hard with just two states per observation.
+
+Discount 1/2, binary actions and deterministic transitions suffice. A separate average-reward family forces exponentially many bits in one probability even for a fixed ratio when policies use ordinary fractions.
+
+[One-pager](FRL-603/v1/summary.md) · [Paper](FRL-603/v1/manuscript.md) · [Lean](FRL-603/v1/lean/Solution.lean) · [Prior work](FRL-603/v1/review/literature.md)

@@ -1,0 +1,67 @@
+{
+  "articles": {
+    "exercise.md": "5c2f921ae67d945854b6c865ccb6509374181db30ba96ebc80e2e62f7212ac8d",
+    "manuscript.md": "18243af0eaa6536bd24f6fabbdd9eddf540e2aa2f05e226c1124ac5fa9424575",
+    "review/literature.md": "a08304a4c6ca5021f262739bb152ca0d0de9d4e44a682a475a7b32d8f14e3769",
+    "review/scope.md": "c23c5894154a07f5ced68c68e9b7c9de77bbef16f257584ae196de65291f44cf",
+    "summary.md": "b4e84f9fe0d6150d892b825bf3e7c94866f82a6583f53db0b81016143a9b10e5"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "azizzpomdpopen",
+      "sha256": "19b397645924536b252bdefac8f01aae0059d57aabffb1d698458e37061056bc"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the conflicting tests, discounted separation, restart estimates, exact feasible interval for the pair chain and parts of the precision argument. The complexity reductions, encoding bounds and full verification algorithm are paper proofs. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "40fd602a1a831b8778099404ae12102aa7c72def79726ad726a83c64998cb5d0",
+      "source_sha256": "695acff14bb91bff0e4c3809c9fb8e530d9e46848908969c00f6e09fa4070009"
+    },
+    "inputs": [
+      "695acff14bb91bff0e4c3809c9fb8e530d9e46848908969c00f6e09fa4070009"
+    ],
+    "released_source_sha256": "695acff14bb91bff0e4c3809c9fb8e530d9e46848908969c00f6e09fa4070009"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.3 Astra"
+  },
+  "problem": "FRL-603",
+  "question_source_pdf_sha256": "19b397645924536b252bdefac8f01aae0059d57aabffb1d698458e37061056bc",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The catalogue asks about a discounted ratio. The cited problem uses stationary average reward. The paper treats both, and specifies a starting law when more than one recurrent class is possible. Human review and priority remain pending."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 53 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}
