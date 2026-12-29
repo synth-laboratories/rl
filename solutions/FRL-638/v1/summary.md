@@ -1,0 +1,13 @@
+# FRL-638 · What can a population remember?
+
+Suppose every player can see everyone's current position, with no access to past positions. Can the players act as if they remember an earlier random decision? The answer matters when the population game has several equilibria and the choice between them can occur partway through play.
+
+The [proposed solution](manuscript.md) first asks how fast exact equilibria of finite games approach the set of limiting equilibria. **No power of the population size works in general.** In one smooth example, an individual moves the common prize by only a fraction $1/N$. Yet the cost of a small effort is so low that a measurable bias of order at least $1/\sqrt{\log N}$ remains. A second construction survives the exclusion of the player's own state from the population average. It uses the variance of an average of independent signals from the other players. In a two-coordinate game the logarithmic order then holds for **every** exact equilibrium. A separate example has a unique state law at every finite size and two different subsequential limits.
+
+The converse question starts from a particular weak equilibrium and asks whether approximate equilibria of finite games can approach it. With independent noise alone, the proposed answer is **yes** for the bounded model in §1, with nonsingular private noise and convex attainable drift and reward sets. Give two groups of players slightly different instructions for a brief interval. A difference between their distributions persists even after the groups return to the same rule. A sufficiently large population can read this difference from current positions. The construction uses labelled groups and permits arbitrarily slow approximation.
+
+Common noise changes the answer. When the drift vanishes during a gap, the players carry forward the net displacement from that gap. They lose information about how the common motion reached its endpoint. Theorem 7 gives a criterion for arbitrarily many such gaps. The [exercise](exercise.md) isolates a missing observation that rules out a strong equilibrium.
+
+One smooth game needs no group assignments. A decision based on the current spread moves the population slightly. Its mean then shows the direction of travel. Theorem 6 gives an error of order $(\log N/N)^{1/6}$ both for the law of the population flow and for a player's largest possible gain from departing from the rule. Neither branch would be an equilibrium if announced in advance.
+
+The [formal scope](review/scope.md) and [literature comparison](review/literature.md) distinguish the checked components from the proposed theorems. Human review and priority are pending.

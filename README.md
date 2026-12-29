@@ -4,7 +4,7 @@
 
 Edition 2026.37 · Reviewed 29 Dec 2026
 
-The 860 questions come from the reinforcement learning literature. **652** have no listed answer, **197** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 860 questions come from the reinforcement learning literature. **651** have no listed answer, **198** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -15,12 +15,6 @@ These submissions include partial results and answers under explicit assumptions
 [All submissions, summaries and proof links](solutions/)
 
 ### Recent submissions
-
-[**FRL-636 · What is the exact horizon exponent in dynamic regret for model-free non-stationary episodic MDPs with unknown variation budget?**](solutions/FRL-636/v1/) · The proposed drift exponent is two thirds in the large-sample regime. There is a separate stationary term, even at some positive budgets.
-
-A model-free learner compares fresh policies with its main policy over the same intervals. The sum of squared confidence widths limits the cost of changes missed by short tests.
-
-[One-pager](solutions/FRL-636/v1/summary.md) · [Paper](solutions/FRL-636/v1/manuscript.md) · [Lean](solutions/FRL-636/v1/lean/Solution.lean) · [Prior work](solutions/FRL-636/v1/review/literature.md)
 
 [**FRL-625 · Can online nonstochastic control of an unknown linear system with purely adversarial disturbances achieve square-root policy regret?**](solutions/FRL-625/v1/) · The proposed uncapped rate is square root for globally Lipschitz costs. Allowing the slope to grow linearly with radius gives exponent two thirds.
 
@@ -51,6 +45,12 @@ One trace inequality pays for all learning rates. Squaring the mean instead of a
 The learner freezes two value estimates and replaces them when observations show that the gap between them has closed enough. It needs no transition density.
 
 [One-pager](solutions/FRL-621/v1/summary.md) · [Paper](solutions/FRL-621/v1/manuscript.md) · [Lean](solutions/FRL-621/v1/lean/Solution.lean) · [Prior work](solutions/FRL-621/v1/review/literature.md)
+
+[**FRL-638 · Do N-player closed-loop Nash equilibria of non-monotone mean-field games converge at a quantitative rate and select a canonical equilibrium?**](solutions/FRL-638/v1/) · Smooth games can converge arbitrarily slowly. Without common noise the proposed construction recovers every weak equilibrium law in the stated model.
+
+The players read earlier choices from differences between groups. When drift vanishes on time intervals, missing common noise inside each gap can rule out even a strong equilibrium.
+
+[One-pager](solutions/FRL-638/v1/summary.md) · [Paper](solutions/FRL-638/v1/manuscript.md) · [Lean](solutions/FRL-638/v1/lean/Solution.lean) · [Prior work](solutions/FRL-638/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -709,7 +709,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 |FRL-635|[Can an offline least-squares regression oracle achieve optimal contextual bandit regret under adversarial contexts?](questions/FRL-635/v1/)|Learning theory|Open question|
 |FRL-636|[What is the exact horizon exponent in dynamic regret for model-free non-stationary episodic MDPs with unknown variation budget?](questions/FRL-636/v1/)|Exploration|[Lean submission](solutions/FRL-636/v1/)|
 |FRL-637|[What is the exact dimension exponent in dynamic regret for non-stationary linear bandits with general time-varying action sets?](questions/FRL-637/v1/)|Exploration|[Lean submission](solutions/FRL-637/v1/)|
-|FRL-638|[Do N-player closed-loop Nash equilibria of non-monotone mean-field games converge at a quantitative rate and select a canonical equilibrium?](questions/FRL-638/v1/)|Markov chains|Open question|
+|FRL-638|[Do N-player closed-loop Nash equilibria of non-monotone mean-field games converge at a quantitative rate and select a canonical equilibrium?](questions/FRL-638/v1/)|Markov chains|[Lean submission](solutions/FRL-638/v1/)|
 |FRL-639|[What geometric conditions characterize sublinear regret for online optimization of piecewise-Lipschitz functions under bandit feedback?](questions/FRL-639/v1/)|Learning theory|Open question|
 |FRL-640|[Is there a polynomial-time asymptotically instance-optimal algorithm for online best-policy identification in communicating or linear MDPs?](questions/FRL-640/v1/)|Exploration|Open question|
 |FRL-641|[Can a tractable adaptive LQG controller close the T^(2/3) to square-root regret gap without closed-loop persistence of excitation?](questions/FRL-641/v1/)|Partial observability|Open question|

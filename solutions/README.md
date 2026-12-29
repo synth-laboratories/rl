@@ -1191,3 +1191,9 @@ One trace inequality pays for all learning rates. Squaring the mean instead of a
 The learner freezes two value estimates and replaces them when observations show that the gap between them has closed enough. It needs no transition density.
 
 [One-pager](FRL-621/v1/summary.md) · [Paper](FRL-621/v1/manuscript.md) · [Lean](FRL-621/v1/lean/Solution.lean) · [Prior work](FRL-621/v1/review/literature.md)
+
+[**FRL-638 · Do N-player closed-loop Nash equilibria of non-monotone mean-field games converge at a quantitative rate and select a canonical equilibrium?**](FRL-638/v1/) · Smooth games can converge arbitrarily slowly. Without common noise the proposed construction recovers every weak equilibrium law in the stated model.
+
+The players read earlier choices from differences between groups. When drift vanishes on time intervals, missing common noise inside each gap can rule out even a strong equilibrium.
+
+[One-pager](FRL-638/v1/summary.md) · [Paper](FRL-638/v1/manuscript.md) · [Lean](FRL-638/v1/lean/Solution.lean) · [Prior work](FRL-638/v1/review/literature.md)
