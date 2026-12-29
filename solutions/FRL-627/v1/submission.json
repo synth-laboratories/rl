@@ -1,0 +1,31 @@
+{
+  "authorship": "model-generated",
+  "checked_declarations": 96,
+  "claim": "The proposed bounds quantify the cost at every level of approximation error. A policy with a fixed regret budget for the linear case can attain the tradeoff without knowing that error.",
+  "comparison": "Lean checks the finite index comparison, the sparse binary test and algebra used in the bounds. The statistical estimates and changing-menu extensions are in the manuscript.",
+  "credits": {
+    "compute": [
+      "OpenAI (inference)",
+      "Synth Laboratories (remote verification)"
+    ],
+    "model_design": [
+      "OpenAI (Codex and GPT-6.3 Astra)"
+    ]
+  },
+  "date": "2026-12-29",
+  "directory": "solutions/FRL-627/v1",
+  "human_technical_review": "pending",
+  "id": "FRL-627",
+  "lean_checked": true,
+  "priority": "unestablished",
+  "question_file": "questions/FRL-627/v1/question.json",
+  "question_revision": 1,
+  "question_sha256": "630ac8451d3477048f17293eefb5fedeb95aefae096859470396082126c19357",
+  "reader_confirmation": "unrecorded",
+  "source_sha256": "96ea8896b305f1dcbc744dbe115004c50d8d07e07c79b94cc7afe49b819266d2",
+  "theorem": "FixedFeatures.master_bound",
+  "title": "Can a linear bandit algorithm with unknown misspecification simultaneously match linear and finite-arm minimax regret?",
+  "trace_coverage": "Stage records with redactions",
+  "verdict": "No. On one fixed list of arms, good performance with exact features can force linear regret when a single arm changes.",
+  "version": 1
+}

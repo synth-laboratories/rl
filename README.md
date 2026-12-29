@@ -4,7 +4,7 @@
 
 Edition 2026.37 · Reviewed 29 Dec 2026
 
-The 860 questions come from the reinforcement learning literature. **659** have no listed answer, **190** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 860 questions come from the reinforcement learning literature. **658** have no listed answer, **191** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -15,12 +15,6 @@ These submissions include partial results and answers under explicit assumptions
 [All submissions, summaries and proof links](solutions/)
 
 ### Recent submissions
-
-[**FRL-620 · Does direct policy gradient converge globally on the noisy dynamic output-feedback LQG landscape?**](solutions/FRL-620/v1/) · Ordinary gradient descent can fail from a minimal, nonstationary controller. The proposed perturbed method gives geometric cost convergence for each fixed instance.
-
-The method tries small offsets in controller coordinates, runs ordinary gradient steps, and retains the best stable result. The bound needs exact cost and gradient queries, including rejection of unstable trials. The constants can be large.
-
-[One-pager](solutions/FRL-620/v1/summary.md) · [Paper](solutions/FRL-620/v1/manuscript.md) · [Lean](solutions/FRL-620/v1/lean/Solution.lean) · [Prior work](solutions/FRL-620/v1/review/literature.md)
 
 [**FRL-617 · Can an oracle-efficient offline RL algorithm achieve the O(N^(−1/2)) rate under Bellman-consistent pessimism?**](solutions/FRL-617/v1/) · A polynomial number of ordinary supervised calls can leave a constant loss, even with exact Bellman closure and a covered optimal policy.
 
@@ -51,6 +45,12 @@ Recomputing the second gradient can rescue the scalar game. In a second family t
 In dimension three with bounded variation, matching the stationary rate can raise the worst-case time exponent from two thirds to three quarters. The two environments can give the learner exactly the same distribution of observations.
 
 [One-pager](solutions/FRL-637/v1/summary.md) · [Paper](solutions/FRL-637/v1/manuscript.md) · [Lean](solutions/FRL-637/v1/lean/Solution.lean) · [Prior work](solutions/FRL-637/v1/review/literature.md)
+
+[**FRL-627 · Can a linear bandit algorithm with unknown misspecification simultaneously match linear and finite-arm minimax regret?**](solutions/FRL-627/v1/) · No. On one fixed list of arms, good performance with exact features can force linear regret when a single arm changes.
+
+The proposed bounds quantify the cost at every level of approximation error. A policy with a fixed regret budget for the linear case can attain the tradeoff without knowing that error.
+
+[One-pager](solutions/FRL-627/v1/summary.md) · [Paper](solutions/FRL-627/v1/manuscript.md) · [Lean](solutions/FRL-627/v1/lean/Solution.lean) · [Prior work](solutions/FRL-627/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -698,7 +698,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 |FRL-624|[Can offline trajectory RL achieve polynomial runtime under linear all-policy action-value realizability and concentrability?](questions/FRL-624/v1/)|Learning theory|Open question|
 |FRL-625|[Can online nonstochastic control of an unknown linear system with purely adversarial disturbances achieve square-root policy regret?](questions/FRL-625/v1/)|Optimization|Open question|
 |FRL-626|[Does uncoupled single-timescale policy gradient descent-ascent converge globally to the Nash equilibrium in zero-sum LQ dynamic games?](questions/FRL-626/v1/)|Optimization|[Lean submission](solutions/FRL-626/v1/)|
-|FRL-627|[Can a linear bandit algorithm with unknown misspecification simultaneously match linear and finite-arm minimax regret?](questions/FRL-627/v1/)|Exploration|Open question|
+|FRL-627|[Can a linear bandit algorithm with unknown misspecification simultaneously match linear and finite-arm minimax regret?](questions/FRL-627/v1/)|Exploration|[Lean submission](solutions/FRL-627/v1/)|
 |FRL-628|[Can a polynomial-time algorithm beat the 2-approximation barrier for heterogeneous monotone restless multi-armed bandits?](questions/FRL-628/v1/)|Planning|Open question|
 |FRL-629|[Can a single dueling bandit algorithm achieve best-of-both-worlds regret for von Neumann or Copeland winners without a Condorcet winner?](questions/FRL-629/v1/)|Exploration|Open question|
 |FRL-630|[Can single-loop unregularized Nash learning from human feedback achieve optimal last-iterate sample complexity with degenerate-support equilibria?](questions/FRL-630/v1/)|Optimization|Open question|

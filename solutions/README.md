@@ -1149,3 +1149,9 @@ Recomputing the second gradient can rescue the scalar game. In a second family t
 In dimension three with bounded variation, matching the stationary rate can raise the worst-case time exponent from two thirds to three quarters. The two environments can give the learner exactly the same distribution of observations.
 
 [One-pager](FRL-637/v1/summary.md) · [Paper](FRL-637/v1/manuscript.md) · [Lean](FRL-637/v1/lean/Solution.lean) · [Prior work](FRL-637/v1/review/literature.md)
+
+[**FRL-627 · Can a linear bandit algorithm with unknown misspecification simultaneously match linear and finite-arm minimax regret?**](FRL-627/v1/) · No. On one fixed list of arms, good performance with exact features can force linear regret when a single arm changes.
+
+The proposed bounds quantify the cost at every level of approximation error. A policy with a fixed regret budget for the linear case can attain the tradeoff without knowing that error.
+
+[One-pager](FRL-627/v1/summary.md) · [Paper](FRL-627/v1/manuscript.md) · [Lean](FRL-627/v1/lean/Solution.lean) · [Prior work](FRL-627/v1/review/literature.md)

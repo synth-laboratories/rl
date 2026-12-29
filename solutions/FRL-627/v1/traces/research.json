@@ -1,0 +1,71 @@
+{
+  "articles": {
+    "exercise.md": "f7d558d62eadba09f382b529de3367826c0e550b156e5bbd16ca2ddd92ccfbfa",
+    "manuscript.md": "7c13d866c3a4e89b951a46aaa2f66f0a32c68d45a63914e06e3b4c0512daa6c7",
+    "review/literature.md": "50994465c5134adc6b0e1c82a7b1b4a4ca5f581db77c75247b45f4b98dc1adf2",
+    "review/scope.md": "6033f81da79247178b3201767cdb6142c569f1223fcf46d0c5ec257792d93487",
+    "summary.md": "0aad854c8413cb8808e8e7668edfed6ca8256454092f2323585d7e0a1d8b3cfa"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "featureapproxbandit",
+      "sha256": "e7311ae0769bcd4a0e55adf550a9fe2660cb356774e43bf44afb6b95adbaf42c"
+    },
+    {
+      "paper": "fostermisspec",
+      "sha256": "cb0bebada6da3550dde4c91b6b2bbdb8714b1c9b26c0ea2cc5111787c39ec995"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the finite index comparison, the sparse binary test and algebra used in the bounds. The statistical estimates and changing-menu extensions are in the manuscript. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "12f9271e4184061f396584262b0b09bdc743576e2084fc8510f787c16db800c9",
+      "source_sha256": "96ea8896b305f1dcbc744dbe115004c50d8d07e07c79b94cc7afe49b819266d2"
+    },
+    "inputs": [
+      "96ea8896b305f1dcbc744dbe115004c50d8d07e07c79b94cc7afe49b819266d2"
+    ],
+    "released_source_sha256": "96ea8896b305f1dcbc744dbe115004c50d8d07e07c79b94cc7afe49b819266d2"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.3 Astra"
+  },
+  "problem": "FRL-627",
+  "question_source_pdf_sha256": "cb0bebada6da3550dde4c91b6b2bbdb8714b1c9b26c0ea2cc5111787c39ec995",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The single-arm obstruction has a direct precedent. The simultaneous multiplier is for the specified benchmark. Human review and priority are pending."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 96 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}
