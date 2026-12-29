@@ -1,0 +1,71 @@
+{
+  "articles": {
+    "exercise.md": "5ea86d7c80fa490737438bd3fa230731c5ca402d62705b2f3e86ad11f7f06e14",
+    "manuscript.md": "9b9037800905522ff33edbf3d90b35ed86540db1e65d649795dbf96f84a7c659",
+    "review/literature.md": "31784ff6f6b21a394c4c320d4ad478835c32f92b218ad1a70361b1c1b6400c6c",
+    "review/scope.md": "fe8d209be654c53f5829279bc5e3f78cfd7d752a72599547bb63f9c597fad69d",
+    "summary.md": "fdf80e6dfd661ea5380ca2460f6e66cc277df7b611ffcf854f73a1c1f23475ea"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "augerblandssg",
+      "sha256": "52125d81df109110d41c3e4477eb78140c9a35a84dc912960356a34b907645fc"
+    },
+    {
+      "paper": "gimberthornssg",
+      "sha256": "bac218dc32801681b80624ac3a23460c355f162e8965f9263c4139d882123e54"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks both directions of the spacing criterion for finite mixing rows, including the ladder obstruction and the balanced binary threshold. The game reduction, list theorem and complexity results are in prose. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "ea43dd345e0d0cb3045a7c78251f9109f8365c8f156a8bf295f6676d32411e7d",
+      "source_sha256": "1eb541580ea6cf948fd3ec1063faf8e367bb8a6bf031bdb491aa98288f745a01"
+    },
+    "inputs": [
+      "1eb541580ea6cf948fd3ec1063faf8e367bb8a6bf031bdb491aa98288f745a01"
+    ],
+    "released_source_sha256": "1eb541580ea6cf948fd3ec1063faf8e367bb8a6bf031bdb491aa98288f745a01"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.3 Astra"
+  },
+  "problem": "FRL-601",
+  "question_source_pdf_sha256": "bac218dc32801681b80624ac3a23460c355f162e8965f9263c4139d882123e54",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Each chance vertex has its own distribution on a fixed support. A selector can inspect the law before choosing a pair. The worst-case list can contain k! pairs. Human review and priority remain pending."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 45 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

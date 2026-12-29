@@ -4,7 +4,7 @@
 
 Edition 2026.37 · Reviewed 29 Dec 2026
 
-The 860 questions come from the reinforcement learning literature. **669** have no listed answer, **180** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 860 questions come from the reinforcement learning literature. **668** have no listed answer, **181** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -15,12 +15,6 @@ These submissions include partial results and answers under explicit assumptions
 [All submissions, summaries and proof links](solutions/)
 
 ### Recent submissions
-
-[**FRL-809 · Can random-order continual linear classification, convex POCS, and smooth interpolating last-iterate SGD achieve a logarithm-free O(1/k) rate?**](solutions/FRL-809/v2/) · Worst-case mean squared projection error scales as log²(k)/k. For smooth convex interpolation, the stability power is 3/2 for i.i.d. quadratics and 2 in general.
-
-Exact projections onto polyhedral cones can have mean squared error of order log²(k)/k at unit initial norm. Unit-margin classification from zero also incurs the logarithmic penalty. Near instability, the paper gives matching orders for quadratic SGD and a joint time and stepsize law for smooth interpolating SGD.
-
-[One-pager](solutions/FRL-809/v2/summary.md) · [Paper](solutions/FRL-809/v2/manuscript.md) · [Lean](solutions/FRL-809/v2/lean/Solution.lean) · [Prior work](solutions/FRL-809/v2/review/literature.md)
 
 [**FRL-600 · Is the worst-case expected iteration count of Mansour–Singh randomized policy iteration polynomial on binary-action MDPs?**](solutions/FRL-600/v2/) · No. The earlier proof rules out polynomial time. This revision proposes nearly exponential time even when the subset size adapts to the history.
 
@@ -51,6 +45,12 @@ For arbitrary nonzero nonnegative returns, the rule attains O(d log(T+d)) regret
 Even at unit moment bound, the finite-variance target forces a worse exponent than the balanced target at each order 1+ε with 0<ε<1/4. The proposed policy matches the profile across orders at each cap up to universal factors.
 
 [One-pager](solutions/FRL-613/v1/summary.md) · [Paper](solutions/FRL-613/v1/manuscript.md) · [Lean](solutions/FRL-613/v1/lean/Solution.lean) · [Prior work](solutions/FRL-613/v1/review/literature.md)
+
+[**FRL-601 · Can simple stochastic games with k random vertices be solved deterministically in single-exponential 2^O(k) poly(n) time?**](solutions/FRL-601/v1/) · Ibsen-Jensen and Miltersen give the deterministic fair-coin bound. OpenAI covers rational probabilities. This proposal treats a whole family of chance laws.
+
+A subset graph represents every attainable value order. Regular equality partitions count the shortest list of optimal strategy pairs. A sharp formula gives the common level spacing possible under probability floors.
+
+[One-pager](solutions/FRL-601/v1/summary.md) · [Paper](solutions/FRL-601/v1/manuscript.md) · [Lean](solutions/FRL-601/v1/lean/Solution.lean) · [Prior work](solutions/FRL-601/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -672,7 +672,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 |FRL-598|[Is there a strongly polynomial-time algorithm for discounted MDPs with a variable discount factor?](questions/FRL-598/v1/)|Optimization|[Lean submission](solutions/FRL-598/v1/)|
 |FRL-599|[Can two-player zero-sum mean-payoff games and tropical linear feasibility be solved in polynomial time?](questions/FRL-599/v1/)|Planning|[Lean submission](solutions/FRL-599/v1/)|
 |FRL-600|[Is the worst-case expected iteration count of Mansour–Singh randomized policy iteration polynomial on binary-action MDPs?](questions/FRL-600/v1/)|Optimization|[Lean submission](solutions/FRL-600/v2/)|
-|FRL-601|[Can simple stochastic games with k random vertices be solved deterministically in single-exponential 2^O(k) poly(n) time?](questions/FRL-601/v1/)|Planning|Open question|
+|FRL-601|[Can simple stochastic games with k random vertices be solved deterministically in single-exponential 2^O(k) poly(n) time?](questions/FRL-601/v1/)|Planning|[Lean submission](solutions/FRL-601/v1/)|
 |FRL-602|[What is the sharpest worst-case Puiseux ramification index in finite zero-sum stochastic games?](questions/FRL-602/v1/)|Planning|[Lean submission](solutions/FRL-602/v1/)|
 |FRL-603|[Can optimal memoryless stochastic policies in discounted POMDPs be approximated to a constant factor in polynomial time?](questions/FRL-603/v1/)|Partial observability|[Lean submission](solutions/FRL-603/v1/)|
 |FRL-604|[What is the exact minimax dimension exponent of bandit convex optimization on the Euclidean ball?](questions/FRL-604/v1/)|Exploration|Open question|

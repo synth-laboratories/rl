@@ -1089,3 +1089,9 @@ For arbitrary nonzero nonnegative returns, the rule attains O(d log(T+d)) regret
 Even at unit moment bound, the finite-variance target forces a worse exponent than the balanced target at each order 1+ε with 0<ε<1/4. The proposed policy matches the profile across orders at each cap up to universal factors.
 
 [One-pager](FRL-613/v1/summary.md) · [Paper](FRL-613/v1/manuscript.md) · [Lean](FRL-613/v1/lean/Solution.lean) · [Prior work](FRL-613/v1/review/literature.md)
+
+[**FRL-601 · Can simple stochastic games with k random vertices be solved deterministically in single-exponential 2^O(k) poly(n) time?**](FRL-601/v1/) · Ibsen-Jensen and Miltersen give the deterministic fair-coin bound. OpenAI covers rational probabilities. This proposal treats a whole family of chance laws.
+
+A subset graph represents every attainable value order. Regular equality partitions count the shortest list of optimal strategy pairs. A sharp formula gives the common level spacing possible under probability floors.
+
+[One-pager](FRL-601/v1/summary.md) · [Paper](FRL-601/v1/manuscript.md) · [Lean](FRL-601/v1/lean/Solution.lean) · [Prior work](FRL-601/v1/review/literature.md)
