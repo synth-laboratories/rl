@@ -4,7 +4,7 @@
 
 Edition 2026.37 · Reviewed 29 Dec 2026
 
-The 860 questions come from the reinforcement learning literature. **661** have no listed answer, **188** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 860 questions come from the reinforcement learning literature. **660** have no listed answer, **189** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -15,12 +15,6 @@ These submissions include partial results and answers under explicit assumptions
 [All submissions, summaries and proof links](solutions/)
 
 ### Recent submissions
-
-[**FRL-619 · Can streaming asynchronous Markovian Q-learning match the instance-optimal local minimax l_∞ rate?**](solutions/FRL-619/v1/) · Yes with a gap-dependent remainder. No uniform remainder of smaller order than the leading term works, even with unique optimal actions.
-
-A proposed one-pass estimator uses O(SA) words. On rapidly mixing examples with shrinking gaps, every estimator can pay an extra factor of order √S. A separate matrix test predicts when ties slow down ordinary averaging.
-
-[One-pager](solutions/FRL-619/v1/summary.md) · [Paper](solutions/FRL-619/v1/manuscript.md) · [Lean](solutions/FRL-619/v1/lean/Solution.lean) · [Prior work](solutions/FRL-619/v1/review/literature.md)
 
 [**FRL-610 · Can the log|M| radius gap between upper and lower bounds in the Constrained Decision-Estimation Coefficient be eliminated?**](solutions/FRL-610/v1/) · No choice of radius based only on the two global curves works in general. Equal curves can hide a factor of order T in regret.
 
@@ -51,6 +45,12 @@ An alternating sequence of hidden rows and columns forces many changes of experi
 A test for the effect of an action gives matching rates up to logarithms in a high-privacy regime with fixed scalar inputs. A separate algorithm protects whole reward tables. The general minimax curve remains open.
 
 [One-pager](solutions/FRL-612/v1/summary.md) · [Paper](solutions/FRL-612/v1/manuscript.md) · [Lean](solutions/FRL-612/v1/lean/Solution.lean) · [Prior work](solutions/FRL-612/v1/review/literature.md)
+
+[**FRL-626 · Does uncoupled single-timescale policy gradient descent-ascent converge globally to the Nash equilibrium in zero-sum LQ dynamic games?**](solutions/FRL-626/v1/) · A single scalar game defeats every shared simultaneous step rule from the same feasible start. No fixed schedule works from every start under either alternating order.
+
+Recomputing the second gradient can rescue the scalar game. In a second family the best margin a controller-first recovery can preserve has exponent three to the power of a spectral approximation degree.
+
+[One-pager](solutions/FRL-626/v1/summary.md) · [Paper](solutions/FRL-626/v1/manuscript.md) · [Lean](solutions/FRL-626/v1/lean/Solution.lean) · [Prior work](solutions/FRL-626/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -697,7 +697,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 |FRL-623|[Can Matrix Hedge achieve dimension-free second-order variance and quantum-quantile regret on the spectraplex?](questions/FRL-623/v1/)|Learning theory|Open question|
 |FRL-624|[Can offline trajectory RL achieve polynomial runtime under linear all-policy action-value realizability and concentrability?](questions/FRL-624/v1/)|Learning theory|Open question|
 |FRL-625|[Can online nonstochastic control of an unknown linear system with purely adversarial disturbances achieve square-root policy regret?](questions/FRL-625/v1/)|Optimization|Open question|
-|FRL-626|[Does uncoupled single-timescale policy gradient descent-ascent converge globally to the Nash equilibrium in zero-sum LQ dynamic games?](questions/FRL-626/v1/)|Optimization|Open question|
+|FRL-626|[Does uncoupled single-timescale policy gradient descent-ascent converge globally to the Nash equilibrium in zero-sum LQ dynamic games?](questions/FRL-626/v1/)|Optimization|[Lean submission](solutions/FRL-626/v1/)|
 |FRL-627|[Can a linear bandit algorithm with unknown misspecification simultaneously match linear and finite-arm minimax regret?](questions/FRL-627/v1/)|Exploration|Open question|
 |FRL-628|[Can a polynomial-time algorithm beat the 2-approximation barrier for heterogeneous monotone restless multi-armed bandits?](questions/FRL-628/v1/)|Planning|Open question|
 |FRL-629|[Can a single dueling bandit algorithm achieve best-of-both-worlds regret for von Neumann or Copeland winners without a Condorcet winner?](questions/FRL-629/v1/)|Exploration|Open question|

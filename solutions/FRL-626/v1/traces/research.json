@@ -1,0 +1,71 @@
+{
+  "articles": {
+    "exercise.md": "ff481e5a505d77bd0da080f43ee63ccac4574097c3945f9ec96544753bdb33be",
+    "manuscript.md": "3d643916dfcea261b68839d896fe0413db12c23abb43715ed50b72ddd43fb726",
+    "review/literature.md": "da592a23e8e6c954f3dbb849414dd166a81ffa20436e185ffde6a248ab8acd3d",
+    "review/scope.md": "b221172165d3cc14e35c47bed5b2add038aeba5dc5c97915355968718e447554",
+    "summary.md": "3cca9872babcea18a8aed0dd29afc5229fb450d1ace1e245915cd3eab84747ec"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "timescaleminimax",
+      "sha256": "4cb0a5801693323af203178cdf0d62e3c5b0f98abfe33fc2f16019d8b1f71c9b"
+    },
+    {
+      "paper": "zhanglqgames",
+      "sha256": "ab8458e3aabae50fb3c6e87de48eef9638db2f8c31178577a86b28f1ceef3349"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the scalar cost and derivatives, the stable-prefix budget, failure of every common starting step, and a spectral lower bound on the required margin loss. The global recovery rule, sharpness and perturbation arguments are in prose. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "fabe127efb8628269dba8cefae891551fe1929c8012a51aff5e84903dd7dbbd5",
+      "source_sha256": "cc9dbaa3464bab24abbe999cf1c47a6509a9ae99ecd7893a102b4fe513f1c278"
+    },
+    "inputs": [
+      "cc9dbaa3464bab24abbe999cf1c47a6509a9ae99ecd7893a102b4fe513f1c278"
+    ],
+    "released_source_sha256": "cc9dbaa3464bab24abbe999cf1c47a6509a9ae99ecd7893a102b4fe513f1c278"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.3 Astra"
+  },
+  "problem": "FRL-626",
+  "question_source_pdf_sha256": "ab8458e3aabae50fb3c6e87de48eef9638db2f8c31178577a86b28f1ceef3349",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "Adaptive controller-first convergence in general games remains open. Human technical review and priority are pending."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 37 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

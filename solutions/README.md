@@ -1137,3 +1137,9 @@ An alternating sequence of hidden rows and columns forces many changes of experi
 A test for the effect of an action gives matching rates up to logarithms in a high-privacy regime with fixed scalar inputs. A separate algorithm protects whole reward tables. The general minimax curve remains open.
 
 [One-pager](FRL-612/v1/summary.md) · [Paper](FRL-612/v1/manuscript.md) · [Lean](FRL-612/v1/lean/Solution.lean) · [Prior work](FRL-612/v1/review/literature.md)
+
+[**FRL-626 · Does uncoupled single-timescale policy gradient descent-ascent converge globally to the Nash equilibrium in zero-sum LQ dynamic games?**](FRL-626/v1/) · A single scalar game defeats every shared simultaneous step rule from the same feasible start. No fixed schedule works from every start under either alternating order.
+
+Recomputing the second gradient can rescue the scalar game. In a second family the best margin a controller-first recovery can preserve has exponent three to the power of a spectral approximation degree.
+
+[One-pager](FRL-626/v1/summary.md) · [Paper](FRL-626/v1/manuscript.md) · [Lean](FRL-626/v1/lean/Solution.lean) · [Prior work](FRL-626/v1/review/literature.md)
