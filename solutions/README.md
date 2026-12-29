@@ -1131,3 +1131,9 @@ Two states can reveal separate decisions while hiding how they fit together. The
 An alternating sequence of hidden rows and columns forces many changes of experimental plan. On a fixed game, a preliminary estimate and two simultaneous response experiments give the desired leading rate. The uniform question with unrestricted adaptation remains open.
 
 [One-pager](FRL-616/v1/summary.md) · [Paper](FRL-616/v1/manuscript.md) · [Lean](FRL-616/v1/lean/Solution.lean) · [Prior work](FRL-616/v1/review/literature.md)
+
+[**FRL-612 · What is the exact minimax regret of linear contextual bandits under joint differential privacy?**](FRL-612/v1/) · The privacy input matters. In one dimension with bounded rewards, exact scalar privacy allows square-root regret. Table privacy can force linear regret.
+
+A test for the effect of an action gives matching rates up to logarithms in a high-privacy regime with fixed scalar inputs. A separate algorithm protects whole reward tables. The general minimax curve remains open.
+
+[One-pager](FRL-612/v1/summary.md) · [Paper](FRL-612/v1/manuscript.md) · [Lean](FRL-612/v1/lean/Solution.lean) · [Prior work](FRL-612/v1/review/literature.md)

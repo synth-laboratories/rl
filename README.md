@@ -4,7 +4,7 @@
 
 Edition 2026.37 · Reviewed 29 Dec 2026
 
-The 860 questions come from the reinforcement learning literature. **662** have no listed answer, **187** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 860 questions come from the reinforcement learning literature. **661** have no listed answer, **188** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -15,12 +15,6 @@ These submissions include partial results and answers under explicit assumptions
 [All submissions, summaries and proof links](solutions/)
 
 ### Recent submissions
-
-[**FRL-611 · Does two-step feature-primed least squares achieve O(k log d) online regret for k-sparse linear regression?**](solutions/FRL-611/v1/) · No. Even independent sign inputs defeat the two least-squares fits. Xu and coauthors already gave the adversarial obstruction.
-
-On one active coordinate, expected clipped loss is at least T/4 for 4T² ≤ d. The proposed raw loss law has order √d without ridge. An alternative cutoff respects the same ranking and reaches logarithmic loss for each fixed sparse target.
-
-[One-pager](solutions/FRL-611/v1/summary.md) · [Paper](solutions/FRL-611/v1/manuscript.md) · [Lean](solutions/FRL-611/v1/lean/Solution.lean) · [Prior work](solutions/FRL-611/v1/review/literature.md)
 
 [**FRL-619 · Can streaming asynchronous Markovian Q-learning match the instance-optimal local minimax l_∞ rate?**](solutions/FRL-619/v1/) · Yes with a gap-dependent remainder. No uniform remainder of smaller order than the leading term works, even with unique optimal actions.
 
@@ -51,6 +45,12 @@ Two states can reveal separate decisions while hiding how they fit together. The
 An alternating sequence of hidden rows and columns forces many changes of experimental plan. On a fixed game, a preliminary estimate and two simultaneous response experiments give the desired leading rate. The uniform question with unrestricted adaptation remains open.
 
 [One-pager](solutions/FRL-616/v1/summary.md) · [Paper](solutions/FRL-616/v1/manuscript.md) · [Lean](solutions/FRL-616/v1/lean/Solution.lean) · [Prior work](solutions/FRL-616/v1/review/literature.md)
+
+[**FRL-612 · What is the exact minimax regret of linear contextual bandits under joint differential privacy?**](solutions/FRL-612/v1/) · The privacy input matters. In one dimension with bounded rewards, exact scalar privacy allows square-root regret. Table privacy can force linear regret.
+
+A test for the effect of an action gives matching rates up to logarithms in a high-privacy regime with fixed scalar inputs. A separate algorithm protects whole reward tables. The general minimax curve remains open.
+
+[One-pager](solutions/FRL-612/v1/summary.md) · [Paper](solutions/FRL-612/v1/manuscript.md) · [Lean](solutions/FRL-612/v1/lean/Solution.lean) · [Prior work](solutions/FRL-612/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -683,7 +683,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 |FRL-609|[Does minimax regret for weakly observable feedback graphs depend on the fractional or integer weak domination number?](questions/FRL-609/v1/)|Exploration|[Lean submission](solutions/FRL-609/v1/)|
 |FRL-610|[Can the log\|M\| radius gap between upper and lower bounds in the Constrained Decision-Estimation Coefficient be eliminated?](questions/FRL-610/v1/)|Learning theory|[Lean submission](solutions/FRL-610/v1/)|
 |FRL-611|[Does two-step feature-primed least squares achieve O(k log d) online regret for k-sparse linear regression?](questions/FRL-611/v1/)|Learning theory|[Lean submission](solutions/FRL-611/v1/)|
-|FRL-612|[What is the exact minimax regret of linear contextual bandits under joint differential privacy?](questions/FRL-612/v1/)|Exploration|Open question|
+|FRL-612|[What is the exact minimax regret of linear contextual bandits under joint differential privacy?](questions/FRL-612/v1/)|Exploration|[Lean submission](solutions/FRL-612/v1/)|
 |FRL-613|[What is the assumption-free minimax regret for heavy-tailed bandits with unknown moment parameters?](questions/FRL-613/v1/)|Exploration|[Lean submission](solutions/FRL-613/v1/)|
 |FRL-614|[Can online RL under linear Bellman completeness run in polynomial time when the action count A grows?](questions/FRL-614/v1/)|Learning theory|Open question|
 |FRL-615|[Can a polynomial-time algorithm achieve √K regret in adversarial linear MDPs with unknown transitions and bandit feedback?](questions/FRL-615/v1/)|Exploration|Open question|
