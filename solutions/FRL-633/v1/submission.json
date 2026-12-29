@@ -1,0 +1,31 @@
+{
+  "authorship": "model-generated",
+  "checked_declarations": 115,
+  "claim": "The proposed lower bound allows a convex loss on all actions at each state. A separate regression oracle for the maximum value makes the same examples easy to learn.",
+  "comparison": "Lean checks a finite comparison of convex queries. The probabilistic construction and the full learning lower bound use the manuscript.",
+  "credits": {
+    "compute": [
+      "OpenAI (inference)",
+      "Synth Laboratories (remote verification)"
+    ],
+    "model_design": [
+      "OpenAI (Codex and GPT-6.3 Astra)"
+    ]
+  },
+  "date": "2026-12-29",
+  "directory": "solutions/FRL-633/v1",
+  "human_technical_review": "pending",
+  "id": "FRL-633",
+  "lean_checked": true,
+  "priority": "unestablished",
+  "question_file": "questions/FRL-633/v1/question.json",
+  "question_revision": 1,
+  "question_sha256": "9da46c8f39e6c2e9746fe7c0d1af991522f7060d8d569b5a320d4b8dd8851a3f",
+  "reader_confirmation": "unrecorded",
+  "source_sha256": "45cc4c460273a772fd3db75392425164c6948fac630bafb283b90b5591cd0b26",
+  "theorem": "HiddenProgress.convex_query",
+  "title": "Can an ERM-oracle-efficient local-simulator RL algorithm work under plain coverability and optimal action-value realizability?",
+  "trace_coverage": "Stage records with redactions",
+  "verdict": "No. A learner can restart at any state and still need more than polynomially many action-value fits or simulator calls.",
+  "version": 1
+}

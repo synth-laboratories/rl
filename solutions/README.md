@@ -1209,3 +1209,9 @@ The proposed learner runs in quasipolynomial time when every policy sees predict
 The submission proposes matching regret bounds when each context has a fixed unordered pair of mean rewards. A separate lower bound on large public pools requires linearly many fits in the class size for sublinear regret.
 
 [One-pager](FRL-635/v1/summary.md) · [Paper](FRL-635/v1/manuscript.md) · [Lean](FRL-635/v1/lean/Solution.lean) · [Prior work](FRL-635/v1/review/literature.md)
+
+[**FRL-633 · Can an ERM-oracle-efficient local-simulator RL algorithm work under plain coverability and optimal action-value realizability?**](FRL-633/v1/) · No. A learner can restart at any state and still need more than polynomially many action-value fits or simulator calls.
+
+The proposed lower bound allows a convex loss on all actions at each state. A separate regression oracle for the maximum value makes the same examples easy to learn.
+
+[One-pager](FRL-633/v1/summary.md) · [Paper](FRL-633/v1/manuscript.md) · [Lean](FRL-633/v1/lean/Solution.lean) · [Prior work](FRL-633/v1/review/literature.md)

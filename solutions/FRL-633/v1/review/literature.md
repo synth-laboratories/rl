@@ -1,0 +1,15 @@
+# Prior work and attribution
+
+## Which oracle is at issue?
+
+[Xie, Foster, Bai, Jiang and Kakade, Definition 2 and Theorem 1](https://arxiv.org/pdf/2210.04157v1#page=6) analyze coverage relative to policies of interest and impose completeness for their Golf bound. This submission takes the supremum over all policies. [Mhammedi, Foster and Rakhlin, §3 and Theorem 3.1](https://arxiv.org/pdf/2404.15417v2#page=5) use local resets and global optimization with action-value realizability. Their statistical guarantee explains why a lower bound here must specify how the learner accesses the class.
+
+Their [§4.1](https://arxiv.org/pdf/2404.15417v2#page=8) changes the representation and the coverage assumption. The [oracle discussion and Theorem 4.1 on p. 11](https://arxiv.org/pdf/2404.15417v2#page=11) involve regression and constrained optimization over state values. The authors mention a possible further reduction to square loss. They do not give that reduction for an arbitrary action-value ERM. Their [discussion on p. 14](https://arxiv.org/pdf/2404.15417v2#page=14) asks about efficiency more broadly than this question. Theorem 1 answers the specified black-box version. Proposition 5 concerns an extra state-value oracle on the constructed family.
+
+## Related kinds of oracle access
+
+[Rohatgi and Foster, COLT 2025](https://proceedings.mlr.press/v291/rohatgi25b.html) study supervised oracles for structured reinforcement learning. Their reset comparison for reward-free exploration in block models concerns learning a representation. Our hard instance supplies a product of classes for a single optimal action-value function. The guarantees are about different predictors.
+
+[Attias, Hanneke and Ramaswami](https://arxiv.org/pdf/2506.00135v1#page=1) and [Wu](https://arxiv.org/pdf/2611.28757v2#page=1) study how many mistakes are possible with optimization access in online prediction, including transductive prediction. In particular [Wu, Lemmas 4.1–4.2](https://arxiv.org/pdf/2611.28757v2#page=7) constructs a public comparison set for linear queries, and [Lemma 5.2, part II](https://arxiv.org/pdf/2611.28757v2#page=10) controls the first different oracle reply on a reference run. The manuscript follows that strategy, replacing the halfspace comparison by a one-sided estimate for convex losses with sparse row replacements. Section 5 couples the simulator records so that within a layer the required letters remain independent after the levels there have been fixed. Here the learner can repeatedly choose its simulator starts. No online prediction sequence is imposed.
+
+The proof uses classical convex hull sparsification, the Chernoff and Hoeffding bounds, and finite conditional sampling without replacement. The contribution proposed here is the combination of the one-sided comparison for convex losses, a decision process with a fixed average action value and a proof that adaptive restarts leave the required conditional law intact up to a small error. The paired positive result identifies an additional oracle that suffices on these examples. Human review and priority remain pending.

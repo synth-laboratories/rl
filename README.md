@@ -4,7 +4,7 @@
 
 Edition 2026.37 · Reviewed 29 Dec 2026
 
-The 860 questions come from the reinforcement learning literature. **649** have no listed answer, **200** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 860 questions come from the reinforcement learning literature. **648** have no listed answer, **201** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -15,12 +15,6 @@ These submissions include partial results and answers under explicit assumptions
 [All submissions, summaries and proof links](solutions/)
 
 ### Recent submissions
-
-[**FRL-632 · Can a model-free online constrained MDP algorithm achieve hard zero constraint violation and square-root regret with unknown Slater margin?**](solutions/FRL-632/v1/) · The proposed model-free learner keeps every episode’s expected cost within budget and achieves square-root reward regret without knowing the safety margin.
-
-Two saved policies let the learner try a new policy safely. A second construction uses fresh action randomness at each step with a Markov baseline.
-
-[One-pager](solutions/FRL-632/v1/summary.md) · [Paper](solutions/FRL-632/v1/manuscript.md) · [Lean](solutions/FRL-632/v1/lean/Solution.lean) · [Prior work](solutions/FRL-632/v1/review/literature.md)
 
 [**FRL-623 · Can Matrix Hedge achieve dimension-free second-order variance and quantum-quantile regret on the spectraplex?**](solutions/FRL-623/v1/) · The proposed Matrix Hedge strategy adapts to every comparator’s second moment and relative entropy, even when the losses do not commute.
 
@@ -51,6 +45,12 @@ The proposed learner runs in quasipolynomial time when every policy sees predict
 The submission proposes matching regret bounds when each context has a fixed unordered pair of mean rewards. A separate lower bound on large public pools requires linearly many fits in the class size for sublinear regret.
 
 [One-pager](solutions/FRL-635/v1/summary.md) · [Paper](solutions/FRL-635/v1/manuscript.md) · [Lean](solutions/FRL-635/v1/lean/Solution.lean) · [Prior work](solutions/FRL-635/v1/review/literature.md)
+
+[**FRL-633 · Can an ERM-oracle-efficient local-simulator RL algorithm work under plain coverability and optimal action-value realizability?**](solutions/FRL-633/v1/) · No. A learner can restart at any state and still need more than polynomially many action-value fits or simulator calls.
+
+The proposed lower bound allows a convex loss on all actions at each state. A separate regression oracle for the maximum value makes the same examples easy to learn.
+
+[One-pager](solutions/FRL-633/v1/summary.md) · [Paper](solutions/FRL-633/v1/manuscript.md) · [Lean](solutions/FRL-633/v1/lean/Solution.lean) · [Prior work](solutions/FRL-633/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -704,7 +704,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 |FRL-630|[Can single-loop unregularized Nash learning from human feedback achieve optimal last-iterate sample complexity with degenerate-support equilibria?](questions/FRL-630/v1/)|Optimization|[Lean submission](solutions/FRL-630/v1/)|
 |FRL-631|[Can oracle-free online learning solve general well-conditioned low-rank predictive state representations in quasipolynomial time?](questions/FRL-631/v1/)|Partial observability|[Lean submission](solutions/FRL-631/v1/)|
 |FRL-632|[Can a model-free online constrained MDP algorithm achieve hard zero constraint violation and square-root regret with unknown Slater margin?](questions/FRL-632/v1/)|Exploration|[Lean submission](solutions/FRL-632/v1/)|
-|FRL-633|[Can an ERM-oracle-efficient local-simulator RL algorithm work under plain coverability and optimal action-value realizability?](questions/FRL-633/v1/)|Exploration|Open question|
+|FRL-633|[Can an ERM-oracle-efficient local-simulator RL algorithm work under plain coverability and optimal action-value realizability?](questions/FRL-633/v1/)|Exploration|[Lean submission](solutions/FRL-633/v1/)|
 |FRL-634|[Can radically uncoupled learning converge in polynomial time to approximate CCE or CE in general-sum discounted Markov games?](questions/FRL-634/v1/)|Planning|Open question|
 |FRL-635|[Can an offline least-squares regression oracle achieve optimal contextual bandit regret under adversarial contexts?](questions/FRL-635/v1/)|Learning theory|[Lean submission](solutions/FRL-635/v1/)|
 |FRL-636|[What is the exact horizon exponent in dynamic regret for model-free non-stationary episodic MDPs with unknown variation budget?](questions/FRL-636/v1/)|Exploration|[Lean submission](solutions/FRL-636/v1/)|
