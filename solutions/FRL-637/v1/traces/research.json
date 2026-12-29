@@ -1,0 +1,71 @@
+{
+  "articles": {
+    "exercise.md": "ffc31566f3577059a844370e4d805ce5d38d846a2e98f8da33fe372c45f84c10",
+    "manuscript.md": "a7008f34b699fc8d6871a09e9002acb512c613082f9d468233e92a00a4b52d9f",
+    "review/literature.md": "7e9a2456aa04ffa68b65bb20146c879c4ae3147d4476096a3d9e25ccde6e5976",
+    "review/scope.md": "5e5fa7abe1053aa5bd1445612e9bfbea9c181fe18e8759554d0b3721c7cbe293",
+    "summary.md": "b45fdd6fecb7c99ec7d0d892e80b1ec7969961a8dc4122309a4be066624fdb22"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "hunonstatlinear",
+      "sha256": "5593d1d5ac610cfce742b3696bf5205886a3cab631e9a89b86a55ea29e208c3c"
+    },
+    {
+      "paper": "weiluomaster",
+      "sha256": "2b08731bf24f1baadb1ae6b091b4707f8f2851ad4edaad875acd8a552b1e6a7e"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks a finite tree comparison for the observable laws, the posterior calculation in three dimensions and parts of the regret analysis. The complete information, concentration and restart proofs are in prose. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "b1125a3beb37a35d406128c1d4ea5db09ff91255d0bc254952c75d80b96de46f",
+      "source_sha256": "2be3091e6dc175c0b44c8578586e7e8aad0f44ed4f6ebfcec5c107c4a9612df5"
+    },
+    "inputs": [
+      "2be3091e6dc175c0b44c8578586e7e8aad0f44ed4f6ebfcec5c107c4a9612df5"
+    ],
+    "released_source_sha256": "2be3091e6dc175c0b44c8578586e7e8aad0f44ed4f6ebfcec5c107c4a9612df5"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.3 Astra"
+  },
+  "problem": "FRL-637",
+  "question_source_pdf_sha256": "5593d1d5ac610cfce742b3696bf5205886a3cab631e9a89b86a55ea29e208c3c",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The impossibility uses past rewards in the menu rule. The upper bound allows exponential time. Human review and priority are pending."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 71 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

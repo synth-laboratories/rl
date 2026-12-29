@@ -1143,3 +1143,9 @@ A test for the effect of an action gives matching rates up to logarithms in a hi
 Recomputing the second gradient can rescue the scalar game. In a second family the best margin a controller-first recovery can preserve has exponent three to the power of a spectral approximation degree.
 
 [One-pager](FRL-626/v1/summary.md) · [Paper](FRL-626/v1/manuscript.md) · [Lean](FRL-626/v1/lean/Solution.lean) · [Prior work](FRL-626/v1/review/literature.md)
+
+[**FRL-637 · What is the exact dimension exponent in dynamic regret for non-stationary linear bandits with general time-varying action sets?**](FRL-637/v1/) · The proposed dimension exponent is two thirds. A single policy can adapt to the variation budget when menus are fixed in advance. For adaptive menus that guarantee is impossible.
+
+In dimension three with bounded variation, matching the stationary rate can raise the worst-case time exponent from two thirds to three quarters. The two environments can give the learner exactly the same distribution of observations.
+
+[One-pager](FRL-637/v1/summary.md) · [Paper](FRL-637/v1/manuscript.md) · [Lean](FRL-637/v1/lean/Solution.lean) · [Prior work](FRL-637/v1/review/literature.md)
