@@ -1083,3 +1083,9 @@ Discount 1/2, binary actions and deterministic transitions suffice. A separate a
 For arbitrary nonzero nonnegative returns, the rule attains O(d log(T+d)) regret with O(d) groups, O(d³) total real storage and O(d⁵ log²(2d)) field operations and comparisons per round.
 
 [One-pager](FRL-605/v1/summary.md) · [Paper](FRL-605/v1/manuscript.md) · [Lean](FRL-605/v1/lean/Solution.lean) · [Prior work](FRL-605/v1/review/literature.md)
+
+[**FRL-613 · What is the assumption-free minimax regret for heavy-tailed bandits with unknown moment parameters?**](FRL-613/v1/) · Genalti and Metelli give the polynomial tradeoff. This proposal removes the logarithms and treats every cap on the moment scale.
+
+Even at unit moment bound, the finite-variance target forces a worse exponent than the balanced target at each order 1+ε with 0<ε<1/4. The proposed policy matches the profile across orders at each cap up to universal factors.
+
+[One-pager](FRL-613/v1/summary.md) · [Paper](FRL-613/v1/manuscript.md) · [Lean](FRL-613/v1/lean/Solution.lean) · [Prior work](FRL-613/v1/review/literature.md)

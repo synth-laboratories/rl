@@ -4,7 +4,7 @@
 
 Edition 2026.37 · Reviewed 29 Dec 2026
 
-The 860 questions come from the reinforcement learning literature. **670** have no listed answer, **179** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 860 questions come from the reinforcement learning literature. **669** have no listed answer, **180** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -15,12 +15,6 @@ These submissions include partial results and answers under explicit assumptions
 [All submissions, summaries and proof links](solutions/)
 
 ### Recent submissions
-
-[**FRL-597 · What is the exact minimax exponent of sequential binary calibration?**](solutions/FRL-597/v2/) · The exact calibration exponent is strictly above 0.580275433.
-
-Two filters of the visible walk yield a lower bound of 0.580275433 for exact binary calibration. The previous submission gives the upper bound 125/206. Compressed records give an algorithm for approximating the exponent. Its exact value and relation to 3/5 remain open.
-
-[One-pager](solutions/FRL-597/v2/summary.md) · [Paper](solutions/FRL-597/v2/manuscript.md) · [Lean](solutions/FRL-597/v2/lean/Solution.lean) · [Prior work](solutions/FRL-597/v2/review/literature.md)
 
 [**FRL-809 · Can random-order continual linear classification, convex POCS, and smooth interpolating last-iterate SGD achieve a logarithm-free O(1/k) rate?**](solutions/FRL-809/v2/) · Worst-case mean squared projection error scales as log²(k)/k. For smooth convex interpolation, the stability power is 3/2 for i.i.d. quadratics and 2 in general.
 
@@ -51,6 +45,12 @@ Discount 1/2, binary actions and deterministic transitions suffice. A separate a
 For arbitrary nonzero nonnegative returns, the rule attains O(d log(T+d)) regret with O(d) groups, O(d³) total real storage and O(d⁵ log²(2d)) field operations and comparisons per round.
 
 [One-pager](solutions/FRL-605/v1/summary.md) · [Paper](solutions/FRL-605/v1/manuscript.md) · [Lean](solutions/FRL-605/v1/lean/Solution.lean) · [Prior work](solutions/FRL-605/v1/review/literature.md)
+
+[**FRL-613 · What is the assumption-free minimax regret for heavy-tailed bandits with unknown moment parameters?**](solutions/FRL-613/v1/) · Genalti and Metelli give the polynomial tradeoff. This proposal removes the logarithms and treats every cap on the moment scale.
+
+Even at unit moment bound, the finite-variance target forces a worse exponent than the balanced target at each order 1+ε with 0<ε<1/4. The proposed policy matches the profile across orders at each cap up to universal factors.
+
+[One-pager](solutions/FRL-613/v1/summary.md) · [Paper](solutions/FRL-613/v1/manuscript.md) · [Lean](solutions/FRL-613/v1/lean/Solution.lean) · [Prior work](solutions/FRL-613/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -684,7 +684,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 |FRL-610|[Can the log\|M\| radius gap between upper and lower bounds in the Constrained Decision-Estimation Coefficient be eliminated?](questions/FRL-610/v1/)|Learning theory|Open question|
 |FRL-611|[Does two-step feature-primed least squares achieve O(k log d) online regret for k-sparse linear regression?](questions/FRL-611/v1/)|Learning theory|Conjecture|
 |FRL-612|[What is the exact minimax regret of linear contextual bandits under joint differential privacy?](questions/FRL-612/v1/)|Exploration|Open question|
-|FRL-613|[What is the assumption-free minimax regret for heavy-tailed bandits with unknown moment parameters?](questions/FRL-613/v1/)|Exploration|Open question|
+|FRL-613|[What is the assumption-free minimax regret for heavy-tailed bandits with unknown moment parameters?](questions/FRL-613/v1/)|Exploration|[Lean submission](solutions/FRL-613/v1/)|
 |FRL-614|[Can online RL under linear Bellman completeness run in polynomial time when the action count A grows?](questions/FRL-614/v1/)|Learning theory|Open question|
 |FRL-615|[Can a polynomial-time algorithm achieve √K regret in adversarial linear MDPs with unknown transitions and bandit feedback?](questions/FRL-615/v1/)|Exploration|Open question|
 |FRL-616|[Can online self-play learn a Markovian Nash equilibrium in zero-sum Markov games with Õ(H³ S (A+B)/ε²) episodes?](questions/FRL-616/v1/)|Exploration|Open question|

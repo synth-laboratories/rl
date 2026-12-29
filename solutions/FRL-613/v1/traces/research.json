@@ -1,0 +1,71 @@
+{
+  "articles": {
+    "exercise.md": "809fcc35da33d3f20a0d4d80ce474aec50ffa1c883536621b007548259c09973",
+    "manuscript.md": "107d86dbcdbccbd2e9f17753f16fcec2f25b3e7ae7fce4e13082f64408fef3d4",
+    "review/literature.md": "0b5ab98cb1bf706d40b2803b36db6041dfb75719c33160f543da08c025a87d51",
+    "review/scope.md": "734eebd5e8aeb0a5b67772bb17f1573d808bbf3555202b1464d7aeff34baeb48",
+    "summary.md": "5c735a5988d271fb68e52f0728e410272efdc277d43a6e9aca7d4679a8ff36c7"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "bubeckheavy",
+      "sha256": "ad4f112f085fd42483e23c13c3c57a7f055a00968071c056d3233adc6e77080b"
+    },
+    {
+      "paper": "genaltimetelli",
+      "sha256": "9a46a5474a260084df9e37d58c36ad75becdc1ff00c1a211b8f6488d26667d6c"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks a simultaneous lower bound for history-dependent policies tested on explicit reward laws, the deterministic batch charges and several tail estimates. The complete upper bound and fixed-instance limits are proved in prose. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "6a8e1566c9f473e47f40a1d031d67f71c1d94e394f7b8c1960bbf877c363e1e2",
+      "source_sha256": "1c168f234134062156ec6d96e43dcd79936553e975b3da3e78c986eec3f0c16c"
+    },
+    "inputs": [
+      "1c168f234134062156ec6d96e43dcd79936553e975b3da3e78c986eec3f0c16c"
+    ],
+    "released_source_sha256": "1c168f234134062156ec6d96e43dcd79936553e975b3da3e78c986eec3f0c16c"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.3 Astra"
+  },
+  "problem": "FRL-613",
+  "question_source_pdf_sha256": "9a46a5474a260084df9e37d58c36ad75becdc1ff00c1a211b8f6488d26667d6c",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The lower-bound budget is common across orders at a given cap. It can change across caps. The fixed-instance thresholds can depend on the law. Human review and priority remain pending."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 52 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

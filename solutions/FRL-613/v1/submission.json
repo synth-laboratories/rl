@@ -1,0 +1,31 @@
+{
+  "authorship": "model-generated",
+  "checked_declarations": 52,
+  "claim": "Even at unit moment bound, the finite-variance target forces a worse exponent than the balanced target at each order 1+ε with 0<ε<1/4. The proposed policy matches the profile across orders at each cap up to universal factors.",
+  "comparison": "Lean checks a simultaneous lower bound for history-dependent policies tested on explicit reward laws, the deterministic batch charges and several tail estimates. The complete upper bound and fixed-instance limits are proved in prose.",
+  "credits": {
+    "compute": [
+      "OpenAI (inference)",
+      "Synth Laboratories (remote verification)"
+    ],
+    "model_design": [
+      "OpenAI (Codex and GPT-6.3 Astra)"
+    ]
+  },
+  "date": "2026-12-29",
+  "directory": "solutions/FRL-613/v1",
+  "human_technical_review": "pending",
+  "id": "FRL-613",
+  "lean_checked": true,
+  "priority": "unestablished",
+  "question_file": "questions/FRL-613/v1/question.json",
+  "question_revision": 1,
+  "question_sha256": "58f042c97021a9d6a4741df537eedf9e44726be41c058b261c025f0adf307a5e",
+  "reader_confirmation": "unrecorded",
+  "source_sha256": "1c168f234134062156ec6d96e43dcd79936553e975b3da3e78c986eec3f0c16c",
+  "theorem": "TailProfile.adaptive_frontier",
+  "title": "What is the assumption-free minimax regret for heavy-tailed bandits with unknown moment parameters?",
+  "trace_coverage": "Stage records with redactions",
+  "verdict": "Genalti and Metelli give the polynomial tradeoff. This proposal removes the logarithms and treats every cap on the moment scale.",
+  "version": 1
+}
