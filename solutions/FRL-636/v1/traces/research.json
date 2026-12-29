@@ -1,0 +1,75 @@
+{
+  "articles": {
+    "exercise.md": "c8d16f20c75b67432df9b62250bdded7c50ec3afe68b5e20f5fb852afd270652",
+    "manuscript.md": "accd95a554e80877827a26dcda7ec16789be360e2b075a7464323cdb6e5625c3",
+    "review/literature.md": "bfcb2cd8c3df7da84fa8c9091cbe37d9053d67a8c082bf764fc10dcf7c6a2b7c",
+    "review/scope.md": "900497a88e10bc681c41fd96a3919707414c662b7980986b22c88782a9e8df8f",
+    "summary.md": "50a3c8dd8f9d46402e13b57c1458d6bcf091f2df01e3eaa6d0cb3ecce7457d34"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "jalinonstat",
+      "sha256": "db2d78a4c24081e51bf87cfdf02cb81fab5cb26d0c2c9c705610a3c15561e342"
+    },
+    {
+      "paper": "maononstat",
+      "sha256": "4de1508877c50378e8042c32972daaa2a5cb1df45df488d5c34860d58f6d6c4c"
+    },
+    {
+      "paper": "weiluomaster",
+      "sha256": "2b08731bf24f1baadb1ae6b091b4707f8f2851ad4edaad875acd8a552b1e6a7e"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks finite width, drift and sampling calculations. The concentration, adaptation and minimax arguments are in the manuscript. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "7daea45c76e052290041a43e9fc463746c4e293104a3cfff9ccc1c6c804b85e0",
+      "source_sha256": "89d036e9159e903c2bd8f58f2eb6e4494a516daf528e01aa99dfd8fc854e3a13"
+    },
+    "inputs": [
+      "89d036e9159e903c2bd8f58f2eb6e4494a516daf528e01aa99dfd8fc854e3a13"
+    ],
+    "released_source_sha256": "89d036e9159e903c2bd8f58f2eb6e4494a516daf528e01aa99dfd8fc854e3a13"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.3 Astra"
+  },
+  "problem": "FRL-636",
+  "question_source_pdf_sha256": "4de1508877c50378e8042c32972daaa2a5cb1df45df488d5c34860d58f6d6c4c",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The matching result assumes starts fixed in advance and an explicit polynomial sample threshold. The all-sample upper bound remains open. Human review and priority are pending."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 69 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

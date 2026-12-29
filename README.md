@@ -4,7 +4,7 @@
 
 Edition 2026.37 · Reviewed 29 Dec 2026
 
-The 860 questions come from the reinforcement learning literature. **658** have no listed answer, **191** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 860 questions come from the reinforcement learning literature. **657** have no listed answer, **192** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -15,12 +15,6 @@ These submissions include partial results and answers under explicit assumptions
 [All submissions, summaries and proof links](solutions/)
 
 ### Recent submissions
-
-[**FRL-617 · Can an oracle-efficient offline RL algorithm achieve the O(N^(−1/2)) rate under Bellman-consistent pessimism?**](solutions/FRL-617/v1/) · A polynomial number of ordinary supervised calls can leave a constant loss, even with exact Bellman closure and a covered optimal policy.
-
-Two states can reveal separate decisions while hiding how they fit together. The lower bound allows arbitrary output policies. With a greedy selector for mixtures of critics, the proposed reduction recovers the inverse square root rate.
-
-[One-pager](solutions/FRL-617/v1/summary.md) · [Paper](solutions/FRL-617/v1/manuscript.md) · [Lean](solutions/FRL-617/v1/lean/Solution.lean) · [Prior work](solutions/FRL-617/v1/review/literature.md)
 
 [**FRL-616 · Can online self-play learn a Markovian Nash equilibrium in zero-sum Markov games with Õ(H³ S (A+B)/ε²) episodes?**](solutions/FRL-616/v1/) · Two batches suffice on each fixed game above an instance-dependent threshold. Every fixed batch count can still pay the full action product in the worst case.
 
@@ -51,6 +45,12 @@ In dimension three with bounded variation, matching the stationary rate can rais
 The proposed bounds quantify the cost at every level of approximation error. A policy with a fixed regret budget for the linear case can attain the tradeoff without knowing that error.
 
 [One-pager](solutions/FRL-627/v1/summary.md) · [Paper](solutions/FRL-627/v1/manuscript.md) · [Lean](solutions/FRL-627/v1/lean/Solution.lean) · [Prior work](solutions/FRL-627/v1/review/literature.md)
+
+[**FRL-636 · What is the exact horizon exponent in dynamic regret for model-free non-stationary episodic MDPs with unknown variation budget?**](solutions/FRL-636/v1/) · The proposed drift exponent is two thirds in the large-sample regime. There is a separate stationary term, even at some positive budgets.
+
+A model-free learner compares fresh policies with its main policy over the same intervals. The sum of squared confidence widths limits the cost of changes missed by short tests.
+
+[One-pager](solutions/FRL-636/v1/summary.md) · [Paper](solutions/FRL-636/v1/manuscript.md) · [Lean](solutions/FRL-636/v1/lean/Solution.lean) · [Prior work](solutions/FRL-636/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -707,7 +707,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 |FRL-633|[Can an ERM-oracle-efficient local-simulator RL algorithm work under plain coverability and optimal action-value realizability?](questions/FRL-633/v1/)|Exploration|Open question|
 |FRL-634|[Can radically uncoupled learning converge in polynomial time to approximate CCE or CE in general-sum discounted Markov games?](questions/FRL-634/v1/)|Planning|Open question|
 |FRL-635|[Can an offline least-squares regression oracle achieve optimal contextual bandit regret under adversarial contexts?](questions/FRL-635/v1/)|Learning theory|Open question|
-|FRL-636|[What is the exact horizon exponent in dynamic regret for model-free non-stationary episodic MDPs with unknown variation budget?](questions/FRL-636/v1/)|Exploration|Open question|
+|FRL-636|[What is the exact horizon exponent in dynamic regret for model-free non-stationary episodic MDPs with unknown variation budget?](questions/FRL-636/v1/)|Exploration|[Lean submission](solutions/FRL-636/v1/)|
 |FRL-637|[What is the exact dimension exponent in dynamic regret for non-stationary linear bandits with general time-varying action sets?](questions/FRL-637/v1/)|Exploration|[Lean submission](solutions/FRL-637/v1/)|
 |FRL-638|[Do N-player closed-loop Nash equilibria of non-monotone mean-field games converge at a quantitative rate and select a canonical equilibrium?](questions/FRL-638/v1/)|Markov chains|Open question|
 |FRL-639|[What geometric conditions characterize sublinear regret for online optimization of piecewise-Lipschitz functions under bandit feedback?](questions/FRL-639/v1/)|Learning theory|Open question|

@@ -1155,3 +1155,9 @@ In dimension three with bounded variation, matching the stationary rate can rais
 The proposed bounds quantify the cost at every level of approximation error. A policy with a fixed regret budget for the linear case can attain the tradeoff without knowing that error.
 
 [One-pager](FRL-627/v1/summary.md) · [Paper](FRL-627/v1/manuscript.md) · [Lean](FRL-627/v1/lean/Solution.lean) · [Prior work](FRL-627/v1/review/literature.md)
+
+[**FRL-636 · What is the exact horizon exponent in dynamic regret for model-free non-stationary episodic MDPs with unknown variation budget?**](FRL-636/v1/) · The proposed drift exponent is two thirds in the large-sample regime. There is a separate stationary term, even at some positive budgets.
+
+A model-free learner compares fresh policies with its main policy over the same intervals. The sum of squared confidence widths limits the cost of changes missed by short tests.
+
+[One-pager](FRL-636/v1/summary.md) · [Paper](FRL-636/v1/manuscript.md) · [Lean](FRL-636/v1/lean/Solution.lean) · [Prior work](FRL-636/v1/review/literature.md)
