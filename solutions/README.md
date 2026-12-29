@@ -1179,3 +1179,9 @@ The proposed update uses two vectors, rounds to an integer grid and never restar
 Two saved policies let the learner try a new policy safely. A second construction uses fresh action randomness at each step with a Markov baseline.
 
 [One-pager](FRL-632/v1/summary.md) · [Paper](FRL-632/v1/manuscript.md) · [Lean](FRL-632/v1/lean/Solution.lean) · [Prior work](FRL-632/v1/review/literature.md)
+
+[**FRL-623 · Can Matrix Hedge achieve dimension-free second-order variance and quantum-quantile regret on the spectraplex?**](FRL-623/v1/) · The proposed Matrix Hedge strategy adapts to every comparator’s second moment and relative entropy, even when the losses do not commute.
+
+One trace inequality pays for all learning rates. Squaring the mean instead of averaging the square can make the guarantee impossible.
+
+[One-pager](FRL-623/v1/summary.md) · [Paper](FRL-623/v1/manuscript.md) · [Lean](FRL-623/v1/lean/Solution.lean) · [Prior work](FRL-623/v1/review/literature.md)

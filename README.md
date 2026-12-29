@@ -4,7 +4,7 @@
 
 Edition 2026.37 · Reviewed 29 Dec 2026
 
-The 860 questions come from the reinforcement learning literature. **654** have no listed answer, **195** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 860 questions come from the reinforcement learning literature. **653** have no listed answer, **196** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -15,12 +15,6 @@ These submissions include partial results and answers under explicit assumptions
 [All submissions, summaries and proof links](solutions/)
 
 ### Recent submissions
-
-[**FRL-637 · What is the exact dimension exponent in dynamic regret for non-stationary linear bandits with general time-varying action sets?**](solutions/FRL-637/v1/) · The proposed dimension exponent is two thirds. A single policy can adapt to the variation budget when menus are fixed in advance. For adaptive menus that guarantee is impossible.
-
-In dimension three with bounded variation, matching the stationary rate can raise the worst-case time exponent from two thirds to three quarters. The two environments can give the learner exactly the same distribution of observations.
-
-[One-pager](solutions/FRL-637/v1/summary.md) · [Paper](solutions/FRL-637/v1/manuscript.md) · [Lean](solutions/FRL-637/v1/lean/Solution.lean) · [Prior work](solutions/FRL-637/v1/review/literature.md)
 
 [**FRL-627 · Can a linear bandit algorithm with unknown misspecification simultaneously match linear and finite-arm minimax regret?**](solutions/FRL-627/v1/) · No. On one fixed list of arms, good performance with exact features can force linear regret when a single arm changes.
 
@@ -51,6 +45,12 @@ The proposed update uses two vectors, rounds to an integer grid and never restar
 Two saved policies let the learner try a new policy safely. A second construction uses fresh action randomness at each step with a Markov baseline.
 
 [One-pager](solutions/FRL-632/v1/summary.md) · [Paper](solutions/FRL-632/v1/manuscript.md) · [Lean](solutions/FRL-632/v1/lean/Solution.lean) · [Prior work](solutions/FRL-632/v1/review/literature.md)
+
+[**FRL-623 · Can Matrix Hedge achieve dimension-free second-order variance and quantum-quantile regret on the spectraplex?**](solutions/FRL-623/v1/) · The proposed Matrix Hedge strategy adapts to every comparator’s second moment and relative entropy, even when the losses do not commute.
+
+One trace inequality pays for all learning rates. Squaring the mean instead of averaging the square can make the guarantee impossible.
+
+[One-pager](solutions/FRL-623/v1/summary.md) · [Paper](solutions/FRL-623/v1/manuscript.md) · [Lean](solutions/FRL-623/v1/lean/Solution.lean) · [Prior work](solutions/FRL-623/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -694,7 +694,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 |FRL-620|[Does direct policy gradient converge globally on the noisy dynamic output-feedback LQG landscape?](questions/FRL-620/v1/)|Optimization|[Lean submission](solutions/FRL-620/v1/)|
 |FRL-621|[Can online kernel-based reinforcement learning achieve order-optimal regret across all Matérn smoothness regimes?](questions/FRL-621/v1/)|Exploration|Open question|
 |FRL-622|[Can a black-box reduction from offline nonconvex stochastic optimization to online convex optimization inherit adaptive regret?](questions/FRL-622/v1/)|Optimization|Open question|
-|FRL-623|[Can Matrix Hedge achieve dimension-free second-order variance and quantum-quantile regret on the spectraplex?](questions/FRL-623/v1/)|Learning theory|Open question|
+|FRL-623|[Can Matrix Hedge achieve dimension-free second-order variance and quantum-quantile regret on the spectraplex?](questions/FRL-623/v1/)|Learning theory|[Lean submission](solutions/FRL-623/v1/)|
 |FRL-624|[Can offline trajectory RL achieve polynomial runtime under linear all-policy action-value realizability and concentrability?](questions/FRL-624/v1/)|Learning theory|Open question|
 |FRL-625|[Can online nonstochastic control of an unknown linear system with purely adversarial disturbances achieve square-root policy regret?](questions/FRL-625/v1/)|Optimization|[Lean submission](solutions/FRL-625/v1/)|
 |FRL-626|[Does uncoupled single-timescale policy gradient descent-ascent converge globally to the Nash equilibrium in zero-sum LQ dynamic games?](questions/FRL-626/v1/)|Optimization|[Lean submission](solutions/FRL-626/v1/)|
