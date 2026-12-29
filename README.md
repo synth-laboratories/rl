@@ -4,7 +4,7 @@
 
 Edition 2026.37 · Reviewed 29 Dec 2026
 
-The 860 questions come from the reinforcement learning literature. **668** have no listed answer, **181** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 860 questions come from the reinforcement learning literature. **667** have no listed answer, **182** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -15,12 +15,6 @@ These submissions include partial results and answers under explicit assumptions
 [All submissions, summaries and proof links](solutions/)
 
 ### Recent submissions
-
-[**FRL-600 · Is the worst-case expected iteration count of Mansour–Singh randomized policy iteration polynomial on binary-action MDPs?**](solutions/FRL-600/v2/) · No. The earlier proof rules out polynomial time. This revision proposes nearly exponential time even when the subset size adapts to the history.
-
-A single binary discounted process is proposed to require exp(N/polylog N) policy changes with high probability for every rule uniform at its chosen size. The paper extends the construction to most starting policies and to Random-Edge on linear programs over combinatorial cubes.
-
-[One-pager](solutions/FRL-600/v2/summary.md) · [Paper](solutions/FRL-600/v2/manuscript.md) · [Lean](solutions/FRL-600/v2/lean/Solution.lean) · [Prior work](solutions/FRL-600/v2/review/literature.md)
 
 [**FRL-602 · What is the sharpest worst-case Puiseux ramification index in finite zero-sum stochastic games?**](solutions/FRL-602/v1/) · The proposed sharp order is m^S − (m−1)^S for one starting state and for the whole vector.
 
@@ -51,6 +45,12 @@ Even at unit moment bound, the finite-variance target forces a worse exponent th
 A subset graph represents every attainable value order. Regular equality partitions count the shortest list of optimal strategy pairs. A sharp formula gives the common level spacing possible under probability floors.
 
 [One-pager](solutions/FRL-601/v1/summary.md) · [Paper](solutions/FRL-601/v1/manuscript.md) · [Lean](solutions/FRL-601/v1/lean/Solution.lean) · [Prior work](solutions/FRL-601/v1/review/literature.md)
+
+[**FRL-611 · Does two-step feature-primed least squares achieve O(k log d) online regret for k-sparse linear regression?**](solutions/FRL-611/v1/) · No. Even independent sign inputs defeat the two least-squares fits. Xu and coauthors already gave the adversarial obstruction.
+
+On one active coordinate, expected clipped loss is at least T/4 for 4T² ≤ d. The proposed raw loss law has order √d without ridge. An alternative cutoff respects the same ranking and reaches logarithmic loss for each fixed sparse target.
+
+[One-pager](solutions/FRL-611/v1/summary.md) · [Paper](solutions/FRL-611/v1/manuscript.md) · [Lean](solutions/FRL-611/v1/lean/Solution.lean) · [Prior work](solutions/FRL-611/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -682,7 +682,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 |FRL-608|[What is the exact logarithmic factor in minimax regret for strongly observable undirected feedback graphs?](questions/FRL-608/v1/)|Exploration|[Lean submission](solutions/FRL-608/v1/)|
 |FRL-609|[Does minimax regret for weakly observable feedback graphs depend on the fractional or integer weak domination number?](questions/FRL-609/v1/)|Exploration|[Lean submission](solutions/FRL-609/v1/)|
 |FRL-610|[Can the log\|M\| radius gap between upper and lower bounds in the Constrained Decision-Estimation Coefficient be eliminated?](questions/FRL-610/v1/)|Learning theory|Open question|
-|FRL-611|[Does two-step feature-primed least squares achieve O(k log d) online regret for k-sparse linear regression?](questions/FRL-611/v1/)|Learning theory|Conjecture|
+|FRL-611|[Does two-step feature-primed least squares achieve O(k log d) online regret for k-sparse linear regression?](questions/FRL-611/v1/)|Learning theory|[Lean submission](solutions/FRL-611/v1/)|
 |FRL-612|[What is the exact minimax regret of linear contextual bandits under joint differential privacy?](questions/FRL-612/v1/)|Exploration|Open question|
 |FRL-613|[What is the assumption-free minimax regret for heavy-tailed bandits with unknown moment parameters?](questions/FRL-613/v1/)|Exploration|[Lean submission](solutions/FRL-613/v1/)|
 |FRL-614|[Can online RL under linear Bellman completeness run in polynomial time when the action count A grows?](questions/FRL-614/v1/)|Learning theory|Open question|

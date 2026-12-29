@@ -1095,3 +1095,9 @@ Even at unit moment bound, the finite-variance target forces a worse exponent th
 A subset graph represents every attainable value order. Regular equality partitions count the shortest list of optimal strategy pairs. A sharp formula gives the common level spacing possible under probability floors.
 
 [One-pager](FRL-601/v1/summary.md) · [Paper](FRL-601/v1/manuscript.md) · [Lean](FRL-601/v1/lean/Solution.lean) · [Prior work](FRL-601/v1/review/literature.md)
+
+[**FRL-611 · Does two-step feature-primed least squares achieve O(k log d) online regret for k-sparse linear regression?**](FRL-611/v1/) · No. Even independent sign inputs defeat the two least-squares fits. Xu and coauthors already gave the adversarial obstruction.
+
+On one active coordinate, expected clipped loss is at least T/4 for 4T² ≤ d. The proposed raw loss law has order √d without ridge. An alternative cutoff respects the same ranking and reaches logarithmic loss for each fixed sparse target.
+
+[One-pager](FRL-611/v1/summary.md) · [Paper](FRL-611/v1/manuscript.md) · [Lean](FRL-611/v1/lean/Solution.lean) · [Prior work](FRL-611/v1/review/literature.md)

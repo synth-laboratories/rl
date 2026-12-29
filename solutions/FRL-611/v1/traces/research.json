@@ -1,0 +1,67 @@
+{
+  "articles": {
+    "exercise.md": "da41145a8a7557812954ba75720ead50e85c5516a3ddad375fdaa207a91241df",
+    "manuscript.md": "91aec6fb34b4cbecd523fcc93f5cabc4a9494d6c611e34db3bb0743ddef2bf50",
+    "review/literature.md": "4a6d81e13e6ae6ab0796a32442725a486cd8385b83dce9461d4614d6459268a1",
+    "review/scope.md": "5309f5298748e7a7bbe183df813c848ff3ef517c93e9ab2c7e95a70d160a63c3",
+    "summary.md": "50627889f59aacd3c06c41ab7c6df5e2389ffbfcd95315ff229da08f2a3b1fa5"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "warmuthamid",
+      "sha256": "8d0469c377e02e00b5b1bd11f6b29b69009d92c1de03a871137bfd52b16c658a"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the finite sign bound for each fixed coordinate, including a probability guarantee and the penalty dependence. It also checks the optimal cutoff given the target coordinate. The asymptotic curves and unknown-target guarantees are in prose. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "b9d556c5b3ee4ba217ff33fc9d98dc8bfea4a1877a02a1ace49f0265f3449e7b",
+      "source_sha256": "d4645d71812693c8139c4d391fea22014b2af091dfa49e9d1aa785c1443adf64"
+    },
+    "inputs": [
+      "d4645d71812693c8139c4d391fea22014b2af091dfa49e9d1aa785c1443adf64"
+    ],
+    "released_source_sha256": "d4645d71812693c8139c4d391fea22014b2af091dfa49e9d1aa785c1443adf64"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.3 Astra"
+  },
+  "problem": "FRL-611",
+  "question_source_pdf_sha256": "8d0469c377e02e00b5b1bd11f6b29b69009d92c1de03a871137bfd52b16c658a",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The cutoff uses a fixed sparsity bound. Sharp leading constants concern fixed targets and independent inputs. The Gaussian coordinate refinement is for refits respecting the ranking. Human review and priority remain pending."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 86 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

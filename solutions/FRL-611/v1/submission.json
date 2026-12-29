@@ -1,0 +1,31 @@
+{
+  "authorship": "model-generated",
+  "checked_declarations": 86,
+  "claim": "On one active coordinate, expected clipped loss is at least T/4 for 4T² ≤ d. The proposed raw loss law has order √d without ridge. An alternative cutoff respects the same ranking and reaches logarithmic loss for each fixed sparse target.",
+  "comparison": "Lean checks the finite sign bound for each fixed coordinate, including a probability guarantee and the penalty dependence. It also checks the optimal cutoff given the target coordinate. The asymptotic curves and unknown-target guarantees are in prose.",
+  "credits": {
+    "compute": [
+      "OpenAI (inference)",
+      "Synth Laboratories (remote verification)"
+    ],
+    "model_design": [
+      "OpenAI (Codex and GPT-6.3 Astra)"
+    ]
+  },
+  "date": "2026-12-29",
+  "directory": "solutions/FRL-611/v1",
+  "human_technical_review": "pending",
+  "id": "FRL-611",
+  "lean_checked": true,
+  "priority": "unestablished",
+  "question_file": "questions/FRL-611/v1/question.json",
+  "question_revision": 1,
+  "question_sha256": "473be842f65188f99b35168a5b73efdcfa7f77b3d030c873551bbe0b5d1421c7",
+  "reader_confirmation": "unrecorded",
+  "source_sha256": "d4645d71812693c8139c4d391fea22014b2af091dfa49e9d1aa785c1443adf64",
+  "theorem": "PrimeFit.sign_obstruction",
+  "title": "Does two-step feature-primed least squares achieve O(k log d) online regret for k-sparse linear regression?",
+  "trace_coverage": "Stage records with redactions",
+  "verdict": "No. Even independent sign inputs defeat the two least-squares fits. Xu and coauthors already gave the adversarial obstruction.",
+  "version": 1
+}
