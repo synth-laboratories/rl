@@ -1101,3 +1101,9 @@ A subset graph represents every attainable value order. Regular equality partiti
 On one active coordinate, expected clipped loss is at least T/4 for 4T² ≤ d. The proposed raw loss law has order √d without ridge. An alternative cutoff respects the same ranking and reaches logarithmic loss for each fixed sparse target.
 
 [One-pager](FRL-611/v1/summary.md) · [Paper](FRL-611/v1/manuscript.md) · [Lean](FRL-611/v1/lean/Solution.lean) · [Prior work](FRL-611/v1/review/literature.md)
+
+[**FRL-619 · Can streaming asynchronous Markovian Q-learning match the instance-optimal local minimax l_∞ rate?**](FRL-619/v1/) · Yes with a gap-dependent remainder. No uniform remainder of smaller order than the leading term works, even with unique optimal actions.
+
+A proposed one-pass estimator uses O(SA) words. On rapidly mixing examples with shrinking gaps, every estimator can pay an extra factor of order √S. A separate matrix test predicts when ties slow down ordinary averaging.
+
+[One-pager](FRL-619/v1/summary.md) · [Paper](FRL-619/v1/manuscript.md) · [Lean](FRL-619/v1/lean/Solution.lean) · [Prior work](FRL-619/v1/review/literature.md)

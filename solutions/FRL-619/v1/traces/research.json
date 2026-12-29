@@ -1,0 +1,79 @@
+{
+  "articles": {
+    "exercise.md": "d769d857a0ff43000ce17a5f3c394633354dbbfdd12941c7f1fe0dbc96ebfb09",
+    "manuscript.md": "2d5235e3fb8b320691d9f411edf4f5a3e0619dfaf456d67e7a2ec97993ce5eba",
+    "review/literature.md": "23df0f69b4b016b121a1e9ff3844aa322b9643d018c6227859a9217d3fc6d9e0",
+    "review/scope.md": "e686ecc0d43ca34e4cec73e3dedbc58b6cd4899cf95bca5461a09b753d48b9e6",
+    "summary.md": "b29cf916522d3125cb32365dd46d966a3fc7bfc94372235bcf54b1c2ecb5e603"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "instancetd",
+      "sha256": "396141254195f4f8340e3f8d8c668fdd048146332a33a34551cee62f8be2efc9"
+    },
+    {
+      "paper": "khamaruinstance",
+      "sha256": "a997d0a6c313458fb68ddd4d242d774be7baa25cbee7ef2970aeb41c99541bda"
+    },
+    {
+      "paper": "liasyncq",
+      "sha256": "604213ea254a1f4a2a53f842bdb19c61a3c7105c6b8ea005976cf777a5fc0f06"
+    },
+    {
+      "paper": "moumarkovsa",
+      "sha256": "32173ac41c4016b9dd0f82f5de15e59960da206fa423fefba40a6ca4a75487ad"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the separation in the reduced experiment, its Bellman and variance calculations, and finite steps of the upper and averaging arguments. The trajectory reduction, streaming bounds, local limits and full matrix criterion are in prose. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "a99d995fafaa8ca016356fc9026a09a07cc660a2e8b4af11cda4286bd1666680",
+      "source_sha256": "ed137feb03bede7381cb486330247be154b82d3c1a070ad3259890a9d05a8aec"
+    },
+    "inputs": [
+      "ed137feb03bede7381cb486330247be154b82d3c1a070ad3259890a9d05a8aec"
+    ],
+    "released_source_sha256": "ed137feb03bede7381cb486330247be154b82d3c1a070ad3259890a9d05a8aec"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.3 Astra"
+  },
+  "problem": "FRL-619",
+  "question_source_pdf_sha256": "32173ac41c4016b9dd0f82f5de15e59960da206fa423fefba40a6ca4a75487ad",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The positive bound allows dependence on the smallest positive gap and uses a known time horizon. The lower bound varies the instance with the horizon. Human review and priority remain pending."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 80 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "authorship": "model-generated",
+  "checked_declarations": 80,
+  "claim": "A proposed one-pass estimator uses O(SA) words. On rapidly mixing examples with shrinking gaps, every estimator can pay an extra factor of order √S. A separate matrix test predicts when ties slow down ordinary averaging.",
+  "comparison": "Lean checks the separation in the reduced experiment, its Bellman and variance calculations, and finite steps of the upper and averaging arguments. The trajectory reduction, streaming bounds, local limits and full matrix criterion are in prose.",
+  "credits": {
+    "compute": [
+      "OpenAI (inference)",
+      "Synth Laboratories (remote verification)"
+    ],
+    "model_design": [
+      "OpenAI (Codex and GPT-6.3 Astra)"
+    ]
+  },
+  "date": "2026-12-29",
+  "directory": "solutions/FRL-619/v1",
+  "human_technical_review": "pending",
+  "id": "FRL-619",
+  "lean_checked": true,
+  "priority": "unestablished",
+  "question_file": "questions/FRL-619/v1/question.json",
+  "question_revision": 1,
+  "question_sha256": "f91aef88f38792d14e965ee02b3da6c02160a347f58aa3468b7527a052073d1b",
+  "reader_confirmation": "unrecorded",
+  "source_sha256": "ed137feb03bede7381cb486330247be154b82d3c1a070ad3259890a9d05a8aec",
+  "theorem": "StreamQ.uniform_separation",
+  "title": "Can streaming asynchronous Markovian Q-learning match the instance-optimal local minimax l_∞ rate?",
+  "trace_coverage": "Stage records with redactions",
+  "verdict": "Yes with a gap-dependent remainder. No uniform remainder of smaller order than the leading term works, even with unique optimal actions.",
+  "version": 1
+}

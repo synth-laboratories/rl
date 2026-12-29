@@ -4,7 +4,7 @@
 
 Edition 2026.37 · Reviewed 29 Dec 2026
 
-The 860 questions come from the reinforcement learning literature. **667** have no listed answer, **182** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 860 questions come from the reinforcement learning literature. **666** have no listed answer, **183** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -15,12 +15,6 @@ These submissions include partial results and answers under explicit assumptions
 [All submissions, summaries and proof links](solutions/)
 
 ### Recent submissions
-
-[**FRL-602 · What is the sharpest worst-case Puiseux ramification index in finite zero-sum stochastic games?**](solutions/FRL-602/v1/) · The proposed sharp order is m^S − (m−1)^S for one starting state and for the whole vector.
-
-The maximum index lies between one tenth of this quantity and the quantity itself, uniformly in the state and action counts. With two states the proposed maximum is m, but the sharp worst convergence power stays at one half for every m ≥ 2.
-
-[One-pager](solutions/FRL-602/v1/summary.md) · [Paper](solutions/FRL-602/v1/manuscript.md) · [Lean](solutions/FRL-602/v1/lean/Solution.lean) · [Prior work](solutions/FRL-602/v1/review/literature.md)
 
 [**FRL-603 · Can optimal memoryless stochastic policies in discounted POMDPs be approximated to a constant factor in polynomial time?**](solutions/FRL-603/v1/) · The proposed reduction makes any fixed positive approximation ratio NP-hard with just two states per observation.
 
@@ -51,6 +45,12 @@ A subset graph represents every attainable value order. Regular equality partiti
 On one active coordinate, expected clipped loss is at least T/4 for 4T² ≤ d. The proposed raw loss law has order √d without ridge. An alternative cutoff respects the same ranking and reaches logarithmic loss for each fixed sparse target.
 
 [One-pager](solutions/FRL-611/v1/summary.md) · [Paper](solutions/FRL-611/v1/manuscript.md) · [Lean](solutions/FRL-611/v1/lean/Solution.lean) · [Prior work](solutions/FRL-611/v1/review/literature.md)
+
+[**FRL-619 · Can streaming asynchronous Markovian Q-learning match the instance-optimal local minimax l_∞ rate?**](solutions/FRL-619/v1/) · Yes with a gap-dependent remainder. No uniform remainder of smaller order than the leading term works, even with unique optimal actions.
+
+A proposed one-pass estimator uses O(SA) words. On rapidly mixing examples with shrinking gaps, every estimator can pay an extra factor of order √S. A separate matrix test predicts when ties slow down ordinary averaging.
+
+[One-pager](solutions/FRL-619/v1/summary.md) · [Paper](solutions/FRL-619/v1/manuscript.md) · [Lean](solutions/FRL-619/v1/lean/Solution.lean) · [Prior work](solutions/FRL-619/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -690,7 +690,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 |FRL-616|[Can online self-play learn a Markovian Nash equilibrium in zero-sum Markov games with Õ(H³ S (A+B)/ε²) episodes?](questions/FRL-616/v1/)|Exploration|Open question|
 |FRL-617|[Can an oracle-efficient offline RL algorithm achieve the O(N^(−1/2)) rate under Bellman-consistent pessimism?](questions/FRL-617/v1/)|Learning theory|Open question|
 |FRL-618|[Do unregularized exact, categorical, or quantile distributional Q-learning converge in tabular control?](questions/FRL-618/v1/)|Optimization|[Lean submission](solutions/FRL-618/v1/)|
-|FRL-619|[Can streaming asynchronous Markovian Q-learning match the instance-optimal local minimax l_∞ rate?](questions/FRL-619/v1/)|Optimization|Open question|
+|FRL-619|[Can streaming asynchronous Markovian Q-learning match the instance-optimal local minimax l_∞ rate?](questions/FRL-619/v1/)|Optimization|[Lean submission](solutions/FRL-619/v1/)|
 |FRL-620|[Does direct policy gradient converge globally on the noisy dynamic output-feedback LQG landscape?](questions/FRL-620/v1/)|Optimization|Open question|
 |FRL-621|[Can online kernel-based reinforcement learning achieve order-optimal regret across all Matérn smoothness regimes?](questions/FRL-621/v1/)|Exploration|Open question|
 |FRL-622|[Can a black-box reduction from offline nonconvex stochastic optimization to online convex optimization inherit adaptive regret?](questions/FRL-622/v1/)|Optimization|Open question|
