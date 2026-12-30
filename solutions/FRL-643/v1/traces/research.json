@@ -1,0 +1,75 @@
+{
+  "articles": {
+    "exercise.md": "8c4467e1e3cebfeccf83332874d4f9aed0bdba00c8cd4f46a235874ba9ca3ac8",
+    "manuscript.md": "5cbb59f2aeeb275ae303193580192dcc4c2f2a76cdd73d252f0af69b23cd6fec",
+    "review/literature.md": "aa0a88a777848410b4a374ace5950bc23dca0470d8d21668027e8967919f09ed",
+    "review/scope.md": "ea18d42b7a5f41fb566384601fc2e95ddd4b3e4926a55615f23d730eac89f750",
+    "summary.md": "ce1e6b233764293cea5993aead9f49d265b4d6d13de0678ae5bdb8e81f57fd81"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "kakadenonlinear",
+      "sha256": "4a1c1589abca182579e8e55a04b14add0709cbc406b2e20f407794e8b6e608a0"
+    },
+    {
+      "paper": "sattarbilinear",
+      "sha256": "9a928733ecfb02333aa74995db9eff5900390af7283d81dacac74b52de67edcc"
+    },
+    {
+      "paper": "zhengswitched",
+      "sha256": "90cb6778958370b652cf87098bbe7fb32bf6789910e0f9414a0756a2ee5fcbe6"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the stopping-tree argument for a finite experiment and selected controller and planning identities. The minimax rates and the computational implication are manuscript results. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "5065c2be74405bb381b60d5970f454ab1a31443b7831e984e006f6effd3e515c",
+      "source_sha256": "110790894e2d95fef7e362fad54cb775800a46322092cb1c766f3f9a07bc766f"
+    },
+    "inputs": [
+      "110790894e2d95fef7e362fad54cb775800a46322092cb1c766f3f9a07bc766f"
+    ],
+    "released_source_sha256": "110790894e2d95fef7e362fad54cb775800a46322092cb1c766f3f9a07bc766f"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.3 Astra"
+  },
+  "problem": "FRL-643",
+  "question_source_pdf_sha256": "4a1c1589abca182579e8e55a04b14add0709cbc406b2e20f407794e8b6e608a0",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The planning barrier assumes NP differs from RP and uses a stated bit model. The switching upper bounds concern a known two-sign dictionary. Human review and priority are pending."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 50 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

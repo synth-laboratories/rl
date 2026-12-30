@@ -1,0 +1,21 @@
+# What is hard in each model?
+
+## Optimization after identification
+
+[Kakade et al., Algorithm 1 and Assumption 1](https://arxiv.org/pdf/2006.12466v1#page=6) identify the computational issue with optimistic planning. Their regret results use an episodic experiment and an oracle. [Sattar, Oymak and Ozay](https://arxiv.org/pdf/2208.13915v1#page=3) analyze finite-sample bilinear identification. [Sattar et al.](https://arxiv.org/pdf/2609.22338v1#page=30) discuss controller design and stability certificates. In (4) the dynamics are given, and a stabilizer is immediate.
+
+There are important earlier planning hardness results. [Minasyan et al., Theorem 4.2](https://arxiv.org/pdf/2202.07890v1#page=14) concern optimization over linear state feedback for time-varying linear systems. See their [Appendix F.4 reduction](https://arxiv.org/pdf/2202.07890v1#page=65) and the qualifications concerning proper convergent learners. [Choi et al.](https://arxiv.org/pdf/2510.16208v1#page=3) relate the action choice in a latent linear bandit problem with bilinear rewards to quadratic optimization over a hypercube. Theorem 1 uses time-homogeneous bilinear dynamics, continuous commands, full state information and independent Gaussian noise. Its implication applies to any causal controller in the stated bit model, because the reduction extracts a cut directly from a command. It allows unrestricted feedback after the initial command in a three-stage episode.
+
+The reduction uses earlier hardness of approximation results for maximum cut. [Chuzhoy and Khanna, Theorem 5.1](https://www.cis.upenn.edu/~sanjeev/papers/journal_dir_multicut.pdf#page=24) attribute the promise gap for graphs of degrees one to three to Alimonti and Kann. The graph result is taken as an input. The new argument proposed here concerns preserving a gap through conditional control and Gaussian integration.
+
+## The controller's information at a switch
+
+[Zheng and Ye](https://arxiv.org/pdf/2407.02743v1#page=1) consider identification with intervals between switches constrained from below. [Abbaszadeh Chekan and Langbort, Theorem 4](https://arxiv.org/pdf/2207.10827v1#page=8) discuss an average dwell-time requirement. [Abbaszadeh Chekan, Etesami and Langbort](https://arxiv.org/pdf/2606.22223v1#page=1) consider revealed modes and selection of switching times. [Luo, Gupta and Kolar](https://arxiv.org/pdf/2111.03772v1#page=4) use a supplied sequence of sequentially strongly stabilizing gains.
+
+Two previous results directly inform the switching analysis. [Minasyan et al., Appendix F.3, Theorem F.3](https://arxiv.org/pdf/2202.07890v1#page=65) use an unpredictable scalar actuator, so the command cancels in conditional mean while a forewarned comparator can cancel an impulse. Sections 5–6 build on this argument. The v1 statement prints a singleton sign set, but the argument uses a fair sign. The squared mean supplies a lower bound on the second moment. That example has one impulse, a state-only loss, a multiplier in $[0,1]$ and no change budget. The stopped tree in (16)–(17) instead tracks the weight left after a bounded number of reversals.
+
+The fixed-sign decision in Section 7 is [Rantzer's rule, Theorem 2, equation (19)](https://proceedings.mlr.press/v144/rantzer21a/rantzer21a.pdf#page=6) specialized to scalar input coefficient one. In the Gaussian experiment the log likelihood ratio is twice the sum of the state residual times the command, with the same positive tie choice. Rantzer designs gains for a worst-case disturbance energy guarantee. Section 7 uses a stationary quadratic gain and bounds expected regret under Gaussian noise.
+
+Here the comparator knows the current mode. The learner does not receive the mode label, and a preselected schedule may use its entire budget on adjacent reversals. The proof uses classical quadratic completion, likelihood-ratio tests and martingale estimates. The proposed advances are the matching laws across the three regimes, the lower bound combining delayed detection with subsequent reversals, and the corresponding control rules. The upper bounds do not extend by this argument to arbitrary unknown modes.
+
+No priority determination is made. Human review is pending.

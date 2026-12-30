@@ -1257,3 +1257,9 @@ The manuscript proposes sharp one-stage rates, rollout bounds under coverage and
 The manuscript gives matching bounds for unknown orthogonal actuators, a rate formula for a family of nonlinear response curves and a scalar example with a vanishing actuator.
 
 [One-pager](FRL-641/v1/summary.md) · [Paper](FRL-641/v1/manuscript.md) · [Lean](FRL-641/v1/lean/Solution.lean) · [Prior work](FRL-641/v1/review/literature.md)
+
+[**FRL-643 · Can a polynomial-time online controller achieve square-root regret on unknown bilinear or adversarially switched linear dynamical systems?**](FRL-643/v1/) · A uniform square-root guarantee fails when the comparator knows the modes. In a separate bilinear example even a known, contractive zero-input plant poses a hard planning problem.
+
+The manuscript proposes sharp rates for two hidden scalar modes and a reduction from approximating maximum cut to low regret in a noisy bilinear system.
+
+[One-pager](FRL-643/v1/summary.md) · [Paper](FRL-643/v1/manuscript.md) · [Lean](FRL-643/v1/lean/Solution.lean) · [Prior work](FRL-643/v1/review/literature.md)
