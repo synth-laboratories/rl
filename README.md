@@ -4,7 +4,7 @@
 
 Edition 2026.37 · Reviewed 30 Dec 2026
 
-The 860 questions come from the reinforcement learning literature. **644** have no listed answer, **205** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 860 questions come from the reinforcement learning literature. **643** have no listed answer, **206** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -15,12 +15,6 @@ These submissions include partial results and answers under explicit assumptions
 [All submissions, summaries and proof links](solutions/)
 
 ### Recent submissions
-
-[**FRL-635 · Can an offline least-squares regression oracle achieve optimal contextual bandit regret under adversarial contexts?**](solutions/FRL-635/v1/) · No. Even when the learner knows every possible context, a polynomial number of offline fits can cost a power of the horizon in regret.
-
-The submission proposes matching regret bounds when each context has a fixed unordered pair of mean rewards. A separate lower bound on large public pools requires linearly many fits in the class size for sublinear regret.
-
-[One-pager](solutions/FRL-635/v1/summary.md) · [Paper](solutions/FRL-635/v1/manuscript.md) · [Lean](solutions/FRL-635/v1/lean/Solution.lean) · [Prior work](solutions/FRL-635/v1/review/literature.md)
 
 [**FRL-633 · Can an ERM-oracle-efficient local-simulator RL algorithm work under plain coverability and optimal action-value realizability?**](solutions/FRL-633/v1/) · No. A learner can restart at any state and still need more than polynomially many action-value fits or simulator calls.
 
@@ -51,6 +45,12 @@ For at least two queues and two servers the manuscript gives matching worst case
 For normalized state returns the horizon powers depend on stationarity and on how rewards can accumulate. A separate procedure for small stage rewards uses learner replay.
 
 [One-pager](solutions/FRL-644/v1/summary.md) · [Paper](solutions/FRL-644/v1/manuscript.md) · [Lean](solutions/FRL-644/v1/lean/Solution.lean) · [Prior work](solutions/FRL-644/v1/review/literature.md)
+
+[**FRL-647 · Can optimization-free Follow-the-Perturbed-Leader achieve best-of-both-worlds regret for non-size-invariant combinatorial semi-bandits?**](solutions/FRL-647/v1/) · With the source arm gaps, even two routes of unequal lengths rule out the requested pair of rates for every algorithm.
+
+The manuscript classifies when those gaps are compatible with robustness. It gives a stochastic rule for any family under a strict ordering and a separate FTPL bound for products of disjoint routes.
+
+[One-pager](solutions/FRL-647/v1/summary.md) · [Paper](solutions/FRL-647/v1/manuscript.md) · [Lean](solutions/FRL-647/v1/lean/Solution.lean) · [Prior work](solutions/FRL-647/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -718,7 +718,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 |FRL-644|[Can a model-free oracle-efficient algorithm achieve polynomial sample complexity and sharp horizon scaling in imitation learning from observation alone?](questions/FRL-644/v1/)|Imitation learning|[Lean submission](solutions/FRL-644/v1/)|
 |FRL-645|[What is the trajectory-based sample complexity and unregularized identifiability of feasible reward sets in multi-agent inverse RL?](questions/FRL-645/v1/)|Imitation learning|Open question|
 |FRL-646|[What is the exact network-topology and instance-dependent scaling of the transient cost of learning in multi-queue queueing bandits?](questions/FRL-646/v1/)|Markov chains|[Lean submission](solutions/FRL-646/v1/)|
-|FRL-647|[Can optimization-free Follow-the-Perturbed-Leader achieve best-of-both-worlds regret for non-size-invariant combinatorial semi-bandits?](questions/FRL-647/v1/)|Exploration|Open question|
+|FRL-647|[Can optimization-free Follow-the-Perturbed-Leader achieve best-of-both-worlds regret for non-size-invariant combinatorial semi-bandits?](questions/FRL-647/v1/)|Exploration|[Lean submission](solutions/FRL-647/v1/)|
 |FRL-648|[Does plain frequentist information-directed sampling achieve a non-asymptotic finite-time instance-dependent regret bound in linear bandits?](questions/FRL-648/v1/)|Exploration|[Lean submission](solutions/FRL-648/v1/)|
 |FRL-649|[Can two-player parity games be solved in polynomial time, breaking the universal-tree quasipolynomial barrier?](questions/FRL-649/v1/)|Planning|Open question|
 |FRL-650|[Does adaptivity strictly improve the competitive ratio of single-item prophet secretary beyond 0.7223, and can general matching prophet secretary beat 1 − 1/e?](questions/FRL-650/v1/)|Planning|Open question|

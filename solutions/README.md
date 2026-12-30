@@ -1239,3 +1239,9 @@ For at least two queues and two servers the manuscript gives matching worst case
 For normalized state returns the horizon powers depend on stationarity and on how rewards can accumulate. A separate procedure for small stage rewards uses learner replay.
 
 [One-pager](FRL-644/v1/summary.md) · [Paper](FRL-644/v1/manuscript.md) · [Lean](FRL-644/v1/lean/Solution.lean) · [Prior work](FRL-644/v1/review/literature.md)
+
+[**FRL-647 · Can optimization-free Follow-the-Perturbed-Leader achieve best-of-both-worlds regret for non-size-invariant combinatorial semi-bandits?**](FRL-647/v1/) · With the source arm gaps, even two routes of unequal lengths rule out the requested pair of rates for every algorithm.
+
+The manuscript classifies when those gaps are compatible with robustness. It gives a stochastic rule for any family under a strict ordering and a separate FTPL bound for products of disjoint routes.
+
+[One-pager](FRL-647/v1/summary.md) · [Paper](FRL-647/v1/manuscript.md) · [Lean](FRL-647/v1/lean/Solution.lean) · [Prior work](FRL-647/v1/review/literature.md)

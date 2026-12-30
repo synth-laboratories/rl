@@ -1,0 +1,71 @@
+{
+  "articles": {
+    "exercise.md": "eb8c99cd76ab2be096bbe67fcbe27811c98e2c189a71cc94b0c41a947eaa2bf3",
+    "manuscript.md": "0400038d7fce37d02c26c7b33e0ceca9d13a4d21126c0c060f48075084a46ccd",
+    "review/literature.md": "87876b26c32521b307ee63ca2833450fdbb5854002e7c4c4fb4c5bceab16bcab",
+    "review/scope.md": "60677d451108d455e978bba341c1f782ec616753ee64f7fd87c5f65614a7df5e",
+    "summary.md": "f8b06c2df735806ae596875ddc01538638c1af417631a74aeb2b8641bdbf6ac7"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "chenftplsemi",
+      "sha256": "e7ad4055691e4489112051ca5602646e42a9378d41b252d6069e377a813a791a"
+    },
+    {
+      "paper": "chenmsetftpl",
+      "sha256": "a8618352c0d313d0dabb5205511923f02ef72488000cea95422107590146cbbd"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the two-route obstruction and the simultaneous decision for the stochastic rule. The general classification and the FTPL regret analysis require the manuscript. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "6d216139697df7b3bbf6684b5fe1d4ccb9531067bd493eef0cc973d1dfa7c977",
+      "source_sha256": "36c7471ab4f3cc168df0d8a2f06b8c18b6349fb1f5917fa7661a9e4792964e85"
+    },
+    "inputs": [
+      "36c7471ab4f3cc168df0d8a2f06b8c18b6349fb1f5917fa7661a9e4792964e85"
+    ],
+    "released_source_sha256": "36c7471ab4f3cc168df0d8a2f06b8c18b6349fb1f5917fa7661a9e4792964e85"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.3 Astra"
+  },
+  "problem": "FRL-647",
+  "question_source_pdf_sha256": "e7ad4055691e4489112051ca5602646e42a9378d41b252d6069e377a813a791a",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "FTPL for arbitrary overlapping routes with corrected prices remains open. Human review and priority are pending."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 92 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}
