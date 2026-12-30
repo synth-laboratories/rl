@@ -1,0 +1,23 @@
+# What is checked for FRL-641?
+
+The question combines a dimension-uniform guarantee under nonsingular Fisher information with a request for rates under singular information. We take the supremum over a specified known family and use **expected regret against stationary average cost**. The observation and process noises are both present. Each example specifies which system coordinates are unknown. No common stabilizer is supplied in the startup problem.
+
+## The geometric obstruction
+
+* In `BlindActuator.startup` the command at time $j$ can depend on a tape of the actual images of all previous commands under the unknown orthogonal actuator. For fixed initial state, disturbances, measurement errors, rule and time $t<d$, one actuator makes the squared output equal to the squared uncontrolled output **plus** the squared forced response. `tape_agree` and `rotation_step` ensure that turning a new image does not invalidate the earlier choices. `noiseless_cost` exhibits the factor $16^t$ for a disturbance-free instance. The theorem applies to nonzero initial states, for instance in dimension $t+1$. The actuator can depend on the entire path. This quantifier order cannot give a bound in expectation by itself.
+* `startup_mean` proves the averaged projection inequality. It requires equal expected squared free-output coordinates in the supplied frame, admissibility of the relevant moments and a specified set of coordinates untouched by every past response. With $h$ such coordinates out of $d$, the expected paid output energy is at least $h/d$ times the free energy. The averaging interface has finite additivity on the specified functions and monotonicity, with a concrete finite weighted implementation. A constant orthonormal frame, a free vector with every coordinate one and zero commands give an example. `sharp_frame` attains equality in the frame calculation. It makes no reachability assertion for a controller.
+* Section 3 in the manuscript establishes the moment conditions from the independent uniform actuator and a padded adaptive query experiment, and gives the probability argument. The padding and the distribution of the frame are outside the formalization. The separate identities `kill_pulses` and `pulse_residual` explain how inputs can cancel without knowing the actuator and how observations measure its action.
+
+## Information and singular fits
+
+`loss_information` converts a sequence of quadratic score inequalities, a positive information budget per time and an upper bound on accumulated loss into a logarithmic bound. For example, constant information and loss both equal to one meet the quadratic test, with $a=b=1$ and $x=n$. The manuscript derives the scores and the budgets by integration. The formal result does not assume a lower bound on accumulated regret.
+
+For the three-state family, Lean checks the variance identity, the conditional quadratic cost and unique minimizing action, the open-loop input contrast and the disappearance of the passive mean difference for the zero curve. `gain_shift` bounds the optimal gain change. `Shape` uses nonnegativity and monotone secant slopes from zero on $[0,1/16]$, properties implied by the curve assumptions. Nonnegative linear and quadratic combinations witness these hypotheses.
+
+For the fitting step, `Inverse` states the inequalities for a clipped scalar inverse. They hold, for instance, for a positive linear response with the ordinary inverse clipped to the interval. `projection_scale` controls fit error, `no_overshoot` charges a large accepted estimate to a noise excursion and `detect` gives acceptance within a factor range when the signal and threshold meet explicit conditions. A positive linear signal, its exact value at an interior positive parameter, exact inversion and a constant threshold half that signal satisfy the detection hypotheses.
+
+## What remains in the manuscript
+
+The Kalman and finite-horizon cost comparisons, Fisher conditioning, integration over the orthogonal group, Gaussian tails, controller stability and runtime, and all matching minimax statements are mathematical arguments in the manuscript. This includes verification of the threshold conditions, the rates and oscillating examples for general curves, and the scalar vanishing-gain calculation. No end-to-end stochastic control theorem is attributed to Lean.
+
+The counterexample concerns a uniform polynomial dependence on dimension without an additional startup allowance. It leaves open more general efficient guarantees after a class-dependent transient. The singular-rate formula applies to (22), and the family in Section 10 is noncompact. Human review and priority are pending.

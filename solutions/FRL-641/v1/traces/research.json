@@ -1,0 +1,75 @@
+{
+  "articles": {
+    "exercise.md": "324fa19c0b45521c54865d471e920cfa70a898d703a0638d2fe29214fb084830",
+    "manuscript.md": "7e302136d29783ab6eb86538c9b70a0c6b42fef27127ba756b8f6cd32cb47ea8",
+    "review/literature.md": "6146e000f44c5d84cc724563a182c8d25acca2097685bfedd6e80d61bb023a18",
+    "review/scope.md": "b24214d2880fa6d36403a5b8a338073c737eaf3dbb7a32303cfe6b16e0ed5715",
+    "summary.md": "625e12797a46bbaddd5890c98fba3b76819bcdad6707a877524428b70d26d52c"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "lalelqg",
+      "sha256": "79f2b4bce101688a128815ebf52b063c1c48a0b699c73a330b2bcd99f8e36000"
+    },
+    {
+      "paper": "liulqgfixed",
+      "sha256": "f968a1a259b43cf335f7e870af65b069185a6565c2be1b2ee026e00f72e7e463"
+    },
+    {
+      "paper": "ziemannlqg",
+      "sha256": "bf4ae9b80cfc1caa881f3939ec69bccfc8e83b6be49dba43c48c6c9b7702dfdf"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the adaptive reflection argument, a frame bound under explicit moment assumptions, information inequalities and parts of the scalar estimator. The probabilistic and minimax conclusions are in the manuscript. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "51382fc6e1ad3606078062ab7495cad6b644ccd2c4ef691ae8c81b232d035a06",
+      "source_sha256": "58cde5c060559d834b73d8d8378970da19122cf1439fcfb2d56f8c89fd1e2ae9"
+    },
+    "inputs": [
+      "58cde5c060559d834b73d8d8378970da19122cf1439fcfb2d56f8c89fd1e2ae9"
+    ],
+    "released_source_sha256": "58cde5c060559d834b73d8d8378970da19122cf1439fcfb2d56f8c89fd1e2ae9"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.3 Astra"
+  },
+  "problem": "FRL-641",
+  "question_source_pdf_sha256": "79f2b4bce101688a128815ebf52b063c1c48a0b699c73a330b2bcd99f8e36000",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The uniform obstruction leaves open broader fixed-class results with a system-dependent transient. Human review and priority are pending."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 43 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

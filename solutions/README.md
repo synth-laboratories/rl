@@ -1251,3 +1251,9 @@ The manuscript classifies when those gaps are compatible with robustness. It giv
 The manuscript proposes sharp one-stage rates, rollout bounds under coverage and a two-design test for the rewards visible through unilateral comparisons.
 
 [One-pager](FRL-645/v1/summary.md) · [Paper](FRL-645/v1/manuscript.md) · [Lean](FRL-645/v1/lean/Solution.lean) · [Prior work](FRL-645/v1/review/literature.md)
+
+[**FRL-641 · Can a tractable adaptive LQG controller close the T^(2/3) to square-root regret gap without closed-loop persistence of excitation?**](FRL-641/v1/) · Well-conditioned local information still allows exponential startup cost. In an identifiable three-state family a Fisher singularity can even coexist with no limiting regret exponent.
+
+The manuscript gives matching bounds for unknown orthogonal actuators, a rate formula for a family of nonlinear response curves and a scalar example with a vanishing actuator.
+
+[One-pager](FRL-641/v1/summary.md) · [Paper](FRL-641/v1/manuscript.md) · [Lean](FRL-641/v1/lean/Solution.lean) · [Prior work](FRL-641/v1/review/literature.md)
