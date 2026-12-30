@@ -1,0 +1,19 @@
+# Prior results and the scope of the comparison
+
+## Passive payoff sets
+
+**Barbara, Poiani, Bernasconi and Celli** already establish the exact-Nash support obstruction and two-player rate up to logarithmic factors. See [Theorems 3.1 and 3.2](https://arxiv.org/pdf/2602.04397v2#page=4) and [Theorem 4.1](https://arxiv.org/pdf/2602.04397v2#page=6). They study feasible sets under a sup-based Hausdorff distance. Their general-sum losses correspond directly to payoffs after an affine change of scale. Their analysis also covers two-player zero-sum structure and approximate Nash play. The Nash contributions proposed here are the dependence on the number of players and the matching support logarithm under a fixed sample budget. The correlation-direction and logit calculations use different tests.
+
+The version matters for [Freihaut and Ramponi](https://arxiv.org/pdf/2411.15046v1#page=5). Version one already states Nash feasibility, and its sampling analysis uses a generative model and a forward equilibrium criterion. The [revised treatment](https://arxiv.org/pdf/2411.15046v4#page=6) discusses quantal response. [Liao et al.](https://arxiv.org/pdf/2601.12707v1#page=11) give a Hausdorff guarantee for an entropy-regularized inverse problem in a two-player zero-sum parameterization. Here the general-sum tables vary independently over the full cube. A single expected difference at the maximum permitted value forces every entry in two full-support rows. Estimating a bounded payoff set is sensitive to this constraint.
+
+[Metelli, Lazzati and Restelli](https://proceedings.mlr.press/v202/metelli23a.html) give support-sensitive continuity and reward correction for single-agent inverse RL. The manuscript adapts that method to unilateral transition rows and treats the two distinct continuation tests for coarse correlation. [Bergerault, Kone and Ramponi](https://arxiv.org/pdf/2610.21912v1#page=13) discuss exploration and trajectory-based reward estimation in dynamic games.
+
+[Foster, Han, Qian and Rakhlin, Lemma F.2](https://papers.neurips.cc/paper_files/paper/2024/file/4b6908c6695009dd84846e273d6c2607-Paper-Conference.pdf#page=28) already prove one-sided subadditivity of squared Hellinger distance with constant seven. Common transitions leave only the occupancy-weighted action terms in their inequality.
+
+## Identification
+
+[Freihaut and Ramponi, v4, Section 4](https://arxiv.org/pdf/2411.15046v4#page=8) reduce the problem to dynamics averaged over opponents. Their Theorem 4.1 gives a rank criterion for recovering a common opponent-averaged reward up to a constant from two quantal-response experiments. Theorem 4.2 treats estimation of the induced transitions. Proposition 4.3 gives two-environment rank conditions under linear separability. In Sections 9–11 the observer can choose starts, commit opponents and price unilateral comparisons. With these additional measurements two fixed transition designs recover a quotient for arbitrary stage-dependent tables.
+
+Potential shaping in stochastic games is due in part to [Lu, Schwartz and Givigi](https://arxiv.org/abs/1401.3907). For identification by multiple environments, rank and transfer see [Cao, Cohen and Szpruch](https://arxiv.org/abs/2106.03498), [Rolland et al.](https://arxiv.org/abs/2209.10974) and [Schlaginhaufen and Kamgarpour](https://proceedings.mlr.press/v202/schlaginhaufen23a.html). [Hwang and Rey-Bellet](https://arxiv.org/abs/1602.06648) study strategic decompositions modulo nonstrategic terms. These ideas underlie the quotient and rectangle tests. The specific proposals here concern the sensitivity of later visits to one player's choices, the rank and conditioning of two fixed designs, and the different guarantee possible with one randomized design and exact measurements.
+
+No priority is established. The manuscript should be read as a proposed solution under its explicit sampling model and observation conventions. Human review is pending.

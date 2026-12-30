@@ -1245,3 +1245,9 @@ For normalized state returns the horizon powers depend on stationarity and on ho
 The manuscript classifies when those gaps are compatible with robustness. It gives a stochastic rule for any family under a strict ordering and a separate FTPL bound for products of disjoint routes.
 
 [One-pager](FRL-647/v1/summary.md) · [Paper](FRL-647/v1/manuscript.md) · [Lean](FRL-647/v1/lean/Solution.lean) · [Prior work](FRL-647/v1/review/literature.md)
+
+[**FRL-645 · What is the trajectory-based sample complexity and unregularized identifiability of feasible reward sets in multi-agent inverse RL?**](FRL-645/v1/) · A uniform polynomial guarantee fails. Even with full support, bounded logit payoffs can require exponentially many demonstrations in the number of players.
+
+The manuscript proposes sharp one-stage rates, rollout bounds under coverage and a two-design test for the rewards visible through unilateral comparisons.
+
+[One-pager](FRL-645/v1/summary.md) · [Paper](FRL-645/v1/manuscript.md) · [Lean](FRL-645/v1/lean/Solution.lean) · [Prior work](FRL-645/v1/review/literature.md)

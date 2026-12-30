@@ -1,0 +1,75 @@
+{
+  "articles": {
+    "exercise.md": "3b1ed84bcd3d2fb89b899f99412588c3788becc0022082763df13a50a070c0df",
+    "manuscript.md": "8dce3defc7e4b3db5a40cb21b18895fe49b37c9b9b0890c5ef5f1af1c5e4fb38",
+    "review/literature.md": "32a238f12a7a0ab1cb7b125b19f19d56892925cb1ce66e9c9b6c9209b3c41894",
+    "review/scope.md": "4045a72ca87f687a141e8e158215fd7f6f7c32c41abdd3230bb06a33a5c65d56",
+    "summary.md": "0b9fe15e1ade774d1ffde07298d7381ab83ebb08cbdd832dd2d245abb009678d"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "freihautmairl",
+      "sha256": "d5c8cf29dfdb278c816c7c8414fb95a6d585231a801e3e20761a1b8507aa3382"
+    },
+    {
+      "paper": "schlaglocal",
+      "sha256": "76881ac1f1ec48ec8fc7ee2cd45a1d3cbb220d9cfbfb912246400df19496779e"
+    },
+    {
+      "paper": "strategicirl",
+      "sha256": "8cf13f8abf1345326bbc3fa0a23843a059b7ef5d8de0efc43ebadd2b8f2bc937"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the rare-cell lower bound, a deterministic repair of logit tables and a two-player obstruction for coarse equilibrium. Dynamic and intervention results are in the manuscript. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "f91d7b8b68063ccf3b75e4643349d84a8935f22ff08a1facb310a6f7db45998c",
+      "source_sha256": "73cb8c3876f8fbbe0b06878ccffdfd34dd5529c61a728f7a1ef74a278cc250dd"
+    },
+    "inputs": [
+      "73cb8c3876f8fbbe0b06878ccffdfd34dd5529c61a728f7a1ef74a278cc250dd"
+    ],
+    "released_source_sha256": "73cb8c3876f8fbbe0b06878ccffdfd34dd5529c61a728f7a1ef74a278cc250dd"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.3 Astra"
+  },
+  "problem": "FRL-645",
+  "question_source_pdf_sha256": "d5c8cf29dfdb278c816c7c8414fb95a6d585231a801e3e20761a1b8507aa3382",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The intervention results require priced comparisons and access to chosen starts. Human review and priority are pending."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 57 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}
