@@ -2,9 +2,9 @@
 
 [Research library](https://frontierrltheory.com/) · [Open questions](https://frontierrltheory.com/?scope=open#questions) · [Bandits](https://frontierrltheory.com/?topic=Bandits#questions) · [Reward learning](https://frontierrltheory.com/?topic=Reward+learning#questions) · [Results](https://frontierrltheory.com/results) · [Data](https://frontierrltheory.com/data)
 
-Edition 2026.37 · Reviewed 29 Dec 2026
+Edition 2026.37 · Reviewed 30 Dec 2026
 
-The 860 questions come from the reinforcement learning literature. **648** have no listed answer, **201** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 860 questions come from the reinforcement learning literature. **647** have no listed answer, **202** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -15,12 +15,6 @@ These submissions include partial results and answers under explicit assumptions
 [All submissions, summaries and proof links](solutions/)
 
 ### Recent submissions
-
-[**FRL-623 · Can Matrix Hedge achieve dimension-free second-order variance and quantum-quantile regret on the spectraplex?**](solutions/FRL-623/v1/) · The proposed Matrix Hedge strategy adapts to every comparator’s second moment and relative entropy, even when the losses do not commute.
-
-One trace inequality pays for all learning rates. Squaring the mean instead of averaging the square can make the guarantee impossible.
-
-[One-pager](solutions/FRL-623/v1/summary.md) · [Paper](solutions/FRL-623/v1/manuscript.md) · [Lean](solutions/FRL-623/v1/lean/Solution.lean) · [Prior work](solutions/FRL-623/v1/review/literature.md)
 
 [**FRL-621 · Can online kernel-based reinforcement learning achieve order-optimal regret across all Matérn smoothness regimes?**](solutions/FRL-621/v1/) · The proposed learner attains the information-gain rate for every positive Matérn smoothness under the catalogue’s bounded-backup assumption.
 
@@ -51,6 +45,12 @@ The submission proposes matching regret bounds when each context has a fixed uno
 The proposed lower bound allows a convex loss on all actions at each state. A separate regression oracle for the maximum value makes the same examples easy to learn.
 
 [One-pager](solutions/FRL-633/v1/summary.md) · [Paper](solutions/FRL-633/v1/manuscript.md) · [Lean](solutions/FRL-633/v1/lean/Solution.lean) · [Prior work](solutions/FRL-633/v1/review/literature.md)
+
+[**FRL-640 · Is there a polynomial-time asymptotically instance-optimal algorithm for online best-policy identification in communicating or linear MDPs?**](solutions/FRL-640/v1/) · Yes for the pointwise small-error limit. The proposed learner attains the leading constant one in the communicating tabular model.
+
+One linear program chooses where to sample after a pilot. A separate construction handles explicit finite linear models. The time to approach the leading rate can grow very quickly with dimension.
+
+[One-pager](solutions/FRL-640/v1/summary.md) · [Paper](solutions/FRL-640/v1/manuscript.md) · [Lean](solutions/FRL-640/v1/lean/Solution.lean) · [Prior work](solutions/FRL-640/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -711,7 +711,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 |FRL-637|[What is the exact dimension exponent in dynamic regret for non-stationary linear bandits with general time-varying action sets?](questions/FRL-637/v1/)|Exploration|[Lean submission](solutions/FRL-637/v1/)|
 |FRL-638|[Do N-player closed-loop Nash equilibria of non-monotone mean-field games converge at a quantitative rate and select a canonical equilibrium?](questions/FRL-638/v1/)|Markov chains|[Lean submission](solutions/FRL-638/v1/)|
 |FRL-639|[What geometric conditions characterize sublinear regret for online optimization of piecewise-Lipschitz functions under bandit feedback?](questions/FRL-639/v1/)|Learning theory|Open question|
-|FRL-640|[Is there a polynomial-time asymptotically instance-optimal algorithm for online best-policy identification in communicating or linear MDPs?](questions/FRL-640/v1/)|Exploration|Open question|
+|FRL-640|[Is there a polynomial-time asymptotically instance-optimal algorithm for online best-policy identification in communicating or linear MDPs?](questions/FRL-640/v1/)|Exploration|[Lean submission](solutions/FRL-640/v1/)|
 |FRL-641|[Can a tractable adaptive LQG controller close the T^(2/3) to square-root regret gap without closed-loop persistence of excitation?](questions/FRL-641/v1/)|Partial observability|Open question|
 |FRL-642|[Can model-free continuous-time q-learning achieve non-asymptotic sublinear regret on general nonlinear controlled diffusions?](questions/FRL-642/v1/)|Exploration|Open question|
 |FRL-643|[Can a polynomial-time online controller achieve square-root regret on unknown bilinear or adversarially switched linear dynamical systems?](questions/FRL-643/v1/)|Optimization|Open question|

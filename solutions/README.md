@@ -1215,3 +1215,9 @@ The submission proposes matching regret bounds when each context has a fixed uno
 The proposed lower bound allows a convex loss on all actions at each state. A separate regression oracle for the maximum value makes the same examples easy to learn.
 
 [One-pager](FRL-633/v1/summary.md) · [Paper](FRL-633/v1/manuscript.md) · [Lean](FRL-633/v1/lean/Solution.lean) · [Prior work](FRL-633/v1/review/literature.md)
+
+[**FRL-640 · Is there a polynomial-time asymptotically instance-optimal algorithm for online best-policy identification in communicating or linear MDPs?**](FRL-640/v1/) · Yes for the pointwise small-error limit. The proposed learner attains the leading constant one in the communicating tabular model.
+
+One linear program chooses where to sample after a pilot. A separate construction handles explicit finite linear models. The time to approach the leading rate can grow very quickly with dimension.
+
+[One-pager](FRL-640/v1/summary.md) · [Paper](FRL-640/v1/manuscript.md) · [Lean](FRL-640/v1/lean/Solution.lean) · [Prior work](FRL-640/v1/review/literature.md)
