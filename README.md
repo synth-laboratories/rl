@@ -4,7 +4,7 @@
 
 Edition 2026.37 · Reviewed 30 Dec 2026
 
-The 860 questions come from the reinforcement learning literature. **645** have no listed answer, **204** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 860 questions come from the reinforcement learning literature. **644** have no listed answer, **205** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -15,12 +15,6 @@ These submissions include partial results and answers under explicit assumptions
 [All submissions, summaries and proof links](solutions/)
 
 ### Recent submissions
-
-[**FRL-631 · Can oracle-free online learning solve general well-conditioned low-rank predictive state representations in quasipolynomial time?**](solutions/FRL-631/v1/) · A short observation can suffice for efficient prediction. With two observations the action between them can make planning PSPACE-hard.
-
-The proposed learner runs in quasipolynomial time when every policy sees predictive differences promptly. A four-action example passes every fixed test yet defeats this condition.
-
-[One-pager](solutions/FRL-631/v1/summary.md) · [Paper](solutions/FRL-631/v1/manuscript.md) · [Lean](solutions/FRL-631/v1/lean/Solution.lean) · [Prior work](solutions/FRL-631/v1/review/literature.md)
 
 [**FRL-635 · Can an offline least-squares regression oracle achieve optimal contextual bandit regret under adversarial contexts?**](solutions/FRL-635/v1/) · No. Even when the learner knows every possible context, a polynomial number of offline fits can cost a power of the horizon in regret.
 
@@ -51,6 +45,12 @@ The proposed analysis gives the leading constant for separate scores on each fix
 For at least two queues and two servers the manuscript gives matching worst cases at fixed counts for small slack. It also gives a one-server law and a finite-game approximation for individual graphs.
 
 [One-pager](solutions/FRL-646/v1/summary.md) · [Paper](solutions/FRL-646/v1/manuscript.md) · [Lean](solutions/FRL-646/v1/lean/Solution.lean) · [Prior work](solutions/FRL-646/v1/review/literature.md)
+
+[**FRL-644 · Can a model-free oracle-efficient algorithm achieve polynomial sample complexity and sharp horizon scaling in imitation learning from observation alone?**](solutions/FRL-644/v1/) · The proposed tabular method matches state paths without seeing expert actions. Arbitrary hidden action rewards make imitation impossible.
+
+For normalized state returns the horizon powers depend on stationarity and on how rewards can accumulate. A separate procedure for small stage rewards uses learner replay.
+
+[One-pager](solutions/FRL-644/v1/summary.md) · [Paper](solutions/FRL-644/v1/manuscript.md) · [Lean](solutions/FRL-644/v1/lean/Solution.lean) · [Prior work](solutions/FRL-644/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -715,7 +715,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 |FRL-641|[Can a tractable adaptive LQG controller close the T^(2/3) to square-root regret gap without closed-loop persistence of excitation?](questions/FRL-641/v1/)|Partial observability|Open question|
 |FRL-642|[Can model-free continuous-time q-learning achieve non-asymptotic sublinear regret on general nonlinear controlled diffusions?](questions/FRL-642/v1/)|Exploration|Open question|
 |FRL-643|[Can a polynomial-time online controller achieve square-root regret on unknown bilinear or adversarially switched linear dynamical systems?](questions/FRL-643/v1/)|Optimization|Open question|
-|FRL-644|[Can a model-free oracle-efficient algorithm achieve polynomial sample complexity and sharp horizon scaling in imitation learning from observation alone?](questions/FRL-644/v1/)|Imitation learning|Open question|
+|FRL-644|[Can a model-free oracle-efficient algorithm achieve polynomial sample complexity and sharp horizon scaling in imitation learning from observation alone?](questions/FRL-644/v1/)|Imitation learning|[Lean submission](solutions/FRL-644/v1/)|
 |FRL-645|[What is the trajectory-based sample complexity and unregularized identifiability of feasible reward sets in multi-agent inverse RL?](questions/FRL-645/v1/)|Imitation learning|Open question|
 |FRL-646|[What is the exact network-topology and instance-dependent scaling of the transient cost of learning in multi-queue queueing bandits?](questions/FRL-646/v1/)|Markov chains|[Lean submission](solutions/FRL-646/v1/)|
 |FRL-647|[Can optimization-free Follow-the-Perturbed-Leader achieve best-of-both-worlds regret for non-size-invariant combinatorial semi-bandits?](questions/FRL-647/v1/)|Exploration|Open question|

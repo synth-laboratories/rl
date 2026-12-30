@@ -1,0 +1,71 @@
+{
+  "articles": {
+    "exercise.md": "421d95dee546b934b8e9d8b8fd8d9b44b9ca1b0244e0049705d218998e3bed53",
+    "manuscript.md": "2f0100b2340d1da4bcc2777af67faef7a16f48e19cef1b1f5dcd862684697375",
+    "review/literature.md": "88969518a0ad9f801637680081dba5f71dd660713eb22b93d6738bbf8199db1c",
+    "review/scope.md": "863d8f226d3e7d18a7267f335b94265f74c0346b612a296ad8d35aec479d5fb0",
+    "summary.md": "acb05c884e81a562b34857611716161ad23f41c1e0c7af263d04f07e1cfb6d01"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "kidambimobile",
+      "sha256": "b9cdba9ed2419ddb447b13aa70a5cbe7d82a22c85b8773777d13ba306832ec92"
+    },
+    {
+      "paper": "valueinteraction",
+      "sha256": "38b8d860235b7e1f5056bbe665f6fac02df47c4528baf815de1fa7539d020110"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the comparison of two path laws, a visit inequality and parts of the policy cuts. The sample rates require the manuscript. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "943f22143d8448162fd846efec68e299197d44436eab380426613f3b27a5140d",
+      "source_sha256": "19ca71cd2092b9c9991a62a114305bc52a7dca4638da17f204a998ef69c9a3a2"
+    },
+    "inputs": [
+      "19ca71cd2092b9c9991a62a114305bc52a7dca4638da17f204a998ef69c9a3a2"
+    ],
+    "released_source_sha256": "19ca71cd2092b9c9991a62a114305bc52a7dca4638da17f204a998ef69c9a3a2"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.3 Astra"
+  },
+  "problem": "FRL-644",
+  "question_source_pdf_sha256": "b9cdba9ed2419ddb447b13aa70a5cbe7d82a22c85b8773777d13ba306832ec92",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The replay procedure retains raw learner transitions. Human review and priority are pending."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 46 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

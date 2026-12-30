@@ -1233,3 +1233,9 @@ The proposed analysis gives the leading constant for separate scores on each fix
 For at least two queues and two servers the manuscript gives matching worst cases at fixed counts for small slack. It also gives a one-server law and a finite-game approximation for individual graphs.
 
 [One-pager](FRL-646/v1/summary.md) · [Paper](FRL-646/v1/manuscript.md) · [Lean](FRL-646/v1/lean/Solution.lean) · [Prior work](FRL-646/v1/review/literature.md)
+
+[**FRL-644 · Can a model-free oracle-efficient algorithm achieve polynomial sample complexity and sharp horizon scaling in imitation learning from observation alone?**](FRL-644/v1/) · The proposed tabular method matches state paths without seeing expert actions. Arbitrary hidden action rewards make imitation impossible.
+
+For normalized state returns the horizon powers depend on stationarity and on how rewards can accumulate. A separate procedure for small stage rewards uses learner replay.
+
+[One-pager](FRL-644/v1/summary.md) · [Paper](FRL-644/v1/manuscript.md) · [Lean](FRL-644/v1/lean/Solution.lean) · [Prior work](FRL-644/v1/review/literature.md)
