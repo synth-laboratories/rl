@@ -1227,3 +1227,9 @@ One linear program chooses where to sample after a pilot. A separate constructio
 The proposed analysis gives the leading constant for separate scores on each fixed finite instance with a nonzero best vector and rank at least two. It also gives the pairwise allocation on orthogonal arms.
 
 [One-pager](FRL-648/v1/summary.md) · [Paper](FRL-648/v1/manuscript.md) · [Lean](FRL-648/v1/lean/Solution.lean) · [Prior work](FRL-648/v1/review/literature.md)
+
+[**FRL-646 · What is the exact network-topology and instance-dependent scaling of the transient cost of learning in multi-queue queueing bandits?**](FRL-646/v1/) · The proposed policy bounds average total backlog on every prefix by a constant times the edge count divided by slack. No logarithmic factor is needed.
+
+For at least two queues and two servers the manuscript gives matching worst cases at fixed counts for small slack. It also gives a one-server law and a finite-game approximation for individual graphs.
+
+[One-pager](FRL-646/v1/summary.md) · [Paper](FRL-646/v1/manuscript.md) · [Lean](FRL-646/v1/lean/Solution.lean) · [Prior work](FRL-646/v1/review/literature.md)

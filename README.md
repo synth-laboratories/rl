@@ -4,7 +4,7 @@
 
 Edition 2026.37 · Reviewed 30 Dec 2026
 
-The 860 questions come from the reinforcement learning literature. **646** have no listed answer, **203** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 860 questions come from the reinforcement learning literature. **645** have no listed answer, **204** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -15,12 +15,6 @@ These submissions include partial results and answers under explicit assumptions
 [All submissions, summaries and proof links](solutions/)
 
 ### Recent submissions
-
-[**FRL-638 · Do N-player closed-loop Nash equilibria of non-monotone mean-field games converge at a quantitative rate and select a canonical equilibrium?**](solutions/FRL-638/v1/) · Smooth games can converge arbitrarily slowly. Without common noise the proposed construction recovers every weak equilibrium law in the stated model.
-
-The players read earlier choices from differences between groups. When drift vanishes on time intervals, missing common noise inside each gap can rule out even a strong equilibrium.
-
-[One-pager](solutions/FRL-638/v1/summary.md) · [Paper](solutions/FRL-638/v1/manuscript.md) · [Lean](solutions/FRL-638/v1/lean/Solution.lean) · [Prior work](solutions/FRL-638/v1/review/literature.md)
 
 [**FRL-631 · Can oracle-free online learning solve general well-conditioned low-rank predictive state representations in quasipolynomial time?**](solutions/FRL-631/v1/) · A short observation can suffice for efficient prediction. With two observations the action between them can make planning PSPACE-hard.
 
@@ -51,6 +45,12 @@ One linear program chooses where to sample after a pilot. A separate constructio
 The proposed analysis gives the leading constant for separate scores on each fixed finite instance with a nonzero best vector and rank at least two. It also gives the pairwise allocation on orthogonal arms.
 
 [One-pager](solutions/FRL-648/v1/summary.md) · [Paper](solutions/FRL-648/v1/manuscript.md) · [Lean](solutions/FRL-648/v1/lean/Solution.lean) · [Prior work](solutions/FRL-648/v1/review/literature.md)
+
+[**FRL-646 · What is the exact network-topology and instance-dependent scaling of the transient cost of learning in multi-queue queueing bandits?**](solutions/FRL-646/v1/) · The proposed policy bounds average total backlog on every prefix by a constant times the edge count divided by slack. No logarithmic factor is needed.
+
+For at least two queues and two servers the manuscript gives matching worst cases at fixed counts for small slack. It also gives a one-server law and a finite-game approximation for individual graphs.
+
+[One-pager](solutions/FRL-646/v1/summary.md) · [Paper](solutions/FRL-646/v1/manuscript.md) · [Lean](solutions/FRL-646/v1/lean/Solution.lean) · [Prior work](solutions/FRL-646/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -717,7 +717,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 |FRL-643|[Can a polynomial-time online controller achieve square-root regret on unknown bilinear or adversarially switched linear dynamical systems?](questions/FRL-643/v1/)|Optimization|Open question|
 |FRL-644|[Can a model-free oracle-efficient algorithm achieve polynomial sample complexity and sharp horizon scaling in imitation learning from observation alone?](questions/FRL-644/v1/)|Imitation learning|Open question|
 |FRL-645|[What is the trajectory-based sample complexity and unregularized identifiability of feasible reward sets in multi-agent inverse RL?](questions/FRL-645/v1/)|Imitation learning|Open question|
-|FRL-646|[What is the exact network-topology and instance-dependent scaling of the transient cost of learning in multi-queue queueing bandits?](questions/FRL-646/v1/)|Markov chains|Open question|
+|FRL-646|[What is the exact network-topology and instance-dependent scaling of the transient cost of learning in multi-queue queueing bandits?](questions/FRL-646/v1/)|Markov chains|[Lean submission](solutions/FRL-646/v1/)|
 |FRL-647|[Can optimization-free Follow-the-Perturbed-Leader achieve best-of-both-worlds regret for non-size-invariant combinatorial semi-bandits?](questions/FRL-647/v1/)|Exploration|Open question|
 |FRL-648|[Does plain frequentist information-directed sampling achieve a non-asymptotic finite-time instance-dependent regret bound in linear bandits?](questions/FRL-648/v1/)|Exploration|[Lean submission](solutions/FRL-648/v1/)|
 |FRL-649|[Can two-player parity games be solved in polynomial time, breaking the universal-tree quasipolynomial barrier?](questions/FRL-649/v1/)|Planning|Open question|
