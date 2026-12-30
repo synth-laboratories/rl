@@ -1,0 +1,67 @@
+{
+  "articles": {
+    "exercise.md": "5137a64318c2457bf37f8f4b90029d5ef9ac2f7628d0c329b159742b8886f76b",
+    "manuscript.md": "2d3272486dfb4ecfc4b1d2a7e812d59d50ecb1ac161c6307ff9cc42be137ee8b",
+    "review/literature.md": "3f4ffd9ba8e31594d196cd788782e5f8dc3cd637ce542a378848396283528ed9",
+    "review/scope.md": "30eba5e52266b48e3134bd417151add36de0967ada7b6e7867c42917a168e3fe",
+    "summary.md": "bb9ce2706d1500f86d08cf93ed6a23533911ae23cb7684a9c82a1235bc16fc9c"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "kirschnerids",
+      "sha256": "c62f545a058831f2fbe310f719e33e59b2c7a08e54fb74058a47bc72a6968c4f"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks a finite lower bound from the two-arm sampling decision. The general rate and allocation proofs use the manuscript. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "e75d6f80e98dd217a8377c388b11a6e249b22aab550be633e1f6ff47ee43744c",
+      "source_sha256": "bb77b0ede1b92fe0921c44176db198446ae30eef849b212d88d0639e0965567a"
+    },
+    "inputs": [
+      "bb77b0ede1b92fe0921c44176db198446ae30eef849b212d88d0639e0965567a"
+    ],
+    "released_source_sha256": "bb77b0ede1b92fe0921c44176db198446ae30eef849b212d88d0639e0965567a"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.3 Astra"
+  },
+  "problem": "FRL-648",
+  "question_source_pdf_sha256": "c62f545a058831f2fbe310f719e33e59b2c7a08e54fb74058a47bc72a6968c4f",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The scores share the same log information gain. Human review and priority are pending."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 85 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

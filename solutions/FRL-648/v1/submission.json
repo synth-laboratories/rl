@@ -1,0 +1,31 @@
+{
+  "authorship": "model-generated",
+  "checked_declarations": 85,
+  "claim": "The proposed analysis gives the leading constant for separate scores on each fixed finite instance with a nonzero best vector and rank at least two. It also gives the pairwise allocation on orthogonal arms.",
+  "comparison": "Lean checks a finite lower bound from the two-arm sampling decision. The general rate and allocation proofs use the manuscript.",
+  "credits": {
+    "compute": [
+      "OpenAI (inference)",
+      "Synth Laboratories (remote verification)"
+    ],
+    "model_design": [
+      "OpenAI (Codex and GPT-6.3 Astra)"
+    ]
+  },
+  "date": "2026-12-30",
+  "directory": "solutions/FRL-648/v1",
+  "human_technical_review": "pending",
+  "id": "FRL-648",
+  "lean_checked": true,
+  "priority": "unestablished",
+  "question_file": "questions/FRL-648/v1/question.json",
+  "question_revision": 1,
+  "question_sha256": "5a1911b1b289ab9db9206fa43160d3331efb86d880b7d8309a4dc1f350d764ac",
+  "reader_confirmation": "unrecorded",
+  "source_sha256": "bb77b0ede1b92fe0921c44176db198446ae30eef849b212d88d0639e0965567a",
+  "theorem": "DirectSampling.separation",
+  "title": "Does plain frequentist information-directed sampling achieve a non-asymptotic finite-time instance-dependent regret bound in linear bandits?",
+  "trace_coverage": "Stage records with redactions",
+  "verdict": "No uniform guarantee holds as stated. On actions of norm at most one, separate scores can cost √(T log T) in regret while the pairwise score gives logarithmic regret.",
+  "version": 1
+}

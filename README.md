@@ -4,7 +4,7 @@
 
 Edition 2026.37 · Reviewed 30 Dec 2026
 
-The 860 questions come from the reinforcement learning literature. **647** have no listed answer, **202** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 860 questions come from the reinforcement learning literature. **646** have no listed answer, **203** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -15,12 +15,6 @@ These submissions include partial results and answers under explicit assumptions
 [All submissions, summaries and proof links](solutions/)
 
 ### Recent submissions
-
-[**FRL-621 · Can online kernel-based reinforcement learning achieve order-optimal regret across all Matérn smoothness regimes?**](solutions/FRL-621/v1/) · The proposed learner attains the information-gain rate for every positive Matérn smoothness under the catalogue’s bounded-backup assumption.
-
-The learner freezes two value estimates and replaces them when observations show that the gap between them has closed enough. It needs no transition density.
-
-[One-pager](solutions/FRL-621/v1/summary.md) · [Paper](solutions/FRL-621/v1/manuscript.md) · [Lean](solutions/FRL-621/v1/lean/Solution.lean) · [Prior work](solutions/FRL-621/v1/review/literature.md)
 
 [**FRL-638 · Do N-player closed-loop Nash equilibria of non-monotone mean-field games converge at a quantitative rate and select a canonical equilibrium?**](solutions/FRL-638/v1/) · Smooth games can converge arbitrarily slowly. Without common noise the proposed construction recovers every weak equilibrium law in the stated model.
 
@@ -51,6 +45,12 @@ The proposed lower bound allows a convex loss on all actions at each state. A se
 One linear program chooses where to sample after a pilot. A separate construction handles explicit finite linear models. The time to approach the leading rate can grow very quickly with dimension.
 
 [One-pager](solutions/FRL-640/v1/summary.md) · [Paper](solutions/FRL-640/v1/manuscript.md) · [Lean](solutions/FRL-640/v1/lean/Solution.lean) · [Prior work](solutions/FRL-640/v1/review/literature.md)
+
+[**FRL-648 · Does plain frequentist information-directed sampling achieve a non-asymptotic finite-time instance-dependent regret bound in linear bandits?**](solutions/FRL-648/v1/) · No uniform guarantee holds as stated. On actions of norm at most one, separate scores can cost √(T log T) in regret while the pairwise score gives logarithmic regret.
+
+The proposed analysis gives the leading constant for separate scores on each fixed finite instance with a nonzero best vector and rank at least two. It also gives the pairwise allocation on orthogonal arms.
+
+[One-pager](solutions/FRL-648/v1/summary.md) · [Paper](solutions/FRL-648/v1/manuscript.md) · [Lean](solutions/FRL-648/v1/lean/Solution.lean) · [Prior work](solutions/FRL-648/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -719,7 +719,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 |FRL-645|[What is the trajectory-based sample complexity and unregularized identifiability of feasible reward sets in multi-agent inverse RL?](questions/FRL-645/v1/)|Imitation learning|Open question|
 |FRL-646|[What is the exact network-topology and instance-dependent scaling of the transient cost of learning in multi-queue queueing bandits?](questions/FRL-646/v1/)|Markov chains|Open question|
 |FRL-647|[Can optimization-free Follow-the-Perturbed-Leader achieve best-of-both-worlds regret for non-size-invariant combinatorial semi-bandits?](questions/FRL-647/v1/)|Exploration|Open question|
-|FRL-648|[Does plain frequentist information-directed sampling achieve a non-asymptotic finite-time instance-dependent regret bound in linear bandits?](questions/FRL-648/v1/)|Exploration|Open question|
+|FRL-648|[Does plain frequentist information-directed sampling achieve a non-asymptotic finite-time instance-dependent regret bound in linear bandits?](questions/FRL-648/v1/)|Exploration|[Lean submission](solutions/FRL-648/v1/)|
 |FRL-649|[Can two-player parity games be solved in polynomial time, breaking the universal-tree quasipolynomial barrier?](questions/FRL-649/v1/)|Planning|Open question|
 |FRL-650|[Does adaptivity strictly improve the competitive ratio of single-item prophet secretary beyond 0.7223, and can general matching prophet secretary beat 1 − 1/e?](questions/FRL-650/v1/)|Planning|Open question|
 |FRL-651|[Does an input-queued switch admit O(n/(1−ρ)) total queue-size scaling uniformly across all large-system heavy-traffic regimes?](questions/FRL-651/v1/)|Markov chains|Conjecture|

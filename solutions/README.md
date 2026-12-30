@@ -1221,3 +1221,9 @@ The proposed lower bound allows a convex loss on all actions at each state. A se
 One linear program chooses where to sample after a pilot. A separate construction handles explicit finite linear models. The time to approach the leading rate can grow very quickly with dimension.
 
 [One-pager](FRL-640/v1/summary.md) · [Paper](FRL-640/v1/manuscript.md) · [Lean](FRL-640/v1/lean/Solution.lean) · [Prior work](FRL-640/v1/review/literature.md)
+
+[**FRL-648 · Does plain frequentist information-directed sampling achieve a non-asymptotic finite-time instance-dependent regret bound in linear bandits?**](FRL-648/v1/) · No uniform guarantee holds as stated. On actions of norm at most one, separate scores can cost √(T log T) in regret while the pairwise score gives logarithmic regret.
+
+The proposed analysis gives the leading constant for separate scores on each fixed finite instance with a nonzero best vector and rank at least two. It also gives the pairwise allocation on orthogonal arms.
+
+[One-pager](FRL-648/v1/summary.md) · [Paper](FRL-648/v1/manuscript.md) · [Lean](FRL-648/v1/lean/Solution.lean) · [Prior work](FRL-648/v1/review/literature.md)
