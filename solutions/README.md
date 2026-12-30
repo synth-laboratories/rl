@@ -1263,3 +1263,9 @@ The manuscript gives matching bounds for unknown orthogonal actuators, a rate fo
 The manuscript proposes sharp rates for two hidden scalar modes and a reduction from approximating maximum cut to low regret in a noisy bilinear system.
 
 [One-pager](FRL-643/v1/summary.md) · [Paper](FRL-643/v1/manuscript.md) · [Lean](FRL-643/v1/lean/Solution.lean) · [Prior work](FRL-643/v1/review/literature.md)
+
+[**FRL-642 · Can model-free continuous-time q-learning achieve non-asymptotic sublinear regret on general nonlinear controlled diffusions?**](FRL-642/v1/) · The optimal advantage can support learning from whole episodes. A small parameter count for the diffusion alone gives no such guarantee.
+
+The manuscript proposes matching regret bounds up to logarithms under linear optimal advantage and specified weak smoothness. A change of clock hides action effects even from an exact final payoff.
+
+[One-pager](FRL-642/v1/summary.md) · [Paper](FRL-642/v1/manuscript.md) · [Lean](FRL-642/v1/lean/Solution.lean) · [Prior work](FRL-642/v1/review/literature.md)

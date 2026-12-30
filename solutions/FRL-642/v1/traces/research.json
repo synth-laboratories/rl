@@ -1,0 +1,79 @@
+{
+  "articles": {
+    "exercise.md": "7210c09b6f8232bacb2f606eba0b4412b5a87abde6465a7294eaf44c837037c2",
+    "manuscript.md": "9bc4917f34257a51f419cab8bd3fa163e629f6df0132686a5b49929ec52446d9",
+    "review/literature.md": "e2bed8109f6974b287d4fa2ff84d465d2057674e6bb2d123afbd919bc29a710f",
+    "review/scope.md": "ca4fff8720c41d63324b0c7916ea2a4214c8e9d06f9fdd727c3cd20680a26fc0",
+    "summary.md": "a3469404b3285a86b2be5ef6a9b7f649982a10c180c459e88a5ed2deb007b19e"
+  },
+  "catalogue_sources": [
+    {
+      "paper": "baseilq",
+      "sha256": "d4c7d4a66e325e27264b8366dba7fba181c6dd5b58941df1a3edcdbabe323815"
+    },
+    {
+      "paper": "fixedexploration",
+      "sha256": "df81da673e38da835696e4bb2b98e711e823a84ba89c4b445b7355e561bedbfe"
+    },
+    {
+      "paper": "jiazhoupg",
+      "sha256": "86238360482bae509ad4d7df013ee7276f7a78461932039f3fbe96bd07837240"
+    },
+    {
+      "paper": "jiazhouq",
+      "sha256": "69ee88f5fb68fc91ef9a31196aed0b536e2626df4c51d7f2590182673f90c67c"
+    }
+  ],
+  "coverage": "Model-generated research. Lean checks the finite geometry and regret accounting for the episode tests and selected steps in the lower bounds. The diffusion theorems are manuscript results. Public records omit private drafts, transcripts and exact inference usage. Human technical review and confirmation of priority remain outstanding.",
+  "formalization": {
+    "compiler_receipt": "review/verification.json",
+    "independent_rebuild": {
+      "command": [
+        "lean",
+        "--trust=0",
+        "-M3600",
+        "-j2",
+        "-DwarningAsError=true",
+        "Solution.lean"
+      ],
+      "exit_code": 0,
+      "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+      "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+      "replay": "A separate compiler invocation checked the same released bytes and reproduced all named type comparisons and axiom reports.",
+      "replay_record_sha256": "11bfcf5a26aa67d0c7189f9387b783ed4f671fe8392c9247c24443af637d70a1",
+      "source_sha256": "e07c4f3717056d5644bfded0e1a10a9c642cd6d5b612c98c594f5665792bf3c2"
+    },
+    "inputs": [
+      "e07c4f3717056d5644bfded0e1a10a9c642cd6d5b612c98c594f5665792bf3c2"
+    ],
+    "released_source_sha256": "e07c4f3717056d5644bfded0e1a10a9c642cd6d5b612c98c594f5665792bf3c2"
+  },
+  "models": {
+    "exposition": [
+      "OpenAI Codex"
+    ],
+    "formalization": [
+      "OpenAI Codex"
+    ],
+    "research": [
+      "OpenAI Codex"
+    ],
+    "review": "OpenAI GPT-6.3 Astra"
+  },
+  "problem": "FRL-642",
+  "question_source_pdf_sha256": "86238360482bae509ad4d7df013ee7276f7a78461932039f3fbe96bd07837240",
+  "research": [
+    {
+      "stage": "solve_and_referee",
+      "summary": "The rates use a known normalized class. The clock example at first order permits time Lipschitz constants to grow. Human review and priority are pending."
+    },
+    {
+      "stage": "formalize_and_certify",
+      "summary": "Lean 4.24.0 and Mathlib checked 37 declarations under --trust=0 with warnings treated as errors."
+    },
+    {
+      "stage": "independent_audit",
+      "summary": "An independent adversarial review tested the correspondence with the frozen question. The package includes the literature search, proof limits and compiler evidence."
+    }
+  ]
+}

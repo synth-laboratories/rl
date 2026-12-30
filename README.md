@@ -4,7 +4,7 @@
 
 Edition 2026.37 · Reviewed 30 Dec 2026
 
-The 860 questions come from the reinforcement learning literature. **640** have no listed answer, **209** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 860 questions come from the reinforcement learning literature. **639** have no listed answer, **210** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -15,12 +15,6 @@ These submissions include partial results and answers under explicit assumptions
 [All submissions, summaries and proof links](solutions/)
 
 ### Recent submissions
-
-[**FRL-646 · What is the exact network-topology and instance-dependent scaling of the transient cost of learning in multi-queue queueing bandits?**](solutions/FRL-646/v1/) · The proposed policy bounds average total backlog on every prefix by a constant times the edge count divided by slack. No logarithmic factor is needed.
-
-For at least two queues and two servers the manuscript gives matching worst cases at fixed counts for small slack. It also gives a one-server law and a finite-game approximation for individual graphs.
-
-[One-pager](solutions/FRL-646/v1/summary.md) · [Paper](solutions/FRL-646/v1/manuscript.md) · [Lean](solutions/FRL-646/v1/lean/Solution.lean) · [Prior work](solutions/FRL-646/v1/review/literature.md)
 
 [**FRL-644 · Can a model-free oracle-efficient algorithm achieve polynomial sample complexity and sharp horizon scaling in imitation learning from observation alone?**](solutions/FRL-644/v1/) · The proposed tabular method matches state paths without seeing expert actions. Arbitrary hidden action rewards make imitation impossible.
 
@@ -51,6 +45,12 @@ The manuscript gives matching bounds for unknown orthogonal actuators, a rate fo
 The manuscript proposes sharp rates for two hidden scalar modes and a reduction from approximating maximum cut to low regret in a noisy bilinear system.
 
 [One-pager](solutions/FRL-643/v1/summary.md) · [Paper](solutions/FRL-643/v1/manuscript.md) · [Lean](solutions/FRL-643/v1/lean/Solution.lean) · [Prior work](solutions/FRL-643/v1/review/literature.md)
+
+[**FRL-642 · Can model-free continuous-time q-learning achieve non-asymptotic sublinear regret on general nonlinear controlled diffusions?**](solutions/FRL-642/v1/) · The optimal advantage can support learning from whole episodes. A small parameter count for the diffusion alone gives no such guarantee.
+
+The manuscript proposes matching regret bounds up to logarithms under linear optimal advantage and specified weak smoothness. A change of clock hides action effects even from an exact final payoff.
+
+[One-pager](solutions/FRL-642/v1/summary.md) · [Paper](solutions/FRL-642/v1/manuscript.md) · [Lean](solutions/FRL-642/v1/lean/Solution.lean) · [Prior work](solutions/FRL-642/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -713,7 +713,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 |FRL-639|[What geometric conditions characterize sublinear regret for online optimization of piecewise-Lipschitz functions under bandit feedback?](questions/FRL-639/v1/)|Learning theory|Open question|
 |FRL-640|[Is there a polynomial-time asymptotically instance-optimal algorithm for online best-policy identification in communicating or linear MDPs?](questions/FRL-640/v1/)|Exploration|[Lean submission](solutions/FRL-640/v1/)|
 |FRL-641|[Can a tractable adaptive LQG controller close the T^(2/3) to square-root regret gap without closed-loop persistence of excitation?](questions/FRL-641/v1/)|Partial observability|[Lean submission](solutions/FRL-641/v1/)|
-|FRL-642|[Can model-free continuous-time q-learning achieve non-asymptotic sublinear regret on general nonlinear controlled diffusions?](questions/FRL-642/v1/)|Exploration|Open question|
+|FRL-642|[Can model-free continuous-time q-learning achieve non-asymptotic sublinear regret on general nonlinear controlled diffusions?](questions/FRL-642/v1/)|Exploration|[Lean submission](solutions/FRL-642/v1/)|
 |FRL-643|[Can a polynomial-time online controller achieve square-root regret on unknown bilinear or adversarially switched linear dynamical systems?](questions/FRL-643/v1/)|Optimization|[Lean submission](solutions/FRL-643/v1/)|
 |FRL-644|[Can a model-free oracle-efficient algorithm achieve polynomial sample complexity and sharp horizon scaling in imitation learning from observation alone?](questions/FRL-644/v1/)|Imitation learning|[Lean submission](solutions/FRL-644/v1/)|
 |FRL-645|[What is the trajectory-based sample complexity and unregularized identifiability of feasible reward sets in multi-agent inverse RL?](questions/FRL-645/v1/)|Imitation learning|[Lean submission](solutions/FRL-645/v1/)|
