@@ -1,1 +1,1 @@
-Stage summaries only. The original swarm transcript and complete compute accounting are unavailable.
+Stage summaries only. The transcript of the original multi-agent run and complete compute accounting are unavailable.

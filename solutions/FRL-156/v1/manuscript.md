@@ -4,6 +4,8 @@
 
 The observer knows the first action, but the reward on arrival and the discounted continuation enter its value only through their sum. We make that sum identical at two distinct destinations. Both kernels are deterministic. The single known continuation policy is randomized, goal-dependent and not optimal.
 
+The question comes from Letcher, Fellows, Goldie, Richens, Foerster and Richardson, *Inverting the Bellman Equation: From Q-Values to World Models* ([arXiv:2606.21173v1](https://arxiv.org/pdf/2606.21173v1), Limitations and Theorem 6). [Version 2](https://arxiv.org/pdf/2606.21173v2) of 30 December 2026 still leaves the extension beyond unconditional policies open. We refute the universal claim as FRL-156 states it. Optimal goal-dependent policies on infinite state spaces are not settled here.
+
 ## Three states (Lean witness)
 
 Index the coordinates −1, +1, 0 by 0, 1, 2 respectively. Take actions L, H, b (indices 0, 1, 2), discount γ = 1/2 and Gaussian width σ = 1. From every state L goes to −1 and H to 0. In P, b always goes to −1. In P′ it does too except from −1, where b goes to +1. These are goal-independent point masses and differ on exactly one row.

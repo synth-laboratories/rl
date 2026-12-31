@@ -1,8 +1,8 @@
 # Prior work and limits
 
-Sources: [arXiv:2606.21173v1](https://arxiv.org/pdf/2606.21173v1), Proposition 8 and Appendix C.5; [v2, 30 December 2026](https://arxiv.org/pdf/2606.21173v2), Proposition 9, Limitations p. 10 and Appendix D.3. Version details and the literature search below are from the 31 December Claude AI review comparing both versions, not a new inspection of the PDFs in this local revision.
+Source paper: Letcher, Fellows, Goldie, Richens, Foerster and Richardson, *Inverting the Bellman Equation: From Q-Values to World Models*. We used [arXiv:2606.21173v1](https://arxiv.org/pdf/2606.21173v1), Proposition 8 and Appendix C.5; [v2, 30 December 2026](https://arxiv.org/pdf/2606.21173v2), Proposition 9, Limitations p. 10 and Appendix D.3. Version details and the literature search below come from an AI review of 31 December 2026 (Claude, Anthropic) that compared both versions.
 
-The continuous-state stochastic results leave generalization beyond unconditional policies open. The real-line remark gives an obstruction for arbitrary measurable goal-dependent policies with atomic transition laws.
+The question was still open in v2: its stochastic, continuous-state results cover unconditional policies only, and the authors leave the extension to future work (Limitations, p. 10; Appendix D.3). The real-line remark gives an obstruction for arbitrary measurable goal-dependent policies with atomic transition laws.
 
 Appendix C.5 exhibits rank deficiency for three states, indicator goals and γ = 1/√2. Its null direction (−√2,1,1) sums to 2−√2, not zero. No nonzero multiple is the difference of two probability rows. That singularity alone therefore does not exhibit two stochastic kernels with the same values. Here distinct normalized rows actually agree in value for Gaussian rewards throughout an open set.
 
@@ -14,4 +14,4 @@ Lin et al. (arXiv:2612.02901v2, §3.3 and §7.2) recover a finite-state transiti
 
 Gonzalez Laiz & Schneider (arXiv:2610.37588v2) test experimentally whether learned latent world models follow the true dynamics (Definition 1, p. 2; results, §5). The paper contains no identification theorem from Q-values and no result of the present kind.
 
-Non-identification of a kernel from value or decision data is therefore not new in finite models. We did not find the present Gaussian, goal-dependent example in the texts read. An earlier author draft reportedly mentioning a goal-conditioned counterexample was unavailable; its relationship to C.5 is unknown. **Priority unestablished.**
+Non-identification of a kernel from value or decision data is therefore not new in finite models. We found no earlier proof of the present Gaussian, goal-dependent example in the texts read. An earlier author draft reportedly mentioning a goal-conditioned counterexample was unavailable; its relationship to C.5 is unknown. **Priority unestablished.**
