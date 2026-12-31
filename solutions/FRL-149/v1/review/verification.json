@@ -1,0 +1,92 @@
+{
+  "axioms": {
+    "Examples.extending": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Examples.impossible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Structural.classification": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Structural.drift_onto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Structural.inversion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Structural.local_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Structural.policy_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Structural.rank_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Structural.realize": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Structural.transition_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checks": {
+    "Examples.extending": "∀ (t : ℕ) (s a : Bool), Q P d 2 extend t s a = if s = false then 2 else 0",
+    "Examples.impossible": "¬ ∃ x : Table Bool Bool, (∀ s a, Q P d 2 x 0 s a = 1) ∧ Q P d 2 x 1 false false = Q P d 2 x 1 false true",
+    "Structural.classification": "∀ {S A : Type} [Fintype S] [Fintype A] [Nonempty A] (P : S → A → S → ℝ) (d : ℕ → ℝ) (H : ℕ) (_hp : ∀ s a u, 0 ≤ P s a u) (_bound : ∀ p s, live P H p s = 0) (R : S → A → Option S → ℝ), EverySlice P d H R ↔ (∀ t : ℕ, d (t+1) = d 1) ∨ (∀ s a b u, P s a u = P s b u)",
+    "Structural.drift_onto": "∀ {S A : Type} [Fintype S] [Fintype A] [Nonempty A] (P : S → A → S → ℝ) (d : ℕ → ℝ) (H : ℕ) (_hp : ∀ s a u, 0 ≤ P s a u) (_bound : ∀ p s, live P H p s = 0) (x : Table S A) (t : ℕ) (_ht : d (t+1) ≠ d 1) (g : S → ℝ), ∃ (φ : S → ℝ) (y : Table S A), Q P d H y 0 = (fun s a => Q P d H x 0 s a + φ s) ∧ ∀ u, (V P d y H (t+1) u - V P d x H (t+1) u) - (V P d y H 1 u - V P d x H 1 u) = g u",
+    "Structural.inversion": "∀ {S A : Type} [Fintype S] [Fintype A] [Nonempty A] (P : S → A → S → ℝ) (d : ℕ → ℝ) (H : ℕ) (_hp : ∀ s a u, 0 ≤ P s a u) (_bound : ∀ p s, live P H p s = 0) (B x : Table S A), Q P d H x 0 = B ↔ x = inv P d H B (H+1)",
+    "Structural.local_iff": "∀ {S A : Type} [Fintype S] [Fintype A] [Nonempty A] (P : S → A → S → ℝ) (d : ℕ → ℝ) (H : ℕ) (_hp : ∀ s a u, 0 ≤ P s a u) (_bound : ∀ p s, live P H p s = 0) (R : S → A → Option S → ℝ) (Φ : S → ℕ → ℝ), let x := mean P R; let y := inv P d H (fun s a => Q P d H x 0 s a + Φ s 0) (H+1); (∃ R', ∀ t s a, Q P d H (mean P R') t s a = Q P d H x t s a + Φ s t) ↔ ∀ t s a, Φ s t - Φ s 0 = ∑ u, P s a u * drift P d H x y t u",
+    "Structural.policy_iff": "∀ {S A : Type} [Fintype S] [Fintype A] [Nonempty A] (P : S → A → S → ℝ) (d : ℕ → ℝ) (H : ℕ) (_hp : subkernel P) (_bound : ∀ p s, live P H p s = 0) (R : S → A → Option S → ℝ) (Φ : S → ℕ → ℝ), let T := fun t s a => policyQ P d H (mean P R) t s a + Φ s t; (∃ R', ∀ t, policyQ P d H (mean P R') t = T t) ↔ ∀ t, policyQ P d H (inv P d H (T 0) (H+1)) t = T t",
+    "Structural.rank_exists": "∀ {S A : Type} [Fintype S] (P : S → A → S → ℝ) (_hp : ∀ s a u, 0 ≤ P s a u) (H : ℕ) (_bound : ∀ p s, live P H p s = 0), ∃ r : S → ℕ, (∀ s, r s ≤ H) ∧ ∀ s a u, P s a u ≠ 0 → r u < r s",
+    "Structural.realize": "∀ {S A : Type} [Fintype S] [Fintype A] [Nonempty A] (P : S → A → S → ℝ) (d : ℕ → ℝ) (H : ℕ) (_hp : ∀ s a u, 0 ≤ P s a u) (_bound : ∀ p s, live P H p s = 0) (T : ℕ → Table S A), (∃ x, ∀ t, Q P d H x t = T t) ↔ ∀ t, Q P d H (inv P d H (T 0) (H+1)) t = T t",
+    "Structural.transition_iff": "∀ {S A : Type} [Fintype S] [Fintype A] [Nonempty A] (P : S → A → S → ℝ) (d : ℕ → ℝ) (H : ℕ) (_hp : ∀ s a u, 0 ≤ P s a u) (_bound : ∀ p s, live P H p s = 0) (R : S → A → Option S → ℝ) (Φ : S → ℕ → ℝ), let T := fun t s a => Q P d H (mean P R) t s a + Φ s t; (∃ R', ∀ t, Q P d H (mean P R') t = T t) ↔ ∀ t, Q P d H (inv P d H (T 0) (H+1)) t = T t"
+  },
+  "command": [
+    "lean",
+    "--trust=0",
+    "-M3600",
+    "-j2",
+    "-DwarningAsError=true",
+    "Solution.lean"
+  ],
+  "exit_code": 0,
+  "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "lean_binary_sha256": "9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "mathlib_manifest_sha256": "d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8",
+  "package_revisions": {
+    "Cli": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+    "LeanSearchClient": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+    "Qq": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+    "aesop": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+    "batteries": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+    "importGraph": "d768126816be17600904726ca7976b185786e6b9",
+    "plausible": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+    "proofwidgets": "556caed0eadb7901e068131d1be208dd907d07a2"
+  },
+  "source_sha256": "7319cfe7db4606e4932cf926bb59c2138a9a4649b362ce612281ae572d159d28",
+  "stderr": "",
+  "stdout": "'Structural.rank_exists' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Structural.inversion' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Structural.realize' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Structural.transition_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Structural.local_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Structural.policy_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Examples.extending' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Examples.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Structural.drift_onto' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Structural.classification' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}
