@@ -4,7 +4,7 @@
 
 Edition 2026.37 · Reviewed 30 Dec 2026
 
-The 860 questions come from the reinforcement learning literature. **638** have no listed answer, **211** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 860 questions come from the reinforcement learning literature. **637** have no listed answer, **212** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -15,12 +15,6 @@ These submissions include partial results and answers under explicit assumptions
 [All submissions, summaries and proof links](solutions/)
 
 ### Recent submissions
-
-[**FRL-647 · Can optimization-free Follow-the-Perturbed-Leader achieve best-of-both-worlds regret for non-size-invariant combinatorial semi-bandits?**](solutions/FRL-647/v1/) · With the source arm gaps, even two routes of unequal lengths rule out the requested pair of rates for every algorithm.
-
-The manuscript classifies when those gaps are compatible with robustness. It gives a stochastic rule for any family under a strict ordering and a separate FTPL bound for products of disjoint routes.
-
-[One-pager](solutions/FRL-647/v1/summary.md) · [Paper](solutions/FRL-647/v1/manuscript.md) · [Lean](solutions/FRL-647/v1/lean/Solution.lean) · [Prior work](solutions/FRL-647/v1/review/literature.md)
 
 [**FRL-645 · What is the trajectory-based sample complexity and unregularized identifiability of feasible reward sets in multi-agent inverse RL?**](solutions/FRL-645/v1/) · A uniform polynomial guarantee fails. Even with full support, bounded logit payoffs can require exponentially many demonstrations in the number of players.
 
@@ -51,6 +45,12 @@ The manuscript proposes matching regret bounds up to logarithms under linear opt
 Lean checks the local test and the classification of initial slices for a finite recursion with bounded survival. The manuscript proves the translation from the stochastic process and the refinements for exponential discounting, support and discount windows. The 2026 journal version of Skalse and Abate has not been read.
 
 [One-pager](solutions/FRL-149/v1/summary.md) · [Paper](solutions/FRL-149/v1/manuscript.md) · [Lean](solutions/FRL-149/v1/lean/Solution.lean) · [Prior work](solutions/FRL-149/v1/review/literature.md)
+
+[**FRL-156 · Exact action values need not identify the kernel for goal-dependent policies**](solutions/FRL-156/v1/) · Disproof. Two different transition laws on three states give the same exact action values for every state, first action and goal in an open set, under one policy that depends on the goal.
+
+Lean checks the finite counterexample and the uniqueness of its action values. The manuscript proves the link to expected returns, a version on the real line with atomic transition laws and a five-state version for every real goal. Optimal goal-dependent policies on infinite state spaces are not settled.
+
+[One-pager](solutions/FRL-156/v1/summary.md) · [Paper](solutions/FRL-156/v1/manuscript.md) · [Lean](solutions/FRL-156/v1/lean/Solution.lean) · [Prior work](solutions/FRL-156/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -227,7 +227,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 |FRL-153|[How many Gaussian perturbations let an ensemble match linear UCB?](questions/FRL-153/v1/)|Exploration|Open question|
 |FRL-154|[Can a safe learner match the square-root dependence on the state count?](questions/FRL-154/v1/)|Exploration|Open question|
 |FRL-155|[Can a learner ignore distractions that persist across steps?](questions/FRL-155/v2/)|Representation learning|Open question|
-|FRL-156|[Can values for different goals reveal the transition law?](questions/FRL-156/v1/)|Representation learning|Conjecture|
+|FRL-156|[Can values for different goals reveal the transition law?](questions/FRL-156/v1/)|Representation learning|[Lean submission](solutions/FRL-156/v1/)|
 |FRL-157|[Is choosing shortcuts that minimize cover time NP-hard?](questions/FRL-157/v1/)|Exploration|Conjecture|
 |FRL-158|[Can the same local shortcut help on one map and hurt on another?](questions/FRL-158/v1/)|Markov chains|[Lean submission](solutions/FRL-158/v1/)|
 |FRL-159|[When do skill values converge if they also set switching costs?](questions/FRL-159/v1/)|Optimization|Open question|

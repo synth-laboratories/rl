@@ -1275,3 +1275,9 @@ The manuscript proposes matching regret bounds up to logarithms under linear opt
 A prescribed shift is realizable exactly when its change from time zero equals the successor-weighted continuation drift for every action. Lean checks the local test and the classification of initial slices for a finite recursion with bounded survival. The manuscript proves the translation from the stochastic process and the refinements for exponential discounting, support and discount windows. The 2026 journal version of Skalse and Abate has not been read.
 
 [One-pager](FRL-149/v1/summary.md) · [Paper](FRL-149/v1/manuscript.md) · [Lean](FRL-149/v1/lean/Solution.lean) · [Prior work](FRL-149/v1/review/literature.md)
+
+[**FRL-156 · Exact action values need not identify the kernel for goal-dependent policies**](FRL-156/v1/) · Disproof
+
+Two different transition laws on three states give the same exact action values for every state, first action and goal in an open set, under one policy that depends on the goal. Lean checks the finite counterexample and the uniqueness of its action values. The manuscript proves the link to expected returns, a version on the real line with atomic transition laws and a five-state version for every real goal. Optimal goal-dependent policies on infinite state spaces are not settled.
+
+[One-pager](FRL-156/v1/summary.md) · [Paper](FRL-156/v1/manuscript.md) · [Lean](FRL-156/v1/lean/Solution.lean) · [Prior work](FRL-156/v1/review/literature.md)
