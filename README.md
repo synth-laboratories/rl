@@ -10,7 +10,7 @@ The 860 questions come from the reinforcement learning literature. **636** have 
 
 These submissions include partial results and answers under explicit assumptions. Lean checked the named propositions. Each article identifies the questions that remain open. **Human technical review is pending.** Each entry separates the result from prior work and identifies the scope of the formal proof. We make no claim of priority.
 
-[Submissions index](data/submissions.json) · [Check the proofs](VERIFICATION.md) · [Report earlier work](CONTRIBUTING.md)
+[Submissions index](data/submissions.json) · [Check the proofs](VERIFICATION.md) · [Submit a solution](skills/submit-rl-solution/SKILL.md) · [Report earlier work](CONTRIBUTING.md)
 
 [All submissions, summaries and proof links](solutions/)
 
