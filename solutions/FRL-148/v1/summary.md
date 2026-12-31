@@ -1,0 +1,5 @@
+# Answer
+
+Yes, for every source instance. Take potential shaping w for the source kernel. It changes no source optimum, with any factor T. Move one row (s₀,a₀) of the kernel a little toward another state. At the target, w is then a constant plus a positive multiple of the mass μ(s₀,a₀). The strictly feasible source occupancy gives two feasible target points with different mass at (s₀,a₀). So for large T the rewards r₀ + Tw and r₀ − Tw, which both explain the expert, have different unique optima. The thresholds stay at b₀ by choice; the same kernel and rewards also work for all thresholds near b₀. Continuity of the optimal occupancy in P, which the source expected to need, is not needed.
+
+In this argument the rewards grow when the change becomes smaller. A second theorem shows that this is not necessary: if the expert lies in the interior of the domain of f, one fixed pair of rewards works for every ε, and the two rewards can be as close to each other as we like. There the thresholds are raised a little, so that no cost is active near the expert.

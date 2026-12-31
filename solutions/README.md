@@ -1287,3 +1287,9 @@ Two different transition laws on three states give the same exact action values 
 Policy iteration that rebuilds its state groups in every round can switch between two policies forever, for every number of metric steps and also with the exact metric. Lean checks a two-state family for every finite number of metric steps and one three-state model for 18 or more steps and the exact metric. The convergence of the metrics and the smallest cycling depth are shown outside Lean. The result does not say how often such cycles occur.
 
 [One-pager](FRL-150/v1/summary.md) · [Paper](FRL-150/v1/manuscript.md) · [Lean](FRL-150/v1/lean/Solution.lean) · [Prior work](FRL-150/v1/review/literature.md)
+
+[**FRL-148 · Can a small change in dynamics and constraints expose a hidden reward difference?**](FRL-148/v1/) · Proof
+
+Yes, for every source instance. Two rewards that explain the same expert can prescribe different behavior after an arbitrarily small change of the task. Lean checks the statement as posed, and a stronger version with one fixed pair of rewards when the expert lies in the interior of the regularizer domain. The change is in the transition law. The limits can stay the same. Nothing is claimed for every bounded class of rewards.
+
+[One-pager](FRL-148/v1/summary.md) · [Paper](FRL-148/v1/manuscript.md) · [Lean](FRL-148/v1/lean/Solution.lean) · [Prior work](FRL-148/v1/review/literature.md)
