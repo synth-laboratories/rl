@@ -4,7 +4,7 @@
 
 Edition 2026.37 · Reviewed 30 Dec 2026
 
-The 860 questions come from the reinforcement learning literature. **639** have no listed answer, **210** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 860 questions come from the reinforcement learning literature. **638** have no listed answer, **211** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -15,12 +15,6 @@ These submissions include partial results and answers under explicit assumptions
 [All submissions, summaries and proof links](solutions/)
 
 ### Recent submissions
-
-[**FRL-644 · Can a model-free oracle-efficient algorithm achieve polynomial sample complexity and sharp horizon scaling in imitation learning from observation alone?**](solutions/FRL-644/v1/) · The proposed tabular method matches state paths without seeing expert actions. Arbitrary hidden action rewards make imitation impossible.
-
-For normalized state returns the horizon powers depend on stationarity and on how rewards can accumulate. A separate procedure for small stage rewards uses learner replay.
-
-[One-pager](solutions/FRL-644/v1/summary.md) · [Paper](solutions/FRL-644/v1/manuscript.md) · [Lean](solutions/FRL-644/v1/lean/Solution.lean) · [Prior work](solutions/FRL-644/v1/review/literature.md)
 
 [**FRL-647 · Can optimization-free Follow-the-Perturbed-Leader achieve best-of-both-worlds regret for non-size-invariant combinatorial semi-bandits?**](solutions/FRL-647/v1/) · With the source arm gaps, even two routes of unequal lengths rule out the requested pair of rates for every algorithm.
 
@@ -51,6 +45,12 @@ The manuscript proposes sharp rates for two hidden scalar modes and a reduction 
 The manuscript proposes matching regret bounds up to logarithms under linear optimal advantage and specified weak smoothness. A change of clock hides action effects even from an exact final payoff.
 
 [One-pager](solutions/FRL-642/v1/summary.md) · [Paper](solutions/FRL-642/v1/manuscript.md) · [Lean](solutions/FRL-642/v1/lean/Solution.lean) · [Prior work](solutions/FRL-642/v1/review/literature.md)
+
+[**FRL-149 · Which resolute shifts come from one stationary reward?**](solutions/FRL-149/v1/) · Characterization. A prescribed shift is realizable exactly when its change from time zero equals the successor-weighted continuation drift for every action.
+
+Lean checks the local test and the classification of initial slices for a finite recursion with bounded survival. The manuscript proves the translation from the stochastic process and the refinements for exponential discounting, support and discount windows. The 2026 journal version of Skalse and Abate has not been read.
+
+[One-pager](solutions/FRL-149/v1/summary.md) · [Paper](solutions/FRL-149/v1/manuscript.md) · [Lean](solutions/FRL-149/v1/lean/Solution.lean) · [Prior work](solutions/FRL-149/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -220,7 +220,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 |FRL-146|[Can a learner estimate one return without paying for the full function class?](questions/FRL-146/v1/)|Learning theory|Open question|
 |FRL-147|[Can offline policy learning adapt when every model class is incomplete?](questions/FRL-147/v1/)|Learning theory|Open question|
 |FRL-148|[Can a small change in dynamics and constraints expose a hidden reward difference?](questions/FRL-148/v1/)|Imitation learning|Conjecture|
-|FRL-149|[Which shifts of time-dependent choice scores can a stationary reward realize?](questions/FRL-149/v1/)|Imitation learning|Open question|
+|FRL-149|[Which shifts of time-dependent choice scores can a stationary reward realize?](questions/FRL-149/v1/)|Imitation learning|[Lean submission](solutions/FRL-149/v1/)|
 |FRL-150|[Can policy iteration cycle when it regroups similar states?](questions/FRL-150/v1/)|Representation learning|Open question|
 |FRL-151|[Can refining a bisimilarity explanation take exponentially many updates?](questions/FRL-151/v1/)|Planning|Conjecture|
 |FRL-152|[Can short observation tests make hidden-state learning quasipolynomial?](questions/FRL-152/v1/)|Partial observability|Open question|

@@ -1269,3 +1269,9 @@ The manuscript proposes sharp rates for two hidden scalar modes and a reduction 
 The manuscript proposes matching regret bounds up to logarithms under linear optimal advantage and specified weak smoothness. A change of clock hides action effects even from an exact final payoff.
 
 [One-pager](FRL-642/v1/summary.md) · [Paper](FRL-642/v1/manuscript.md) · [Lean](FRL-642/v1/lean/Solution.lean) · [Prior work](FRL-642/v1/review/literature.md)
+
+[**FRL-149 · Which resolute shifts come from one stationary reward?**](FRL-149/v1/) · Characterization
+
+A prescribed shift is realizable exactly when its change from time zero equals the successor-weighted continuation drift for every action. Lean checks the local test and the classification of initial slices for a finite recursion with bounded survival. The manuscript proves the translation from the stochastic process and the refinements for exponential discounting, support and discount windows. The 2026 journal version of Skalse and Abate has not been read.
+
+[One-pager](FRL-149/v1/summary.md) · [Paper](FRL-149/v1/manuscript.md) · [Lean](FRL-149/v1/lean/Solution.lean) · [Prior work](FRL-149/v1/review/literature.md)
