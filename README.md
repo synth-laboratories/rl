@@ -4,7 +4,7 @@
 
 Edition 2026.37 · Reviewed 30 Dec 2026
 
-The 860 questions come from the reinforcement learning literature. **637** have no listed answer, **212** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
+The 860 questions come from the reinforcement learning literature. **636** have no listed answer, **213** have a FrontierRL Lean submission and **3** have an answer published elsewhere. Another **8** have external claims awaiting proof review. Seven are preprints. [FRL-295](questions/FRL-295/v2/) records an AI-generated report in the same catalogue category. It has no FrontierRL proof. The original question files preserve the literature review at the time of each revision.
 
 ## FrontierRL solutions
 
@@ -15,12 +15,6 @@ These submissions include partial results and answers under explicit assumptions
 [All submissions, summaries and proof links](solutions/)
 
 ### Recent submissions
-
-[**FRL-645 · What is the trajectory-based sample complexity and unregularized identifiability of feasible reward sets in multi-agent inverse RL?**](solutions/FRL-645/v1/) · A uniform polynomial guarantee fails. Even with full support, bounded logit payoffs can require exponentially many demonstrations in the number of players.
-
-The manuscript proposes sharp one-stage rates, rollout bounds under coverage and a two-design test for the rewards visible through unilateral comparisons.
-
-[One-pager](solutions/FRL-645/v1/summary.md) · [Paper](solutions/FRL-645/v1/manuscript.md) · [Lean](solutions/FRL-645/v1/lean/Solution.lean) · [Prior work](solutions/FRL-645/v1/review/literature.md)
 
 [**FRL-641 · Can a tractable adaptive LQG controller close the T^(2/3) to square-root regret gap without closed-loop persistence of excitation?**](solutions/FRL-641/v1/) · Well-conditioned local information still allows exponential startup cost. In an identifiable three-state family a Fisher singularity can even coexist with no limiting regret exponent.
 
@@ -51,6 +45,12 @@ Lean checks the local test and the classification of initial slices for a finite
 Lean checks the finite counterexample and the uniqueness of its action values. The manuscript proves the link to expected returns, a version on the real line with atomic transition laws and a five-state version for every real goal. Optimal goal-dependent policies on infinite state spaces are not settled.
 
 [One-pager](solutions/FRL-156/v1/summary.md) · [Paper](solutions/FRL-156/v1/manuscript.md) · [Lean](solutions/FRL-156/v1/lean/Solution.lean) · [Prior work](solutions/FRL-156/v1/review/literature.md)
+
+[**FRL-150 · Can policy iteration cycle when it regroups similar states?**](solutions/FRL-150/v1/) · Yes. Policy iteration that rebuilds its state groups in every round can switch between two policies forever, for every number of metric steps and also with the exact metric.
+
+Lean checks a two-state family for every finite number of metric steps and one three-state model for 18 or more steps and the exact metric. The convergence of the metrics and the smallest cycling depth are shown outside Lean. The result does not say how often such cycles occur.
+
+[One-pager](solutions/FRL-150/v1/summary.md) · [Paper](solutions/FRL-150/v1/manuscript.md) · [Lean](solutions/FRL-150/v1/lean/Solution.lean) · [Prior work](solutions/FRL-150/v1/review/literature.md)
 
 ## Published elsewhere
 
@@ -221,7 +221,7 @@ Yes. Huang and Li prove an exponential tail bound with the singular-value gap in
 |FRL-147|[Can offline policy learning adapt when every model class is incomplete?](questions/FRL-147/v1/)|Learning theory|Open question|
 |FRL-148|[Can a small change in dynamics and constraints expose a hidden reward difference?](questions/FRL-148/v1/)|Imitation learning|Conjecture|
 |FRL-149|[Which shifts of time-dependent choice scores can a stationary reward realize?](questions/FRL-149/v1/)|Imitation learning|[Lean submission](solutions/FRL-149/v1/)|
-|FRL-150|[Can policy iteration cycle when it regroups similar states?](questions/FRL-150/v1/)|Representation learning|Open question|
+|FRL-150|[Can policy iteration cycle when it regroups similar states?](questions/FRL-150/v1/)|Representation learning|[Lean submission](solutions/FRL-150/v1/)|
 |FRL-151|[Can refining a bisimilarity explanation take exponentially many updates?](questions/FRL-151/v1/)|Planning|Conjecture|
 |FRL-152|[Can short observation tests make hidden-state learning quasipolynomial?](questions/FRL-152/v1/)|Partial observability|Open question|
 |FRL-153|[How many Gaussian perturbations let an ensemble match linear UCB?](questions/FRL-153/v1/)|Exploration|Open question|
