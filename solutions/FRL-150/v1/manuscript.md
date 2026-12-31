@@ -2,6 +2,8 @@
 
 For every positive finite number of metric steps there is a two-state model with a period-two orbit from round zero. The model and radius may depend on the step count. They never change during the orbit.
 
+The question comes from Kemertas and Jepson, *Approximate Policy Iteration with Bisimulation Metrics* (TMLR 2022, [arXiv:2202.02881v3](https://arxiv.org/pdf/2202.02881v3)), who leave the possibility of policy oscillation open (p. 4). FRL-150 fixes one reading of their Algorithm 1 (p. 30): exact evaluation and greedy steps, the 1-Wasserstein distance, uniform weights and fixed tie orders. A [three-state model](three-state.md) gives the stronger second result.
+
 ## Why the switch reverses
 
 At X, action 0 pays 1 and goes to Y; action 1 pays c and stays at X. At Y both actions pay zero and stay there. Start with go = (0,0), listing X first. Call (1,0) stay. Prefer X and action 0 on ties.

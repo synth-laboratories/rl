@@ -1,0 +1,44 @@
+{
+  "axioms": {
+    "GoalValues.actionValue_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GoalValues.values_do_not_identify": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checks": {
+    "GoalValues.actionValue_unique": "∀ {S A : Type} [Fintype S] [Fintype A] (x : S → ℝ) (γ σ : ℝ)\n    (π : ℝ → S → A → ℝ) (P : S → A → S → ℝ) (g : ℝ) (Q Q' : S → A → ℝ)\n    (_h0 : 0 ≤ γ) (_h1 : γ < 1) (_hπ : IsPolicy π) (_hP : IsKernel P)\n    (_hQ : IsActionValue x γ σ π P g Q) (_hQ' : IsActionValue x γ σ π P g Q'), Q = Q'",
+    "GoalValues.values_do_not_identify": "¬ ValuesIdentifyKernel"
+  },
+  "command": [
+    "lean",
+    "--trust=0",
+    "-M3600",
+    "-j2",
+    "-DwarningAsError=true",
+    "Solution.lean"
+  ],
+  "exit_code": 0,
+  "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "lean_binary_sha256": null,
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "mathlib_manifest_sha256": "d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8",
+  "package_revisions": {
+    "Cli": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+    "LeanSearchClient": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+    "Qq": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+    "aesop": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+    "batteries": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+    "importGraph": "d768126816be17600904726ca7976b185786e6b9",
+    "plausible": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+    "proofwidgets": "556caed0eadb7901e068131d1be208dd907d07a2"
+  },
+  "source_sha256": "d2e06b0d52892aca49bc9f475857ec3520084f9c5a7e37cbc2468ac415f7a6cb",
+  "stderr": "",
+  "stdout": "'GoalValues.values_do_not_identify' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GoalValues.actionValue_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}
