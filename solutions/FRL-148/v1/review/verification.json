@@ -1,0 +1,62 @@
+{
+  "axioms": {
+    "FRL148.frl148": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FRL148.frl148_fixed_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FRL148.frl148_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FRL148.mem_occupancies_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FRL148.source_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checks": {
+    "FRL148.frl148": "∀ {S A K : Type} [Fintype S] [Fintype A] [Fintype K] [Nontrivial S] [Nontrivial A] (I : Source S A K) (Np : Seminorm ℝ (Kernel S A)) (Nb : Seminorm ℝ (K → ℝ)) (ε : ℝ) (_hε : 0 < ε), ∃ r ∈ I.C, ∃ r' ∈ I.C, ∃ (P : Kernel S A) (b : K → ℝ), IsKernel P ∧ max (Np (P - I.P₀)) (Nb (b - I.b₀)) < ε ∧ (I.F P b).Nonempty ∧ ∃ μ μ', I.O P b r = {μ} ∧ I.O P b r' = {μ'} ∧ μ ≠ μ'",
+    "FRL148.frl148_fixed_pair": "∀ {S A K : Type} [Fintype S] [Fintype A] [Fintype K] [Nontrivial S] [Nontrivial A] (I : Source S A K) (_hE : I.μE ∈ interior I.X), ∃ r ∈ I.C, ∀ (Nr : Seminorm ℝ (Table S A)) (ρ : ℝ), 0 < ρ → ∃ r' ∈ I.C, Nr (r' - r) < ρ ∧ ∀ (Np : Seminorm ℝ (Kernel S A)) (Nb : Seminorm ℝ (K → ℝ)) (ε : ℝ), 0 < ε → ∃ (P : Kernel S A) (b : K → ℝ), IsKernel P ∧ max (Np (P - I.P₀)) (Nb (b - I.b₀)) < ε ∧ (I.F P b).Nonempty ∧ ∃ μ μ', I.O P b r = {μ} ∧ I.O P b r' = {μ'} ∧ μ ≠ μ'",
+    "FRL148.frl148_uniform": "∀ {S A K : Type} [Fintype S] [Fintype A] [Fintype K] [Nontrivial S] [Nontrivial A] (I : Source S A K) (Np : Seminorm ℝ (Kernel S A)) (ε : ℝ) (_hε : 0 < ε), ∃ P : Kernel S A, IsKernel P ∧ Np (P - I.P₀) < ε ∧ ∃ r ∈ I.C, ∃ r' ∈ I.C, ∀ᶠ b in 𝓝 I.b₀, (I.F P b).Nonempty ∧ ∃ μ μ', I.O P b r = {μ} ∧ I.O P b r' = {μ'} ∧ μ ≠ μ'",
+    "FRL148.mem_occupancies_iff": "∀ {S A : Type} [Fintype S] [Fintype A] [Nonempty A] {ν : S → ℝ} {P : Kernel S A} {γ : ℝ} (_hν : IsDist ν) (_hP : IsKernel P) (_h0 : 0 ≤ γ) (_h1 : γ < 1) (μ : Table S A), μ ∈ occupancies ν P γ ↔ (∀ s a, 0 ≤ μ s a) ∧ ∀ s, ∑ a, μ s a - γ * ∑ s', ∑ a, P s' a s * μ s' a = (1 - γ) * ν s",
+    "FRL148.source_example": "∃ I : Source Bool Bool Unit, cost I.Ψ I.μE () = I.b₀ () ∧ I.μE ∈ interior I.X"
+  },
+  "command": [
+    "lean",
+    "--trust=0",
+    "-M3600",
+    "-j2",
+    "-DwarningAsError=true",
+    "Solution.lean"
+  ],
+  "exit_code": 0,
+  "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "lean_binary_sha256": "8fadc3ed92cc9decb94c96ee9c0876e91e03a3a5e69138f32114f02789e2766c",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "mathlib_manifest_sha256": "d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8",
+  "package_revisions": {
+    "Cli": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+    "LeanSearchClient": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+    "Qq": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+    "aesop": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+    "batteries": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+    "importGraph": "d768126816be17600904726ca7976b185786e6b9",
+    "plausible": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+    "proofwidgets": "556caed0eadb7901e068131d1be208dd907d07a2"
+  },
+  "source_sha256": "bce1f10ca6551ca8d3edef19365ed1389210efc3009b91d0ce9b02e4d5ad3adb",
+  "stderr": "",
+  "stdout": "'FRL148.frl148' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FRL148.frl148_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FRL148.frl148_fixed_pair' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FRL148.mem_occupancies_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FRL148.source_example' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}
